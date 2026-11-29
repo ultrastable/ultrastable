@@ -1,10 +1,10 @@
 {
- "at": "2026-11-28T15:43:18.601028+00:00",
+ "at": "2026-11-29T15:44:57.958931+00:00",
  "tenants": {
   "practical-solutions": {
    "status": "needs-pr",
    "drift_files": 616,
-   "days_behind": 10.9,
+   "days_behind": 11.9,
    "ok": false
   }
  },
