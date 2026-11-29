@@ -333,7 +333,7 @@ def _api(token, method, path, fetch=None, body=None):
         return 0, {"error": str(e)[:120]}
 
 
-def remote_prune(repos, token, prefixes=("claude/", "agent/", "worker/"), dry=False, fetch=None, root=REPO, now=None) -> dict:
+def remote_prune(repos, token, prefixes=("claude/", "agent/", "worker/", "ccr-"), dry=False, fetch=None, root=REPO, now=None) -> dict:
     """BRANCH-SWEEP-2: the stale session branches of every fleet repository, by API (no checkout). A branch is deleted only when the
     default branch already holds it (ahead_by 0) or its pull request merged with this exact head sha (squash merges). Any other branch
     is kept and counted, never deleted. The sha goes to the ledger before the delete, so every deletion can be restored."""

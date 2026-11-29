@@ -1,5 +1,5 @@
 """SESSION-CLOSE-1 / STRANGE-LOOP-1: zombies are found, each gets a disposition, and the loop tunes itself with a graded prediction."""
-import json, shutil, sys, tempfile, unittest
+import json, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,6 +27,23 @@ class Classify(unittest.TestCase):
         b = sessions.backlog_item(z, POL)
         for need in ("**Owner:** operations", "**Trigger:**", "Closing probe"):
             self.assertIn(need, b["body"])
+
+
+class CloudSessions(unittest.TestCase):
+    """CCR-PREFIX-1: a cloud session pushes ccr-<id>-<rand>; the reaper has to see that branch or no loop ever owns it."""
+
+    def test_a_ccr_branch_is_a_session(self):
+        self.assertTrue("ccr-0a1b2c3d-xyz789".startswith(sessions.PREFIXES))
+        import _repo
+        d = Path(_repo.scratch())
+        if True:
+            run = lambda *a: subprocess.run(["git", "-C", str(d), *a], check=True, capture_output=True, text=True)
+            run("init", "-q", "-b", "main")
+            run("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty", "-m", "base")
+            for ref in ("ccr-0a1b2c3d-xyz789", "claude/x", "feature/y"):
+                run("update-ref", f"refs/remotes/origin/{ref}", "HEAD")
+            names = {i["name"] for i in sessions.collect(d)}
+        self.assertEqual(names, {"ccr-0a1b2c3d-xyz789", "claude/x"}, "ccr- and claude/ are sessions; a feature branch is not")
 
 
 class Meta(unittest.TestCase):

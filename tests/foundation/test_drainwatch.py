@@ -28,6 +28,67 @@ class Drain(unittest.TestCase):
         self.assertGreaterEqual(len(D.repos()), 6)
 
 
+def _iso(t):
+    import datetime
+    return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+class SelfResolve(unittest.TestCase):
+    """SELF-RESOLVE-1: every open issue and PR is read against its bound; a breach is filed once, and an unreadable repo is unmeasured, never within."""
+    NOW = 1_800_000_000
+
+    def raw(self, issues=(), pulls=()):
+        return {"o/a": {"issues": list(issues), "pulls": list(pulls)}}
+
+    def issue(self, n, hours, labels=()):
+        return {"number": n, "title": f"i{n}", "created_at": _iso(self.NOW - hours * 3600), "labels": [{"name": x} for x in labels]}
+
+    def test_breach_is_detected_with_its_cause(self):
+        r = D.classify(self.raw([self.issue(1, 15 * 24), self.issue(2, 3 * 24, ["queue"])], [{"number": 9, "title": "p", "created_at": _iso(self.NOW - 5 * 3600), "draft": True, "labels": []}]), self.NOW)
+        v = {(i["kind"], i["number"]): i for i in r["items"]}
+        self.assertEqual(v[("issue", 1)]["verdict"], "breached")
+        self.assertEqual(v[("issue", 1)]["cause"], "no loop owns it")
+        self.assertEqual(v[("issue", 2)]["verdict"], "within")
+        self.assertEqual((v[("pr", 9)]["verdict"], v[("pr", 9)]["cause"]), ("breached", "draft"))
+        self.assertEqual(r["breached"], 2)
+
+    def test_priority_label_sets_the_bound(self):
+        r = D.classify(self.raw([self.issue(1, 3 * 24, ["p0"]), self.issue(2, 3 * 24, ["p1"])]), self.NOW)
+        self.assertEqual([i["verdict"] for i in r["items"]], ["breached", "within"])
+
+    def test_within_sla_passes_and_unreadable_repo_is_unmeasured(self):
+        ok = D.classify(self.raw([self.issue(1, 2)]), self.NOW)
+        self.assertEqual((ok["breached"], ok["unmeasured"]), (0, []))
+        bad = D.classify({"o/b": {"issues": None, "pulls": []}}, self.NOW)
+        self.assertEqual(bad["unmeasured"], ["o/b"])
+
+    def test_remediate_files_one_item_per_breach_and_is_idempotent(self):
+        import tempfile, os
+        with tempfile.TemporaryDirectory() as d:
+            res = D.classify(self.raw([self.issue(1, 15 * 24), self.issue(2, 2)]), self.NOW)
+            os.makedirs(os.path.join(d, "docs/issues"))
+            self.assertEqual(D.remediate(res, d), ["OL-SLA-a-1"])
+            self.assertEqual(D.remediate(res, d), [])
+            item = json.loads(Path(d, "docs/issues/OL-SLA-a-1.json").read_text(encoding="utf-8"))
+            self.assertIn("drainwatch --within o/a#1", item["body"])
+            self.assertIn("**Closing probe:**", item["body"])
+            self.assertEqual(len(os.listdir(os.path.join(d, "docs/issues"))), 1)
+
+    def test_within_is_true_once_the_item_is_gone_or_inside_its_bound(self):
+        def fetch(path):
+            return [self.issue(1, 15 * 24)] if "/issues?" in path else []
+        self.assertFalse(self._within("o/a#1", fetch))
+        self.assertTrue(self._within("o/a#7", fetch))
+
+    def _within(self, ref, fetch):
+        old = D.repos
+        D.repos = lambda root=D.REPO: ["o/a"]
+        try:
+            return D.within(ref, fetch=fetch, now=self.NOW)
+        finally:
+            D.repos = old
+
+
 class ChecksRun(unittest.TestCase):
     def test_every_run_step_is_read_and_expressions_resolve(self):
         st = C.steps()

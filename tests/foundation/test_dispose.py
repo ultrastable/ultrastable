@@ -38,6 +38,19 @@ def born(days, *ids, hours=None):
 
 
 class Dispose(unittest.TestCase):
+    def test_shelving_a_wrapper_closes_its_github_issue_or_holds_it(self):
+        d = repo()
+        item(d, "Q-ISSUE-spec-9", probe="cmd:python3 -m foundation issueloop --closed ultrastable/spec#9")
+        closed = []
+        rows = D.run(d, apply=True, now=T0, fails={"Q-ISSUE-spec-9": 99}, born=born(30, "Q-ISSUE-spec-9"), details={},
+                     closer=lambda r, n, e, disp: closed.append((r, n, disp)) or False)
+        self.assertEqual(closed[0][:2], ("ultrastable/spec", 9))
+        self.assertEqual(rows[0]["disposition"], "held")
+        self.assertIn("**Status:** open", body(d, "Q-ISSUE-spec-9"))  # held open, retried next pass
+        rows = D.run(d, apply=True, now=T0, fails={"Q-ISSUE-spec-9": 99}, born=born(30, "Q-ISSUE-spec-9"), details={}, closer=lambda *a: True)
+        self.assertNotEqual(rows[0]["disposition"], "held")
+        self.assertNotIn("**Status:** open", body(d, "Q-ISSUE-spec-9"))
+
     def run_pass(self, d, fails=None, born_=None, apply=True):
         return D.run(d, apply=apply, now=T0, fails=fails or {}, born=born_ or {}, details={})
 

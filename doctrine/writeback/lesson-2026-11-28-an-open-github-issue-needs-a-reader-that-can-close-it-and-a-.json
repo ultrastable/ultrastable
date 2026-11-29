@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-11-28-an-open-github-issue-needs-a-reader-that-can-close-it-and-a-",
+  "kind": "lesson",
+  "date": "2026-11-28",
+  "title": "An open GitHub issue needs a reader that can close it, and a record state that is not terminal",
+  "body": "Audit of issues open for days found causes with evidence: the issue loop skipped any issue labelled queue, and the work-record reaper added that label, so reaped records had no reader; the reaper re-dispatched records whose done check already passed; resume was terminal; fleet drift issues were opened and never closed; DISPOSE-1 shelved Q-ISSUE wrappers without closing the GitHub issue. Fixed in issueloop, worklog, fleet and dispose. Verified: tests/foundation test_issueloop, test_worklog, test_fleet and test_dispose pass, and the closing probe greps the live module.",
+  "probe": "grep:foundation/issueloop.py::MARK.search"
+ },
+ "kind": "lesson",
+ "title": "An open GitHub issue needs a reader that can close it, and a record state that is not terminal",
+ "session": ""
+}

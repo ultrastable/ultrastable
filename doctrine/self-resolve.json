@@ -1,0 +1,20 @@
+{
+ "$schema": "./schemas/self-resolve.schema.json",
+ "_doc": "SELF-RESOLVE-1 (Rowan, 2026-11-28: \"An Ultrastable system shall always resolve it's own issues and merge its own PRs automatically and timely.\"). Layered on DRAIN-ZERO-1, DRAIN-ALL-1, DISPOSE-1 and FLOW-BALANCE-1, which stay. The rule is measured on GitHub itself, where an issue or PR actually sits, not only on the files the queue loops read: `python3 -m foundation drainwatch --check` reads every open issue and PR of every repository in github/org-settings.json (an unreadable repository is unmeasured, never 0), compares its age with its bound and exits 1 on a breach, naming the cause (red check, conflict, draft, held, no loop owns it). The bound of an issue is doctrine/balance.json sla_days for its priority label; the bound of a pull request is foundation/prbound.py max_open_h. `--remediate` files ONE tracked item per breach (owner, trigger, closing probe = `drainwatch --within OWNER/REPO#N`) and never closes anything without evidence. Consumer: foundation/drainwatch.py; tests tests/foundation/test_drainwatch.py.",
+ "version": "1.0.0",
+ "item_prefix": "OL-SLA",
+ "owner": "operations",
+ "labels": [
+  "p1",
+  "agent-ready"
+ ],
+ "workstream": "Open loops",
+ "restated": [
+  {
+   "by": "Rowan",
+   "date": "2026-11-28",
+   "text": "An Ultrastable system shall always audit and remediate its own failure modes and their root causes automatically.",
+   "consumer": "a failing step of the fleet pass is a failure mode filed as Q-AUDIT-<id> by FAILURE-RESOLVE-1 and closed by its probe; probe: python3 -m foundation failure_audit --check"
+  }
+ ]
+}

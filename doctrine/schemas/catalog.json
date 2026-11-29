@@ -971,6 +971,14 @@
       "url": "self-improvement.schema.json"
     },
     {
+      "name": "self-resolve.json",
+      "description": "Contract for doctrine/self-resolve.json",
+      "fileMatch": [
+        "doctrine/self-resolve.json"
+      ],
+      "url": "self-resolve.schema.json"
+    },
+    {
       "name": "selfcode.json",
       "description": "Contract for doctrine/selfcode.json",
       "fileMatch": [

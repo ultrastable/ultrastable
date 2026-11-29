@@ -6,6 +6,7 @@ Every open item in docs/issues/ ends with a recorded disposition inside a bounde
 Actions `fleet`, no person and no code agent session). Rules, first match wins (doctrine/dispose.json):
 
   gate      the owner field or a label says only the owner's account, money or signature can do it: closed at once, default in effect
+  (a Q-ISSUE-* item that wraps a GitHub issue closes that issue too, `not planned`, with the evidence; if the close fails the item is held open)
   shelved   the executor failed `fail_limit` consecutive runs on it, or it has been open `ttl_days` and no loop closed it
 
 A disposed item is closed, never deleted: the file keeps the rule, the measured evidence and its closing probe. The probe keeps running
@@ -113,7 +114,24 @@ def mark_fixed(it: dict, why: str) -> None:
     it["path"].write_text(json.dumps(j, indent=2) + "\n", encoding="utf-8")
 
 
-def run(root=REPO, apply=False, now=None, fails=None, born=None, details=None) -> list[dict]:
+ISSUE_PROBE = re.compile(r"issueloop --closed ([\w.-]+/[\w.-]+)#(\d+)")
+
+
+def underlying_issue(it: dict):
+    """(repo, number) of the GitHub issue a Q-ISSUE-* wrapper stands for (its closing probe is `issueloop --closed OWNER/REPO#N`), else None."""
+    m = ISSUE_PROBE.search(it.get("probe") or "") if str(it.get("id", "")).startswith("Q-ISSUE-") else None
+    return (m.group(1), int(m.group(2))) if m else None
+
+
+def _close_issue(repo, number, evidence, disposition):
+    """Disposing a wrapper without closing its issue leaves the issue open for days: the wrapper is the issue's only reader. `not planned` marks a
+    disposition that is not a fix; the comment carries the rule and evidence."""
+    from . import issueloop
+    return issueloop.close(repo, number, evidence, reason="not planned",
+                           lead=f"DISPOSE-1: this issue's queue item was disposed `{disposition}` (it stays recorded in docs/issues; the probe keeps running). Evidence:")
+
+
+def run(root=REPO, apply=False, now=None, fails=None, born=None, details=None, closer=_close_issue) -> list[dict]:
     """One pass over every open item. Returns the rows of the items that were disposed (and, with apply, writes them)."""
     root, now, c = Path(root), now or datetime.now(timezone.utc), cfg(root)
     if fails is None or details is None:
@@ -133,10 +151,16 @@ def run(root=REPO, apply=False, now=None, fails=None, born=None, details=None) -
             continue
         out.append({"at": at, "id": it["id"], "disposition": d[0], "rule": d[1], "evidence": d[2][:400], "age_days": None if age is None else round(age, 1), "status_before": it["status"]})
         if apply:
+            ref = underlying_issue(it)
+            if ref and not closer(ref[0], ref[1], d[2], d[0]):
+                out[-1]["disposition"] = "held"  # the GitHub issue could not be closed: keep the item open so the next pass retries, never a silent drop
+                out[-1]["evidence"] = ("could not close " + f"{ref[0]}#{ref[1]}")[:400]
+                continue
             _write(it, *d, at, c)
     if apply:
-        ledger.append(root, LEDGER, out)
-        _prune_pins(root, {r["id"] for r in out})
+        done = [r for r in out if r["disposition"] != "held"]
+        ledger.append(root, LEDGER, done)
+        _prune_pins(root, {r["id"] for r in done})
     return out
 
 
