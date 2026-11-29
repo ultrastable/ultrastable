@@ -19,6 +19,10 @@ class Flow(unittest.TestCase):
                           {"number": 8, "created_at": ago(minutes=90), "draft": True, "head": {"ref": "wip"}, "user": {"type": "User"}}], NOW)
         self.assertEqual([x.split(":")[0] for x in out], ["o/r#1", "o/r#5", "o/r#7"])
 
+    def test_a_live_site_behind_main_is_a_finding(self):
+        self.assertEqual(len(T.lag("o/r", 14, 20)), 1)
+        self.assertEqual(T.lag("o/r", 20, 20) + T.lag("o/r", None, 20) + T.lag("o/r", 5, None), [])
+
     def test_nothing_idle_is_clean(self):
         self.assertEqual(T.findings("o/r", [], [], NOW), [])
 
