@@ -725,6 +725,42 @@
    "state": "1of5",
    "source": "site/research-data.js",
    "url": "https://ultrastable.io/research/second-loop-2026"
+  },
+  {
+   "id": "ev:pv-620d72cb0904",
+   "date": "2026-11-29",
+   "text": "Shipped by the system itself: fix(scout): the bot commit that skips CI runs the standards check itself (OPEN-STANDARDS-1). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-748a9aa75f5d",
+   "date": "2026-11-29",
+   "text": "Shipped by the system itself: fix(deploydrift): measure tenant Workers against their repository and redeploy when behind. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-9d39998aec9c",
+   "date": "2026-11-29",
+   "text": "Shipped by the system itself: chore(tenants): remove the six conformance-pending exceptions; the fleet reads 12 of 12 conforming (REPO-CONFORM-2). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-d713b6d44c8c",
+   "date": "2026-11-29",
+   "text": "Shipped by the system itself: feat(tools): text-form vendoring, install, self-start and release verification. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }
