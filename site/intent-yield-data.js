@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-11-28T16:18:16Z",
+ "at": "2026-11-29T16:25:12Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 103,
-  "measured": 59,
+  "measured": 60,
   "settled": 0,
   "kept_share": null,
-  "holding_share": 0.932,
+  "holding_share": 0.933,
   "restated_share": 0.078,
   "attention_s_per_kept": 11.2,
   "verdicts": {
-   "holding": 55,
+   "holding": 56,
    "restated": 4,
-   "unmeasured": 44
+   "unmeasured": 43
   }
  },
  "probes_run": 60,
@@ -66,7 +66,7 @@ export const INTENT_YIELD = {
    "title": "Every document is consumed by code",
    "date": "2026-11-12",
    "source": "agents/AGENTS.md:116",
-   "verdict": "unmeasured",
+   "verdict": "holding",
    "attention_s": 2.4,
    "probes": [
     "python3 -m foundation docs_audit --check"
@@ -1434,6 +1434,11 @@ export const INTENT_YIELD = {
   {
    "at": "2026-11-28T16:18:16Z",
    "holding_share": 0.932,
+   "kept_share": null
+  },
+  {
+   "at": "2026-11-29T16:25:12Z",
+   "holding_share": 0.933,
    "kept_share": null
   }
  ],
