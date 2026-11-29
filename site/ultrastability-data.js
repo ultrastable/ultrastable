@@ -4,77 +4,77 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": false,
    "value": 0.692
   },
   "owner_interventions": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": false,
    "value": 69
   },
   "research_in_code": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": false,
    "value": 0.564
   },
   "second_loop_keep_rate": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": false,
    "value": 0.033
   },
   "self_shipping": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": false,
    "value": 0.786
   },
   "spec_quality": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": false,
-   "value": 0.272
+   "value": 0.27
   },
   "spend": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": false,
    "value": 8.77
   },
   "stalled_clocks": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": false,
    "value": 5
   },
   "survival_levels": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": true,
    "value": 3
   },
   "ui_findings": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": true,
    "value": 730
   },
   "value": {
-   "at": "2026-11-29T16:17:25Z",
+   "at": "2026-11-29T16:28:00Z",
    "ok": false,
    "value": 0.684
   }
@@ -407,7 +407,7 @@ export default {
    "before": 4,
    "reading": 0.684,
    "var": "value",
-   "verdict": "pending",
+   "verdict": "reverted",
    "what": "wake the executor more often"
   },
   {
