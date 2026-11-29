@@ -8,8 +8,10 @@
 
 This file is the single source of truth for project memory. Chat memory, tool memory and platform memory stores are read-only pointers to this file and are never edited as a record. Every session starts by reading this file and ends by updating it. Nothing is done until it is deployed end to end; every open item is an issue or an owner card with a default in effect and a closing probe.
 
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
+- 2026-11-28: ZERO-MINUTES-1: worker merged #2899
+- 2026-11-28: static-content: record page changes (STATIC-CONTENT-1) [skip ci] (#2899)
 - 2026-11-28: fix(tick): file an item when the GitHub-only loop watch cannot read or dispatch a loop (#2890)
 - 2026-11-28: feat(tenantstd): TEST-COVERAGE-1 and the stuck-queue lesson (#2871)
 - 2026-11-28: runner: refuse unfit targets, reject uninstalled imports and invalid JSON (#2869)
