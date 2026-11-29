@@ -43,6 +43,28 @@ def findings(repo: str, issues: list, prs: list, now: datetime) -> list[str]:
     return out
 
 
+def lag(repo: str, live: int | None, main: int | None) -> list[str]:
+    """Pure: a live site serving fewer entries than its main holds has not been deployed (2026-11-28: Open Questions served 14 of 20)."""
+    if live is None or main is None or live >= main:
+        return []
+    return [f"{repo}: the live site serves {live} entries and main holds {main}; the deploy is behind main"]
+
+
+def _counts(repo: str, slug: str) -> tuple[int | None, int | None]:
+    """(live entries, main entries) for a tenant with data/entries.json; None where it cannot be read or does not apply."""
+    import base64, urllib.request
+    try:
+        main = len(json.loads(base64.b64decode(_gh(f"repos/{repo}/contents/data/entries.json")["content"])))
+    except Exception:
+        return None, None  # no entries file: this tenant does not publish a list this way
+    try:
+        req = urllib.request.Request(f"https://{slug}.ultrastable.org/api/entries.json", headers={"user-agent": "ultrastable-tenant-flow/1", "cache-control": "no-cache"})
+        with urllib.request.urlopen(req, timeout=20) as r:  # nosec: https only
+            return int(json.loads(r.read(2_000_000))["count"]), main
+    except Exception:
+        return None, main
+
+
 def _gh(path: str):
     r = subprocess.run(["gh", "api", "--paginate", path], capture_output=True, text=True)
     if r.returncode:
@@ -64,6 +86,8 @@ def main() -> int:
             bad.append(f"{repo}: cannot read ({e})")
             continue
         bad += findings(repo, issues, prs, now)
+        if t.get("state") in ("own-repo", "moved") and t.get("worker"):
+            bad += lag(repo, *_counts(repo, slug))
     print("\n".join(bad) if bad else "tenant-flow: every tenant's issues and pull requests are inside their limits")
     return 1 if bad else 0
 
