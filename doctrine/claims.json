@@ -2115,9 +2115,9 @@
       "bound_by": "cited"
     },
     {
-      "id": "cited-d997db3a8e",
+      "id": "cited-25afdd5722",
       "surface": "agents/AGENTS.md",
-      "text": "- **Resolve your own issues and merge your own PRs, in time (SELF-RESOLVE-1, Rowan 2026-11-28).** \"An Ultrastable system shall always",
+      "text": "- **Resolve own issues, merge own PRs in time (SELF-RESOLVE-1, Rowan 2026-11-28).** \"An Ultrastable system shall always resolve it's own",
       "probe": [
         "file:doctrine/self-resolve.json",
         "file:tests/foundation/test_drainwatch.py"
@@ -3309,15 +3309,15 @@
       "of": "cited-8dd9873b6c"
     },
     {
-      "id": "mirror-6d3705c3e4",
+      "id": "mirror-8ee9adbf44",
       "surface": "seed/agents/AGENTS.md",
-      "text": "- **Resolve your own issues and merge your own PRs, in time (SELF-RESOLVE-1, Rowan 2026-11-28).** \"An Ultrastable system shall always",
+      "text": "- **Resolve own issues, merge own PRs in time (SELF-RESOLVE-1, Rowan 2026-11-28).** \"An Ultrastable system shall always resolve it's own",
       "probe": [
         "file:doctrine/self-resolve.json",
         "file:tests/foundation/test_drainwatch.py"
       ],
       "bound_by": "mirror",
-      "of": "cited-d997db3a8e"
+      "of": "cited-25afdd5722"
     },
     {
       "id": "mirror-d5953d01d5",
