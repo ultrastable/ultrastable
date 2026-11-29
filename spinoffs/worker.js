@@ -112,6 +112,21 @@ const BOARD = (app, b) => PAGE(app).replace(/<form id="f">[\s\S]*<\/script>/, "<
 <p class="m">Counts only, read from committed files; nothing about any person. Rebuilt by the loop that runs this system. <a href="/api/board">JSON</a> · <a href="/api/metrics">Metrics</a> · <a href="/llms.txt">For agents</a></p></main>`)
   .replace("</style>", "table{width:100%;border-collapse:collapse;margin:16px 0}th,td{text-align:left;padding:10px 0;border-top:1px solid var(--line)}td{text-align:right;font-variant-numeric:tabular-nums}</style>");
 
+// Archetype "curated-list" (DIRECTED-LAUNCH-1): items the owner supplied in one launch request, served from the bundle. No database, no input, no cookies.
+const LIST = (app, items) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(app.name)}</title><meta name="description" content="${esc(app.tagline)}">
+<style>:root{--bg:#fff;--fg:#14181f;--mute:#566;--line:#d5dae1;--acc:#0b6b3a}@media(prefers-color-scheme:dark){:root{--bg:#10141a;--fg:#e8ecf2;--mute:#9aa6b6;--line:#2a323d;--acc:#5ad08a}}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 system-ui,sans-serif}main{max-width:680px;margin:0 auto;padding:20px 16px}h1{font-size:30px;margin:0}p.s,.m{color:var(--mute)}details{border-top:1px solid var(--line);padding:14px 0}summary{font-weight:600;cursor:pointer}.a{color:var(--acc);font-weight:600}</style></head><body><main><h1>${esc(app.name)}</h1><p class="s">${esc(app.tagline)}</p>
+${items.map((x, i) => `<details id="q${i + 1}"><summary>${esc(x.q)}</summary><p class="a">${esc(x.a)}</p>${x.detail ? `<p>${esc(x.detail)}</p>` : ""}</details>`).join("")}
+<p class="m">Built on <a href="https://ultrastable.io/directory">Ultrastable</a> · <a href="/api/items">JSON</a> · <a href="/llms.txt">For agents</a></p></main></body></html>`;
+function curatedList(sub, app, u) {
+  const items = app.items || [], origin = `https://${sub}.${bundle.domain}`;
+  if (u.pathname === "/api/metrics") return J({ app: sub, kind: "curated-list", board_age_hours: boardAge(), items: items.length, error_share: 0 }, 200, { "cache-control": "public, max-age=300" });
+  if (u.pathname === "/api/items") return J({ ok: true, app: sub, items }, 200, { "cache-control": "public, max-age=300" });
+  if (u.pathname === "/.well-known/ultrastable.json") return J({ ultrastable: 1, name: app.name, url: origin + "/", repo: "https://github.com/ultrastable/ultrastable", license: "LicenseRef-Ultrastable-USL-1.0", discoverable: true, summary: app.tagline }, 200, { "cache-control": "public, max-age=3600" });
+  if (u.pathname === "/llms.txt") return new Response(`# ${app.name}\n${app.tagline}\nGET /api/items returns ${items.length} items as JSON ({q, a, detail}).\nGET /.well-known/ultrastable.json is the directory manifest. Built on Ultrastable: https://ultrastable.io/directory\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
+  if (u.pathname === "/") return new Response(LIST(app, items), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
+  return new Response("Not found", { status: 404 });
+}
+
 export async function handle(request, env, f = fetch) {
   const u = new URL(request.url), host = u.hostname.toLowerCase(), sub = host.endsWith("." + bundle.domain) ? host.slice(0, -bundle.domain.length - 1) : "";
   if (!sub || sub.includes(".")) return new Response("Not found", { status: 404 });
@@ -122,6 +137,7 @@ export async function handle(request, env, f = fetch) {
   if (u.pathname === "/health") return J({ ok: true, child: sub, parent: "ultrastable", level: 1, name: app.name, archetype: app.archetype, at: new Date().toISOString() }, 200, { "cache-control": "no-store" });
   if (u.pathname === "/" + INDEXNOW_KEY + ".txt") return new Response(INDEXNOW_KEY, { headers: { "content-type": "text/plain; charset=utf-8" } });
   if (app.archetype === "live-feed" || app.archetype === "live-lookup") return handleLive(sub, app, u, f, env);
+  if (app.archetype === "curated-list") return curatedList(sub, app, u);
   if (app.archetype === "status-board") {
     const b = (bundle.boards || {})[sub] || { source: "", rows: [] };
     if (u.pathname === "/api/metrics") return J({ app: sub, kind: "board", board_age_hours: boardAge(), error_share: 0 }, 200, { "cache-control": "public, max-age=300" });
