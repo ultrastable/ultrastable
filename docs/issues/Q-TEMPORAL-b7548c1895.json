@@ -1,0 +1,12 @@
+{
+  "id": "Q-TEMPORAL-b7548c1895",
+  "title": "Q-TEMPORAL-b7548c1895: hotspot: area:workers-core",
+  "body": "**Owner:** infrastructure-manager\n**Trigger:** executor tick, driver order\n**Done check:** cmd:python3 -m foundation temporal --settled b7548c1895\n**Status:** open\n\nTemporal loop finding (hotspot) in workers-core: 41 commits in 3 days against a baseline of 3.0 a day (4.6x). Seen in 3 runs since 2026-11-27T16:37:32Z. Advocate: infrastructure-manager.\n\nFind why this keeps being edited (a flaky generator, an unstable spec, a loop that rewrites its own output) and fix the cause with a test or guard. Do not slow the work down; stop the churn.\n\nPrediction: area workers-core recent_rate returns below 3.0x baseline within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled b7548c1895` recomputes it from the repository's own history).\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation temporal --settled b7548c1895.",
+  "labels": [
+    "p2",
+    "agent-ready",
+    "temporal"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}
