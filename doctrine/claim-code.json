@@ -557,6 +557,15 @@
     "file": "site/recency.test.mjs",
     "contains": "assert.match(r.schedule, /26 hours/)"
    }
+  },
+  {
+   "id": "agents-self-resolve-1",
+   "source": "agents/AGENTS.md",
+   "quote": "An Ultrastable system shall always resolve it's own issues and merge its own PRs automatically and timely.",
+   "probe": {
+    "file": "foundation/drainwatch.py",
+    "contains": "--sla"
+   }
   }
  ],
  "baseline": [

@@ -529,6 +529,7 @@
         "HANDOFF-1",
         "AUTO-SHIP-CLEAN-1",
         "DRAIN-ALL-1",
+        "SELF-RESOLVE-1",
         "DRAIN-ZERO-1",
         "COMPLETE-1",
         "SESSION-CLOSE-1",
