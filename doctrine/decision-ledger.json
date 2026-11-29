@@ -7344,6 +7344,39 @@
    "body": "Adds spinoff --request FILE, the curated-list archetype and its worker handler. A request must carry the DEPTH-1 fields, so a fixed list with no weekly loop is not added. Evidence: test_directed_request_launches_a_curated_list_in_one_call and the curated-list worker test pass locally. Live: n/a nothing is deployed by this change until the lane merges it.",
    "probe": "grep:foundation/spinoff.py::DIRECTED-LAUNCH-1",
    "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+  },
+  {
+   "id": "lesson-2026-11-28-a-cloud-session-branch-is-a-session-every-reaper-list-carrie",
+   "kind": "lesson",
+   "date": "2026-11-28",
+   "title": "A cloud session branch is a session: every reaper list carries the ccr- prefix",
+   "body": "Evidence, observed live: session branches named ccr-<id>-<rand> sat for days because the reaper lists only knew agent/, claude/ and worker/, so no loop ever owned them. Verified by tests: sessions.collect and prTier and the sweeper now treat ccr- like claude/. Session https://claude.ai/code/session_0156nqDroaiS542i2iu8RdAL",
+   "probe": "grep:foundation/sessions.py::ccr-"
+  },
+  {
+   "id": "lesson-2026-11-28-a-row-read-with-a-tab-separator-shifts-when-a-field-is-empty",
+   "kind": "lesson",
+   "date": "2026-11-28",
+   "title": "A row read with a tab separator shifts when a field is empty, so retriage failed on every pass",
+   "body": "scripts/retriage.sh read gh output with IFS tab, and bash collapses consecutive tabs, so a pull request with no labels moved the title into the updated field. Evidence, observed live: the fleet pass on 2026-11-28 printed date: invalid date and a syntax error at scripts/retriage.sh line 17. The rows are now joined with a vertical bar, a non-whitespace separator, so an empty field stays in place. Verified by bash -n scripts/retriage.sh and by a read of the same row with an empty label list.",
+   "probe": "grep:scripts/retriage.sh::IFS='|' read -r draft",
+   "session": "session_0156nqDroaiS542i2iu8RdAL"
+  },
+  {
+   "id": "lesson-2026-11-28-an-open-github-issue-needs-a-reader-that-can-close-it-and-a-",
+   "kind": "lesson",
+   "date": "2026-11-28",
+   "title": "An open GitHub issue needs a reader that can close it, and a record state that is not terminal",
+   "body": "Audit of issues open for days found causes with evidence: the issue loop skipped any issue labelled queue, and the work-record reaper added that label, so reaped records had no reader; the reaper re-dispatched records whose done check already passed; resume was terminal; fleet drift issues were opened and never closed; DISPOSE-1 shelved Q-ISSUE wrappers without closing the GitHub issue. Fixed in issueloop, worklog, fleet and dispose. Verified: tests/foundation test_issueloop, test_worklog, test_fleet and test_dispose pass, and the closing probe greps the live module.",
+   "probe": "grep:foundation/issueloop.py::MARK.search"
+  },
+  {
+   "id": "lesson-2026-11-28-self-resolve-1-open-items-are-measured-on-github-against-a-b",
+   "kind": "lesson",
+   "date": "2026-11-28",
+   "title": "SELF-RESOLVE-1: open items are measured on GitHub against a bound",
+   "body": "Session session_0156nqDroaiS542i2iu8RdAL found issues days old because drainwatch only counted open items. Evidence: drainwatch --sla now classifies each open issue and PR against its bound, remediate files an OL-SLA item with owner, trigger and probe, and tests/foundation/test_drainwatch.py passes.",
+   "probe": "file:doctrine/self-resolve.json"
   }
  ]
 }

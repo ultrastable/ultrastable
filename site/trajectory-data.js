@@ -45,7 +45,7 @@ export default {
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47158,
+   "recent7": 47218,
    "series": [
     0,
     0,
@@ -76,16 +76,16 @@ export default {
     0,
     0,
     0,
-    47158
+    47218
    ],
    "share_recent": 0.11,
    "share_trend": 0.11,
-   "total": 47158
+   "total": 47218
   },
   {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 46424,
+   "recent7": 46699,
    "series": [
     0,
     0,
@@ -116,16 +116,16 @@ export default {
     0,
     0,
     0,
-    46424
+    46699
    ],
-   "share_recent": 0.108,
-   "share_trend": 0.108,
-   "total": 46424
+   "share_recent": 0.109,
+   "share_trend": 0.109,
+   "total": 46699
   },
   {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 31706,
+   "recent7": 31719,
    "series": [
     0,
     0,
@@ -156,16 +156,16 @@ export default {
     0,
     0,
     0,
-    31706
+    31719
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "total": 31706
+   "total": 31719
   },
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 30754,
+   "recent7": 30724,
    "series": [
     0,
     0,
@@ -196,16 +196,16 @@ export default {
     0,
     0,
     0,
-    30754
+    30724
    ],
    "share_recent": 0.072,
    "share_trend": 0.072,
-   "total": 30754
+   "total": 30724
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 28703,
+   "recent7": 28832,
    "series": [
     0,
     0,
@@ -236,16 +236,16 @@ export default {
     0,
     0,
     0,
-    28703
+    28832
    ],
    "share_recent": 0.067,
    "share_trend": 0.067,
-   "total": 28703
+   "total": 28832
   },
   {
    "area": "doctrine/schemas",
    "quiet_days": 0,
-   "recent7": 18186,
+   "recent7": 18271,
    "series": [
     0,
     0,
@@ -276,11 +276,11 @@ export default {
     0,
     0,
     0,
-    18186
+    18271
    ],
-   "share_recent": 0.042,
-   "share_trend": 0.042,
-   "total": 18186
+   "share_recent": 0.043,
+   "share_trend": 0.043,
+   "total": 18271
   },
   {
    "area": "instances",
@@ -323,14 +323,14 @@ export default {
    "total": 17619
   }
  ],
- "at": "2026-11-29T20:38:29Z",
+ "at": "2026-11-29T20:48:23Z",
  "days": 30,
  "findings": [
   {
-   "evidence": "share 0% then 27%",
+   "evidence": "share 0% then 26%",
    "id": "workers",
    "kind": "drift",
-   "why": "workers's share of attention moved 27 points between the first and second half of the window"
+   "why": "workers's share of attention moved 26 points between the first and second half of the window"
   },
   {
    "evidence": "quiet_days 14",
@@ -447,7 +447,7 @@ export default {
   {
    "loop": "deploys",
    "quiet_days": 0,
-   "rows": 1762,
+   "rows": 1774,
    "series": [
     0,
     0,
@@ -478,7 +478,7 @@ export default {
     268,
     315,
     42,
-    11
+    23
    ]
   },
   {
@@ -521,7 +521,7 @@ export default {
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 979,
+   "rows": 980,
    "series": [
     0,
     0,
@@ -552,7 +552,7 @@ export default {
     189,
     206,
     149,
-    95
+    96
    ]
   },
   {
