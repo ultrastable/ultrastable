@@ -1608,7 +1608,7 @@ export default {
   {
    "claim": "- **Load from the repository, never from tool memory.** Project memory, tool memory and chat are not storage (Rowan, 2026-11-12): they may",
    "detail": "",
-   "how": "file:seed/SYSTEM.md + file:docs/doctrine/GUIDING-DIRECTIVE.md + file:doctrine/kernel-8.2.1.md + file:docs/PROJECT-MEMORY.md + file:agents/PROJECT-INSTRUCTIONS.md + file:docs/BOOTSTRAP-NO-MEMORY.md",
+   "how": "file:AGENTS.md + file:seed/SYSTEM.md + file:docs/doctrine/GUIDING-DIRECTIVE.md + file:doctrine/kernel-8.2.1.md + file:docs/PROJECT-MEMORY.md + file:docs/BOOTSTRAP-NO-MEMORY.md",
    "id": "cited-32424bab79",
    "kind": "claim",
    "pass": true,
@@ -1709,6 +1709,15 @@ export default {
    "detail": "",
    "how": "file:ops/checks-session.jsonl + file:foundation/drainwatch.py + file:foundation/checksrun.py",
    "id": "cited-8dd9873b6c",
+   "kind": "claim",
+   "pass": true,
+   "surface": "agents/AGENTS.md"
+  },
+  {
+   "claim": "- **Resolve own issues, merge own PRs in time (SELF-RESOLVE-1, Rowan 2026-11-28).** \"An Ultrastable system shall always resolve it's own",
+   "detail": "",
+   "how": "file:doctrine/self-resolve.json + file:tests/foundation/test_drainwatch.py",
+   "id": "cited-25afdd5722",
    "kind": "claim",
    "pass": true,
    "surface": "agents/AGENTS.md"
@@ -2040,7 +2049,7 @@ export default {
   {
    "claim": "- **Everything bootstraps itself from a cold start and works together from birth (COLDSTART-1, Rowan 2026-11-25).** \"All surfaces, all",
    "detail": "",
-   "how": "file:doctrine/coldstart.json + file:seed/worker/src/visibility.js + file:docs/doctrine/SYSTEM.md + file:CLAUDE.md + file:doctrine/schemas/coldstart.schema.json + file:foundation/coldstart.py",
+   "how": "file:doctrine/coldstart.json + file:seed/worker/src/visibility.js + file:docs/doctrine/SYSTEM.md + file:AGENTS.md + file:doctrine/schemas/coldstart.schema.json + file:foundation/coldstart.py",
    "id": "cited-badeab1b44",
    "kind": "claim",
    "pass": true,
@@ -2508,7 +2517,7 @@ export default {
   {
    "claim": "- **Load from the repository, never from tool memory.** Project memory, tool memory and chat are not storage (Rowan, 2026-11-12): they may",
    "detail": "",
-   "how": "file:seed/SYSTEM.md + file:docs/doctrine/GUIDING-DIRECTIVE.md + file:doctrine/kernel-8.2.1.md + file:docs/PROJECT-MEMORY.md + file:agents/PROJECT-INSTRUCTIONS.md + file:docs/BOOTSTRAP-NO-MEMORY.md",
+   "how": "file:AGENTS.md + file:seed/SYSTEM.md + file:docs/doctrine/GUIDING-DIRECTIVE.md + file:doctrine/kernel-8.2.1.md + file:docs/PROJECT-MEMORY.md + file:docs/BOOTSTRAP-NO-MEMORY.md",
    "id": "mirror-1586e98ac2",
    "kind": "claim",
    "pass": true,
@@ -2600,6 +2609,15 @@ export default {
    "detail": "",
    "how": "file:ops/checks-session.jsonl + file:foundation/drainwatch.py + file:foundation/checksrun.py",
    "id": "mirror-222143350a",
+   "kind": "claim",
+   "pass": true,
+   "surface": "seed/agents/AGENTS.md"
+  },
+  {
+   "claim": "- **Resolve own issues, merge own PRs in time (SELF-RESOLVE-1, Rowan 2026-11-28).** \"An Ultrastable system shall always resolve it's own",
+   "detail": "",
+   "how": "file:doctrine/self-resolve.json + file:tests/foundation/test_drainwatch.py",
+   "id": "mirror-8ee9adbf44",
    "kind": "claim",
    "pass": true,
    "surface": "seed/agents/AGENTS.md"
@@ -2931,7 +2949,7 @@ export default {
   {
    "claim": "- **Everything bootstraps itself from a cold start and works together from birth (COLDSTART-1, Rowan 2026-11-25).** \"All surfaces, all",
    "detail": "",
-   "how": "file:doctrine/coldstart.json + file:seed/worker/src/visibility.js + file:docs/doctrine/SYSTEM.md + file:CLAUDE.md + file:doctrine/schemas/coldstart.schema.json + file:foundation/coldstart.py",
+   "how": "file:doctrine/coldstart.json + file:seed/worker/src/visibility.js + file:docs/doctrine/SYSTEM.md + file:AGENTS.md + file:doctrine/schemas/coldstart.schema.json + file:foundation/coldstart.py",
    "id": "mirror-23cc6eb0f0",
    "kind": "claim",
    "pass": true,
@@ -3667,7 +3685,7 @@ export default {
    "surface": "seed/tests/fixtures/IDEA.example.md"
   },
   {
-   "claim": "seed-tests: 188 Python and 1141 Worker tests",
+   "claim": "seed-tests: 188 Python and 1142 Worker tests",
    "detail": "",
    "how": "generated from code: {\"js\": {\"js_tests\": [\"seed/worker/test\"]}, \"py\": {\"py_tests\": [\"seed/tests\"]}}",
    "id": "seed-tests",
@@ -3676,7 +3694,7 @@ export default {
    "surface": "README.md"
   },
   {
-   "claim": "seed-worker-tests: 1141 Worker tests",
+   "claim": "seed-worker-tests: 1142 Worker tests",
    "detail": "",
    "how": "generated from code: {\"js\": {\"js_tests\": [\"seed/worker/test\"]}}",
    "id": "seed-worker-tests",
@@ -3935,7 +3953,7 @@ export default {
  ],
  "summary": {
   "drift": 0,
-  "pass": 434,
-  "total": 434
+  "pass": 436,
+  "total": 436
  }
 };
