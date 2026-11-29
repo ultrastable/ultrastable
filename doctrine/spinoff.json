@@ -80,6 +80,14 @@
    "audience": 4,
    "cost_per_use": 2,
    "what": "SPINOFF-GOOD-1: one lookup against a public source for a public domain, a country code or a place name, answered live and stored nowhere"
+  },
+  "curated-list": {
+   "implemented": true,
+   "input": "none",
+   "collects": [],
+   "audience": 4,
+   "cost_per_use": 1,
+   "what": "DIRECTED-LAUNCH-1: a read-only list of curated items (a question and a short answer with an explanation) supplied in one request and served from the bundle; no database, no input, no personal data"
   }
  },
  "score": {

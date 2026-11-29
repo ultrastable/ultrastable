@@ -108,6 +108,24 @@
    "showcase": true,
    "slug": "portfolio-board",
    "tagline": "The apps Ultrastable launched on its own, what they cost and how many it retired."
+  },
+  "curated-fixture": {
+   "slug": "curated-fixture",
+   "name": "Curated Fixture",
+   "tagline": "Two items for the test.",
+   "archetype": "curated-list",
+   "showcase": true,
+   "items": [
+    {
+     "q": "Is <b>x</b> safe?",
+     "a": "Escaped.",
+     "detail": "Detail text."
+    },
+    {
+     "q": "Second?",
+     "a": "Yes."
+    }
+   ]
   }
  },
  "boards": {
