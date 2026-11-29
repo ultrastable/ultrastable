@@ -1,9 +1,114 @@
 {
 "schema": "research-prs/1",
 "source": "GitHub REST pulls?state=closed, last 500 closed pull requests",
-"fetched_at": "2026-11-28T04:19:29Z",
+"fetched_at": "2026-11-29T20:28:28Z",
 "note": "author: session = a code agent session under the owner's account (outside input); system-actions / system-app = opened by the system's own workflows or GitHub App",
 "prs": [
+{
+"repo": "ultrastable/ultrastable",
+"number": 2919,
+"created_at": "2026-11-29T20:18:07Z",
+"merged_at": "2026-11-29T20:28:14Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2912,
+"created_at": "2026-11-29T14:37:23Z",
+"merged_at": null,
+"author": "system-actions"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2899,
+"created_at": "2026-11-28T14:48:31Z",
+"merged_at": "2026-11-28T14:51:20Z",
+"author": "system-app"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2898,
+"created_at": "2026-11-28T14:35:37Z",
+"merged_at": null,
+"author": "system-actions"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2890,
+"created_at": "2026-11-28T07:18:25Z",
+"merged_at": "2026-11-28T07:26:37Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2879,
+"created_at": "2026-11-28T06:23:37Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2878,
+"created_at": "2026-11-28T06:21:35Z",
+"merged_at": "2026-11-28T06:31:40Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2877,
+"created_at": "2026-11-28T06:14:33Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2876,
+"created_at": "2026-11-28T06:11:59Z",
+"merged_at": "2026-11-28T06:34:20Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2875,
+"created_at": "2026-11-28T06:11:23Z",
+"merged_at": "2026-11-28T06:32:45Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2871,
+"created_at": "2026-11-28T06:06:11Z",
+"merged_at": "2026-11-28T07:07:02Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2870,
+"created_at": "2026-11-28T06:03:43Z",
+"merged_at": "2026-11-28T06:33:05Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2869,
+"created_at": "2026-11-28T06:02:51Z",
+"merged_at": "2026-11-28T06:35:19Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2849,
+"created_at": "2026-11-27T23:24:04Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2848,
+"created_at": "2026-11-27T21:35:45Z",
+"merged_at": "2026-11-28T06:19:12Z",
+"author": "session"
+},
 {
 "repo": "ultrastable/ultrastable",
 "number": 2844,
@@ -3396,111 +3501,6 @@
 "repo": "ultrastable/ultrastable",
 "number": 804,
 "created_at": "2026-11-20T18:33:23Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 803,
-"created_at": "2026-11-20T18:29:54Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 802,
-"created_at": "2026-11-20T18:29:41Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 801,
-"created_at": "2026-11-20T18:29:34Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 800,
-"created_at": "2026-11-20T18:29:29Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 799,
-"created_at": "2026-11-20T18:26:26Z",
-"merged_at": "2026-11-20T18:41:16Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 798,
-"created_at": "2026-11-20T18:25:58Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 797,
-"created_at": "2026-11-20T18:25:47Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 796,
-"created_at": "2026-11-20T18:25:24Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 795,
-"created_at": "2026-11-20T18:24:01Z",
-"merged_at": "2026-11-20T18:34:23Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 794,
-"created_at": "2026-11-20T18:24:00Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 793,
-"created_at": "2026-11-20T18:22:36Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 792,
-"created_at": "2026-11-20T18:22:13Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 791,
-"created_at": "2026-11-20T18:21:53Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 790,
-"created_at": "2026-11-20T18:20:48Z",
-"merged_at": null,
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 789,
-"created_at": "2026-11-20T18:20:32Z",
 "merged_at": null,
 "author": "system-app"
 }

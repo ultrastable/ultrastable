@@ -7326,6 +7326,15 @@
    "title": "A watch whose failure is returned and dropped is not a watch",
    "body": "The tick's GH-ONLY-WATCH-1 reading returned unmeasured lines for loops it could not read or dispatch, and the tick discarded them, so base-rates and open-questions loops were never dispatched through gaps of 8 to 12 hours (the only dispatches in either repository were by hand) and GitHub's cron ran them about twice a day instead of four times. Rule: every reading's inability to act is filed as an item with a probe (ghOnlyFailures into declaredItems), the same as a failed pulse.",
    "probe": "grep:seed/worker/src/declared.js::ghOnlyFailures"
+  },
+  {
+   "id": "lesson-2026-11-29-promoting-a-tenant-from-planned-to-own-repo-trips-seven-gate",
+   "kind": "lesson",
+   "date": "2026-11-29",
+   "title": "Promoting a tenant from planned to own-repo trips seven gates; tenant-flow now also reads deploy lag",
+   "body": "Marking open-questions and base-rates own-repo surfaced, one CI round each: admission rows (admit --apply), fleet-map live, knowledge-graph row, live-claims hosts, resilience restart routes, a correct clock interval (admit wrote hourly for a weekly beat) and complete showcase rows (admit wrote skeletons that crashed /showcase/<id>), plus showcase copy held to WORDS-MATCH-CODE-1. The next promotion should run admit --apply, then python3 -m foundation checksrun before pushing. tenant-flow (FLOW-AUDIT-1) now also files a finding when a live site serves fewer entries than its main holds.",
+   "probe": "grep:foundation/tenant_flow.py::def lag",
+   "session": "session_0156nqDsJkfAA7ULcYgh9DNh"
   }
  ]
 }
