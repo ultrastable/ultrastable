@@ -704,6 +704,27 @@
    "arm": "shipped",
    "kind": "event",
    "tag": "EVENT"
+  },
+  {
+   "id": "paper:second-loop-2026:1of5:2026-11-29",
+   "date": "2026-11-29",
+   "text": "Common belief: Monitoring plus fixes is enough to run unattended.\nOur records: 1 of 5 tests met.\nMeasured: share of declared essential variables that have limits = 1.0 (n = 19).\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/second-loop-2026",
+   "texts": {
+    "bluesky": "Common belief: Monitoring plus fixes is enough to run unattended.\nOur records: 1 of 5 tests met.\nMeasured: share of declared essential variables that have limits = 1.0 (n = 19).\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/second-loop-2026",
+    "mastodon": "Common belief: An AI system that runs itself only needs good monitoring; when something breaks, a probe catches it and a fix follows.\n\nWhat this system's own records show: 1 of 5 tests met; every miss is an open work item. Measured: share of declared essential variables that…\n\nUltrastable runs on Ultrastable: it writes, measures and republishes these papers from its own records. Practical Solutions is one system it runs. https://ultrastable.org\n\nhttps://ultrastable.io/research/second-loop-2026",
+    "linkedin": "Who is the second loop? Measuring how often a person has to step in to keep an AI system ultrastable\n\nA common belief: An AI system that runs itself only needs good monitoring; when something breaks, a probe catches it and a fix follows.\n\nMonitoring fixes instances. Staying viable for a year also needs a loop that changes the rules, thresholds and work specs when the same trouble keeps coming back, and that loop has to be judged on whether its changes work.\n\nWhat the system's own records show (window of 9.08 days, 386 merged changes):\n• Owner-driven thread sessions that changed the repository in the last 7 days: 69 (n = None) against a target of <= 0 (not met yet).\n• Share of declared essential variables that have limits: 1.0 (n = 19) against a target of >= 1.0 (met).\n\n1 of 5 tests met; every miss is an open work item. The paper regenerates itself from the records after every change, limits included.\n\nWhy this is on my feed: Ultrastable runs on Ultrastable. Its fixes, deploys and these white papers are produced and checked by the system itself, from its own records. Practical Solutions is one example of a system it runs: a free, evidence-based catalogue of fixes for global problems that keeps its own evidence current. The subject is the example; the point is what a self-running system can do for your own work. https://ultrastable.org\n\nFull paper, method and limits: https://ultrastable.io/research/second-loop-2026"
+   },
+   "channels": [
+    "bluesky",
+    "mastodon",
+    "linkedin"
+   ],
+   "kind": "paper",
+   "arm": "paper",
+   "paper": "second-loop-2026",
+   "state": "1of5",
+   "source": "site/research-data.js",
+   "url": "https://ultrastable.io/research/second-loop-2026"
   }
  ]
 }
