@@ -4,6 +4,17 @@
  "version": "1.0.0",
  "item_prefix": "OL-SLA",
  "owner": "operations",
- "labels": ["p1", "agent-ready"],
- "workstream": "Open loops"
+ "labels": [
+  "p1",
+  "agent-ready"
+ ],
+ "workstream": "Open loops",
+ "restated": [
+  {
+   "by": "Rowan",
+   "date": "2026-11-28",
+   "text": "An Ultrastable system shall always audit and remediate its own failure modes and their root causes automatically.",
+   "consumer": "a failing step of the fleet pass is a failure mode filed as Q-AUDIT-<id> by FAILURE-RESOLVE-1 and closed by its probe; probe: python3 -m foundation failure_audit --check"
+  }
+ ]
 }
