@@ -7335,6 +7335,15 @@
    "body": "Marking open-questions and base-rates own-repo surfaced, one CI round each: admission rows (admit --apply), fleet-map live, knowledge-graph row, live-claims hosts, resilience restart routes, a correct clock interval (admit wrote hourly for a weekly beat) and complete showcase rows (admit wrote skeletons that crashed /showcase/<id>), plus showcase copy held to WORDS-MATCH-CODE-1. The next promotion should run admit --apply, then python3 -m foundation checksrun before pushing. tenant-flow (FLOW-AUDIT-1) now also files a finding when a live site serves fewer entries than its main holds.",
    "probe": "grep:foundation/tenant_flow.py::def lag",
    "session": "session_0156nqDsJkfAA7ULcYgh9DNh"
+  },
+  {
+   "id": "lesson-2026-11-29-directed-launch-1-a-request-file-adds-an-app-on-the-wildcard",
+   "kind": "lesson",
+   "date": "2026-11-29",
+   "title": "DIRECTED-LAUNCH-1: a request file adds an app on the wildcard subdomain",
+   "body": "Adds spinoff --request FILE, the curated-list archetype and its worker handler. A request must carry the DEPTH-1 fields, so a fixed list with no weekly loop is not added. Evidence: test_directed_request_launches_a_curated_list_in_one_call and the curated-list worker test pass locally. Live: n/a nothing is deployed by this change until the lane merges it.",
+   "probe": "grep:foundation/spinoff.py::DIRECTED-LAUNCH-1",
+   "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
   }
  ]
 }
