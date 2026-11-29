@@ -38,7 +38,7 @@ To apply this to your own system, one step per problem:
 1. A target with no actuator. Put in place: each target has a metric, a number and the knobs the system may turn. Check it with one number, share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn, and set a limit for it (>= 0.5 is the limit we use).
 2. Control without reading the result. Put in place: every step gets a verdict. Check it with one number, share of second-order steps that brought the variable back inside its limits and were kept, and set a limit for it (>= 0.25 is the limit we use).
 
-In our own system, 0 of 2 of these checks pass today. Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn reads 0.429 (n = 7; source: seed/autonomy/goals.json). Share of second-order steps that brought the variable back inside its limits and were kept reads 0.006 (n = 165; source: ops/ultrastability.jsonl verdicts). Where a check fails, a work item carries the fix, and it closes only when the same check passes.
+In our own system, 0 of 2 of these checks pass today. Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn reads 0.429 (n = 7; source: seed/autonomy/goals.json). Share of second-order steps that brought the variable back inside its limits and were kept reads 0.006 (n = 168; source: ops/ultrastability.jsonl verdicts). Where a check fails, a work item carries the fix, and it closes only when the same check passes.
 
 ## 4. Trade-offs and limits
 
