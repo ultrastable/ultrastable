@@ -10,6 +10,8 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-11-29
 
+- 2026-11-29: DIRECTED-LAUNCH-1: one request launches an app at <slug>.ultrastable.app (#2920)
+- 2026-11-29: feat(audit): tenant-flow files a finding when a live site lags its main (#2919)
 - 2026-11-28: ZERO-MINUTES-1: worker merged #2899
 - 2026-11-28: static-content: record page changes (STATIC-CONTENT-1) [skip ci] (#2899)
 - 2026-11-28: fix(tick): file an item when the GitHub-only loop watch cannot read or dispatch a loop (#2890)
