@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T17:57:13Z",
+ "at": "2026-11-29T20:26:57Z",
  "days": 730,
  "drills": {
   "actions-billing": {
@@ -145,7 +145,7 @@
  "release_horizon_p10": 730,
  "runs": 200,
  "self_commits": {
-  "all": 18,
+  "all": 17,
   "latest": [
    {
     "lines": 0,
@@ -173,11 +173,11 @@
     "title": "Raise hard error in GH helper on bad status to prevent silent failures and stuck loops (#Q-RECUR-5f8"
    }
   ],
-  "substantive": 11,
+  "substantive": 10,
   "window_days": 14
  },
- "self_rate_per_day": 0.786,
- "self_releases_year_p50": 188.8,
+ "self_rate_per_day": 0.714,
+ "self_releases_year_p50": 171.5,
  "sensitivity": {
   "base": {
    "p10": 653,

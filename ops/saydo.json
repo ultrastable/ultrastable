@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T17:59:44Z",
+ "at": "2026-11-29T20:28:42Z",
  "gaps": 6,
  "match_share": 0.989,
  "sources": {
@@ -153,17 +153,6 @@
     "id": "d4bb368da0cf",
     "ok": true,
     "said": "add flows-external.json to declare loops for the resume and job-search system (#Q-FLOW-RESUME-JOBS) (#527)"
-   },
-   {
-    "did": [
-     "doctrine/decision-ledger.json",
-     "foundation/doers/__init__.py",
-     "foundation/doers/q_tick.py",
-     "tests/test_q_tick_doer.py"
-    ],
-    "id": "5e5b31e4740d",
-    "ok": true,
-    "said": "Add a self-contained Q-TICK doer module that closes Q-TICK items from their own tick records, registered shape for confi"
    }
   ],
   "claims": [
@@ -1118,7 +1107,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 215.9 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 218.4 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1178,7 +1167,7 @@
     "ok": true
    },
    {
-    "detail": "0.786 substantive server-originated changes a day (target 1)",
+    "detail": "0.714 substantive server-originated changes a day (target 1)",
     "id": "ships-daily",
     "ok": false
    }
@@ -1187,7 +1176,7 @@
  "summary": {
   "changes": {
    "gaps": 1,
-   "total": 18
+   "total": 17
   },
   "claims": {
    "gaps": 0,
@@ -1206,5 +1195,5 @@
    "total": 2
   }
  },
- "total": 562
+ "total": 561
 }
