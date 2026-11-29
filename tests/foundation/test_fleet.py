@@ -54,6 +54,25 @@ class Fleet(unittest.TestCase):
         self.assertEqual([(x["repo"], x["problem"]) for x in d], [("spec", "differs")])
         self.assertIn("spec", [i["repo"] for i in fleet.dependent_issues(CFG, d)])
 
+    def test_cleared_drift_issue_is_closed_and_live_one_stays(self):
+        calls = []
+        stale = {"number": 5, "title": "fleet drift: license-text differs in LICENSE"}
+        live = {"number": 6, "title": "fleet drift: license-text differs in OTHER"}
+        other = {"number": 7, "title": "something else"}
+        def api(method, path, body=None):
+            calls.append((method, path))
+            if method == "GET":
+                return 200, [stale, live, other]
+            return 200, {}
+        drifts = [{"copy": "license-text", "repo": "spec", "file": "OTHER", "problem": "differs"}]
+        got = fleet.close_cleared({"org": "ultrastable", "repos": ["spec"]}, api, drifts, ["spec"])
+        self.assertEqual([g["number"] for g in got], [5])
+        self.assertIn(("PATCH", "/repos/ultrastable/spec/issues/5"), calls)
+        self.assertNotIn(("PATCH", "/repos/ultrastable/spec/issues/6"), calls)
+
+    def test_unreadable_issue_list_closes_nothing(self):
+        self.assertEqual(fleet.close_cleared({"org": "o", "repos": ["r"]}, lambda m, p, b=None: (500, {}), [], ["r"]), [])
+
     def test_surface_falls_through_to_the_one_that_can_write(self):
         s = fleet.probe_surfaces({"org": "ultrastable", "repos": ["workers"]}, {"github-token": fake(push=False), "lane-pat": fake(push=True)})
         self.assertEqual(s["workers"]["surface"], "lane-pat")

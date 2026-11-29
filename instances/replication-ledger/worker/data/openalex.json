@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-11-27T15:35:25.415Z",
+ "generated_at": "2026-11-29T14:33:29.433Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6641,
+   "cited_by_count": 6657,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -169,7 +169,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2226,
+   "cited_by_count": 2229,
    "works": [
     {
      "id": "https://openalex.org/W7222897309",
@@ -325,7 +325,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1232,
+   "cited_by_count": 1236,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -488,7 +488,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4052,
+   "cited_by_count": 4062,
    "works": [
     {
      "id": "https://openalex.org/W7233553129",
@@ -639,7 +639,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 41688,
+   "cited_by_count": 41934,
    "works": [
     {
      "id": "https://openalex.org/W7239360975",
@@ -798,7 +798,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22588,
+   "cited_by_count": 22662,
    "works": [
     {
      "id": "https://openalex.org/W7237332307",
@@ -890,7 +890,7 @@
       "Tyson Timmer"
      ],
      "venue": "eScholarship (California Digital Library)",
-     "abstract": "Sustainability disclosures are more common than ever. Yet whether they are actually useful remains an open question. This dissertation examines that question across three studies spanning different audiences, methods, and sustainability domains.The first study systematically reviews how business journal articles engage with third-party sustainability measures in sustainability-financial performance linking research. The review identifies two sources of uncertainty that limit confidence in these measures: the quality of underlying data and how data is aggregated. Methodological rigor is bimodal; researchers either scrutinize multiple dimensions of measurement quality or none at all, and choices about data quality and aggregation are shown to be related to reported financial performance relationships. The study offers practical recommendations for improving rigor and transparency in corporate sustainability research. The second study examines how job applicants price corporate sustainability signals as part of their compensation using a choice-based conjoint experiment (N = 249) analyzed via Hierarchical Bayes. Drawing on Herzberg's hygiene-motivator distinction, the study finds two distinct asymmetries. Within domains, penalties for withdrawal exceed rewards for proactive investment. Across domains, climate commitments tied to managerial incentives generate a reliable compensation discount while equivalently structured diversity commitments do not. These patterns are consistent with diversity functioning as hygiene factor and climate functioning as prestige motivators. The third study employs a randomized between-subjects survey experiment with 516 retail investors to examine whether financial or impact framing of corporate sustainability strategies shifts investor sustainability judgments. Despite perceiving financial framing, retail investors showed no meaningful differences in perceived importance ratings or investor materiality assessments across framing conditions. Political ideology emerged as the dominant predictor of sustainability importance judgments and the strongest covariate predictor of investor materiality assessments, replicating across three independent samples. The findings challenge the assumption embedded in global disclosure frameworks that strategic framing shapes how retail investors receive sustainability information. Across three audiences and three methods, the dissertation finds that sustainability information does not operate uniformly. Its usefulness depends on who receives it, how it is disaggregated, and what psychological register it activates. These findings carry direct implications for how sustainability measures are constructed, disclosed, and regulated."
+     "abstract": "Sustainability disclosures are more common than ever. Yet whether they are actually useful remains an open question. This dissertation examines that question across three studies spanning different audiences, methods, and sustainability domains. The first study systematically reviews how business journal articles engage with third-party sustainability measures in sustainability-financial performance linking research. The review identifies two sources of uncertainty that limit confidence in these measures: the quality of underlying data and how data is aggregated. Methodological rigor is bimodal; researchers either scrutinize multiple dimensions of measurement quality or none at all, and choices about data quality and aggregation are shown to be related to reported financial performance relationships. The study offers practical recommendations for improving rigor and transparency in corporate sustainability research. The second study examines how job applicants price corporate sustainability signals as part of their compensation using a choice-based conjoint experiment (N = 249) analyzed via Hierarchical Bayes. Drawing on Herzberg's hygiene-motivator distinction, the study finds two distinct asymmetries. Within domains, penalties for withdrawal exceed rewards for proactive investment. Across domains, climate commitments tied to managerial incentives generate a reliable compensation discount while equivalently structured diversity commitments do not. These patterns are consistent with diversity functioning as hygiene factor and climate functioning as prestige motivators. The third study employs a randomized between-subjects survey experiment with 516 retail investors to examine whether financial or impact framing of corporate sustainability strategies shifts investor sustainability judgments. Despite perceiving financial framing, retail investors showed no meaningful differences in perceived importance ratings or investor materiality assessments across framing conditions. Political ideology emerged as the dominant predictor of sustainability importance judgments and the strongest covariate predictor of investor materiality assessments, replicating across three independent samples. The findings challenge the assumption embedded in global disclosure frameworks that strategic framing shapes how retail investors receive sustainability information. Across three audiences and three methods, the dissertation finds that sustainability information does not operate uniformly. Its usefulness depends on who receives it, how it is disaggregated, and what psychological register it activates. These findings carry direct implications for how sustainability measures are constructed, disclosed, and regulated."
     },
     {
      "id": "https://openalex.org/W7128495320",
@@ -965,7 +965,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4060,
+   "cited_by_count": 4087,
    "works": [
     {
      "id": "https://openalex.org/W7237225438",
@@ -1133,7 +1133,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1579,
+   "cited_by_count": 1583,
    "works": [
     {
      "id": "https://openalex.org/W7203635371",
@@ -1179,7 +1179,7 @@
       "Johanna Lieb"
      ],
      "venue": "KOPS (University of Konstanz)",
-     "abstract": "Social-emotional skills-encompassing the ways individuals manage relationships, regulate emotions, and direct their own behavior-predict outcomes across education, employment, mental health, and civic engagement, making their early development a matter of both individual and societal concern.Although theoretical frameworks including bioecological theory, attachment theory, and social learning theory suggest that ECEC is an important context for fostering these skills, empirical findings have been inconsistent.This may partly reflect limited attention to children's individual characteristics as moderators of ECEC effects, an over-reliance on questionnaire-based measures of behavioral tendencies rather than direct assessments of capacities, and a disproportionate focus on the United States.Three empirical studies conducted in Germany and German-speaking Switzerland addressed these gaps.Study 1 examined whether interaction quality in German ECEC predicted changes in children's learning and social behavior, and whether emotion regulation moderated this association.Using CLASS Toddler in a sample of 65 children from nine ECEC groups, higher engaged support for learning predicted improvements in positive learning behavior-particularly for children with lower emotion regulation, who showed greater sensitivity to both low-and high-quality settings.This pattern is consistent with the Differential Susceptibility Hypothesis, though the data do not rule out the simpler Dual-Risk Model, and replication in larger samples is needed to distinguish between them.Study 2 responded to calls for direct assessments of social-emotional skills by developing and validating the Behavioral Assessment of Social-Emotional Skills (BASES) in a sample of 141 four-to eight-year-olds in Switzerland.Rather than relying on questionnaires, BASES directly observes children's capacities across five domains: social engagement, collaboration, task performance, emotional regulation, and open-mindedness (creativity).Children solve standardized tasks in small peer groups, and trained raters evaluate their performance against detailed behavioral markers.BASES demonstrated good to excellent objectivity across most constructs, strong reliability, good factorial validity, and-crucially-stronger associations with children's age than a parallel teacher-reported questionnaire, suggesting greater sensitivity to developmental change.Study 3 applied BASES in a large representative sample of 1,246 Swiss kindergarten children to examine whether type, weekly hours, duration, and interaction quality in ECEC before kindergarten predicted later social-emotional skills.More weekly hours and longer duration in daycare centers were associated with better collaboration and social engagement, and children with the longest daycare durations also scored highest in emotional regulation and task performance.Playgroup attendance showed fewer associations, likely reflecting its more limited scope.Interaction quality, observed with CLASS Toddler in a subsample of 53 children, was not significantly associated with any outcome.Alongside ECEC effects, family background variables-household income, parental education, and family language-emerged as consistent predictors of children's social-emotional skills, highlighting the broader socioeconomic context in which ECEC operates.Taken together, the findings suggest that global measures of caregiver-child interaction quality may be insufficient to explain social-emotional development-which, like cognitive development, may require domain-specific teaching and support rather than a warm climate alone.Current tools further assess what caregivers typically do rather than what they are capable of, and more individualized, capacityoriented measures of both interaction quality and caregiver competence could help untangle contributions that group-level scores obscure.The positive associations between daycare center dosage and interpersonal skills additionally poi"
+     "abstract": "Social-emotional skills-encompassing the ways individuals manage relationships, regulate emotions, and direct their own behavior-predict outcomes across education, employment, mental health, and civic engagement, making their early development a matter of both individual and societal concern. Although theoretical frameworks including bioecological theory, attachment theory, and social learning theory suggest that ECEC is an important context for fostering these skills, empirical findings have been inconsistent. This may partly reflect limited attention to children's individual characteristics as moderators of ECEC effects, an over-reliance on questionnaire-based measures of behavioral tendencies rather than direct assessments of capacities, and a disproportionate focus on the United States. Three empirical studies conducted in Germany and German-speaking Switzerland addressed these gaps. Study 1 examined whether interaction quality in German ECEC predicted changes in children's learning and social behavior, and whether emotion regulation moderated this association. Using CLASS Toddler in a sample of 65 children from nine ECEC groups, higher engaged support for learning predicted improvements in positive learning behavior-particularly for children with lower emotion regulation, who showed greater sensitivity to both low-and high-quality settings. This pattern is consistent with the Differential Susceptibility Hypothesis, though the data do not rule out the simpler Dual-Risk Model, and replication in larger samples is needed to distinguish between them. Study 2 responded to calls for direct assessments of social-emotional skills by developing and validating the Behavioral Assessment of Social-Emotional Skills (BASES) in a sample of 141 four-to eight-year-olds in Switzerland. Rather than relying on questionnaires, BASES directly observes children's capacities across five domains: social engagement, collaboration, task performance, emotional regulation, and open-mindedness (creativity). Children solve standardized tasks in small peer groups, and trained raters evaluate their performance against detailed behavioral markers.BASES demonstrated good to excellent objectivity across most constructs, strong reliability, good factorial validity, and-crucially-stronger associations with children's age than a parallel teacher-reported questionnaire, suggesting greater sensitivity to developmental change. Study 3 applied BASES in a large representative sample of 1,246 Swiss kindergarten children to examine whether type, weekly hours, duration, and interaction quality in ECEC before kindergarten predicted later social-emotional skills. More weekly hours and longer duration in daycare centers were associated with better collaboration and social engagement, and children with the longest daycare durations also scored highest in emotional regulation and task performance. Playgroup attendance showed fewer associations, likely reflecting its more limited scope. Interaction quality, observed with CLASS Toddler in a subsample of 53 children, was not significantly associated with any outcome. Alongside ECEC effects, family background variables-household income, parental education, and family language-emerged as consistent predictors of children's social-emotional skills, highlighting the broader socioeconomic context in which ECEC operates. Taken together, the findings suggest that global measures of caregiver-child interaction quality may be insufficient to explain social-emotional development-which, like cognitive development, may require domain-specific teaching and support rather than a warm climate alone. Current tools further assess what caregivers typically do rather than what they are capable of, and more individualized, capacityoriented measures of both interaction quality and caregiver competence could help untangle contributions that group-level scores obscure. The positive associations between daycare center dosage and interpersonal skills"
     },
     {
      "id": "https://openalex.org/W4411349146",
@@ -1294,7 +1294,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6521,
+   "cited_by_count": 6545,
    "works": [
     {
      "id": "https://openalex.org/W4399934621",
@@ -1451,7 +1451,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2174,
+   "cited_by_count": 2178,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1628,7 +1628,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1692,
+   "cited_by_count": 1695,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1789,7 +1789,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2158,
+   "cited_by_count": 2166,
    "works": [
     {
      "id": "https://openalex.org/W4407280144",
@@ -1913,7 +1913,7 @@
       "Zvi Herzig"
      ],
      "venue": "Qeios",
-     "abstract": "Potential competing interests: I am an anti-smoking/tobacco harm-reduction advocate.Hackshaw and colleagues in their study titled \"Low cigarette consumption and risk of coronary heart disease and stroke: meta-analysis of 141 cohort studies in 55 study reports\", [1] plot a nonlinear dose-response curve for cigarette smoke and cardiovascular disease, associating one cigarette per day with half the risk of 20 cigarettes per day (CPD).However, this nonlinear curve is attributable to three basic oversights rather than a true effect:1.The curve represents brackets of cigarette consumption plotted by their midpoints.However, in normal distributions, prevalence is higher at values closer to the mean.Thus, within consumption brackets spanning below the mean, the distribution of smokers will be skewed upwards (towards the mean).Consequently, midpoints will understate exposure in below-mean brackets.The inverse is true for above-mean brackets: the distribution of smokers will be skewed downwards and concentrated below the bracket midpoint.Consequently, midpoints will exaggerate exposure within above-mean brackets.This will manifest in a trendline exaggerating outcomes at lower exposures and understating outcomes at higher exposures.2. Regression towards the mean: Light smoking tends to increase over the course of follow-up: Among 1-4 CPD smokers at baseline, continuing smokers mostly moved to higher consumption brackets within a decade.[2] Regression to the mean also entails that outlier smokers tend to have a history of smoking at levels that are closer to the mean than measured.While Hackshaw et al cite one study reporting a large cardiovascular disease risk for continuous <1 CPD smokers, that same study also shows an anomalous tenfold increase in lung cancer at the same dose, [3] contradicting the broad evidence for a linear relationship between smoking and lung cancer (or a quadratic curve climbing at a steeper rate with greater exposures).[4][5] Regression to the mean is less evident in relation to lung cancer because of the decades lag between smoking and resultant lung cancer.[6] 3. Compensatory inhalation: Light smokers inhale much more smoke per cigarette than do heavier smokers.The 2010 Surgeon General's Report on smoking states: [7]\"As use exceeds 10 to 15 cigarettes per day, a progressively smaller increment in serum cotinine for each increment in the number of cigarettes smoked per day is observed (Caraballo et al. 1998; O'Connor et al. 2006).This flattening of the relationship between exposure and cigarettes smoked per day was similar to flattening of Qeios, CC-BY 4."
+     "abstract": "Potential competing interests: I am an anti-smoking/tobacco harm-reduction advocate. Hackshaw and colleagues in their study titled \"Low cigarette consumption and risk of coronary heart disease and stroke: meta-analysis of 141 cohort studies in 55 study reports\", [1] plot a nonlinear dose-response curve for cigarette smoke and cardiovascular disease, associating one cigarette per day with half the risk of 20 cigarettes per day (CPD). However, this nonlinear curve is attributable to three basic oversights rather than a true effect:1. The curve represents brackets of cigarette consumption plotted by their midpoints. However, in normal distributions, prevalence is higher at values closer to the mean. Thus, within consumption brackets spanning below the mean, the distribution of smokers will be skewed upwards (towards the mean). Consequently, midpoints will understate exposure in below-mean brackets. The inverse is true for above-mean brackets: the distribution of smokers will be skewed downwards and concentrated below the bracket midpoint. Consequently, midpoints will exaggerate exposure within above-mean brackets. This will manifest in a trendline exaggerating outcomes at lower exposures and understating outcomes at higher exposures.2. Regression towards the mean: Light smoking tends to increase over the course of follow-up: Among 1-4 CPD smokers at baseline, continuing smokers mostly moved to higher consumption brackets within a decade.[2] Regression to the mean also entails that outlier smokers tend to have a history of smoking at levels that are closer to the mean than measured. While Hackshaw et al cite one study reporting a large cardiovascular disease risk for continuous <1 CPD smokers, that same study also shows an anomalous tenfold increase in lung cancer at the same dose, [3] contradicting the broad evidence for a linear relationship between smoking and lung cancer (or a quadratic curve climbing at a steeper rate with greater exposures).[4][5] Regression to the mean is less evident in relation to lung cancer because of the decades lag between smoking and resultant lung cancer.[6] 3. Compensatory inhalation: Light smokers inhale much more smoke per cigarette than do heavier smokers. The 2010 Surgeon General's Report on smoking states: [7]\"As use exceeds 10 to 15 cigarettes per day, a progressively smaller increment in serum cotinine for each increment in the number of cigarettes smoked per day is observed (Caraballo et al. 1998; O'Connor et al. 2006). This flattening of the relationship between exposure and cigarettes smoked per day was similar to flattening of Qeios, CC-BY 4."
     },
     {
      "id": "https://openalex.org/W3095869936",
@@ -1957,7 +1957,7 @@
       "Sakineh Shab‐Bidar"
      ],
      "venue": "Public Health Nutrition",
-     "abstract": "OBJECTIVE: The present review aimed to quantify the association of dietary intake and circulating concentration of major dietary antioxidants with risk of total CVD mortality. DESIGN: Systematic review and meta-analysis. SETTING: Systematic search in PubMed and Scopus, up to October 2017.ParticipantsProspective observational studies reporting risk estimates of CVD mortality across three or more categories of dietary intakes and/or circulating concentrations of vitamin C, vitamin E and β-carotene were included. A random-effects meta-analysis was conducted. RESULTS: A total of fifteen prospective cohort studies and three prospective evaluations within interventional studies (320 548 participants and 16 974 cases) were analysed. The relative risks of CVD mortality for the highest v. the lowest category of antioxidant intakes were as follows: vitamin C, 0·79 (95 % CI 0·68, 0·89; I 2=46 %, n 10); vitamin E, 0·91 (95 % CI 0·79, 1·03; I 2=51 %, n 8); β-carotene, 0·89 (95 % CI 0·73, 1·05; I 2=34 %, n 4). The relative risks for circulating concentrations were: vitamin C, 0·60 (95 % CI 0·42, 0·78; I 2=65 %, n 6); α-tocopherol, 0·82 (95 % CI 0·76, 0·88; I 2=0 %, n 5); β-carotene, 0·68 (95 % CI 0·52, 0·83; I 2=50 %, n 6). Dose-response meta-analyses demonstrated that the circulating biomarkers of antioxidants were more strongly associated with risk of CVD mortality than dietary intakes. CONCLUSIONS: The present meta-analysis demonstrates that higher vitamin C intake and higher circulating concentrations of vitamin C, vitamin E and β-carotene are associated with a lower risk of CVD mortality."
+     "abstract": "OBJECTIVE: The present review aimed to quantify the association of dietary intake and circulating concentration of major dietary antioxidants with risk of total CVD mortality. DESIGN: Systematic review and meta-analysis. SETTING: Systematic search in PubMed and Scopus, up to October 2017. ParticipantsProspective observational studies reporting risk estimates of CVD mortality across three or more categories of dietary intakes and/or circulating concentrations of vitamin C, vitamin E and β-carotene were included. A random-effects meta-analysis was conducted. RESULTS: A total of fifteen prospective cohort studies and three prospective evaluations within interventional studies (320 548 participants and 16 974 cases) were analysed. The relative risks of CVD mortality for the highest v. the lowest category of antioxidant intakes were as follows: vitamin C, 0·79 (95 % CI 0·68, 0·89; I 2=46 %, n 10); vitamin E, 0·91 (95 % CI 0·79, 1·03; I 2=51 %, n 8); β-carotene, 0·89 (95 % CI 0·73, 1·05; I 2=34 %, n 4). The relative risks for circulating concentrations were: vitamin C, 0·60 (95 % CI 0·42, 0·78; I 2=65 %, n 6); α-tocopherol, 0·82 (95 % CI 0·76, 0·88; I 2=0 %, n 5); β-carotene, 0·68 (95 % CI 0·52, 0·83; I 2=50 %, n 6). Dose-response meta-analyses demonstrated that the circulating biomarkers of antioxidants were more strongly associated with risk of CVD mortality than dietary intakes. CONCLUSIONS: The present meta-analysis demonstrates that higher vitamin C intake and higher circulating concentrations of vitamin C, vitamin E and β-carotene are associated with a lower risk of CVD mortality."
     }
    ]
   },
@@ -1965,7 +1965,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 6868,
+   "cited_by_count": 6887,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2160,7 +2160,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5604,
+   "cited_by_count": 5618,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2211,7 +2211,7 @@
       "Romasa,Saliha Salam,Muhammad Saqib Khalil,Hafsa"
      ],
      "venue": "The Research of Medical Science Review",
-     "abstract": "MSARSCoV-2 main protease is a homodimer protein that cleaves polyproteins into several non-structural proteins, thus facilitates viral replication and transcription. Viral replication can be blocked potentially when the activity of this enzyme is inhibited. This benefit makes the enzyme an important site for antiviral drug against COVID-19. There are several inhibitors of main protease (Mpro) which have been approved as antiviral drugs but their application is associated with adverse side effects. These side effects are primarily attributed to the less selectivity of the drugs for the main protease (Mpro). Therefore, the development of selective SARSCoV-2 Mpro inhibitors could be a useful technique for finding new viral drugs that are clinically safer. In this study we have shown molecular docking of 272 similar structures of carprofen with the Mpro. Carprofen is a non-steroidal medication with antiviral properties against SARSCoV-2 Mpro. The library of carprofen analogs was screened for effective inhibitors of Mpro and top 100 best scoring ligands were selected to dock with Mpro. Molecular studies showed that carprofen analogs have selective affinity for Mpro. Three such ligands with mseq 95, 94, 45 were selected which had high binding affinity as compared to control ligands (11b).The docking scores of compounds with mseq 95, 94, 45 in Mpro were –6.9380,-6.8877 and -6.6768 respectively. Further analysis of the ligand-protein interactions revealed that these compounds are involved in a number of interactions with Mpro which gives them better binding affinity with Mpro. The compounds are linked with different amino acid residues of Mpro by different types of intermolecular forces. The specific inhibitory activity of these compounds can be confirmed further by invivo and invitro methods leading to the development of safer anti-viral drugs."
+     "abstract": "MSARSCoV-2 main protease is a homodimer protein that cleaves polyproteins into several non-structural proteins, thus facilitates viral replication and transcription. Viral replication can be blocked potentially when the activity of this enzyme is inhibited. This benefit makes the enzyme an important site for antiviral drug against COVID-19. There are several inhibitors of main protease (Mpro) which have been approved as antiviral drugs but their application is associated with adverse side effects. These side effects are primarily attributed to the less selectivity of the drugs for the main protease (Mpro). Therefore, the development of selective SARSCoV-2 Mpro inhibitors could be a useful technique for finding new viral drugs that are clinically safer. In this study we have shown molecular docking of 272 similar structures of carprofen with the Mpro. Carprofen is a non-steroidal medication with antiviral properties against SARSCoV-2 Mpro. The library of carprofen analogs was screened for effective inhibitors of Mpro and top 100 best scoring ligands were selected to dock with Mpro. Molecular studies showed that carprofen analogs have selective affinity for Mpro. Three such ligands with mseq 95, 94, 45 were selected which had high binding affinity as compared to control ligands (11b). The docking scores of compounds with mseq 95, 94, 45 in Mpro were –6.9380,-6.8877 and -6.6768 respectively. Further analysis of the ligand-protein interactions revealed that these compounds are involved in a number of interactions with Mpro which gives them better binding affinity with Mpro. The compounds are linked with different amino acid residues of Mpro by different types of intermolecular forces. The specific inhibitory activity of these compounds can be confirmed further by invivo and invitro methods leading to the development of safer anti-viral drugs."
     },
     {
      "id": "https://openalex.org/W7125415163",
@@ -2333,7 +2333,7 @@
       "Wenjie Sun"
      ],
      "venue": "Oklahoma State Medical Proceedings",
-     "abstract": "Background There is no certified effective therapeutic against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) currently. Chloroquine has been shown to inhibit SARS-CoV-2 replication in vitro and used to treat pneumonia causing by COVID-19. We evaluated the efficacy and safety of co-treatment with chloroquine and antiviral agents (vs. antiviral agents alone) in patients with COVID-19 from multiple hospitals in Zhejiang, China. Methods This retrospective study included 251 patients hospitalized with confirmed COVID-19 who were grouped and analyzed based on whether they were administered the antiviral drugs: lopinavir/ritonavir, interferon alpha-2b, and arbidol alone (control group) or in combination with chloroquine (treatment group). The main primary outcome was SARS-CoV-2 RNA conversion time. Results A total of 141 patients with confirmed COVID-19 were finally included in this study. There was no significant difference in conversion time of SARS-CoV-2 RNA between the chloroquine and no chloroquine groups in the overall and subgroup analyses (ps > 0.05). There were no significant differences in temperature recovery, computed tomography (CT) absorption ratio, and blood routine dynamics between the two groups (ps > 0.05). Although more adverse events were found in the chloroquine group, no severe adverse events were observed.Conclusions Our study showed no significant acceleration in viral RNA clearance or clinical outcome improvement after the addition of chloroquine adding to the treatment of COVID-19. No serious safety events were observed in patients who received chloroquine."
+     "abstract": "Background There is no certified effective therapeutic against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) currently. Chloroquine has been shown to inhibit SARS-CoV-2 replication in vitro and used to treat pneumonia causing by COVID-19. We evaluated the efficacy and safety of co-treatment with chloroquine and antiviral agents (vs. antiviral agents alone) in patients with COVID-19 from multiple hospitals in Zhejiang, China. Methods This retrospective study included 251 patients hospitalized with confirmed COVID-19 who were grouped and analyzed based on whether they were administered the antiviral drugs: lopinavir/ritonavir, interferon alpha-2b, and arbidol alone (control group) or in combination with chloroquine (treatment group). The main primary outcome was SARS-CoV-2 RNA conversion time. Results A total of 141 patients with confirmed COVID-19 were finally included in this study. There was no significant difference in conversion time of SARS-CoV-2 RNA between the chloroquine and no chloroquine groups in the overall and subgroup analyses (ps > 0.05). There were no significant differences in temperature recovery, computed tomography (CT) absorption ratio, and blood routine dynamics between the two groups (ps > 0.05). Although more adverse events were found in the chloroquine group, no severe adverse events were observed. Conclusions Our study showed no significant acceleration in viral RNA clearance or clinical outcome improvement after the addition of chloroquine adding to the treatment of COVID-19. No serious safety events were observed in patients who received chloroquine."
     }
    ]
   },
@@ -2341,7 +2341,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11880,
+   "cited_by_count": 11929,
    "works": [
     {
      "id": "https://openalex.org/W7171489707",
@@ -2526,7 +2526,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4426,
+   "cited_by_count": 4440,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2679,7 +2679,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2316,
+   "cited_by_count": 2324,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2831,7 +2831,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2776,
+   "cited_by_count": 2785,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2922,7 +2922,7 @@
       "Tilman Graff"
      ],
      "venue": "National Bureau of Economic Research",
-     "abstract": "Slack -the underutilization of factors of production -varies systematically with economic development.Using novel and detailed measures of the utilization of labor and capital from a large representative sample of firms in rural and urban Kenya, we show that utilization is increasing in firm size, market access, and economic activity.We present a model of firm capacity choice where indivisibility in at least one input is a key driver of slack.We embed the model in spatial general equilibrium, with features characteristic of low-income settings -including many small firms and high transport costsand show that it rationalizes both the endogenous emergence of slack in steady-state and elastic aggregate supply curves.We empirically validate model predictions using reduced-form estimates of the general equilibrium effects of cash transfers from a large-scale RCT in Kenya.The parsimonious model replicates much of the experimental evidence, predicting a large real multiplier of 1.5, driven by expansion in low-utilization sectors and firms, and limited average price inflation.Counterfactual analyses indicate that multipliers are likely to be meaningfully smaller in lower slack settings, such as urban areas.We use the model to revisit the estimation of spatial spillovers in clustered RCTs and uncover non-trivial 'missing intercept' effects on income and inflation.Additionally, we innovate methodologically by pre-registering key elements of model estimation and validation.The findings suggest that input indivisibilities and slack are key features of developing country settings, and are quantitatively important for macroeconomic dynamics and policies."
+     "abstract": "Slack -the underutilization of factors of production -varies systematically with economic development. Using novel and detailed measures of the utilization of labor and capital from a large representative sample of firms in rural and urban Kenya, we show that utilization is increasing in firm size, market access, and economic activity. We present a model of firm capacity choice where indivisibility in at least one input is a key driver of slack. We embed the model in spatial general equilibrium, with features characteristic of low-income settings -including many small firms and high transport costsand show that it rationalizes both the endogenous emergence of slack in steady-state and elastic aggregate supply curves. We empirically validate model predictions using reduced-form estimates of the general equilibrium effects of cash transfers from a large-scale RCT in Kenya. The parsimonious model replicates much of the experimental evidence, predicting a large real multiplier of 1.5, driven by expansion in low-utilization sectors and firms, and limited average price inflation. Counterfactual analyses indicate that multipliers are likely to be meaningfully smaller in lower slack settings, such as urban areas. We use the model to revisit the estimation of spatial spillovers in clustered RCTs and uncover non-trivial 'missing intercept' effects on income and inflation. Additionally, we innovate methodologically by pre-registering key elements of model estimation and validation. The findings suggest that input indivisibilities and slack are key features of developing country settings, and are quantitatively important for macroeconomic dynamics and policies."
     },
     {
      "id": "https://openalex.org/W4401306485",
@@ -2996,8 +2996,25 @@
    "doi": "10.1016/0022-0728(89)80006-3",
    "openalex": "https://openalex.org/W2131132747",
    "is_retracted": false,
-   "cited_by_count": 1404,
+   "cited_by_count": 1407,
    "works": [
+    {
+     "id": "https://openalex.org/W7240081104",
+     "doi": "https://doi.org/10.18174/sesmo.19054",
+     "title": "\"Good enough\" model reproducibility: A practical guide for early career scholars in socio-environmental modelling",
+     "publication_year": 2026,
+     "authors": [
+      "Takuya Iwanaga",
+      "Jazmín Zatarain Salazar",
+      "Nianhua Liu",
+      "Zhiyi Zhu",
+      "Radmila Jovanović",
+      "Liang‐Jun Zhu",
+      "Hugo Salinas"
+     ],
+     "venue": "Socio-Environmental Systems Modeling",
+     "abstract": "The expectation of \"perfect\" research reproducibility often acts as a deterrent rather than a catalyst for Early Career Scholars (ECSs) navigating the challenges of academia. Caught between the technical overhead of idealized workflows and the institutional pressure for publication velocity, ECSs require a pragmatic strategy that balances scientific rigor with the reality of finite resources. This paper provides that middle ground through a \"good enough\" framework for socio-environmental modelling, grounded in a fitness-for-purpose logic. We conceptualize reproducibility as a spectrum of five stages of computational reproducibility maturity, ranging from exploratory private sandboxes to reusable tools. Within this continuum, we identify Stage 3 (Portable Analysis) as the achievable and sufficient baseline for standard peer-reviewed research. To bridge the gap between theory and execution, we detail five foundational pillars – Documentation, Organization, Version Control, Self-Replication, and Sharing – and offer a tiered pre-submission checklist to help researchers verify their work. While providing ECSs with a technical roadmap, we emphasize that resolving the reproducibility crisis requires systemic shifts in how institutions and funding agencies resource the labor of transparency. Ultimately, this guide establishes a sustainable professional baseline for a new generation of modelers to produce work that is transparent, credible, and sustainable."
+    },
     {
      "id": "https://openalex.org/W7167022911",
      "doi": "https://doi.org/10.3390/w18212699",
@@ -3109,7 +3126,7 @@
       "Ernest B. Hook"
      ],
      "venue": "Academic Questions",
-     "abstract": "Recent concern about \"fact-checking\" of political claims, has led to a similar concern about statements allegedly supported by \"science.\"A recent article in Academic Questions maintained that \"minority views in science are given no shrift, that they are automatically dismissed . . .\" (my emphasis), and deplored this phenomenon.1 This raises at least two questions: 1) Is this a true description?2) If so, is it justified, or as the author implied, deplorable?I argue here first that the statement a \"minority view\" in science is automatically dismissed is simply false; second, that the issue of the fate of minority views in science is nuanced and complex, and cannot be simply characterized; and third, when \"minority\" claims or hypotheses are dismissed by many in the scientific community, this has happened because of very good reasons internal to the discipline, either because of failures to replicate claims, or the inconsistency of hypotheses with accepted doctrines, even in the rare cases when they eventually turn out to have been correct.But what exactly is a \"minority\" view in science?Literally, it's a viewpoint which more than fifty percent working in a specific field oppose.But the term is often used to refer to a view supported by only a very few, by scientific \"dissenters,\" so to speak."
+     "abstract": "Recent concern about \"fact-checking\" of political claims, has led to a similar concern about statements allegedly supported by \"science.\"A recent article in Academic Questions maintained that \"minority views in science are given no shrift, that they are automatically dismissed . . .\" (my emphasis), and deplored this phenomenon.1 This raises at least two questions: 1) Is this a true description?2) If so, is it justified, or as the author implied, deplorable?I argue here first that the statement a \"minority view\" in science is automatically dismissed is simply false; second, that the issue of the fate of minority views in science is nuanced and complex, and cannot be simply characterized; and third, when \"minority\" claims or hypotheses are dismissed by many in the scientific community, this has happened because of very good reasons internal to the discipline, either because of failures to replicate claims, or the inconsistency of hypotheses with accepted doctrines, even in the rare cases when they eventually turn out to have been correct. But what exactly is a \"minority\" view in science? Literally, it's a viewpoint which more than fifty percent working in a specific field oppose. But the term is often used to refer to a view supported by only a very few, by scientific \"dissenters,\" so to speak."
     },
     {
      "id": "https://openalex.org/W3113804725",
@@ -3132,18 +3149,6 @@
      ],
      "venue": "European Journal of Medical and Health Sciences",
      "abstract": "The phase transition at 72K in ice XIc accommodating water molecules’ irregular tetrahedral shape I discovered in 1967 restores the confidence in science measuring c challenged. Forming in polar pools of N2 during a primordial ice-age, fluctuating temperatures released latent energy as λ ~4µ laser light. Multiple reflection polarized it and deoxynucleotides on tropical water surfaces were polymerized, creating chiral DNA, uniquely explaining life’s origin. ‘Transport DNAs’ sharing tRNA’s H-bond-lined pores concentrated life’s ingredients in coacervates. Replicate tDNAs originated life. DNA’s stability makes it life’s likely precursor. ‘Differentiation DNAs’ selecting tDNAs control cell diet and tissue specialization. Nine pathways deploying trace elements as carriers control metabolism. Mutant tDNAs and dietary deficits account for morbidity. ‘Minion’ DNA/oligopeptide complexes optimize chromosomes replication. They function as biological clocks, chips-in-the-brain and nuclear fusion reactors. Minion logic reinterprets 20th century scientific axioms. Resonant cavities coupling chemical to mechanical energy efficiently."
-    },
-    {
-     "id": "https://openalex.org/W3010987257",
-     "doi": "https://doi.org/10.1017/9781108762519.010",
-     "title": "Replication for Quantitative Research",
-     "publication_year": 2020,
-     "authors": [
-      "Jeremy Freese",
-      "David Peterson"
-     ],
-     "venue": "Cambridge University Press eBooks",
-     "abstract": "Social psychology has undergone a crisis in which concerns about replicability have cast a specter of radical doubt over widely reported findings in the field. This chapter uses the crisis in social psychology as a case study to articulate some of the challenges surrounding replication that bedevil efforts to improve replicability more broadly in the social sciences. It does so with an eye toward policy implications, but with the caveat that research heterogeneity means that there are no simple prescriptions applicable to all fields or research methods."
     }
    ]
   },
@@ -3151,7 +3156,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17198,
+   "cited_by_count": 17245,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3309,7 +3314,7 @@
    "doi": "10.1038/nature12968",
    "openalex": "https://openalex.org/W2114648293",
    "is_retracted": true,
-   "cited_by_count": 320,
+   "cited_by_count": 321,
    "works": [
     {
      "id": "https://openalex.org/W7167277592",
@@ -3464,7 +3469,7 @@
    "doi": "10.1126/science.1197258",
    "openalex": "https://openalex.org/W2135819747",
    "is_retracted": true,
-   "cited_by_count": 524,
+   "cited_by_count": 525,
    "works": [
     {
      "id": "https://openalex.org/W4408029754",
@@ -3612,8 +3617,20 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51634,
+   "cited_by_count": 51764,
    "works": [
+    {
+     "id": "https://openalex.org/W7240558724",
+     "doi": "https://doi.org/10.1080/07391102.2026.2770613",
+     "title": "From static poses to dynamic mechanisms: multi-scale computational enzymology integrating molecular docking, molecular dynamics, QM/MM, and AI for mechanism and enzyme design",
+     "publication_year": 2026,
+     "authors": [
+      "Kadry M. Sadek",
+      "Attia A. Abouzaid"
+     ],
+     "venue": "Journal of Biomolecular Structure and Dynamics",
+     "abstract": "Computational enzymology now draws on docking, molecular dynamics (MD), enhanced sampling, quantum mechanics/molecular mechanics (QM/MM), machine-learned potentials and generative models, yet individual studies seldom state which conclusions were tested against independent experiment and which remain model-derived hypotheses. Recent overviews mostly describe methods and applications; this review asks what each computational layer actually establishes about an enzyme, and when another layer is needed. It is a narrative review that treats a study as a case study only when a docking or MD step was tied to a QM/MM result or to an experimental readout such as kinetics, melting temperature, mutagenesis or structure. Worked examples include terpene synthases, the radical SAM enzyme QueE, the serine protease neuropsin, thermostability engineering of lipases and PET hydrolases, and a glycosidase specificity switch. Across these systems a docked pose behaves as a hypothesis that needs dynamic and energetic checks; MD explains stability and specificity changes mainly where a measurement exists; and QM/MM resolves bond chemistry but depends on the choice of QM region and on sampling. Deep-learning docking and machine-learned potentials are promising but limited by physical validity and training-domain coverage. The review sets out where the literature agrees, where it disagrees and what remains open, states its own limitations, and proposes a decision-point workflow and a reporting checklist (replicate simulations, convergence diagnostics, an explicit validation level) that would make future studies comparable. Computational observables are most persuasive as comparative descriptors that generate testable predictions."
+    },
     {
      "id": "https://openalex.org/W7239737848",
      "doi": "https://doi.org/10.3390/ph19121880",
@@ -3789,21 +3806,6 @@
      ],
      "venue": "World Journal of Microbiology and Biotechnology",
      "abstract": ""
-    },
-    {
-     "id": "https://openalex.org/W7225870716",
-     "doi": "https://doi.org/10.64898/2026.11.09.765507",
-     "title": "Proteome-wide reanalysis identifies coverage and error-rate limits on acquired lysines in cancer",
-     "publication_year": 2026,
-     "authors": [
-      "Rajib Molla",
-      "Sona Tiwari",
-      "Ayan Mukherjee",
-      "Md Khaled Hossain",
-      "Mikail E. Abbasov"
-     ],
-     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
-     "abstract": "Missense mutation in cancer creates acquired lysines, residues present in tumor cells and absent from normal cells in the same patient. The class holds 295,411 sites across 20,365 genes and falls on driver hotspots more often than other substitutions (odds ratio 1.68). Yet re-searching 42 proteomic experiments with a mutation-aware database recovers the mutant peptide in 0.63% of 8,470 site-in-cell-line observations, because a new lysine is a new cleavage site and the peptide it creates runs 6 residues against 13 for the wild type. Reported error rates do not hold either. Burden-matched entrapment puts the realized false-discovery proportion at 4.70% before score filtering, against 1% reported. Measured by competitive activity-based protein profiling across four cell lines, ligandability reproduces at the site level, no compound descriptor tested predicts it, and structure predicts it poorly at AUC 0.617. Acquired lysines are structurally ordinary, so the barrier is detection rather than chemistry."
     }
    ]
   },
@@ -3811,7 +3813,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17853,
+   "cited_by_count": 17888,
    "works": [
     {
      "id": "https://openalex.org/W7233584635",
@@ -3917,7 +3919,7 @@
       "Leyla Djansugurova"
      ],
      "venue": "Biomedicines",
-     "abstract": "Background/Objectives: Alzheimer’s disease (AD) has a substantial genetic component, yet Central Asian populations remain markedly underrepresented in genomic studies of the disease. Methods: to address this gap, we generated array-based genotype data using an immune-focused genotyping platform from a Kazakh AD case–control cohort and performed an exploratory association analysis. Following quality control, 180 individuals of Kazakh ancestry, including 92 individuals with AD and 88 cognitively normal controls, were analyzed. Population structure was assessed using principal component analysis, and association testing was performed using covariate-adjusted logistic regression under an additive model (primary analysis), with case–control tests under several genetic models as secondary analyses. Results: no variant reached study-wide significance; however, several exploratory association signals (p < 1 × 10−4) were identified, including variants on chromosome 9p24 and in ADARB2, MAST4, and ADAM23, which remained nominally associated after adjustment for sex, age, and principal components. In addition, APOE ε4 carrier status was evaluated in cases and controls. The proportion of APOE ε4 carriers was numerically higher among individuals with AD than among controls (40.7% vs. 26.6%), although the difference did not reach statistical significance (p = 0.074). These findings should be considered hypothesis-generating and require replication in larger independent cohorts. Conclusions: this study provides one of the first immune-focused array-based genotype datasets for AD in a Central Asian population. The publicly available genotype data and association results provide a foundation for future replication, meta-analysis, and comparative population-genetic studies of AD across diverse ancestry groups."
+     "abstract": "Background/Objectives: Alzheimer's disease (AD) has a substantial genetic component, yet Central Asian populations remain markedly underrepresented in genomic studies of the disease. Methods: to address this gap, we generated array-based genotype data using an immune-focused genotyping platform from a Kazakh AD case-control cohort and performed an exploratory association analysis. Following quality control, 180 individuals of Kazakh ancestry, including 92 individuals with AD and 88 cognitively normal controls, were analyzed. Population structure was assessed using principal component analysis, and association testing was performed using covariate-adjusted logistic regression under an additive model (primary analysis), with case-control tests under several genetic models as secondary analyses. Results: no variant reached study-wide significance; however, several exploratory association signals (p < 1 × 10-4) were identified, including variants on chromosome 9p24 and in ADARB2, MAST4, and ADAM23, which remained nominally associated after adjustment for sex, age, and principal components. In addition, APOE ε4 carrier status was evaluated in cases and controls. The proportion of APOE ε4 carriers was numerically higher among individuals with AD than among controls (40.7% vs. 26.6%), although the difference did not reach statistical significance (p = 0.074). These findings should be considered hypothesis-generating and require replication in larger independent cohorts. Conclusions: this study provides one of the first immune-focused array-based genotype datasets for AD in a Central Asian population. The publicly available genotype data and association results provide a foundation for future replication, meta-analysis, and comparative population-genetic studies of AD across diverse ancestry groups."
     },
     {
      "id": "https://openalex.org/W7223182043",
@@ -4002,7 +4004,7 @@
       "Hanna Huber"
      ],
      "venue": "Journal of Alzheimer s Disease",
-     "abstract": "BackgroundNeuroinflammation plays a central role in Alzheimer's disease (AD) pathology and other dementias. EGb 761, a standardized Ginkgo biloba extract, has shown potential anti-inflammatory and neuroprotective properties.ObjectiveThis study evaluated the effects of EGb 761 on plasma proteins related to inflammation and neurodegeneration, cognitive performance, and core AD biomarkers in individuals with mild cognitive impairment (MCI).MethodsWe conducted a 12-month randomized, controlled, open-label clinical trial with a 12-month extension phase in 100 patients with MCI recruited at a single center. During the first 12 months, participants were randomly assigned to EGb 761 or no treatment. In the extension phase, all participants received EGb 761 for an additional 12 months. Plasma samples were collected at baseline and at 6-month intervals throughout both phases. Inflammatory and neurological proteomic profiles were assessed using the Olink Inflammation and Neurology panels. AD biomarkers including Aβ40, Aβ42, Aβ42/40 ratio, GFAP, NfL, and pTau231 were measured in plasma. Clinical, neurological, and neuropsychological assessments were performed at each visit.ResultsEGb 761 was associated with nominally significant longitudinal decreases in 15 plasma proteins linked to innate immunity and axon guidance, replicated in the delayed-start group.ConclusionsEGb 761 exposure is associated with longitudinal modulation of serum markers associated with systemic inflammation and neurodegeneration in MCI. Larger placebo-controlled biomarker-driven trials are warranted to confirm whether this translates into clinically meaningful neuroprotection.Trial registration:Registro Español de estudios clínicos (REec) 2020-003776-41, ClinicalTrials.gov NCT05594355, https://clinicaltrials.gov/study/NCT05594355."
+     "abstract": "Background Neuroinflammation plays a central role in Alzheimer's disease (AD) pathology and other dementias. EGb 761, a standardized Ginkgo biloba extract, has shown potential anti-inflammatory and neuroprotective properties. Objective This study evaluated the effects of EGb 761 on plasma proteins related to inflammation and neurodegeneration, cognitive performance, and core AD biomarkers in individuals with mild cognitive impairment (MCI). Methods We conducted a 12-month randomized, controlled, open-label clinical trial with a 12-month extension phase in 100 patients with MCI recruited at a single center. During the first 12 months, participants were randomly assigned to EGb 761 or no treatment. In the extension phase, all participants received EGb 761 for an additional 12 months. Plasma samples were collected at baseline and at 6-month intervals throughout both phases. Inflammatory and neurological proteomic profiles were assessed using the Olink Inflammation and Neurology panels. AD biomarkers including Aβ40, Aβ42, Aβ42/40 ratio, GFAP, NfL, and pTau231 were measured in plasma. Clinical, neurological, and neuropsychological assessments were performed at each visit. ResultsEGb 761 was associated with nominally significant longitudinal decreases in 15 plasma proteins linked to innate immunity and axon guidance, replicated in the delayed-start group. ConclusionsEGb 761 exposure is associated with longitudinal modulation of serum markers associated with systemic inflammation and neurodegeneration in MCI. Larger placebo-controlled biomarker-driven trials are warranted to confirm whether this translates into clinically meaningful neuroprotection. Trial registration:Registro Español de estudios clínicos (REec) 2020-003776-41, ClinicalTrials.gov NCT05594355, https://clinicaltrials.gov/study/NCT05594355."
     }
    ]
   },
@@ -4010,7 +4012,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 453,
+   "cited_by_count": 456,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4097,7 +4099,7 @@
       "Jennifer N. Todd"
      ],
      "venue": "The Journal of Pediatrics",
-     "abstract": "The incidence of type 2 diabetes (T2D) is on the rise in youth in the US1Dabelea D. Mayer-Davis E.J. Saydah S. Imperatore G. Linder B. Divers J. et al.Prevalence of type 1 and type 2 diabetes among children and adolescents from 2001 to 2009.JAMA. 2014; 311: 1778-1786Crossref PubMed Scopus (933) Google Scholar,2Mayer-Davis E.J. Dabelea D. Lawrence J.M. Incidence trends of type 1 and type 2 diabetes among youths, 2002-2012.N Engl J Med. 2017; 377: 301Crossref PubMed Scopus (7) Google Scholar and worldwide.3Pinhas-Hamiel O. Zeitler P. The global spread of type 2 diabetes mellitus in children and adolescents.J Pediatr. 2005; 146: 693-700Abstract Full Text Full Text PDF PubMed Scopus (484) Google Scholar T2D is characterized by hyperglycemia from a combination of insulin resistance and relative deficiency of insulin secretion. The contribution of insulin resistance to diabetes pathogenesis explains the clinical association of diabetes with obesity and, subsequently, the coincidence of increasing T2D prevalence with increasing prevalence and severity of obesity in children.4Skinner A.C. Ravanbakht S.N. Skelton J.A. Perrin E.M. Armstrong S.C. Prevalence of obesity and severe obesity in US children, 1999-2016.Pediatrics. 2018; 141: e20173459Crossref PubMed Scopus (783) Google Scholar Differences have been described in the natural history of youth-onset T2D and adult-onset T2D. Compared with adults, T2D in youth appears to progress more rapidly, with higher rates of metformin treatment failure and more rapid rates of beta cell decline.5Zeitler P. Hirst K. Pyle L. Linder B. Copeland K. et al.TODAY Study GroupA clinical trial to maintain glycemic control in youth with type 2 diabetes.N Engl J Med. 2012; 366: 2247-2256Crossref PubMed Scopus (597) Google Scholar, 6Bacha F. Pyle L. Nadeau K. Cuttler L. Goland R. Haymond M. et al.Determinants of glycemic control in youth with type 2 diabetes at randomization in the TODAY study.Pediatr Diabetes. 2012; 13: 376-383Crossref PubMed Scopus (33) Google Scholar, 7Narasimhan S. Weinstock R.S. Youth-onset type 2 diabetes mellitus: lessons learned from the TODAY study.Mayo Clin Proc. 2014; 89: 806-816Abstract Full Text Full Text PDF PubMed Scopus (63) Google ScholarThe presence of diabetes encumbers those affected with a long-term burden of chronic disease and an increased risk of cardiovascular and microvascular complications. This risk increases with the duration of the disease, putting children with T2D at extremely high risk for complications. Follow-up data from both the SEARCH for Diabetes in Youth study and the Treatment Options for Diabetes in Youth (TODAY) trial have found a substantial presence of diabetes complications as early as adolescence and young adulthood.8TODAY Study GroupRapid rise in hypertension and nephropathy in youth with type 2 diabetes: the TODAY clinical trial.Diabetes Care. 2013; 36: 1735-1741Crossref PubMed Scopus (188) Google Scholar, 9TODAY Study GroupLipid and inflammatory cardiovascular risk worsens over 3 years in youth with type 2 diabetes: the TODAY clinical trial.Diabetes Care. 2013; 36: 1758-1764Crossref PubMed Scopus (122) Google Scholar, 10Maahs D.M. Snively B.M. Bell R.A. Dolan L. Hirsch I. Imperatore G. et al.Higher prevalence of elevated albumin excretion in youth with type 2 than type 1 diabetes: the SEARCH for Diabetes in Youth study.Diabetes Care. 2007; 30: 2593-2598Crossref PubMed Scopus (126) Google Scholar, 11Mayer-Davis E.J. Davis C. Saadine J. D'Agostino Jr., R.B. Dabelea D. Dolan L. et al.Diabetic retinopathy in the SEARCH for Diabetes in Youth cohort: a pilot study.Diabet Med. 2012; 29: 1148-1152Crossref PubMed Scopus (55) Google Scholar Moreover, the prevalence of complications and overall mortality are higher in youth with T2D compared with adults with T2D or even youth with type 1 diabetes.12Constantino M.I. Molyneaux L. Limacher-Gisler F. Al-Saeed A. Luo C. Wu T. et al.Long-term complications and mortality in young-onset diabetes: type 2 diabete"
+     "abstract": "The incidence of type 2 diabetes (T2D) is on the rise in youth in the US1Dabelea D. Mayer-Davis E.J. Saydah S. Imperatore G. Linder B. Divers J. et al. Prevalence of type 1 and type 2 diabetes among children and adolescents from 2001 to 2009.JAMA. 2014; 311: 1778-1786Crossref PubMed Scopus (933) Google Scholar,2Mayer-Davis E.J. Dabelea D. Lawrence J.M. Incidence trends of type 1 and type 2 diabetes among youths, 2002-2012.N Engl J Med. 2017; 377: 301Crossref PubMed Scopus (7) Google Scholar and worldwide.3Pinhas-Hamiel O. Zeitler P. The global spread of type 2 diabetes mellitus in children and adolescents.J Pediatr. 2005; 146: 693-700Abstract Full Text Full Text PDF PubMed Scopus (484) Google Scholar T2D is characterized by hyperglycemia from a combination of insulin resistance and relative deficiency of insulin secretion. The contribution of insulin resistance to diabetes pathogenesis explains the clinical association of diabetes with obesity and, subsequently, the coincidence of increasing T2D prevalence with increasing prevalence and severity of obesity in children.4Skinner A.C. Ravanbakht S.N. Skelton J.A. Perrin E.M. Armstrong S.C. Prevalence of obesity and severe obesity in US children, 1999-2016. Pediatrics. 2018; 141: e20173459Crossref PubMed Scopus (783) Google Scholar Differences have been described in the natural history of youth-onset T2D and adult-onset T2D. Compared with adults, T2D in youth appears to progress more rapidly, with higher rates of metformin treatment failure and more rapid rates of beta cell decline.5Zeitler P. Hirst K. Pyle L. Linder B. Copeland K. et al.TODAY Study GroupA clinical trial to maintain glycemic control in youth with type 2 diabetes.N Engl J Med. 2012; 366: 2247-2256Crossref PubMed Scopus (597) Google Scholar, 6Bacha F. Pyle L. Nadeau K. Cuttler L. Goland R. Haymond M. et al. Determinants of glycemic control in youth with type 2 diabetes at randomization in the TODAY study. Pediatr Diabetes. 2012; 13: 376-383Crossref PubMed Scopus (33) Google Scholar, 7Narasimhan S. Weinstock R.S. Youth-onset type 2 diabetes mellitus: lessons learned from the TODAY study. Mayo Clin Proc. 2014; 89: 806-816Abstract Full Text Full Text PDF PubMed Scopus (63) Google ScholarThe presence of diabetes encumbers those affected with a long-term burden of chronic disease and an increased risk of cardiovascular and microvascular complications. This risk increases with the duration of the disease, putting children with T2D at extremely high risk for complications. Follow-up data from both the SEARCH for Diabetes in Youth study and the Treatment Options for Diabetes in Youth (TODAY) trial have found a substantial presence of diabetes complications as early as adolescence and young adulthood.8TODAY Study GroupRapid rise in hypertension and nephropathy in youth with type 2 diabetes: the TODAY clinical trial. Diabetes Care. 2013; 36: 1735-1741Crossref PubMed Scopus (188) Google Scholar, 9TODAY Study GroupLipid and inflammatory cardiovascular risk worsens over 3 years in youth with type 2 diabetes: the TODAY clinical trial. Diabetes Care. 2013; 36: 1758-1764Crossref PubMed Scopus (122) Google Scholar, 10Maahs D.M. Snively B.M. Bell R.A. Dolan L. Hirsch I. Imperatore G. et al. Higher prevalence of elevated albumin excretion in youth with type 2 than type 1 diabetes: the SEARCH for Diabetes in Youth study. Diabetes Care. 2007; 30: 2593-2598Crossref PubMed Scopus (126) Google Scholar, 11Mayer-Davis E.J. Davis C. Saadine J. D'Agostino Jr., R.B. Dabelea D. Dolan L. et al. Diabetic retinopathy in the SEARCH for Diabetes in Youth cohort: a pilot study. Diabet Med. 2012; 29: 1148-1152Crossref PubMed Scopus (55) Google Scholar Moreover, the prevalence of complications and overall mortality are higher in youth with T2D compared with adults with T2D youth with type 1 L. F. C. et al. complications and mortality in diabetes: type 2 diabetes is more and than type 1 Diabetes Care. 2013; 36: PubMed Scopus Google D. J.M. Mayer-Davis E."
     },
     {
      "id": "https://openalex.org/W4226417591",
@@ -4114,7 +4116,7 @@
       "Arinola B. Olaonipekun"
      ],
      "venue": "Journal of Diabetes & Metabolic Disorders",
-     "abstract": "BackgroundPreviously, numerous case-control studies have highlighted variants responsible for Maturity onset diabetes of young (MODY). However, these studies have been conducted among diverse populations and hence yielded contradictory results. We, therefore, performed a meta-analysis to precisely find the association of SNPs with the disease for the HNF1A gene.ObjectiveMeta-analysis of clinically defined studies deciphering mutations in the HNF1A gene responsible for the development of MODY3 was conducted among various populations to determine associations using statistical approaches. MethodsThe curation of 505 research articles published between the years 2000-2021 was carried out. Visualization of data-related protocols and statistical-analysis were conducted, which led to the identification of highly prevalent mutations among different populations (majorly Europe). Further comparison between the frequencies of the control (healthy population) and test (diseased population) dataset generated through curation was performed.ResultsWe identified nine MODY3 mutations (rs587776825, rs1169288, rs1800574, rs2464196, rs137853244, rs137853238, rs587780357, rs137853240 and rs137853243) at the genome-wide significance level (p<5.0×10–8). The present study confirmed that the data does not follow a normal distribution. Further, the data was confirmed to be a more homogenous type with frequencies having a significant association with the disease.Conclusion﻿This meta-analysis found significant associations of mutations in HNF1A with MODY3, consistent with previous studies. Our findings should help elucidate the mutations in a compiled form responsible for causing MODY3."
+     "abstract": "Background Previously, numerous case-control studies have highlighted variants responsible for Maturity onset diabetes of young (MODY). However, these studies have been conducted among diverse populations and hence yielded contradictory results. We, therefore, performed a meta-analysis to precisely find the association of SNPs with the disease for the HNF1A gene. Objective Meta-analysis of clinically defined studies deciphering mutations in the HNF1A gene responsible for the development of MODY3 was conducted among various populations to determine associations using statistical approaches. Methods The curation of 505 research articles published between the years 2000-2021 was carried out. Visualization of data-related protocols and statistical-analysis were conducted, which led to the identification of highly prevalent mutations among different populations (majorly Europe). Further comparison between the frequencies of the control (healthy population) and test (diseased population) dataset generated through curation was performed. Results We identified nine MODY3 mutations (rs587776825, rs1169288, rs1800574, rs2464196, rs137853244, rs137853238, rs587780357, rs137853240 and rs137853243) at the genome-wide significance level (p<5.0×10–8). The present study confirmed that the data does not follow a normal distribution. Further, the data was confirmed to be a more homogenous type with frequencies having a significant association with the disease. Conclusion﻿This meta-analysis found significant associations of mutations in HNF1A with MODY3, consistent with previous studies. Our findings should help elucidate the mutations in a compiled form responsible for causing MODY3."
     }
    ]
   },
@@ -4122,7 +4124,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 858,
+   "cited_by_count": 859,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4175,7 +4177,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 425,
+   "cited_by_count": 426,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
@@ -4292,7 +4294,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 497,
+   "cited_by_count": 499,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",

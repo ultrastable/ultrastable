@@ -8,8 +8,16 @@
 
 This file is the single source of truth for project memory. Chat memory, tool memory and platform memory stores are read-only pointers to this file and are never edited as a record. Every session starts by reading this file and ends by updating it. Nothing is done until it is deployed end to end; every open item is an issue or an owner card with a default in effect and a closing probe.
 
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
+- 2026-11-28: ZERO-MINUTES-1: worker merged #2899
+- 2026-11-28: static-content: record page changes (STATIC-CONTENT-1) [skip ci] (#2899)
+- 2026-11-28: fix(tick): file an item when the GitHub-only loop watch cannot read or dispatch a loop (#2890)
+- 2026-11-28: feat(tenantstd): TEST-COVERAGE-1 and the stuck-queue lesson (#2871)
+- 2026-11-28: runner: refuse unfit targets, reject uninstalled imports and invalid JSON (#2869)
+- 2026-11-28: feat: TEST-COVERAGE-1, CloudEvents research ledger, and ciwatch covering tenants and idle queues (#2870)
+- 2026-11-28: fix(scout): the bot commit that skips CI runs the standards check itself (OPEN-STANDARDS-1) (#2875)
+- 2026-11-28: fix(deploydrift): measure tenant Workers against their repository and redeploy when behind (#2878)
 - 2026-11-28: chore(tenants): remove the six conformance-pending exceptions; the fleet reads 12 of 12 conforming (REPO-CONFORM-2) (#2848)
 - 2026-11-28: scout: weekly scout and rnd pass, findings filed, profiles refreshed, sources re-weighted (part 3/3) [skip ci]
 - 2026-11-28: scout: weekly scout and rnd pass, findings filed, profiles refreshed, sources re-weighted (part 2/3) [skip ci]

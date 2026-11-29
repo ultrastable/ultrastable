@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-11-28-self-resolve-1-open-items-are-measured-on-github-against-a-b",
+  "kind": "lesson",
+  "date": "2026-11-28",
+  "title": "SELF-RESOLVE-1: open items are measured on GitHub against a bound",
+  "body": "Session session_0156nqDroaiS542i2iu8RdAL found issues days old because drainwatch only counted open items. Evidence: drainwatch --sla now classifies each open issue and PR against its bound, remediate files an OL-SLA item with owner, trigger and probe, and tests/foundation/test_drainwatch.py passes.",
+  "probe": "file:doctrine/self-resolve.json"
+ },
+ "kind": "lesson",
+ "title": "SELF-RESOLVE-1: open items are measured on GitHub against a bound",
+ "session": ""
+}

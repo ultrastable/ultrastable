@@ -41,3 +41,22 @@ class WorkRecord(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReapReadsDoneCheck(unittest.TestCase):
+    def test_satisfied_by_machine_probe_and_by_merged_prs(self):
+        from foundation import worklog as W
+        ok, _ = W.satisfied({"done": "file:LICENSE"}, evaluate=lambda repo, i, root: ("pass", "ok"))
+        self.assertTrue(ok)
+        ok, _ = W.satisfied({"done": "prose only", "prs": ["o/r#3"]}, gh=lambda *a: (0, "2026-11-01T00:00:00Z"))
+        self.assertTrue(ok)
+        ok, _ = W.satisfied({"done": "prose only", "prs": ["o/r#3"]}, gh=lambda *a: (1, ""))
+        self.assertFalse(ok)  # unreadable is never a pass
+        self.assertFalse(W.satisfied({"done": "prose only"})[0])
+
+    def test_resume_overdue(self):
+        from foundation import worklog as W
+        import datetime as dt
+        now = dt.datetime(2026, 11, 28, tzinfo=dt.timezone.utc)
+        rows = [{"number": 1, "state": "resume", "heartbeat": "2026-11-20T00:00:00Z"}, {"number": 2, "state": "resume", "heartbeat": "2026-11-27T23:00:00Z"}]
+        self.assertEqual([r["number"] for r in W.resume_overdue(rows, 24, now)], [1])

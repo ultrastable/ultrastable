@@ -8,5 +8,6 @@
   "seed/agents/AGENTS.md",
   "agents/PROJECT-INSTRUCTIONS.md"
  ],
- "plans_url": "https://ultrastable.io/api/plans"
+ "plans_url": "https://ultrastable.io/api/plans",
+ "resume_hours": 24
 }

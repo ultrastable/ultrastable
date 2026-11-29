@@ -11,12 +11,15 @@ reviewable, survive any session, and the lane, executor and planner (/api/plans)
   python3 -m foundation worklog beat N [--next N] [--pr URL] [--state S]                             heartbeat / progress
   python3 -m foundation worklog finish N --evidence E                                               close with evidence
   python3 -m foundation worklog list [--json] [--plans]                                             open work, from the store alone; --plans joins /api/plans
-  python3 -m foundation worklog reap [--apply] [--hours H]                                          re-dispatch silent records
+  python3 -m foundation worklog reap [--apply] [--hours H] [--file]                                 finish or re-dispatch silent records; --file escalates overdue `resume` ones
   python3 -m foundation worklog backfill [--apply]                                                  file doctrine/work-backfill.json once
   python3 -m foundation worklog --check                                                             instructions and loop are wired
 
-reap: a record whose heartbeat is older than `stale_hours` (doctrine/worklog.json) gets the label `resume` and `queue`, its owner becomes
-`server-lane`, and a comment carries the next step, so the executor picks it up where it stopped instead of starting over.
+reap: a record whose heartbeat is older than `stale_hours` (doctrine/worklog.json) is first read against its done check: a machine probe that passes, or
+every named pull request merged, finishes it with that evidence. Otherwise it gets the label `resume` and `queue`, its owner becomes `server-lane`, and a
+comment carries the next step, so the executor picks it up where it stopped instead of starting over. `resume` is a hand-over, not a place to stay: past
+`resume_hours` a record whose check still fails becomes a docs/issues item (Q-WORK-N) that DISPOSE-1 owns, and the issue loop reads the record's
+`Closing probe:` line like any other issue (ISSUE-LOOP-1).
 """
 from __future__ import annotations
 import datetime as dt, json, os, re, subprocess, sys
@@ -42,7 +45,15 @@ def render(rec: dict) -> str:
              f"**Owner:** {rec['owner']} · **State:** {rec['state']} · **Heartbeat:** {rec['heartbeat']}\n")
     if rec.get("prs"):
         human += "\n**PRs:** " + ", ".join(rec["prs"]) + "\n"
+    if probe_of(rec.get("done")):
+        human += f"\n**Closing probe:** {rec['done']}\n"  # ISSUE-LOOP-1 reads this line, so a record whose done check passes is closed by a loop, not left for a session
     return human + f"\n{BEGIN}\n{json.dumps(rec, indent=1, sort_keys=True)}\n{END}\n"
+
+
+def probe_of(done):
+    """The machine probe in a record's `done` text (file:, grep:, cmd: or GET url expect "text"), or None while it is prose."""
+    from . import issueloop
+    return issueloop.parse_probe("Done check: " + (done or ""))
 
 
 def parse(body: str) -> dict | None:
@@ -133,6 +144,74 @@ def stale(rows: list[dict], hours: float, now=None) -> list[dict]:
     return out
 
 
+def resume_overdue(rows: list[dict], hours: float, now=None) -> list[dict]:
+    """Records handed back to the server lane (state `resume`) that nobody finished inside `hours`: `resume` is a hand-over, never a place to stay."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    out = []
+    for r in rows:
+        if r.get("state") != "resume":
+            continue
+        try:
+            hb = dt.datetime.strptime(r.get("heartbeat", ""), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            out.append(r); continue
+        if (now - hb).total_seconds() > hours * 3600:
+            out.append(r)
+    return out
+
+
+PR_REF = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/pull/(\d+)|(?<![\w/.-])([\w.-]+/[\w.-]+)#(\d+)\b")
+
+
+def pr_refs(rec: dict) -> list[tuple[str, int]]:
+    """Pull requests a record names, in its `prs` list or its done text: full URLs or OWNER/REPO#N."""
+    text = " ".join(str(x) for x in rec.get("prs") or []) + " " + str(rec.get("done") or "")
+    seen, out = set(), []
+    for m in PR_REF.finditer(text):
+        ref = (m.group(1) or m.group(3), int(m.group(2) or m.group(4)))
+        if ref not in seen:
+            seen.add(ref); out.append(ref)
+    return out
+
+
+def pr_merged(repo: str, n: int, gh=_gh) -> bool | None:
+    """True when the pull request is merged, False when open or closed unmerged, None when unreadable (unmeasured, never a pass)."""
+    rc, out = gh("api", f"repos/{repo}/pulls/{n}", "--jq", '.merged_at // ""')
+    return None if rc else bool(out.strip())
+
+
+def satisfied(rec: dict, gh=_gh, root=REPO, evaluate=None) -> tuple[bool, str]:
+    """Is the record's done check already true? A machine probe in `done` is authoritative (the issue loop's grammar, ISSUE-LOOP-1); with a prose `done`,
+    the work is done when every pull request the record names is merged. An unreadable reading is not a pass."""
+    from . import issueloop
+    if probe_of(rec.get("done")):
+        v, e = (evaluate or issueloop.evaluate)(GH_REPO, {"body": "Done check: " + str(rec["done"])}, root)
+        return v == "pass", f"done check {v}: {e}"
+    refs = pr_refs(rec)
+    if not refs:
+        return False, "no machine probe and no pull request to read"
+    states = [(r, n, pr_merged(r, n, gh)) for r, n in refs]
+    if all(m is True for _, _, m in states):
+        return True, "every pull request the record names is merged: " + ", ".join(f"{r}#{n}" for r, n, _ in states)
+    return False, "pull requests not all merged: " + ", ".join(f"{r}#{n}={'merged' if m else 'unread' if m is None else 'open'}" for r, n, m in states)
+
+
+def file_item(root, rec: dict, why: str) -> str | None:
+    """A record that stayed in `resume` past `resume_hours` with a failing check becomes a docs/issues item, so DISPOSE-1 owns its disposition. Idempotent."""
+    n = rec["number"]
+    p = Path(root) / "docs/issues" / f"Q-WORK-{n}.json"
+    if p.exists():
+        return None
+    probe = rec.get("done") if probe_of(rec.get("done")) else f"cmd:python3 -m foundation issueloop --closed {GH_REPO}#{n}"
+    body = (f"**Owner:** executor\n**Trigger:** worklog reap: #{n} stayed in `resume` past resume_hours\n**Done check:** {probe}\n**Status:** open\n\n"
+            f"WORK-RECORD-1: work record #{n} ({rec.get('goal') or rec.get('title') or ''}) was handed to the server lane and nobody finished it. {why}. "
+            f"Next step it recorded: {rec.get('next') or '-'}.\n\nsize: S\n")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"id": f"Q-WORK-{n}", "title": f"Q-WORK-{n}: {rec.get('goal') or rec.get('title') or 'work record'}"[:200], "body": body,
+                             "labels": ["p2", "agent-ready"], "milestone": "Now", "workstream": "Issues"}, indent=2) + "\n", encoding="utf-8")
+    return f"Q-WORK-{n}"
+
+
 def _api(gh, method, path, payload):
     return gh("api", "-X", method, f"repos/{GH_REPO}/{path}", "--input", "-", inp=json.dumps(payload))
 
@@ -189,17 +268,38 @@ def finish(n, evidence, gh=_gh) -> None:
         raise RuntimeError(out)
 
 
-def reap(apply=False, hours=None, gh=_gh, root=REPO) -> list[int]:
-    hours = hours or cfg(root)["stale_hours"]
-    hit = stale(open_records(gh), hours)
-    for r in hit:
+def reap(apply=False, hours=None, gh=_gh, root=REPO, out=None, now=None, file=False) -> list[int]:
+    """Hand silent records back to the server lane, but first read their done check: a record whose check already passes (or whose pull requests are all merged)
+    is finished with that evidence, not re-dispatched. `resume` is not terminal: past `resume_hours` a record whose check still fails is escalated to a docs/issues
+    item (`file`), which DISPOSE-1 owns. `out` collects {finished, resumed, escalated}. Returns the numbers of the silent records, as before."""
+    c = cfg(root)
+    hours = hours or c["stale_hours"]
+    rows = open_records(gh)
+    hit, over = stale(rows, hours, now), resume_overdue(rows, c.get("resume_hours", 24), now)
+    out = out if out is not None else {}
+    for k in ("finished", "resumed", "escalated"):
+        out.setdefault(k, [])
+    for r in hit + over:
+        n = r["number"]
+        ok, ev = satisfied(r, gh, root)
+        if ok:
+            out["finished"].append(n)
+            if apply:
+                finish(n, ev, gh)
+            continue
+        if r in over:
+            out["escalated"].append(n)
+            if apply and file:
+                file_item(root, r, ev)
+            continue
+        out["resumed"].append(n)
         if not apply:
             continue
         rec = {k: r[k] for k in ("v", "goal", "owner", "state", "done", "next", "prs", "ref", "plan", "started", "heartbeat") if k in r}
         prev = rec.get("owner", "?")
         rec.update(state="resume", owner="server-lane", heartbeat=now_iso())
-        _edit(r["number"], rec, gh, add=("resume", "queue"))
-        _api(gh, "POST", f"issues/{r['number']}/comments", {"body":
+        _edit(n, rec, gh, add=("resume", "queue"))
+        _api(gh, "POST", f"issues/{n}/comments", {"body":
            f"Owner `{prev}` went silent for over {hours} h. Re-dispatched to the server lane to resume from: {rec.get('next') or 'the done check'}."})
     return [r["number"] for r in hit]
 
@@ -245,7 +345,9 @@ def main(argv=None) -> int:
     if cmd == "finish":
         finish(a[1], opt("--evidence", "")); return 0
     if cmd == "reap":
-        print(json.dumps({"stale": reap("--apply" in a, float(opt("--hours")) if "--hours" in a else None)})); return 0
+        out: dict = {}
+        stale_n = reap("--apply" in a, float(opt("--hours")) if "--hours" in a else None, out=out, file="--file" in a)
+        print(json.dumps({"stale": stale_n, **out})); return 0
     if cmd == "backfill":
         print(json.dumps({"filed": backfill("--apply" in a)})); return 0
     rows = open_records()
