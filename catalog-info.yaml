@@ -421,8 +421,8 @@ metadata:
   annotations:
     backstage.io/source-location: "url:https://github.com/ultrastable/ultrastable/tree/main/instances/replication-ledger/worker/index.js"
   links:
-    - url: "https://replication-ledger.ultrastable.org"
-      title: "replication-ledger.ultrastable.org"
+    - url: "https://replication-ledger.ultrastable.app"
+      title: "replication-ledger.ultrastable.app"
 spec:
   type: "service"
   lifecycle: "production"

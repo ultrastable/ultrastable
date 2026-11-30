@@ -13,7 +13,7 @@ import { openalexCandidates, discoverFindings, abstractText, SEARCHES } from "./
 import { compact, MIRROR_VERSION } from "./mirror.js";
 import { doiKey } from "./ledger.js";
 
-export const SITE = "https://replication-ledger.ultrastable.org";
+export const SITE = "https://replication-ledger.ultrastable.app";
 export const MAX_FINDINGS = 200;
 const here = p => fileURLToPath(new URL(p, import.meta.url));
 

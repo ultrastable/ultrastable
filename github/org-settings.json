@@ -115,7 +115,7 @@
     },
     "ultrastable/replication-ledger": {
       "description": "Replication Ledger: which landmark findings held up and which failed, across many fields, updated as replications publish. A tenant system running on Ultrastable.",
-      "homepage": "https://replication-ledger.ultrastable.org/",
+      "homepage": "https://replication-ledger.ultrastable.app/",
       "topics": [
         "autonomous-agents",
         "built-on-ultrastable",

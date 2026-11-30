@@ -10,7 +10,7 @@ import seed from "./data/findings.json" with { type: "json" };
 import { FIELDS } from "./ledger.js";
 
 export const TENANT = "replication-ledger";
-export const SITE = "https://replication-ledger.ultrastable.org";
+export const SITE = "https://replication-ledger.ultrastable.app";
 export const HOOK = "The Replication Ledger runs on Ultrastable.";
 export const START = "2026-11-26", EVERY_DAYS = 2;
 

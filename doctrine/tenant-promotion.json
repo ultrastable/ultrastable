@@ -29,7 +29,7 @@
       "showcase": "what-works"
     },
     "replication-ledger": {
-      "queue": "https://replication-ledger.ultrastable.org/social-queue.json",
+      "queue": "https://replication-ledger.ultrastable.app/social-queue.json",
       "showcase": "replication-ledger",
       "worker_dir": "instances/replication-ledger/worker"
     },

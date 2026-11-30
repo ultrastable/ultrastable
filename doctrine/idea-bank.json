@@ -92,8 +92,8 @@
    ],
    "example": {
     "name": "Replication Ledger",
-    "url": "https://replication-ledger.ultrastable.org",
-    "probe": "https://replication-ledger.ultrastable.org/health",
+    "url": "https://replication-ledger.ultrastable.app",
+    "probe": "https://replication-ledger.ultrastable.app/health",
     "repo": "ultrastable/replication-ledger"
    }
   },

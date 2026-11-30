@@ -354,7 +354,7 @@ export default {
     }
    ],
    "domain": "org",
-   "home": "https://replication-ledger.ultrastable.org/",
+   "home": "https://replication-ledger.ultrastable.app/",
    "homeLabel": "Open the atlas"
   },
   {

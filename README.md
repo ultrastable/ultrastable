@@ -80,7 +80,7 @@ Code is the only memory. All project state lives in this repository (docs/PROJEC
 | practical-solutions | [https://ultrastable.org](https://ultrastable.org/) | [ultrastable/practical-solutions](https://github.com/ultrastable/practical-solutions) |
 | unlearn | [https://unlearn.ultrastable.app](https://unlearn.ultrastable.app/) | [ultrastable/unlearn](https://github.com/ultrastable/unlearn) |
 | what-works | [https://what-works.ultrastable.app](https://what-works.ultrastable.app/) | [ultrastable/what-works](https://github.com/ultrastable/what-works) |
-| replication-ledger | [https://replication-ledger.ultrastable.org](https://replication-ledger.ultrastable.org/) | [ultrastable/replication-ledger](https://github.com/ultrastable/replication-ledger) |
+| replication-ledger | [https://replication-ledger.ultrastable.app](https://replication-ledger.ultrastable.app/) | [ultrastable/replication-ledger](https://github.com/ultrastable/replication-ledger) |
 | base-rates | [https://base-rates.ultrastable.app](https://base-rates.ultrastable.app/) | [ultrastable/base-rates](https://github.com/ultrastable/base-rates) |
 | open-questions | [https://open-questions.ultrastable.app](https://open-questions.ultrastable.app/) | [ultrastable/open-questions](https://github.com/ultrastable/open-questions) |
 
@@ -199,7 +199,7 @@ cd seed/worker && npm test            # tick Worker tests
 
 ## Status
 
-Ultrastable runs itself in production on Cloudflare and has <!-- claim:live-deploys -->1756<!-- /claim --> recorded live deploys. The kernel carries <!-- claim:seed-tests -->188 Python and 1142 Worker tests<!-- /claim -->, the Python reference runtime <!-- claim:core-tests -->44 tests<!-- /claim --> and the Google Cloud adapter <!-- claim:gcp-tests -->2 tests<!-- /claim -->, all in CI. It is early: there are no outside customers yet, figures on the site are measured by the system itself and not externally audited, and the Google Cloud adapter has not been deployed. Practical Solutions is the first system built on it. What is built, running or planned is tracked per specification in [specs/](specs/README.md) and per item in [ROADMAP.md](ROADMAP.md).
+Ultrastable runs itself in production on Cloudflare and has <!-- claim:live-deploys -->1768<!-- /claim --> recorded live deploys. The kernel carries <!-- claim:seed-tests -->188 Python and 1142 Worker tests<!-- /claim -->, the Python reference runtime <!-- claim:core-tests -->44 tests<!-- /claim --> and the Google Cloud adapter <!-- claim:gcp-tests -->2 tests<!-- /claim -->, all in CI. It is early: there are no outside customers yet, figures on the site are measured by the system itself and not externally audited, and the Google Cloud adapter has not been deployed. Practical Solutions is the first system built on it. What is built, running or planned is tracked per specification in [specs/](specs/README.md) and per item in [ROADMAP.md](ROADMAP.md).
 
 Ultrastable is a separate brand from QNFO; QNFO's fleet was the test bed the platform was generalized from.
 

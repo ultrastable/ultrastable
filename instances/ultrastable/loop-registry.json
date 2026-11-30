@@ -4263,7 +4263,7 @@
    "owner": "product-manager",
    "closes_by": "system",
    "sla": "1d",
-   "done": "GET https://replication-ledger.ultrastable.org/health shows openalex_mirror.generated_at equal to the generated_at of data/openalex.json on main, and findings above 0",
+   "done": "GET https://replication-ledger.ultrastable.app/health shows openalex_mirror.generated_at equal to the generated_at of data/openalex.json on main, and findings above 0",
    "paths": [
     {
      "id": "github",
