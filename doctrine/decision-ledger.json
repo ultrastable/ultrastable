@@ -7506,6 +7506,14 @@
    "title": "The tenant mover follows ledger probes and the smoke checks the old domain",
    "body": "MOVE-PROBES-1: the tenant hostname mover skipped decision-ledger probe lines and protected callers, and no check read the result. The mover now rewrites probe lines and reports .github callers; move_tenant_domain.py --check and the live smoke check tenant-apps-not-on-org read the result. Live: scripts/smoke_live.py printed PASS tenant-apps-not-on-org for 7 tenants on 2026-11-30.",
    "probe": "grep:scripts/smoke_live.py::tenant-apps-not-on-org"
+  },
+  {
+   "id": "lesson-2026-11-30-a-branch-s-edit-to-an-existing-ledger-row-survives-the-merge",
+   "kind": "lesson",
+   "date": "2026-11-30",
+   "title": "A branch's edit to an existing ledger row survives the merge",
+   "body": "LEDGER-ROW-EDIT-1: resolve_generated.py took main's copy of every shared decision-ledger row, so the lane's conflict pass reverted #2930's probe edit three times. A shared row is now the branch's when only the branch changed it since the merge base. Live: n/a nothing is deployed by this change.",
+   "probe": "grep:scripts/resolve_generated.py::LEDGER-ROW-EDIT-1"
   }
  ]
 }
