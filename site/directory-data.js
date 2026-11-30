@@ -31,7 +31,7 @@ export default [
  {
   "id": "what-works",
   "name": "What Works",
-  "url": "https://what-works.ultrastable.org/",
+  "url": "https://what-works.ultrastable.app/",
   "repo": "https://github.com/ultrastable/what-works",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",
@@ -49,7 +49,7 @@ export default [
  {
   "id": "open-questions",
   "name": "Open Questions",
-  "url": "https://open-questions.ultrastable.app/",
+  "url": "https://open-questions.ultrastable.org/",
   "repo": "https://github.com/ultrastable/open-questions",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",
@@ -58,7 +58,7 @@ export default [
  {
   "id": "base-rates",
   "name": "Base Rates",
-  "url": "https://base-rates.ultrastable.org/",
+  "url": "https://base-rates.ultrastable.app/",
   "repo": "https://github.com/ultrastable/base-rates",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",
