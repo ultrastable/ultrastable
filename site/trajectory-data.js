@@ -45,7 +45,7 @@ export default {
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47331,
+   "recent7": 47348,
    "series": [
     0,
     0,
@@ -76,16 +76,16 @@ export default {
     0,
     0,
     0,
-    47331
+    47348
    ],
    "share_recent": 0.11,
    "share_trend": 0.11,
-   "total": 47331
+   "total": 47348
   },
   {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 46744,
+   "recent7": 46754,
    "series": [
     0,
     0,
@@ -116,11 +116,11 @@ export default {
     0,
     0,
     0,
-    46744
+    46754
    ],
    "share_recent": 0.109,
    "share_trend": 0.109,
-   "total": 46744
+   "total": 46754
   },
   {
    "area": "seed/worker",
@@ -165,7 +165,7 @@ export default {
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 30777,
+   "recent7": 30747,
    "series": [
     0,
     0,
@@ -196,16 +196,16 @@ export default {
     0,
     0,
     0,
-    30777
+    30747
    ],
    "share_recent": 0.072,
    "share_trend": 0.072,
-   "total": 30777
+   "total": 30747
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 28878,
+   "recent7": 28907,
    "series": [
     0,
     0,
@@ -236,11 +236,11 @@ export default {
     0,
     0,
     0,
-    28878
+    28907
    ],
    "share_recent": 0.067,
    "share_trend": 0.067,
-   "total": 28878
+   "total": 28907
   },
   {
    "area": "doctrine/schemas",
@@ -323,7 +323,7 @@ export default {
    "total": 17619
   }
  ],
- "at": "2026-11-30T04:09:02Z",
+ "at": "2026-11-30T04:11:21Z",
  "days": 30,
  "findings": [
   {
@@ -363,10 +363,10 @@ export default {
    "why": "the told ledger had 6 rows, then none for 10 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "opened 1547, closed 1398",
+   "evidence": "opened 1548, closed 1398",
    "id": "issues",
    "kind": "drift",
-   "why": "issues are opening faster than they close: backlog grew by 149 over 30 days"
+   "why": "issues are opening faster than they close: backlog grew by 150 over 30 days"
   }
  ],
  "history_days": 1,
@@ -401,10 +401,10 @@ export default {
    0,
    0,
    0,
-   149
+   150
   ],
   "closed": 1398,
-  "opened": 1547
+  "opened": 1548
  },
  "loops": [
   {
@@ -521,7 +521,7 @@ export default {
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 996,
+   "rows": 997,
    "series": [
     0,
     0,
@@ -552,7 +552,7 @@ export default {
     206,
     149,
     97,
-    15
+    16
    ]
   },
   {
