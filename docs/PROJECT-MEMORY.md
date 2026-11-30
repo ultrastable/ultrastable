@@ -10,6 +10,8 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-11-30
 
+- 2026-11-30: perf(tick): reconcile and the alert settle read the org database by key (READ-BUDGET-11) (#2961)
+- 2026-11-30: A gate whose jobs were all skipped is not a verdict (#2950)
 - 2026-11-30: fix(actions-guard): visibility comes from the run's event payload, not an API call (GUARD-PAYLOAD-1) (#2949)
 - 2026-11-30: A branch's edit to an existing ledger row survives the merge (#2945)
 - 2026-11-30: The tenant mover follows ledger probes and the smoke checks the old domain (#2946)
