@@ -328,7 +328,7 @@ export default {
     }
    ],
    "domain": "org",
-   "home": "https://what-works.ultrastable.org/",
+   "home": "https://what-works.ultrastable.app/",
    "homeLabel": "Open the atlas"
   },
   {

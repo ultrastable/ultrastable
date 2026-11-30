@@ -31,7 +31,7 @@ export default [
  {
   "id": "what-works",
   "name": "What Works",
-  "url": "https://what-works.ultrastable.org/",
+  "url": "https://what-works.ultrastable.app/",
   "repo": "https://github.com/ultrastable/what-works",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",
