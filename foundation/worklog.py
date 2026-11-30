@@ -41,8 +41,11 @@ def now_iso(now=None) -> str:
 
 
 def render(rec: dict) -> str:
-    human = (f"**Goal:** {rec['goal']}\n\n**Done when:** {rec['done']}\n\n**Next step:** {rec.get('next') or '-'}\n\n"
-             f"**Owner:** {rec['owner']} · **State:** {rec['state']} · **Heartbeat:** {rec['heartbeat']}\n")
+    # RENDER-PARTIAL-1 (2026-11-30): a record parsed from an issue someone edited by hand can lack a field. Indexing it raised KeyError and
+    # failed every worklog run from 2026-11-27, so no stale record was resumed at all. A missing field renders as "-".
+    g = lambda k: rec.get(k) or "-"
+    human = (f"**Goal:** {g('goal')}\n\n**Done when:** {g('done')}\n\n**Next step:** {g('next')}\n\n"
+             f"**Owner:** {g('owner')} · **State:** {g('state')} · **Heartbeat:** {g('heartbeat')}\n")
     if rec.get("prs"):
         human += "\n**PRs:** " + ", ".join(rec["prs"]) + "\n"
     if probe_of(rec.get("done")):

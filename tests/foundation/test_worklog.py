@@ -14,6 +14,12 @@ class Fake:
 
 
 class WorkRecord(unittest.TestCase):
+    def test_a_record_missing_a_field_still_renders(self):
+        """RENDER-PARTIAL-1: a record without `goal` raised KeyError in reap and failed every worklog run from 2026-11-27."""
+        body = w.render({"v": 1, "owner": "session", "state": "active", "heartbeat": "2026-11-27T00:00:00Z"})
+        self.assertIn("**Goal:** -", body)
+        self.assertEqual(w.parse(body)["owner"], "session")
+
     def test_roundtrip(self):
         r = w.new_record("g", "s1", "d", "n")
         self.assertEqual(w.parse(w.render(r)), r)
