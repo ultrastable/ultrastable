@@ -10,6 +10,15 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-11-30
 
+- 2026-11-30: fix(actions-guard): visibility comes from the run's event payload, not an API call (GUARD-PAYLOAD-1) (#2949)
+- 2026-11-30: A branch's edit to an existing ledger row survives the merge (#2945)
+- 2026-11-30: The tenant mover follows ledger probes and the smoke checks the old domain (#2946)
+- 2026-11-30: A work record missing a field still renders (#2947)
+- 2026-11-30: A pull-request run of the lane does not try to write main (#2948)
+- 2026-11-30: An older run's checks gate is not a ci-failed verdict (#2944)
+- 2026-11-30: Point the ledger-openalex workflow at replication-ledger.ultrastable.app (#2942)
+- 2026-11-30: fix(worker): a change the checks are certain to refuse opens no pull request (NATIVE-FIT-1) (#2943)
+- 2026-11-30: fix(transparency): the /live snapshot gathers its sources side by side against one deadline (LIVE-DEADLINE-1) (#2940)
 - 2026-11-30: DOMAIN-SPLIT-1: move unlearn to unlearn.ultrastable.app (#2930)
 - 2026-11-30: fix(snapshot): the daily D1 copy reads a page at a time and counts its attempts first (SNAPSHOT-BOUNDED-1) (#2933)
 - 2026-11-30: DOMAIN-SPLIT-1: move replication-ledger to replication-ledger.ultrastable.app (#2931)
