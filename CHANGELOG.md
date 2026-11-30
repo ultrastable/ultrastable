@@ -6,6 +6,38 @@ All notable changes, in the Keep a Changelog 1.1 format; versions follow Semanti
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-30
+
+### Added
+
+- tenant-flow files a finding when a live site lags its main (#2919)
+
+### Changed
+
+- reconcile and the alert settle read the org database by key (READ-BUDGET-11) (#2961)
+- A gate whose jobs were all skipped is not a verdict (#2950)
+- A branch's edit to an existing ledger row survives the merge (#2945)
+- The tenant mover follows ledger probes and the smoke checks the old domain (#2946)
+- A work record missing a field still renders (#2947)
+- A pull-request run of the lane does not try to write main (#2948)
+- An older run's checks gate is not a ci-failed verdict (#2944)
+- Point the ledger-openalex workflow at replication-ledger.ultrastable.app (#2942)
+- DOMAIN-SPLIT-1: move unlearn to unlearn.ultrastable.app (#2930)
+- DOMAIN-SPLIT-1: move replication-ledger to replication-ledger.ultrastable.app (#2931)
+- DOMAIN-SPLIT-1: move open-questions to open-questions.ultrastable.app (#2928)
+- DOMAIN-SPLIT-1: move base-rates to base-rates.ultrastable.app (#2927)
+- DOMAIN-SPLIT-1: move What Works to what-works.ultrastable.app (#2926)
+- UNKNOWNS-TEST-ORDER: the gap test no longer depends on which question is asked first (#2932)
+- DIRECTED-LAUNCH-1: one request launches an app at <slug>.ultrastable.app (#2920)
+
+### Fixed
+
+- visibility comes from the run's event payload, not an API call (GUARD-PAYLOAD-1) (#2949)
+- a change the checks are certain to refuse opens no pull request (NATIVE-FIT-1) (#2943)
+- the /live snapshot gathers its sources side by side against one deadline (LIVE-DEADLINE-1) (#2940)
+- the daily D1 copy reads a page at a time and counts its attempts first (SNAPSHOT-BOUNDED-1) (#2933)
+- issues and PRs resolve themselves in time (SELF-RESOLVE-1); retriage parses empty fields; cloud-session branches are reaped (#2918)
+
 ## [0.3.1] - 2026-11-29
 
 ### Changed
