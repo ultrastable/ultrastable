@@ -10,6 +10,8 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-11-30
 
+- 2026-11-30: DOMAIN-SPLIT-1: move unlearn to unlearn.ultrastable.app (#2930)
+- 2026-11-30: fix(snapshot): the daily D1 copy reads a page at a time and counts its attempts first (SNAPSHOT-BOUNDED-1) (#2933)
 - 2026-11-30: DOMAIN-SPLIT-1: move replication-ledger to replication-ledger.ultrastable.app (#2931)
 - 2026-11-30: DOMAIN-SPLIT-1: move open-questions to open-questions.ultrastable.app (#2928)
 - 2026-11-30: DOMAIN-SPLIT-1: move base-rates to base-rates.ultrastable.app (#2927)
