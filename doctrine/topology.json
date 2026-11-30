@@ -408,7 +408,7 @@
     },
     {
       "id": "ultrastable-open-questions",
-      "pulse": "https://open-questions.ultrastable.org/health",
+      "pulse": "https://open-questions.ultrastable.app/health",
       "state": "live",
       "role": "Open Questions tenant app (ultrastable/open-questions): open research questions from cited sources; hourly beat",
       "main": "worker/index.js",
@@ -427,7 +427,7 @@
         }
       },
       "routes": [
-        "open-questions.ultrastable.org"
+        "open-questions.ultrastable.app"
       ]
     }
   ],

@@ -506,7 +506,7 @@
    "purpose": "What science honestly does not know yet: the big open questions, where the evidence leans today, and how that lean has moved.",
    "layer": "tenant",
    "state": "live",
-   "live": "https://open-questions.ultrastable.org",
+   "live": "https://open-questions.ultrastable.app",
    "synced_from": [
     {
      "kind": "manifest",
