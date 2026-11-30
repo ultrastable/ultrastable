@@ -110,7 +110,7 @@ test('US-01-R16: the queries the tick repeats on its growing tables are served b
 });
 
 test('US-01-T08 and US-01-R15: a daily copy of every non-secret table is stored, read back whole and counted before it counts as a copy; a copy that does not read back is reported and prunes nothing', async () => {
-  const d1 = (raw) => ({ prepare: (s) => ({ all: async () => ({ results: raw.prepare(s).all() }) }), batch: async (list) => Promise.all(list.map(x => x.all())) });
+  const d1 = (raw) => ({ prepare: (s) => ({ all: async () => ({ results: raw.prepare(s).all() }) }) });
   const r2 = (broken = false) => { const mm = new Map(); return { mm,
     head: async (k) => (mm.has(k) ? { key: k } : null),
     put: async (k, v) => { mm.set(k, broken ? new Uint8Array([1, 2, 3]) : new Uint8Array(v)); },
@@ -127,7 +127,7 @@ test('US-01-T08 and US-01-R15: a daily copy of every non-secret table is stored,
   for (const d of ['2026-11-01', '2026-11-02']) broken.mm.set(`${PREFIX}ultrastable-org/${d}.ndjson.gz`, new Uint8Array([0]));
   const bad = await snapshotD1(d1(fixture()), broken, { now, keep: 1 });
   assert.equal(bad.readback, false); assert.equal(bad.deleted, 0, 'nothing is pruned on a copy that did not read back');
-  assert.equal(broken.mm.size, 3);
+  assert.equal([...broken.mm.keys()].filter(k => k.startsWith(PREFIX)).length, 3);
 });
 
 // ---- US-01-R17, US-01-R18: the sealed audit log and the retention that feeds it ----
