@@ -51,3 +51,15 @@ test('the alert hook stays reachable when the worker shows only /health', () => 
   assert.equal(hiddenByHealthOnly({ PUBLIC_HEALTH_ONLY: '1' }, 'POST', '/hook/cloudflare'), false);
   assert.ok(POLICIES.length >= 4 && POLICIES.every(p => p.alert_type && p.name));
 });
+
+// READ-BUDGET-11: the open CF-ALERT items are found by primary-key range, and only items with exactly that prefix are taken.
+test('settling reads CF-ALERT items by key range and leaves look-alike ids alone', async () => {
+  const db = d1(), t0 = Date.parse('2026-11-22T03:00:00Z');
+  await onCloudflareAlert(post({ alert_type: 'incident_alert', name: 'Major incident' }, 's'), { db, secret: 's', fileItem: file(db), now: t0 });
+  const cols = db.raw.prepare("SELECT name FROM pragma_table_info('items') WHERE \"notnull\"=1 AND dflt_value IS NULL AND pk=0").all().map(c => c.name);
+  for (const id of ['CF-ALERTS-other-1', 'CF-ALERT.x', 'cf-alert-lower', 'CF-ALER-short']) db.raw.prepare(`INSERT INTO items (${['id', ...cols].join(',')}) VALUES (${['?', ...cols.map(() => "'x'")].join(',')})`).run(id);
+  assert.deepEqual((await settleCloudflareAlerts(db, { now: t0 + 25 * 3600e3 })).closed, ['CF-ALERT-incident-alert-2026-11-22']);
+  assert.equal(db.raw.prepare("SELECT COUNT(*) AS n FROM items WHERE status='done'").get().n, 1);
+  const plan = db.raw.prepare("EXPLAIN QUERY PLAN SELECT id, closing_probe FROM items WHERE id >= 'CF-ALERT-' AND id < 'CF-ALERT.' AND status NOT IN ('done','superseded','cancelled')").all().map(x => x.detail).join(' | ');
+  assert.match(plan, /SEARCH items USING .*\(id>\? AND id<\?\)/, plan);
+});

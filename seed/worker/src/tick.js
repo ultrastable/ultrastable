@@ -185,8 +185,11 @@ export const STEPS = {
       await run(db, `UPDATE items SET status='open', updated_at=? WHERE id=?`, ctx.nowIso, d.id);
       await run(db, `INSERT INTO outcomes (item_id, surface, action_class, result, evidence) VALUES (?, 'work_tracker', 'create_update_close', 'silent_drop', 'reopened by reconcile: no disposition')`, d.id);
     }
+    // READ-BUDGET-11 (measured 2026-11-30, 04:00 hour): `trigger_on IN (SELECT id FROM items WHERE status='done')` read every done item on every
+    // call: 327 rows a call, 20,928 in the hour, the largest reader left after the snapshot storm. The same test by primary key reads one row
+    // per open item that has a trigger.
     const r = await run(db, `UPDATE items SET status='ready', updated_at=?
-      WHERE status='open' AND ${OWN_SQL()} AND (trigger_on IS NULL OR trigger_on IN (SELECT id FROM items WHERE status='done' AND ${OWN_SQL()}))`, ctx.nowIso, T, T);
+      WHERE status='open' AND ${OWN_SQL()} AND (trigger_on IS NULL OR EXISTS (SELECT 1 FROM items d WHERE d.id = items.trigger_on AND d.status='done' AND (d.tenant_id IS NULL OR d.tenant_id = ?)))`, ctx.nowIso, T, T);
     ctx.notes.push(`reconciled: ${drops.length} reopened, ${r.meta?.changes ?? 0} became ready`);
     await hireStep(db, ctx);  // MANAGERS-1: every manager that is on in the register has a runtime row before dispatch
   },

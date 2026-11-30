@@ -49,7 +49,8 @@ export async function onCloudflareAlert(request, { db, secret, fileItem, now = D
 // hourly: an open CF-ALERT item whose type has been quiet for QUIET_HOURS is closed with that evidence
 export async function settleCloudflareAlerts(db, { now = Date.now() } = {}) {
   await ensureTable(db);
-  const open = (await db.prepare("SELECT id, closing_probe FROM items WHERE id LIKE 'CF-ALERT-%' AND status NOT IN ('done','superseded','cancelled')").all()).results || [];
+  // READ-BUDGET-11: a LIKE on id cannot use the primary key here (666 rows a call); the same prefix as a range can
+  const open = (await db.prepare("SELECT id, closing_probe FROM items WHERE id >= 'CF-ALERT-' AND id < 'CF-ALERT.' AND status NOT IN ('done','superseded','cancelled')").all()).results || [];
   const closed = [], cutoff = new Date(now - QUIET_HOURS * 3600e3).toISOString(), nowIso = new Date(now).toISOString();
   for (const it of open) {
     const type = String(it.closing_probe || '').replace(/^cfalert:/, '');
