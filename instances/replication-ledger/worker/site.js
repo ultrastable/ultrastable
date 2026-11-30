@@ -9,7 +9,7 @@ import { FIELDS } from "./ledger.js";
 import { KINDS, OUTCOMES, STANDINGS, RUBRIC, attemptWeight } from "./standing.js";
 import { SIBLINGS } from "./promote.js";
 
-export const SITE = "https://replication-ledger.ultrastable.org";
+export const SITE = "https://replication-ledger.ultrastable.app";
 export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // What a reader can guess: the four standings a replication record can reach. thin and untested are not offered, they are not a verdict.

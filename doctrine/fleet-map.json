@@ -396,7 +396,7 @@
    "purpose": "Replication Ledger: which landmark findings held up and which failed, across many fields, updated as replications publish.",
    "layer": "tenant",
    "state": "live",
-   "live": "https://replication-ledger.ultrastable.org",
+   "live": "https://replication-ledger.ultrastable.app",
    "synced_from": [
     {
      "kind": "vendor",
