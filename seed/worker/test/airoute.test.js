@@ -74,4 +74,9 @@ test('the day total equals the sum over the call log whoever wrote it, and readi
   const plan = raw.prepare('EXPLAIN QUERY PLAN ' + delta.replaceAll('?1', '41')).all().map(x => x.detail).join(' | ');
   assert.match(plan, /SEARCH airouter_calls USING INTEGER PRIMARY KEY \(rowid>/, plan);
   assert.equal((await r.report()).neurons_today, 405, 'a third read with nothing new is the same total');
+  const r2 = createRouter({ db, ai: { run: async () => ({ response: 'x' }) }, models: [{ id: 'm', model: 'm', tier: 'free' }], now: () => t + 86400e3 });
+  assert.equal((await r2.report()).neurons_today, 0, 'the next day starts from zero, not from yesterday\'s total');
+  raw.prepare("INSERT INTO airouter_day (day, neurons, last_id) VALUES ('2026-10-01', 1, 1)").run();
+  await r2.call({ kind: 'k', prompt: 'hi', cache: false });
+  assert.deepEqual(raw.prepare('SELECT day FROM airouter_day ORDER BY day').all().map(x => x.day), ['2026-11-30', '2026-12-01'], 'day rows past 30 days are pruned with the call log');
 });

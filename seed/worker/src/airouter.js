@@ -57,7 +57,7 @@ const day = ms => new Date(ms).toISOString().slice(0, 10), month = ms => new Dat
 export function createRouter({ db, ai, models, now = () => Date.now(), config = {}, onFail = null }) {
   const cfg = { ...DEFAULTS, ...config }, inflight = new Map();
   let prunedDay = null;  // once a day per isolate: cache rows past 7 days and call rows past 30 days (stats are one row per kind and model, kept)
-  const prune = async () => { const d = day(now()); if (prunedDay === d) return; prunedDay = d; await db.prepare('DELETE FROM airouter_cache WHERE at<?1').bind(now() - 7 * 864e5).run(); await db.prepare('DELETE FROM airouter_calls WHERE at<?1').bind(now() - 30 * 864e5).run(); };
+  const prune = async () => { const d = day(now()); if (prunedDay === d) return; prunedDay = d; await db.prepare('DELETE FROM airouter_cache WHERE at<?1').bind(now() - 7 * 864e5).run(); await db.prepare('DELETE FROM airouter_calls WHERE at<?1').bind(now() - 30 * 864e5).run(); await db.prepare('DELETE FROM airouter_day WHERE day<?1').bind(day(now() - 30 * 864e5)).run(); };
   const spent = async () => { const r = await db.prepare('SELECT COALESCE(SUM(usd),0) u FROM airouter_calls WHERE at>=?1').bind(Date.parse(month(now()) + '-01T00:00:00Z')).first(); return Number(r && r.u) || 0; };
   // READ-BUDGET-11 (measured 2026-11-30, 04:00 hour): this sum re-read every free call of the day on each ask, 237 rows a call and 11,393 rows in
   // the hour, and grows with every call until midnight. The day's total is now kept in airouter_day with the id of the last call counted, so an
