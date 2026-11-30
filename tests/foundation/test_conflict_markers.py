@@ -27,6 +27,24 @@ class ConflictMarkers(unittest.TestCase):
         out, hard = ns["flatten_text"]("<<<<<<< HEAD\nmine\n=======\ntheirs\n>>>>>>> origin/main\n")
         self.assertEqual(hard, 1); self.assertIn("<<<<<<< HEAD", out)
 
+    def test_a_branch_edit_to_an_existing_ledger_row_survives_the_merge(self):
+        """LEDGER-ROW-EDIT-1: main-first for every shared row reverted #2930's probe edit on each conflict pass."""
+        import json
+        for path in ("scripts/resolve_generated.py", "seed/scripts/resolve_generated.py"):
+            src = (ROOT / path).read_text(encoding="utf-8")
+            ns = {"json": json}
+            exec(src[src.index("def merge_ledger("):src.index("def _base(")], ns)
+            row = lambda i, p: {"id": i, "probe": p}
+            base = {"v": 1, "rows": [row("a", "old"), row("b", "old"), row("c", "old")]}
+            ours = {"v": 1, "rows": [row("a", "mine"), row("b", "mine"), row("c", "old"), row("new-ours", "x")]}
+            theirs = {"v": 2, "rows": [row("a", "old"), row("b", "main"), row("c", "main"), row("new-main", "y")]}
+            out = ns["merge_ledger"](base, ours, theirs)
+            self.assertEqual(out["v"], 2, path)
+            self.assertEqual([(r["id"], r["probe"]) for r in out["rows"]],
+                             [("a", "mine"), ("b", "main"), ("c", "main"), ("new-main", "y"), ("new-ours", "x")], path)
+            self.assertEqual([r["probe"] for r in ns["merge_ledger"](None, ours, theirs)["rows"]][:3], ["old", "main", "main"], path)  # no base: main's row
+
+
 
 if __name__ == "__main__":
     unittest.main()
