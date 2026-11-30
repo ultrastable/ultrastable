@@ -18,7 +18,7 @@
   "worker": "ultrastable-base-rates"
  },
  "verify": {
-  "url": "https://base-rates.ultrastable.org/health",
+  "url": "https://base-rates.ultrastable.app/health",
   "expect": "\"clock\""
  },
  "loops": [],

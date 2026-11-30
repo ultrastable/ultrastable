@@ -7377,6 +7377,42 @@
    "title": "SELF-RESOLVE-1: open items are measured on GitHub against a bound",
    "body": "Session session_0156nqDroaiS542i2iu8RdAL found issues days old because drainwatch only counted open items. Evidence: drainwatch --sla now classifies each open issue and PR against its bound, remediate files an OL-SLA item with owner, trigger and probe, and tests/foundation/test_drainwatch.py passes.",
    "probe": "file:doctrine/self-resolve.json"
+  },
+  {
+   "id": "lesson-2026-11-30-unknowns-test-order-the-gap-test-must-not-depend-on-which-qu",
+   "kind": "lesson",
+   "date": "2026-11-30",
+   "title": "UNKNOWNS-TEST-ORDER: the gap test must not depend on which question is asked first",
+   "body": "test_gap_expands_the_objective_space_and_none_does_not took the first two asked keys; when the first ended in |meta the answer is filed as a seed candidate, so the assertion failed on main as repository data changed. The test now picks non-meta keys. Evidence: test_unknowns passes locally on this branch and failed on main d5bd1f3 before it. Live: n/a nothing is deployed by this change.",
+   "probe": "grep:tests/foundation/test_unknowns.py::must not decide this test",
+   "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+  },
+  {
+   "id": "decision-2026-11-30-domain-split-1-base-rates-moves-to-base-rates-ultrastable-ap",
+   "kind": "decision",
+   "date": "2026-11-30",
+   "title": "DOMAIN-SPLIT-1: base-rates moves to base-rates.ultrastable.app",
+   "body": "Domain policy set on 2026-11-29: tenant apps use ultrastable.app. This change rewrites the base-rates hostname in source files with scripts/move_tenant_domain.py and rebuilds generated files. The checks livelinks, liveclaims, fleetmap, tenantstd, resilience, clock, fullstack, discover, tenantpromo, tenantrepos and driftguard pass locally. The old hostname keeps answering until a redirect follows. Live: n/a the lane deploys this change.",
+   "probe": "grep:doctrine/topology.json::base-rates.ultrastable.app",
+   "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+  },
+  {
+   "id": "decision-2026-11-30-domain-split-1-tenant-apps-move-to-slug-ultrastable-app-one-",
+   "kind": "decision",
+   "date": "2026-11-30",
+   "title": "DOMAIN-SPLIT-1: tenant apps move to slug.ultrastable.app, one tenant per change",
+   "body": "Domain policy set on 2026-11-29: tenant apps use ultrastable.app and ultrastable.org stays for public-good demos such as Practical Solutions. scripts/move_tenant_domain.py SLUG rewrites one tenant's hostname in source files; this change applies it to what-works. Evidence: livelinks, liveclaims, fleetmap, tenantstd, resilience, clock, fullstack, discover, tenantpromo and tenantrepos checks pass locally. The old hostname keeps serving until a redirect follows. Live: n/a the lane deploys this change.",
+   "probe": "grep:scripts/move_tenant_domain.py::DOMAIN-SPLIT-1",
+   "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+  },
+  {
+   "id": "decision-2026-11-30-domain-split-1-open-questions-moves-to-open-questions-ultras",
+   "kind": "decision",
+   "date": "2026-11-30",
+   "title": "DOMAIN-SPLIT-1: open-questions moves to open-questions.ultrastable.app",
+   "body": "Domain policy set on 2026-11-29: tenant apps use ultrastable.app. This change rewrites the open-questions hostname in source files with scripts/move_tenant_domain.py and rebuilds generated files. The checks livelinks, liveclaims, fleetmap, tenantstd, resilience, clock, fullstack, discover, tenantpromo, tenantrepos and driftguard pass locally. The old hostname keeps answering until a redirect follows. Live: n/a the lane deploys this change.",
+   "probe": "grep:doctrine/topology.json::open-questions.ultrastable.app",
+   "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
   }
  ]
 }

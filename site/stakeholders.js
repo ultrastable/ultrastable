@@ -328,7 +328,7 @@ export default {
     }
    ],
    "domain": "org",
-   "home": "https://what-works.ultrastable.org/",
+   "home": "https://what-works.ultrastable.app/",
    "homeLabel": "Open the atlas"
   },
   {
@@ -364,7 +364,7 @@ export default {
    "status": "live",
    "summary": "Open Questions: a tenant system running on Ultrastable.",
    "domain": "org",
-   "home": "https://open-questions.ultrastable.org/",
+   "home": "https://open-questions.ultrastable.app/",
    "homeLabel": "Open Open Questions",
    "problem": "Public knowledge rarely says plainly what science does not know yet or where the evidence leans today, so people meet false certainty and funders lack a map of the questions worth answering.",
    "loop": "On its schedule a GitHub Actions run takes the next open question from its queue and searches Crossref for review abstracts. A model must return one sentence copied word for word that says where the evidence leans or that it is unresolved. Code (github/verify.mjs) publishes an entry only when the DOI is one of the fetched sources and the quote is literally in its abstract. A question with no such sentence stays in the queue as an issue, reads a new page of sources on each retry, and closes as not planned once its attempt cap is reached.",
@@ -392,7 +392,7 @@ export default {
    "status": "live",
    "summary": "Base Rates: a tenant system running on Ultrastable.",
    "domain": "org",
-   "home": "https://base-rates.ultrastable.org/",
+   "home": "https://base-rates.ultrastable.app/",
    "homeLabel": "Open Base Rates",
    "problem": "People and institutions forecast from the story in front of them and ignore how often such things usually go, which makes plans overconfident and wastes public money.",
    "loop": "On its schedule a GitHub Actions run takes the next reference class from its queue and searches Crossref for study abstracts. A model must return one sentence copied word for word that states a base rate. Code (github/verify.mjs) publishes an entry only when the DOI is one of the fetched sources, the quote is literally in its abstract and every number stated is in that quote. A class with no such sentence stays in the queue as an issue, reads a new page of sources on each retry, and closes as not planned once its attempt cap is reached.",
