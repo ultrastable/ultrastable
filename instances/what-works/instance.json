@@ -32,7 +32,7 @@
  "social": {
   "channels": [],
   "mode": "dry-run",
-  "queue": "https://what-works.ultrastable.org/social-queue.json",
+  "queue": "https://what-works.ultrastable.app/social-queue.json",
   "via": "core publisher seed/worker/src/social.js within social/gate.json, once the worker is live and the queue is listed there"
  },
  "runtime": {

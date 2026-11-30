@@ -8,8 +8,12 @@
 
 This file is the single source of truth for project memory. Chat memory, tool memory and platform memory stores are read-only pointers to this file and are never edited as a record. Every session starts by reading this file and ends by updating it. Nothing is done until it is deployed end to end; every open item is an issue or an owner card with a default in effect and a closing probe.
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
+- 2026-11-30: DOMAIN-SPLIT-1: move base-rates to base-rates.ultrastable.app (#2927)
+- 2026-11-30: DOMAIN-SPLIT-1: move What Works to what-works.ultrastable.app (#2926)
+- 2026-11-30: UNKNOWNS-TEST-ORDER: the gap test no longer depends on which question is asked first (#2932)
+- 2026-11-29: fix: issues and PRs resolve themselves in time (SELF-RESOLVE-1); retriage parses empty fields; cloud-session branches are reaped (#2918)
 - 2026-11-29: DIRECTED-LAUNCH-1: one request launches an app at <slug>.ultrastable.app (#2920)
 - 2026-11-29: feat(audit): tenant-flow files a finding when a live site lags its main (#2919)
 - 2026-11-28: ZERO-MINUTES-1: worker merged #2899

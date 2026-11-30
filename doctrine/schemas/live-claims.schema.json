@@ -50,7 +50,7 @@
         "dashboard.ultrastable.io": {
           "type": "string"
         },
-        "what-works.ultrastable.org": {
+        "what-works.ultrastable.app": {
           "type": "string"
         },
         "replication-ledger.ultrastable.app": {

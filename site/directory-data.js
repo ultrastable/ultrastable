@@ -40,7 +40,7 @@ export default [
  {
   "id": "replication-ledger",
   "name": "Replication Ledger",
-  "url": "https://replication-ledger.ultrastable.org/",
+  "url": "https://replication-ledger.ultrastable.app/",
   "repo": "https://github.com/ultrastable/replication-ledger",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",

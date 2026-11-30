@@ -167,10 +167,10 @@
       ],
       "health_urls": [
         "https://ultrastable-what-works.ultrastable.workers.dev/health",
-        "https://what-works.ultrastable.org/health"
+        "https://what-works.ultrastable.app/health"
       ],
       "health": {
-        "url": "https://what-works.ultrastable.org/health",
+        "url": "https://what-works.ultrastable.app/health",
         "age_min": "last_beat_minutes_ago"
       }
     },
@@ -350,7 +350,7 @@
       ],
       "health_urls": [
         "https://ultrastable-base-rates.ultrastable.workers.dev/health",
-        "https://base-rates.ultrastable.org/health"
+        "https://base-rates.ultrastable.app/health"
       ]
     }
   ],
