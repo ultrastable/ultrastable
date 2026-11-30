@@ -7490,6 +7490,22 @@
    "title": "A pull-request run of the lane does not try to write main",
    "body": "PR-RUN-NO-MAIN-WRITE-1: the main writer accepts only a run on refs/heads/main, so the lane job of a pull_request run went red on its adoption commit (#2932). scripts/lane.sh now leaves that commit to the lane workflow on main; test_server_owns_loops and test_lane_merger ran and pass. Live: n/a.",
    "probe": "grep:scripts/lane.sh::PR-RUN-NO-MAIN-WRITE-1"
+  },
+  {
+   "id": "lesson-2026-11-30-a-work-record-missing-a-field-still-renders",
+   "kind": "lesson",
+   "date": "2026-11-30",
+   "title": "A work record missing a field still renders",
+   "body": "RENDER-PARTIAL-1: worklog.render indexed fields a record can lack and raised KeyError goal in the worklog workflow. A missing field now renders as a dash; test_worklog ran and its 7 tests pass. Live: n/a, the next worklog run on main reads it.",
+   "probe": "grep:foundation/worklog.py::RENDER-PARTIAL-1"
+  },
+  {
+   "id": "lesson-2026-11-30-the-tenant-mover-follows-ledger-probes-and-the-smoke-checks-",
+   "kind": "lesson",
+   "date": "2026-11-30",
+   "title": "The tenant mover follows ledger probes and the smoke checks the old domain",
+   "body": "MOVE-PROBES-1: the tenant hostname mover skipped decision-ledger probe lines and protected callers, and no check read the result. The mover now rewrites probe lines and reports .github callers; move_tenant_domain.py --check and the live smoke check tenant-apps-not-on-org read the result. Live: scripts/smoke_live.py printed PASS tenant-apps-not-on-org for 7 tenants on 2026-11-30.",
+   "probe": "grep:scripts/smoke_live.py::tenant-apps-not-on-org"
   }
  ]
 }

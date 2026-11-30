@@ -36,15 +36,15 @@
     0,
     113520
    ],
-   "share_recent": 0.265,
-   "share_trend": 0.265,
+   "share_recent": 0.264,
+   "share_trend": 0.264,
    "slope": 732.3871,
    "total": 113520
   },
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47356,
+   "recent7": 47364,
    "series": [
     0,
     0,
@@ -75,17 +75,17 @@
     0,
     0,
     0,
-    47356
+    47364
    ],
    "share_recent": 0.11,
    "share_trend": 0.11,
-   "slope": 305.5226,
-   "total": 47356
+   "slope": 305.5742,
+   "total": 47364
   },
   {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 46754,
+   "recent7": 46757,
    "series": [
     0,
     0,
@@ -116,12 +116,12 @@
     0,
     0,
     0,
-    46754
+    46757
    ],
    "share_recent": 0.109,
    "share_trend": 0.109,
-   "slope": 301.6387,
-   "total": 46754
+   "slope": 301.6581,
+   "total": 46757
   },
   {
    "area": "seed/worker",
@@ -167,7 +167,7 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 30747,
+   "recent7": 30799,
    "series": [
     0,
     0,
@@ -198,17 +198,17 @@
     0,
     0,
     0,
-    30747
+    30799
    ],
    "share_recent": 0.072,
    "share_trend": 0.072,
-   "slope": 198.3677,
-   "total": 30747
+   "slope": 198.7032,
+   "total": 30799
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 28915,
+   "recent7": 28975,
    "series": [
     0,
     0,
@@ -239,12 +239,12 @@
     0,
     0,
     0,
-    28915
+    28975
    ],
    "share_recent": 0.067,
    "share_trend": 0.067,
-   "slope": 186.5484,
-   "total": 28915
+   "slope": 186.9355,
+   "total": 28975
   },
   {
    "area": "doctrine/schemas",
@@ -413,7 +413,7 @@
   {
    "area": "scripts",
    "quiet_days": 0,
-   "recent7": 6866,
+   "recent7": 6931,
    "series": [
     0,
     0,
@@ -444,12 +444,12 @@
     0,
     0,
     0,
-    6866
+    6931
    ],
    "share_recent": 0.016,
    "share_trend": 0.016,
-   "slope": 44.2968,
-   "total": 6866
+   "slope": 44.7161,
+   "total": 6931
   },
   {
    "area": "deploy/sibling-patches",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-11-30T04:17:20Z",
+ "at": "2026-11-30T04:19:09Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1684,7 +1684,7 @@
   {
    "loop": "provenance",
    "quiet_days": 0,
-   "rows": 533,
+   "rows": 535,
    "series": [
     0,
     0,
@@ -1715,9 +1715,9 @@
     164,
     17,
     6,
-    13
+    15
    ],
-   "slope": 2.4051
+   "slope": 2.418
   },
   {
    "loop": "resilience",
@@ -1874,7 +1874,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 998,
+   "rows": 999,
    "series": [
     0,
     0,
@@ -1905,9 +1905,9 @@
     206,
     149,
     97,
-    17
+    18
    ],
-   "slope": 4.6412
+   "slope": 4.6476
   },
   {
    "loop": "ultrastability",
