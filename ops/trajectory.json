@@ -44,7 +44,7 @@
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47296,
+   "recent7": 47305,
    "series": [
     0,
     0,
@@ -75,12 +75,12 @@
     0,
     0,
     0,
-    47296
+    47305
    ],
    "share_recent": 0.11,
    "share_trend": 0.11,
-   "slope": 305.1355,
-   "total": 47296
+   "slope": 305.1935,
+   "total": 47305
   },
   {
    "area": "foundation",
@@ -905,7 +905,7 @@
   {
    "area": "docs",
    "quiet_days": 0,
-   "recent7": 2127,
+   "recent7": 2129,
    "series": [
     0,
     0,
@@ -936,12 +936,12 @@
     0,
     0,
     0,
-    2127
+    2129
    ],
    "share_recent": 0.005,
    "share_trend": 0.005,
-   "slope": 13.7226,
-   "total": 2127
+   "slope": 13.7355,
+   "total": 2129
   },
   {
    "area": "agents",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-11-30T03:29:36Z",
+ "at": "2026-11-30T03:34:49Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1456,7 +1456,7 @@
   {
    "loop": "deploys",
    "quiet_days": 0,
-   "rows": 1822,
+   "rows": 1834,
    "series": [
     0,
     0,
@@ -1487,9 +1487,9 @@
     315,
     42,
     35,
-    36
+    48
    ],
-   "slope": 5.6992
+   "slope": 5.7766
   },
   {
    "loop": "executor-log",
@@ -1684,7 +1684,7 @@
   {
    "loop": "provenance",
    "quiet_days": 0,
-   "rows": 526,
+   "rows": 528,
    "series": [
     0,
     0,
@@ -1715,9 +1715,9 @@
     164,
     17,
     6,
-    6
+    8
    ],
-   "slope": 2.36
+   "slope": 2.3729
   },
   {
    "loop": "resilience",
@@ -1874,7 +1874,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 991,
+   "rows": 992,
    "series": [
     0,
     0,
@@ -1905,9 +1905,9 @@
     206,
     149,
     97,
-    10
+    11
    ],
-   "slope": 4.596
+   "slope": 4.6024
   },
   {
    "loop": "ultrastability",

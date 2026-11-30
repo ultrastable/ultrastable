@@ -7431,6 +7431,23 @@
    "body": "Measured 2026-11-29..30: the daily D1 copy (seed/worker/src/d1snapshot.js) read every table in one batch and held all rows in memory. Once ultrastable-org passed about 30 MB of rows the invocation was killed before the R2 object was written, so the 'already taken today' check never became true and every 10-minute cron read the whole database again: 144 full reads a day, about 1.2 million rows an hour against max_rows_read_per_hour 120000 (D1 query insights: SELECT * FROM table LIMIT n was 90 percent of rows read). That breach held the tick lean, so dispatch and execute ran once in three hours and the system merged none of its own changes. The last good copy is 2026-11-28. The copy now reads a page at a time by rowid into one gzip stream, and writes an attempt record to the bucket before the first read: at most 3 attempts a day, 2 hours apart. Rule for any once-a-day job: the marker that stops a retry is written before the expensive step, not after it.",
    "probe": "grep:seed/worker/src/d1snapshot.js::MAX_ATTEMPTS",
    "session": "session_0156nqDufSAJUwj89zUfvMv7"
+  },
+  {
+   "id": "decision-2026-11-30-domain-split-1-unlearn-moves-to-unlearn-ultrastable-app",
+   "kind": "decision",
+   "date": "2026-11-30",
+   "title": "DOMAIN-SPLIT-1: unlearn moves to unlearn.ultrastable.app",
+   "body": "Domain policy set on 2026-11-29: tenant apps use ultrastable.app. This change rewrites the unlearn hostname in source files with scripts/move_tenant_domain.py and rebuilds generated files. The checks livelinks, liveclaims, fleetmap, tenantstd, resilience, clock, fullstack, discover, tenantpromo, tenantrepos and driftguard pass locally. The old hostname keeps answering until a redirect follows. Live: n/a the lane deploys this change.",
+   "probe": "grep:doctrine/topology.json::unlearn.ultrastable.app",
+   "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+  },
+  {
+   "id": "lesson-2026-11-30-decision-ledger-probes-follow-a-tenant-hostname-move",
+   "kind": "lesson",
+   "date": "2026-11-30",
+   "title": "Decision-ledger probes follow a tenant hostname move",
+   "body": "A tenant hostname move must also update decision-ledger probes that grep the old host; the unlearn probe failed CLOSED-LOOP-1 after the move. Live: n/a nothing is deployed by this change.",
+   "probe": "grep:doctrine/decision-ledger.json::unlearn.ultrastable.app/feed.json"
   }
  ]
 }
