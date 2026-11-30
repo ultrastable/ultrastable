@@ -4,77 +4,77 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": false,
    "value": 0.692
   },
   "owner_interventions": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": false,
    "value": 70
   },
   "research_in_code": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": false,
    "value": 0.564
   },
   "second_loop_keep_rate": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": false,
    "value": 0.067
   },
   "self_shipping": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": false,
    "value": 0.714
   },
   "spec_quality": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": false,
    "value": 0.306
   },
   "spend": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": false,
    "value": 8.77
   },
   "stalled_clocks": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": false,
    "value": 5
   },
   "survival_levels": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": true,
    "value": 3
   },
   "ui_findings": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": true,
    "value": 730
   },
   "value": {
-   "at": "2026-11-30T05:08:18Z",
+   "at": "2026-11-30T05:19:59Z",
    "ok": true,
    "value": 13.569
   }
