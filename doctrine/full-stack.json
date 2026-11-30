@@ -3,7 +3,7 @@
  "systems": {
   "ultrastable": {"backend": "https://ultrastable-tick.ultrastable.workers.dev/health"},
   "practical-solutions": {"backend": "https://tenant-ps-core.ultrastable.workers.dev/agencies.json"},
-  "unlearn": {"backend": "https://unlearn.ultrastable.org/api/freshness"},
+  "unlearn": {"backend": "https://unlearn.ultrastable.app/api/freshness"},
   "second-tenant": {"backend": "https://ultrastable-seed-second-tenant.ultrastable.workers.dev/health", "repo": "ultrastable/second-tenant", "public_repo": true, "frontend": "https://ultrastable-seed-second-tenant.ultrastable.workers.dev/"}
  },
  "user_agent": "ultrastable-fullstack-probe/1"

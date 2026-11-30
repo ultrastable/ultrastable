@@ -8,7 +8,7 @@ Ultrastable runs on itself (`python3 -m foundation selfhost`).
 
 > "Most of what kids want to learn, you can't teach them." (Rob, a coach at Agora, in Rutger Bregman, *Humankind*, chapter "Homo Ludens".) The coaches there "nurture and challenge, encourage and guide", and "have to unlearn much of their training as teachers."
 
-## The encyclopedia (unlearn.ultrastable.org)
+## The encyclopedia (unlearn.ultrastable.app)
 
 Unlearn is an evidence encyclopedia of popular beliefs the evidence contradicts, in six topics: crime and justice, children and learning, how minds mislead, health and safety, money and work, society and policy. It is point and click in the shape of Practical Solutions: topic tiles, entry cards with an evidence meter, a play mode (`/play`), search, and a method page (`/how`).
 

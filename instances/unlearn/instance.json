@@ -35,7 +35,7 @@
       "buffer"
     ],
     "mode": "live",
-    "queue": "https://unlearn.ultrastable.org/social-queue.json",
+    "queue": "https://unlearn.ultrastable.app/social-queue.json",
     "via": "core publisher seed/worker/src/social.js on the platform's connected accounts, within social/gate.json"
   },
   "runtime": {

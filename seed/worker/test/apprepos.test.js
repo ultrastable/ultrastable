@@ -282,13 +282,13 @@ test('a deploy is recorded as a production Deployment with its live URL on the r
     return w.f(url, init);
   };
   const sha = 'a'.repeat(40);
-  const r = await recordDeployment(w.db, w.env, T, { repo: 'ultrastable/unlearn', sha, url: 'https://unlearn.ultrastable.org/' }, { fetch: f });
+  const r = await recordDeployment(w.db, w.env, T, { repo: 'ultrastable/unlearn', sha, url: 'https://unlearn.ultrastable.app/' }, { fetch: f });
   assert.equal(r.ok, true); assert.equal(r.deployment, 5);
   assert.equal(posts[0].ref, sha); assert.equal(posts[0].environment, 'production'); assert.deepEqual(posts[0].required_contexts, []);
-  assert.equal(posts[1].state, 'success'); assert.equal(posts[1].environment_url, 'https://unlearn.ultrastable.org/');
+  assert.equal(posts[1].state, 'success'); assert.equal(posts[1].environment_url, 'https://unlearn.ultrastable.app/');
   for (const bad of [{ repo: 'other/x', sha, url: 'https://x.y' }, { repo: 'ultrastable/unlearn', sha: 'abc', url: 'https://x.y' }, { repo: 'ultrastable/unlearn', sha, url: 'http://x.y' }]) assert.equal((await recordDeployment(w.db, w.env, T, bad, { fetch: f })).ok, false);
   grant = false;
-  const no = await recordDeployment(w.db, w.env, T, { repo: 'ultrastable/unlearn', sha, url: 'https://unlearn.ultrastable.org/' }, { fetch: f });
+  const no = await recordDeployment(w.db, w.env, T, { repo: 'ultrastable/unlearn', sha, url: 'https://unlearn.ultrastable.app/' }, { fetch: f });
   assert.equal(no.ok, false); assert.equal(no.waiting_on, 'code-app-scope'); assert.match(no.error, /Deployments: write/);
 });
 

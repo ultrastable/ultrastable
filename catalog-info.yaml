@@ -363,8 +363,8 @@ metadata:
     backstage.io/source-location: "url:https://github.com/ultrastable/ultrastable/tree/main/worker/index.js"
     github.com/project-slug: "ultrastable/unlearn"
   links:
-    - url: "https://unlearn.ultrastable.org"
-      title: "unlearn.ultrastable.org"
+    - url: "https://unlearn.ultrastable.app"
+      title: "unlearn.ultrastable.app"
 spec:
   type: "service"
   lifecycle: "production"

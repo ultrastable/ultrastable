@@ -20,7 +20,7 @@ class LiveLinks(unittest.TestCase):
 
     def test_a_block_links_the_address_health_and_statements(self):
         b = L.block("unlearn", REPO)
-        for part in ("**Running at [https://unlearn.ultrastable.org]", "/health", "/claims.json", "`ultrastable-unlearn`", "https://ultrastable.io/directory"):
+        for part in ("**Running at [https://unlearn.ultrastable.app]", "/health", "/claims.json", "`ultrastable-unlearn`", "https://ultrastable.io/directory"):
             self.assertIn(part, b)
         self.assertTrue(b.startswith(L.START) and b.rstrip().endswith(L.END))
 

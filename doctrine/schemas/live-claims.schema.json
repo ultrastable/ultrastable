@@ -56,7 +56,7 @@
         "replication-ledger.ultrastable.org": {
           "type": "string"
         },
-        "unlearn.ultrastable.org": {
+        "unlearn.ultrastable.app": {
           "type": "string"
         }
       }

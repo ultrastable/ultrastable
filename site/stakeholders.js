@@ -300,7 +300,7 @@ export default {
     }
    ],
    "domain": "org",
-   "home": "https://unlearn.ultrastable.org/",
+   "home": "https://unlearn.ultrastable.app/",
    "homeLabel": "Open the encyclopedia"
   },
   {

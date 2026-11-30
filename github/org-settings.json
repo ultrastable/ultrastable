@@ -47,7 +47,7 @@
     },
     "ultrastable/unlearn": {
       "description": "Unlearn: popular beliefs and famous findings set against the evidence. A tenant system running on Ultrastable.",
-      "homepage": "https://unlearn.ultrastable.org/",
+      "homepage": "https://unlearn.ultrastable.app/",
       "topics": [
         "autonomous-agents",
         "built-on-ultrastable",

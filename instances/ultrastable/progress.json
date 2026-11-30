@@ -51,15 +51,15 @@
    "id": "unlearn",
    "name": "Unlearn",
    "repo": "ultrastable/unlearn",
-   "url": "https://unlearn.ultrastable.org/",
-   "feed": "https://unlearn.ultrastable.org/feed.xml",
+   "url": "https://unlearn.ultrastable.app/",
+   "feed": "https://unlearn.ultrastable.app/feed.xml",
    "expect_hours": 168,
    "heal": [
     "vendor-sync.yml",
     "ci.yml"
    ],
    "stickiness": {
-    "content_feed": "https://unlearn.ultrastable.org/feed.json",
+    "content_feed": "https://unlearn.ultrastable.app/feed.json",
     "domains": [
      "crime",
      "children",
