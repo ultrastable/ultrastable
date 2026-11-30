@@ -139,8 +139,8 @@
    ],
    "example": {
     "name": "Unlearn",
-    "url": "https://unlearn.ultrastable.org",
-    "probe": "https://unlearn.ultrastable.org/health",
+    "url": "https://unlearn.ultrastable.app",
+    "probe": "https://unlearn.ultrastable.app/health",
     "repo": "ultrastable/unlearn"
    }
   }

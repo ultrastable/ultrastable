@@ -311,7 +311,7 @@
    "purpose": "Unlearn: popular beliefs where the evidence points another way, with graded evidence, named sources and a loop that keeps checking them.",
    "layer": "tenant",
    "state": "live",
-   "live": "https://unlearn.ultrastable.org",
+   "live": "https://unlearn.ultrastable.app",
    "synced_from": [
     {
      "kind": "vendor",

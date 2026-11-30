@@ -134,10 +134,10 @@
       ],
       "health_urls": [
         "https://ultrastable-unlearn.ultrastable.workers.dev/health",
-        "https://unlearn.ultrastable.org/health"
+        "https://unlearn.ultrastable.app/health"
       ],
       "health": {
-        "url": "https://unlearn.ultrastable.org/health",
+        "url": "https://unlearn.ultrastable.app/health",
         "age_min": "last_beat_minutes_ago"
       }
     },

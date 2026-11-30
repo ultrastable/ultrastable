@@ -90,7 +90,7 @@ class Standard(unittest.TestCase):
 
     def test_homepage_is_where_it_runs(self):
         p = rs.plan(ROOT)
-        self.assertEqual(p["unlearn"]["homepage"], "https://unlearn.ultrastable.org/")
+        self.assertEqual(p["unlearn"]["homepage"], "https://unlearn.ultrastable.app/")
         self.assertEqual(p["replication-ledger"]["homepage"], "https://replication-ledger.ultrastable.app/")
         self.assertIn("ultrastable.org", p["practical-solutions"]["homepage"])
         self.assertIn("second-tenant", p["second-tenant"]["homepage"])

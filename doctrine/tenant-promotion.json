@@ -21,7 +21,7 @@
       "showcase": "practical-solutions"
     },
     "unlearn": {
-      "queue": "https://unlearn.ultrastable.org/social-queue.json",
+      "queue": "https://unlearn.ultrastable.app/social-queue.json",
       "showcase": "unlearn"
     },
     "what-works": {
