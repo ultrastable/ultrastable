@@ -22,7 +22,7 @@ export default [
  {
   "id": "unlearn",
   "name": "Unlearn",
-  "url": "https://unlearn.ultrastable.org/",
+  "url": "https://unlearn.ultrastable.app/",
   "repo": "https://github.com/ultrastable/unlearn",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",

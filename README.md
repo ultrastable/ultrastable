@@ -78,7 +78,7 @@ Code is the only memory. All project state lives in this repository (docs/PROJEC
 | ultrastable | [https://ultrastable.io](https://ultrastable.io/) | [ultrastable/ultrastable](https://github.com/ultrastable/ultrastable) |
 | second-tenant | [https://ultrastable-seed-second-tenant.ultrastable.workers.dev](https://ultrastable-seed-second-tenant.ultrastable.workers.dev/) | [ultrastable/second-tenant](https://github.com/ultrastable/second-tenant) |
 | practical-solutions | [https://ultrastable.org](https://ultrastable.org/) | [ultrastable/practical-solutions](https://github.com/ultrastable/practical-solutions) |
-| unlearn | [https://unlearn.ultrastable.org](https://unlearn.ultrastable.org/) | [ultrastable/unlearn](https://github.com/ultrastable/unlearn) |
+| unlearn | [https://unlearn.ultrastable.app](https://unlearn.ultrastable.app/) | [ultrastable/unlearn](https://github.com/ultrastable/unlearn) |
 | what-works | [https://what-works.ultrastable.app](https://what-works.ultrastable.app/) | [ultrastable/what-works](https://github.com/ultrastable/what-works) |
 | replication-ledger | [https://replication-ledger.ultrastable.app](https://replication-ledger.ultrastable.app/) | [ultrastable/replication-ledger](https://github.com/ultrastable/replication-ledger) |
 | base-rates | [https://base-rates.ultrastable.app](https://base-rates.ultrastable.app/) | [ultrastable/base-rates](https://github.com/ultrastable/base-rates) |

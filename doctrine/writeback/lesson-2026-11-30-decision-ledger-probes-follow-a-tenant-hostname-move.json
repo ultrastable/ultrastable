@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-11-30-decision-ledger-probes-follow-a-tenant-hostname-move",
+    "kind": "lesson",
+    "date": "2026-11-30",
+    "title": "Decision-ledger probes follow a tenant hostname move",
+    "body": "A tenant hostname move must also update decision-ledger probes that grep the old host; the unlearn probe failed CLOSED-LOOP-1 after the move. Live: n/a nothing is deployed by this change.",
+    "probe": "grep:doctrine/decision-ledger.json::unlearn.ultrastable.app/feed.json"
+  },
+  "kind": "lesson",
+  "title": "Decision-ledger probes follow a tenant hostname move",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}

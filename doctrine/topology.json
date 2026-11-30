@@ -294,7 +294,7 @@
     },
     {
       "id": "ultrastable-unlearn",
-      "pulse": "https://unlearn.ultrastable.org/pulse/watch",
+      "pulse": "https://unlearn.ultrastable.app/pulse/watch",
       "state": "live",
       "role": "Unlearn tenant app (ultrastable/unlearn): coaching moves for the adult beside a curious child; hourly beat re-learns move weights, measures, opens the next phase when its gates hold, prunes by retention",
       "main": "worker/index.js",
@@ -316,7 +316,7 @@
         ]
       },
       "routes": [
-        "unlearn.ultrastable.org"
+        "unlearn.ultrastable.app"
       ]
     },
     {

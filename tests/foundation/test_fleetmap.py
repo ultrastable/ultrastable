@@ -311,7 +311,7 @@ class Identity(unittest.TestCase):
     def test_every_row_says_where_it_runs_and_a_wrong_address_fails(self):
         m = fm.load(REPO)
         self.assertTrue(all("live" in r for r in m["repos"].values()))
-        self.assertEqual(m["repos"]["ultrastable/unlearn"]["live"], "https://unlearn.ultrastable.org")
+        self.assertEqual(m["repos"]["ultrastable/unlearn"]["live"], "https://unlearn.ultrastable.app")
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             for rel in ("doctrine", "github", "seed", "agents", "instances", ".github/workflows", "foundation"):
@@ -338,7 +338,7 @@ class Manifests(unittest.TestCase):
             for rel in ("doctrine", "github", "seed", "agents", "instances", ".github/workflows", "foundation"):
                 shutil.copytree(REPO / rel, root / rel, ignore=shutil.ignore_patterns("__pycache__", "node_modules"))
             shutil.copy(REPO / "ultrastable.json", root / "ultrastable.json")
-            ident = {"name": "Unlearn", "slug": "unlearn", "summary": "A changed summary that is long enough to be valid.", "repo": "ultrastable/unlearn", "public_url": "https://unlearn.ultrastable.org",
+            ident = {"name": "Unlearn", "slug": "unlearn", "summary": "A changed summary that is long enough to be valid.", "repo": "ultrastable/unlearn", "public_url": "https://unlearn.ultrastable.app",
                      "license": "MIT", "layer": "tenant", "visibility": "public", "visibility_reason": "public by default", "runs_as": [{"provider": "cloudflare", "kind": "worker", "name": "ultrastable-unlearn"}]}
             (clones / "unlearn").mkdir(parents=True)
             (clones / "unlearn/ultrastable.json").write_text(json.dumps({"identity": ident}))

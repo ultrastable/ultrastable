@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "decision-2026-11-30-domain-split-1-unlearn-moves-to-unlearn-ultrastable-app",
+  "kind": "decision",
+  "date": "2026-11-30",
+  "title": "DOMAIN-SPLIT-1: unlearn moves to unlearn.ultrastable.app",
+  "body": "Domain policy set on 2026-11-29: tenant apps use ultrastable.app. This change rewrites the unlearn hostname in source files with scripts/move_tenant_domain.py and rebuilds generated files. The checks livelinks, liveclaims, fleetmap, tenantstd, resilience, clock, fullstack, discover, tenantpromo, tenantrepos and driftguard pass locally. The old hostname keeps answering until a redirect follows. Live: n/a the lane deploys this change.",
+  "probe": "grep:doctrine/topology.json::unlearn.ultrastable.app",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+ },
+ "kind": "decision",
+ "title": "DOMAIN-SPLIT-1: unlearn moves to unlearn.ultrastable.app",
+ "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}

@@ -141,21 +141,21 @@ class Scaffold(unittest.TestCase):
 
 class LiveBlock(unittest.TestCase):
     def test_a_deployed_tenant_links_its_url_from_the_registry_and_a_wrong_or_missing_url_fails(self):
-        self.assertEqual(T.deployment("unlearn", REPO), (True, "https://unlearn.ultrastable.org"))
+        self.assertEqual(T.deployment("unlearn", REPO), (True, "https://unlearn.ultrastable.app"))
         self.assertEqual(T.deployment(PLANNED, REPO), (False, ""))
         d = scratch()
         (d / "instance.json").write_text(json.dumps({"slug": "unlearn", "name": "Unlearn"}))
         block, ident = T.live_block("unlearn", REPO), T.identity("unlearn", d, STD, REPO)
-        self.assertEqual(ident["public_url"], "https://unlearn.ultrastable.org")
+        self.assertEqual(ident["public_url"], "https://unlearn.ultrastable.app")
         self.assertEqual(ident["runs_as"][0]["name"], "ultrastable-unlearn")
-        for need in ("(https://unlearn.ultrastable.org/)", "`ultrastable-unlearn`", "https://unlearn.ultrastable.org/health", "https://unlearn.ultrastable.org/claims.json", "https://ultrastable.io/directory"):
+        for need in ("(https://unlearn.ultrastable.app/)", "`ultrastable-unlearn`", "https://unlearn.ultrastable.app/health", "https://unlearn.ultrastable.app/claims.json", "https://ultrastable.io/directory"):
             self.assertIn(need, block)
         (d / "README.md").write_text("# Unlearn\n\n" + block + "\n")
         self.assertEqual(T.live_problems(d, "unlearn", STD, REPO, ident), [])
         self.assertEqual(T.live_problems(d, "unlearn", STD, None, ident), [], "the tenant-side reading, with no registries")
-        (d / "README.md").write_text("# Unlearn\n\n" + block.replace("unlearn.ultrastable.org", "unlearn.example.org") + "\n")
-        self.assertTrue(any("the registry says unlearn runs at https://unlearn.ultrastable.org" in b for b in T.live_problems(d, "unlearn", STD, REPO)))
-        self.assertTrue(any("ultrastable.json says public_url is https://unlearn.ultrastable.org" in b for b in T.live_problems(d, "unlearn", STD, None, ident)))
+        (d / "README.md").write_text("# Unlearn\n\n" + block.replace("unlearn.ultrastable.app", "unlearn.example.org") + "\n")
+        self.assertTrue(any("the registry says unlearn runs at https://unlearn.ultrastable.app" in b for b in T.live_problems(d, "unlearn", STD, REPO)))
+        self.assertTrue(any("ultrastable.json says public_url is https://unlearn.ultrastable.app" in b for b in T.live_problems(d, "unlearn", STD, None, ident)))
         (d / "README.md").write_text("# Unlearn\n\nNo block.\n")
         self.assertTrue(any("no Live block" in b for b in T.live_problems(d, "unlearn", STD, REPO)))
 
@@ -204,7 +204,7 @@ BASE_RATES_OLD = {"identity": {  # ultrastable/base-rates' ultrastable.json as i
     "runs_as": {"platform": "github", "worker": None, "deployed": True, "deployed_from": "main", "deployed_by": "ultrastable/base-rates loop.yml (GitHub Actions to GitHub Pages)"}}}
 DID_IT_WORK_OLD = {"identity": {**BASE_RATES_OLD["identity"], "name": "Did It Work?", "slug": "did-it-work", "repo": "ultrastable/did-it-work", "public_url": None,
                                 "runs_as": {"platform": "cloudflare-workers", "worker": "ultrastable-did-it-work", "deployed": False}}}  # nothing deployed
-UNLEARN_OLD = {"identity": {**BASE_RATES_OLD["identity"], "name": "Unlearn", "slug": "unlearn", "repo": "ultrastable/unlearn", "public_url": "https://unlearn.ultrastable.org",
+UNLEARN_OLD = {"identity": {**BASE_RATES_OLD["identity"], "name": "Unlearn", "slug": "unlearn", "repo": "ultrastable/unlearn", "public_url": "https://unlearn.ultrastable.app",
                             "runs_as": {"platform": "cloudflare-workers", "worker": "ultrastable-unlearn", "deployed": True}}}
 KIT = T._module(REPO / "seed/scripts/surfaces.py", "test_tenantstd_surfaces")
 
@@ -246,7 +246,7 @@ class Normalize(unittest.TestCase):
     def test_with_no_registry_a_tenants_own_copy_keeps_the_manifests_statement(self):
         i = T.normalize_identity(UNLEARN_OLD["identity"])
         self.assertEqual([(r["provider"], r["name"]) for r in i["runs_as"]], [("cloudflare", "ultrastable-unlearn")])
-        self.assertEqual((i["public_url"], i["status"]), ("https://unlearn.ultrastable.org", "live"))
+        self.assertEqual((i["public_url"], i["status"]), ("https://unlearn.ultrastable.app", "live"))
 
     def test_the_scaffold_puts_an_older_manifest_in_shape_before_it_renders(self):
         d = scratch()
@@ -256,7 +256,7 @@ class Normalize(unittest.TestCase):
         (d / "ultrastable.json").write_text(json.dumps(UNLEARN_OLD))
         T.scaffold(d, "unlearn", REPO, STD)
         self.assertEqual(KIT.check_manifest(d), [])
-        self.assertEqual(json.loads((d / "ultrastable.json").read_text())["identity"]["runs_as"][0]["routes"], ["unlearn.ultrastable.org"])
+        self.assertEqual(json.loads((d / "ultrastable.json").read_text())["identity"]["runs_as"][0]["routes"], ["unlearn.ultrastable.app"])
         bad = [b for b in T.check_tenant(d, without_exception("unlearn"), REPO) if b.split(":")[0] in ("conform", "live", "identity")]
         self.assertEqual(bad, [])  # every conformance file is in place, and its Live block is the one the registries render
 
