@@ -169,7 +169,13 @@ if [ "${GITHUB_WORKFLOW:-}" = lane ] || [ "${LANE_ADOPT:-}" = 1 ]; then
   if (cd "$root" && python3 -m foundation loopowner --adopt --apply); then
     # MEMORY-REFRESH-1: record merged work in the project memory before it goes stale and fails every pull request's memory check
     (cd "$root" && python3 scripts/memory_refresh.py) || echo "lane: memory refresh failed" >&2
-    if [ -n "$(git -C "$root" status --porcelain docs/issues docs/PROJECT-MEMORY.md ops/rules ops/perception-cost.jsonl dashboard/snapshot.json)" ]; then
+    # PR-RUN-NO-MAIN-WRITE-1 (2026-11-30, the `lane` job on #2932): the main writer accepts a run's token only when its ref is refs/heads/main
+    # (seed/worker/src/maincommit.js). The `lane` job in checks.yml runs on a pull_request event, so its commit was answered 404 five times, the
+    # direct push was refused by the ruleset (GH013) and the job went red on a pull request whose own checks were green. Such a run leaves the
+    # adoption commit to the lane workflow, which runs on main.
+    if [ -n "${GITHUB_REF:-}" ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+      echo "lane: this run's ref is $GITHUB_REF; the adoption commit is left to the lane workflow on main"
+    elif [ -n "$(git -C "$root" status --porcelain docs/issues docs/PROJECT-MEMORY.md ops/rules ops/perception-cost.jsonl dashboard/snapshot.json)" ]; then
       git -C "$root" config user.name "ultrastable-lane"; git -C "$root" config user.email "actions@users.noreply.github.com"
       # LANE-DASHBOARD-1: the adoption items change the issue count the dashboard carries; rebuild it in the same commit, or main fails its own stale check
       (cd "$root" && python3 scripts/build_dashboard.py >/dev/null) || echo "lane: dashboard rebuild failed" >&2
