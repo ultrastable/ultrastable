@@ -1,26 +1,8 @@
 [
  {
-  "id": "Q-TEMPORAL-7cddbbbd11",
-  "title": "Q-TEMPORAL-7cddbbbd11: neglect: area:tools",
-  "body": "Temporal loop finding (neglect) in tools: decay: 3 commits in 3 days after 168 in the 13 days before (12.9 a day). Seen in 1 runs since 2026-11-29T15:31:30Z. Advocate: operations.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area tools gets at least 19 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 7cddbbbd11` recomputes it from the repository's own history).",
-  "labels": [
-   "temporal",
-   "agent-task"
-  ]
- },
- {
-  "id": "Q-TEMPORAL-55c354d3c4",
-  "title": "Q-TEMPORAL-55c354d3c4: neglect: area:ux",
-  "body": "Temporal loop finding (neglect) in ux: decay: 1 commits in 3 days after 61 in the 13 days before (4.7 a day). Seen in 1 runs since 2026-11-29T15:31:30Z. Advocate: uiux-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area ux gets at least 7 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 55c354d3c4` recomputes it from the repository's own history).",
-  "labels": [
-   "temporal",
-   "agent-task"
-  ]
- },
- {
-  "id": "Q-TEMPORAL-01bb7480cb",
-  "title": "Q-TEMPORAL-01bb7480cb: neglect: area:workflows",
-  "body": "Temporal loop finding (neglect) in workflows: decay: 4 commits in 3 days after 87 in the 13 days before (6.7 a day). Seen in 1 runs since 2026-11-29T15:31:30Z. Advocate: infrastructure-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area workflows gets at least 10 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 01bb7480cb` recomputes it from the repository's own history).",
+  "id": "Q-TEMPORAL-8806bd4059",
+  "title": "Q-TEMPORAL-8806bd4059: neglect: area:root",
+  "body": "Temporal loop finding (neglect) in root: decay: 1 commits in 3 days after 41 in the 14 days before (2.9 a day). Seen in 1 runs since 2026-11-30T19:05:44Z. Advocate: product-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area root gets at least 4 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 8806bd4059` recomputes it from the repository's own history).",
   "labels": [
    "temporal",
    "agent-task"
