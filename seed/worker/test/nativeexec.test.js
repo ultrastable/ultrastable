@@ -79,7 +79,7 @@ test('the D1 lane opens a PR for a needs-code item and marks it in-pr with the m
   const db = codeDb(), { f, log } = fakeGh();
   const bodies = [];
   const f2 = async (url, o = {}) => { if (o.method === 'POST' && url.endsWith('/pulls')) bodies.push(JSON.parse(o.body).body); return f(url, o); };
-  const ag = async () => ({ summary: 'card', adapter: 'workers-ai-glm', model: '@cf/zai-org/glm-4.7-flash', files: [{ path: 'site/agentic.js', content: 'new' }] });
+  const ag = async () => ({ summary: 'card', adapter: 'workers-ai-glm', model: '@cf/zai-org/glm-4.7-flash', files: [{ path: 'site/agentic.js', content: 'new' }, { path: 'site/agentic.test.js', content: 'its test' }] });  // NATIVE-FIT-1: a new file comes with the test that runs it
   const r = await runDbQueue({ ...env, DB: db }, { fetchImpl: f2, agent: ag, now: T });
   assert.equal(r.ok, true, r.detail);
   assert.ok(log.some(l => l.startsWith('POST /repos/o/r/git/refs')));
@@ -135,4 +135,21 @@ test('NATIVE-ONE-PR-1: an item with an open worker PR is not worked again', asyn
   const f = async url => ({ status: 200, ok: true, text: async () => JSON.stringify(url.includes('/pulls?state=open') ? [{ head: { ref: `worker/${slugOf('ROADMAP-X')}-202611200040` } }] : {}) });
   const r = await run({ ...env, DB: db }, { fetchImpl: f, agent: async () => { asked++; return {}; }, now: 0 });
   assert.equal(r.idle, true); assert.equal(asked, 0);
+});
+
+test('NATIVE-FIT-1: the three worker pull requests that sat red (#2922, #2924, #2895) are refused before a pull request is opened', async () => {
+  const { stubGuard, orphanGuard } = await import('../src/nativeexec.js');
+  const fresh = () => true, old = () => false, mixed = p => p !== 'seed/worker/src/index.js';
+  const both = (files, isNew) => { stubGuard(files, isNew); orphanGuard(files, isNew); };
+  assert.throws(() => both([{ path: 'tests/server/connector/health/probe.test.ts', content: "import { it } from 'vitest';\n" }], fresh), /unfit: .* file type this repository does not run/);
+  assert.throws(() => both([{ path: 'tests/roadmap/agent-scoreboard-close.spec.ts', content: 'x' }], fresh), /unfit/);
+  assert.throws(() => both([{ path: 'tests/roadmap/close.spec.js', content: 'export const a = 1;\n' }], fresh), /a test no runner here collects/);
+  assert.throws(() => both([{ path: 'agents/a2a-v1.0-agent.json', content: '{"id":"a2a-v1"}' }], fresh), /orphan: the change only adds files that nothing/);
+  assert.throws(() => both([{ path: 'seed/worker/src/scoreboard.js', content: 'export const score = (a) => a.length;\n' }], fresh), /orphan/);
+  // what a working change looks like passes: a new module with its test, a new module wired into an existing file, a lone test, a migration, an edit
+  assert.doesNotThrow(() => both([{ path: 'seed/worker/src/scoreboard.js', content: 'export const score = (a) => a.length;\n' }, { path: 'seed/worker/test/scoreboard.test.js', content: "import test from 'node:test';\n" }], fresh));
+  assert.doesNotThrow(() => both([{ path: 'seed/worker/src/scoreboard.js', content: 'export const score = (a) => a.length;\n' }, { path: 'seed/worker/src/index.js', content: "import './scoreboard.js';\n" }], mixed));
+  assert.doesNotThrow(() => both([{ path: 'tests/foundation/test_scoreboard.py', content: 'import unittest\n' }], fresh));
+  assert.doesNotThrow(() => both([{ path: 'seed/worker/migrations/0099_scoreboard.sql', content: 'CREATE TABLE s (a TEXT);\n' }], fresh));
+  assert.doesNotThrow(() => both([{ path: 'legacy/odd.spec.ts', content: 'x' }], old));  // an existing file is not judged here
 });
