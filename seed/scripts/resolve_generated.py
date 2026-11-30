@@ -2,16 +2,32 @@
 # SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 # Copyright (c) Ultrastable
 """LANE-WATCH-1: resolve the merge conflicts that every PR hits because they sit in generated or append-only files, after `git merge origin/main`.
-Rules: doctrine/decision-ledger.json = union of rows by id (main first); ops/*.jsonl and docs/PROJECT-MEMORY.md = both sides, conflict markers dropped; ops/transparency.json and
+Rules: doctrine/decision-ledger.json = union of rows by id (main's row, or the branch's when only the branch changed it); ops/*.jsonl and docs/PROJECT-MEMORY.md = both sides, conflict markers dropped; ops/transparency.json and
 site/dashboard-data.js = main's side, then `python3 scripts/build_dashboard.py` regenerates the dashboard; site/claims-data.js = main's side, then `claims --fix --apply` rewrites it from the merged registry. Prints what it did; exits 1 when other files still conflict."""
 import json, re, subprocess, sys
 
 def sh(*a): return subprocess.run(a, capture_output=True, text=True).stdout
+def merge_ledger(base, ours, theirs):
+    """LEDGER-ROW-EDIT-1 (2026-11-30, #2930): the ledger is the union of rows by id, in main's order. A row both sides carry is main's unless
+    only the branch changed it since the merge base; main-first for every shared row silently reverted a branch's edit to an existing row
+    (a probe moved to a new hostname) on each conflict pass, and its closed-loop check failed again."""
+    was = {r["id"]: r for r in (base or {}).get("rows", [])}; mine = {r["id"]: r for r in ours["rows"]}
+    rows = [mine[r["id"]] if r["id"] in mine and mine[r["id"]] != r and was.get(r["id"]) == r else r for r in theirs["rows"]]
+    ids = {r["id"] for r in rows}
+    return {**theirs, "rows": rows + [r for r in ours["rows"] if r["id"] not in ids]}
+
+
+def _base(f):
+    mb = sh("git", "merge-base", "HEAD", "origin/main").strip()
+    try: return json.loads(sh("git", "show", mb + ":" + f)) if mb else None
+    except ValueError: return None
+
+
 conf = sh("git", "diff", "--name-only", "--diff-filter=U").split()
 for f in list(conf):
     if f == "doctrine/decision-ledger.json":
         a = json.loads(sh("git", "show", "HEAD:" + f)); b = json.loads(sh("git", "show", "origin/main:" + f))
-        ids = {r["id"] for r in b["rows"]}; b["rows"] += [r for r in a["rows"] if r["id"] not in ids]
+        b = merge_ledger(_base(f), a, b)
         open(f, "w").write(json.dumps(b, indent=1, ensure_ascii=False) + "\n")
     elif f.endswith(".jsonl") or f == "docs/PROJECT-MEMORY.md":  # append-only: keep both sides
         t = open(f).read(); open(f, "w").write("\n".join(l for l in t.splitlines() if not re.match(r"^(<<<<<<<|=======|>>>>>>>)", l)) + "\n")
