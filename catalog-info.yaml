@@ -463,8 +463,8 @@ metadata:
     backstage.io/source-location: "url:https://github.com/ultrastable/ultrastable/tree/main/worker/index.js"
     github.com/project-slug: "ultrastable/open-questions"
   links:
-    - url: "https://open-questions.ultrastable.org"
-      title: "open-questions.ultrastable.org"
+    - url: "https://open-questions.ultrastable.app"
+      title: "open-questions.ultrastable.app"
 spec:
   type: "service"
   lifecycle: "production"
