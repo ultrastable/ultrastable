@@ -50,7 +50,7 @@ jobs:
           # running, and a mirror that went through a pull request reaches main later, so the live /health is compared with main's file.
           git fetch -q origin main
           want=$(git show FETCH_HEAD:"$f" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("generated_at") or "")')
-          live=$(curl -fsS --max-time 20 -A "replication-ledger-mirror/1" https://replication-ledger.ultrastable.org/health | python3 -c 'import json,sys; print((json.load(sys.stdin).get("openalex_mirror") or {}).get("generated_at") or "")') || live="unreadable"
+          live=$(curl -fsS --max-time 20 -A "replication-ledger-mirror/1" https://replication-ledger.ultrastable.app/health | python3 -c 'import json,sys; print((json.load(sys.stdin).get("openalex_mirror") or {}).get("generated_at") or "")') || live="unreadable"
           echo "mirror on main: ${want:-none}; live Worker: ${live:-none}"
           if [ -n "$want" ] && [ "$want" != "$live" ]; then
             gh workflow run deploy-ultrastable.yml --ref main -f workers=ultrastable-replication-ledger
