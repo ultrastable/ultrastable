@@ -7448,6 +7448,15 @@
    "title": "Decision-ledger probes follow a tenant hostname move",
    "body": "A tenant hostname move must also update decision-ledger probes that grep the old host; the unlearn probe failed CLOSED-LOOP-1 after the move. Live: n/a nothing is deployed by this change.",
    "probe": "grep:doctrine/decision-ledger.json::unlearn.ultrastable.app/feed.json"
+  },
+  {
+   "id": "lesson-2026-11-30-live-deadline-1-a-publisher-that-sums-independent-sources-ne",
+   "kind": "lesson",
+   "date": "2026-11-30",
+   "title": "LIVE-DEADLINE-1: a publisher that sums independent sources needs one deadline for all of them",
+   "body": "Measured 2026-11-30: python3 -m foundation transparency --publish ran its sources one after another (throughput, clockwork stages and settlement, product manager, growth, clocks, topology); they summed to about 205 s on a quiet host and past the 5-minute job limit on the runner, so every transparency run since 2026-11-26 was cancelled before it published and /live kept the stamp 2026-11-26T15:51Z. The sources now run side by side against one 150 s budget (foundation/transparency.py gather); a source that has not answered is published as unmeasured with that reason and the snapshot still goes out. The same build measured 96 s. Rule: a job with a hard time limit that collects from several sources gives the sources a shared deadline shorter than the limit, and publishes what it has.",
+   "probe": "grep:foundation/transparency.py::BUDGET_S",
+   "session": "session_0156nqDufSAJUwj89zUfvMv7"
   }
  ]
 }
