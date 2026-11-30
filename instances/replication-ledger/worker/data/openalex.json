@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-11-29T14:33:29.433Z",
+ "generated_at": "2026-11-30T17:25:58.543Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6657,
+   "cited_by_count": 6665,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -133,7 +133,7 @@
      "authors": [
       "Jiping He",
       "Xiaoyun Su",
-      "ShuYi Jia",
+      "Shuyi Jia",
       "Yanming Ren"
      ],
      "venue": "Frontiers in Psychology",
@@ -169,7 +169,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2229,
+   "cited_by_count": 2232,
    "works": [
     {
      "id": "https://openalex.org/W7222897309",
@@ -325,7 +325,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1236,
+   "cited_by_count": 1240,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -488,7 +488,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4062,
+   "cited_by_count": 4066,
    "works": [
     {
      "id": "https://openalex.org/W7233553129",
@@ -639,7 +639,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 41934,
+   "cited_by_count": 42026,
    "works": [
     {
      "id": "https://openalex.org/W7239360975",
@@ -798,7 +798,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22662,
+   "cited_by_count": 22703,
    "works": [
     {
      "id": "https://openalex.org/W7237332307",
@@ -965,7 +965,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4087,
+   "cited_by_count": 4095,
    "works": [
     {
      "id": "https://openalex.org/W7237225438",
@@ -1133,7 +1133,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1583,
+   "cited_by_count": 1587,
    "works": [
     {
      "id": "https://openalex.org/W7203635371",
@@ -1294,7 +1294,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6545,
+   "cited_by_count": 6562,
    "works": [
     {
      "id": "https://openalex.org/W4399934621",
@@ -1451,7 +1451,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2178,
+   "cited_by_count": 2179,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1628,7 +1628,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1695,
+   "cited_by_count": 1702,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1789,7 +1789,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2166,
+   "cited_by_count": 2167,
    "works": [
     {
      "id": "https://openalex.org/W4407280144",
@@ -1965,7 +1965,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 6887,
+   "cited_by_count": 6901,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -1977,7 +1977,7 @@
       "Sara Mohsen",
       "Hadeel Alkuwari",
       "Janatul Naeim",
-      "Wejdan Al-Marri",
+      "Wejdan N. Al-Marri",
       "Ahmad Hamdan",
       "Tawanda Chivese"
      ],
@@ -2160,7 +2160,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5618,
+   "cited_by_count": 5642,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2341,7 +2341,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11929,
+   "cited_by_count": 11949,
    "works": [
     {
      "id": "https://openalex.org/W7171489707",
@@ -2526,7 +2526,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4440,
+   "cited_by_count": 4449,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2679,7 +2679,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2324,
+   "cited_by_count": 2327,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2831,7 +2831,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2785,
+   "cited_by_count": 2786,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2996,7 +2996,7 @@
    "doi": "10.1016/0022-0728(89)80006-3",
    "openalex": "https://openalex.org/W2131132747",
    "is_retracted": false,
-   "cited_by_count": 1407,
+   "cited_by_count": 1408,
    "works": [
     {
      "id": "https://openalex.org/W7240081104",
@@ -3156,7 +3156,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17245,
+   "cited_by_count": 17263,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3469,8 +3469,19 @@
    "doi": "10.1126/science.1197258",
    "openalex": "https://openalex.org/W2135819747",
    "is_retracted": true,
-   "cited_by_count": 525,
+   "cited_by_count": 529,
    "works": [
+    {
+     "id": "https://openalex.org/W7220441062",
+     "doi": "https://doi.org/10.5281/zenodo.23166796",
+     "title": "A Formal Method for the Deconstruction of Structured Documents in Science, Law, Patents and Historical Sources",
+     "publication_year": 2026,
+     "authors": [
+      "Boris Kriger"
+     ],
+     "venue": "PhilPapers (PhilPapers Foundation)",
+     "abstract": "Creators:Kriger, Boris. ORCID 0009-0001-0034-2903. Affiliations: Information Physics Institute, Gosport, Hampshire, United Kingdom; Institute of Integrative and Interdisciplinary Research, Toronto, Canada. Description: Scientific papers, statutes, constitutions, judicial opinions, patents, historical chronicles and manuscripts share a property that sets them apart from other texts: each claims to be a record or a rule rather than a story, and each is built from structured units linked by citation, delegation, dependency or copying. This article gives a single formal method for deconstructing such documents, extending the method developed earlier for biographical narrative (doi:10.5281/zenodo.23159974). A document is modeled as a frame acting on a documentary record in three strata (result or norm, inference, verdict), and deconstruction as the exchange of two conjugate roles inside the frame: signal and foreground, hypothesis and finding, rule and exception, prefatory and operative clause, embodiment and principle, support and text, author and copyist. Every exchange is classified as a clean relabeling, a residue or a blocked exchange, and the record (data, enacted text, or the material and readings of a manuscript) is proved immune to blocked exchanges, so that a blocked exchange always exposes a frame-constituted proposition. For science the article proves that a significance filter inflates published estimates by a ratio fixed by statistical power alone; that disjunctive selection on novelty or rigor makes attention and reliability negatively associated among published papers; that a role-free claim imported by citation is immune to every downstream exchange and can be exposed only at its origin; that every chain of citation support ends in a primary origin, an inferred origin or an invented edge; that citation path counts are independent of grounding; and that statistical consistency is not transitive, so a bridging measurement frustrates every two-camp account of a tension. For law it proves that Hohfeldian correlative pairs never carry residues, that review for ultra vires is an edge check while interpretively constituted norms and factual precedents can be exposed only where they were inferred, that conflict criteria (lex superior, posterior, specialis) yield a consistent hierarchy exactly when their decisions are acyclic, and that cycles are removed only by meta-rules or amendment. For patents it gives the opposite propagation of invalidating and validating evidence through the claim forest. For manuscript traditions it derives the elimination of copies and the priority of shared errors over shared retentions from the provenance theorems. Applications include the replication record of psychology, BICEP2, the arsenic-life paper, Greenberg's citation network, and the Hubble tension, where the early-versus-late narrative is shown to be a balanced classification only in a narrow band of thresholds below conventional significance; a Supreme Court factual precedent traced to a magazine article; the overruling of agency deference; the Second and Thirteenth Amendments; the supremacy conflict between the German Federal Constitutional Court and the Court of Justice of the European Union; hindsight in patent law; Bédier's two-branched stemmata; and the Vinland Map. Appendices apply the method to Einstein's papers of 1905 and 1935, Watson and Crick (1953), the laws of Hammurabi, the Constitution of the United States, the French constitution of 1791, the Nuremberg Laws, Magna Carta, the Wright brothers' patent, the Russian Primary Chronicle, the Donation of Constantine, the Testimonium Flavianum and the Hitler diaries. The method is finally applied to its author's own work. Code for all computed figures and tables is included. Keywords (each as a separate entry):deconstruction; structured documents; scientific writing; meta-science; publication bias; citation networks; legal interpretation; hierarchy of norms; constitutions; patent"
+    },
     {
      "id": "https://openalex.org/W4408029754",
      "doi": "https://doi.org/10.1016/b978-0-443-18789-6.00006-5",
@@ -3597,19 +3608,6 @@
      ],
      "venue": "Journal of Chemical Sciences",
      "abstract": ""
-    },
-    {
-     "id": "https://openalex.org/W2034094470",
-     "doi": "https://doi.org/10.1021/jp300307u",
-     "title": "Structural and Functional Consequences of Phosphate–Arsenate Substitutions in Selected Nucleotides: DNA, RNA, and ATP",
-     "publication_year": 2012,
-     "authors": [
-      "Yu Xu",
-      "Buyong Ma",
-      "Ruth Nussinov"
-     ],
-     "venue": "The Journal of Physical Chemistry B",
-     "abstract": "A recent finding of a bacterial strain (GFAJ-1) that can rely on arsenic instead of phosphorus raised the questions of if and how arsenate can replace phosphate in biomolecules that are essential to sustain cell life. Apart from questions related to chemical stability, there are those of the structural and functional consequences of phosphate-arsenate substitutions in vital nucleotides in GFAJ1-like cells. In this study we selected three types of molecules (ATP/ADP as energy source and replication regulation; DNA-protein complexes for DNA replication and transcription initiation; and a tRNA-protein complex and ribosome for protein synthesis) to computationally probe if arsenate nucleotides can retain the structural and functional features of phosphate nucleotides. Hydrolysis of adenosine triarsenate provides 2-3 kcal/mol less energy than ATP hydrolysis. Arsenate DNA/RNA interacts with proteins slightly less strongly than phosphate DNA/RNA, mainly due to the weaker electrostatic interactions of arsenate. We observed that the weaker arsenate RNA-protein interactions may hamper rRNA assembly into a functional ribosome. We further compared the experimental EXAFS spectra of the arsenic bacteria with theoretical EXAFS spectra for arsenate DNA and rRNA. Our results demonstrate that while it is possible that dried GFAJ-1 cells contain linear arsenate DNA, the arsenate 70S ribosome does not contribute to the main arsenate depository in the GFAJ-1 cell. Our study indicates that evolution has optimized the inter-relationship between proteins and DNA/RNA, which requires overall changes at the molecular and systems biology levels when replacing phosphate by arsenate."
     }
    ]
   },
@@ -3617,7 +3615,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51764,
+   "cited_by_count": 51803,
    "works": [
     {
      "id": "https://openalex.org/W7240558724",
@@ -3813,7 +3811,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17888,
+   "cited_by_count": 17902,
    "works": [
     {
      "id": "https://openalex.org/W7233584635",
@@ -4012,7 +4010,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 456,
+   "cited_by_count": 457,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4116,7 +4114,7 @@
       "Arinola B. Olaonipekun"
      ],
      "venue": "Journal of Diabetes & Metabolic Disorders",
-     "abstract": "Background Previously, numerous case-control studies have highlighted variants responsible for Maturity onset diabetes of young (MODY). However, these studies have been conducted among diverse populations and hence yielded contradictory results. We, therefore, performed a meta-analysis to precisely find the association of SNPs with the disease for the HNF1A gene. Objective Meta-analysis of clinically defined studies deciphering mutations in the HNF1A gene responsible for the development of MODY3 was conducted among various populations to determine associations using statistical approaches. Methods The curation of 505 research articles published between the years 2000-2021 was carried out. Visualization of data-related protocols and statistical-analysis were conducted, which led to the identification of highly prevalent mutations among different populations (majorly Europe). Further comparison between the frequencies of the control (healthy population) and test (diseased population) dataset generated through curation was performed. Results We identified nine MODY3 mutations (rs587776825, rs1169288, rs1800574, rs2464196, rs137853244, rs137853238, rs587780357, rs137853240 and rs137853243) at the genome-wide significance level (p<5.0×10–8). The present study confirmed that the data does not follow a normal distribution. Further, the data was confirmed to be a more homogenous type with frequencies having a significant association with the disease. Conclusion﻿This meta-analysis found significant associations of mutations in HNF1A with MODY3, consistent with previous studies. Our findings should help elucidate the mutations in a compiled form responsible for causing MODY3."
+     "abstract": "Background Previously, numerous case-control studies have highlighted variants responsible for Maturity onset diabetes of young (MODY). However, these studies have been conducted among diverse populations and hence yielded contradictory results. We, therefore, performed a meta-analysis to precisely find the association of SNPs with the disease for the HNF1A gene. Objective Meta-analysis of clinically defined studies deciphering mutations in the HNF1A gene responsible for the development of MODY3 was conducted among various populations to determine associations using statistical approaches. Methods The curation of 505 research articles published between the years 2000-2021 was carried out. Visualization of data-related protocols and statistical-analysis were conducted, which led to the identification of highly prevalent mutations among different populations (majorly Europe). Further comparison between the frequencies of the control (healthy population) and test (diseased population) dataset generated through curation was performed. Results We identified nine MODY3 mutations (rs587776825, rs1169288, rs1800574, rs2464196, rs137853244, rs137853238, rs587780357, rs137853240 and rs137853243) at the genome-wide significance level (p<5.0×10–8). The present study confirmed that the data does not follow a normal distribution. Further, the data was confirmed to be a more homogenous type with frequencies having a significant association with the disease. Conclusion This meta-analysis found significant associations of mutations in HNF1A with MODY3, consistent with previous studies. Our findings should help elucidate the mutations in a compiled form responsible for causing MODY3."
     }
    ]
   },
@@ -4294,7 +4292,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 499,
+   "cited_by_count": 503,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
@@ -4382,7 +4380,7 @@
      "authors": [
       "Ellis, Zachary",
       "Joselowitz, Jared",
-      "Deo, Yash",
+      "Yash Deo",
       "He, Yajie",
       "Kalygina, Anna",
       "Higham, Aisling",
