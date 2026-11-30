@@ -52,31 +52,3 @@ test('a governor refusal is charged nothing; a model that answered badly still i
   assert.equal((await db.prepare(`SELECT neurons FROM airouter_calls WHERE model='refused'`).first()).neurons, 0);
   assert.ok((await db.prepare(`SELECT neurons FROM airouter_calls WHERE model='empty'`).first()).neurons > 0);
 });
-
-// READ-BUDGET-11: the day's neuron total is kept with a mark, so an ask reads one row and the calls logged since, never the whole day again.
-test('the day total equals the sum over the call log whoever wrote it, and reading it does not re-read the day', async () => {
-  const { createRouter, ensure } = await import('../src/airouter.js');
-  const raw = new DatabaseSync(':memory:'); const seen = [];
-  const w = s => ({ bind: (...a) => ({ run: async () => { raw.prepare(s).run(...a); return {}; }, first: async () => { seen.push(s); return raw.prepare(s).get(...a) || null; }, all: async () => ({ results: raw.prepare(s).all(...a) }) }), run: async () => { raw.prepare(s).run(); return {}; }, first: async () => raw.prepare(s).get() || null, all: async () => ({ results: raw.prepare(s).all() }) });
-  const db = { prepare: w, exec: async s => raw.exec(s) }; await ensure(db);
-  const t = Date.parse('2026-11-30T05:00:00Z'), log = (at, tier, n) => raw.prepare("INSERT INTO airouter_calls (at,kind,model,tier,neurons,usd,ok) VALUES (?,'k','m',?,?,0,1)").run(at, tier, n);
-  log(t - 86400e3, 'free', 999);                       // yesterday: not today's
-  for (let i = 0; i < 40; i++) log(t - 1000 + i, 'free', 10);
-  log(t - 500, 'paid', 77);                            // a paid call is not free neurons
-  const r = createRouter({ db, ai: { run: async () => ({ response: 'x' }) }, models: [{ id: 'm', model: 'm', tier: 'free' }], now: () => t });
-  assert.equal((await r.report()).neurons_today, 400);
-  log(t, 'free', 5); log(t, 'paid', 3);                // written by another isolate after the mark was set
-  seen.length = 0;
-  assert.equal((await r.report()).neurons_today, 405);
-  const delta = seen.find(s => /FROM airouter_calls WHERE id>\?1/.test(s));
-  assert.ok(delta, 'the second read asks only for calls after the mark');
-  assert.ok(!seen.some(s => /FROM airouter_calls WHERE at>=/.test(s) && /neurons/.test(s)), 'and does not sum the day again');
-  const plan = raw.prepare('EXPLAIN QUERY PLAN ' + delta.replaceAll('?1', '41')).all().map(x => x.detail).join(' | ');
-  assert.match(plan, /SEARCH airouter_calls USING INTEGER PRIMARY KEY \(rowid>/, plan);
-  assert.equal((await r.report()).neurons_today, 405, 'a third read with nothing new is the same total');
-  const r2 = createRouter({ db, ai: { run: async () => ({ response: 'x' }) }, models: [{ id: 'm', model: 'm', tier: 'free' }], now: () => t + 86400e3 });
-  assert.equal((await r2.report()).neurons_today, 0, 'the next day starts from zero, not from yesterday\'s total');
-  raw.prepare("INSERT INTO airouter_day (day, neurons, last_id) VALUES ('2026-10-01', 1, 1)").run();
-  await r2.call({ kind: 'k', prompt: 'hi', cache: false });
-  assert.deepEqual(raw.prepare('SELECT day FROM airouter_day ORDER BY day').all().map(x => x.day), ['2026-11-30', '2026-12-01'], 'day rows past 30 days are pruned with the call log');
-});

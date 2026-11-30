@@ -26,9 +26,6 @@
         "airouter_calls": {
           "type": "object"
         },
-        "airouter_day": {
-          "type": "object"
-        },
         "airouter_stats": {
           "type": "object"
         },

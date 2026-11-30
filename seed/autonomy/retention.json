@@ -21,10 +21,6 @@
       "keep": "managed",
       "reason": "AI-ROUTER-1: one row per model call, pruned by core/airouter (30 days); integer-millisecond time column, so retention.js cannot prune it"
     },
-    "airouter_day": {
-      "keep": "managed",
-      "reason": "READ-BUDGET-11: one row per day holding the day's free-neuron total and the id of the last call counted, so an ask does not re-sum the day; pruned by core/airouter (30 days)"
-    },
     "airouter_stats": {
       "keep": "state",
       "reason": "AI-ROUTER-1: one row per kind and model, the routing memory"

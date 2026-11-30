@@ -16,7 +16,6 @@ export const DDL = [
   'CREATE TABLE IF NOT EXISTS airouter_cache (key TEXT PRIMARY KEY, kind TEXT NOT NULL, text TEXT NOT NULL, model TEXT NOT NULL, at INTEGER NOT NULL, hits INTEGER NOT NULL DEFAULT 0)',
   'CREATE TABLE IF NOT EXISTS airouter_calls (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, kind TEXT NOT NULL, model TEXT NOT NULL, tier TEXT NOT NULL, neurons REAL NOT NULL DEFAULT 0, usd REAL NOT NULL DEFAULT 0, ok INTEGER NOT NULL, reason TEXT)',
   'CREATE INDEX IF NOT EXISTS airouter_calls_at ON airouter_calls (at)',
-  'CREATE TABLE IF NOT EXISTS airouter_day (day TEXT PRIMARY KEY, neurons REAL NOT NULL DEFAULT 0, last_id INTEGER NOT NULL DEFAULT 0)',  // READ-BUDGET-11
   'CREATE TABLE IF NOT EXISTS airouter_retired (model TEXT PRIMARY KEY, at INTEGER NOT NULL, reason TEXT)',
   'CREATE INDEX IF NOT EXISTS airouter_cache_at ON airouter_cache (at)',
   'CREATE TABLE IF NOT EXISTS airouter_stats (kind TEXT NOT NULL, model TEXT NOT NULL, calls INTEGER NOT NULL DEFAULT 0, passes INTEGER NOT NULL DEFAULT 0, usd REAL NOT NULL DEFAULT 0, PRIMARY KEY (kind, model))',
@@ -57,21 +56,9 @@ const day = ms => new Date(ms).toISOString().slice(0, 10), month = ms => new Dat
 export function createRouter({ db, ai, models, now = () => Date.now(), config = {}, onFail = null }) {
   const cfg = { ...DEFAULTS, ...config }, inflight = new Map();
   let prunedDay = null;  // once a day per isolate: cache rows past 7 days and call rows past 30 days (stats are one row per kind and model, kept)
-  const prune = async () => { const d = day(now()); if (prunedDay === d) return; prunedDay = d; await db.prepare('DELETE FROM airouter_cache WHERE at<?1').bind(now() - 7 * 864e5).run(); await db.prepare('DELETE FROM airouter_calls WHERE at<?1').bind(now() - 30 * 864e5).run(); await db.prepare('DELETE FROM airouter_day WHERE day<?1').bind(day(now() - 30 * 864e5)).run(); };
+  const prune = async () => { const d = day(now()); if (prunedDay === d) return; prunedDay = d; await db.prepare('DELETE FROM airouter_cache WHERE at<?1').bind(now() - 7 * 864e5).run(); await db.prepare('DELETE FROM airouter_calls WHERE at<?1').bind(now() - 30 * 864e5).run(); };
   const spent = async () => { const r = await db.prepare('SELECT COALESCE(SUM(usd),0) u FROM airouter_calls WHERE at>=?1').bind(Date.parse(month(now()) + '-01T00:00:00Z')).first(); return Number(r && r.u) || 0; };
-  // READ-BUDGET-11 (measured 2026-11-30, 04:00 hour): this sum re-read every free call of the day on each ask, 237 rows a call and 11,393 rows in
-  // the hour, and grows with every call until midnight. The day's total is now kept in airouter_day with the id of the last call counted, so an
-  // ask reads that one row and only the calls logged since. Any writer of airouter_calls is counted, and a lost update only moves the mark back.
-  const neuronsToday = async () => {
-    const d = day(now());
-    const c = await db.prepare('SELECT neurons, last_id FROM airouter_day WHERE day=?1').bind(d).first();
-    const r = c
-      ? await db.prepare("SELECT COALESCE(SUM(CASE WHEN tier='free' THEN neurons ELSE 0 END),0) n, COALESCE(MAX(id),?1) m FROM airouter_calls WHERE id>?1").bind(Number(c.last_id) || 0).first()
-      : await db.prepare("SELECT COALESCE(SUM(CASE WHEN tier='free' THEN neurons ELSE 0 END),0) n, COALESCE(MAX(id),0) m FROM airouter_calls WHERE at>=?1").bind(Date.parse(d + 'T00:00:00Z')).first();
-    const total = (c ? Number(c.neurons) || 0 : 0) + (Number(r && r.n) || 0), mark = Number(r && r.m) || 0;
-    if (!c || mark !== Number(c.last_id)) await db.prepare('INSERT INTO airouter_day (day, neurons, last_id) VALUES (?1,?2,?3) ON CONFLICT(day) DO UPDATE SET neurons=excluded.neurons, last_id=excluded.last_id').bind(d, total, mark).run();
-    return total;
-  };
+  const neuronsToday = async () => { const r = await db.prepare("SELECT COALESCE(SUM(neurons),0) n FROM airouter_calls WHERE at>=?1 AND tier='free'").bind(Date.parse(day(now()) + 'T00:00:00Z')).first(); return Number(r && r.n) || 0; };
   const stats = async kind => { const r = await db.prepare('SELECT model, calls, passes FROM airouter_stats WHERE kind=?1').bind(kind).all(); return Object.fromEntries((r.results || []).map(x => [x.model, x])); };
   const rate = s => s && s.calls >= cfg.min_calls_to_judge ? s.passes / s.calls : null;
 
