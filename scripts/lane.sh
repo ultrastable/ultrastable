@@ -55,11 +55,12 @@ for n in $(gh pr list -R "$repo" --state open --base main --json number --jq '.[
   if [ "$approved" = 1 ]; then echo "#$n pending: its approved run reports next pass"; continue; fi
   # SKIPPED-NOT-GREEN-1: one verdict per check name, the newest run's. A head can carry several runs of one name (a dispatched run and a
   # pull_request run, or a re-run); an old failure a newer run replaced no longer holds the PR, and an old success no longer hides a newer failure.
-  runs=$(gh api "repos/$repo/commits/$sha/check-runs?per_page=100" --jq '[.check_runs[]|select(.name!="lane")]|group_by(.name)|map(max_by(.started_at // ""))|([.[]|select(.name!="checks")|.started_at // ""]|max // "") as $job|map(if .name=="checks" and (.started_at // "") < $job then .status="queued"|.conclusion=null else . end)')
+  runs=$(gh api "repos/$repo/commits/$sha/check-runs?per_page=100" --jq '[.check_runs[]|select(.name!="lane")]|group_by(.name)|map(max_by(.started_at // ""))|([.[]|select(.name!="checks")|.started_at // ""]|max // "") as $job|([.[]|select(.name!="checks")]|(length>0 and all(.conclusion=="skipped"))) as $none|map(if .name=="checks" and .conclusion!="success" and ((.started_at // "") < $job or $none) then .status="queued"|.conclusion=null else . end)')
   # STALE-GATE-1 (2026-11-30, #2942 and #2932): `checks` is the gate that runs after the parallel jobs. A gate that started before the newest
   # job run belongs to an older run of the workflow (the draft run, whose gate fails without checking anything); the head was labelled
   # ci-failed and handed to the server while its real jobs were still running. Such a gate reads as
-  # still pending, so the head is neither failed nor merged until the new gate reports.
+  # still pending, so the head is neither failed nor merged until the new gate reports. So does a failed gate whose jobs were all skipped: it
+  # checked nothing, and whether a skipped job started before or after it is chance.
   total=$(jq length <<<"$runs")
   pending=$(jq '[.[]|select(.status!="completed")]|length' <<<"$runs")
   bad=$(jq '[.[]|select(.status=="completed" and ((.conclusion|IN("success","neutral","skipped"))|not))]|length' <<<"$runs")

@@ -125,6 +125,11 @@ class LaneMergesNeedsPat(unittest.TestCase):
         r, calls = self.run_lane({"1": pr("aaa1111")}, {"aaa1111": done})
         self.assertNotIn("1", self.merges(calls))                        # jobs green, gate not reported yet: not merged, not failed
         self.assertNotIn("#1 ci-failed", r.stdout)
+        skipped = [{"name": "fast", "status": "completed", "conclusion": "skipped", "started_at": "2026-11-30T04:03:10Z"},
+                   {"name": "checks", "status": "completed", "conclusion": "failure", "started_at": "2026-11-30T04:03:12Z"}]
+        r, calls = self.run_lane({"1": pr("aaa1111")}, {"aaa1111": skipped})
+        self.assertNotIn("#1 ci-failed", r.stdout)                      # every job skipped: the gate checked nothing
+        self.assertNotIn("1", self.merges(calls))
 
     def test_hold_is_skipped_even_with_a_credential(self):
         prs = {"1": pr("aaa1111", labels=("needs-pat", "hold"), files=(".github/workflows/lane.yml",))}

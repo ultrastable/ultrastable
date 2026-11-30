@@ -16,6 +16,9 @@ class LoopOwner(unittest.TestCase):
         real = {"number": 1, "statusCheckRollup": [{"name": "fast", "conclusion": "FAILURE", "startedAt": "2026-11-30T03:52:50Z"},
                                                    {"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-11-30T03:58:00Z"}]}
         self.assertEqual(loopowner.failed_checks(real), ["checks", "fast"])
+        draft = {"number": 1, "statusCheckRollup": [{"name": "fast", "conclusion": "SKIPPED", "startedAt": "2026-11-30T04:03:10Z"},
+                                                    {"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-11-30T04:03:12Z"}]}
+        self.assertEqual(loopowner.failed_checks(draft), [])    # every job skipped: the gate checked nothing, whatever the start order
         self.assertEqual(loopowner.state(real), "ci-failed")
     def test_repo_is_clean(self):
         self.assertEqual(loopowner.check(REPO), [])
