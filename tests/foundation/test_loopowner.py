@@ -6,6 +6,17 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 class LoopOwner(unittest.TestCase):
+
+    def test_a_gate_from_an_older_run_is_not_ci_failed(self):
+        """STALE-GATE-1: the draft run's failed gate with the ready run's jobs still running is no verdict; a gate after its jobs is."""
+        stale = {"number": 1, "statusCheckRollup": [{"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-11-30T03:51:10Z"},
+                                                    {"name": "fast", "status": "IN_PROGRESS", "startedAt": "2026-11-30T03:52:50Z"}]}
+        self.assertEqual(loopowner.failed_checks(stale), [])
+        self.assertEqual(loopowner.state(stale), "lane")
+        real = {"number": 1, "statusCheckRollup": [{"name": "fast", "conclusion": "FAILURE", "startedAt": "2026-11-30T03:52:50Z"},
+                                                   {"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-11-30T03:58:00Z"}]}
+        self.assertEqual(loopowner.failed_checks(real), ["checks", "fast"])
+        self.assertEqual(loopowner.state(real), "ci-failed")
     def test_repo_is_clean(self):
         self.assertEqual(loopowner.check(REPO), [])
 
