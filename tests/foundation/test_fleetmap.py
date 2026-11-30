@@ -342,7 +342,7 @@ class Manifests(unittest.TestCase):
                      "license": "MIT", "layer": "tenant", "visibility": "public", "visibility_reason": "public by default", "runs_as": [{"provider": "cloudflare", "kind": "worker", "name": "ultrastable-unlearn"}]}
             (clones / "unlearn").mkdir(parents=True)
             (clones / "unlearn/ultrastable.json").write_text(json.dumps({"identity": ident}))
-            remote = lambda url: json.dumps({"identity": {**ident, "name": "What Works", "slug": "what-works", "repo": "ultrastable/what-works", "public_url": "https://what-works.ultrastable.org",  # noqa: E731
+            remote = lambda url: json.dumps({"identity": {**ident, "name": "What Works", "slug": "what-works", "repo": "ultrastable/what-works", "public_url": "https://what-works.ultrastable.app",  # noqa: E731
                                                           "runs_as": [{"provider": "cloudflare", "kind": "worker", "name": "ultrastable-what-works"}]}}) if "/what-works/" in url else None
             rep = fm.gen(root, clones, remote, apply=True)
             self.assertIn("ultrastable/unlearn", rep["from_manifest"])
@@ -357,7 +357,7 @@ class Manifests(unittest.TestCase):
 
     def test_the_map_reads_an_older_manifest_through_the_one_converter(self):
         old = {"name": "Base Rates", "slug": "base-rates", "summary": "Before you decide, see what usually happens: graded base rates and your own record.",
-               "repo": "ultrastable/base-rates", "public_url": "https://base-rates.ultrastable.org", "planned_url": "https://base-rates.ultrastable.org",
+               "repo": "ultrastable/base-rates", "public_url": "https://base-rates.ultrastable.app", "planned_url": "https://base-rates.ultrastable.app",
                "license": "LicenseRef-Ultrastable-USL-1.0", "layer": "tenant",
                "runs_as": {"platform": "github", "worker": None, "deployed": True, "deployed_by": "ultrastable/base-rates loop.yml (GitHub Actions to GitHub Pages)"}}
         i, converted = fm.normalize(old, REPO)

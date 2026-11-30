@@ -14,9 +14,9 @@
     "www.ultrastable.io": "https://ultrastable.io/health",
     "ultrastable.org": "https://ultrastable.org/health",
     "dashboard.ultrastable.io": "https://dashboard.ultrastable.io/",
-    "what-works.ultrastable.org": "https://what-works.ultrastable.org/health",
+    "what-works.ultrastable.app": "https://what-works.ultrastable.app/health",
     "replication-ledger.ultrastable.org": "https://replication-ledger.ultrastable.org/health",
-    "unlearn.ultrastable.org": "https://unlearn.ultrastable.org/health", "open-questions.ultrastable.app": "https://open-questions.ultrastable.app/health", "base-rates.ultrastable.org": "https://base-rates.ultrastable.org/health"
+    "unlearn.ultrastable.org": "https://unlearn.ultrastable.org/health", "open-questions.ultrastable.app": "https://open-questions.ultrastable.app/health", "base-rates.ultrastable.app": "https://base-rates.ultrastable.app/health"
   },
   "closing_probe": "python3 -m foundation liveclaims --check (also run inside claimcode --check)"
 }
