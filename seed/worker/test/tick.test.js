@@ -328,3 +328,22 @@ test('age_sla (SLA-120M): an item open past 120 minutes is raised to priority 5 
   await runTick(db, { config, now: T0 + 10 * 60e3 });
   assert.equal(db.raw.prepare(`SELECT COUNT(*) AS n FROM items WHERE id LIKE 'AGE-120M-%'`).get().n, 1);   // once a day, not once a tick
 });
+
+// READ-BUDGET-11: reconcile opens an item when its trigger is done, by a primary-key lookup per open item, never by listing every done item.
+test('an open item becomes ready only when the item it waits on is done, and the test reads by key', async () => {
+  const db = makeDb(); seed(db);
+  for (let i = 0; i < 300; i++) db.raw.prepare("INSERT INTO items (id,title,owner_role,done_check,status,disposition) VALUES (?,?,'staff','x','done','fixed: test')").run('D' + i, 'd');
+  db.raw.exec("INSERT INTO items (id,title,owner_role,done_check,trigger_on,status) VALUES ('E','e','staff','x','D7','open'), ('F','f','staff','x','NOPE','open')");
+  const sql = `UPDATE items SET status='ready', updated_at=? WHERE status='open' AND (tenant_id IS NULL OR tenant_id = ?) AND (trigger_on IS NULL OR EXISTS (SELECT 1 FROM items d WHERE d.id = items.trigger_on AND d.status='done' AND (d.tenant_id IS NULL OR d.tenant_id = ?)))`;
+  const plan = db.raw.prepare('EXPLAIN QUERY PLAN ' + sql).all().map(x => x.detail).join(' | ');
+  assert.match(plan, /SEARCH d USING .*\(id=\?\)/, plan);
+  assert.doesNotMatch(plan, /SCAN d\b|LIST SUBQUERY/, plan);
+  await runTick(db, { config, now: T0 });
+  const st = id => db.raw.prepare('SELECT status FROM items WHERE id=?').get(id).status;
+  assert.equal(st('C'), 'open', 'its trigger A is not done');
+  assert.equal(st('F'), 'open', 'its trigger does not exist');
+  assert.notEqual(st('E'), 'open', 'its trigger D7 is done');
+  db.raw.exec("UPDATE items SET status='done', disposition='fixed: test' WHERE id='A'");
+  await runTick(db, { config, now: T0 + 600e3 });
+  assert.notEqual(st('C'), 'open', 'A is done now');
+});
