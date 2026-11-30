@@ -42,7 +42,7 @@
       "why": "POST /pulse/watch runs the What Works beat only when the last one is over two hours old; safe to call by anyone; the custom domain and workers.dev are separate routes to the same Worker",
       "urls": [
         "https://ultrastable-what-works.ultrastable.workers.dev/pulse/watch",
-        "https://what-works.ultrastable.org/pulse/watch"
+        "https://what-works.ultrastable.app/pulse/watch"
       ],
       "idempotent": true
     },

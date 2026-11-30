@@ -321,7 +321,7 @@
     },
     {
       "id": "ultrastable-what-works",
-      "pulse": "https://what-works.ultrastable.org/pulse/watch",
+      "pulse": "https://what-works.ultrastable.app/pulse/watch",
       "state": "live",
       "role": "What Works tenant app (ultrastable/what-works): a living atlas of what works in public policy; hourly beat resolves citations, searches OpenAlex, Europe PMC and Crossref, reads new trials in under a verbatim-quote guard, re-grades every programme and logs each move",
       "main": "worker/index.js",
@@ -343,7 +343,7 @@
         ]
       },
       "routes": [
-        "what-works.ultrastable.org"
+        "what-works.ultrastable.app"
       ]
     },
     {

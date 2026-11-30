@@ -354,7 +354,7 @@
    "purpose": "What Works: a living atlas of what works in public policy, every programme graded by its trials and re-graded as evidence lands.",
    "layer": "tenant",
    "state": "live",
-   "live": "https://what-works.ultrastable.org",
+   "live": "https://what-works.ultrastable.app",
    "synced_from": [
     {
      "kind": "vendor",

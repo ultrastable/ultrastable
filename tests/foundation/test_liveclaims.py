@@ -24,7 +24,7 @@ class LiveClaims(unittest.TestCase):
         self.assertTrue(any("no live probe" in e for e in self.run_on("See https://climate-atlas.ultrastable.org for the atlas.\n")))
 
     def test_probed_host_passes(self):
-        self.assertEqual(self.run_on("See https://what-works.ultrastable.org for the atlas.\n"), [])
+        self.assertEqual(self.run_on("See https://what-works.ultrastable.app for the atlas.\n"), [])
 
     def test_every_host_has_https_probe(self):
         hosts = json.loads((REPO / liveclaims.PATH).read_text())["hosts"]
