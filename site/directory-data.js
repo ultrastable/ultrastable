@@ -40,7 +40,7 @@ export default [
  {
   "id": "replication-ledger",
   "name": "Replication Ledger",
-  "url": "https://replication-ledger.ultrastable.app/",
+  "url": "https://replication-ledger.ultrastable.org/",
   "repo": "https://github.com/ultrastable/replication-ledger",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",
@@ -49,7 +49,7 @@ export default [
  {
   "id": "open-questions",
   "name": "Open Questions",
-  "url": "https://open-questions.ultrastable.org/",
+  "url": "https://open-questions.ultrastable.app/",
   "repo": "https://github.com/ultrastable/open-questions",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",
