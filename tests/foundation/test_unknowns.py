@@ -56,8 +56,27 @@ class Unknowns(unittest.TestCase):
         with self.assertRaises(SystemExit):
             unknowns.answer(self.tmp, "never|asked", "none", "x" * 60)
 
+    def test_a_meta_answer_seeds_the_next_pass_in_any_week(self):
+        """UIA rule 6: the answer to a |meta question becomes a seed asked first on the next pass; it is not an objective candidate."""
+        meta = next(c for c in unknowns.candidates(self.tmp) if c["key"].endswith("|meta"))
+        with (self.tmp / "ops/unknowns/ledger.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps(unknowns._row("asked", key=meta["key"], assumption="asked by the test", action="filed", evidence="test", outcome="open", capability_gain=0)) + "\n")
+        unknowns.answer(self.tmp, meta["key"], "gap", "What does this loop assume about its own probe that nothing has ever tested?")
+        cands = json.loads((self.tmp / "ops/unknowns/objective-candidates.json").read_text())["candidates"]
+        self.assertEqual([(c["kind"], c["status"]) for c in cands], [("seed", "seed")])
+        self.assertEqual(unknowns.candidates(self.tmp)[0]["lens"], "seed")
+
     def test_gap_expands_the_objective_space_and_none_does_not(self):
-        a, b = [c["key"] for c in unknowns.run(self.tmp, apply=True)[:2]]
+        # WEEK-PROOF-1: the top picks rotate with the ISO week (candidates() breaks score ties by week), and an answer to a |meta question
+        # is a seed, not a candidate. Taking picks [0] and [1] made this test fail for the whole of a week whose first pick was |meta
+        # (2026-11-30, week 49: every pull request's checks went red). It now asks until two non-meta questions are open.
+        keys = []
+        for _ in range(8):
+            picks = unknowns.run(self.tmp, apply=True)
+            keys += [c["key"] for c in picks if not c["key"].endswith("|meta")]
+            if len(keys) >= 2 or not picks:
+                break
+        a, b = keys[:2]
         unknowns.answer(self.tmp, a, "gap", "The probe passes on an empty file; a content check is missing from this loop.")
         unknowns.answer(self.tmp, b, "none", "Checked three independent paths; the probe reads the deployed bytes, no gap found.")
         cands = json.loads((self.tmp / "ops/unknowns/objective-candidates.json").read_text())["candidates"]
