@@ -24,7 +24,7 @@ def main(name):
         return 0
     repo, run = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_RUN_ID"]
     private = event_private()
-    if private is None:  # no event payload (a local run): ask the code host
+    if private is None:  # the payload does not say: ask the code host
         v = subprocess.run(["gh", "api", f"repos/{repo}", "--jq", ".private"], capture_output=True, text=True)
         private = None if v.returncode else {"false": False, "true": True}.get(v.stdout.strip())
     if private is False:
