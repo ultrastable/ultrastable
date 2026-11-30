@@ -438,7 +438,7 @@
    "purpose": "Before you decide, see what usually happens: graded base rates for life, work and policy choices, and your own forecasting record.",
    "layer": "tenant",
    "state": "live",
-   "live": "https://base-rates.ultrastable.org",
+   "live": "https://base-rates.ultrastable.app",
    "synced_from": [
     {
      "kind": "manifest",

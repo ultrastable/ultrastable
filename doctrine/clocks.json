@@ -350,7 +350,7 @@
       ],
       "health_urls": [
         "https://ultrastable-base-rates.ultrastable.workers.dev/health",
-        "https://base-rates.ultrastable.org/health"
+        "https://base-rates.ultrastable.app/health"
       ]
     }
   ],

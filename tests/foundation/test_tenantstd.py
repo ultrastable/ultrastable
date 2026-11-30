@@ -199,7 +199,7 @@ class LiveBlock(unittest.TestCase):
 BASE_RATES_OLD = {"identity": {  # ultrastable/base-rates' ultrastable.json as it stands, in the older tenant-standard shape
     "name": "Base Rates", "slug": "base-rates",
     "summary": "Before you decide, see what usually happens: graded base rates for life, work and policy choices, and your own forecasting record.",
-    "repo": "ultrastable/base-rates", "public_url": "https://base-rates.ultrastable.org", "planned_url": "https://base-rates.ultrastable.org",
+    "repo": "ultrastable/base-rates", "public_url": "https://base-rates.ultrastable.app", "planned_url": "https://base-rates.ultrastable.app",
     "license": "LicenseRef-Ultrastable-USL-1.0", "topics": ["autonomous-system", "github-actions", "github-pages", "ultrastable"], "layer": "tenant",
     "runs_as": {"platform": "github", "worker": None, "deployed": True, "deployed_from": "main", "deployed_by": "ultrastable/base-rates loop.yml (GitHub Actions to GitHub Pages)"}}}
 DID_IT_WORK_OLD = {"identity": {**BASE_RATES_OLD["identity"], "name": "Did It Work?", "slug": "did-it-work", "repo": "ultrastable/did-it-work", "public_url": None,
@@ -226,8 +226,8 @@ class Normalize(unittest.TestCase):
         i = json.loads((d / "ultrastable.json").read_text())["identity"]
         self.assertNotIn("planned_url", i)
         self.assertEqual([(r["provider"], r["kind"], r["name"]) for r in i["runs_as"]], [("cloudflare", "worker", "ultrastable-base-rates"), ("github", "pages", "base-rates")])
-        self.assertEqual(i["runs_as"][0]["routes"], ["base-rates.ultrastable.org"])  # doctrine/topology.json's live route, the Pages one is the second
-        self.assertEqual((i["public_url"], i["status"], i["visibility"]), ("https://base-rates.ultrastable.org", "live", "public"))
+        self.assertEqual(i["runs_as"][0]["routes"], ["base-rates.ultrastable.app"])  # doctrine/topology.json's live route, the Pages one is the second
+        self.assertEqual((i["public_url"], i["status"], i["visibility"]), ("https://base-rates.ultrastable.app", "live", "public"))
         self.assertEqual([i[k] for k in ("name", "summary", "topics")], [BASE_RATES_OLD["identity"][k] for k in ("name", "summary", "topics")])
         before = (d / "ultrastable.json").read_text()
         self.assertFalse(T.normalize_file(d, REPO))

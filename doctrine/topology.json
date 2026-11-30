@@ -384,7 +384,7 @@
     },
     {
       "id": "ultrastable-base-rates",
-      "pulse": "https://base-rates.ultrastable.org/health",
+      "pulse": "https://base-rates.ultrastable.app/health",
       "state": "live",
       "role": "Base Rates tenant app (ultrastable/base-rates): graded base rates from cited sources; hourly beat",
       "main": "worker/index.js",
@@ -403,7 +403,7 @@
         }
       },
       "routes": [
-        "base-rates.ultrastable.org"
+        "base-rates.ultrastable.app"
       ]
     },
     {
