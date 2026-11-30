@@ -22,7 +22,7 @@ import { fromMirror } from "./mirror.js";
 // inside a Worker invocation's subrequest limit even when OpenAlex refuses every call.
 export const BEAT = { FINDINGS: 4, READS: 6, CANDIDATES: 12, DISCOVER: 3, CROSSREF: 3, KEYLESS: 6, MIN_CITED: 300, MIN_OVERLAP: 2, SPARK_MIN: 120, STALE_DAYS: 30 };
 export const OA = "https://api.openalex.org/";
-const UA = "replication-ledger/1 (+https://replication-ledger.ultrastable.org)";
+const UA = "replication-ledger/1 (+https://replication-ledger.ultrastable.app)";
 export const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const SEL = "id,doi,title,publication_year,authorships,primary_location,abstract_inverted_index,is_retracted,cited_by_count,primary_topic,referenced_works";
 

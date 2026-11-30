@@ -186,11 +186,11 @@ test('the standard is one object: squash only, auto-merge, branches deleted on m
 test('a drifted public repository gets every part: settings, description, homepage, topics, alerts, secret scanning and the main ruleset', async () => {
   const { applyStandard, REPO_STANDARD } = await import('../src/repostandard.js');
   const w = ghFake({ private: false, allow_squash_merge: true, allow_merge_commit: true, allow_rebase_merge: true, allow_auto_merge: false, allow_update_branch: false, delete_branch_on_merge: false, has_wiki: true, description: null, homepage: null, topics: [], security_and_analysis: { secret_scanning: { status: 'disabled' }, secret_scanning_push_protection: { status: 'disabled' } } });
-  const r = await applyStandard(w.A, 'ultrastable/replication-ledger', w.live, { description: 'Replication Ledger', homepage: 'https://replication-ledger.ultrastable.org/', topics: ['ultrastable', 'Bad Topic!', 'built-on-ultrastable'] });
+  const r = await applyStandard(w.A, 'ultrastable/replication-ledger', w.live, { description: 'Replication Ledger', homepage: 'https://replication-ledger.ultrastable.app/', topics: ['ultrastable', 'Bad Topic!', 'built-on-ultrastable'] });
   assert.equal(r.ok, true); assert.deepEqual(r.refused, []);
   const patch = w.calls.find(c => c.m === 'PATCH' && !c.body.security_and_analysis).body;
   for (const [k, v] of Object.entries(REPO_STANDARD.settings)) assert.equal(patch[k], k === 'allow_squash_merge' ? undefined : v, k);
-  assert.equal(patch.description, 'Replication Ledger'); assert.equal(patch.homepage, 'https://replication-ledger.ultrastable.org/'); assert.equal('private' in patch, false);
+  assert.equal(patch.description, 'Replication Ledger'); assert.equal(patch.homepage, 'https://replication-ledger.ultrastable.app/'); assert.equal('private' in patch, false);
   assert.deepEqual(w.calls.find(c => c.path.endsWith('/topics')).body, { names: ['ultrastable', 'built-on-ultrastable'] });
   assert.ok(w.calls.some(c => c.m === 'PUT' && c.path.endsWith('/vulnerability-alerts')));
   assert.deepEqual(w.calls.find(c => c.m === 'PATCH' && c.body.security_and_analysis).body.security_and_analysis.secret_scanning, { status: 'enabled' });

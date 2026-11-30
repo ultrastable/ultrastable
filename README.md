@@ -80,7 +80,7 @@ Code is the only memory. All project state lives in this repository (docs/PROJEC
 | practical-solutions | [https://ultrastable.org](https://ultrastable.org/) | [ultrastable/practical-solutions](https://github.com/ultrastable/practical-solutions) |
 | unlearn | [https://unlearn.ultrastable.org](https://unlearn.ultrastable.org/) | [ultrastable/unlearn](https://github.com/ultrastable/unlearn) |
 | what-works | [https://what-works.ultrastable.app](https://what-works.ultrastable.app/) | [ultrastable/what-works](https://github.com/ultrastable/what-works) |
-| replication-ledger | [https://replication-ledger.ultrastable.org](https://replication-ledger.ultrastable.org/) | [ultrastable/replication-ledger](https://github.com/ultrastable/replication-ledger) |
+| replication-ledger | [https://replication-ledger.ultrastable.app](https://replication-ledger.ultrastable.app/) | [ultrastable/replication-ledger](https://github.com/ultrastable/replication-ledger) |
 | base-rates | [https://base-rates.ultrastable.app](https://base-rates.ultrastable.app/) | [ultrastable/base-rates](https://github.com/ultrastable/base-rates) |
 | open-questions | [https://open-questions.ultrastable.app](https://open-questions.ultrastable.app/) | [ultrastable/open-questions](https://github.com/ultrastable/open-questions) |
 

@@ -192,10 +192,10 @@
       ],
       "health_urls": [
         "https://ultrastable-replication-ledger.ultrastable.workers.dev/health",
-        "https://replication-ledger.ultrastable.org/health"
+        "https://replication-ledger.ultrastable.app/health"
       ],
       "health": {
-        "url": "https://replication-ledger.ultrastable.org/health",
+        "url": "https://replication-ledger.ultrastable.app/health",
         "age_min": "last_beat_minutes_ago"
       }
     },

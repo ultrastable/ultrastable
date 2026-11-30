@@ -15,6 +15,6 @@
   "what-works": { "state": "built", "item": "Q-KG-what-works", "repo": "ultrastable/what-works", "probe": "https://what-works.ultrastable.app/api/graph" },
   "open-questions": {"state": "built", "repo": "ultrastable/open-questions", "probe": "https://open-questions.ultrastable.app/api/graph"},
   "base-rates": {"state": "built", "repo": "ultrastable/base-rates", "probe": "https://base-rates.ultrastable.app/api/graph"},
-  "replication-ledger": { "state": "built", "engine": "seed/worker/src/knowledge.js", "vendor": "worker/vendor/knowledge.js", "code": "ultrastable/replication-ledger worker/graph.js", "probe": "https://replication-ledger.ultrastable.org/api/graph/health" }
+  "replication-ledger": { "state": "built", "engine": "seed/worker/src/knowledge.js", "vendor": "worker/vendor/knowledge.js", "code": "ultrastable/replication-ledger worker/graph.js", "probe": "https://replication-ledger.ultrastable.app/api/graph/health" }
  }
 }
