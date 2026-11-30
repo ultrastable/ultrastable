@@ -44,7 +44,7 @@
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47251,
+   "recent7": 47260,
    "series": [
     0,
     0,
@@ -75,12 +75,12 @@
     0,
     0,
     0,
-    47251
+    47260
    ],
    "share_recent": 0.11,
    "share_trend": 0.11,
-   "slope": 304.8452,
-   "total": 47251
+   "slope": 304.9032,
+   "total": 47260
   },
   {
    "area": "foundation",
@@ -167,7 +167,7 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 30777,
+   "recent7": 30747,
    "series": [
     0,
     0,
@@ -198,12 +198,12 @@
     0,
     0,
     0,
-    30777
+    30747
    ],
    "share_recent": 0.072,
    "share_trend": 0.072,
-   "slope": 198.5613,
-   "total": 30777
+   "slope": 198.3677,
+   "total": 30747
   },
   {
    "area": "tests/foundation",
@@ -413,7 +413,7 @@
   {
    "area": "scripts",
    "quiet_days": 0,
-   "recent7": 6821,
+   "recent7": 6856,
    "series": [
     0,
     0,
@@ -444,12 +444,12 @@
     0,
     0,
     0,
-    6821
+    6856
    ],
    "share_recent": 0.016,
    "share_trend": 0.016,
-   "slope": 44.0065,
-   "total": 6821
+   "slope": 44.2323,
+   "total": 6856
   },
   {
    "area": "deploy/sibling-patches",
@@ -905,7 +905,7 @@
   {
    "area": "docs",
    "quiet_days": 0,
-   "recent7": 2121,
+   "recent7": 2125,
    "series": [
     0,
     0,
@@ -936,12 +936,12 @@
     0,
     0,
     0,
-    2121
+    2125
    ],
    "share_recent": 0.005,
    "share_trend": 0.005,
-   "slope": 13.6839,
-   "total": 2121
+   "slope": 13.7097,
+   "total": 2125
   },
   {
    "area": "agents",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-11-30T02:49:48Z",
+ "at": "2026-11-30T03:02:04Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1067,10 +1067,10 @@
    "why": "the told ledger had 6 rows, then none for 10 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "opened 1540, closed 1397",
+   "evidence": "opened 1546, closed 1398",
    "id": "issues",
    "kind": "drift",
-   "why": "issues are opening faster than they close: backlog grew by 143 over 30 days"
+   "why": "issues are opening faster than they close: backlog grew by 148 over 30 days"
   }
  ],
  "history_days": 1,
@@ -1105,10 +1105,10 @@
    0,
    0,
    0,
-   143
+   148
   ],
-  "closed": 1397,
-  "opened": 1540
+  "closed": 1398,
+  "opened": 1546
  },
  "loops": [
   {
@@ -1684,7 +1684,7 @@
   {
    "loop": "provenance",
    "quiet_days": 0,
-   "rows": 521,
+   "rows": 523,
    "series": [
     0,
     0,
@@ -1715,9 +1715,9 @@
     164,
     17,
     6,
-    1
+    3
    ],
-   "slope": 2.3277
+   "slope": 2.3406
   },
   {
    "loop": "resilience",
@@ -1874,7 +1874,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 986,
+   "rows": 987,
    "series": [
     0,
     0,
@@ -1905,9 +1905,9 @@
     206,
     149,
     97,
-    5
+    6
    ],
-   "slope": 4.5637
+   "slope": 4.5702
   },
   {
    "loop": "ultrastability",

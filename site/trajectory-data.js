@@ -45,7 +45,7 @@ export default {
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47251,
+   "recent7": 47260,
    "series": [
     0,
     0,
@@ -76,11 +76,11 @@ export default {
     0,
     0,
     0,
-    47251
+    47260
    ],
    "share_recent": 0.11,
    "share_trend": 0.11,
-   "total": 47251
+   "total": 47260
   },
   {
    "area": "foundation",
@@ -165,7 +165,7 @@ export default {
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 30777,
+   "recent7": 30747,
    "series": [
     0,
     0,
@@ -196,11 +196,11 @@ export default {
     0,
     0,
     0,
-    30777
+    30747
    ],
    "share_recent": 0.072,
    "share_trend": 0.072,
-   "total": 30777
+   "total": 30747
   },
   {
    "area": "tests/foundation",
@@ -323,7 +323,7 @@ export default {
    "total": 17619
   }
  ],
- "at": "2026-11-30T02:49:48Z",
+ "at": "2026-11-30T03:02:04Z",
  "days": 30,
  "findings": [
   {
@@ -363,10 +363,10 @@ export default {
    "why": "the told ledger had 6 rows, then none for 10 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "opened 1540, closed 1397",
+   "evidence": "opened 1546, closed 1398",
    "id": "issues",
    "kind": "drift",
-   "why": "issues are opening faster than they close: backlog grew by 143 over 30 days"
+   "why": "issues are opening faster than they close: backlog grew by 148 over 30 days"
   }
  ],
  "history_days": 1,
@@ -401,10 +401,10 @@ export default {
    0,
    0,
    0,
-   143
+   148
   ],
-  "closed": 1397,
-  "opened": 1540
+  "closed": 1398,
+  "opened": 1546
  },
  "loops": [
   {
@@ -521,7 +521,7 @@ export default {
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 986,
+   "rows": 987,
    "series": [
     0,
     0,
@@ -552,7 +552,7 @@ export default {
     206,
     149,
     97,
-    5
+    6
    ]
   },
   {

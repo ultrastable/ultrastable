@@ -329,7 +329,7 @@
       ],
       "health_urls": [
         "https://ultrastable-open-questions.ultrastable.workers.dev/health",
-        "https://open-questions.ultrastable.org/health"
+        "https://open-questions.ultrastable.app/health"
       ]
     },
     {
