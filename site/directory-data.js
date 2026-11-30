@@ -22,7 +22,7 @@ export default [
  {
   "id": "unlearn",
   "name": "Unlearn",
-  "url": "https://unlearn.ultrastable.app/",
+  "url": "https://unlearn.ultrastable.org/",
   "repo": "https://github.com/ultrastable/unlearn",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",
@@ -40,7 +40,7 @@ export default [
  {
   "id": "replication-ledger",
   "name": "Replication Ledger",
-  "url": "https://replication-ledger.ultrastable.org/",
+  "url": "https://replication-ledger.ultrastable.app/",
   "repo": "https://github.com/ultrastable/replication-ledger",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",
