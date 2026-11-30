@@ -45,7 +45,7 @@ export default {
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47388,
+   "recent7": 47397,
    "series": [
     0,
     0,
@@ -76,16 +76,16 @@ export default {
     0,
     0,
     0,
-    47388
+    47397
    ],
    "share_recent": 0.11,
    "share_trend": 0.11,
-   "total": 47388
+   "total": 47397
   },
   {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 46757,
+   "recent7": 46760,
    "series": [
     0,
     0,
@@ -116,11 +116,11 @@ export default {
     0,
     0,
     0,
-    46757
+    46760
    ],
    "share_recent": 0.109,
    "share_trend": 0.109,
-   "total": 46757
+   "total": 46760
   },
   {
    "area": "seed/worker",
@@ -165,7 +165,7 @@ export default {
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 30777,
+   "recent7": 30747,
    "series": [
     0,
     0,
@@ -196,16 +196,16 @@ export default {
     0,
     0,
     0,
-    30777
+    30747
    ],
    "share_recent": 0.072,
    "share_trend": 0.072,
-   "total": 30777
+   "total": 30747
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 29022,
+   "recent7": 29030,
    "series": [
     0,
     0,
@@ -236,11 +236,11 @@ export default {
     0,
     0,
     0,
-    29022
+    29030
    ],
    "share_recent": 0.068,
    "share_trend": 0.068,
-   "total": 29022
+   "total": 29030
   },
   {
    "area": "doctrine/schemas",
@@ -323,7 +323,7 @@ export default {
    "total": 17619
   }
  ],
- "at": "2026-11-30T07:10:33Z",
+ "at": "2026-11-30T09:33:56Z",
  "days": 30,
  "findings": [
   {
@@ -447,7 +447,7 @@ export default {
   {
    "loop": "deploys",
    "quiet_days": 0,
-   "rows": 1870,
+   "rows": 1872,
    "series": [
     0,
     0,
@@ -478,7 +478,7 @@ export default {
     315,
     42,
     35,
-    84
+    86
    ]
   },
   {
@@ -521,7 +521,7 @@ export default {
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1013,
+   "rows": 1014,
    "series": [
     0,
     0,
@@ -552,7 +552,7 @@ export default {
     206,
     149,
     97,
-    32
+    33
    ]
   },
   {
