@@ -239,6 +239,15 @@ def _():
     gated = s["status"] == 302 and "/auth/signin?next=" in loc
     return s["status"] == 302 and (gated or loc.startswith("https://mstdn.science/oauth/authorize")), f"HTTP {s['status']} -> {loc[:70]}"
 
+@check("tenant-apps-not-on-org", "no tenant app serves on ultrastable.org; its old host redirects to <slug>.ultrastable.app (DOMAIN-SPLIT-1)")
+def _():
+    import move_tenant_domain as mv
+    rows = []
+    for slug in mv.app_slugs():
+        r = get(f"https://{slug}.ultrastable.org/", follow=False)
+        rows.append(mv.org_verdict(slug, r["status"], r.get("location") or (r.get("headers") or {}).get("location", ""), bool(mv.held(slug))))
+    return bool(rows) and all(ok for ok, _ in rows), "; ".join(ev for ok, ev in rows if not ok) or f"{len(rows)} tenants: " + "; ".join(ev for _, ev in rows)
+
 if "--cap" in sys.argv:
     @check("meta-ingest-cap", "/api/meta/ingest caps one client at 20 writes per hour")
     def _():
