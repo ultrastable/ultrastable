@@ -9,9 +9,9 @@ import re, subprocess, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", "node_modules", "ops", "issues", "research", "docs"}
-SKIP_FILES = {"decision-ledger.json", "LESSONS.md", "PROJECT-MEMORY.md", "catalog-info.yaml", "move_tenant_domain.py"}
-GENERATED = re.compile(r"^site/.*-data\.js$|^site/stakeholders\.js$|^catalog-info\.yaml$")
+SKIP_DIRS = {".git", ".github", "node_modules", "ops", "issues", "research", "docs"}
+SKIP_FILES = {"decision-ledger.json", "LESSONS.md", "PROJECT-MEMORY.md", "move_tenant_domain.py"}
+GENERATED = re.compile(r"^site/.*-data\.js$|^site/stakeholders\.js$")
 
 
 def sources(slug: str) -> list[Path]:
