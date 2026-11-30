@@ -110,7 +110,9 @@ class ActionsGuard(unittest.TestCase):
             (Path(d) / "actions-budget.json").write_text(json.dumps({"paused": True, "essential": ["checks"]}), encoding="utf-8")
             os.chdir(d)
             try:
-                env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "9"}
+                # GUARD-PAYLOAD-1: this test is about the fallback that asks the code host, so it names a payload that is not there. On the
+                # Actions runner GITHUB_EVENT_PATH points at the real run's payload, which would answer first.
+                env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "9", "GITHUB_EVENT_PATH": str(Path(d) / "no-event.json")}
                 with mock.patch.dict("os.environ", env), mock.patch.object(guard.subprocess, "run", fake([ok("false")])):
                     self.assertEqual(guard.main("scout"), 0, "a public repository: no minute is billed, the pause does not apply")
                 self.assertEqual(len(calls), 1, "only the visibility was read; nothing was cancelled")
