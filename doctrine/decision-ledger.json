@@ -7413,6 +7413,15 @@
    "body": "Domain policy set on 2026-11-29: tenant apps use ultrastable.app. This change rewrites the open-questions hostname in source files with scripts/move_tenant_domain.py and rebuilds generated files. The checks livelinks, liveclaims, fleetmap, tenantstd, resilience, clock, fullstack, discover, tenantpromo, tenantrepos and driftguard pass locally. The old hostname keeps answering until a redirect follows. Live: n/a the lane deploys this change.",
    "probe": "grep:doctrine/topology.json::open-questions.ultrastable.app",
    "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+  },
+  {
+   "id": "decision-2026-11-30-domain-split-1-replication-ledger-moves-to-replication-ledge",
+   "kind": "decision",
+   "date": "2026-11-30",
+   "title": "DOMAIN-SPLIT-1: replication-ledger moves to replication-ledger.ultrastable.app",
+   "body": "Domain policy set on 2026-11-29: tenant apps use ultrastable.app. This change rewrites the replication-ledger hostname in source files with scripts/move_tenant_domain.py and rebuilds generated files. The checks livelinks, liveclaims, fleetmap, tenantstd, resilience, clock, fullstack, discover, tenantpromo, tenantrepos and driftguard pass locally. The old hostname keeps answering until a redirect follows. Live: n/a the lane deploys this change.",
+   "probe": "grep:doctrine/topology.json::replication-ledger.ultrastable.app",
+   "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
   }
  ]
 }
