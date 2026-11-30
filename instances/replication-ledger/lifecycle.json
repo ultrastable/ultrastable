@@ -24,7 +24,7 @@
   "worker": "ultrastable-replication-ledger"
  },
  "verify": {
-  "url": "https://replication-ledger.ultrastable.org/health",
+  "url": "https://replication-ledger.ultrastable.app/health",
   "expect": "\"ok\": true"
  },
  "loops": [

@@ -11,7 +11,7 @@ import { invert } from "./epmc.js";
 export const CROSSREF = "https://api.crossref.org/works";
 export const S2 = "https://api.semanticscholar.org/graph/v1/paper/search";
 export const CONTACT = "pilot@ultrastable.io";
-const UA = `replication-ledger/1 (+https://replication-ledger.ultrastable.org; mailto:${CONTACT})`;
+const UA = `replication-ledger/1 (+https://replication-ledger.ultrastable.app; mailto:${CONTACT})`;
 export const S2_WAIT_MS = 3000;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const strip = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();

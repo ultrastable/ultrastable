@@ -4,7 +4,7 @@
 // (vendor/ultrastable/contract.js, the core's seed/worker/src/contract.js) serves /.well-known/ultrastable.json and /claims.json from this one
 // declaration; contract.test.mjs runs its verify() against the router, and the platform runs the same reading against the deployed site.
 
-export const SITE = "https://replication-ledger.ultrastable.org";
+export const SITE = "https://replication-ledger.ultrastable.app";
 
 export const SPEC = {
   name: "Replication Ledger",

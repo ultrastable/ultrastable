@@ -69,7 +69,7 @@
       "why": "POST /pulse/watch runs the Replication Ledger beat only when the last one is over two hours old; safe to call by anyone; a page visit sparks the same beat as a second route",
       "urls": [
         "https://ultrastable-replication-ledger.ultrastable.workers.dev/pulse/watch",
-        "https://replication-ledger.ultrastable.org/pulse/watch"
+        "https://replication-ledger.ultrastable.app/pulse/watch"
       ],
       "idempotent": true
     }

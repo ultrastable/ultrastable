@@ -53,7 +53,7 @@
         "what-works.ultrastable.org": {
           "type": "string"
         },
-        "replication-ledger.ultrastable.org": {
+        "replication-ledger.ultrastable.app": {
           "type": "string"
         },
         "unlearn.ultrastable.org": {

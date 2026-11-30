@@ -91,7 +91,7 @@ class Standard(unittest.TestCase):
     def test_homepage_is_where_it_runs(self):
         p = rs.plan(ROOT)
         self.assertEqual(p["unlearn"]["homepage"], "https://unlearn.ultrastable.org/")
-        self.assertEqual(p["replication-ledger"]["homepage"], "https://replication-ledger.ultrastable.org/")
+        self.assertEqual(p["replication-ledger"]["homepage"], "https://replication-ledger.ultrastable.app/")
         self.assertIn("ultrastable.org", p["practical-solutions"]["homepage"])
         self.assertIn("second-tenant", p["second-tenant"]["homepage"])
         self.assertEqual(p["ultrastable"]["homepage"], "https://ultrastable.io")
@@ -161,7 +161,7 @@ class Live(unittest.TestCase):
         repos["replication-ledger"].update(description=None, homepage=None, topics=[], allow_merge_commit=True, delete_branch_on_merge=False)
         r = self.one(FakeApi(repos, {"replication-ledger": {"workflows": 1, "missing": {"LICENSE", ".github/workflows/branch-cleanup.yml"}}}), "replication-ledger")
         text = " | ".join(r["findings"])
-        for needle in ("description is empty", "homepage (the About website) is empty", "https://replication-ledger.ultrastable.org/", "topics are empty",
+        for needle in ("description is empty", "homepage (the About website) is empty", "https://replication-ledger.ultrastable.app/", "topics are empty",
                        "allow_merge_commit is true", "delete_branch_on_merge is false", "main is not protected", "LICENSE is missing", "branch-cleanup.yml is missing"):
             self.assertIn(needle, text)
 
@@ -210,7 +210,7 @@ class Apply(unittest.TestCase):
         mine = [l for l in lines if "ultrastable/replication-ledger" in l]
         self.assertTrue(mine[0].startswith("ok"), mine)
         self.assertEqual(rs.measure(api, "replication-ledger", want, STD)["findings"], [])
-        self.assertEqual(repos["replication-ledger"]["homepage"], "https://replication-ledger.ultrastable.org/")
+        self.assertEqual(repos["replication-ledger"]["homepage"], "https://replication-ledger.ultrastable.app/")
         self.assertIn(rc, (0, 1))  # the other registered repositories are absent from this fake and go to the (failing) app route
 
     def test_without_a_token_that_may_every_repository_goes_through_the_administration_app_with_its_computed_metadata(self):
@@ -224,7 +224,7 @@ class Apply(unittest.TestCase):
         api = FakeApi(repos)
         lines = []
         self.assertEqual(rs.apply(api, ROOT, out=lines.append, via_app=via), 0)
-        self.assertEqual(sent["ultrastable/replication-ledger"]["homepage"], "https://replication-ledger.ultrastable.org/")
+        self.assertEqual(sent["ultrastable/replication-ledger"]["homepage"], "https://replication-ledger.ultrastable.app/")
         self.assertFalse([c for c in api.calls if c[0] != "GET"], "nothing is written with a token that may not")
         self.assertIn("ultrastable/second-tenant", sent, "a repository with no typed row is covered")
 

@@ -5,7 +5,7 @@
 // medicine and biology; findings it does not hold stay on OpenAlex and are retried next beat. Each record is shaped like an OpenAlex
 // work so the same reader (kindOf, lexicalRead, modelRead with a verbatim quote) files it.
 export const EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search";
-const UA = "replication-ledger/1 (+https://replication-ledger.ultrastable.org; mailto:pilot@ultrastable.io)";
+const UA = "replication-ledger/1 (+https://replication-ledger.ultrastable.app; mailto:pilot@ultrastable.io)";
 const strip = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 export async function epmc(query, { resultType = "lite", pageSize = 1, sort = "" } = {}, fetchImpl = fetch) {

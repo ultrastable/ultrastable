@@ -885,7 +885,7 @@
    "id": "replication-ledger-citations",
    "failure_mode": "fm-unverified-citations",
    "kind": "http",
-   "url": "https://replication-ledger.ultrastable.org/api/citations",
+   "url": "https://replication-ledger.ultrastable.app/api/citations",
    "json_ok": true,
    "timeout": 15,
    "root_cause": "a seed DOI of the Replication Ledger was never checked at Crossref after the grace beats, or its check failed",
