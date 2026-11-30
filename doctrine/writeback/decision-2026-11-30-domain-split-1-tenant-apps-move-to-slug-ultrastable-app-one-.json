@@ -4,7 +4,7 @@
   "kind": "decision",
   "date": "2026-11-30",
   "title": "DOMAIN-SPLIT-1: tenant apps move to slug.ultrastable.app, one tenant per change",
-  "body": "Owner decision 2026-11-29: tenant apps use ultrastable.app and ultrastable.org stays for public-good demos such as Practical Solutions. scripts/move_tenant_domain.py SLUG rewrites one tenant's hostname in source files; this change applies it to what-works. Evidence: livelinks, liveclaims, fleetmap, tenantstd, resilience, clock, fullstack, discover, tenantpromo and tenantrepos checks pass locally. The old hostname keeps serving until a redirect follows. Live: n/a the lane deploys this change.",
+  "body": "Domain policy set on 2026-11-29: tenant apps use ultrastable.app and ultrastable.org stays for public-good demos such as Practical Solutions. scripts/move_tenant_domain.py SLUG rewrites one tenant's hostname in source files; this change applies it to what-works. Evidence: livelinks, liveclaims, fleetmap, tenantstd, resilience, clock, fullstack, discover, tenantpromo and tenantrepos checks pass locally. The old hostname keeps serving until a redirect follows. Live: n/a the lane deploys this change.",
   "probe": "grep:scripts/move_tenant_domain.py::DOMAIN-SPLIT-1",
   "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
  },
