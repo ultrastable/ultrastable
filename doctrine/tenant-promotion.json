@@ -34,7 +34,7 @@
       "worker_dir": "instances/replication-ledger/worker"
     },
     "open-questions": {
-      "queue": "https://open-questions.ultrastable.org/social-queue.json",
+      "queue": "https://open-questions.ultrastable.app/social-queue.json",
       "showcase": "open-questions"
     },
     "base-rates": {

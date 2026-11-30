@@ -18,7 +18,7 @@
   "worker": "ultrastable-open-questions"
  },
  "verify": {
-  "url": "https://open-questions.ultrastable.org/health",
+  "url": "https://open-questions.ultrastable.app/health",
   "expect": "\"clock\""
  },
  "loops": [],
