@@ -146,9 +146,12 @@ def failed_checks(pr: dict) -> list:
     parallel jobs, so a `checks` result that started before the newest job run is an older run's gate (the draft run's fails without
     checking anything) and is no verdict; counting it handed pull requests to the server as ci-failed while their real jobs still ran."""
     roll = pr.get("statusCheckRollup") or []
-    job = max([c.get("startedAt") or "" for c in roll if c.get("name") != "checks"], default="")
+    jobs = [c for c in roll if c.get("name") not in ("checks", "lane")]
+    job = max([c.get("startedAt") or "" for c in jobs], default="")
+    # A gate whose jobs were all skipped checked nothing (the draft run): whether a skipped job happened to start before or after it is chance.
+    ran = any((c.get("conclusion") or c.get("state") or c.get("status") or "").upper() != "SKIPPED" for c in jobs)
     return sorted({c.get("name") or c.get("context") or "?" for c in roll if (c.get("conclusion") or c.get("state") or "").upper() in FAILED
-                   and not (c.get("name") == "checks" and (c.get("startedAt") or "") < job)})
+                   and not (c.get("name") == "checks" and jobs and ((c.get("startedAt") or "") < job or not ran))})
 
 
 def state(pr: dict) -> str:

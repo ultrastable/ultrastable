@@ -7514,6 +7514,23 @@
    "title": "A branch's edit to an existing ledger row survives the merge",
    "body": "LEDGER-ROW-EDIT-1: resolve_generated.py took main's copy of every shared decision-ledger row, so the lane's conflict pass reverted #2930's probe edit three times. A shared row is now the branch's when only the branch changed it since the merge base. Live: n/a nothing is deployed by this change.",
    "probe": "grep:scripts/resolve_generated.py::LEDGER-ROW-EDIT-1"
+  },
+  {
+   "id": "lesson-2026-11-30-guard-payload-1-a-guard-does-not-spend-the-budget-it-guards-",
+   "kind": "lesson",
+   "date": "2026-11-30",
+   "title": "GUARD-PAYLOAD-1: a guard does not spend the budget it guards, and an unreadable answer is not the costly answer",
+   "body": "Measured 2026-11-30T03:50Z: transparency run 46349558350 failed in 15 s. scripts/actions_guard.py asked the code host whether the repository is private on every run of the 30 workflows that call it; the installation's API rate limit was spent (HTTP 403), the guard took the repository for private, applied actions-budget.json paused:true to a public repository, could not cancel for the same reason and failed the run. Any paused-by-budget workflow fails this way while the limit is spent, and each guard call adds to the spend. The guard now reads repository.private from the run's event payload on disk (no request), and asks the code host only when there is no payload. Unknown visibility still pauses.",
+   "probe": "grep:scripts/actions_guard.py::event_private",
+   "session": "session_0156nqDufSAJUwj89zUfvMv7"
+  },
+  {
+   "id": "lesson-2026-11-30-a-gate-whose-jobs-were-all-skipped-is-not-a-verdict",
+   "kind": "lesson",
+   "date": "2026-11-30",
+   "title": "A gate whose jobs were all skipped is not a verdict",
+   "body": "STALE-GATE-1 follow-up: a failed checks gate whose jobs were all skipped is the draft run's gate and no verdict, whatever the start order of the skipped jobs; loopowner.failed_checks and scripts/lane.sh read it so. test_loopowner and test_lane_merger ran and pass. Live: n/a.",
+   "probe": "grep:foundation/loopowner.py::jobs were all skipped"
   }
  ]
 }
