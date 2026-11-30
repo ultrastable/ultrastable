@@ -49,6 +49,13 @@ class NoHandBackAndAdoption(unittest.TestCase):
         self.assertEqual(loopowner.state(pr(statusCheckRollup=[])), "lane")
         self.assertEqual(loopowner.state(pr(mergeable="CONFLICTING")), "conflict")
         self.assertEqual(loopowner.state(pr(statusCheckRollup=[{"name": "checks", "conclusion": "FAILURE"}])), "ci-failed")
+        # DRAFT-NOT-FAILED-1: the run of a draft (every job skipped, the gate failed on purpose) tested nothing and is not a failed check
+        skipped = [{"name": n, "conclusion": "SKIPPED"} for n in ("fast", "rest", "tests-a", "tests-b", "foundation", "lane")]
+        self.assertEqual(loopowner.state(pr(statusCheckRollup=skipped + [{"name": "checks", "conclusion": "FAILURE"}])), "lane")
+        real = [{"name": "fast", "conclusion": "SUCCESS"}, {"name": "tests-b", "conclusion": "FAILURE"}, {"name": "checks", "conclusion": "FAILURE"}]
+        self.assertEqual(loopowner.state(pr(statusCheckRollup=real)), "ci-failed", "a job that ran and failed is a failed check")
+        self.assertEqual(loopowner.state(pr(statusCheckRollup=[{"name": "fast", "conclusion": "SUCCESS"}, {"name": "rest", "conclusion": "SKIPPED"}, {"name": "checks", "conclusion": "FAILURE"}])), "ci-failed", "the gate failing after a job ran is a verdict")
+        self.assertEqual(loopowner.state(pr(statusCheckRollup=skipped + [{"name": "checks", "conclusion": "FAILURE"}, {"name": "deploy", "conclusion": "CANCELLED"}])), "ci-failed", "another failed check still counts")
         self.assertEqual(loopowner.state(pr(labels=[{"name": "needs-pat"}])), "needs-pat")
         self.assertEqual(loopowner.state(pr(labels=[{"name": "hold"}], mergeable="CONFLICTING")), "held")
 

@@ -121,6 +121,24 @@ class LaneMergesNeedsPat(unittest.TestCase):
         self.assertEqual(self.merges(calls), {})
         self.assertIn("#1 ci-failed", r.stdout); self.assertIn("#2 pending", r.stdout)
 
+    def test_draft_not_failed_1_the_draft_runs_gate_is_not_a_failed_check(self):
+        skip = lambda n: {"name": n, "status": "completed", "conclusion": "skipped", "started_at": "2026-11-30T03:27:19Z"}
+        gate = {"name": "checks", "status": "completed", "conclusion": "failure", "started_at": "2026-11-30T03:27:21Z"}
+        going = lambda n: {"name": n, "status": "in_progress", "conclusion": None, "started_at": "2026-11-30T03:28:39Z"}
+        okay = lambda n: {"name": n, "status": "completed", "conclusion": "success", "started_at": "2026-11-30T03:28:39Z"}
+        prs = {"1": pr("aaa1111"), "2": pr("bbb2222"), "3": pr("ccc3333")}
+        checks = {"aaa1111": [gate, skip("fast"), skip("tests-a"), going("fast"), okay("tests-a")],   # #2940 at 03:33: the real run is still going
+                  "bbb2222": [gate, skip("fast"), skip("tests-a")],                                    # ready, and no real run has started
+                  "ccc3333": [gate, skip("fast"), okay("fast"), {**okay("tests-a"), "conclusion": "failure"}]}  # a job ran and failed
+        r, calls = self.run_lane(prs, checks)
+        labelled = [c["argv"][2] for c in calls if c["argv"][:2] == ["pr", "edit"] and "ci-failed" in c["argv"]]
+        self.assertEqual(labelled, ["3"], r.stdout + r.stderr)
+        self.assertIn("#1 pending: the gate failed on the draft run", r.stdout)
+        self.assertIn("#2 pending: the gate failed on the draft run", r.stdout)
+        self.assertIn("#3 ci-failed", r.stdout)
+        self.assertTrue(any(c["argv"][:3] == ["workflow", "run", "checks.yml"] and "b-bbb2222" in c["argv"] for c in calls), "a ready head with no real run gets one dispatched")
+        self.assertEqual(self.merges(calls), {})
+
     def test_a_labeled_pr_is_treated_as_needing_the_credential_whatever_its_file_list_says(self):
         r, calls = self.run_lane({"1": pr("aaa1111", labels=("needs-pat",))}, {"aaa1111": GREEN})
         self.assertEqual(self.merges(calls), {})

@@ -75,6 +75,18 @@ for n in $(gh pr list -R "$repo" --state open --base main --json number --jq '.[
     fi
     echo "#$n pending: marked ready this pass"; continue
   fi
+  # DRAFT-NOT-FAILED-1 (measured 2026-11-30, #2940: labelled ci-failed at 03:33 while its real run, started 03:28, was still going and then
+  # passed): after a draft is marked ready, the newest `checks` gate on its head is still the draft run's deliberate failure until the real
+  # run's gate job is created, which happens only when its other jobs end. A head where the gate is the only failure and another job is still
+  # running, or no other job has run at all, has no verdict yet: it is pending, not ci-failed.
+  gate_only=$(jq '[.[]|select(.status=="completed" and ((.conclusion|IN("success","neutral","skipped"))|not))|.name]==["checks"]' <<<"$runs")
+  ran=$(jq '[.[]|select(.name!="checks" and .status=="completed" and .conclusion!="skipped")]|length' <<<"$runs")
+  if [ "$gate_only" = true ] && { [ "$pending" -gt 0 ] || { [ "$ran" -eq 0 ] && [ "$total" -gt 1 ]; }; }; then
+    if [ "$pending" -eq 0 ] && [ -z "${LANE_PAT:-}" ]; then
+      if gh workflow run checks.yml -R "$repo" --ref "$br" >/dev/null 2>&1; then echo "#$n dispatched checks"; else echo "lane: dispatching checks on #$n failed" >&2; fi
+    fi
+    echo "#$n pending: the gate failed on the draft run, which checked nothing"; continue
+  fi
   if [ "$bad" -gt 0 ]; then
     case "$labels" in
       *,ci-failed,*) ;;
