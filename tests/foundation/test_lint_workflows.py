@@ -110,7 +110,9 @@ class ActionsGuard(unittest.TestCase):
             (Path(d) / "actions-budget.json").write_text(json.dumps({"paused": True, "essential": ["checks"]}), encoding="utf-8")
             os.chdir(d)
             try:
-                env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "9"}
+                # GUARD-PAYLOAD-1: this test is about the fallback that asks the code host, so it names a payload that is not there. On the
+                # Actions runner GITHUB_EVENT_PATH points at the real run's payload, which would answer first.
+                env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "9", "GITHUB_EVENT_PATH": str(Path(d) / "no-event.json")}
                 with mock.patch.dict("os.environ", env), mock.patch.object(guard.subprocess, "run", fake([ok("false")])):
                     self.assertEqual(guard.main("scout"), 0, "a public repository: no minute is billed, the pause does not apply")
                 self.assertEqual(len(calls), 1, "only the visibility was read; nothing was cancelled")
@@ -119,6 +121,33 @@ class ActionsGuard(unittest.TestCase):
                 with mock.patch.dict("os.environ", env), mock.patch.object(guard.subprocess, "run", fake([ok("true"), ok()])), mock.patch.object(guard.time, "sleep", lambda s: None):
                     self.assertEqual(guard.main("scout"), 0, "a private repository's paused run is cancelled")
                 self.assertTrue(any("/cancel" in str(c) for c in calls))
+            finally:
+                os.chdir(old)
+
+    def test_guard_payload_1_visibility_comes_from_the_event_payload_with_no_call_to_the_code_host(self):
+        """A spent API rate limit must not make a public repository look private (transparency run 46349558350 failed that way)."""
+        guard, old = _load("actions_guard"), os.getcwd()
+        calls = []
+        def run(cmd, capture_output=True, text=True):
+            calls.append(" ".join(cmd))
+            return mock.Mock(returncode=0 if "/cancel" in " ".join(cmd) else 1, stdout="", stderr="API rate limit exceeded")
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "actions-budget.json").write_text(json.dumps({"paused": True, "essential": ["checks"]}), encoding="utf-8")
+            ev = Path(d) / "event.json"
+            os.chdir(d)
+            try:
+                env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "9", "GITHUB_EVENT_PATH": str(ev)}
+                with mock.patch.dict("os.environ", env), mock.patch.object(guard.subprocess, "run", run), mock.patch.object(guard.time, "sleep", lambda s: None):
+                    ev.write_text(json.dumps({"repository": {"private": False}}), encoding="utf-8")
+                    self.assertEqual(guard.main("transparency"), 0, "public by the payload: the pause does not apply")
+                    self.assertEqual(calls, [], "no request was made, so no rate limit can change the answer")
+                    ev.write_text(json.dumps({"repository": {"private": True}}), encoding="utf-8")
+                    self.assertEqual(guard.main("transparency"), 0, "private by the payload: the paused run is cancelled")
+                    self.assertEqual(len(calls), 1); self.assertIn("/cancel", calls[0])
+                    calls.clear(); ev.write_text("{}", encoding="utf-8")
+                    guard.main("transparency")
+                    self.assertIn("repos/o/r", calls[0], "a payload that does not say falls back to asking the code host")
+                    self.assertTrue(any("/cancel" in c for c in calls), "and visibility that stays unknown still pauses: the guard fails closed")
             finally:
                 os.chdir(old)
 
