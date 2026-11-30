@@ -38,7 +38,7 @@
       "showcase": "open-questions"
     },
     "base-rates": {
-      "queue": "https://base-rates.ultrastable.org/social-queue.json",
+      "queue": "https://base-rates.ultrastable.app/social-queue.json",
       "showcase": "base-rates"
     }
   }

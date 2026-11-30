@@ -58,7 +58,7 @@ export default [
  {
   "id": "base-rates",
   "name": "Base Rates",
-  "url": "https://base-rates.ultrastable.org/",
+  "url": "https://base-rates.ultrastable.app/",
   "repo": "https://github.com/ultrastable/base-rates",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",

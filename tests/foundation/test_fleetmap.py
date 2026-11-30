@@ -357,7 +357,7 @@ class Manifests(unittest.TestCase):
 
     def test_the_map_reads_an_older_manifest_through_the_one_converter(self):
         old = {"name": "Base Rates", "slug": "base-rates", "summary": "Before you decide, see what usually happens: graded base rates and your own record.",
-               "repo": "ultrastable/base-rates", "public_url": "https://base-rates.ultrastable.org", "planned_url": "https://base-rates.ultrastable.org",
+               "repo": "ultrastable/base-rates", "public_url": "https://base-rates.ultrastable.app", "planned_url": "https://base-rates.ultrastable.app",
                "license": "LicenseRef-Ultrastable-USL-1.0", "layer": "tenant",
                "runs_as": {"platform": "github", "worker": None, "deployed": True, "deployed_by": "ultrastable/base-rates loop.yml (GitHub Actions to GitHub Pages)"}}
         i, converted = fm.normalize(old, REPO)
