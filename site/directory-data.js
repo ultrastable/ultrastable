@@ -31,7 +31,7 @@ export default [
  {
   "id": "what-works",
   "name": "What Works",
-  "url": "https://what-works.ultrastable.org/",
+  "url": "https://what-works.ultrastable.app/",
   "repo": "https://github.com/ultrastable/what-works",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",
@@ -40,7 +40,7 @@ export default [
  {
   "id": "replication-ledger",
   "name": "Replication Ledger",
-  "url": "https://replication-ledger.ultrastable.app/",
+  "url": "https://replication-ledger.ultrastable.org/",
   "repo": "https://github.com/ultrastable/replication-ledger",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",
@@ -58,7 +58,7 @@ export default [
  {
   "id": "base-rates",
   "name": "Base Rates",
-  "url": "https://base-rates.ultrastable.org/",
+  "url": "https://base-rates.ultrastable.app/",
   "repo": "https://github.com/ultrastable/base-rates",
   "license": "LicenseRef-Ultrastable-USL-1.0",
   "kind": "tenant",
