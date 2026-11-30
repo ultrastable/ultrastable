@@ -141,15 +141,14 @@ def data_check(d: dict) -> list[str]:
 
 # --- adoption: the server takes every pull request the lane cannot merge ---
 
-def no_verdict(roll) -> bool:
-    """DRAFT-NOT-FAILED-1 (measured 2026-11-30 on #2933, #2940 and #2943): every pull request is opened as a draft, and the `checks` run of a draft
-    skips every job and fails its gate on purpose (SKIPPED-NOT-GREEN-1) so that nothing reads it as green. That run tested nothing, yet it was read
-    here as a failed check: each new pull request was labelled ci-failed and given an OL-PR repair item seconds after it opened, before any test
-    had run. A rollup where the gate is the only failure and every other job was skipped is a run with no verdict, not a failed one; the lane
-    marks the draft ready and the run that follows gives the verdict."""
-    failed = {n for n, v in roll if v in FAILED}
-    rest = [v for n, v in roll if n not in failed]
-    return failed == {"checks"} and bool(rest) and all(v == "SKIPPED" for v in rest)
+def failed_checks(pr: dict) -> list:
+    """Pure: the names of the checks that failed on this head. STALE-GATE-1 (2026-11-30, #2942): `checks` is the gate that runs after the
+    parallel jobs, so a `checks` result that started before the newest job run is an older run's gate (the draft run's fails without
+    checking anything) and is no verdict; counting it handed pull requests to the server as ci-failed while their real jobs still ran."""
+    roll = pr.get("statusCheckRollup") or []
+    job = max([c.get("startedAt") or "" for c in roll if c.get("name") != "checks"], default="")
+    return sorted({c.get("name") or c.get("context") or "?" for c in roll if (c.get("conclusion") or c.get("state") or "").upper() in FAILED
+                   and not (c.get("name") == "checks" and (c.get("startedAt") or "") < job)})
 
 
 def state(pr: dict) -> str:
@@ -159,8 +158,7 @@ def state(pr: dict) -> str:
         return "held"
     if pr.get("mergeable") == "CONFLICTING":
         return "conflict"
-    roll = [((c.get("name") or c.get("context") or "?"), (c.get("conclusion") or c.get("state") or "").upper()) for c in pr.get("statusCheckRollup") or []]
-    if any(v in FAILED for _, v in roll) and not no_verdict(roll):
+    if failed_checks(pr):
         return "ci-failed"
     if "needs-pat" in labels:
         return "needs-pat"
@@ -170,7 +168,7 @@ def state(pr: dict) -> str:
 def item(pr: dict, st: str, d: dict) -> dict:
     """The queue item that makes the server the owner of one pull request. Its closing probe is this module, so the queue closes it by itself."""
     a, n = d["adopt"], pr["number"]
-    failed = sorted({c.get("name") or c.get("context") or "?" for c in pr.get("statusCheckRollup") or [] if (c.get("conclusion") or c.get("state") or "").upper() in FAILED})
+    failed = failed_checks(pr)
     paths = [f["path"] if isinstance(f, dict) else f for f in pr.get("files") or []]
     who = (pr.get("author") or {}).get("login", "unknown")
     body = (f"**Owner:** {a['owner']}\n**Trigger:** lane pass: pull request #{n} is {st}\n**Done check:** cmd:python3 -m foundation loopowner --closed {n}\n**Status:** open\n\n"

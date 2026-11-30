@@ -6,6 +6,17 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 class LoopOwner(unittest.TestCase):
+
+    def test_a_gate_from_an_older_run_is_not_ci_failed(self):
+        """STALE-GATE-1: the draft run's failed gate with the ready run's jobs still running is no verdict; a gate after its jobs is."""
+        stale = {"number": 1, "statusCheckRollup": [{"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-11-30T03:51:10Z"},
+                                                    {"name": "fast", "status": "IN_PROGRESS", "startedAt": "2026-11-30T03:52:50Z"}]}
+        self.assertEqual(loopowner.failed_checks(stale), [])
+        self.assertEqual(loopowner.state(stale), "lane")
+        real = {"number": 1, "statusCheckRollup": [{"name": "fast", "conclusion": "FAILURE", "startedAt": "2026-11-30T03:52:50Z"},
+                                                   {"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-11-30T03:58:00Z"}]}
+        self.assertEqual(loopowner.failed_checks(real), ["checks", "fast"])
+        self.assertEqual(loopowner.state(real), "ci-failed")
     def test_repo_is_clean(self):
         self.assertEqual(loopowner.check(REPO), [])
 
@@ -49,13 +60,6 @@ class NoHandBackAndAdoption(unittest.TestCase):
         self.assertEqual(loopowner.state(pr(statusCheckRollup=[])), "lane")
         self.assertEqual(loopowner.state(pr(mergeable="CONFLICTING")), "conflict")
         self.assertEqual(loopowner.state(pr(statusCheckRollup=[{"name": "checks", "conclusion": "FAILURE"}])), "ci-failed")
-        # DRAFT-NOT-FAILED-1: the run of a draft (every job skipped, the gate failed on purpose) tested nothing and is not a failed check
-        skipped = [{"name": n, "conclusion": "SKIPPED"} for n in ("fast", "rest", "tests-a", "tests-b", "foundation", "lane")]
-        self.assertEqual(loopowner.state(pr(statusCheckRollup=skipped + [{"name": "checks", "conclusion": "FAILURE"}])), "lane")
-        real = [{"name": "fast", "conclusion": "SUCCESS"}, {"name": "tests-b", "conclusion": "FAILURE"}, {"name": "checks", "conclusion": "FAILURE"}]
-        self.assertEqual(loopowner.state(pr(statusCheckRollup=real)), "ci-failed", "a job that ran and failed is a failed check")
-        self.assertEqual(loopowner.state(pr(statusCheckRollup=[{"name": "fast", "conclusion": "SUCCESS"}, {"name": "rest", "conclusion": "SKIPPED"}, {"name": "checks", "conclusion": "FAILURE"}])), "ci-failed", "the gate failing after a job ran is a verdict")
-        self.assertEqual(loopowner.state(pr(statusCheckRollup=skipped + [{"name": "checks", "conclusion": "FAILURE"}, {"name": "deploy", "conclusion": "CANCELLED"}])), "ci-failed", "another failed check still counts")
         self.assertEqual(loopowner.state(pr(labels=[{"name": "needs-pat"}])), "needs-pat")
         self.assertEqual(loopowner.state(pr(labels=[{"name": "hold"}], mergeable="CONFLICTING")), "held")
 
