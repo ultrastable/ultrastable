@@ -7457,6 +7457,23 @@
    "body": "Measured 2026-11-30: python3 -m foundation transparency --publish ran its sources one after another (throughput, clockwork stages and settlement, product manager, growth, clocks, topology); they summed to about 205 s on a quiet host and past the 5-minute job limit on the runner, so every transparency run since 2026-11-26 was cancelled before it published and /live kept the stamp 2026-11-26T15:51Z. The sources now run side by side against one 150 s budget (foundation/transparency.py gather); a source that has not answered is published as unmeasured with that reason and the snapshot still goes out. The same build measured 96 s. Rule: a job with a hard time limit that collects from several sources gives the sources a shared deadline shorter than the limit, and publishes what it has.",
    "probe": "grep:foundation/transparency.py::BUDGET_S",
    "session": "session_0156nqDufSAJUwj89zUfvMv7"
+  },
+  {
+   "id": "lesson-2026-11-30-native-fit-1-the-worker-refuses-a-change-the-checks-are-cert",
+   "kind": "lesson",
+   "date": "2026-11-30",
+   "title": "NATIVE-FIT-1: the worker refuses a change the checks are certain to refuse",
+   "body": "Measured 2026-11-28..30: the system's own worker pull requests #2922, #2924 and #2895 sat open and red for up to two days. Two added TypeScript vitest files (tests/server/connector/health/probe.test.ts, tests/roadmap/agent-scoreboard-close.spec.ts) in a repository that runs only JavaScript and Python; one added agents/a2a-v1.0-agent.json alone, read by no code and naming a model that does not exist. Each passed the existing guards because the path was under tests/ or agents/ and the content had no placeholder words. seed/worker/src/nativeexec.js now refuses a new file of a type or test name nothing here runs (stubGuard) and a change made only of new files unless one is a collected test or a migration (orphanGuard), and the prompt states the same rules. Rule: what CI will refuse for a reason knowable from the file list alone is refused before the pull request is opened, so a hopeless change never holds a slot of the agent PR cap.",
+   "probe": "grep:seed/worker/src/nativeexec.js::orphanGuard",
+   "session": "session_0156nqDufSAJUwj89zUfvMv7"
+  },
+  {
+   "id": "lesson-2026-11-30-workflows-follow-a-tenant-hostname-move",
+   "kind": "lesson",
+   "date": "2026-11-30",
+   "title": "Workflows follow a tenant hostname move",
+   "body": "The hostname mover skips .github. The ledger-openalex workflow now reads replication-ledger.ultrastable.app. Live: GET https://replication-ledger.ultrastable.app/health returned 200 on 2026-11-30.",
+   "probe": "grep:.github/workflows/ledger-openalex.yml::replication-ledger.ultrastable.app/health"
   }
  ]
 }
