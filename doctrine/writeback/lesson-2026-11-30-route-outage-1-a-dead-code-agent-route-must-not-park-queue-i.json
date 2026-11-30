@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-11-30-route-outage-1-a-dead-code-agent-route-must-not-park-queue-i",
+  "kind": "lesson",
+  "date": "2026-11-30",
+  "title": "ROUTE-OUTAGE-1: a dead code-agent route must not park queue items",
+  "body": "2026-11-26..29 every Workers AI rung returned HTTP 502; about 530 executor rows failed and the 3-failure rule parked 122 of 126 open items, so the executor logged 'no open issue the executor may take' with 337 active items. queue.fail_counts now ignores rows whose cause is 'every code agent rung failed'.",
+  "probe": "grep:foundation/queue.py::ROUTE-OUTAGE-1"
+ },
+ "kind": "lesson",
+ "title": "ROUTE-OUTAGE-1: a dead code-agent route must not park queue items",
+ "session": ""
+}

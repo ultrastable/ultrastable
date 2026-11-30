@@ -59,11 +59,24 @@ def protected_probe(probe: str) -> bool:
     return bool(m and m.group(1).startswith((".github/", "autonomy/")))
 
 
+ROUTE_OUTAGE_MARKERS = ("every code agent rung failed",)  # ROUTE-OUTAGE-1: the executor's own text when no coder route answered
+
+
+def route_outage(row: dict) -> bool:
+    """ROUTE-OUTAGE-1: a failed row whose cause is that no code-agent route answered says nothing about the item.
+    Measured 2026-11-26..29: every Workers AI rung returned HTTP 502, about 530 rows failed, and 122 of 126 open items were parked
+    by the 3-failure rule, so the queue read empty ("no open issue the executor may take") while the work was untouched."""
+    text = f"{row.get('detail') or ''} {row.get('attempts') or ''}"
+    return row.get("result") == "failed" and any(m in text for m in ROUTE_OUTAGE_MARKERS)
+
+
 def fail_counts(root=REPO) -> dict[str, int]:
-    """Consecutive failed executor rows per item (reset by any other result)."""
+    """Consecutive failed executor rows per item (reset by any other result). A route-outage row (ROUTE-OUTAGE-1) neither counts nor resets."""
     fails: dict[str, int] = {}
     for r in executor_rows(root):
         if r.get("issue") is not None:
+            if route_outage(r):
+                continue
             k = str(r["issue"]); fails[k] = fails.get(k, 0) + 1 if r.get("result") == "failed" else 0
     return fails
 
