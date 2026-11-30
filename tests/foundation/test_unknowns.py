@@ -57,7 +57,7 @@ class Unknowns(unittest.TestCase):
             unknowns.answer(self.tmp, "never|asked", "none", "x" * 60)
 
     def test_gap_expands_the_objective_space_and_none_does_not(self):
-        a, b = [c["key"] for c in unknowns.run(self.tmp, apply=True)[:2]]
+        a, b = [c["key"] for c in unknowns.run(self.tmp, apply=True) if not c["key"].endswith("|meta")][:2]  # a |meta answer seeds a "seed" candidate, so which key is asked first must not decide this test
         unknowns.answer(self.tmp, a, "gap", "The probe passes on an empty file; a content check is missing from this loop.")
         unknowns.answer(self.tmp, b, "none", "Checked three independent paths; the probe reads the deployed bytes, no gap found.")
         cands = json.loads((self.tmp / "ops/unknowns/objective-candidates.json").read_text())["candidates"]
