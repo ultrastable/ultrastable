@@ -183,7 +183,7 @@
     },
     "ultrastable/base-rates": {
       "description": "Base Rates: a tenant system running on Ultrastable.",
-      "homepage": "https://base-rates.ultrastable.org/",
+      "homepage": "https://base-rates.ultrastable.app/",
       "topics": [
         "autonomous-agents",
         "built-on-ultrastable",

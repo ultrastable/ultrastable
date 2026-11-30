@@ -20,7 +20,7 @@
   "worker": "ultrastable-what-works"
  },
  "verify": {
-  "url": "https://what-works.ultrastable.org/health",
+  "url": "https://what-works.ultrastable.app/health",
   "expect": "\"ok\":true"
  },
  "loops": [

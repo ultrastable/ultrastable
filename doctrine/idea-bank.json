@@ -45,8 +45,8 @@
    ],
    "example": {
     "name": "What Works",
-    "url": "https://what-works.ultrastable.org",
-    "probe": "https://what-works.ultrastable.org/health",
+    "url": "https://what-works.ultrastable.app",
+    "probe": "https://what-works.ultrastable.app/health",
     "repo": "ultrastable/what-works"
    }
   },

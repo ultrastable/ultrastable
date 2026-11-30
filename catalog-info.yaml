@@ -384,8 +384,8 @@ metadata:
     backstage.io/source-location: "url:https://github.com/ultrastable/ultrastable/tree/main/worker/index.js"
     github.com/project-slug: "ultrastable/what-works"
   links:
-    - url: "https://what-works.ultrastable.org"
-      title: "what-works.ultrastable.org"
+    - url: "https://what-works.ultrastable.app"
+      title: "what-works.ultrastable.app"
 spec:
   type: "service"
   lifecycle: "production"
@@ -442,8 +442,8 @@ metadata:
     backstage.io/source-location: "url:https://github.com/ultrastable/ultrastable/tree/main/worker/index.js"
     github.com/project-slug: "ultrastable/base-rates"
   links:
-    - url: "https://base-rates.ultrastable.org"
-      title: "base-rates.ultrastable.org"
+    - url: "https://base-rates.ultrastable.app"
+      title: "base-rates.ultrastable.app"
 spec:
   type: "service"
   lifecycle: "production"

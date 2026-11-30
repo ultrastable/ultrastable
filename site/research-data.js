@@ -49,7 +49,7 @@ export default {
      "AI systems leave their loops open. Put in place: an output with no code consumer fails the build. Check it with one number, share of registered loops that declare a closing probe and a server-side owner, and set a limit for it (>= 1.0 is the limit we use)."
     ],
     "practice_note": [
-     "In our own system, 4 of 5 of these checks pass today. Share of declared essential variables that have limits (doctrine/ultrastability.json) reads 1.0 (n = 19; source: doctrine/ultrastability.json). Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl) reads 176 (n = 35265; source: ops/ultrastability.jsonl). Share of essential variables whose second loop can change a parameter of the first loop reads 0.737 (n = 19; source: doctrine/ultrastability.json). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
+     "In our own system, 4 of 5 of these checks pass today. Share of declared essential variables that have limits (doctrine/ultrastability.json) reads 1.0 (n = 19; source: doctrine/ultrastability.json). Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl) reads 176 (n = 35461; source: ops/ultrastability.jsonl). Share of essential variables whose second loop can change a parameter of the first loop reads 0.737 (n = 19; source: doctrine/ultrastability.json). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Reading. Chapters 7 and 8 were not machine-read for this paper: the archive.org text the research loop could reach ends in chapter 2. Ashby's mechanism is stated here in our own words from the book's contents and preface; the only verbatim quotation is from the preface (page v).",
@@ -160,7 +160,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 35265,
+     "n": 35461,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
@@ -215,9 +215,9 @@ export default {
      },
      "prediction": "second_loop_kept_share >= 0.25 within 336 h",
      "metric_label": "share of second-order steps that brought the variable back inside its limits and were kept",
-     "measured": 0.006,
+     "measured": 0.012,
      "status": "not-met",
-     "n": 168,
+     "n": 169,
      "source": "ops/ultrastability.jsonl verdicts",
      "item": "Q-RES-ashby-1952-A4"
     },
@@ -1237,9 +1237,9 @@ export default {
      },
      "prediction": "second_loop_kept_share >= 0.25 within 336 h",
      "metric_label": "share of second-order steps that brought the variable back inside its limits and were kept",
-     "measured": 0.006,
+     "measured": 0.012,
      "status": "not-met",
-     "n": 168,
+     "n": 169,
      "source": "ops/ultrastability.jsonl verdicts",
      "item": "Q-RES-safety-by-limits-2026-S4"
     },
@@ -1555,7 +1555,7 @@ export default {
      "Limits on everything that matters. Put in place: the check fails a variable with no limits. Check it with one number, share of declared essential variables that have limits (doctrine/ultrastability.json), and set a limit for it (>= 1.0 is the limit we use)."
     ],
     "practice_note": [
-     "In our own system, 1 of 5 of these checks pass today. Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl) reads 70 (n = None; source: ops/provenance.jsonl, last 7 days). Share of second-order steps that brought the variable back inside its limits and were kept reads 0.006 (n = 168; source: ops/ultrastability.jsonl verdicts). Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.27 (n = None; source: foundation/specgate.py over docs/issues). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
+     "In our own system, 1 of 5 of these checks pass today. Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl) reads 69 (n = None; source: ops/provenance.jsonl, last 7 days). Share of second-order steps that brought the variable back inside its limits and were kept reads 0.012 (n = 169; source: ops/ultrastability.jsonl verdicts). Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.27 (n = None; source: foundation/specgate.py over docs/issues). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Source. Own R&D question set, regenerated from this system's records, version 2026-11-25."
@@ -1625,7 +1625,7 @@ export default {
      },
      "prediction": "owner_interventions_7d <= 0 within 72 h",
      "metric_label": "owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl)",
-     "measured": 70,
+     "measured": 69,
      "status": "not-met",
      "n": null,
      "source": "ops/provenance.jsonl, last 7 days",
@@ -1651,9 +1651,9 @@ export default {
      },
      "prediction": "second_loop_kept_share >= 0.25 within 72 h",
      "metric_label": "share of second-order steps that brought the variable back inside its limits and were kept",
-     "measured": 0.006,
+     "measured": 0.012,
      "status": "not-met",
-     "n": 168,
+     "n": 169,
      "source": "ops/ultrastability.jsonl verdicts",
      "item": "Q-RES-second-loop-2026-S2"
     },
@@ -1822,7 +1822,7 @@ export default {
      "The member knowing better than the organization. Put in place: what the owner does not know is computed (known minus told), never asked. Check it with one number, owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl), and set a limit for it (<= 0 is the limit we use)."
     ],
     "practice_note": [
-     "In our own system, 2 of 7 of these checks pass today. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.27 (n = None; source: foundation/specgate.py over docs/issues). Share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl) reads 0.723 (n = 47; source: ops/ultrastability.jsonl, latest reading per variable in the last 7 days). Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py) reads 0.884 (n = 215; source: ops/decisions/outcomes.jsonl, ops/growth/experiments.json and ops/ultrastability.jsonl). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
+     "In our own system, 2 of 7 of these checks pass today. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.27 (n = None; source: foundation/specgate.py over docs/issues). Share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl) reads 0.723 (n = 47; source: ops/ultrastability.jsonl, latest reading per variable in the last 7 days). Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py) reads 0.884 (n = 216; source: ops/decisions/outcomes.jsonl, ops/growth/experiments.json and ops/ultrastability.jsonl). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Reading. The whole working paper was read from the IESE PDF the owner supplied; the passages quoted in the findings are verbatim.",
@@ -1977,7 +1977,7 @@ export default {
      "metric_label": "share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py)",
      "measured": 0.884,
      "status": "met",
-     "n": 215,
+     "n": 216,
      "source": "ops/decisions/outcomes.jsonl, ops/growth/experiments.json and ops/ultrastability.jsonl",
      "item": null
     },
@@ -2109,7 +2109,7 @@ export default {
      },
      "prediction": "owner_interventions_7d <= 0 within 336 h",
      "metric_label": "owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl)",
-     "measured": 70,
+     "measured": 69,
      "status": "not-met",
      "n": null,
      "source": "ops/provenance.jsonl, last 7 days",
@@ -2226,7 +2226,7 @@ export default {
      "A response that is never checked against the world. Put in place: every item names a live closing probe. Check it with one number, share of uploaded deploys proven live against their commit, and set a limit for it (>= 0.95 is the limit we use)."
     ],
     "practice_note": [
-     "In our own system, 3 of 3 of these checks pass today. Share of registered loops that declare a closing probe and a server-side owner reads 1.0 (n = 120; source: instances/ultrastable/loop-registry.json (declared)). Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl) reads 176 (n = 35265; source: ops/ultrastability.jsonl). Share of uploaded deploys proven live against their commit reads 0.999 (n = 1060; source: ops/deploys.jsonl (same window)). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
+     "In our own system, 3 of 3 of these checks pass today. Share of registered loops that declare a closing probe and a server-side owner reads 1.0 (n = 120; source: instances/ultrastable/loop-registry.json (declared)). Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl) reads 176 (n = 35461; source: ops/ultrastability.jsonl). Share of uploaded deploys proven live against their commit reads 0.999 (n = 1060; source: ops/deploys.jsonl (same window)). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "We state the law in our own words from chapter 11. We do not count disturbance classes directly; we read proxies from the loop registry, the second loop's log and the deploy ledger.",
@@ -2340,7 +2340,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 35265,
+     "n": 35461,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
@@ -2468,7 +2468,7 @@ export default {
      "A concept in the register that the code does not carry. Put in place: each concept lists the mechanisms that implement it. Check it with one number, share of concepts in doctrine/ashby-concepts.json whose every named mechanism resolves to a file and marker in this repository, and set a limit for it (>= 1.0 is the limit we use)."
     ],
     "practice_note": [
-     "In our own system, 3 of 7 of these checks pass today. Share of the second loop's parameter steps in the last 7 days that changed a step-function another variable's trial already held (MULTISTABLE-1) reads 0.562 (n = 80; source: ops/ultrastability.jsonl steps against doctrine/ultrastability.json ladders). Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py) reads 0.884 (n = 215; source: ops/decisions/outcomes.jsonl, ops/growth/experiments.json and ops/ultrastability.jsonl). Share of declared step-functions that can still move in a direction their steps declare (ops: doctrine files the ladders name) reads 1.0 (n = 13; source: doctrine/ultrastability.json ladders and the files they name). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
+     "In our own system, 3 of 7 of these checks pass today. Share of the second loop's parameter steps in the last 7 days that changed a step-function another variable's trial already held (MULTISTABLE-1) reads 0.562 (n = 80; source: ops/ultrastability.jsonl steps against doctrine/ultrastability.json ladders). Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py) reads 0.884 (n = 216; source: ops/decisions/outcomes.jsonl, ops/growth/experiments.json and ops/ultrastability.jsonl). Share of declared step-functions that can still move in a direction their steps declare (ops: doctrine files the ladders name) reads 1.0 (n = 13; source: doctrine/ultrastability.json ladders and the files they name). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Reading. The register is built from the archive's index pages, not from the handwritten page images; each principle cites the pages its index entries name. The journal's wording is not copied: principles are stated in our own words.",
@@ -2574,7 +2574,7 @@ export default {
      "metric_label": "share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py)",
      "measured": 0.884,
      "status": "met",
-     "n": 215,
+     "n": 216,
      "source": "ops/decisions/outcomes.jsonl, ops/growth/experiments.json and ops/ultrastability.jsonl",
      "item": null
     },
@@ -2624,9 +2624,9 @@ export default {
      },
      "prediction": "second_loop_kept_share >= 0.25 within 720 h",
      "metric_label": "share of second-order steps that brought the variable back inside its limits and were kept",
-     "measured": 0.006,
+     "measured": 0.012,
      "status": "not-met",
-     "n": 168,
+     "n": 169,
      "source": "ops/ultrastability.jsonl verdicts",
      "item": "Q-RES-ashby-journal-J4"
     },
@@ -3258,7 +3258,7 @@ export default {
      "Control without reading the result. Put in place: every step gets a verdict. Check it with one number, share of second-order steps that brought the variable back inside its limits and were kept, and set a limit for it (>= 0.25 is the limit we use)."
     ],
     "practice_note": [
-     "In our own system, 0 of 2 of these checks pass today. Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn reads 0.429 (n = 7; source: seed/autonomy/goals.json). Share of second-order steps that brought the variable back inside its limits and were kept reads 0.006 (n = 168; source: ops/ultrastability.jsonl verdicts). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
+     "In our own system, 0 of 2 of these checks pass today. Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn reads 0.429 (n = 7; source: seed/autonomy/goals.json). Share of second-order steps that brought the variable back inside its limits and were kept reads 0.012 (n = 169; source: ops/ultrastability.jsonl verdicts). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.",
@@ -3372,9 +3372,9 @@ export default {
      },
      "prediction": "second_loop_kept_share >= 0.25 within 72 h",
      "metric_label": "share of second-order steps that brought the variable back inside its limits and were kept",
-     "measured": 0.006,
+     "measured": 0.012,
      "status": "not-met",
-     "n": 168,
+     "n": 169,
      "source": "ops/ultrastability.jsonl verdicts",
      "item": "Q-RES-powers-1973-P2"
     }
