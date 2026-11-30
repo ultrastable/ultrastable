@@ -10,6 +10,8 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-11-30
 
+- 2026-11-30: DOMAIN-SPLIT-1: move replication-ledger to replication-ledger.ultrastable.app (#2931)
+- 2026-11-30: DOMAIN-SPLIT-1: move open-questions to open-questions.ultrastable.app (#2928)
 - 2026-11-30: DOMAIN-SPLIT-1: move base-rates to base-rates.ultrastable.app (#2927)
 - 2026-11-30: DOMAIN-SPLIT-1: move What Works to what-works.ultrastable.app (#2926)
 - 2026-11-30: UNKNOWNS-TEST-ORDER: the gap test no longer depends on which question is asked first (#2932)
