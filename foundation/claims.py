@@ -325,6 +325,8 @@ def coverage(root=REPO, fetch=None):
         try:
             body = fetch(u) if fetch else _get(u)
         except Exception as e:  # unreachable is unmeasured and reported, never counted as covered
+            if " 410" in f" {e}":  # CLAIMS-RETIRED-1: 410 Gone is a page retired on purpose (blindspot.ultrastable.app, 2026-11-30): it makes no claims, so it is not drift. The claims job failed daily for it.
+                pages.append({"url": u, "ok": True, "detail": "retired (410 Gone)"}); continue
             pages.append({"url": u, "ok": False, "detail": f"unmeasured: {e}"}); continue
         pages.append({"url": u, "ok": True, "detail": ""})
         text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", body, flags=re.S | re.I)
