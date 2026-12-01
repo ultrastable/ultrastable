@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-the-executor-sparked-83-times-in-90-minutes-and-never-went",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "The executor sparked 83 times in 90 minutes and never went",
+  "body": "Measured from the Actions run list, 2026-12-01 20:45 to 22:15 UTC: 800 runs, of them 249 ciwatch, 182 watchdog, 92 executor, 92 worklog, 84 lane and 73 checks. 83 executor sparks each held a runner for 21 s and decided not to go, because a spark follows every finished lane run and 66 of the 84 lane runs were skipped or cancelled. Jobs on open PRs sat queued over 20 minutes in the same window. SPARK-REAL-RUN-1: a spark follows only a lane or deploy run that succeeded. Session: session_0156nqDtPh6QACwoBYcjAain",
+  "probe": "grep:.github/workflows/executor.yml::SPARK-REAL-RUN-1"
+ },
+ "kind": "lesson",
+ "title": "The executor sparked 83 times in 90 minutes and never went",
+ "session": ""
+}
