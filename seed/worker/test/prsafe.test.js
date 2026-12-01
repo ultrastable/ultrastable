@@ -32,3 +32,7 @@ test('running or green checks keep the PR open', async () => {
     assert.equal((await safeClose(world(runs).call, 'o/r', 7, 'x', nap)).closed, false);
   }
 });
+test('a stale draft failure beside a later green run of the same name is not red', async () => {
+  const runs = [{ name: 'checks', status: 'completed', conclusion: 'failure', started_at: '2026-12-01T21:07:00Z' }, { name: 'checks', status: 'completed', conclusion: 'success', started_at: '2026-12-01T21:20:00Z' }];
+  assert.equal((await safeClose(world(runs).call, 'o/r', 7, 'x', nap)).closed, false);
+});

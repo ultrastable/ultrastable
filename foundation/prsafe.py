@@ -71,6 +71,9 @@ def red_head(repo, sha, api=gh_api):
     if not sha: return False
     try: runs = (api(f"repos/{repo}/commits/{sha}/check-runs?per_page=100") or {}).get("check_runs") or []
     except ApiError: return False
+    last = {}  # the newest run of each name decides: a draft's `checks` run fails on purpose and stays listed beside the later real one
+    for r in sorted(runs, key=lambda r: (r.get("started_at") or "", r.get("id") or 0)): last[r.get("name")] = r
+    runs = list(last.values())
     if not runs or any(r.get("status") != "completed" for r in runs): return False
     return any(r.get("conclusion") in ("failure", "timed_out", "action_required") for r in runs)
 

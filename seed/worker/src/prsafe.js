@@ -32,7 +32,9 @@ export async function inMain(call, repo, sha, base = 'main') {
 export async function redHead(call, repo, sha) {
   if (!sha) return false;
   const r = await call('GET', `/repos/${repo}/commits/${sha}/check-runs?per_page=100`);
-  const runs = (r.ok && r.json && r.json.check_runs) || [];
+  const last = new Map();  // the newest run of each name decides: a draft's `checks` run fails on purpose and stays listed beside the real one
+  for (const c of [...((r.ok && r.json && r.json.check_runs) || [])].sort((x, y) => String(x.started_at || '').localeCompare(String(y.started_at || '')) || (x.id || 0) - (y.id || 0))) last.set(c.name, c);
+  const runs = [...last.values()];
   if (!runs.length || runs.some(c => c.status !== 'completed')) return false;
   return runs.some(c => ['failure', 'timed_out', 'action_required'].includes(c.conclusion));
 }

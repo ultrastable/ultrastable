@@ -88,5 +88,9 @@ class RedClose(unittest.TestCase):
     def test_running_checks_are_not_red(self):
         w = self.world([{"status": "in_progress", "conclusion": None}, {"status": "completed", "conclusion": "failure"}])
         self.assertFalse(close(w)["closed"])
+    def test_a_stale_draft_failure_beside_a_later_green_run_is_not_red(self):
+        runs = [{"name": "checks", "status": "completed", "conclusion": "failure", "started_at": "2026-12-01T21:07:00Z"},
+                {"name": "checks", "status": "completed", "conclusion": "success", "started_at": "2026-12-01T21:20:00Z"}]
+        self.assertFalse(close(self.world(runs))["closed"])
     def test_green_head_is_not_closed(self):
         self.assertFalse(close(self.world([{"status": "completed", "conclusion": "success"}]))["closed"])
