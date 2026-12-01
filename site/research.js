@@ -17,13 +17,16 @@ const share = (p, origin = "https://ultrastable.io") => {
 };
 
 function listPage(d) {
-  const papers = d.papers.map(p => `<li><a href="/research/${esc(p.slug)}"><strong>${esc(p.title)}</strong></a><br><span class="muted">${esc(p.met)} of ${esc(p.total)} findings met today · seeded by ${esc(p.study.title)} (${esc(p.study.authors.join(", "))})</span></li>`).join("");
+  // NO-FORMULA-1: each entry leads with what its own paper says, not a stock "N of M met · seeded by" line under every link.
+  const lead = p => { const t = String(((p.sections || {}).summary || [])[0] || p.abstract || ""); const m = /^(.{40,240}?[.?!])(\s|$)/.exec(t); return m ? m[1] : t.slice(0, 240); };
+  const papers = d.papers.map(p => `<li><a href="/research/${esc(p.slug)}"><strong>${esc(p.title)}</strong></a><br>${esc(lead(p))}<br><span class="muted">${esc(p.study.authors.join(", "))} · ${esc(p.met)} of ${esc(p.total)} holding</span></li>`).join("");
   const persp = Object.entries(d.perspectives).map(([k, v]) => `<li>${esc(k)}: ${v ? "covered by a study" : "no study yet; intake looks for one first"}</li>`).join("");
   const qs = d.questions.map(q => `<tr><td>${esc(q.question)}</td><td>${esc(q.metric_label)}: ${esc(fmt(q.value))}</td><td>${esc(q.target.op)} ${esc(q.target.value)}</td><td>${esc(BADGE[q.status])}</td></tr>`).join("");
   const intake = (d.intake || []).length ? `<h2>Candidate studies</h2><ul>${d.intake.map(c => `<li><a href="${esc(c.url)}" rel="noopener">${esc(c.title)}</a> (${esc(c.perspective)})</li>`).join("")}</ul>` : "";
   return `<div class="head"><h1>Research</h1><p>Ultrastable studies outside research on AI systems, maps each concern it raises to the mechanisms this system uses, and tests that answer against its own records. Where the system falls short, the shortfall is shown here and is an open work item until a measurement closes it. Machine-readable: <a href="/api/research">/api/research</a>.</p></div>`
     + `<section><h2>White papers</h2><ul class="list">${papers}</ul></section>` + HOOK
     + `<section><h2>Our own R&amp;D questions</h2><div class="table-wrap"><table><thead><tr><th>Question</th><th>Measured</th><th>Target</th><th>Status</th></tr></thead><tbody>${qs}</tbody></table></div></section>`
+    + (d.method ? `<section id="method"><h2>How the pull-request numbers are measured</h2><ul>${(d.method.limits || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : "")
     + `<section><h2>Perspectives</h2><ul>${persp}</ul>${intake}</section>`
     + `<p class="muted">Generated ${esc(d.as_of)} from the system's ledgers.</p>`;
 }

@@ -3,7 +3,7 @@
  "id": "powers-1973",
  "order": 10,
  "title": "Behavior: The Control of Perception",
- "paper_title": "Control is of what is perceived: does every goal of an AI system have a reference and an actuator?",
+ "paper_title": "A target the system cannot act on is not a goal",
  "paper_frame": "William Powers described behavior as the control of perception: a system compares what it senses with a reference and acts to reduce the difference. A goal with a target but no way to act on it is a wish, not a control loop. We count how many targets in this system have a knob the system may turn.",
  "authors": [
   "William T. Powers"
@@ -20,7 +20,6 @@
   "reliability"
  ],
  "limits": [
-  "Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.",
   "Interpretation. We read a target as a reference signal and a knob as an actuator; some targets here are deliberately measure-only and raise a work item instead of turning a value, because no knob could move them. The share is therefore not expected to reach one.",
   "Counting. A knob existing is not a knob working; whether moves help is judged by the goal loop's own review, which this paper does not measure."
  ],
@@ -80,5 +79,6 @@
    },
    "prediction": "second_loop_kept_share >= 0.25 within 72 h"
   }
- ]
+ ],
+ "reading": "paraphrased"
 }

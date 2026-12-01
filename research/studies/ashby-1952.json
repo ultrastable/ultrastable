@@ -2,7 +2,7 @@
   "schema": "research-study/1",
   "id": "ashby-1952",
   "order": 1,
-  "paper_title": "Closing the loop: Ashby's ultrastable system and why today's AI systems disappoint",
+  "paper_title": "Why an AI system needs a second loop that can change its own settings",
   "paper_frame": "Ultrastable takes its name from Ashby's ultrastable system. Most current AI systems answer and stop: nothing checks the result against limits and changes the system when it fails, so their loops stay open. We state Ashby's mechanism as a set of testable properties, check each against this system's code and records, and show where the code falls short.",
   "title": "Design for a Brain: The Origin of Adaptive Behaviour",
   "authors": [

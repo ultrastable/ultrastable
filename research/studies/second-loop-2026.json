@@ -11,7 +11,7 @@
  "order": 5,
  "version": "2026-11-25",
  "title": "Who is the second loop?",
- "paper_title": "Who is the second loop? Measuring how often a person has to step in to keep an AI system ultrastable",
+ "paper_title": "Who is the second loop? Counting how often a person steps in",
  "paper_frame": "Ashby's ultrastable system has two loops. The fast one fixes ordinary trouble. The slow one changes the system itself when the fast one can't. We asked who plays the slow loop here, and counted.",
  "summary": "For two weeks the owner kept typing the same kind of message: the changelog is quiet, pull requests are stale, papers never got posted. Each one was a person doing the slow loop's job. This paper turns that into numbers: how often a person stepped in, whether the system's own slow-loop changes ever worked, whether its work items could be misread, and whether its own papers are true in its code.",
  "misperception": {

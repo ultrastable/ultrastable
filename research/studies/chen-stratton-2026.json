@@ -2,7 +2,7 @@
   "schema": "research-study/1",
   "id": "chen-stratton-2026",
   "order": 2,
-  "paper_title": "Review without a queue: what Chen and Stratton (2026) mean for an autonomous system",
+  "paper_title": "Chen and Stratton's software bottlenecks, measured on a system with no review queue",
   "paper_frame": "We map each of their findings to the mechanisms Ultrastable uses instead of a human review queue, and test each mapping against this system's own records.",
   "title": "Artificial Intelligence in the Firm: Bottlenecks in Software Production",
   "authors": [

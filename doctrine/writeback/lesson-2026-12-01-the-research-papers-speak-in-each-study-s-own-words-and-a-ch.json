@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-12-01-the-research-papers-speak-in-each-study-s-own-words-and-a-ch",
+    "kind": "lesson",
+    "date": "2026-12-01",
+    "title": "The research papers speak in each study's own words, and a check stops the template coming back",
+    "body": "NO-FORMULA-1: the paper generator put the same five sentences in all thirteen white papers and twelve titles shared one shape. The generator now adds no sentence of its own, shared caveats are stated once on the index, and research --check fails when prose recurs across papers; test_research ran and passes. Live: n/a until the site redeploys.",
+    "probe": "grep:foundation/research.py::NO-FORMULA-1"
+  },
+  "kind": "lesson",
+  "title": "The research papers speak in each study's own words, and a check stops the template coming back",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}

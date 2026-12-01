@@ -315,8 +315,13 @@ def validate(root=REPO) -> list[str]:
             bad.append(f"{name}: prediction must read '<metric> <op> <number> within <N> h' on its own metric")
     if not bad:  # WHITEPAPER-1: every paper passes the white-paper gate before it is published
         ms = measures(root, pol)
-        for st in studies(root, pol):
-            bad += gate(paper(root, st, ms, {}), st)
+        built = [(st, paper(root, st, ms, {})) for st in studies(root, pol)]
+        for st, pp in built:
+            bad += gate(pp, st)
+        bad += repeated_prose([pp for _, pp in built])
+    for f in sorted((root / pol.get("papers_dir", "research/papers")).glob("*.md")):
+        if f.stem not in ids:
+            bad.append(f"{pol.get('papers_dir', 'research/papers')}/{f.name}: no study {f.stem} produces this paper; run research --page --apply")
     page = root / pol.get("page_module", "")
     if page.is_file():
         got = re.findall(r'"study_id": "([^"]+)"', page.read_text(encoding="utf-8"))
@@ -352,22 +357,29 @@ def leads(root, study) -> dict:
     return json.loads(r.stdout or "{}")
 
 
+def shared_limits(ms) -> list[str]:
+    """NO-FORMULA-1: the caveats every pull-request measure carries, stated once on the research index instead of in each paper."""
+    w = ms["_window"]
+    out = [f"Scale. One organization: {w['prs']} closed pull requests ({w['merged']} merged) over {w['days']} days. "
+           "These numbers describe this system; they are not a causal estimate and are not compared with any study's effect sizes as if they were."]
+    s = ms["system_authored_share"]["value"]
+    if s is not None:
+        out.append(f"Who wrote the changes. {round(100 * (1 - s))}% of merged pull requests in the window were opened by code agent sessions run under the owner's account, "
+                   f"not by the system's own loops. The latest criticality tick puts the system in the {w['regime'] or 'unknown'} regime with {ms['self_deploys']['value']} self-originated deploys, "
+                   "so most of the work measured here was started from outside.")
+    out.append("Review by construction. Ultrastable has no human review step, so a short open-to-merge time is partly a consequence of the design; "
+               "the revert and deploy-verification findings are the ones that can fail.")
+    out.append("Revert share counts commits whose subject starts with Revert; a fix that undoes a change without that word is not counted, so the figure is a lower bound.")
+    return out
+
+
 def limits(study, ms) -> list[str]:
     w = ms["_window"]
     uses_prs = any(f["metric"].startswith(("pr_", "system_", "verified_deploys", "revert_", "deploy_")) for f in study["findings"])
     out = list(study.get("limits", []))
     if not uses_prs:
         return out + [f"Source. {study['kind'][:1].upper() + study['kind'][1:]}, version {study['version']}."]
-    out += [f"Scale. One organization: {w['prs']} closed pull requests ({w['merged']} merged) over {w['days']} days" + (f", against {study['scale_compare']}" if study.get("scale_compare") else "") + ". "
-           "Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were."]
-    s = ms["system_authored_share"]["value"]
-    if s is not None:
-        out.append(f"Who wrote the changes. {round(100 * (1 - s))}% of merged pull requests in the window were opened by code agent sessions run under the owner's account, "
-                   f"not by the system's own loops. The latest criticality tick puts the system in the {w['regime'] or 'unknown'} regime with {ms['self_deploys']['value']} self-originated deploys, "
-                   "so most of the work measured here was started from outside.")
-    out.append("Review by construction. Ultrastable has no human review step, so a short open-to-merge time is partly a consequence of the design. "
-               "The real test of the design is quality: the revert and deploy-verification findings, which can fail.")
-    out.append("Revert share counts commits whose subject starts with Revert; a fix that undoes a change without that word is not counted, so the figure is a lower bound.")
+    out.append("Caveats on the pull-request measures: https://ultrastable.io/research#method")
     out.append(f"Source. {study['kind'][:1].upper() + study['kind'][1:]}, version {study['version']}; its findings may change in later versions.")
     return out
 
@@ -413,32 +425,20 @@ def sections(study, fs, met, lim, method, refs) -> dict:
     src = cite(refs, study["id"]) if not own else cite(refs, "ultrastable")
     ash = cite(refs, "ashby1952") if study["id"] != "ashby-1952" else src
     me = cite(refs, "ultrastable")
-    summary = []
-    if mp:
-        summary.append(f"Many people believe that {_lc(mp['belief'])} This paper argues otherwise: {_lc(mp['counter'])}")
-    summary.append(study.get("paper_frame") or f"We read {study['title']} for what it means to anyone running an autonomous system.")
-    summary.append(f"It is written for people who build or run AI systems and want them to keep working without someone watching. It names {len(fs)} concrete problems, "
-                   "the mechanism that answers each one, and how to put that mechanism in place.")
+    # NO-FORMULA-1 (Rowan, 2026-12-01: "the research itself is formulaic and everything sounds the same ... like AI slop"). Every sentence below
+    # comes from the study file or a measurement; the generator adds no stock sentence of its own (the old frame, "Many people believe that ...
+    # This paper argues otherwise", "It is written for people who ...", "This matters now because ...", "The approach follows Ashby's ...", stood in
+    # every paper word for word and lower-cased names such as Beer). repeated_prose() fails the check when a sentence recurs across papers.
+    summary = [x for x in (mp.get("counter"), study.get("paper_frame")) if x]
     problem = [f"{study['summary']} {src}"]
-    if mp:
-        problem.append(f"This matters now because the usual answer, {_lc(mp['short']).rstrip('.')}, sends teams after the wrong fix. A better model or another reviewer "
-                       "does not close a loop that nothing checks.")
-    problem.append("The problems in detail:")
     problem_list = [f"{f['concern']}. {f['claim']} {src}" for f in fs]
-    approach = [f"The approach follows Ashby's ultrastable system {ash}: a first loop acts on the world, and a second loop changes the first loop's settings "
-                "whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
-                f"Ultrastable is that design as working code {me}. For each problem above it uses a specific mechanism:"]
+    approach = [f"{study['approach']} {me}"] if study.get("approach") else []
     approach_list = [f"{f['concern']}: " + "; ".join(f"{m['how']} ({m['rule']}, `{m['path']}`)" for m in f["mechanisms"]) for f in fs]
-    practice = ["To apply this to your own system, one step per problem:"]
-    practice_list = [f"{f['concern']}. Put in place: {f['mechanisms'][0]['how']}. Check it with one number, {f['metric_label']}, and set a limit for it "
-                     f"({f['target']['op']} {f['target']['value']} is the limit we use)." for f in fs]
+    practice = []
+    practice_list = [f"{f['mechanisms'][0]['how'][:1].upper() + f['mechanisms'][0]['how'][1:]}. Measure {f['metric_label']}; we hold it {f['target']['op']} {f['target']['value']}." for f in fs]
     measured = [f for f in fs if f["measured"] is not None]
-    if measured:
-        note = (f"In our own system, {met} of {len(fs)} of these checks pass today. "
-                        + " ".join(f"{f['metric_label'][0].upper() + f['metric_label'][1:]} reads {f['measured']} (n = {f['n']}; source: {f['source']})." for f in measured[:3])
-                        + " Where a check fails, a work item carries the fix, and it closes only when the same check passes.")
-    else:
-        note = None
+    note = (" ".join(f"{f['metric_label'][0].upper() + f['metric_label'][1:]}: {f['measured']} (n = {f['n']}, {f['source']}, {f['status'].replace('-', ' ')})." for f in measured[:3])
+            if measured else None)
     action = ["Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
               "Start a system of your own on the same foundation: https://ultrastable.io/start",
               "Follow new papers by feed: https://ultrastable.io/research.atom"]
@@ -483,11 +483,36 @@ def unsourced(p, study=None) -> list[str]:
     return sorted(set(out))
 
 
+READING = {"paraphrased": "Paraphrased from the published work, not machine-read; check claims against the source."}
+SENT = re.compile(r"(?<=[.?!])\s+(?=[A-Z])")
+
+
+def repeated_prose(papers, min_words=8, max_papers=2, max_colon_titles=2) -> list[str]:
+    """NO-FORMULA-1: the same sentence of min_words or more in more than max_papers papers is a template talking, not a study; so is a title shape
+    every paper shares. Links, the call to action and the finding rows are left out; they are meant to repeat."""
+    seen, bad = {}, []
+    for p in papers:
+        sec = p.get("sections") or {}
+        # finding rows (the _list and _note parts) recur by right when two studies test the same mechanism on the same reading; prose does not
+        text = " ".join(" ".join(v) for k, v in sec.items() if k in ("summary", "problem", "approach", "practice", "tradeoffs")) + " " + p.get("abstract", "")
+        text = re.sub(r"\[\d+\]|https?://\S+|`[^`]*`", "", text)
+        for s in {x.strip() for x in SENT.split(text) if len(x.split()) >= min_words}:
+            key = re.sub(r"[\d.]+", "#", s.lower())
+            seen.setdefault(key, set()).add(p["slug"])
+    for key, slugs in sorted(seen.items()):
+        if len(slugs) > max_papers:
+            bad.append(f"research papers: one sentence in {len(slugs)} papers ({', '.join(sorted(slugs)[:4])}...): {key[:90]!r}")
+    colon = sorted(p["slug"] for p in papers if ":" in p.get("title", ""))
+    if len(colon) > max_colon_titles:
+        bad.append(f"research papers: {len(colon)} titles share the 'X: Y' shape ({', '.join(colon[:4])}...); at most {max_colon_titles}")
+    return bad
+
+
 def gate(p, study=None) -> list[str]:
     """What a white paper lacks before it may be published (WHITEPAPER-2): a clear problem, a concrete approach, an actionable path, and no number
     that does not trace to a measurement or a cited source (NO-MADE-UP-NUMBERS-1)."""
     sec = p.get("sections") or {}
-    bad = [f"{p['slug']}: missing section {k}" for k in SECTIONS if not sec.get(k)]
+    bad = [f"{p['slug']}: missing section {k}" for k in SECTIONS if not sec.get(k) and not sec.get(k + "_list")]
     if not sec.get("problem_list"):
         bad.append(f"{p['slug']}: no concrete problem stated")
     if not sec.get("practice_list"):
@@ -514,9 +539,7 @@ def paper(root, study, ms, lds) -> dict:
     met = sum(1 for f in fs if f["status"] == "met")
     w = ms["_window"]
     abstract = (f"{', '.join(study['authors'])} ({study['institution']}): {study['summary']} "
-                f"{study.get('paper_frame', 'We map each finding to the mechanisms Ultrastable uses and test each mapping against this system’s own records.')} "
-                f"{met} of {len(fs)} are met today; each one that is not is an open work item with a closing probe, "
-                "and this paper is regenerated from the measurements after every merge.")
+                f"{study.get('paper_frame', '')} Holding here today: {met} of {len(fs)}.").replace("  ", " ")
     lim = limits(study, ms)
     method = ("Metrics come from the system's own files: ops/research/prs.json (closed pull requests read from GitHub), ops/deploys.jsonl, ops/criticality.jsonl, ops/ultrastability.jsonl, doctrine/ultrastability.json, the loop registry and git history. "
               "Reproduce with `python3 -m foundation research --report`; every finding not met has a Q-RES item whose closing probe is `python3 -m foundation research --probe STUDY:F`.")
@@ -524,7 +547,7 @@ def paper(root, study, ms, lds) -> dict:
     return {"study_id": study["id"], "slug": study["id"], "order": study.get("order", 9), "title": study.get("paper_title") or f"What {study['title']} means for an autonomous system",
             "sections": sections(study, fs, met, lim, method, refs), "references": refs,
             "derived": ([round(100 * (1 - ms["system_authored_share"]["value"]))] if ms["system_authored_share"]["value"] is not None else []) + [ms["self_deploys"]["value"]],
-            "study": {k: study[k] for k in ("title", "authors", "institution", "kind", "version", "data", "summary")},
+            "study": {k: study.get(k) for k in ("title", "authors", "institution", "kind", "version", "data", "summary", "reading")},
             "abstract": abstract, "window": w, "findings": fs, "met": met, "total": len(fs), "limits": lim,
             "leads": lds.get("leads", []), "leads_route": lds.get("route"),
             "method": method}
@@ -535,7 +558,7 @@ def markdown(p) -> str:
     names = {"summary": "Executive summary", "problem": "1. The problem", "approach": "2. The approach", "practice": "3. Putting it into practice",
              "tradeoffs": "4. Trade-offs and limits", "action": "5. Next steps"}
     L = [f"<!-- GENERATED by foundation/research.py (RESEARCH-1, WHITEPAPER-2). Do not edit; regenerated after every merge. -->", f"# {p['title']}", "",
-         "*An Ultrastable white paper. Ultrastable is the foundation for any autonomous system.*", ""]
+         f"*{', '.join(p['study']['authors'])}, {p['study']['title']}, read against Ultrastable.{' ' + READING[p['study']['reading']] if p['study'].get('reading') in READING else ''}*", ""]
     for k in SECTIONS:
         L += [f"## {names[k]}", ""]
         if k in ("tradeoffs", "action"):
@@ -561,8 +584,12 @@ def write_page(root, pol, papers, ms, intake_state) -> None:
     papers = [p for p in papers if not gate(p, by.get(p["study_id"]))]
     for p in papers:
         (root / pol["papers_dir"] / f"{p['slug']}.md").write_text(markdown(p), encoding="utf-8")
+    # ORPHAN-PAPER-1 (2026-12-01): a generated paper whose study is gone stayed in research/papers/ with the old wording; remove it with its study.
+    for f in (root / pol["papers_dir"]).glob("*.md"):
+        if f.stem not in by and f.read_text(encoding="utf-8").startswith("<!-- GENERATED by foundation/research.py"):
+            f.unlink()
     covered = sorted({f["perspective"] for p in papers for f in p["findings"]})
-    data = {"as_of": ms["_window"].get("as_of") or ISO(NOW()), "papers": papers, "perspectives": {k: k in covered for k in pol["perspectives"]},
+    data = {"as_of": ms["_window"].get("as_of") or ISO(NOW()), "method": {"window": ms["_window"], "limits": shared_limits(ms)}, "papers": papers, "perspectives": {k: k in covered for k in pol["perspectives"]},
             "questions": [{**q, **verdict(q, ms), "metric_label": METRICS[q["metric"]]} for q in pol["questions"]],
             "intake": [{k: c[k] for k in ("id", "title", "perspective", "url", "score")} for c in intake_state.get("candidates", [])[:10]]}
     head = "// SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0\n// Copyright (c) Ultrastable\n// GENERATED by foundation/research.py (RESEARCH-1) from research/studies/*.json and the system's ledgers. Do not edit; regenerated after every merge.\n"

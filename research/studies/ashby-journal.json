@@ -3,7 +3,7 @@
  "id": "ashby-journal",
  "order": 7,
  "source_id": "canon:ashby-journal",
- "paper_title": "The multistable system: what Ashby's journal says about letting many loops adapt at once",
+ "paper_title": "Letting many loops adapt at once without one undoing another",
  "paper_frame": "Ashby kept a journal for 44 years: 7,189 pages, indexed by his own hand. Its entries on the multistable system, DAMS and society return again and again to one problem: many parts adapting at once, each judging its change by a common indicator, undo each other. We took the archive's index as data, stated each principle in our own words with Ashby's page numbers, checked every one against this system's code, and built what was missing: a disperser that lets only one trial run on a shared step-function, a reading of the collisions that happened before it, and a search whose noise grows with the deviation.",
  "title": "Journal of W. Ross Ashby, with its keyword index and Other Index",
  "authors": [

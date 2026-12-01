@@ -11,7 +11,7 @@
   "order": 4,
   "version": "2026-11-21",
   "title": "Is human approval of every step what keeps AI safe?",
-  "paper_title": "Safety by limits, not by approval: testing an AI system that has no approval queue",
+  "paper_title": "Safety by limits instead of by approval, tested on a system with no approval queue",
   "paper_frame": "We test the alternative to approval on every step: declared limits on what matters, checks that can fail, live verification, automatic revert and one narrow stop for acts that are both irreversible and identity-bound. Each property is measured; the ones that fall short are open work.",
   "summary": "A common belief holds that the way to keep an AI system safe is to have a person approve each step. Ultrastable has no approval queue. It bounds its essential variables, verifies every deploy live, reverts what fails, and pauses only for acts that are both irreversible and bound to the owner's identity.",
   "misperception": {

@@ -3,7 +3,7 @@
  "id": "beer-vsm-1972",
  "order": 9,
  "title": "Brain of the Firm",
- "paper_title": "Five functions, one organization: reading the viable system model against an AI-run firm",
+ "paper_title": "Reading Beer's viable system model against a firm run by software agents",
  "paper_frame": "Stafford Beer applied Ashby's cybernetics to organizations in his viable system model: operations, coordination, control, intelligence and policy, each recursive. We ask whether an AI-run system has an owner for each function and an independent way to check that operations match the reports about them.",
  "authors": [
   "Stafford Beer"
@@ -21,7 +21,6 @@
   "quality"
  ],
  "limits": [
-  "Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.",
   "Mapping. Mapping an AI system's managers onto Beer's five systems is our interpretation; this paper measures that each manager is closed (owns code, clock, probe, settler) and that deploys are proven live by an independent read, not that the mapping is the only valid one.",
   "Scope. Beer's model is also a claim about people in organizations; nothing here is a claim about people."
  ],
@@ -107,5 +106,6 @@
    "prediction": "kg_systems_share >= 1 within 168 h"
   }
  ],
- "source_id": "canon:beer-1972"
+ "source_id": "canon:beer-1972",
+ "reading": "paraphrased"
 }
