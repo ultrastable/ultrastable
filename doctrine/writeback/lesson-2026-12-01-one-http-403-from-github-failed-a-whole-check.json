@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-one-http-403-from-github-failed-a-whole-check",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "One HTTP 403 from GitHub failed a whole check",
+  "body": "The collisions check read each older open PR's files once. GitHub answered one read with HTTP 403 while about 25 PRs ran checks, and the traceback failed fast on PR 3109. Fixed in COLLISIONS-RETRY-1: 403, 429 and 5xx are retried after the wait GitHub names, and a read that still fails is reported as unmeasured. Three new tests in test_collisions.py cover it. Session: session_0156nqDtPh6QACwoBYcjAain",
+  "probe": "grep:foundation/collisions.py::COLLISIONS-RETRY-1"
+ },
+ "kind": "lesson",
+ "title": "One HTTP 403 from GitHub failed a whole check",
+ "session": ""
+}
