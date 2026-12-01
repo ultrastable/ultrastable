@@ -38,6 +38,7 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Run the lane
+        id: pass
         env:
           GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
           LANE_PAT: ${{ secrets.LANE_PAT }}
@@ -48,11 +49,14 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: bash scripts/lane.sh
       - name: Every push workflow a merge touched runs (POSTMERGE-DISPATCH-1; GITHUB_TOKEN merges fire no push events)
-        if: ${{ !cancelled() }}
+        # LANE-QUOTA-2 (2026-12-01): the pass stood down on a spent quota at 23:02 UTC and this step then failed the run on the same HTTP 403.
+        # A pass that stood down merged nothing, so the steps that follow up on a pass stand down with it.
+        if: ${{ !cancelled() && steps.pass.outputs.quota != 'low' }}
         env:
           GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
         run: python3 scripts/postmerge_dispatch.py --apply
       - name: No green PR stays open (LANE-WATCH-1)
+        if: ${{ steps.pass.outputs.quota != 'low' }}
         env:
           GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
         run: python3 -m foundation lanewatch --check --remediate
@@ -71,7 +75,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: bash scripts/drift_probe.sh
       - name: Heal the clocks after every lane pass (Q-CLOCK-LANE-HOOK; catch-up, settlement, escalation)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.pass.outputs.quota != 'low' }}
         timeout-minutes: 4
         run: python3 -m foundation clock --heal --apply
         env:
