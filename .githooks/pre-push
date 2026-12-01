@@ -11,4 +11,5 @@ if [ "$before" != "$after" ]; then
   diff <(echo "$before") <(echo "$after") | grep '^>' >&2
   exit 1
 fi
+python3 -m foundation standingorder --check || { echo "PREPUSH-1: standingorder check failed" >&2; exit 1; }
 python3 -m foundation writeback check || { echo "PREPUSH-1: writeback check failed; run writeback record (it fills the session itself)" >&2; exit 1; }
