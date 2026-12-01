@@ -2,7 +2,7 @@
   "schema": "research-study/1",
   "id": "ashby-1952",
   "order": 1,
-  "paper_title": "Closing the loop: Ashby's ultrastable system and why today's AI systems disappoint",
+  "paper_title": "A chatbot is an open loop",
   "paper_frame": "Ultrastable takes its name from Ashby's ultrastable system. Most current AI systems answer and stop: nothing checks the result against limits and changes the system when it fails, so their loops stay open. We state Ashby's mechanism as a set of testable properties, check each against this system's code and records, and show where the code falls short.",
   "title": "Design for a Brain: The Origin of Adaptive Behaviour",
   "authors": [
@@ -151,5 +151,51 @@
     "belief": "AI systems are smart enough already; what holds them back is model capability.",
     "short": "AI is held back by model capability.",
     "counter": "What holds most AI systems back is an open loop: nothing checks the result against limits and changes the system when it fails. That is an engineering property, and it can be tested."
+  },
+  "essay": {
+    "dek": "An assistant that answers and stops cannot find out it was wrong. Ashby described what it takes to close that loop.",
+    "abstract": "Ashby's account of adaptation rests on two feedbacks: one that reacts to the world, and one that rewrites the first when something vital drifts out of bounds. Most AI tools have neither a vital variable nor a second feedback; they answer and stop. This paper reads Ashby's design as a checklist for builders and tests, against the system's own records, which parts of it Ultrastable has built.",
+    "sections": [
+      {
+        "h": "Answer, then silence",
+        "p": [
+          "A chat model or a coding agent produces output and the exchange ends. Nothing compares that output with a limit the system itself holds, and nothing changes the system if the output was bad. Ashby would have called this an open arrangement: stimulus in, response out, no path back from the outcome to whatever produced it. [2]",
+          "It is easy to miss because the output is often good. Whether a loop is closed depends on a connection existing, and the quality of the answer has no bearing on that."
+        ]
+      },
+      {
+        "h": "What Ashby asked for",
+        "p": [
+          "His account of adaptation has few moving parts. [1] Some variables matter to survival and must stay inside limits. One feedback reacts to the environment. A second feedback leaves the first alone until a vital variable leaves its limits; then it changes the first loop's settings, and it keeps changing them until the variable holds.",
+          "The second loop is idle on purpose. It does nothing while things are fine, which is why a system can look healthy for a long time without having one."
+        ]
+      },
+      {
+        "h": "Three ways the second loop goes missing",
+        "p": [
+          "A vital variable declared with no limits can never trigger anything. A second loop that exists on paper but never takes a step is a diagram. A second loop that can only file a ticket cannot change the first loop; it can only describe the problem to somebody else."
+        ],
+        "list": [
+          "Every essential variable needs a lower or an upper limit, or the check fails.",
+          "The second loop must actually step when a variable stays out of limits, and its steps are logged.",
+          "At least some of its steps must change a setting itself, not just raise an item."
+        ]
+      },
+      {
+        "h": "The search that stops early",
+        "p": [
+          "Ashby's second loop does not make one change and stop. It keeps trying configurations until one holds the variable inside its limits. A system that works through a short list of fixes and then gives up has a second loop in name only.",
+          "This is the part of the design our records show least well, and the list below says so."
+        ]
+      }
+    ],
+    "records_h": "Which parts of the design exist in our code",
+    "records_intro": "Each line is a measurement the system takes of itself and republishes. A line that fails has an open work item with a closing probe.",
+    "limits_h": "What this reading leaves out",
+    "posts": {
+      "short": "An assistant that answers and stops cannot find out it was wrong. Ashby described what closing that loop takes.",
+      "medium": "Ashby's second feedback loop acts only when something vital leaves its limits, then keeps changing the first loop until things hold. We checked which parts of that design our own code has, and which it lacks.",
+      "long": "Most AI tools answer and stop. Ashby's design for an adaptive system has a second feedback that waits for something vital to leave its limits and then rewrites the first loop until it holds.\n\nWe turned his account into a checklist and measured it against our own code. Some parts are in place. The search that keeps going until something works is the part still missing."
+    }
   }
 }

@@ -38,54 +38,14 @@ export default {
     0,
     113520
    ],
-   "share_recent": 0.263,
-   "share_trend": 0.263,
+   "share_recent": 0.262,
+   "share_trend": 0.262,
    "total": 113520
-  },
-  {
-   "area": "doctrine",
-   "quiet_days": 0,
-   "recent7": 47723,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    47723
-   ],
-   "share_recent": 0.11,
-   "share_trend": 0.11,
-   "total": 47723
   },
   {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 47575,
+   "recent7": 47902,
    "series": [
     0,
     0,
@@ -116,16 +76,56 @@ export default {
     0,
     0,
     0,
-    47575
+    47902
    ],
-   "share_recent": 0.11,
-   "share_trend": 0.11,
-   "total": 47575
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "total": 47902
+  },
+  {
+   "area": "doctrine",
+   "quiet_days": 0,
+   "recent7": 47862,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    47862
+   ],
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "total": 47862
   },
   {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 31976,
+   "recent7": 32026,
    "series": [
     0,
     0,
@@ -156,16 +156,16 @@ export default {
     0,
     0,
     0,
-    31976
+    32026
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "total": 31976
+   "total": 32026
   },
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31509,
+   "recent7": 30999,
    "series": [
     0,
     0,
@@ -196,16 +196,16 @@ export default {
     0,
     0,
     0,
-    31509
+    30999
    ],
-   "share_recent": 0.073,
-   "share_trend": 0.073,
-   "total": 31509
+   "share_recent": 0.072,
+   "share_trend": 0.072,
+   "total": 30999
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 29383,
+   "recent7": 29602,
    "series": [
     0,
     0,
@@ -236,16 +236,16 @@ export default {
     0,
     0,
     0,
-    29383
+    29602
    ],
    "share_recent": 0.068,
    "share_trend": 0.068,
-   "total": 29383
+   "total": 29602
   },
   {
    "area": "doctrine/schemas",
    "quiet_days": 0,
-   "recent7": 18361,
+   "recent7": 18409,
    "series": [
     0,
     0,
@@ -276,11 +276,11 @@ export default {
     0,
     0,
     0,
-    18361
+    18409
    ],
-   "share_recent": 0.042,
-   "share_trend": 0.042,
-   "total": 18361
+   "share_recent": 0.043,
+   "share_trend": 0.043,
+   "total": 18409
   },
   {
    "area": "instances",
@@ -323,7 +323,7 @@ export default {
    "total": 17693
   }
  ],
- "at": "2026-12-01T22:02:01Z",
+ "at": "2026-12-01T22:40:43Z",
  "days": 30,
  "findings": [
   {
@@ -410,7 +410,7 @@ export default {
   {
    "loop": "ultrastability",
    "quiet_days": 0,
-   "rows": 39712,
+   "rows": 39751,
    "series": [
     0,
     0,
@@ -441,13 +441,13 @@ export default {
     5538,
     3713,
     1951,
-    2496
+    2535
    ]
   },
   {
    "loop": "deploys",
    "quiet_days": 0,
-   "rows": 1909,
+   "rows": 1911,
    "series": [
     0,
     0,
@@ -478,13 +478,13 @@ export default {
     42,
     35,
     105,
-    18
+    20
    ]
   },
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1117,
+   "rows": 1119,
    "series": [
     0,
     0,
@@ -515,13 +515,13 @@ export default {
     149,
     97,
     64,
-    72
+    74
    ]
   },
   {
    "loop": "resilience",
    "quiet_days": 0,
-   "rows": 1092,
+   "rows": 1094,
    "series": [
     0,
     0,
@@ -552,7 +552,7 @@ export default {
     157,
     109,
     64,
-    76
+    78
    ]
   },
   {
@@ -632,7 +632,7 @@ export default {
   {
    "loop": "yearsim",
    "quiet_days": 0,
-   "rows": 949,
+   "rows": 950,
    "series": [
     0,
     0,
@@ -663,13 +663,13 @@ export default {
     141,
     94,
     49,
-    64
+    65
    ]
   },
   {
    "loop": "saydo",
    "quiet_days": 0,
-   "rows": 948,
+   "rows": 949,
    "series": [
     0,
     0,
@@ -700,7 +700,7 @@ export default {
     141,
     94,
     49,
-    64
+    65
    ]
   }
  ],

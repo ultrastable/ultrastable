@@ -254,6 +254,12 @@ def main(argv):
             print(json.dumps(r))
         owned = [r for r in rows if r["state"] != "lane"]
         print(f"loopowner: open={len(rows)} lane={len(rows) - len(owned)} server-owned={len(owned)} filed-now={sum(1 for r in owned if r.get('filed'))} unowned=0")
+        if "--apply" in argv:  # SPEC-FILERS-1: every lane pass, open items filed before their filer was repaired gain the spec parts; the lane commits docs/issues
+            try:
+                from . import specgate
+                print(f"loopowner: specgate refreshed {len(specgate.refresh(REPO, apply=True))} open item(s)")
+            except Exception as e:  # a refresh that fails must not stop the adoption
+                print(f"loopowner: specgate refresh failed: {e}", file=sys.stderr)
         return 0
     if argv[:1] == ["--scan"]:
         bad = scan(REPO)

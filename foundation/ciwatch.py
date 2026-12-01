@@ -13,6 +13,7 @@ passes included. The `gh` runner is injected so every branch is tested without t
 """
 from __future__ import annotations
 import datetime as dt, json, re, subprocess, sys
+from . import specgate  # SPEC-FILERS-1
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -70,7 +71,7 @@ def is_transient(log: str, cfg: dict) -> bool:
 
 def item(repo: str, run: dict, tail: str) -> dict:
     s = slug(repo, run["name"])
-    body = (f"**Owner:** staff\n**Trigger:** every executor run and every ciwatch run\n**Done check:** cmd:python3 -m foundation ciwatch --probe {repo} {run['name']}\n**Status:** open\n\n"
+    body = (f"**Owner:** staff\n**Trigger:** every executor run and every ciwatch run\n**Done check:** cmd:python3 -m foundation ciwatch --probe {repo} {run['name']}\n" + specgate.lines(f"Q-CIFAIL-{s}", f"cmd:python3 -m foundation ciwatch --probe {repo} {run['name']}") + f"**Status:** open\n\n"
             f"CIWATCH-1: workflow `{run['name']}` in {repo} is red on its default branch ({run['conclusion']}, {run['created_at']}): {run['html_url']}\n\n"
             f"Fix the root cause in the repository where the defect lives; do not skip or weaken the check. Failed log tail:\n\n```\n{tail[-1800:]}\n```")
     return {"id": f"Q-CIFAIL-{s}", "title": f"Q-CIFAIL-{s}: {run['name']} is failing in {repo}", "body": body, "labels": ["role:staff", "ci-failure"], "milestone": "Now", "workstream": "Reliability"}
@@ -112,7 +113,7 @@ def scan(root=REPO, apply=False, run=gh, now=None) -> list[dict]:
 def aged_item(repo: str, old: list[dict], days: int) -> dict:
     s = slug(repo, "aged-queue")
     lines = "\n".join(f"- #{i['number']} {i['title']} (open since {i['created_at']}, {i['comments']} comment(s))" for i in old)
-    body = (f"**Owner:** staff\n**Trigger:** every ciwatch run\n**Done check:** cmd:python3 -m foundation ciwatch --probe-aged {repo}\n**Status:** open\n\n"
+    body = (f"**Owner:** staff\n**Trigger:** every ciwatch run\n**Done check:** cmd:python3 -m foundation ciwatch --probe-aged {repo}\n" + specgate.lines(f"Q-CIFAIL-{s}", f"cmd:python3 -m foundation ciwatch --probe-aged {repo}") + f"**Status:** open\n\n"
             f"CIWATCH-1: {len(old)} queue issue(s) in {repo} have been open more than {days} days, so the loop that owns them is not closing them (a silent drop).\n{lines}\n\n"
             "Read the loop's last comments on them and its latest run, find the root cause in the loop's code (a retry that repeats its input, a cap that never closes, a gate that can never pass), "
             "fix it where the defect lives, and close the issue with a disposition. Do not close an issue by hand to clear this item.")

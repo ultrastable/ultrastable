@@ -1,0 +1,17 @@
+{
+ "_doc": "SELF-COMPLIANCE-1 (Rowan, 2026-12-01: \"All ultra-stable apps must be fully self-compliant. Audit and remediate all documentation and all code.\"). Every component is audited by its own existing check; a component is compliant when its check exits 0. Read by foundation/selfcompliance.py, which writes ops/compliance.json (compliant out of audited), files Q-COMPLY-<id> for each failure and repairs drifted tenant repositories through the scaffold. Tenants are read from doctrine/tenant-repos.json, never listed here.",
+ "rule": "SELF-COMPLIANCE-1",
+ "components": [
+  {"id": "claims", "what": "every public statement is bound to code that proves it", "probe": ["claims", "--check"]},
+  {"id": "coherence", "what": "protected rules agree with each other", "probe": ["coherence", "--check"]},
+  {"id": "standing-order", "what": "CODE-ONLY-ORDER holds", "probe": ["standingorder", "--check"]},
+  {"id": "closed-loops", "what": "every output has a code consumer", "probe": ["closedloop", "--check"]},
+  {"id": "crosswalk", "what": "public words match the glossary", "probe": ["crosswalk", "--check"]},
+  {"id": "boundary", "what": "egress keeps its gate", "probe": ["boundary", "--check"]},
+  {"id": "agent-standards", "what": "agent-consumption standards", "probe": ["agentstd", "--check"]},
+  {"id": "docs", "what": "every document has a consumer", "probe": ["docs_audit", "--check"]},
+  {"id": "managers", "what": "every role is a running loop", "probe": ["managers", "--check"]},
+  {"id": "platform-repos", "what": "every repository is declared", "probe": ["platformaudit", "--check"]},
+  {"id": "outcomes", "what": "outcome managers cover every tenant", "probe": ["outcomewatch", "--check"]}
+ ]
+}
