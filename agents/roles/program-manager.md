@@ -38,7 +38,7 @@ You are a running loop, not a title. You own this code and close what it opens.
 - **Reads:** `ops/criticality.jsonl`, `docs/issues`, `doctrine/fleet.json`
 - **Hands work to:** `project-manager`, `portfolio-manager`
 - **Cadence:** every 4 ticks (40 min); fleet.yml daily
-- **Loops** (`instances/ultrastable/loop-registry.json`): `fleet-lane`, `criticality-loop`
+- **Loops** (`instances/ultrastable/loop-registry.json`): `fleet-lane`, `criticality-loop`, `outcome-watch`
 - **Code:** `seed/worker/src/critloop.js`, `foundation/fleet.py`, `foundation/queue.py`, `.github/workflows/fleet.yml`
 - **Clock:** `runtime`, `clock:criticality-loop`, `workflow:fleet.yml` (`runtime` is your dispatch beat on the tick; `python3 -m foundation managers --live` reads it)
 - **Closing probe:** `python3 -m foundation lanewatch --check`

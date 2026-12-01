@@ -1,0 +1,39 @@
+name: outcome-watch
+# budget: ~1 min per run, once a day = ~30 min per month
+# trigger: daily; tenant outcome feeds move on a day scale, so a stall window of days is read at this grain
+# free-alternative: `python3 -m foundation outcomewatch --run --apply` from any cloud-hosted agent session with the repository
+# OUTCOMEWATCH-1: program, project and portfolio managers judge the live tenant outcome feeds (stalled, regressing, unreadable), file and escalate fix items, and write the allocation the ranker reads.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: outcome-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+      id-token: write  # MAIN-WRITER-1: scripts/land_data.py presents the run's OIDC token
+    if: ${{ vars.HALT != '1' }}  # HALT-1: the owner's halt (repository variable HALT=1) stops every job
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 scripts/actions_guard.py outcome-watch
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: pip install pyyaml
+      - name: Read the live feeds, judge, file and escalate, allocate
+        run: python3 -m foundation outcomewatch --run --apply
+      - name: Land the series, the allocation and the items through the main writer
+        run: |
+          python3 scripts/land_data.py "chore(outcomewatch): live outcome readings and allocation" ops/outcomes.jsonl ops/portfolio.json docs/issues
+        env:
+          GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}

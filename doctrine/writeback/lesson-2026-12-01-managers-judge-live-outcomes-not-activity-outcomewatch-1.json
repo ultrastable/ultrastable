@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-managers-judge-live-outcomes-not-activity-outcomewatch-1",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "Managers judge live outcomes, not activity (OUTCOMEWATCH-1)",
+  "body": "The homepage counts (26 solutions, 811 problems, 811 seeking) sat frozen for a week while every loop reported green: count-claims checked page vs data, impact-loop read the repo's own catalogue, and no manager read the live feed over time. outcomewatch reads each tenant's live /api/outcomes daily, judges stalled/regressing/unreadable over the metric's own window, files Q-OUTCOME items, escalates stuck delivery inside the system, and writes ops/portfolio.json which the ranker reads as outcome_stalled. (Session: session_0156nqDsTrqUFi8d8y5esJVb)",
+  "probe": "grep:foundation/outcomewatch.py::OUTCOMEWATCH-1"
+ },
+ "kind": "lesson",
+ "title": "Managers judge live outcomes, not activity (OUTCOMEWATCH-1)",
+ "session": ""
+}

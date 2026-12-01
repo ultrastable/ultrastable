@@ -176,6 +176,18 @@
       "signal": "k_below_floor",
       "multiplier": 1.5,
       "why": "k under floor: items that raise verified deploys come first"
+    },
+    {
+      "goal": "practical-solutions-on-platform",
+      "signal": "outcome_stalled",
+      "multiplier": 2.0,
+      "why": "OUTCOMEWATCH-1: a tenant outcome metric is stalled or regressing on the live feed, so work that moves it comes first"
+    },
+    {
+      "goal": "growth",
+      "signal": "outcome_stalled",
+      "multiplier": 2.0,
+      "why": "OUTCOMEWATCH-1: a tenant outcome metric is stalled or regressing on the live feed, so work that moves it comes first"
     }
   ]
 }

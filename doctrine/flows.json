@@ -17,7 +17,8 @@
     "ext.unlearn_literature": "new systematic reviews and DOI records published on Europe PMC and Crossref, read by the Unlearn evidence step",
     "ext.ledger_literature": "replication papers and their citation records published on OpenAlex, read from a GitHub runner by the Replication Ledger's OpenAlex mirror (OpenAlex refuses the Worker without a key)",
     "ext.supply_chain": "OpenSSF Scorecard results and the SPDX SBOM GitHub's dependency graph exports for this repository (read weekly by supply-chain.yml)",
-    "ext.config_files": "configuration and ledger files that any worker or person commits to the repositories (read by openstd.yml against doctrine/open-standards.json)"
+    "ext.config_files": "configuration and ledger files that any worker or person commits to the repositories (read by openstd.yml against doctrine/open-standards.json)",
+    "ext.tenant_outcomes": "each tenant's live public outcome feed (/api/outcomes), read over HTTPS every 6 hours by outcome-watch; the tenant's own loops move the numbers"
   },
   "flows": {
     "qnfo-sauce": {
@@ -104,6 +105,10 @@
         {
           "signal": "port.items",
           "via": "file:docs/issues"
+        },
+        {
+          "signal": "portfolio.allocation",
+          "via": "file:ops/portfolio.json"
         }
       ],
       "outflows": [
@@ -2669,6 +2674,36 @@
       ],
       "feedback": "a record it hands back is resumed by the lane, whose heartbeat it reads on the next pass",
       "bindings": []
+    },
+    "outcome-watch": {
+      "inflows": [
+        {
+          "signal": "tenant.outcomes",
+          "via": "http:tenant-feed"
+        },
+        {
+          "signal": "main.merged",
+          "via": "github:main"
+        },
+        {
+          "signal": "deploys.record",
+          "via": "file:ops/deploys.jsonl"
+        }
+      ],
+      "outflows": [
+        {
+          "signal": "issue.filed",
+          "via": "file:docs/issues"
+        },
+        {
+          "signal": "portfolio.allocation",
+          "via": "file:ops/portfolio.json"
+        }
+      ],
+      "feedback": "an outcome item closes only when its probe reads the live metric moving; a stuck item is escalated to p0 and then a doer-repair item; the stalled share reweights the ranker on the next pass",
+      "bindings": [
+        "LANE_PAT"
+      ]
     }
   },
   "implicit_producers": {
@@ -2684,7 +2719,8 @@
     "unlearn.literature": "ext.unlearn_literature",
     "ledger.literature": "ext.ledger_literature",
     "supplychain.reading": "ext.supply_chain",
-    "config.files": "ext.config_files"
+    "config.files": "ext.config_files",
+    "tenant.outcomes": "ext.tenant_outcomes"
   },
   "pending": []
 }
