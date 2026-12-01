@@ -155,7 +155,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 39673,
+     "n": 39712,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
@@ -2300,7 +2300,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 39673,
+     "n": 39712,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
