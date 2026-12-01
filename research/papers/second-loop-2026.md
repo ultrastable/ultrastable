@@ -37,7 +37,7 @@ Each of these has an answer in the repository, named here by rule and path [2].
 4. Run it so that share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1) stays at or above 1.0: Research_findings_met_share measures every finding of every paper.
 5. The check fails a variable with no limits, then hold share of declared essential variables that have limits (doctrine/ultrastability.json) at or above 1.0.
 
-1 of 5 hold today. Short of the limit: owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl) reads 69 against at or below 0 (n = None); share of second-order steps that brought the variable back inside its limits and were kept reads 0.012 against at or above 0.25 (n = 169); share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.225 against at or above 0.9 (n = None).
+1 of 5 hold today. Short of the limit: owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl) reads 69 against at or below 0 (n = None); share of second-order steps that brought the variable back inside its limits and were kept reads 0.012 against at or above 0.25 (n = 169); share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.256 against at or above 0.9 (n = None).
 
 ## What this does not show
 

@@ -7592,6 +7592,14 @@
    "body": "The 14 papers shared 268 six-word phrases across six or more papers because one skeleton filled every section. The generator now writes each sentence from the study's own frame, claims, mechanisms and readings, headings come from the study, a renamed study no longer leaves an orphan paper, and sameness() fails the test suite when papers repeat each other. Also built anticipation and habituation in the essential-variable registry and bound them in the Ashby concept register: concepts bound read 0.902 before and 0.951 after, still short of 1.0 because markov-chain and gating stay recorded gaps. Ran the research and regulator tests, 32 pass. Judgement of how the prose reads is a human call and is not measured here.",
    "probe": "grep:foundation/research.py::def sameness",
    "session": "session_0156nqDsD3rf97bBozkQVuW7"
+  },
+  {
+   "id": "lesson-2026-12-01-the-two-apps-outside-any-repository-are-watched-by-the-opera",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The two apps outside any repository are watched by the operations manager",
+   "body": "WATCH-EVERY-APP-1: Big Questions and Good News ran on ultrastable.app with no detector, registry entry or repository, so no manager would notice if either stopped. Two http detectors put them under the operations manager's health watch; run live, both pass. Live: both /health endpoints answered 200 with ok true on 2026-12-01.",
+   "probe": "grep:doctrine/detectors.json::app-big-questions-health"
   }
  ]
 }

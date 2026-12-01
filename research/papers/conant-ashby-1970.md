@@ -31,7 +31,7 @@ Each of these has an answer in the repository, named here by rule and path [3].
 2. Essential variables declared with limits, then hold share of declared essential variables that have limits (doctrine/ultrastability.json) at or above 1.0.
 3. Hold share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) at or above 0.9 by this route: Fails items with no done check, prediction, out-of-scope line or live probe.
 
-2 of 3 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.225 against at or above 0.9 (n = None).
+2 of 3 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.256 against at or above 0.9 (n = None).
 
 ## What this does not show
 
