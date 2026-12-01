@@ -7816,6 +7816,14 @@
    "body": "Session fixes: ledger bound (LEDGER-BOUND-1), fleet steps after failure (FLEET-COMPLETES-1), prbound first-label cap (PR-BOUND-4), LANE-NO-CANCEL-1, coverage UTC and CloudEvents rows, claims 410 retired. Every fix has a test; the seed copy of claims.py must follow foundation/claims.py.",
    "probe": "grep:foundation/prbound.py::PR-BOUND-4",
    "session": "session_0156nqDu7SKthEf8aNpfXBmz"
+  },
+  {
+   "id": "lesson-2026-12-01-an-unread-check-is-not-a-green-check",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "An unread check is not a green check",
+   "body": "RED-UNREAD-1: at 22:57 UTC the hourly API quota was spent, the closer's read of a head's checks failed, and the failure was treated the same as a head that is not red. The ci-failed label came off #2895, #2924 and #3054 and their 60-minute bound started over. Both closers now return unmeasured for a failed read and change no label and close nothing on that pass. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:foundation/prsafe.py::RED-UNREAD-1"
   }
  ]
 }
