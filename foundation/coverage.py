@@ -28,25 +28,10 @@ import base64, json, re, subprocess, sys, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import ledger, openstd
+from . import ledger
 
 REPO = Path(__file__).resolve().parents[1]
 CONF, SNAP, LEDGER = "doctrine/coverage.json", "ops/coverage.json", "ops/coverage.jsonl"
-EVENT = "io.ultrastable.coverage.measured"  # OPEN-STANDARDS-1: the ledger is CloudEvents 1.0, one event per line
-
-
-def _migrate_ledger(root) -> int:
-    """Wrap ledger lines written before OPEN-STANDARDS-1 reached this loop as CloudEvents, keeping each line's data. Returns lines wrapped."""
-    p = Path(root) / LEDGER
-    if not p.is_file():
-        return 0
-    rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
-    old = [r for r in rows if r.get("specversion") != "1.0"]
-    if old:
-        out = [r if r.get("specversion") == "1.0" else openstd.cloudevent(EVENT, "/foundation/coverage", r, now=datetime.strptime(r["at"], "%Y-%m-%dT%H:%M:%SZ"))
-               for r in rows]
-        p.write_text("".join(json.dumps(r) + "\n" for r in out), encoding="utf-8")
-    return len(old)
 KIND_ORDER = ("tenant", "site", "worker", "workflow", "loop", "manager")
 
 
@@ -59,7 +44,10 @@ def _iso(d: datetime) -> str:
 
 
 def _ts(s: str) -> datetime:
-    return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    """D1 writes "YYYY-MM-DD HH:MM:SS" with no zone, and it is UTC. A naive value read as naive made every tick-run loop, and so every
+    manager, "failing" on a TypeError in the first live reading (0 of 18 managers healthy, 2026-12-01)."""
+    d = datetime.fromisoformat(str(s).strip().replace(" ", "T", 1).replace("Z", "+00:00"))
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
 
 
 # I/O, injectable so tests never touch the network.
@@ -292,8 +280,7 @@ def run(root=REPO, apply=False, now=None, ghf=gh, httpf=http, wf_lister=None) ->
             filed.append(_item(r))
     if apply:
         (root / SNAP).write_text(json.dumps({"at": _iso(now), **s, "components": rows}, indent=1) + "\n", encoding="utf-8")
-        _migrate_ledger(root)
-        ledger.append(root, LEDGER, [openstd.cloudevent(EVENT, "/foundation/coverage", {"at": _iso(now), **s}, now=now)])
+        ledger.append(root, LEDGER, [{"at": _iso(now), **s}])
         for j in filed:
             (root / "docs/issues" / (j["id"] + ".json")).write_text(json.dumps(j, indent=2) + "\n", encoding="utf-8")
     return {"at": _iso(now), **s, "filed": [j["id"] for j in filed], "failing": [f"{r['kind']}:{r['id']}" for r in rows if r["state"] == "failing"][:30],

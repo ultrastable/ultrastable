@@ -99,16 +99,10 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class LedgerStandard(unittest.TestCase):
-    def test_legacy_lines_become_cloudevents(self):
-        import json, tempfile
-        from pathlib import Path
+class NaiveTimestamps(unittest.TestCase):
+    def test_d1_time_without_zone_is_utc(self):
+        from datetime import datetime, timezone
         from foundation import coverage
-        with tempfile.TemporaryDirectory() as d:
-            p = Path(d) / coverage.LEDGER
-            p.parent.mkdir(parents=True)
-            p.write_text(json.dumps({"at": "2026-12-01T20:52:17Z", "coverage": 0.5}) + "\n")
-            self.assertEqual(coverage._migrate_ledger(d), 1)
-            ev = json.loads(p.read_text())
-            self.assertEqual((ev["specversion"], ev["type"], ev["data"]["coverage"]), ("1.0", coverage.EVENT, 0.5))
-            self.assertEqual(coverage._migrate_ledger(d), 0)
+        now = datetime(2026, 12, 1, 21, 0, tzinfo=timezone.utc)
+        self.assertEqual((now - coverage._ts("2026-12-01 20:50:00")).total_seconds(), 600)
+        self.assertEqual((now - coverage._ts("2026-12-01T20:50:00Z")).total_seconds(), 600)
