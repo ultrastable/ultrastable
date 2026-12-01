@@ -108,7 +108,9 @@ class Ideas(unittest.TestCase):
 
     def test_token_is_never_leaked_and_no_token_keeps_the_snapshot(self):
         d = sandbox()
-        self.assertFalse(ideas.refresh_headroom(d, True, T, token="")["refreshed"])
+        from unittest import mock
+        with mock.patch.object(ideas, "_route_ok", return_value=False):  # CI jobs with id-token: write have the OIDC route; this case is the one without
+            self.assertFalse(ideas.refresh_headroom(d, True, T, token="")["refreshed"])
         def boom(q):
             raise OSError("auth failed for tok-SECRET")
         r = ideas.refresh_headroom(d, True, T, fetch=boom, token="tok-SECRET")

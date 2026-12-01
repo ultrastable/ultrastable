@@ -51,6 +51,8 @@ def main():
     ip = [i for i in all_i if area(i["title"]) in ("IP", "PF") or "trademark" in i["title"].lower() or i["title"].startswith("P0")]
     block = "\n".join(["<!-- IP-LIVE:start -->", f"Issue status at {now}:", "", "| Issue | Title | State |", "|---|---|---|"] +
                       [f"| [#{i['number']}]({i['html_url']}) | {i['title'].replace('|', '/')} | {'done' if i['state']=='closed' else 'open'} |" for i in ip] + ["<!-- IP-LIVE:end -->"])
+    if not os.path.exists("docs/ip/IP-REGISTER.md"):  # the IP register was retired with the patent track (licence only, 2026-11-17)
+        print(f"docs/ISSUES-BY-AREA.md: {len(all_i)} issues; no IP register to refresh"); return
     s = open("docs/ip/IP-REGISTER.md").read()
     if "<!-- IP-LIVE:start -->" not in s: s += "\n## Live IP issue status\n<!-- IP-LIVE:start -->\n<!-- IP-LIVE:end -->\n"
     s = re.sub(r"<!-- IP-LIVE:start -->.*?<!-- IP-LIVE:end -->", lambda _: block, s, flags=re.S)
