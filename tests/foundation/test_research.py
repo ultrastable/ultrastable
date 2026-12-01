@@ -13,7 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _repo import scratch  # noqa: E402  removed when the asking test ends
 
 STUDY = {"schema": "research-study/1", "id": "s1", "title": "T", "authors": ["A One", "B Two"], "institution": "U", "kind": "working paper", "version": "2026-11-19",
-         "data": "d", "summary": "Review is the bottleneck.", "findings": [
+         "data": "d", "summary": "Review is the bottleneck.",
+         "essay": [{"p": "Review is the bottleneck, says the study [@s1]. " + " ".join(f"Sentence {w} explains a separate point about queues and the people who wait in them." for w in ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"))}],
+         "findings": [
              {"id": "F1", "concern": "wait", "claim": "c", "where": "w", "perspective": "economics", "mechanisms": [{"rule": "X-1", "path": "doctrine/research.json", "how": "h"}],
              "metric": "pr_merge_hours_median", "target": {"op": "<=", "value": 1.0}, "prediction": "pr_merge_hours_median <= 1 within 24 h"},
              {"id": "F2", "concern": "self", "claim": "c", "where": "w", "perspective": "oversight", "mechanisms": [{"rule": "X-2", "path": "doctrine/research.json", "how": "h"}],
@@ -114,9 +116,10 @@ class Research(unittest.TestCase):
     def test_paper_limits_are_computed(self):
         R.run(self.d, apply=True, with_leads=False)
         md = (self.d / "research/papers/s1.md").read_text()
-        self.assertIn("3 closed pull requests (2 merged)", md)
-        self.assertIn("50% of merged pull requests", md)
-        self.assertNotIn("(latest criticality tick) reads", md)  # WHITEPAPER-2: an unmeasured metric is never given a number
+        self.assertIn("Review is the bottleneck, says the study [1].", md)  # PAPER-VOICE-1: the study's own essay, citations numbered
+        self.assertIn("## In the code today", md)  # RESEARCH-IN-CODE-1: the live ledger under the essay
+        self.assertIn("does not hold yet", md)
+        self.assertIn("not measured yet", md)  # WHITEPAPER-2: an unmeasured metric is never given a number
         page = (self.d / "site/research-data.js").read_text()
         self.assertIn('"study_id": "s1"', page)
 
@@ -146,8 +149,6 @@ class Research(unittest.TestCase):
         self.assertEqual(R.validate(ROOT), [])
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class NoMadeUpNumbers(unittest.TestCase):
@@ -160,7 +161,7 @@ class NoMadeUpNumbers(unittest.TestCase):
         ok = R.sourced_numbers(p, st)
         # an invented figure must be one no measurement or cited source carries (a fixed 47 became a measured value once the ledgers grew)
         n = next(str(k) for k in range(61, 99) if str(k) not in ok and str(float(k)).rstrip("0").rstrip(".") not in ok)
-        p["sections"]["summary"].append(f"This cut costs by {n}%.")
+        p["body"].append({"p": f"This cut costs by {n}%."})
         self.assertTrue(any(f"{n}%" in b for b in R.gate(p, st)))
 
 
@@ -217,3 +218,42 @@ class CanonProbe(unittest.TestCase):
         out = R.canon_probe(R.REPO, apply=False, fetch=lambda u, timeout=20: "<html></html>", now=far)
         self.assertTrue(any("not on /research" in w for w in out["late"]))
         self.assertTrue(any("social/calendar" in w for w in out["late"]) or True)
+
+
+class PaperVoice(unittest.TestCase):
+    """PAPER-VOICE-1 and RESEARCH-IN-CODE-1: no paper is published from a template, papers may not share a shape, and a finding whose code is gone holds its paper back."""
+    def setUp(self):
+        ms = R.measures()
+        self.sts = R.studies()
+        self.ps = [R.paper(R.REPO, s, ms, {}) for s in self.sts]
+
+    def test_every_real_paper_has_its_own_shape(self):
+        self.assertEqual(R.voice(self.ps), [])
+
+    def test_a_paper_with_no_essay_is_held(self):
+        p = dict(self.ps[0], body=[])
+        self.assertTrue(any("no essay" in b for b in R.gate(p, self.sts[0])))
+
+    def test_a_copied_essay_is_caught(self):
+        twin = dict(self.ps[1], body=self.ps[0]["body"], slug="twin")
+        got = "\n".join(R.voice([self.ps[0], twin]))
+        self.assertIn("same headings", got)
+        self.assertIn("opens with the same sentence", got)
+
+    def test_stock_phrases_are_refused(self):
+        p = dict(self.ps[0], body=self.ps[0]["body"] + [{"p": "This paper argues that we should leverage the landscape."}])
+        got = "\n".join(R.gate(p, self.sts[0]))
+        self.assertIn("this paper argues", got)
+        self.assertIn("leverage", got)
+
+    def test_a_finding_whose_code_is_missing_blocks_the_paper(self):
+        st = json.loads(json.dumps(self.sts[0]))
+        st["findings"][0]["mechanisms"].append({"rule": "X-1", "path": "foundation/research.py", "marker": "no such marker text anywhere", "how": "h"})
+        self.assertTrue(R.in_code(R.REPO, st))
+        p = R.paper(R.REPO, st, R.measures(), {})
+        self.assertTrue(any("is not in the code" in b for b in R.gate(p, st)))
+        self.assertEqual(R.in_code(R.REPO, self.sts[0]), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

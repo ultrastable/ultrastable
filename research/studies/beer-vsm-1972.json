@@ -107,5 +107,34 @@
    "prediction": "kg_systems_share >= 1 within 168 h"
   }
  ],
- "source_id": "canon:beer-1972"
+ "source_id": "canon:beer-1972",
+ "essay": [
+  {
+   "p": "Stafford Beer took Ashby's ideas into management and asked what any organization needs in order to keep existing. Brain of the Firm gives the answer as five functions [@beer-vsm-1972]:"
+  },
+  {
+   "list": [
+    "Operations, the units that do the work.",
+    "Coordination, which stops those units from tripping over each other.",
+    "Control, which allocates resources and holds the units to account.",
+    "Intelligence, which watches the outside world and the future.",
+    "Policy, which decides what the organization is."
+   ]
+  },
+  {
+   "p": "Two further points make the model more than a chart. Each operational unit should itself be viable, with all five functions of its own. And control needs an audit channel that looks at operations directly, instead of relying on what operations say about themselves."
+  },
+  {
+   "p": "That second point is the one most AI systems miss. When every agent reports green, it is tempting to believe the system is healthy. But an agent's report is operations describing itself. Beer would ask how you know."
+  },
+  {
+   "h": "Reading an AI-run firm against it"
+  },
+  {
+   "p": "We took three of Beer's demands and checked them against this system [@ultrastable]. First, every manager role the system defines must run on its own: its own code, a clock, a probe and a way to settle its own work. A role that needs a central manager to correct it is an instruction, not a unit. Second, a deploy counts only when the live Worker's version matches the commit, read through a path separate from the deploy, which is Beer's audit channel in miniature. Third, the intelligence function must leave something the rest of the system can use, so every system keeps a graph of its own data."
+  },
+  {
+   "p": "All three hold today. They are the easier parts of the model. Coordination and policy are harder to measure, and we have not written findings for them yet. A full reading of the viable system model would need both, and until it has them this paper covers only part of what Beer described."
+  }
+ ]
 }

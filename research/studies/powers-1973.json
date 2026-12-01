@@ -80,5 +80,28 @@
    },
    "prediction": "second_loop_kept_share >= 0.25 within 72 h"
   }
+ ],
+ "essay": [
+  {
+   "p": "A thermostat with no furnace still has a setpoint. It reads the room, compares, and finds the room too cold. Then nothing happens, because nothing is wired to the output. William Powers built a whole account of behaviour on the opposite case [@powers-1973]. A living control system senses something, compares it with a reference, and acts on the world to shrink the difference. What it controls is its perception. Higher systems set the references of lower ones."
+  },
+  {
+   "h": "Targets are not loops"
+  },
+  {
+   "p": "Organizations, and AI systems built to run them, are full of thermostats without furnaces. A dashboard sets a target. A metric is tracked. Nobody and nothing has a lever that moves it. The common belief is that a clear enough target pulls a system toward it. Powers would say a target is only a reference signal. Without an output connected to the world, it is a wish."
+  },
+  {
+   "h": "Counting the knobs"
+  },
+  {
+   "p": "That makes the question easy to ask of any system: for each target, is there a knob the system may turn, inside bounds, that should move it [@ultrastable]? Here, targets live in one goals file. Some have knobs, such as how long a heavy loop waits before it backs off, or how much of each free allowance is held back for bad days. The goal loop reads each goal and moves at most one knob a step toward the target."
+  },
+  {
+   "p": "Other targets have no knob. Their only output is a work item asking an agent to change the code. That is a real path and it is counted, but it is slower and less sure than turning a value. The ledger gives the share of targets that have a knob today."
+  },
+  {
+   "p": "Powers also insists that an output means nothing unless the result is read back. A knob turned and never reviewed is not control. The second loop here does review its moves, and reverts most of them, which is the other finding this paper tracks and the other one that does not yet hold."
+  }
  ]
 }

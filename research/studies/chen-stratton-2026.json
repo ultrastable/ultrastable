@@ -212,5 +212,37 @@
     "short": "More AI code means a bigger human review queue.",
     "counter": "Review is a bottleneck only when a person is the gate. Replace the queue with checks that can fail, live verification and automatic revert, and measure quality instead of waiting."
   },
-  "scale_compare": "a study of 655 firms over more than five years"
+  "scale_compare": "a study of 655 firms over more than five years",
+  "essay": [
+    {
+      "p": "Fiona Chen and James Stratton looked at what happened inside firms after they adopted AI coding agents [@chen-stratton-2026]. Pull requests opened rose 35.7%. Resolved issues, the work that actually reached production, rose 13.7%, and the authors rule out a rise above 30.7%. Most of the extra code did not turn into extra shipped software."
+    },
+    {
+      "h": "Where the code went"
+    },
+    {
+      "p": "It went into a queue. Time from submission to merge rose 56.1%. Most of that was waiting for a reviewer, which rose 59.9%, and the review itself got longer too. Changes drew more comments. Some interviewees blamed outages on AI-written commits. And while 79.1% of firms had adopted AI review tools, people still wrote most of the reviews."
+    },
+    {
+      "p": "Read plainly, the finding is about capacity. If people must approve every change and the number of people is fixed, more code means a longer line. A faster model makes the line longer, not shorter. One interview in the paper describes a single senior engineer who approved everything, once a week. That is a queue with one server."
+    },
+    {
+      "h": "What happens without a reviewer"
+    },
+    {
+      "p": "Ultrastable has no human review step. A change merges when its checks pass, a separate path reads the live Worker back to confirm the deploy matches the commit, and a revert follows when something breaks [@ultrastable]. That design moves the question. It is no longer whether review keeps up. It is whether quality holds when nobody reads the diff."
+    },
+    {
+      "p": "So the measures we care about are not the fast ones. Merge time is short partly by construction, and claiming it as a result would be cheating. The checks that can actually fail are the revert rate on main and the share of deploys proven live. Those are the ones to watch."
+    },
+    {
+      "h": "What this does not show"
+    },
+    {
+      "p": "Chen and Stratton studied 655 firms over more than five years. We are one system, run mostly by one owner, so our numbers describe this system and nothing more. They are not an effect size and should not be compared with the paper's as if they were."
+    },
+    {
+      "p": "There is also a gap we do not hide. Most of the changes merged here were opened by agent sessions that a person started. The system's own loops open only a minority, and it has not yet shipped a deploy it started itself. Until it does, the honest summary is that we removed the review queue but have not yet removed the person who starts the work."
+    }
+  ]
 }

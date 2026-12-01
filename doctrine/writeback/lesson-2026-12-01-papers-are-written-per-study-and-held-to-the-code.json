@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-papers-are-written-per-study-and-held-to-the-code",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "Papers are written per study and held to the code",
+  "body": "The research papers read alike because one template wrote every paragraph. Each study now carries its own essay; research.voice() fails papers that share headings, an opening, an 8-word sentence or a 7-word run across three papers, and gate() holds a paper whose findings name code that does not exist. A live ledger under each essay gives every finding's code, reading and status.",
+  "probe": "grep:foundation/research.py::def voice"
+ },
+ "kind": "lesson",
+ "title": "Papers are written per study and held to the code",
+ "session": ""
+}

@@ -6,7 +6,10 @@
   "paper_title": "Every good regulator is a model: what Conant and Ashby mean for AI systems that run themselves",
   "paper_frame": "Conant and Ashby argued that the best possible regulator of a system must be, in effect, a model of that system. An AI system that runs a business without an explicit model of its own parts is regulating blind. We check whether this system keeps such a model: a knowledge graph of its own data, declared limits for what it must hold steady, and work items specific enough to be checked.",
   "title": "Every good regulator of a system must be a model of that system",
-  "authors": ["Roger C. Conant", "W. Ross Ashby"],
+  "authors": [
+    "Roger C. Conant",
+    "W. Ross Ashby"
+  ],
   "institution": "International Journal of Systems Science, vol. 1, no. 2, pp. 89-97",
   "kind": "article",
   "version": "1970",
@@ -14,7 +17,10 @@
   "source_url": "http://pespmc1.vub.ac.be/books/Conant_Ashby.pdf",
   "data": "Theorem with proof, in information-theoretic terms.",
   "summary": "Under broad conditions, the simplest regulator that achieves the best outcome is one whose actions are a mapping of the regulated system's states. In plain terms: good control of a system requires a model of it, and the quality of control is bounded by the quality of the model.",
-  "perspectives": ["systems", "oversight"],
+  "perspectives": [
+    "systems",
+    "oversight"
+  ],
   "limits": [
     "The theorem is about optimal and simplest regulators. We use it as a design rule, not as proof that this system's model is good enough.",
     "The graph reading counts systems whose graph is built; it does not measure how faithful each graph is."
@@ -32,11 +38,22 @@
       "where": "Section 1 and the theorem (our statement)",
       "perspective": "systems",
       "mechanisms": [
-        {"rule": "DATAGRAPH-1", "path": "seed/worker/src/datagraph.js", "how": "every table becomes graph nodes and edges, kept each pass"},
-        {"rule": "DATAGRAPH-1", "path": "doctrine/knowledge-graph.json", "how": "every system has a row, built or pending"}
+        {
+          "rule": "DATAGRAPH-1",
+          "path": "seed/worker/src/datagraph.js",
+          "how": "every table becomes graph nodes and edges, kept each pass"
+        },
+        {
+          "rule": "DATAGRAPH-1",
+          "path": "doctrine/knowledge-graph.json",
+          "how": "every system has a row, built or pending"
+        }
       ],
       "metric": "kg_systems_share",
-      "target": {"op": ">=", "value": 1.0},
+      "target": {
+        "op": ">=",
+        "value": 1.0
+      },
       "prediction": "kg_systems_share >= 1 within 336 h"
     },
     {
@@ -46,10 +63,17 @@
       "where": "Section 2 (our statement)",
       "perspective": "systems",
       "mechanisms": [
-        {"rule": "ASHBY-1", "path": "doctrine/ultrastability.json", "how": "essential variables declared with limits"}
+        {
+          "rule": "ASHBY-1",
+          "path": "doctrine/ultrastability.json",
+          "how": "essential variables declared with limits"
+        }
       ],
       "metric": "essential_bounded_share",
-      "target": {"op": ">=", "value": 1.0},
+      "target": {
+        "op": ">=",
+        "value": 1.0
+      },
       "prediction": "essential_bounded_share >= 1 within 24 h"
     },
     {
@@ -59,11 +83,41 @@
       "where": "The theorem (our application)",
       "perspective": "oversight",
       "mechanisms": [
-        {"rule": "SPEC-GATE-1", "path": "seed/scripts/specgate.py", "how": "fails items with no done check, prediction, out-of-scope line or live probe"}
+        {
+          "rule": "SPEC-GATE-1",
+          "path": "seed/scripts/specgate.py",
+          "how": "fails items with no done check, prediction, out-of-scope line or live probe"
+        }
       ],
       "metric": "spec_quality",
-      "target": {"op": ">=", "value": 0.9},
+      "target": {
+        "op": ">=",
+        "value": 0.9
+      },
       "prediction": "spec_quality >= 0.9 within 336 h"
+    }
+  ],
+  "essay": [
+    {
+      "p": "The title of Conant and Ashby's paper states its result: every good regulator of a system must be a model of that system [@conant-ashby-1970]. The proof is short and the conditions are broad. Among all regulators that get the best possible outcome, the simplest one acts as a mapping from the system's states to actions. Whatever it does, it does because of what state the system is in."
+    },
+    {
+      "h": "What that means for an AI agent"
+    },
+    {
+      "p": "There is a popular view that an agent does not need an explicit model of the system it manages, because enough of the world is already in its weights. The theorem does not quite refute that. It does say where the limit is. Control can be no better than the regulator's picture of the system's states, and a model that has never seen this system's tables, limits and history has a picture of systems in general."
+    },
+    {
+      "h": "Three places the model has to live"
+    },
+    {
+      "p": "We looked for three things in this system [@ultrastable]. A model of its own data: each system builds a knowledge graph from its own tables, so the regulator has something specific to map from. Stated outcomes: the theorem measures a regulator by what it keeps steady, so a model is useless until the outcomes it serves are declared with limits. And actions that name states: if a regulator's actions are a mapping from states, each piece of work has to say which state it changes and how to check that it did."
+    },
+    {
+      "p": "The first two hold. The third does not. Most work items here are still too loose to pass the spec gate: they lack a done check a machine can run, or a live proof, or a line saying what is out of scope. In the theorem's terms these are actions mapped to nothing in particular, and an agent can satisfy them with a plausible change that moves no state at all."
+    },
+    {
+      "p": "This is the cheapest gap in the set to close, because it is about writing work down properly rather than building new machinery. It is also the one that has stayed open longest, which says something about how easy it is to skip."
     }
   ]
 }

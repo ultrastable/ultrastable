@@ -155,5 +155,35 @@
       },
       "prediction": "self_deploys >= 1 within 336 h"
     }
+  ],
+  "essay": [
+    {
+      "p": "Ask most engineers how AI fits into shipping software and you get some version of the same answer: the agent drafts, a person merges, a person deploys, a person checks that it worked. The agent is a fast typist with a supervisor. We wanted to know which parts of that answer are about the technology and which are habit, so we turned each part into something that can be counted [@ultrastable]."
+    },
+    {
+      "p": "Six claims came out of that. Each one is a belief we heard often enough to take seriously:"
+    },
+    {
+      "list": [
+        "A process needs a person to notice when it is finished.",
+        "A change waits for someone to merge it.",
+        "Someone has to check that a deploy really worked.",
+        "Automation still needs a hand on the wheel.",
+        "An AI system only does what it is asked.",
+        "Shipping to production needs a person."
+      ]
+    },
+    {
+      "p": "The first three are about plumbing, and plumbing can be built. Every loop in the registry names a closing probe and an owner that runs on a server, not in a chat window. A lane merges green pull requests without waiting for anyone. Every deploy is read back from the live Worker and compared with the commit it came from. On these three the records are clear, and the ledger below shows them holding."
+    },
+    {
+      "p": "The last three are harder, because they are not about plumbing. They ask who starts the work. Here the system still leans on people. Most changes begin in a session someone opened. The criticality tick still counts human touches in the window. The system has not yet originated a deploy of its own and carried it through. These are not hidden; they are the three lines in the ledger that do not hold."
+    },
+    {
+      "p": "Ashby would have recognised the pattern [@ashby1952]. A system whose inner loops close but whose outer loop runs through a person is stable, but only while the person keeps showing up. That is the real limit of the common belief. It is right about today and wrong about what is possible, and the distance between the two is something we can measure each day."
+    },
+    {
+      "p": "We are not claiming the belief is false. We are claiming it is testable, and that half of it already fails in one working system. The other half is the work."
+    }
   ]
 }

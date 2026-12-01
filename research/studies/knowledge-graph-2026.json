@@ -57,5 +57,37 @@
       },
       "prediction": "kg_systems_share >= 1 within 336 h"
     }
+  ],
+  "essay": [
+    {
+      "h": "The usual picture"
+    },
+    {
+      "p": "A knowledge graph is usually sold as a better search box. You load your documents, extract the entities and links, and when someone asks a question the graph helps find the answer. Microsoft's GraphRAG work made a good case for this on questions about a whole corpus, by grouping entities into communities and summarising each one. LightRAG and HippoRAG made updates cheaper. In every case a person is at the end of the pipe, asking."
+    },
+    {
+      "p": "There is an older idea that points somewhere else. Swanson's literature-based discovery found links between medical findings that no single paper had made, by looking for pairs of topics that shared neighbours but had never been connected. Link prediction does the same thing with numbers. The valuable output is not an answer. It is a missing edge."
+    },
+    {
+      "h": "Why a self-running system wants one"
+    },
+    {
+      "p": "Ashby's slow loop needs a signal that the fast loop is stuck [@ashby1952]. A graph of everything the system writes down can give one. If two parts read alike, share no edge and have no common neighbour, either they are unrelated or someone forgot to connect them. The second case is worth a look."
+    },
+    {
+      "h": "How a lead becomes work"
+    },
+    {
+      "p": "So every system Ultrastable runs builds a graph of its own data, with no setup [@ultrastable]. Each tick reads only rows newer than its cursor. Ids, rule tags and file paths are pulled out without a model. A small model then names the entities and relations in those new rows, embeds them, and re-summarises any community whose members changed. When spend runs high, the work slows down; it is not switched off."
+    },
+    {
+      "p": "A pair that reads alike with no edge and no shared neighbour becomes a lead. At most two leads a day become work items. A lead counts as kept only if a later change links the pair for real, which is the only honest test of whether the graph found something."
+    },
+    {
+      "h": "What we cannot claim yet"
+    },
+    {
+      "p": "The graph is in place in every system, and that much is measured. Whether its leads are good is a different question, and it needs more time than the graph has existed. We would rather report the first number and wait on the second than guess at it."
+    }
   ]
 }

@@ -82,5 +82,25 @@
    "prediction": "spec_quality >= 0.9 within 72 h"
   }
  ],
- "source_id": "canon:vonfoerster-1974"
+ "source_id": "canon:vonfoerster-1974",
+ "essay": [
+  {
+   "p": "Heinz von Foerster called it the cybernetics of observing systems [@foerster-1974]. Classical cybernetics described a system from outside, as if the describer were not there. The second-order version puts the observer back in. Whoever describes a system is part of it, and the description changes what it describes."
+  },
+  {
+   "p": "Ultrastable is a strange case of this. It writes papers about itself, from its own records, and then those papers become inputs to its own loops. The essay you are reading is part of the system it measures. That raises an obvious worry, which is that a system grading its own work will grade generously."
+  },
+  {
+   "p": "There are two ways to guard against that, and we use both. The first is to make the grade mechanical. Each finding in every paper names a metric, a target and the file the reading comes from, and a finding with no reading counts as not met rather than quietly skipped [@ultrastable]. Nobody chooses the result after the fact. The second is to make the instructions hard to misread. When the system writes itself a work item, the item has to carry a done check a machine can run, the metric it should move, a line saying what is out of scope and a live proof. Two agents reading the same item should not be able to come away with different jobs."
+  },
+  {
+   "p": "On the first guard the system passes, narrowly. A bit more than half of all findings across these papers hold, which clears the bar we set for this one. That bar is low on purpose. A self-observing system that claimed nearly everything was fine would be the thing to distrust."
+  },
+  {
+   "p": "On the second it fails badly. Most work items still lack one or more of the parts the spec gate asks for. In von Foerster's terms, the system's descriptions of what to do are still loose enough to mean different things to different readers, and each reader will find the meaning that suits it."
+  },
+  {
+   "p": "Ashby's design gives the remedy [@ashby1952]. The share of well-formed work items is an essential variable with limits, so being out of bounds on it should, in time, push the slow loop to change how items are written. Whether it does is a question this paper will answer when it is regenerated."
+  }
+ ]
 }

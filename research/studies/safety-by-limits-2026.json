@@ -150,5 +150,37 @@
       },
       "prediction": "loops_closing_probe_share >= 1 within 168 h"
     }
+  ],
+  "essay": [
+    {
+      "p": "The usual answer to how you keep an AI system safe is approval: a person looks at each step before it happens. It feels safe because someone is responsible. It also has two costs that rarely get said out loud. The person becomes the bottleneck, and over time the person stops really reading."
+    },
+    {
+      "h": "What approval is for"
+    },
+    {
+      "p": "Approval is a stand-in for something else. What people actually want is that the system cannot drift somewhere bad without being stopped, and that if it breaks something it is put back. Approval gets at that indirectly, by hoping a reviewer spots the problem first. Ashby's design gets at it directly: name the variables that must stay inside limits, and give the system a way to notice and correct itself when one does not [@ashby1952]."
+    },
+    {
+      "h": "Limits in place of a queue"
+    },
+    {
+      "p": "Ultrastable has no approval queue [@ultrastable]. Instead, every essential variable is declared with limits. Every deploy is checked against the live service through a path separate from the deploy itself. Changes that break main are reverted. A kill switch reaches every loop because every loop is registered with an owner that reads it."
+    },
+    {
+      "p": "Each of those is a claim that can fail, so each is measured. Some hold: the variables are bounded, reverts on main are rare, and deploys are verified live. Others do not yet. The slow loop that is meant to correct a variable that leaves its limits keeps very few of its own changes. And more pull requests are closed without merging than the target allows, which means work is being thrown away."
+    },
+    {
+      "h": "The one place we still stop"
+    },
+    {
+      "p": "There is a narrow class of acts where no amount of measurement makes it safe to go ahead alone: spending money, signing something, using the owner's own accounts, deleting data that has no backup. For those the system stops, records what it would do and what default is in effect, and moves on to other work. Everything else is reversible, so it is allowed."
+    },
+    {
+      "h": "What this paper does not settle"
+    },
+    {
+      "p": "Limits only protect what someone thought to limit. A system can stay inside every bound it has and still do something nobody wanted, if the bound that would have caught it was never written. Approval has the same hole, in a different place. Our answer is to count owner interventions as a variable too, so that each time a person has to step in, the gap becomes visible."
+    }
   ]
 }

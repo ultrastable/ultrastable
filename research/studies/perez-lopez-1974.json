@@ -226,5 +226,37 @@
     "belief": "An autonomous system is under control when every action it takes is scored on whether it reached its own target.",
     "short": "Hitting the target is enough.",
     "counter": "An action can reach its target and still push something else the system needs out of its limits. A system has to score both, learn which of its actions keep doing harm, and drop them, or it learns only half of what experience teaches."
-  }
+  },
+  "essay": [
+    {
+      "p": "Juan Antonio Pérez López wrote this working paper at IESE in 1974, and its starting point is a small observation with large consequences [@perez-lopez-1974]. Ashby explained how an organism keeps its essential variables in bounds. Nature builds that mechanism into organisms. Nobody builds it into organizations. If an organization is going to have one, someone has to put it there on purpose."
+    },
+    {
+      "h": "Three questions about every action"
+    },
+    {
+      "p": "Pérez López asks three things of any action. Was it effective, meaning did it reach its explicit goal? Was it efficient, meaning what did it do to the system's other needs, the ones nobody was aiming at? And was it consistent, meaning is its efficiency getting better or worse as the system learns?"
+    },
+    {
+      "p": "The first is easy to measure and the second is not, which is why most systems stop at the first. An AI agent that closes its ticket has been effective. Whether it left the codebase harder to change, or burned quota another loop needed, is a separate question that has to be asked separately."
+    },
+    {
+      "p": "The two failures teach different lessons. When the predicted result does not happen, the model was wrong. When it does happen and still causes trouble elsewhere, the model was incomplete. A system that records only the first kind never learns the second."
+    },
+    {
+      "h": "Pride, in his sense"
+    },
+    {
+      "p": "The paper uses the word pride in a narrow way: the habit of leaving out of memory whatever shows that past actions were wrong. We found this the most useful idea in it. Any system that summarises its own history is tempted to keep the wins. Here, lessons from failures are kept as rules with probes, and a lesson that no probe enforces counts against the system."
+    },
+    {
+      "h": "What we built from it"
+    },
+    {
+      "p": "Every settled action in Ultrastable now gets a second verdict on its side effects, not only on whether it hit its target [@ultrastable]. Action classes whose side effects keep growing are retired. The three survival levels in the paper, effective, attractive and consistent, are read as one combined check."
+    },
+    {
+      "p": "Several findings still fail, and the ledger shows which. The hardest is the last one. Pérez López argues that a good organization knows better than its members what will serve them. Measured here, the owner still has to step in, which means the system does not yet know better."
+    }
+  ]
 }

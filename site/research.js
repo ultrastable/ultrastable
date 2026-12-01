@@ -28,19 +28,20 @@ function listPage(d) {
     + `<p class="muted">Generated ${esc(d.as_of)} from the system's ledgers.</p>`;
 }
 
-// WHITEPAPER-2: a white paper, not a research paper: summary, problem, approach, practice, trade-offs, next steps, references. No forced tables.
-const SEC = [["summary", "Executive summary"], ["problem", "1. The problem"], ["approach", "2. The approach"], ["practice", "3. Putting it into practice"],
-  ["tradeoffs", "4. Trade-offs and limits"], ["action", "5. Next steps"]];
+// PAPER-VOICE-1: each paper renders its own essay, in its own headings and order; nothing here imposes a section list.
+// RESEARCH-IN-CODE-1: under every essay, the ledger: each finding, the code that carries it, the live reading and whether it holds today.
 const link = t => esc(t).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>');
+const code = t => link(t).replace(/`([^`]+)`/g, "<code>$1</code>");
+const WORD = { met: "holds", "not-met": "does not hold yet", unmeasured: "not measured yet" };
 function paperPage(p, asOf) {
-  const s = p.sections || {};
-  const body = SEC.map(([k, h]) => `<section><h2>${h}</h2>`
-    + (k === "tradeoffs" || k === "action" ? `<ul>${(s[k] || []).map(x => `<li>${link(x)}</li>`).join("")}</ul>` : (s[k] || []).map(x => `<p>${esc(x)}</p>`).join(""))
-    + (s[k + "_list"] ? `<ol>${s[k + "_list"].map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : "")
-    + (s[k + "_note"] || []).map(x => `<p>${esc(x)}</p>`).join("") + `</section>`).join("");
+  const body = (p.body || Object.values(p.sections || {}).flat().map(x => ({ p: x }))).map(b => b.h ? `<h2>${esc(b.h)}</h2>` : b.list ? `<ul>${b.list.map(x => `<li>${code(x)}</li>`).join("")}</ul>` : `<p>${code(b.p)}</p>`).join("");
+  const rows = (p.ledger || []).map(r => `<tr><td><strong>${esc(r.id)}</strong> ${esc(r.concern)}</td><td>${r.code.map(c => `<a href="https://github.com/ultrastable/ultrastable/blob/main/${esc(c)}"><code>${esc(c)}</code></a>`).join("<br>")}</td>`
+    + `<td>${esc(r.metric)}: ${esc(fmt(r.measured))} against ${esc(r.target)}<br><span class="muted">n = ${esc(fmt(r.n))}; ${esc(r.source)}</span></td><td>${esc(WORD[r.status])}${r.item ? `<br><span class="muted">${esc(r.item)}</span>` : ""}</td></tr>`).join("");
+  const ledger = `<section><h2>In the code today</h2><p>${esc(p.met)} of ${esc(p.total)} findings hold in the running system, re-read from its records after every merge.</p>`
+    + `<div class="table-wrap"><table><thead><tr><th>Finding</th><th>Code</th><th>Live reading</th><th>Today</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
   const refs = `<section><h2>References</h2><ol>${(p.references || []).map(r => `<li>${esc(r.text)}${r.url ? ` <a href="${esc(r.url)}">${esc(r.url)}</a>` : ""}</li>`).join("")}</ol></section>`;
-  return `<article class="paper"><div class="head"><p><a href="/research">Research</a> / White paper</p><h1>${esc(p.title)}</h1><p class="muted">An Ultrastable white paper · updated ${esc(asOf)}</p>${share(p)}</div>`
-    + body + refs + HOOK + `<p class="muted">Generated from the system's own records. JSON: <a href="/api/research/${esc(p.slug)}">/api/research/${esc(p.slug)}</a></p></article>`;
+  return `<article class="paper"><div class="head"><p><a href="/research">Research</a></p><h1>${esc(p.title)}</h1><p class="muted">Updated ${esc(asOf)}</p>${share(p)}</div>`
+    + body + ledger + refs + HOOK + `<p class="muted">JSON: <a href="/api/research/${esc(p.slug)}">/api/research/${esc(p.slug)}</a></p></article>`;
 }
 
 // THOUGHT-1: a feed of the papers, so readers and aggregators follow them with no account; an entry's id changes when its measured result does.

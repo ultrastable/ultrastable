@@ -151,5 +151,34 @@
     "belief": "AI systems are smart enough already; what holds them back is model capability.",
     "short": "AI is held back by model capability.",
     "counter": "What holds most AI systems back is an open loop: nothing checks the result against limits and changes the system when it fails. That is an engineering property, and it can be tested."
-  }
+  },
+  "essay": [
+    {
+      "p": "Ashby built a machine out of surplus wartime parts and called it a homeostat. Push one of its magnets off centre and the others swing to compensate. Push hard enough that they cannot, and a relay clicks: a uniselector jumps to a new set of resistances at random, and the machine tries again. It keeps jumping until it finds a setting that brings every needle back into range, and then it stops jumping. Design for a Brain is the book-length account of why that clicking relay matters [@ashby-1952]."
+    },
+    {
+      "h": "Two speeds of feedback"
+    },
+    {
+      "p": "Ashby's point is that adaptation needs two loops running at different speeds. The fast one is ordinary feedback: sense, compare, correct. The slow one watches a short list of essential variables and does nothing at all while they stay inside their limits. When one leaves, it changes the parameters of the fast loop. Those parameters behave as step-functions. They hold still, then jump."
+    },
+    {
+      "p": "Most AI tools people use today have only the fast loop, and often not even that. A coding agent writes a change and stops. If the change breaks something next week, nothing in the agent notices, and nothing in it changes how it works. When people say these tools disappoint, this is usually what they mean. The model may be very capable. The loop around it is open."
+    },
+    {
+      "h": "What we took from the book"
+    },
+    {
+      "p": "Ultrastable is named after the machine, and the code follows the book fairly literally [@ultrastable]. Each essential variable is declared with numeric limits in one file. A slow loop reads those variables on a clock. When one is out of bounds for long enough, it picks a step from a list of things it is allowed to change, applies it, waits, and keeps the change only if the variable came back. If it did not, it puts the old value back and tries something else."
+    },
+    {
+      "p": "We wrote five properties from the book that a system like this can fail, and we measure each one from the system's own records. A variable with no limits can never fire the slow loop. A slow loop that has not stepped in a month is a diagram. A slow loop that can only file tickets has nothing to turn. A search that never keeps anything has not adapted. And a loop with no closing check is still open."
+    },
+    {
+      "h": "Where it falls short"
+    },
+    {
+      "p": "The hardest of the five is the fourth. The homeostat's search ends when something holds. Ours mostly does not end that way: most of its steps are judged, found not to help, and reverted. The variables are bounded and the loop does step, so the machinery is there. What is missing is a search that finds settings that work. The ledger below gives the current reading rather than a promise."
+    }
+  ]
 }

@@ -315,8 +315,10 @@ def validate(root=REPO) -> list[str]:
             bad.append(f"{name}: prediction must read '<metric> <op> <number> within <N> h' on its own metric")
     if not bad:  # WHITEPAPER-1: every paper passes the white-paper gate before it is published
         ms = measures(root, pol)
-        for st in studies(root, pol):
-            bad += gate(paper(root, st, ms, {}), st)
+        ps = [paper(root, st, ms, {}) for st in studies(root, pol)]
+        for p, st in zip(ps, studies(root, pol)):
+            bad += gate(p, st)
+        bad += voice(ps)  # PAPER-VOICE-1
     page = root / pol.get("page_module", "")
     if page.is_file():
         got = re.findall(r'"study_id": "([^"]+)"', page.read_text(encoding="utf-8"))
@@ -372,18 +374,23 @@ def limits(study, ms) -> list[str]:
     return out
 
 
-# WHITEPAPER-1 (Rowan, 2026-11-25): "it would be nice if it was written in a more professional tone, like an actual white paper, not just a paragraph
-# ... we learned a lot from QNFO about proper research writing ... humans want to read text, and they want it to seem well thought out and professional."
-# WHITEPAPER-2 (Rowan, same day): "White papers don't need quantitative results, but they do need a compelling reason to read them, especially
-# [for] somebody who might implement it." So a paper is an executive summary, the problem and why it matters now, the approach, how to put it into
-# practice, trade-offs and limits, and a call to action, with numbered references where a claim needs one. Live numbers appear only where a real
-# reading exists; nothing is invented and no table is forced. gate() refuses a paper with no clear problem, no concrete approach or no actionable
-# path, and write_page() publishes only papers that pass it.
-SECTIONS = ("summary", "problem", "approach", "practice", "tradeoffs", "action")  # WHITEPAPER-2: a white paper, not a research paper
+# WHITEPAPER-1/2 (Rowan, 2026-11-25): a paper must read as a considered white paper with a reason to read it, and no forced results tables.
+# PAPER-VOICE-1 (Rowan, 2026-12-01): "the research itself is formulaic and everything sounds the same ... identical formatting ... they don't seem
+# like a human wrote them." So the prose of a paper is no longer assembled from a template. Each study carries an `essay` written for it: its own
+# headings, its own order, its own length. The generator adds only what must be generated, the live ledger of findings and the references.
+# voice() refuses an essay that reuses another paper's headings, opening or sentences, or uses stock phrases, so a paper cannot be published
+# in a shape copied from another one.
+# RESEARCH-IN-CODE-1 (Rowan, same day): "research exists to be implemented in code." A paper is published only while every finding names code
+# that exists in this repository (each mechanism path, and its marker where one is given). The ledger under every paper prints, per finding, the
+# code that carries it, the live reading and whether it holds today; a finding that does not hold is shown as not holding, with its work item.
 ASHBY = {"key": "ashby1952", "text": "Ashby, W. R. (1952; corrected 1954). Design for a Brain: The Origin of Adaptive Behaviour. John Wiley & Sons, New York.",
          "url": "https://archive.org/details/designforbrain00ashb"}
 SELF_REF = {"key": "ultrastable", "text": "Ultrastable (2026). Source code, ledgers and loop registry of the Ultrastable system. Read for this paper at the date of generation.",
             "url": "https://github.com/ultrastable/ultrastable"}
+STOCK = ("this paper argues", "it is written for people", "many people believe", "in conclusion", "in summary", "executive summary", "delve", "landscape",
+         "leverage", "seamless", "robust", "game-changer", "game changer", "unlock", "empower", "cutting-edge", "paradigm", "holistic", "synergy",
+         "it is important to note", "in today's", "not just", "the takeaway", "at its core", "let's", "dive into")
+CITE = re.compile(r"\[@([a-z0-9-]+)\]")
 
 
 def references(study) -> list[dict]:
@@ -407,43 +414,73 @@ def cite(refs, key) -> str:
     return f"[{[r['key'] for r in refs].index(key) + 1}]"
 
 
-def sections(study, fs, met, lim, method, refs) -> dict:
-    mp = study.get("misperception") or {}
-    own = study.get("institution") == "Ultrastable"
-    src = cite(refs, study["id"]) if not own else cite(refs, "ultrastable")
-    ash = cite(refs, "ashby1952") if study["id"] != "ashby-1952" else src
-    me = cite(refs, "ultrastable")
-    summary = []
-    if mp:
-        summary.append(f"Many people believe that {_lc(mp['belief'])} This paper argues otherwise: {_lc(mp['counter'])}")
-    summary.append(study.get("paper_frame") or f"We read {study['title']} for what it means to anyone running an autonomous system.")
-    summary.append(f"It is written for people who build or run AI systems and want them to keep working without someone watching. It names {len(fs)} concrete problems, "
-                   "the mechanism that answers each one, and how to put that mechanism in place.")
-    problem = [f"{study['summary']} {src}"]
-    if mp:
-        problem.append(f"This matters now because the usual answer, {_lc(mp['short']).rstrip('.')}, sends teams after the wrong fix. A better model or another reviewer "
-                       "does not close a loop that nothing checks.")
-    problem.append("The problems in detail:")
-    problem_list = [f"{f['concern']}. {f['claim']} {src}" for f in fs]
-    approach = [f"The approach follows Ashby's ultrastable system {ash}: a first loop acts on the world, and a second loop changes the first loop's settings "
-                "whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
-                f"Ultrastable is that design as working code {me}. For each problem above it uses a specific mechanism:"]
-    approach_list = [f"{f['concern']}: " + "; ".join(f"{m['how']} ({m['rule']}, `{m['path']}`)" for m in f["mechanisms"]) for f in fs]
-    practice = ["To apply this to your own system, one step per problem:"]
-    practice_list = [f"{f['concern']}. Put in place: {f['mechanisms'][0]['how']}. Check it with one number, {f['metric_label']}, and set a limit for it "
-                     f"({f['target']['op']} {f['target']['value']} is the limit we use)." for f in fs]
-    measured = [f for f in fs if f["measured"] is not None]
-    if measured:
-        note = (f"In our own system, {met} of {len(fs)} of these checks pass today. "
-                        + " ".join(f"{f['metric_label'][0].upper() + f['metric_label'][1:]} reads {f['measured']} (n = {f['n']}; source: {f['source']})." for f in measured[:3])
-                        + " Where a check fails, a work item carries the fix, and it closes only when the same check passes.")
-    else:
-        note = None
-    action = ["Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
-              "Start a system of your own on the same foundation: https://ultrastable.io/start",
-              "Follow new papers by feed: https://ultrastable.io/research.atom"]
-    return {"summary": summary, "problem": problem, "problem_list": problem_list, "approach": approach, "approach_list": approach_list,
-            "practice": practice, "practice_list": practice_list, "practice_note": [note] if note else [], "tradeoffs": lim, "action": action}
+def essay(study, refs) -> list[dict]:
+    """The study's own prose, with [@key] citations turned into reference numbers. Blocks: {"h": heading}, {"p": paragraph}, {"list": [items]}."""
+    keys = [r["key"] for r in refs]
+    sub = lambda t: CITE.sub(lambda m: f"[{keys.index(m[1]) + 1}]" if m[1] in keys else m[0], t)
+    out = []
+    for b in study.get("essay") or []:
+        if "list" in b:
+            out.append({"list": [sub(x) for x in b["list"]]})
+        else:
+            k = "h" if "h" in b else "p"
+            out.append({k: sub(b[k])})
+    return out
+
+
+def _sentences(text: str) -> list[str]:
+    return [s.strip().lower() for s in re.split(r"(?<=[.?!])\s+", re.sub(r"\[\d+\]", "", text)) if s.strip()]
+
+
+def _prose(p) -> str:
+    return " ".join(b.get("h") or b.get("p") or " ".join(b.get("list", [])) for b in p.get("body") or [])
+
+
+def voice(papers) -> list[str]:
+    """PAPER-VOICE-1: papers may not share a shape. Two papers with the same heading sequence, the same opening sentence, a shared sentence of eight
+    words or more, or a seven-word run that three or more papers use, are a template, not writing."""
+    bad, seen_h, seen_open, seen_s, grams = [], {}, {}, {}, {}
+    for p in papers:
+        body = p.get("body") or []
+        hs = tuple(b["h"].lower() for b in body if "h" in b)
+        if hs and hs in seen_h:
+            bad.append(f"{p['slug']}: same headings as {seen_h[hs]}")
+        seen_h.setdefault(hs, p["slug"])
+        paras = [b["p"] for b in body if "p" in b]
+        first = _sentences(paras[0])[0] if paras else ""
+        if first in seen_open:
+            bad.append(f"{p['slug']}: opens with the same sentence as {seen_open[first]}")
+        seen_open.setdefault(first, p["slug"])
+        mine = set()
+        for s in _sentences(_prose(p)):
+            w = re.findall(r"[a-z0-9']+", s)
+            if len(w) >= 8:
+                if s in seen_s and seen_s[s] != p["slug"]:
+                    bad.append(f"{p['slug']}: repeats a sentence from {seen_s[s]}: {s[:80]}")
+                seen_s.setdefault(s, p["slug"])
+            mine |= {" ".join(w[i:i + 7]) for i in range(len(w) - 6)}
+        for g in mine:
+            grams.setdefault(g, []).append(p["slug"])
+    for g, who in grams.items():
+        if len(who) >= 3:
+            bad.append(f"{', '.join(who)}: share the phrase '{g}'")
+    return bad
+
+
+def in_code(root, study) -> list[str]:
+    """RESEARCH-IN-CODE-1: every mechanism a finding names is code that exists here (path, and the marker text in it when one is given)."""
+    out = []
+    for f in study.get("findings", []):
+        for m in f.get("mechanisms", []):
+            spec = m.get("path", "") + (f"::{m['marker']}" if m.get("marker") else "")
+            if not _resolves(Path(root), spec):
+                out.append(f"{study['id']}:{f['id']}: mechanism {spec} is not in the code")
+    return out
+
+
+def ledger(fs) -> list[dict]:
+    return [{"id": f["id"], "concern": f["concern"], "code": [m["path"] for m in f["mechanisms"]], "status": f["status"], "measured": f["measured"],
+             "target": f"{f['target']['op']} {f['target']['value']}", "metric": f["metric_label"], "n": f["n"], "source": f["source"], "item": f["item"]} for f in fs]
 
 
 NUM = re.compile(r"(?<![\w.`/-])\d+(?:\.\d+)?%?")
@@ -469,7 +506,7 @@ def sourced_numbers(p, study=None) -> set:
 
 def unsourced(p, study=None) -> list[str]:
     ok = sourced_numbers(p, study)
-    text = " ".join(" ".join(v) for v in (p.get("sections") or {}).values()) + " " + p.get("abstract", "")
+    text = _prose(p) + " " + p.get("abstract", "")
     text = re.sub(r"\[\d+\]", "", text)  # citation markers are not claims
     text = re.sub(r"https?://\S+|`[^`]*`|[A-Z][A-Z0-9-]*-\d+", "", text)  # links, code paths and rule ids are not claims
     out = []
@@ -484,23 +521,25 @@ def unsourced(p, study=None) -> list[str]:
 
 
 def gate(p, study=None) -> list[str]:
-    """What a white paper lacks before it may be published (WHITEPAPER-2): a clear problem, a concrete approach, an actionable path, and no number
-    that does not trace to a measurement or a cited source (NO-MADE-UP-NUMBERS-1)."""
-    sec = p.get("sections") or {}
-    bad = [f"{p['slug']}: missing section {k}" for k in SECTIONS if not sec.get(k)]
-    if not sec.get("problem_list"):
-        bad.append(f"{p['slug']}: no concrete problem stated")
-    if not sec.get("practice_list"):
-        bad.append(f"{p['slug']}: no step a reader can take")
-    if not any("https://" in a for a in sec.get("action") or []):
-        bad.append(f"{p['slug']}: call to action has no link")
-    if not p.get("references") or not re.search(r"\[\d+\]", " ".join(sec.get("problem", []) + sec.get("approach", []))):
-        bad.append(f"{p['slug']}: problem or approach cites nothing")
-    if len(p.get("abstract", "")) < 200:
-        bad.append(f"{p['slug']}: summary too short")
+    """What a paper lacks before it may be published: its own essay (PAPER-VOICE-1) of real length with a cited source and no stock phrases, every
+    citation resolved, every finding carried by code that exists (RESEARCH-IN-CODE-1), and no number that does not trace to a measurement or a
+    cited source (NO-MADE-UP-NUMBERS-1)."""
+    body, slug = p.get("body") or [], p["slug"]
+    paras = [b["p"] for b in body if "p" in b]
+    words = len(_prose(p).split())
+    bad = [] if paras else [f"{slug}: no essay; a paper is written for its study, never filled from a template"]
+    if paras and words < 300:
+        bad.append(f"{slug}: essay is {words} words; under 300 is a note, not a paper")
+    if paras and not re.search(r"\[\d+\]", _prose(p)):
+        bad.append(f"{slug}: essay cites nothing")
+    if CITE.search(_prose(p)):
+        bad.append(f"{slug}: citation to a reference the study does not list: {', '.join(sorted(set(CITE.findall(_prose(p)))))}")
+    low = _prose(p).lower()
+    bad += [f"{slug}: stock phrase '{w}'" for w in STOCK if re.search(r"\b" + re.escape(w) + r"\b", low)]
+    bad += [f"{slug}: {x}" for x in p.get("not_in_code") or []]
     nums = unsourced(p, study)
     if nums:
-        bad.append(f"{p['slug']}: numbers with no source: {', '.join(nums)}")
+        bad.append(f"{slug}: numbers with no source: {', '.join(nums)}")
     return bad
 
 
@@ -513,16 +552,15 @@ def paper(root, study, ms, lds) -> dict:
                    "item": None if v["status"] == "met" else f"Q-RES-{study['id']}-{f['id']}"})
     met = sum(1 for f in fs if f["status"] == "met")
     w = ms["_window"]
-    abstract = (f"{', '.join(study['authors'])} ({study['institution']}): {study['summary']} "
-                f"{study.get('paper_frame', 'We map each finding to the mechanisms Ultrastable uses and test each mapping against this system’s own records.')} "
-                f"{met} of {len(fs)} are met today; each one that is not is an open work item with a closing probe, "
-                "and this paper is regenerated from the measurements after every merge.")
+    refs = references(study)
+    body = essay(study, refs)
+    first = next((b["p"] for b in body if "p" in b), study["summary"])
+    abstract = re.sub(r"\s*\[\d+\]", "", first)
     lim = limits(study, ms)
     method = ("Metrics come from the system's own files: ops/research/prs.json (closed pull requests read from GitHub), ops/deploys.jsonl, ops/criticality.jsonl, ops/ultrastability.jsonl, doctrine/ultrastability.json, the loop registry and git history. "
               "Reproduce with `python3 -m foundation research --report`; every finding not met has a Q-RES item whose closing probe is `python3 -m foundation research --probe STUDY:F`.")
-    refs = references(study)
     return {"study_id": study["id"], "slug": study["id"], "order": study.get("order", 9), "title": study.get("paper_title") or f"What {study['title']} means for an autonomous system",
-            "sections": sections(study, fs, met, lim, method, refs), "references": refs,
+            "body": body, "ledger": ledger(fs), "not_in_code": in_code(root, study), "references": refs,
             "derived": ([round(100 * (1 - ms["system_authored_share"]["value"]))] if ms["system_authored_share"]["value"] is not None else []) + [ms["self_deploys"]["value"]],
             "study": {k: study[k] for k in ("title", "authors", "institution", "kind", "version", "data", "summary")},
             "abstract": abstract, "window": w, "findings": fs, "met": met, "total": len(fs), "limits": lim,
@@ -530,24 +568,28 @@ def paper(root, study, ms, lds) -> dict:
             "method": method}
 
 
+def _reading(r) -> str:
+    if r["measured"] is None:
+        return f"not measured yet ({r['source']})"
+    return f"{r['measured']} against {r['target']} (n = {r['n']}; {r['source']})"
+
+
 def markdown(p) -> str:
-    sec = p["sections"]
-    names = {"summary": "Executive summary", "problem": "1. The problem", "approach": "2. The approach", "practice": "3. Putting it into practice",
-             "tradeoffs": "4. Trade-offs and limits", "action": "5. Next steps"}
-    L = [f"<!-- GENERATED by foundation/research.py (RESEARCH-1, WHITEPAPER-2). Do not edit; regenerated after every merge. -->", f"# {p['title']}", "",
-         "*An Ultrastable white paper. Ultrastable is the foundation for any autonomous system.*", ""]
-    for k in SECTIONS:
-        L += [f"## {names[k]}", ""]
-        if k in ("tradeoffs", "action"):
-            L += [f"- {x}" for x in sec[k]] + [""]
-            continue
-        for para in sec[k]:
-            L += [para, ""]
-        if sec.get(k + "_list"):
-            L += [f"{n}. {x}" for n, x in enumerate(sec[k + "_list"], 1)] + [""]
-        for para in sec.get(k + "_note") or []:
-            L += [para, ""]
-    L += ["## References", ""] + [f"{n}. {r['text']}" + (f" {r['url']}" if r.get("url") else "") for n, r in enumerate(p["references"], 1)] + [""]
+    L = ["<!-- GENERATED by foundation/research.py from the study's own essay (PAPER-VOICE-1) and the live ledger (RESEARCH-IN-CODE-1). Do not edit. -->",
+         f"# {p['title']}", ""]
+    for b in p["body"]:
+        if "h" in b:
+            L += [f"## {b['h']}", ""]
+        elif "list" in b:
+            L += [f"- {x}" for x in b["list"]] + [""]
+        else:
+            L += [b["p"], ""]
+    word = {"met": "holds", "not-met": "does not hold yet", "unmeasured": "not measured yet"}
+    L += ["## In the code today", "", f"{p['met']} of {p['total']} findings hold in the running system. Each line is re-read from the system's records after every merge.", ""]
+    for r in p["ledger"]:
+        L.append(f"- **{r['id']}, {r['concern']}**: {word[r['status']]}. {r['metric'][0].upper() + r['metric'][1:]}: {_reading(r)}. Code: "
+                 + ", ".join(f"`{c}`" for c in r["code"]) + (f". Work item {r['item']}." if r["item"] else "."))
+    L += ["", "## References", ""] + [f"{n}. {r['text']}" + (f" {r['url']}" if r.get("url") else "") for n, r in enumerate(p["references"], 1)] + [""]
     return "\n".join(L)
 
 
@@ -559,6 +601,8 @@ def write_page(root, pol, papers, ms, intake_state) -> None:
     for p in held:
         print("research: paper held back by the white-paper gate: " + "; ".join(gate(p, by.get(p["study_id"]))), file=sys.stderr)
     papers = [p for p in papers if not gate(p, by.get(p["study_id"]))]
+    for msg in voice(papers):
+        print("research: papers share a shape (PAPER-VOICE-1): " + msg, file=sys.stderr)
     for p in papers:
         (root / pol["papers_dir"] / f"{p['slug']}.md").write_text(markdown(p), encoding="utf-8")
     covered = sorted({f["perspective"] for p in papers for f in p["findings"]})

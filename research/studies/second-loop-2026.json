@@ -130,5 +130,42 @@
    },
    "prediction": "essential_bounded_share >= 1.0 within 24 h"
   }
+ ],
+ "essay": [
+  {
+   "p": "For two weeks the owner of this system kept sending the same kind of message. The changelog has gone quiet. Pull requests are going stale. The papers never got posted. Each message was polite and each one was correct. And each one was a person doing a job the system was supposed to do for itself."
+  },
+  {
+   "h": "Whose job it was"
+  },
+  {
+   "p": "Ashby's ultrastable system has a fast loop and a slow one [@ashby1952]. The fast loop fixes ordinary trouble. The slow loop changes the system itself when the fast loop cannot cope. Reading those messages back, it was plain who had been playing the slow loop. It was the owner, by hand, in a chat window."
+  },
+  {
+   "p": "That is not a disaster, but it is the thing an ultrastable system exists to avoid. So we decided to count it."
+  },
+  {
+   "h": "Four things we started counting"
+  },
+  {
+   "list": [
+    "How often a person stepped in to redirect the system, counted as distinct owner-driven sessions that changed the repository in a week. The target is none.",
+    "Whether the slow loop's own changes ever worked. Before this, it had judged 91 of its steps and reverted all 91.",
+    "Whether a work item could be misread, judged by whether it carries a done check, the metric it should move, an out-of-scope line and a live proof.",
+    "Whether the system's own papers are true in its own code."
+   ]
+  },
+  {
+   "p": "Each became an essential variable with limits, which means the slow loop now fires on its own failures [@ultrastable]. Its first move on the keep rate was to change how long it waits before judging a step, on the theory that it had been judging too soon."
+  },
+  {
+   "h": "What the counting shows"
+  },
+  {
+   "p": "It is not flattering. The owner still steps in most weeks. The slow loop still keeps very few of its changes. Most work items still fail the spec gate. And a large share of the findings in these papers do not hold. The ledger below gives each reading as it stands today."
+  },
+  {
+   "p": "The reason to publish it anyway is the fourth variable. If a paper says something the code does not do, the slow loop is supposed to build the missing piece or say plainly that it has not. This paper is held to that rule too."
+  }
  ]
 }

@@ -176,5 +176,35 @@
   "belief": "More feedback loops make an autonomous system more stable.",
   "short": "More loops, more stability.",
   "counter": "Loops that adapt at the same time on shared settings undo each other's work. Many loops are stable only when something keeps their trials apart and judges each change against the whole system."
- }
+ },
+ "essay": [
+  {
+   "p": "Ashby kept a journal for 44 years: 7,189 pages, with an index he wrote himself [@ashby-journal]. We did not read it the way you read a book. We treated the index as a list of claims and asked, for each one, whether this system does what the entry describes. Some entries were out of scope. Some we had already built. Some we had not, and those became work."
+  },
+  {
+   "h": "Parts that undo each other"
+  },
+  {
+   "p": "The entries that kept coming back were about the multistable system, a machine made of many parts that each adapt. The trouble Ashby saw is easy to state. If several parts change at once, and each judges its own change by a shared indicator, they undo each other. He wrote that parts can adapt at the same time if channel width is adequate and a disperser keeps them apart (p. 4641), and that a trial nested inside another trial works only if the two are disconnected while they run (p. 4547)."
+  },
+  {
+   "p": "This turned out to describe a real bug here. Several slow-loop steps were trying different values of the same shared setting in overlapping windows, and each one's verdict was polluted by the others. We built a disperser that allows only one trial at a time on a shared step-function, and a reading of how often collisions happened in the last week [@ultrastable]. The reading still includes collisions from before the disperser existed, so it will take a week to clear."
+  },
+  {
+   "h": "Smaller entries that mattered"
+  },
+  {
+   "list": [
+    "Judge the whole against the whole (p. 2889). A change is now scored on what it did to every variable, not only the one it was made for.",
+    "Versatility runs out (p. 3436). Some step-functions can only be used once, so we track how many still have untried values.",
+    "Noise in proportion to deviation (p. 3410). The search now draws bigger jumps when a variable is far out of bounds and small ones when it is close."
+   ]
+  },
+  {
+   "h": "What is still open"
+  },
+  {
+   "p": "A handful of index entries are not yet triaged, and four concepts in the register, habituation, Markov chains, anticipation and gating, have no code behind them yet. Ashby himself wrote that knowing means controlling (p. 4292). By that standard we do not yet know those four. The ledger says so."
+  }
+ ]
 }
