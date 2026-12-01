@@ -20,10 +20,12 @@ permissions:
   issues: write
 concurrency:
   group: worklog
-  cancel-in-progress: true
+  cancel-in-progress: false  # WORKLOG-WAKE-1: a newer wake waits for the running reap; it used to kill it mid-run
 jobs:
   reap:
-    if: ${{ vars.HALT != '1' && (github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'work')) }}  # HALT-1
+    # WORKLOG-WAKE-1 (2026-12-01): 85 of 97 lane-woken runs in two hours were cancelled, most woken by a lane run that was itself cancelled or skipped.
+    # Only a lane run that did its pass wakes the reap.
+    if: ${{ vars.HALT != '1' && (github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'work')) && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}  # HALT-1
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
