@@ -4,7 +4,7 @@
   "kind": "lesson",
   "date": "2026-12-01",
   "title": "A woken workflow reads why it was woken",
-  "body": "WORKLOG-WAKE-1: in two hours 85 of 97 lane-woken worklog runs were cancelled. Each lane run woke the reap even when that lane run was itself cancelled or skipped, and each new wake killed the reap already running. The reap job now starts only after a lane run that passed, and a newer wake queues behind the running one. Session: session_0156nqDtPh6QACwoBYcjAain",
+  "body": "WORKLOG-WAKE-1: in two hours 85 of 101 lane-woken worklog runs were cancelled. Each lane run woke the reap even when that lane run was itself cancelled or skipped, and each new wake killed the reap already running. The reap job now starts only after a lane run that passed, and a newer wake queues behind the running one. Session: session_0156nqDtPh6QACwoBYcjAain",
   "probe": "grep:.github/workflows/worklog.yml::WORKLOG-WAKE-1"
  },
  "kind": "lesson",
