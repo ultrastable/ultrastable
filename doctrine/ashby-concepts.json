@@ -457,13 +457,18 @@
       "status": "implemented"
     },
     {
-      "id": "habituation",
-      "url": "https://ashby.info/journal/index/index.html#habituation",
-      "pages": [4524, 5512, 5674],
-      "summary": "A disturbance repeated without consequence should come to produce less and less response, and that response decay depends on the operator applied more than on the machine. Not built: a detector that fires again and again with no change of state is not yet recognised as habituated.",
-      "mechanisms": [],
-      "status": "gap",
-      "item": "Q-ASHBY-habituation"
+     "id": "habituation",
+     "url": "https://ashby.info/journal/index/index.html#habituation",
+     "pages": [
+      4524,
+      5512,
+      5674
+     ],
+     "summary": "A disturbance repeated without consequence should come to produce less and less response, and that response decay depends on the operator applied more than on the machine. Built in the essential-variable registry: the same breach at the same value after three unchanged responses is no longer treated as a new disturbance.",
+     "mechanisms": [
+      "foundation/regulator/essential.py::def habituated"
+     ],
+     "status": "implemented"
     },
     {
       "id": "markov-chain",
@@ -476,14 +481,23 @@
       "keywords": ["absorbing", "stochastic"]
     },
     {
-      "id": "anticipation",
-      "url": "https://ashby.info/journal/index/index.html#anticipation",
-      "pages": [5845, 6328, 6347],
-      "summary": "A regulator that acts only on the error is always one disturbance behind; one that reads the cause can act before the limit is crossed. Not built: the goal loop computes each goal's trend and does not act on it.",
-      "mechanisms": [],
-      "status": "gap",
-      "item": "Q-ASHBY-anticipation",
-      "keywords": ["prediction", "error"]
+     "id": "anticipation",
+     "url": "https://ashby.info/journal/index/index.html#anticipation",
+     "pages": [
+      5845,
+      6328,
+      6347
+     ],
+     "summary": "A regulator that acts only on the error is always one disturbance behind; one that reads the cause can act before the limit is crossed. Built in the essential-variable registry: a trend that will cross a bound is named before it does.",
+     "mechanisms": [
+      "foundation/regulator/anticipate.py::def time_to_breach",
+      "foundation/regulator/essential.py::def anticipate"
+     ],
+     "status": "implemented",
+     "keywords": [
+      "prediction",
+      "error"
+     ]
     },
     {
       "id": "gating",

@@ -7583,6 +7583,15 @@
    "title": "Managers cover every component with a live probe (COVERAGE-1)",
    "body": "Rowan 2026-12-01: every app and component needs managers that monitor and improve it. coverage derives the inventory from the fleet map, GitHub, loop registry and manager roles (so new apps and workflows are enrolled automatically), reads one live probe per kind, treats a component with no probe as a failure item, and records monitored/total. outcomewatch now enrolls every live tenant of the fleet map; a tenant with no /api/outcomes feed reads as unreadable. (Session: session_0156nqDsTrqUFi8d8y5esJVb)",
    "probe": "grep:foundation/coverage.py::COVERAGE-1"
+  },
+  {
+   "id": "lesson-2026-12-01-voice-1-papers-written-from-each-study-s-own-data-held-by-a-",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "VOICE-1 papers written from each study's own data, held by a sameness check",
+   "body": "The 14 papers shared 268 six-word phrases across six or more papers because one skeleton filled every section. The generator now writes each sentence from the study's own frame, claims, mechanisms and readings, headings come from the study, a renamed study no longer leaves an orphan paper, and sameness() fails the test suite when papers repeat each other. Also built anticipation and habituation in the essential-variable registry and bound them in the Ashby concept register: concepts bound read 0.902 before and 0.951 after, still short of 1.0 because markov-chain and gating stay recorded gaps. Ran the research and regulator tests, 32 pass. Judgement of how the prose reads is a human call and is not measured here.",
+   "probe": "grep:foundation/research.py::def sameness",
+   "session": "session_0156nqDsD3rf97bBozkQVuW7"
   }
  ]
 }
