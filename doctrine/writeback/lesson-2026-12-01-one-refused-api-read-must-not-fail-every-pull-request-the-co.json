@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-one-refused-api-read-must-not-fail-every-pull-request-the-co",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "One refused API read must not fail every pull request: the collisions check retries, then fails closed",
+  "body": "A single HTTP 403 from the GitHub API crashed collisions --prs and turned the fast job red on two pull requests whose own checks were green. The read is now retried after the wait the API asks for, at most four times, and still raises if it keeps failing. Tests pass (three new cases verified).",
+  "probe": "grep:foundation/collisions.py::COLLISION-RETRY-1",
+  "session": "session_0156nqDsxJd4poRv2mkbug9e"
+ },
+ "kind": "lesson",
+ "title": "One refused API read must not fail every pull request: the collisions check retries, then fails closed",
+ "session": "session_0156nqDsxJd4poRv2mkbug9e"
+}
