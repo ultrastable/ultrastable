@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-12-01-a-scratch-boot-proof-runtime-is-stopped-after-its-proof",
+    "kind": "lesson",
+    "date": "2026-12-01",
+    "title": "A scratch boot-proof runtime is stopped after its proof",
+    "body": "RETIRE-SCRATCH-1: the daily boot proof left a full runtime ticking each day; ten of them spent the account's model allowance and the platform's managers dispatched nothing. seedlaunch.e2e_scratch now stops every scratch runtime's schedule through the site route retire-scratch; site/seedd1.test.mjs and test_bootproof ran and pass. Live: n/a until the site Worker carries the route.",
+    "probe": "grep:site/deployer.js::RETIRE-SCRATCH-1"
+  },
+  "kind": "lesson",
+  "title": "A scratch boot-proof runtime is stopped after its proof",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}
