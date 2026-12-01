@@ -71,6 +71,17 @@ for n in $(gh pr list -R "$repo" --state open --base main --json number --jq '.[
     fi
     continue
   fi
+  # READY-NO-RUN-1 (measured 2026-11-30, #2961): the lane marked a draft ready at 07:09 with the built-in token, which starts no workflow, and
+  # the head then carried only the draft run: every job skipped, its gate read as pending by STALE-GATE-1. `bad` was 0, so the branch below
+  # that dispatches `checks` never ran and the pull request waited 90 minutes with nothing running. A head on which no job has run and none is
+  # running has no run that can give a verdict, so one is started here. With LANE_PAT a draft marked ready on this pass is left to its ready event.
+  real=$(jq '[.[]|select(.name!="checks" and (.status!="completed" or .conclusion!="skipped"))]|length' <<<"$runs")
+  if [ "$real" -eq 0 ] && [ "$total" -gt 1 ]; then
+    if [ -z "${LANE_PAT:-}" ] || [ "$draft" != true ]; then
+      if gh workflow run checks.yml -R "$repo" --ref "$br" >/dev/null 2>&1; then echo "#$n dispatched checks"; else echo "lane: dispatching checks on #$n failed" >&2; fi
+    fi
+    echo "#$n pending: no job has run on this head"; continue
+  fi
   if [ "$bad" -gt 0 ] && [ "$draft" = true ]; then
     # SKIPPED-NOT-GREEN-1: this pass marked it ready, and the runs its head has so far saw a draft: their `checks` gate failed without
     # checking anything, which is not a ci-failed verdict. The run that gives one starts by the ready event when a workflow-capable

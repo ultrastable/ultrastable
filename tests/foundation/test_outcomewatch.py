@@ -70,6 +70,27 @@ class T(unittest.TestCase):
         pf = json.loads((root / O.PORTFOLIO).read_text())
         self.assertEqual(pf["tenants"]["ps"]["failing"], 2)
 
+    def test_ledger_events_1_every_row_written_is_a_cloudevent_and_reads_back_as_the_row(self):
+        """Measured 2026-12-01: the first pass wrote plain rows and `openstd --check` failed on main (new bespoke format: ops/outcomes.jsonl)."""
+        from foundation import cloudevents, ledger, openstd
+        root = scratch()
+        (root / "doctrine").mkdir(exist_ok=True); (root / "doctrine/outcomes.json").write_text(json.dumps(REG))
+        (root / "ops").mkdir(exist_ok=True)
+        plain = O.read(None, REG, T0 - timedelta(days=7), feed(26, 811, T0 - timedelta(days=7)))
+        (root / O.LEDGER).write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in plain))   # what the first pass left on main
+        self.assertFalse(openstd.ledger_ok(root, O.LEDGER))
+        for d in range(6, -1, -1):
+            O.run(root, apply=True, now=T0 - timedelta(days=d), fetcher=feed(26, 811, T0 - timedelta(days=d)))
+        lines = [json.loads(l) for l in (root / O.LEDGER).read_text().splitlines()]
+        self.assertTrue(all(cloudevents.is_event(e) and not cloudevents.conforms(e) for e in lines), "old rows are wrapped and new rows are written wrapped")
+        self.assertTrue(openstd.ledger_ok(root, O.LEDGER))
+        self.assertEqual(len({e["id"] for e in lines}), len(lines), "each event has its own id")
+        self.assertEqual({e["type"] for e in lines}, {"io.ultrastable.outcomewatch.reading", "io.ultrastable.outcomewatch.escalation"})
+        rows = ledger.rows(root, O.LEDGER, branch=False)
+        self.assertEqual(rows[:len(plain)], plain, "a reader still gets the row itself")
+        self.assertTrue(any(r.get("event") == "escalate" for r in rows))
+        self.assertEqual(O.wrap_ledger(root), 0, "wrapping again changes nothing")
+
     def test_probe_closes_only_on_observed_movement(self):
         root = scratch()
         (root / "doctrine").mkdir(exist_ok=True); (root / "doctrine/outcomes.json").write_text(json.dumps(REG))
