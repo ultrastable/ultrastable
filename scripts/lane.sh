@@ -17,9 +17,9 @@ echo "lane: workflow credential: $wf_source"
 # LANE-QUOTA-1 (2026-12-01): with about 30 pull requests open the workflow token's hourly API quota ran out at 21:45 UTC. Every call then failed,
 # the pass read the error text as run ids ("approving run { failed"), and checks on other pull requests died on HTTP 403. The quota read is free.
 # A pass that starts with fewer than LANE_QUOTA_FLOOR calls left does nothing and says so; the next pass after the reset does the work.
-left=$(gh api rate_limit --jq .resources.core.remaining 2>/dev/null || true)
+left=$(gh api rate_limit --jq .resources.core.remaining) || left=""  # an unreadable quota is unmeasured: the pass goes on and its own calls say why
 if [[ "$left" =~ ^[0-9]+$ ]] && [ "$left" -lt "${LANE_QUOTA_FLOOR:-60}" ]; then
-  echo "::warning::lane: LANE-QUOTA-1: $left API calls left this hour (reset $(gh api rate_limit --jq '.resources.core.reset|todate' 2>/dev/null || echo unknown)); pass skipped, nothing merged or closed"
+  echo "::warning::lane: LANE-QUOTA-1: $left API calls left this hour (reset $(gh api rate_limit --jq '.resources.core.reset|todate' || echo unknown)); pass skipped, nothing merged or closed"
   exit 0
 fi
 # LANE-FAST-1: LANE_ONLY_PR restricts the pass to the PR whose checks run is merging it (the checks workflow's lane job); the lane workflow sweeps all.
