@@ -1,7 +1,7 @@
 {
  "base-rates": {
   "feeds": [
-   "https://base-rates.ultrastable.org/feed.json"
+   "https://base-rates.ultrastable.app/feed.json"
   ],
   "gaps": [
    "Open Graph title",
@@ -11,13 +11,13 @@
    "no llms.txt"
   ],
   "pinged": {
-   "https://base-rates.ultrastable.org/feed.json": 204
+   "https://base-rates.ultrastable.app/feed.json": 204
   },
-  "url": "https://base-rates.ultrastable.org/"
+  "url": "https://base-rates.ultrastable.app/"
  },
  "open-questions": {
   "feeds": [
-   "https://open-questions.ultrastable.org/feed.json"
+   "https://open-questions.ultrastable.app/feed.json"
   ],
   "gaps": [
    "Open Graph title",
@@ -27,9 +27,9 @@
    "no llms.txt"
   ],
   "pinged": {
-   "https://open-questions.ultrastable.org/feed.json": 204
+   "https://open-questions.ultrastable.app/feed.json": 204
   },
-  "url": "https://open-questions.ultrastable.org/"
+  "url": "https://open-questions.ultrastable.app/"
  },
  "practical-solutions": {
   "feeds": [
@@ -51,7 +51,7 @@
    "no llms.txt"
   ],
   "pinged": {},
-  "url": "https://replication-ledger.ultrastable.org/"
+  "url": "https://replication-ledger.ultrastable.app/"
  },
  "ultrastable": {
   "feeds": [],
@@ -64,8 +64,8 @@
  },
  "unlearn": {
   "feeds": [
-   "https://unlearn.ultrastable.org/feed.xml",
-   "https://unlearn.ultrastable.org/feed.json"
+   "https://unlearn.ultrastable.app/feed.xml",
+   "https://unlearn.ultrastable.app/feed.json"
   ],
   "gaps": [
    "Open Graph title",
@@ -73,21 +73,21 @@
    "no llms.txt"
   ],
   "pinged": {
-   "https://unlearn.ultrastable.org/feed.json": 204,
-   "https://unlearn.ultrastable.org/feed.xml": 204
+   "https://unlearn.ultrastable.app/feed.json": 204,
+   "https://unlearn.ultrastable.app/feed.xml": 204
   },
-  "url": "https://unlearn.ultrastable.org/"
+  "url": "https://unlearn.ultrastable.app/"
  },
  "what-works": {
   "feeds": [
-   "https://what-works.ultrastable.org/feed.json"
+   "https://what-works.ultrastable.app/feed.json"
   ],
   "gaps": [
    "no llms.txt"
   ],
   "pinged": {
-   "https://what-works.ultrastable.org/feed.json": 204
+   "https://what-works.ultrastable.app/feed.json": 204
   },
-  "url": "https://what-works.ultrastable.org/"
+  "url": "https://what-works.ultrastable.app/"
  }
 }

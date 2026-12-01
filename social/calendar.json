@@ -782,6 +782,63 @@
    "state": "2of7",
    "source": "site/research-data.js",
    "url": "https://ultrastable.io/research/perez-lopez-1974"
+  },
+  {
+   "id": "paper:ashby-1956:3of3:2026-12-01",
+   "date": "2026-12-01",
+   "text": "Common belief: Retrying is enough.\nOur records: 3 of 3 tests met.\nMeasured: share of registered loops that declare a closing probe and a server-side owner = 1.0 (n = 120).\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/ashby-1956",
+   "texts": {
+    "bluesky": "Common belief: Retrying is enough.\nOur records: 3 of 3 tests met.\nMeasured: share of registered loops that declare a closing probe and a server-side owner = 1.0 (n = 120).\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/ashby-1956",
+    "mastodon": "Common belief: A capable enough model can handle any failure by trying again.\n\nWhat this system's own records show: 3 of 3 tests met; every miss is an open work item. Measured: share of registered loops that declare a closing probe and a server-side owner = 1.0 (n = 120).\n\nUltrastable runs on Ultrastable: it writes, measures and republishes these papers from its own records. Practical Solutions is one system it runs. https://ultrastable.org\n\nhttps://ultrastable.io/research/ashby-1956",
+    "linkedin": "Requisite variety: why an AI system needs as many responses as it has kinds of trouble\n\nA common belief: A capable enough model can handle any failure by trying again.\n\nA retry is one response. A system facing many kinds of failure needs many kinds of response, and needs a way to grow new ones. That is Ashby's law, and it can be read from the system's own records.\n\nWhat the system's own records show (window of 9.08 days, 386 merged changes):\n• Share of registered loops that declare a closing probe and a server-side owner: 1.0 (n = 120) against a target of >= 1.0 (met).\n• Second-order steps the ultrastability loop took in the last 30 days: 176 (n = 36046) against a target of >= 1 (met).\n• Share of uploaded deploys proven live against their commit: 0.999 (n = 1060) against a target of >= 0.95 (met).\n\n3 of 3 tests met; every miss is an open work item. The paper regenerates itself from the records after every change, limits included.\n\nWhy this is on my feed: Ultrastable runs on Ultrastable. Its fixes, deploys and these white papers are produced and checked by the system itself, from its own records. Practical Solutions is one example of a system it runs: a free, evidence-based catalogue of fixes for global problems that keeps its own evidence current. The subject is the example; the point is what a self-running system can do for your own work. https://ultrastable.org\n\nFull paper, method and limits: https://ultrastable.io/research/ashby-1956"
+   },
+   "channels": [
+    "bluesky",
+    "mastodon",
+    "linkedin"
+   ],
+   "kind": "paper",
+   "arm": "paper",
+   "paper": "ashby-1956",
+   "state": "3of3",
+   "source": "site/research-data.js",
+   "url": "https://ultrastable.io/research/ashby-1956"
+  },
+  {
+   "id": "ev:evd-2026-w49",
+   "date": "2026-12-01",
+   "text": "In the last 7 days Ultrastable put 111 new versions live (937 deploys across 12 services) and checked each deploy against its code. 33 of them it started itself. https://ultrastable.io/progress",
+   "source": "doctrine/reach.json",
+   "arm": "evidence",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-c44ca71ef224",
+   "date": "2026-12-01",
+   "text": "Shipped by the system itself: perf(tick): reconcile and the alert settle read the org database by key (READ-BUDGET-11). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-ae8f4ef121f4",
+   "date": "2026-12-01",
+   "text": "Shipped by the system itself: A gate whose jobs were all skipped is not a verdict. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-5c442c6f320e",
+   "date": "2026-12-01",
+   "text": "Shipped by the system itself: fix(actions-guard): visibility comes from the run's event payload, not an API call (GUARD-PAYLOAD-1). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }

@@ -7,7 +7,12 @@
    "target": 1,
    "due": "2026-11-24",
    "logged": "2026-11-10",
-   "text": "state_queued >= 1 within 336 h (a verified source reaches the queue once the weekly verification promotes a registry row)"
+   "text": "state_queued >= 1 within 336 h (a verified source reaches the queue once the weekly verification promotes a registry row)",
+   "scored": {
+    "at": "2026-11-30",
+    "value": 0,
+    "hit": false
+   }
   }
  ]
 }

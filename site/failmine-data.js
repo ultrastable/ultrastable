@@ -2,19 +2,19 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const FAILMINE = {
  "schema": "ultrastable-failmine/1",
- "at": "2026-11-28T14:30:34Z",
- "events": 449,
- "open": 76,
- "signatures": 129,
- "recurrence_rate": 0.713,
- "mttr_hours_mean": 55.3,
- "mttr_hours_median": 7.3,
- "remediated": 373,
+ "at": "2026-11-30T17:24:51Z",
+ "events": 473,
+ "open": 112,
+ "signatures": 143,
+ "recurrence_rate": 0.698,
+ "mttr_hours_mean": 55.1,
+ "mttr_hours_median": 6.5,
+ "remediated": 361,
  "classes": [
   {
    "class": "pr-stuck",
-   "events": 145,
-   "open": 6,
+   "events": 150,
+   "open": 11,
    "signatures": 2,
    "root_cause": "nothing server-side owns the PR after the session that opened it ends",
    "owner": "seed/worker/src/sweeper.js lane",
@@ -22,8 +22,8 @@ export const FAILMINE = {
   },
   {
    "class": "merge-conflict",
-   "events": 125,
-   "open": 3,
+   "events": 127,
+   "open": 5,
    "signatures": 5,
    "root_cause": "two writers change one generated or append-only file and the second PR cannot apply",
    "owner": "scripts/resolve_generated.py, scripts/no_markers.py",
@@ -31,12 +31,21 @@ export const FAILMINE = {
   },
   {
    "class": "ci-red",
-   "events": 80,
-   "open": 24,
-   "signatures": 76,
+   "events": 86,
+   "open": 37,
+   "signatures": 81,
    "root_cause": "a change merged or main moved while a check was red",
    "owner": "foundation/redmain.py",
    "failure_mode": "fm-tests-red"
+  },
+  {
+   "class": "other",
+   "events": 33,
+   "open": 32,
+   "signatures": 21,
+   "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
+   "owner": "foundation/failmine.py",
+   "failure_mode": null
   },
   {
    "class": "gate-skipped",
@@ -48,13 +57,13 @@ export const FAILMINE = {
    "failure_mode": "fm-merge-without-checks"
   },
   {
-   "class": "other",
-   "events": 28,
-   "open": 27,
-   "signatures": 17,
-   "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
-   "owner": "foundation/failmine.py",
-   "failure_mode": null
+   "class": "loop-stalled",
+   "events": 14,
+   "open": 12,
+   "signatures": 11,
+   "root_cause": "a loop has one trigger and that trigger did not fire",
+   "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
+   "failure_mode": "fm-clock-silent"
   },
   {
    "class": "tick-step-failed",
@@ -66,30 +75,21 @@ export const FAILMINE = {
    "failure_mode": "fm-clock-silent"
   },
   {
-   "class": "credential",
-   "events": 9,
-   "open": 2,
-   "signatures": 9,
-   "root_cause": "a credential lapses with no renewal probe ahead of expiry",
-   "owner": "foundation/credwatch.py, seed/worker/src/auth/",
+   "class": "quota-governor",
+   "events": 10,
+   "open": 9,
+   "signatures": 10,
+   "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
+   "owner": "seed/worker/src/budget.js soft throttle",
    "failure_mode": null
   },
   {
-   "class": "loop-stalled",
-   "events": 9,
-   "open": 6,
-   "signatures": 7,
-   "root_cause": "a loop has one trigger and that trigger did not fire",
-   "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
-   "failure_mode": "fm-clock-silent"
-  },
-  {
-   "class": "quota-governor",
+   "class": "credential",
    "events": 8,
-   "open": 5,
+   "open": 3,
    "signatures": 8,
-   "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
-   "owner": "seed/worker/src/budget.js soft throttle",
+   "root_cause": "a credential lapses with no renewal probe ahead of expiry",
+   "owner": "foundation/credwatch.py, seed/worker/src/auth/",
    "failure_mode": null
   },
   {
@@ -107,16 +107,16 @@ export const FAILMINE = {
    "sig": "5f8b2445f4",
    "class": "pr-stuck",
    "signature": "ol-pr land or supersede pull request ci",
-   "count": 134,
-   "open": 6,
-   "last": "2026-11-28T14:11:36Z",
+   "count": 139,
+   "open": 11,
+   "last": "2026-11-30T03:29:02Z",
    "ids": [
-    "OL-PR-2849",
-    "OL-PR-2869",
-    "OL-PR-2871",
-    "OL-PR-2876",
-    "OL-PR-2879",
-    "OL-PR-2895"
+    "OL-PR-2895",
+    "OL-PR-2922",
+    "OL-PR-2924",
+    "OL-PR-2925",
+    "OL-PR-2933",
+    "OL-PR-2940"
    ],
    "disposition": "incident"
   },
@@ -124,16 +124,16 @@ export const FAILMINE = {
    "sig": "0f61587b9e",
    "class": "merge-conflict",
    "signature": "ol-pr land or supersede pull request conflict",
-   "count": 121,
-   "open": 1,
-   "last": "2026-11-28T06:22:54Z",
+   "count": 123,
+   "open": 3,
+   "last": "2026-11-30T03:01:35Z",
    "ids": [
-    "OL-PR-2629",
-    "OL-PR-2631",
     "OL-PR-2664",
     "OL-PR-2717",
     "OL-PR-2801",
-    "OL-PR-2870"
+    "OL-PR-2870",
+    "OL-PR-2930",
+    "OL-PR-2931"
    ],
    "disposition": "incident"
   },
@@ -241,15 +241,42 @@ export const FAILMINE = {
    "sig": "95160dac44",
    "class": "loop-stalled",
    "signature": "selftest workflows last scheduled runs all failed silent loop stop ultrastable practical solutions github",
-   "count": 3,
-   "open": 3,
-   "last": "2026-11-27T15:52:22Z",
+   "count": 4,
+   "open": 4,
+   "last": "2026-11-28T14:50:00Z",
    "ids": [
     "audit-selftest-workflows-2026-11-25T21:07:12Z",
     "audit-selftest-workflows-2026-11-26T16:01:07Z",
-    "audit-selftest-workflows-2026-11-27T15:52:22Z"
+    "audit-selftest-workflows-2026-11-27T15:52:22Z",
+    "audit-selftest-workflows-2026-11-28T14:50:00Z"
    ],
    "disposition": "incident"
+  },
+  {
+   "sig": "5585760d42",
+   "class": "ci-red",
+   "signature": "pr age bound open closable stale unmeasured",
+   "count": 2,
+   "open": 2,
+   "last": "2026-11-28T14:51:59Z",
+   "ids": [
+    "audit-pr-age-bound-2026-11-27T15:54:05Z",
+    "audit-pr-age-bound-2026-11-28T14:51:59Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
+   "sig": "c706da2f45",
+   "class": "other",
+   "signature": "temporal drift eline of a day x hotspot file site saydo data js stood",
+   "count": 2,
+   "open": 2,
+   "last": "2026-11-28T14:46:08Z",
+   "ids": [
+    "audit-temporal-drift-2026-11-27T15:49:00Z",
+    "audit-temporal-drift-2026-11-28T14:46:08Z"
+   ],
+   "disposition": "mutate"
   }
  ],
  "discovered": [],
@@ -260,6 +287,8 @@ export const FAILMINE = {
   "Q-RECUR-20bcba4f37",
   "Q-RECUR-39caaf9374",
   "Q-RECUR-be3e6aaca8",
-  "Q-RECUR-95160dac44"
+  "Q-RECUR-95160dac44",
+  "Q-RECUR-5585760d42",
+  "Q-RECUR-c706da2f45"
  ]
 };
