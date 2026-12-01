@@ -94,8 +94,18 @@ def clashes(mine: dict, theirs: dict) -> list[str]:
 def _api(path: str, token: str):
     req = urllib.request.Request("https://api.github.com" + path, headers={"accept": "application/vnd.github+json", "user-agent": "ultrastable-collisions",
                                                                           **({"authorization": "Bearer " + token} if token else {})})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+    import time
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            # COLLISIONS-RATE-1: a secondary rate limit answers 403 or 429 with Retry-After; reading every older PR's files trips it
+            # (PR 3105's fast job, 2026-12-01). Wait as told and ask again; any other refusal still fails the check.
+            wait = e.headers.get("retry-after") if e.headers else None
+            if e.code not in (403, 429) or attempt == 3 or (wait is None and (e.headers or {}).get("x-ratelimit-remaining") != "0"):
+                raise
+            time.sleep(min(60, int(wait) if wait and wait.isdigit() else 20 * (attempt + 1)))
 
 
 def _files(repo, n, token):
