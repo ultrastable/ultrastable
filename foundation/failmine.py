@@ -26,6 +26,7 @@ already write, and closes the loop on recurrence:
 """
 from __future__ import annotations
 import hashlib, json, re, statistics, subprocess, sys, time
+from . import specgate  # SPEC-FILERS-1
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -293,7 +294,8 @@ def escalate(m: dict, root=REPO, apply=False) -> list[str]:
             continue
         k = next((c for c in m["classes"] if c["class"] == s["class"]), {})
         body = (f"**Owner:** executor\n**Trigger:** the failure miner files it after every merge and daily\n"
-                f"**Done check:** cmd:python3 -m foundation failmine --probe {s['sig']}\n**Status:** open\n\n"
+                f"**Done check:** cmd:python3 -m foundation failmine --probe {s['sig']}\n"
+                + specgate.lines("Q-RECUR-" + s["sig"], f"cmd:python3 -m foundation failmine --probe {s['sig']}") + f"**Status:** open\n\n"
                 f"Recurring failure, class `{s['class']}`, seen {s['count']} times (open {s['open']}, last {s['last']}).\n"
                 f"Signature: {s['signature']}\nEvents: {', '.join(s['ids'])}\n"
                 f"Root cause (5 whys): {k.get('root_cause', '')}\nOwning mechanism: {k.get('owner', '')}\n"
