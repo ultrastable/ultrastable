@@ -259,6 +259,14 @@
       "url": "cost.schema.json"
     },
     {
+      "name": "coverage.json",
+      "description": "Contract for doctrine/coverage.json",
+      "fileMatch": [
+        "doctrine/coverage.json"
+      ],
+      "url": "coverage.schema.json"
+    },
+    {
       "name": "credwatch.json",
       "description": "Contract for doctrine/credwatch.json",
       "fileMatch": [
