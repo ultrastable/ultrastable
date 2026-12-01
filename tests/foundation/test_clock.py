@@ -78,6 +78,14 @@ class Clock(unittest.TestCase):
         self.assertIn("foundation clock --chain --apply", t)
         self.assertIn("github.token", t)
 
+    def test_a_spark_follows_only_a_run_that_succeeded(self):  # SPARK-REAL-RUN-1: 83 sparks in 90 minutes followed lane runs that had done nothing
+        import yaml
+        w = yaml.safe_load((C.REPO / ".github/workflows/executor.yml").read_text(encoding="utf-8"))
+        cond = w["jobs"]["spark"]["if"]
+        self.assertIn("github.event.workflow_run.conclusion == 'success'", cond)
+        self.assertIn("github.event_name != 'workflow_run'", cond)  # a dispatch or the daily clock still sparks
+        self.assertIn("vars.HALT != '1'", cond)
+
 
 class PublicMinutes(unittest.TestCase):
     def test_public_repo_lifts_the_cap(self):

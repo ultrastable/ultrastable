@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
+# Copyright (c) Ultrastable
+"""LANE-QUOTA-1: a lane pass that starts with the hourly API quota nearly spent does nothing and says so."""
+import os, stat, subprocess, tempfile, unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+FAKE = """#!/usr/bin/env bash
+echo "$*" >> "$GH_LOG"
+case "$*" in
+  *"rate_limit --jq .resources.core.remaining"*) echo "$GH_LEFT";;
+  *rate_limit*) echo 2026-12-01T22:42:20Z;;
+  *"pr list"*) ;;
+  *) echo '{}';;
+esac
+"""
+
+
+def run(left):
+    with tempfile.TemporaryDirectory() as d:
+        gh = Path(d) / "gh"; gh.write_text(FAKE); gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
+        log = Path(d) / "log"; log.write_text("")
+        env = {**os.environ, "PATH": d + os.pathsep + os.environ["PATH"], "GITHUB_REPOSITORY": "o/r", "GH_LOG": str(log), "GH_LEFT": left, "GH_TOKEN": "x"}
+        for k in ("LANE_PAT", "LANE_APP_ID", "LANE_APP_PRIVATE_KEY"): env.pop(k, None)
+        r = subprocess.run(["bash", str(REPO / "scripts/lane.sh")], cwd=REPO, env=env, capture_output=True, text=True, timeout=60)
+        return r, log.read_text()
+
+
+class Quota(unittest.TestCase):
+    def test_a_spent_quota_skips_the_pass_before_any_pull_request_read(self):
+        r, calls = run("3")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("LANE-QUOTA-1: 3 API calls left", r.stdout)
+        self.assertNotIn("pr list", calls)
+    def test_a_healthy_quota_lets_the_pass_run(self):
+        r, calls = run("4000")
+        self.assertNotIn("LANE-QUOTA-1", r.stdout)
+        self.assertIn("pr list", calls)
+    def test_an_error_body_is_never_approved_as_a_run(self):
+        self.assertIn('[[ "$rid" =~ ^[0-9]+$ ]] || continue', (REPO / "scripts/lane.sh").read_text())

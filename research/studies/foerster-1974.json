@@ -3,7 +3,7 @@
  "id": "foerster-1974",
  "order": 12,
  "title": "Cybernetics of cybernetics",
- "paper_title": "Who observes the observer? A system that measures its own research",
+ "paper_title": "The system that writes about itself",
  "paper_frame": "Heinz von Foerster called second-order cybernetics the cybernetics of observing systems: the observer is part of what is observed. A research program run by the system it studies must be held to its own measurements. We read how many of the program's findings are met, and how many work items are written so that they cannot be misread.",
  "authors": [
   "Heinz von Foerster"
@@ -82,5 +82,37 @@
    "prediction": "spec_quality >= 0.9 within 72 h"
   }
  ],
- "source_id": "canon:vonfoerster-1974"
+ "source_id": "canon:vonfoerster-1974",
+ "essay": {
+  "dek": "Von Foerster's second-order cybernetics puts the observer inside the system. Applied here, the question is how generous a program is when it grades its own research.",
+  "abstract": "Heinz von Foerster's second-order cybernetics includes the observer: whoever describes the system is part of it, and the description changes what it describes. A system that writes papers about itself is its own observer, and those papers feed its own loops. This short paper asks how to stop a research program from grading itself generously, and how to stop its instructions from being misread by the observer who reads them.",
+  "sections": [
+   {
+    "h": "The report and the audit",
+    "p": [
+     "A common instinct says a system's own account of how it is doing is as good as an outside audit. Von Foerster's turn from first-order to second-order cybernetics says the account is a new piece of the system. A paper about the system's performance is read by the system's loops, and what they do next depends on what it said. [1]"
+    ]
+   },
+   {
+    "h": "Grading your own homework",
+    "p": [
+     "A research program has an obvious temptation: let findings count as met on weak evidence. The guard here is that the program is measured by the share of all its findings whose own measurement meets its target, with an unmeasured finding counting against it, and with the finding about the program excluded from the count so it cannot vouch for itself."
+    ]
+   },
+   {
+    "h": "The reader of the instructions",
+    "p": [
+     "The system's descriptions of what to do are its work items. An observer, human or model, reads each one and acts on the reading, so a loosely written item is a description that changes the system in ways nobody chose. The intake gate asks every item to say how completion is tested, what number should move, where its edges are and how the result is shown live. The share of open items that manage all four is the measurement."
+    ]
+   }
+  ],
+  "records_h": "Two checks on the observer",
+  "records_intro": "Both are read from the ledgers; neither is allowed to vouch for itself.",
+  "limits_h": "Self-measurement has an edge",
+  "posts": {
+   "short": "A system that writes papers about itself is its own observer. How do you stop it grading itself generously?",
+   "medium": "Von Foerster put the observer inside the system. We apply that to a research program that measures itself: counting unmeasured findings against it, and making work items hard to misread.",
+   "long": "Second-order cybernetics says the one who describes a system is part of it. A system that writes papers about its own performance is feeding those papers back into its own loops.\n\nThe paper asks how to keep that honest: count the unmeasured against the program, exclude the self-referential finding, and write work items that cannot be read two ways."
+  }
+ }
 }

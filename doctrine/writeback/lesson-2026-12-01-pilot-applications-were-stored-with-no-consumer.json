@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-pilot-applications-were-stored-with-no-consumer",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "Pilot applications were stored with no consumer",
+  "body": "The apply form stored applications for a year with contact optional and nothing reading them, while the page told applicants a person would reply. The hourly tick now tallies them and /api/pilot/status publishes counts; contact is required. Outbound reply to an applicant is egress and stays a gate.",
+  "probe": "grep:site/worker.js::pilotTally"
+ },
+ "kind": "lesson",
+ "title": "Pilot applications were stored with no consumer",
+ "session": "session_0156nqDrwe9s23ZA5EweFs4S"
+}

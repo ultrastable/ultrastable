@@ -3,7 +3,7 @@
  "id": "ashby-journal",
  "order": 7,
  "source_id": "canon:ashby-journal",
- "paper_title": "The multistable system: what Ashby's journal says about letting many loops adapt at once",
+ "paper_title": "Reading Ashby's notebooks for what got left out",
  "paper_frame": "Ashby kept a journal for 44 years: 7,189 pages, indexed by his own hand. Its entries on the multistable system, DAMS and society return again and again to one problem: many parts adapting at once, each judging its change by a common indicator, undo each other. We took the archive's index as data, stated each principle in our own words with Ashby's page numbers, checked every one against this system's code, and built what was missing: a disperser that lets only one trial run on a shared step-function, a reading of the collisions that happened before it, and a search whose noise grows with the deviation.",
  "title": "Journal of W. Ross Ashby, with its keyword index and Other Index",
  "authors": [
@@ -176,5 +176,49 @@
   "belief": "More feedback loops make an autonomous system more stable.",
   "short": "More loops, more stability.",
   "counter": "Loops that adapt at the same time on shared settings undo each other's work. Many loops are stable only when something keeps their trials apart and judges each change against the whole system."
+ },
+ "essay": {
+  "dek": "Forty-four years of journal and a keyword index in his own hand. Reading notes on what a system should take from it and what it tends to skip.",
+  "abstract": "Ashby kept a journal for forty-four years, indexed by his own hand, and much of it works on one problem: many parts adapting at once, each judging its change by a shared indicator, tend to undo each other. This paper treats the journal's index as data and asks of Ultrastable the questions the index raises: whether many parts adapt without colliding, whether each change is judged against the whole, whether the system runs out of versatility, and whether every entry in the map is accounted for.",
+  "sections": [
+   {
+    "h": "Note one: collisions",
+    "p": [
+     "Ashby's multistable system lets parts adapt separately, but only if something keeps them apart. He talks about channel width and a disperser, and about trials that must be functionally disconnected while they run. The practical reading is that two variables should not be allowed to try changes on the same setting at the same moment. [1]"
+    ]
+   },
+   {
+    "h": "Note two: the whole against the whole",
+    "p": [
+     "Each part is not tested only against its own environment. The whole is tested against the whole. Making one variable more stable can make the system as a whole unstable. A change judged only by the variable it was made for can pass and still damage something else."
+    ]
+   },
+   {
+    "h": "Note three: versatility is spent",
+    "p": [
+     "Some step-functions can be used only once. Use them and the system gradually has fewer moves left; Ashby describes this as a slow loss of versatility. The engineering consequence is dull and important: count the moves that remain. A system that never counts them finds out it has run dry at the moment it most needs one."
+    ]
+   },
+   {
+    "h": "Note four: noise in proportion",
+    "p": [
+     "He suggests an essential variable can feed noise into the search in proportion to how far it has strayed. Seen from an engineer's chair, a search that draws uniformly treats a near miss like a collapse. The nearer a variable is to its limit, the smaller the change worth trying."
+    ]
+   },
+   {
+    "h": "Note five: the index is the map",
+    "p": [
+     "A system that says it has taken in the journal should be able to say what it did with every entry in the index, not only the ones it liked. And a principle counts only when it exists as code with a probe that can find it. 'Knowing', for Ashby, meant controlling."
+    ]
+   }
+  ],
+  "records_h": "What the code shows for each note",
+  "records_intro": "The ones that fail are the reason this is a reading list and not a finished job.",
+  "limits_h": "What a reading cannot do",
+  "posts": {
+   "short": "Ashby kept a journal for forty-four years and indexed it himself. We used the index as a checklist for our own code.",
+   "medium": "Reading notes on Ashby's journal: many parts adapting at once tend to undo each other unless something keeps them apart. We treated his index as data and checked what our own code does with each entry.",
+   "long": "Ashby's journal runs to thousands of pages, and one problem recurs in it: parts that adapt at once, each judged by a shared indicator, interfere.\n\nWe used his index as a checklist and asked of our own system whether changes collide, whether they are judged against the whole, and whether every entry is accounted for. Several are not yet."
+  }
  }
 }

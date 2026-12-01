@@ -38,14 +38,14 @@ export default {
     0,
     113520
    ],
-   "share_recent": 0.262,
-   "share_trend": 0.262,
+   "share_recent": 0.261,
+   "share_trend": 0.261,
    "total": 113520
   },
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47905,
+   "recent7": 47978,
    "series": [
     0,
     0,
@@ -76,16 +76,16 @@ export default {
     0,
     0,
     0,
-    47905
+    47978
    ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
-   "total": 47905
+   "share_recent": 0.11,
+   "share_trend": 0.11,
+   "total": 47978
   },
   {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 47902,
+   "recent7": 47913,
    "series": [
     0,
     0,
@@ -116,16 +116,16 @@ export default {
     0,
     0,
     0,
-    47902
+    47913
    ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
-   "total": 47902
+   "share_recent": 0.11,
+   "share_trend": 0.11,
+   "total": 47913
   },
   {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 32094,
+   "recent7": 32129,
    "series": [
     0,
     0,
@@ -156,16 +156,16 @@ export default {
     0,
     0,
     0,
-    32094
+    32129
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "total": 32094
+   "total": 32129
   },
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31603,
+   "recent7": 31966,
    "series": [
     0,
     0,
@@ -196,16 +196,16 @@ export default {
     0,
     0,
     0,
-    31603
+    31966
    ],
-   "share_recent": 0.073,
-   "share_trend": 0.073,
-   "total": 31603
+   "share_recent": 0.074,
+   "share_trend": 0.074,
+   "total": 31966
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 29602,
+   "recent7": 29685,
    "series": [
     0,
     0,
@@ -236,11 +236,11 @@ export default {
     0,
     0,
     0,
-    29602
+    29685
    ],
    "share_recent": 0.068,
    "share_trend": 0.068,
-   "total": 29602
+   "total": 29685
   },
   {
    "area": "doctrine/schemas",
@@ -323,7 +323,7 @@ export default {
    "total": 17693
   }
  ],
- "at": "2026-12-01T22:44:56Z",
+ "at": "2026-12-01T23:02:12Z",
  "days": 30,
  "findings": [
   {
@@ -363,10 +363,10 @@ export default {
    "why": "the told ledger had 6 rows, then none for 11 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "opened 1608, closed 1397",
+   "evidence": "opened 1613, closed 1397",
    "id": "issues",
    "kind": "drift",
-   "why": "issues are opening faster than they close: backlog grew by 211 over 30 days"
+   "why": "issues are opening faster than they close: backlog grew by 216 over 30 days"
   }
  ],
  "history_days": 1,
@@ -401,16 +401,16 @@ export default {
    0,
    0,
    0,
-   211
+   216
   ],
   "closed": 1397,
-  "opened": 1608
+  "opened": 1613
  },
  "loops": [
   {
    "loop": "ultrastability",
    "quiet_days": 0,
-   "rows": 39751,
+   "rows": 39790,
    "series": [
     0,
     0,
@@ -441,13 +441,13 @@ export default {
     5538,
     3713,
     1951,
-    2535
+    2574
    ]
   },
   {
    "loop": "deploys",
    "quiet_days": 0,
-   "rows": 1911,
+   "rows": 1923,
    "series": [
     0,
     0,
@@ -478,13 +478,13 @@ export default {
     42,
     35,
     105,
-    20
+    32
    ]
   },
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1120,
+   "rows": 1125,
    "series": [
     0,
     0,
@@ -515,13 +515,13 @@ export default {
     149,
     97,
     64,
-    75
+    80
    ]
   },
   {
    "loop": "resilience",
    "quiet_days": 0,
-   "rows": 1094,
+   "rows": 1096,
    "series": [
     0,
     0,
@@ -552,7 +552,7 @@ export default {
     157,
     109,
     64,
-    78
+    80
    ]
   },
   {
@@ -632,7 +632,7 @@ export default {
   {
    "loop": "yearsim",
    "quiet_days": 0,
-   "rows": 950,
+   "rows": 951,
    "series": [
     0,
     0,
@@ -663,13 +663,13 @@ export default {
     141,
     94,
     49,
-    65
+    66
    ]
   },
   {
    "loop": "saydo",
    "quiet_days": 0,
-   "rows": 949,
+   "rows": 950,
    "series": [
     0,
     0,
@@ -700,7 +700,7 @@ export default {
     141,
     94,
     49,
-    65
+    66
    ]
   }
  ],
