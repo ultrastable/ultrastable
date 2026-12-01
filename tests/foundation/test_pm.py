@@ -236,3 +236,10 @@ class GrowthStarve(unittest.TestCase):
         with mock.patch.object(pm, "_items", return_value=[]), mock.patch.object(pm, "_item_exists", return_value=False):
             self.assertEqual(pm.file_growth(pm.REPO, tgt, [], write=False), [])
             self.assertTrue(pm.file_growth(pm.REPO, tgt, [], write=False, growth_share=0.0))
+
+
+class PassBudget(unittest.TestCase):
+    def test_optional_stages_are_deferred_once_the_budget_is_spent(self):
+        from foundation import pm
+        rep = pm.run(use_live=False, env={"PM_BUDGET_S": "0"})
+        self.assertIn("budget", json.dumps(rep.get("blindspots")))

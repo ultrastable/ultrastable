@@ -20,7 +20,7 @@ permissions:
   issues: write
 concurrency:
   group: worklog
-  cancel-in-progress: true
+  cancel-in-progress: false  # every tick and lane run starts one; cancelling the running one meant none ever finished (COVERAGE-1, 2026-12-01)
 jobs:
   reap:
     if: ${{ vars.HALT != '1' && (github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'work')) }}  # HALT-1
