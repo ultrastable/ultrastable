@@ -92,6 +92,7 @@ def clashes(mine: dict, theirs: dict) -> list[str]:
 
 
 RETRIES, MAX_WAIT = 4, 60
+METER = {"calls": 0, "left": None, "limit": None}  # QUOTA-METER-1: what this check spent of the hourly API quota, read from the response headers
 _open, _sleep = urllib.request.urlopen, time.sleep
 
 
@@ -104,7 +105,10 @@ def _api(path: str, token: str):
     last = None
     for attempt in range(RETRIES):
         try:
+            METER["calls"] += 1
             with _open(req, timeout=30) as r:
+                h = getattr(r, "headers", None) or {}
+                METER["left"], METER["limit"] = h.get("x-ratelimit-remaining", METER["left"]), h.get("x-ratelimit-limit", METER["limit"])
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             if e.code not in (403, 429, 500, 502, 503, 504):
@@ -169,6 +173,7 @@ def main(argv=None) -> int:
         except urllib.error.HTTPError as e:  # COLLISIONS-READ-1: a 403/429/5xx from the API read is unmeasured, never a red check; the PR was blocked by a rate limit, not by a clash
             print(f"collisions: unmeasured (GitHub API HTTP {e.code}); the migration-number check above still ran")
             return 0
+        print(f"collisions: QUOTA-METER-1: {METER['calls']} API calls; {METER['left'] if METER['left'] is not None else 'unread'} of {METER['limit'] if METER['limit'] is not None else 'unread'} left this hour")
         for b in bad:
             print(f"collisions: PR #{n} clashes with older open PR {b}")
         if not bad:

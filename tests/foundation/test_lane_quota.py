@@ -38,3 +38,7 @@ class Quota(unittest.TestCase):
         self.assertIn("pr list", calls)
     def test_an_error_body_is_never_approved_as_a_run(self):
         self.assertIn('[[ "$rid" =~ ^[0-9]+$ ]] || continue', (REPO / "scripts/lane.sh").read_text())
+    def test_a_pass_prints_what_it_started_and_ended_with(self):  # QUOTA-METER-1
+        r, _ = run("4000")
+        self.assertIn("QUOTA-METER-1: 4000 API calls left at the start of the pass", r.stdout)
+        self.assertIn("QUOTA-METER-1: pass ended with 4000 API calls left (started with 4000)", r.stdout)
