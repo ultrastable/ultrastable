@@ -91,7 +91,11 @@ async function writeSig(db, repo, prs, at) {
 export async function readLiveChanges(db, repo = null) {
   const meta = repo ? await db.prepare('SELECT MAX(refreshed_at) AS at FROM live_changes_meta WHERE repo = ?').bind(repo).first() : await db.prepare('SELECT MAX(refreshed_at) AS at FROM live_changes_meta').first();
   await ensureSubstance(db);
-  const pending = await db.prepare('SELECT COUNT(*) AS n FROM live_changes WHERE substance IS NULL').first();
+  // LIVE-STAMP-REPO-1 (2026-12-01): the stamp held the pending count of every repository, so a merge or a classification in any of the seven
+  // invalidated every repository's kept answer and the next reader walked its 400 rows again: 134 such reads an hour, the largest reader of the
+  // org database while the tick ran lean on its rows-read budget. A repository's answer now depends only on its own pending rows.
+  const pending = repo ? await db.prepare('SELECT COUNT(*) AS n FROM live_changes WHERE substance IS NULL AND repo = ?').bind(repo).first()
+    : await db.prepare('SELECT COUNT(*) AS n FROM live_changes WHERE substance IS NULL').first();
   const sig = repo && meta && meta.at ? await getOrg(db, SIG(repo)) : null, signed = Boolean(sig && sig.sig && sig.at === meta.at);
   const stamp = `${signed ? 's:' + sig.sig : (meta && meta.at) || ''}|${pending ? pending.n : ''}`, key = repo || '*';
   let byRepo = liveCache.get(db); if (!byRepo) { byRepo = new Map(); liveCache.set(db, byRepo); }
