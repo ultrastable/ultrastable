@@ -3,39 +3,47 @@
 
 *An Ultrastable white paper. Ultrastable is the foundation for any autonomous system.*
 
-## Summary
+## Executive summary
+
+Many people believe that a capable enough model can handle any failure by trying again. This paper argues otherwise: a retry is one response. A system facing many kinds of failure needs many kinds of response, and needs a way to grow new ones. That is Ashby's law, and it can be read from the system's own records.
 
 Ashby's law of requisite variety says a regulator can only hold its outcomes steady if it can answer each kind of disturbance with a fitting response. An AI system that meets every failure with the same retry has one response. We state the law as checks on this system's own records: does every loop have a way to close, does every failure get its own repair item, and does the second loop actually add new responses.
 
-A retry is one response. A system facing many kinds of failure needs many kinds of response, and needs a way to grow new ones. That is Ashby's law, and it can be read from the system's own records.
+It is written for people who build or run AI systems and want them to keep working without someone watching. It names 3 concrete problems, the mechanism that answers each one, and how to put that mechanism in place.
 
-## Fewer responses than problems
+## 1. The problem
 
 Only variety in the regulator can absorb variety in the disturbances. If the environment can throw more kinds of trouble at a system than the system has distinct responses, some outcomes will leave their limits no matter how well each response is tuned. [1]
+
+This matters now because the usual answer, retrying is enough, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.
+
+The problems in detail:
 
 1. A loop with no response at all. A loop that has no closing probe and no server-side owner contributes no variety: nothing in it answers a disturbance. Every registered loop should carry both. [1]
 2. A regulator that never adds a response. When the first loop's responses are not enough, the system has to gain new ones. Here that is the second loop changing a parameter. If it never steps, the system's variety is fixed at whatever it was built with. [1]
 3. A response that is never checked against the world. Variety only counts if the response actually lands. A deploy that is not read back live may be a response that did nothing. [1]
 
-## Matching variety to disturbance
+## 2. The approach
 
-Requisite variety is a counting rule: a regulator can hold a system steady only if it has at least as many distinct responses as the disturbances have distinct effects. Two ways to meet it are to add responses or to cut the disturbances that reach the regulator. [2]
+The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.
 
-In the code [3]:
+Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:
 
 1. A loop with no response at all: every loop declares a closing probe and a server owner (SERVER-OWNS-LOOPS-1, `instances/ultrastable/loop-registry.json`)
 2. A regulator that never adds a response: reads unregulated disturbance classes from the work queue (ASHBY-KERNEL-1, `seed/worker/src/regulation.js`); steps a parameter when a variable stays out of limits (ULTRASTABILITY-1, `foundation/ultrastability.py`)
 3. A response that is never checked against the world: every item names a live closing probe (SPEC-GATE-1, `seed/scripts/specgate.py`)
 
-## Counting your responses
+## 3. Putting it into practice
 
-Make a list of the kinds of trouble your system has actually had in the last quarter. Next to each, write the response that handled it without a person. Rows with an empty right-hand side are your gaps; they are also your next work items.
+To apply this to your own system, one step per problem:
 
-Do not stop at writing the response. Give each one a check against the live system, because a response nobody verifies is only a hope about the world.
+1. A loop with no response at all. Put in place: every loop declares a closing probe and a server owner. Check it with one number, share of registered loops that declare a closing probe and a server-side owner, and set a limit for it (>= 1.0 is the limit we use).
+2. A regulator that never adds a response. Put in place: reads unregulated disturbance classes from the work queue. Check it with one number, second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl), and set a limit for it (>= 1 is the limit we use).
+3. A response that is never checked against the world. Put in place: every item names a live closing probe. Check it with one number, share of uploaded deploys proven live against their commit, and set a limit for it (>= 0.95 is the limit we use).
 
-Every finding above holds on the system's own records right now.
+In our own system, 3 of 3 of these checks pass today. Share of registered loops that declare a closing probe and a server-side owner reads 1.0 (n = 122; source: instances/ultrastable/loop-registry.json (declared)). Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl) reads 176 (n = 39595; source: ops/ultrastability.jsonl). Share of uploaded deploys proven live against their commit reads 0.999 (n = 1145; source: ops/deploys.jsonl (same window)). Where a check fails, a work item carries the fix, and it closes only when the same check passes.
 
-## Limits
+## 4. Trade-offs and limits
 
 - We state the law in our own words from chapter 11. We do not count disturbance classes directly; we read proxies from the loop registry, the second loop's log and the deploy ledger.
 - A declared closing probe is a response on paper. The deploy check is the only reading here that shows a response worked live.
@@ -45,7 +53,7 @@ Every finding above holds on the system's own records right now.
 - Revert share counts commits whose subject starts with Revert; a fix that undoes a change without that word is not counted, so the figure is a lower bound.
 - Source. Book, version 1956; its findings may change in later versions.
 
-## Next
+## 5. Next steps
 
 - Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable
 - Start a system of your own on the same foundation: https://ultrastable.io/start

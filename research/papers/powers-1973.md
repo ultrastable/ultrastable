@@ -3,44 +3,51 @@
 
 *An Ultrastable white paper. Ultrastable is the foundation for any autonomous system.*
 
-## Summary
+## Executive summary
+
+Many people believe that setting ambitious targets is enough to make an AI system improve. This paper argues otherwise: a target is only a reference. A control loop needs a way to act on what it senses. Counting the targets that have a bounded knob shows how many of a system's goals are loops and how many are wishes.
 
 William Powers described behavior as the control of perception: a system compares what it senses with a reference and acts to reduce the difference. A goal with a target but no way to act on it is a wish, not a control loop. We count how many targets in this system have a knob the system may turn.
 
-A target is only a reference. A control loop needs a way to act on what it senses. Counting the targets that have a bounded knob shows how many of a system's goals are loops and how many are wishes.
+It is written for people who build or run AI systems and want them to keep working without someone watching. It names 2 concrete problems, the mechanism that answers each one, and how to put that mechanism in place.
 
-## Targets without hands
+## 1. The problem
 
 A control system has a reference value, a sensed value and an output that acts on the world to reduce the difference. Higher control systems set the references of lower ones. The loop is closed only when the output can change what is sensed. [1]
+
+This matters now because the usual answer, ambitious targets make a system improve, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.
+
+The problems in detail:
 
 1. A target with no actuator. A goal whose target the system cannot act on is a reference with no output. We count the target goals that have at least one bounded knob. Targets with none must file work, and that is a separate, counted path. [1]
 2. Control without reading the result. Output that is never compared with the result is not control. The second loop judges its own steps and keeps only those that brought the variable back in limits. [1]
 
-## Reference, perception, output
+## 2. The approach
 
-In Powers's account a control loop has a reference, a sensed value and an output that can move the sensed value. Remove the output and the loop is open. We list every target in the goals file and count how many have a knob the system may turn. [2]
+The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.
 
-In the code [3]:
+Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:
 
 1. A target with no actuator: each target has a metric, a number and the knobs the system may turn (GOALS-1, `seed/autonomy/goals.json`); the goal loop reads each goal and moves at most one knob per goal toward its target (GOALS-1, `seed/worker/src/goals.js`)
 2. Control without reading the result: every step gets a verdict (SECOND-LOOP-2, `foundation/ultrastability.py`); a knob move is reviewed and reverted when the goal did not move (GOALS-1, `seed/worker/src/goals.js`)
 
-## Giving each target a knob
+## 3. Putting it into practice
 
-Open your goals file and put a column beside each target for the knob that moves it. Where the column is empty, either find a safe knob or mark the target measure-only and let it raise work items instead.
+To apply this to your own system, one step per problem:
 
-Then read the result. Each step gets a verdict, and only steps that brought the variable back are kept.
+1. A target with no actuator. Put in place: each target has a metric, a number and the knobs the system may turn. Check it with one number, share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn, and set a limit for it (>= 0.5 is the limit we use).
+2. Control without reading the result. Put in place: every step gets a verdict. Check it with one number, share of second-order steps that brought the variable back inside its limits and were kept, and set a limit for it (>= 0.25 is the limit we use).
 
-None of these findings holds yet. Short of target: a target with no actuator (share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn reads 0.429, n = 7, from seed/autonomy/goals.json); control without reading the result (share of second-order steps that brought the variable back inside its limits and were kept reads 0.012, n = 169, from ops/ultrastability.jsonl verdicts).
+In our own system, 0 of 2 of these checks pass today. Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn reads 0.429 (n = 7; source: seed/autonomy/goals.json). Share of second-order steps that brought the variable back inside its limits and were kept reads 0.012 (n = 169; source: ops/ultrastability.jsonl verdicts). Where a check fails, a work item carries the fix, and it closes only when the same check passes.
 
-## Limits
+## 4. Trade-offs and limits
 
 - Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.
 - Interpretation. We read a target as a reference signal and a knob as an actuator; some targets here are deliberately measure-only and raise a work item instead of turning a value, because no knob could move them. The share is therefore not expected to reach one.
 - Counting. A knob existing is not a knob working; whether moves help is judged by the goal loop's own review, which this paper does not measure.
 - Source. Book, version 1973.
 
-## Next
+## 5. Next steps
 
 - Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable
 - Start a system of your own on the same foundation: https://ultrastable.io/start

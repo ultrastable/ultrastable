@@ -1,0 +1,13 @@
+{
+  "id": "Q-COVERAGE-TENANT-ULTRASTABLE-OPEN-QUESTIONS",
+  "title": "Q-COVERAGE-TENANT-ULTRASTABLE-OPEN-QUESTIONS: tenant ultrastable/open-questions failing",
+  "body": "**Owner:** operations\n**Trigger:** coverage pass: tenant ultrastable/open-questions is failing: https://open-questions.ultrastable.app/api/outcomes -> 404: no valid outcome feed (the tenant must serve its goals there)\n**Done check:** cmd:python3 -m foundation coverage --probe tenant ultrastable/open-questions\n**Status:** open\n\nCOVERAGE-1: Find why the live reading fails, repair the component or its loop, deploy, and verify the reading is healthy. The item closes only when the probe reads the component healthy live.\n\nsize: M",
+  "labels": [
+    "role:operations",
+    "agent-ready",
+    "coverage",
+    "ignition"
+  ],
+  "milestone": "Now",
+  "workstream": "Coverage"
+}
