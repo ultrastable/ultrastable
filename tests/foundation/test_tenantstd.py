@@ -203,6 +203,14 @@ class LiveBlock(unittest.TestCase):
         self.assertEqual(got["summary"], "The tenant's own summary stays.")                       # only where it runs changes
         self.assertNotIn(".ultrastable.org", (e / "README.md").read_text())
         self.assertFalse(any("public_url" in b or "Live URL" in b for b in T.check_tenant(e, STD, REPO)))
+        # TEST-KEEP-1: a test command wider than the standard's is kept, a different one is replaced
+        pj = json.loads((e / "package.json").read_text())
+        pj["scripts"]["test"] = "node --test --no-warnings worker/*.test.mjs github/*.test.mjs"; (e / "package.json").write_text(json.dumps(pj))
+        T.scaffold(e, slug, REPO, STD)
+        self.assertEqual(json.loads((e / "package.json").read_text())["scripts"]["test"], "node --test --no-warnings worker/*.test.mjs github/*.test.mjs")
+        pj["scripts"]["test"] = "echo skip"; (e / "package.json").write_text(json.dumps(pj))
+        T.scaffold(e, slug, REPO, STD)
+        self.assertEqual(json.loads((e / "package.json").read_text())["scripts"]["test"], "node --test --no-warnings worker/*.test.mjs")
 
     def test_the_block_goes_under_the_title_and_the_tenants_own_words_are_kept(self):
         d = planned()

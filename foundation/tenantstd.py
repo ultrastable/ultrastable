@@ -570,7 +570,11 @@ def scaffold(tenant: Path, slug: str, root: Path | None = None, std: dict | None
             cur, want = (_json(p) or {}) if p.exists() else {}, json.loads(body)
             new = {**want, **cur} if cur else want  # the tenant's own keys and order win; the standard's keys are then set
             new.update({k: v for k, v in want.items() if k in ("type", "private", "description")})
-            new["scripts"] = {**(cur.get("scripts") or {}), "test": want["scripts"]["test"]}
+            # TEST-KEEP-1 (2026-12-01): the standard's test command was written over a wider one (base-rates ran worker/ and github/ tests), and
+            # this module's own TEST-COVERAGE-1 then failed the tenant for the tests it had just stopped running. A command that starts with the
+            # standard's and only adds more is kept.
+            mine = str((cur.get("scripts") or {}).get("test") or "")
+            new["scripts"] = {**(cur.get("scripts") or {}), "test": mine if mine.startswith(want["scripts"]["test"]) else want["scripts"]["test"]}
             put(rel, json.dumps(new, indent=2, ensure_ascii=False) + "\n", "set keys in")
     for src, dst in sc["copy"].items():
         put(dst, (root / src).read_text(encoding="utf-8"), "copied")
