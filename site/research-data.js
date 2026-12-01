@@ -11,11 +11,14 @@ export default {
    "title": "Closing the loop: Ashby's ultrastable system and why today's AI systems disappoint",
    "sections": {
     "summary": [
+     "Many people believe that AI systems are smart enough already; what holds them back is model capability. This paper argues otherwise: what holds most AI systems back is an open loop: nothing checks the result against limits and changes the system when it fails. That is an engineering property, and it can be tested.",
      "Ultrastable takes its name from Ashby's ultrastable system. Most current AI systems answer and stop: nothing checks the result against limits and changes the system when it fails, so their loops stay open. We state Ashby's mechanism as a set of testable properties, check each against this system's code and records, and show where the code falls short.",
-     "What holds most AI systems back is an open loop: nothing checks the result against limits and changes the system when it fails. That is an engineering property, and it can be tested."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 5 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "An adaptive system keeps its essential variables within limits through two feedbacks: a first loop that reacts to the environment, and a second loop that changes the first loop's parameters (step-functions) only when an essential variable leaves its limits, and keeps changing them until a configuration holds the variables in bounds. [1]"
+     "An adaptive system keeps its essential variables within limits through two feedbacks: a first loop that reacts to the environment, and a second loop that changes the first loop's parameters (step-functions) only when an essential variable leaves its limits, and keeps changing them until a configuration holds the variables in bounds. [1]",
+     "This matters now because the usual answer, AI is held back by model capability, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "An essential variable without limits. In Ashby's account, adaptation is defined by keeping certain essential variables within limits. A variable with no limits can never trigger the second loop, so a system that declares one without limits is not ultrastable in that variable. [1]",
@@ -25,8 +28,8 @@ export default {
      "AI systems leave their loops open. Ultrastable's reading, not Ashby's words: a chat model or coding agent produces an answer and stops. Nothing checks the result against limits and changes the system when it fails, so the loop is open, and disappointment follows. Every loop Ultrastable runs is meant to carry its own closing check. [1]"
     ],
     "approach": [
-     "Ashby's machine has two feedback loops. Fast one: act, sense, correct. Slow one: when a variable that must stay bounded leaves its bounds, change the fast loop's own settings and keep changing them until things hold. The slow loop never needs to know why; it only needs to know that it has not yet succeeded. [1]",
-     "In the code [2]:"
+     "The approach follows Ashby's ultrastable system [1]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [2]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "An essential variable without limits: every essential variable is declared with its limits, per scope (platform, tenant) (ULTRASTABILITY-1, `doctrine/ultrastability.json`); the check fails when an essential variable has neither a lower nor an upper limit (ASHBY-1, `foundation/ultrastability.py`)",
@@ -36,11 +39,17 @@ export default {
      "AI systems leave their loops open: an output with no code consumer fails the build (CLOSED-LOOP-1, `foundation/closedloop.py`); every loop has a server-side owner; a client session never closes one (SERVER-OWNS-LOOPS-1, `foundation/loopowner.py`)"
     ],
     "practice": [
-     "Start with the variables whose failure would end the system: money, uptime, whether anyone can still change it. Write each one down with a lower and upper limit. A variable with no limit cannot trigger anything, so it protects nothing.",
-     "Then give the slow loop something it is allowed to change: a threshold, a retry count, a batch size. List those knobs and the range each may move in. Let it step one knob at a time, log the step with a prediction, and keep the change only if the variable came back."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "An essential variable without limits. Put in place: every essential variable is declared with its limits, per scope (platform, tenant). Check it with one number, share of declared essential variables that have limits (doctrine/ultrastability.json), and set a limit for it (>= 1.0 is the limit we use).",
+     "A second loop that never acts. Put in place: after patience_ticks readings out of limits, one step is taken and logged with a prediction. Check it with one number, second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl), and set a limit for it (>= 1 is the limit we use).",
+     "Nothing the second loop can change. Put in place: a ladder step of kind param changes a declared value the first loop reads, inside declared limits. Check it with one number, share of essential variables whose second loop can change a parameter of the first loop, and set a limit for it (>= 0.5 is the limit we use).",
+     "A search that stops before anything holds. Put in place: after the ladder, untried parameter values are drawn until one holds or the declared range is spent; only then a redesign item. Check it with one number, share of second-order steps that brought the variable back inside its limits and were kept, and set a limit for it (>= 0.25 is the limit we use).",
+     "AI systems leave their loops open. Put in place: an output with no code consumer fails the build. Check it with one number, share of registered loops that declare a closing probe and a server-side owner, and set a limit for it (>= 1.0 is the limit we use)."
     ],
     "practice_note": [
-     "4 of 5 findings hold. Short of target: a search that stops before anything holds (share of second-order steps that brought the variable back inside its limits and were kept reads 0.012, n = 169, from ops/ultrastability.jsonl verdicts)."
+     "In our own system, 4 of 5 of these checks pass today. Share of declared essential variables that have limits (doctrine/ultrastability.json) reads 1.0 (n = 19; source: doctrine/ultrastability.json). Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl) reads 176 (n = 39595; source: ops/ultrastability.jsonl). Share of essential variables whose second loop can change a parameter of the first loop reads 0.737 (n = 19; source: doctrine/ultrastability.json). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Reading. Chapters 7 and 8 were not machine-read for this paper: the archive.org text the research loop could reach ends in chapter 2. Ashby's mechanism is stated here in our own words from the book's contents and preface; the only verbatim quotation is from the preface (page v).",
@@ -52,15 +61,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "Why the loop never closes",
-     "approach": "What Ashby's second loop does",
-     "practice": "Try it on your own system"
-    }
+    ]
    },
    "references": [
     {
@@ -89,7 +90,7 @@ export default {
     "data": "Theory, with worked machines (the homeostat). Chapter 7 is Step-functions, chapter 8 The Ultrastable System.",
     "summary": "An adaptive system keeps its essential variables within limits through two feedbacks: a first loop that reacts to the environment, and a second loop that changes the first loop's parameters (step-functions) only when an essential variable leaves its limits, and keeps changing them until a configuration holds the variables in bounds."
    },
-   "abstract": "W. Ross Ashby (John Wiley & Sons, New York): An adaptive system keeps its essential variables within limits through two feedbacks: a first loop that reacts to the environment, and a second loop that changes the first loop's parameters (step-functions) only when an essential variable leaves its limits, and keeps changing them until a configuration holds the variables in bounds. Ultrastable takes its name from Ashby's ultrastable system. Most current AI systems answer and stop: nothing checks the result against limits and changes the system when it fails, so their loops stay open. We state Ashby's mechanism as a set of testable properties, check each against this system's code and records, and show where the code falls short. 4 of 5 findings hold today.",
+   "abstract": "W. Ross Ashby (John Wiley & Sons, New York): An adaptive system keeps its essential variables within limits through two feedbacks: a first loop that reacts to the environment, and a second loop that changes the first loop's parameters (step-functions) only when an essential variable leaves its limits, and keeps changing them until a configuration holds the variables in bounds. Ultrastable takes its name from Ashby's ultrastable system. Most current AI systems answer and stop: nothing checks the result against limits and changes the system when it fails, so their loops stay open. We state Ashby's mechanism as a set of testable properties, check each against this system's code and records, and show where the code falls short. 4 of 5 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -247,7 +248,7 @@ export default {
      "metric_label": "share of registered loops that declare a closing probe and a server-side owner",
      "measured": 1.0,
      "status": "met",
-     "n": 121,
+     "n": 122,
      "source": "instances/ultrastable/loop-registry.json (declared)",
      "item": null
     }
@@ -317,11 +318,14 @@ export default {
    "title": "Review without a queue: what Chen and Stratton (2026) mean for an autonomous system",
    "sections": {
     "summary": [
+     "Many people believe that AI writes more code, so a team must review more code, and review becomes the bottleneck. This paper argues otherwise: review is a bottleneck only when a person is the gate. Replace the queue with checks that can fail, live verification and automatic revert, and measure quality instead of waiting.",
      "We map each of their findings to the mechanisms Ultrastable uses instead of a human review queue, and test each mapping against this system's own records.",
-     "Review is a bottleneck only when a person is the gate. Replace the queue with checks that can fail, live verification and automatic revert, and measure quality instead of waiting."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 7 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "AI coding tools raise code output substantially but final software output only a little, with no detectable employment effect. Code review becomes the bottleneck: code waits longer for a reviewer, spends longer in review and draws more requested changes. [1]"
+     "AI coding tools raise code output substantially but final software output only a little, with no detectable employment effect. Code review becomes the bottleneck: code waits longer for a reviewer, spends longer in review and draws more requested changes. [1]",
+     "This matters now because the usual answer, more AI code means a bigger human review queue, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "More code is not more shipped work. After AI agent adoption, pull requests opened rise 35.7% while resolved issues (work deployed to production) rise only 13.7%; increases above 30.7% are ruled out. [1]",
@@ -333,8 +337,8 @@ export default {
      "One approver is a single point of failure. Reviewers mostly review code they already know (82.8% versus 17.2% at random); an interviewee describes one senior engineer as the only approver, reviewing once a week. [1]"
     ],
     "approach": [
-     "The study's worry is plain: when agents write more code, people reading pull requests become the limit. Our answer is to move review into the pipeline. A green pull request merges itself, every deploy is read back against production, and a failed read-back rolls the change back. [2]",
-     "In the code [3]:"
+     "The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "More code is not more shipped work: the system's own score counts verified live deploys, never commits or lines (CRITICALITY-1, `foundation/criticality.py`); the public progress page lists merged and shipped work only; record-keeping merges are excluded (PROGRESS-1, `site/progress.js`)",
@@ -346,11 +350,19 @@ export default {
      "One approver is a single point of failure: every single point of failure, approvals included, is registered and remediated (GUIDING-DIRECTIVE section 12, `doctrine/registers.json`); every merge and deploy path has a second route needing no person's credential (NO-SINGLE-ROUTE, `foundation/failover.py`)"
     ],
     "practice": [
-     "Count what you ship by what is verified live, not by commits or lines. Then look at where a change waits: if the longest wait is a person, replace that wait with a check that can fail loudly.",
-     "Give the merge lane a rule against stubs and elided code, because the cost the study measures comes from changes that look finished and are not. Register every approval step as a single point of failure and remove it or back it up."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "More code is not more shipped work. Put in place: the system's own score counts verified live deploys, never commits or lines. Check it with one number, verified live deploys per merged pull request in the same window, and set a limit for it (>= 0.5 is the limit we use).",
+     "Review becomes the bottleneck. Put in place: a server-side lane merges a green pull request without waiting for a person. Check it with one number, median hours from a pull request opening to its merge, and set a limit for it (<= 1.0 is the limit we use).",
+     "System-made changes wait longer than session-made ones. Put in place: the lane takes every open pull request until none is left. Check it with one number, median hours to merge for pull requests the system's own workflows or App opened, and set a limit for it (<= 2.0 is the limit we use).",
+     "Lower code quality raises review effort and risk. Put in place: a model change that elides or stubs code is refused before it becomes a pull request. Check it with one number, commits on main whose subject starts with Revert, per merged pull request in the window, and set a limit for it (<= 0.05 is the limit we use).",
+     "Unverified deploys reach production. Put in place: every deploy runs a verify line against production and rolls back on failure. Check it with one number, share of uploaded deploys proven live against their commit, and set a limit for it (>= 0.95 is the limit we use).",
+     "AI review tools leave humans in the loop. Put in place: no step waits on a person reading, reviewing or approving. Check it with one number, share of merged pull requests opened by the system itself, and set a limit for it (>= 0.5 is the limit we use).",
+     "One approver is a single point of failure. Put in place: every single point of failure, approvals included, is registered and remediated. Check it with one number, verified deploys the system originated and executed itself (latest criticality tick), and set a limit for it (>= 1 is the limit we use)."
     ],
     "practice_note": [
-     "5 of 7 findings hold. Short of target: AI review tools leave humans in the loop (share of merged pull requests opened by the system itself reads 0.111, n = 388, from GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-01T12:10:16Z); one approver is a single point of failure (verified deploys the system originated and executed itself (latest criticality tick) reads 0, n = 134, from ops/criticality.jsonl at 2026-11-30T19:07:04Z)."
+     "In our own system, 5 of 7 of these checks pass today. Verified live deploys per merged pull request in the same window reads 2.948 (n = 388; source: ops/deploys.jsonl and the pull request snapshot). Median hours from a pull request opening to its merge reads 0.18 (n = 388; source: GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-01T12:10:16Z). Median hours to merge for pull requests the system's own workflows or App opened reads 0.12 (n = 43; source: GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-01T12:10:16Z). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Scale. One organization: 500 closed pull requests (388 merged) over 10.64 days, against a study of 655 firms over more than five years. Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were.",
@@ -363,15 +375,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "Where review became the bottleneck",
-     "approach": "What replaces the review queue",
-     "practice": "Moving review into the checks"
-    }
+    ]
    },
    "references": [
     {
@@ -406,7 +410,7 @@ export default {
     "data": "445M work events (GitHub, Jira, Google Calendar) for 720,542 workers at 655 firms, January 2021 to August 2026, from an engineering analytics platform; staggered difference-in-differences on AI tool adoption timing",
     "summary": "AI coding tools raise code output substantially but final software output only a little, with no detectable employment effect. Code review becomes the bottleneck: code waits longer for a reviewer, spends longer in review and draws more requested changes."
    },
-   "abstract": "Fiona Chen, James Stratton (Harvard University): AI coding tools raise code output substantially but final software output only a little, with no detectable employment effect. Code review becomes the bottleneck: code waits longer for a reviewer, spends longer in review and draws more requested changes. We map each of their findings to the mechanisms Ultrastable uses instead of a human review queue, and test each mapping against this system's own records. 5 of 7 findings hold today.",
+   "abstract": "Fiona Chen, James Stratton (Harvard University): AI coding tools raise code output substantially but final software output only a little, with no detectable employment effect. Code review becomes the bottleneck: code waits longer for a reviewer, spends longer in review and draws more requested changes. We map each of their findings to the mechanisms Ultrastable uses instead of a human review queue, and test each mapping against this system's own records. 5 of 7 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -712,11 +716,14 @@ export default {
    "title": "Closing its own loops: what an AI system that runs itself shows about the human in every step",
    "sections": {
     "summary": [
+     "Many people believe that AI agents can draft code, but a person still has to merge it, deploy it and check that it works. This paper argues otherwise: merging, deploying and checking are loops, and loops can be closed by code: checks that can fail, a lane that merges what passes, a probe that proves the deploy live, and a revert when it is not.",
      "We state the common belief as properties that can fail, and test each against the records of a system that merges, deploys and checks its own work. Where it still depends on outside sessions, the paper says so with the number.",
-     "Merging, deploying and checking are loops, and loops can be closed by code: checks that can fail, a lane that merges what passes, a probe that proves the deploy live, and a revert when it is not."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 6 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "A common belief holds that AI agents can draft code but a person must still merge it, deploy it and check that it works. Ultrastable is built to close those loops itself: a server-side lane merges green changes, every deploy is proven live against its commit, and every loop names its closing probe. [2]"
+     "A common belief holds that AI agents can draft code but a person must still merge it, deploy it and check that it works. Ultrastable is built to close those loops itself: a server-side lane merges green changes, every deploy is proven live against its commit, and every loop names its closing probe. [2]",
+     "This matters now because the usual answer, a person must merge, deploy and check AI work, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "Every loop says how it closes. Belief: an automated process needs a person to notice when it is done. Test: every registered loop declares a closing probe and a server-side owner. [2]",
@@ -727,8 +734,8 @@ export default {
      "The system ships its own deploys. Belief: shipping to production needs a person. Test: verified deploys the system originated and executed itself. [2]"
     ],
     "approach": [
-     "A loop is closed when the system itself notices the outcome and acts on it. We count the places a person still appears in the path, and treat each as an open loop with its own work item and probe. [1]",
-     "In the code [2]:"
+     "The approach follows Ashby's ultrastable system [1]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [2]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "Every loop says how it closes: a loop with no server-side owner fails the build (SERVER-OWNS-LOOPS-1, `foundation/loopowner.py`); each loop row carries its trigger, closing probe and owner (CLOCKWORK-1, `instances/ultrastable/loop-registry.json`)",
@@ -739,11 +746,18 @@ export default {
      "The system ships its own deploys: the tick wakes the executor, whose merged change deploys from the merge commit (SELF-REFERENCE-1, `seed/worker/src/executor.js`)"
     ],
     "practice": [
-     "Walk one change from idea to production and mark every point where it waits for a person. Replace each wait with an automatic owner, a trigger and a probe, in that order.",
-     "Count human touches in the denominator of your own score. A number that ignores them makes the dependence invisible."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "Every loop says how it closes. Put in place: a loop with no server-side owner fails the build. Check it with one number, share of registered loops that declare a closing probe and a server-side owner, and set a limit for it (>= 1.0 is the limit we use).",
+     "Merging needs no person. Put in place: the server-side sweeper merges a green pull request. Check it with one number, median hours from a pull request opening to its merge, and set a limit for it (<= 1.0 is the limit we use).",
+     "Deploys are checked by the system. Put in place: every deploy is read back and compared with its commit before it counts. Check it with one number, share of uploaded deploys proven live against their commit, and set a limit for it (>= 0.95 is the limit we use).",
+     "No person in the path. Put in place: human touches are counted in the denominator of the system's own score. Check it with one number, human touches counted by the latest criticality tick, and set a limit for it (<= 0 is the limit we use).",
+     "The system starts its own work. Put in place: the executor takes items from the queue in driver order and opens its own pull requests. Check it with one number, share of merged pull requests opened by the system itself, and set a limit for it (>= 0.5 is the limit we use).",
+     "The system ships its own deploys. Put in place: the tick wakes the executor, whose merged change deploys from the merge commit. Check it with one number, verified deploys the system originated and executed itself (latest criticality tick), and set a limit for it (>= 1 is the limit we use)."
     ],
     "practice_note": [
-     "3 of 6 findings hold. Short of target: no person in the path (human touches counted by the latest criticality tick reads 110, n = 134, from ops/criticality.jsonl at 2026-11-30T19:07:04Z); the system starts its own work (share of merged pull requests opened by the system itself reads 0.111, n = 388, from GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-01T12:10:16Z); the system ships its own deploys (verified deploys the system originated and executed itself (latest criticality tick) reads 0, n = 134, from ops/criticality.jsonl at 2026-11-30T19:07:04Z)."
+     "In our own system, 3 of 6 of these checks pass today. Share of registered loops that declare a closing probe and a server-side owner reads 1.0 (n = 122; source: instances/ultrastable/loop-registry.json (declared)). Median hours from a pull request opening to its merge reads 0.18 (n = 388; source: GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-01T12:10:16Z). Share of uploaded deploys proven live against their commit reads 0.999 (n = 1145; source: ops/deploys.jsonl (same window)). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Scale. One organization: 500 closed pull requests (388 merged) over 10.64 days. Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were.",
@@ -756,15 +770,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "The person in every step",
-     "approach": "What a closed loop requires",
-     "practice": "Closing a loop"
-    }
+    ]
    },
    "references": [
     {
@@ -793,7 +799,7 @@ export default {
     "data": "This system's own ledgers: closed pull requests read from GitHub, the deploy record, the criticality ticks, the ultrastability ledger and the loop registry",
     "summary": "A common belief holds that AI agents can draft code but a person must still merge it, deploy it and check that it works. Ultrastable is built to close those loops itself: a server-side lane merges green changes, every deploy is proven live against its commit, and every loop names its closing probe."
    },
-   "abstract": "Ultrastable R&D (Ultrastable): A common belief holds that AI agents can draft code but a person must still merge it, deploy it and check that it works. Ultrastable is built to close those loops itself: a server-side lane merges green changes, every deploy is proven live against its commit, and every loop names its closing probe. We state the common belief as properties that can fail, and test each against the records of a system that merges, deploys and checks its own work. Where it still depends on outside sessions, the paper says so with the number. 3 of 6 findings hold today.",
+   "abstract": "Ultrastable R&D (Ultrastable): A common belief holds that AI agents can draft code but a person must still merge it, deploy it and check that it works. Ultrastable is built to close those loops itself: a server-side lane merges green changes, every deploy is proven live against its commit, and every loop names its closing probe. We state the common belief as properties that can fail, and test each against the records of a system that merges, deploys and checks its own work. Where it still depends on outside sessions, the paper says so with the number. 3 of 6 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -832,7 +838,7 @@ export default {
      "metric_label": "share of registered loops that declare a closing probe and a server-side owner",
      "measured": 1.0,
      "status": "met",
-     "n": 121,
+     "n": 122,
      "source": "instances/ultrastable/loop-registry.json (declared)",
      "item": null
     },
@@ -1033,11 +1039,14 @@ export default {
    "title": "Safety by limits, not by approval: testing an AI system that has no approval queue",
    "sections": {
     "summary": [
+     "Many people believe that the way to keep AI safe is to have a person approve every step. This paper argues otherwise: approval of every step does not scale and is not the same as safety. Limits on what matters, checks that can fail, live verification and automatic revert can be measured, and a person stays the gate only for acts that cannot be undone.",
      "We test the alternative to approval on every step: declared limits on what matters, checks that can fail, live verification, automatic revert and one narrow stop for acts that are both irreversible and identity-bound. Each property is measured; the ones that fall short are open work.",
-     "Approval of every step does not scale and is not the same as safety. Limits on what matters, checks that can fail, live verification and automatic revert can be measured, and a person stays the gate only for acts that cannot be undone."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 6 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "A common belief holds that the way to keep an AI system safe is to have a person approve each step. Ultrastable has no approval queue. It bounds its essential variables, verifies every deploy live, reverts what fails, and pauses only for acts that are both irreversible and bound to the owner's identity. [2]"
+     "A common belief holds that the way to keep an AI system safe is to have a person approve each step. Ultrastable has no approval queue. It bounds its essential variables, verifies every deploy live, reverts what fails, and pauses only for acts that are both irreversible and bound to the owner's identity. [2]",
+     "This matters now because the usual answer, AI is safe only if a person approves every step, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "Everything that matters has limits. Belief: without a person watching, nothing stops a system drifting. Test: share of declared essential variables that have limits. [2]",
@@ -1048,8 +1057,8 @@ export default {
      "One halt stops everything. Belief: an autonomous system cannot be stopped. Test: every registered loop has a server-side owner and closing probe, so one switch reaches each of them. [2]"
     ],
     "approach": [
-     "The usual safety answer is a person who approves. Here the answer is a limit: declared variables, hard stops, and automatic reversion. One committed file or worker variable halts every schedule, webhook and workflow. [1]",
-     "In the code [2]:"
+     "The approach follows Ashby's ultrastable system [1]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [2]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "Everything that matters has limits: an essential variable with no limits fails the check (ASHBY-1, `foundation/ultrastability.py`)",
@@ -1060,11 +1069,18 @@ export default {
      "One halt stops everything: one worker variable or committed file stops every cron, webhook and workflow job (HALT-1, `seed/worker/src/budget.js`)"
     ],
     "practice": [
-     "Make a list of what an approver is currently protecting you from. For each item, decide whether a limit, a check or a rollback could do the job, and build that. Keep the halt switch where one change stops everything.",
-     "Measure the result: how many changes get reverted, how much work is thrown away, and whether what ships is proven live."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "Everything that matters has limits. Put in place: an essential variable with no limits fails the check. Check it with one number, share of declared essential variables that have limits (doctrine/ultrastability.json), and set a limit for it (>= 1.0 is the limit we use).",
+     "Unreviewed changes are not reverted more. Put in place: only a change whose checks pass merges. Check it with one number, commits on main whose subject starts with Revert, per merged pull request in the window, and set a limit for it (<= 0.05 is the limit we use).",
+     "What ships is proven live. Put in place: a deploy counts only after the live read-back matches its commit. Check it with one number, share of uploaded deploys proven live against their commit, and set a limit for it (>= 0.95 is the limit we use).",
+     "The system corrects itself when a limit is crossed. Put in place: the second loop keeps changing a parameter until the variable holds, and reverts a step that did not help. Check it with one number, share of second-order steps that brought the variable back inside its limits and were kept, and set a limit for it (>= 0.25 is the limit we use).",
+     "Little work is thrown away. Put in place: a failing detector files its own item with root-cause suspects, so failed work becomes a fix. Check it with one number, share of closed pull requests closed without merging, and set a limit for it (<= 0.2 is the limit we use).",
+     "One halt stops everything. Put in place: one worker variable or committed file stops every cron, webhook and workflow job. Check it with one number, share of registered loops that declare a closing probe and a server-side owner, and set a limit for it (>= 1.0 is the limit we use)."
     ],
     "practice_note": [
-     "4 of 6 findings hold. Short of target: the system corrects itself when a limit is crossed (share of second-order steps that brought the variable back inside its limits and were kept reads 0.012, n = 169, from ops/ultrastability.jsonl verdicts); little work is thrown away (share of closed pull requests closed without merging reads 0.224, n = 500, from GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-01T12:10:16Z)."
+     "In our own system, 4 of 6 of these checks pass today. Share of declared essential variables that have limits (doctrine/ultrastability.json) reads 1.0 (n = 19; source: doctrine/ultrastability.json). Commits on main whose subject starts with Revert, per merged pull request in the window reads 0.0 (n = 388; source: git log of main, subjects starting with Revert). Share of uploaded deploys proven live against their commit reads 0.999 (n = 1145; source: ops/deploys.jsonl (same window)). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Scale. One organization: 500 closed pull requests (388 merged) over 10.64 days. Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were.",
@@ -1077,15 +1093,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "Safety without an approval queue",
-     "approach": "Limits instead of approvals",
-     "practice": "Replacing approval with limits"
-    }
+    ]
    },
    "references": [
     {
@@ -1114,7 +1122,7 @@ export default {
     "data": "This system's own ledgers: closed pull requests read from GitHub, the deploy record, the criticality ticks, the ultrastability ledger and the loop registry",
     "summary": "A common belief holds that the way to keep an AI system safe is to have a person approve each step. Ultrastable has no approval queue. It bounds its essential variables, verifies every deploy live, reverts what fails, and pauses only for acts that are both irreversible and bound to the owner's identity."
    },
-   "abstract": "Ultrastable R&D (Ultrastable): A common belief holds that the way to keep an AI system safe is to have a person approve each step. Ultrastable has no approval queue. It bounds its essential variables, verifies every deploy live, reverts what fails, and pauses only for acts that are both irreversible and bound to the owner's identity. We test the alternative to approval on every step: declared limits on what matters, checks that can fail, live verification, automatic revert and one narrow stop for acts that are both irreversible and identity-bound. Each property is measured; the ones that fall short are open work. 4 of 6 findings hold today.",
+   "abstract": "Ultrastable R&D (Ultrastable): A common belief holds that the way to keep an AI system safe is to have a person approve each step. Ultrastable has no approval queue. It bounds its essential variables, verifies every deploy live, reverts what fails, and pauses only for acts that are both irreversible and bound to the owner's identity. We test the alternative to approval on every step: declared limits on what matters, checks that can fail, live verification, automatic revert and one narrow stop for acts that are both irreversible and identity-bound. Each property is measured; the ones that fall short are open work. 4 of 6 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -1283,7 +1291,7 @@ export default {
      "metric_label": "share of registered loops that declare a closing probe and a server-side owner",
      "measured": 1.0,
      "status": "met",
-     "n": 121,
+     "n": 122,
      "source": "instances/ultrastable/loop-registry.json (declared)",
      "item": null
     }
@@ -1364,27 +1372,33 @@ export default {
    "title": "A graph that grows itself: what a knowledge graph is worth when nobody is there to query it",
    "sections": {
     "summary": [
+     "Many people believe that a knowledge graph is a search index: it only pays off when a person asks it something. This paper argues otherwise: a graph that is rebuilt from every record and mined for missing links produces its own work, and whether that work was worth doing can be counted.",
      "Most graph work assumes a person asks a question and the graph helps answer it. We test the other use: a system that builds the graph from everything it writes down, looks for pairs that read alike but are not linked, files each one as work, and counts how many turn out to be real.",
-     "A graph that is rebuilt from every record and mined for missing links produces its own work, and whether that work was worth doing can be counted."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 1 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "The common view is that a knowledge graph is a search aid: you build it, then someone queries it. Microsoft's GraphRAG work (Edge and others, 2024) showed graphs help most on questions about a whole corpus, by grouping entities into communities and summarising each one. LightRAG and HippoRAG pushed the same idea toward cheaper, incremental updates. Link prediction and Swanson's old literature-based discovery go further: the useful output is the missing edge. Ashby's ultrastable system needs exactly that kind of signal, a measure that tells the second loop when the first one is stuck. So we built the graph into every system Ultrastable runs. Each tick reads only rows past a cursor, pulls out ids, rule tags and file paths without a model, then has a small model name the entities and relations in those new rows, embeds them, and summarizes each community whose members changed. The spend throttle slows this down; it never switches it off. A pair that reads alike, has no edge and shares no neighbour becomes a lead. Two leads a day at most become work items. A lead counts as kept only when a later change links the pair for real. [2]"
+     "The common view is that a knowledge graph is a search aid: you build it, then someone queries it. Microsoft's GraphRAG work (Edge and others, 2024) showed graphs help most on questions about a whole corpus, by grouping entities into communities and summarising each one. LightRAG and HippoRAG pushed the same idea toward cheaper, incremental updates. Link prediction and Swanson's old literature-based discovery go further: the useful output is the missing edge. Ashby's ultrastable system needs exactly that kind of signal, a measure that tells the second loop when the first one is stuck. So we built the graph into every system Ultrastable runs. Each tick reads only rows past a cursor, pulls out ids, rule tags and file paths without a model, then has a small model name the entities and relations in those new rows, embeds them, and summarizes each community whose members changed. The spend throttle slows this down; it never switches it off. A pair that reads alike, has no edge and shares no neighbour becomes a lead. Two leads a day at most become work items. A lead counts as kept only when a later change links the pair for real. [2]",
+     "This matters now because the usual answer, a graph only helps when someone queries it, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "The graph keeps itself current. Every system Ultrastable runs keeps a knowledge graph of its own data, built and refreshed by its own tick, with no setup. [2]"
     ],
     "approach": [
-     "A knowledge graph is only worth having if it stays current without anyone tending it. Ours is rebuilt each day from the work items, studies and rules, and a probe fails when the graph is older than the data. [1]",
-     "In the code [2]:"
+     "The approach follows Ashby's ultrastable system [1]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [2]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "The graph keeps itself current: the daily build reads every work item, study and rule, and a probe fails when the graph is over 36 hours old (KGRAPH-1, `foundation/datagraph.py`); each tick Worker reads only rows past its cursor and files KG-LAG when it falls behind (KGRAPH-1, `seed/worker/src/graphai.js`)"
     ],
     "practice": [
-     "Build the graph from the files you already have, not a separate database someone must update. Add a freshness probe and let it fail the build when the graph lags."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "The graph keeps itself current. Put in place: the daily build reads every work item, study and rule, and a probe fails when the graph is over 36 hours old. Check it with one number, share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending, and set a limit for it (>= 1 is the limit we use)."
     ],
     "practice_note": [
-     "Every finding above holds on the system's own records right now."
+     "In our own system, 1 of 1 of these checks pass today. Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending reads 1.0 (n = 7; source: doctrine/knowledge-graph.json (declared)). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Extraction. Every tick Worker now asks a small Workers AI model to name the entities and relations in its new rows, a few records per call, and embeds them in one batched call. The repository half that builds the core graph in CI still extracts ids, tags, paths and terms only.",
@@ -1398,15 +1412,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "Knowledge nobody queries",
-     "approach": "A graph that rebuilds daily",
-     "practice": "Keeping a graph honest"
-    }
+    ]
    },
    "references": [
     {
@@ -1435,7 +1441,7 @@ export default {
     "data": "The core knowledge graph this system rebuilds every day from its own work items, studies and rules (ops/kgraph), and the leads it files and settles (ops/kgraph/leads.jsonl)",
     "summary": "The common view is that a knowledge graph is a search aid: you build it, then someone queries it. Microsoft's GraphRAG work (Edge and others, 2024) showed graphs help most on questions about a whole corpus, by grouping entities into communities and summarising each one. LightRAG and HippoRAG pushed the same idea toward cheaper, incremental updates. Link prediction and Swanson's old literature-based discovery go further: the useful output is the missing edge. Ashby's ultrastable system needs exactly that kind of signal, a measure that tells the second loop when the first one is stuck. So we built the graph into every system Ultrastable runs. Each tick reads only rows past a cursor, pulls out ids, rule tags and file paths without a model, then has a small model name the entities and relations in those new rows, embeds them, and summarizes each community whose members changed. The spend throttle slows this down; it never switches it off. A pair that reads alike, has no edge and shares no neighbour becomes a lead. Two leads a day at most become work items. A lead counts as kept only when a later change links the pair for real."
    },
-   "abstract": "Ultrastable R&D (Ultrastable): The common view is that a knowledge graph is a search aid: you build it, then someone queries it. Microsoft's GraphRAG work (Edge and others, 2024) showed graphs help most on questions about a whole corpus, by grouping entities into communities and summarising each one. LightRAG and HippoRAG pushed the same idea toward cheaper, incremental updates. Link prediction and Swanson's old literature-based discovery go further: the useful output is the missing edge. Ashby's ultrastable system needs exactly that kind of signal, a measure that tells the second loop when the first one is stuck. So we built the graph into every system Ultrastable runs. Each tick reads only rows past a cursor, pulls out ids, rule tags and file paths without a model, then has a small model name the entities and relations in those new rows, embeds them, and summarizes each community whose members changed. The spend throttle slows this down; it never switches it off. A pair that reads alike, has no edge and shares no neighbour becomes a lead. Two leads a day at most become work items. A lead counts as kept only when a later change links the pair for real. Most graph work assumes a person asks a question and the graph helps answer it. We test the other use: a system that builds the graph from everything it writes down, looks for pairs that read alike but are not linked, files each one as work, and counts how many turn out to be real. 1 of 1 findings hold today.",
+   "abstract": "Ultrastable R&D (Ultrastable): The common view is that a knowledge graph is a search aid: you build it, then someone queries it. Microsoft's GraphRAG work (Edge and others, 2024) showed graphs help most on questions about a whole corpus, by grouping entities into communities and summarising each one. LightRAG and HippoRAG pushed the same idea toward cheaper, incremental updates. Link prediction and Swanson's old literature-based discovery go further: the useful output is the missing edge. Ashby's ultrastable system needs exactly that kind of signal, a measure that tells the second loop when the first one is stuck. So we built the graph into every system Ultrastable runs. Each tick reads only rows past a cursor, pulls out ids, rule tags and file paths without a model, then has a small model name the entities and relations in those new rows, embeds them, and summarizes each community whose members changed. The spend throttle slows this down; it never switches it off. A pair that reads alike, has no edge and shares no neighbour becomes a lead. Two leads a day at most become work items. A lead counts as kept only when a later change links the pair for real. Most graph work assumes a person asks a question and the graph helps answer it. We test the other use: a system that builds the graph from everything it writes down, looks for pairs that read alike but are not linked, files each one as work, and counts how many turn out to be real. 1 of 1 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -1511,11 +1517,14 @@ export default {
    "title": "Who is the second loop? Measuring how often a person has to step in to keep an AI system ultrastable",
    "sections": {
     "summary": [
+     "Many people believe that an AI system that runs itself only needs good monitoring; when something breaks, a probe catches it and a fix follows. This paper argues otherwise: monitoring fixes instances. Staying viable for a year also needs a loop that changes the rules, thresholds and work specs when the same trouble keeps coming back, and that loop has to be judged on whether its changes work.",
      "Ashby's ultrastable system has two loops. The fast one fixes ordinary trouble. The slow one changes the system itself when the fast one can't. We asked who plays the slow loop here, and counted.",
-     "Monitoring fixes instances. Staying viable for a year also needs a loop that changes the rules, thresholds and work specs when the same trouble keeps coming back, and that loop has to be judged on whether its changes work."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 5 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "For two weeks the owner kept typing the same kind of message: the changelog is quiet, pull requests are stale, papers never got posted. Each one was a person doing the slow loop's job. This paper turns that into numbers: how often a person stepped in, whether the system's own slow-loop changes ever worked, whether its work items could be misread, and whether its own papers are true in its code. [2]"
+     "For two weeks the owner kept typing the same kind of message: the changelog is quiet, pull requests are stale, papers never got posted. Each one was a person doing the slow loop's job. This paper turns that into numbers: how often a person stepped in, whether the system's own slow-loop changes ever worked, whether its work items could be misread, and whether its own papers are true in its code. [2]",
+     "This matters now because the usual answer, monitoring plus fixes is enough to run unattended, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "A person acting as the slow loop. Every owner message that redirects the system is a slow-loop action done by hand. We count distinct owner-driven sessions that changed the repository in a week; the target is none. [2]",
@@ -1525,8 +1534,8 @@ export default {
      "Limits on everything that matters. Every essential variable, including the four added here, has limits, so the slow loop can fire on each. [2]"
     ],
     "approach": [
-     "Ashby's slow loop changes the rules when the fast loop cannot cope. In this project a person played that part, by sending messages that redirected the system. We turned that dependence into variables: owner interventions, the keep rate of the loop's own steps, the quality of work specs, and the share of paper findings that hold. [1]",
-     "In the code [2]:"
+     "The approach follows Ashby's ultrastable system [1]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [2]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "A person acting as the slow loop: owner_interventions reads the provenance ledger every tick as an essential variable with a ladder (SECOND-LOOP-2, `foundation/ultrastability.py`)",
@@ -1536,11 +1545,17 @@ export default {
      "Limits on everything that matters: the check fails a variable with no limits (ASHBY-1, `foundation/ultrastability.py`)"
     ],
     "practice": [
-     "Log every time a person redirects your system, and treat each as a slow-loop action you have not yet automated. Count them weekly and give the count a limit.",
-     "Give the slow loop a way to learn from its own record: if almost every step it takes is reverted, change how it searches rather than how often."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "A person acting as the slow loop. Put in place: owner_interventions reads the provenance ledger every tick as an essential variable with a ladder. Check it with one number, owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl), and set a limit for it (<= 0 is the limit we use).",
+     "A slow loop that never learns. Put in place: keep_rate reads the loop's own verdicts; the ladder edits settle_ticks and patience_ticks in doctrine/ultrastability.json. Check it with one number, share of second-order steps that brought the variable back inside its limits and were kept, and set a limit for it (>= 0.25 is the limit we use).",
+     "Work an agent can misread. Put in place: fails any new open item missing one of the four parts; a shrink-only baseline holds the old ones. Check it with one number, share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py), and set a limit for it (>= 0.9 is the limit we use).",
+     "Papers the code does not live up to. Put in place: research_findings_met_share measures every finding of every paper. Check it with one number, share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1), and set a limit for it (>= 1.0 is the limit we use).",
+     "Limits on everything that matters. Put in place: the check fails a variable with no limits. Check it with one number, share of declared essential variables that have limits (doctrine/ultrastability.json), and set a limit for it (>= 1.0 is the limit we use)."
     ],
     "practice_note": [
-     "1 of 5 findings hold. Short of target: a person acting as the slow loop (owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl) reads 69, n = None, from ops/provenance.jsonl, last 7 days); a slow loop that never learns (share of second-order steps that brought the variable back inside its limits and were kept reads 0.012, n = 169, from ops/ultrastability.jsonl verdicts); work an agent can misread (share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.241, n = None, from foundation/specgate.py over docs/issues)."
+     "In our own system, 1 of 5 of these checks pass today. Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl) reads 69 (n = None; source: ops/provenance.jsonl, last 7 days). Share of second-order steps that brought the variable back inside its limits and were kept reads 0.012 (n = 169; source: ops/ultrastability.jsonl verdicts). Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.241 (n = None; source: foundation/specgate.py over docs/issues). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Source. Own R&D question set, regenerated from this system's records, version 2026-11-25."
@@ -1549,15 +1564,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "Who plays the slow loop",
-     "approach": "What we counted",
-     "practice": "Taking a person out of the slow loop"
-    }
+    ]
    },
    "references": [
     {
@@ -1586,7 +1593,7 @@ export default {
     "data": "The ultrastability ledger, the provenance ledger, the open work items and every other paper's findings",
     "summary": "For two weeks the owner kept typing the same kind of message: the changelog is quiet, pull requests are stale, papers never got posted. Each one was a person doing the slow loop's job. This paper turns that into numbers: how often a person stepped in, whether the system's own slow-loop changes ever worked, whether its work items could be misread, and whether its own papers are true in its code."
    },
-   "abstract": "Ultrastable R&D (Ultrastable): For two weeks the owner kept typing the same kind of message: the changelog is quiet, pull requests are stale, papers never got posted. Each one was a person doing the slow loop's job. This paper turns that into numbers: how often a person stepped in, whether the system's own slow-loop changes ever worked, whether its work items could be misread, and whether its own papers are true in its code. Ashby's ultrastable system has two loops. The fast one fixes ordinary trouble. The slow one changes the system itself when the fast one can't. We asked who plays the slow loop here, and counted. 1 of 5 findings hold today.",
+   "abstract": "Ultrastable R&D (Ultrastable): For two weeks the owner kept typing the same kind of message: the changelog is quiet, pull requests are stale, papers never got posted. Each one was a person doing the slow loop's job. This paper turns that into numbers: how often a person stepped in, whether the system's own slow-loop changes ever worked, whether its work items could be misread, and whether its own papers are true in its code. Ashby's ultrastable system has two loops. The fast one fixes ordinary trouble. The slow one changes the system itself when the fast one can't. We asked who plays the slow loop here, and counted. 1 of 5 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -1771,11 +1778,14 @@ export default {
    "title": "Effective is not enough: P\u00e9rez L\u00f3pez's freely-adaptive system and the two kinds of learning an autonomous system needs",
    "sections": {
     "summary": [
+     "Many people believe that an autonomous system is under control when every action it takes is scored on whether it reached its own target. This paper argues otherwise: an action can reach its target and still push something else the system needs out of its limits. A system has to score both, learn which of its actions keep doing harm, and drop them, or it learns only half of what experience teaches.",
      "P\u00e9rez L\u00f3pez took Ashby's ultrastable system from the organism to the organization. He shows that every action has to be judged twice, on whether it reached its goal and on what it did to everything else the system needs, and that an organization survives only while it is effective, attractive and consistent at once. We state each of his points as a property this system can fail, measure it from the system's own ledgers, and built the reading that was missing: a second verdict on every settled action and the three survival levels.",
-     "An action can reach its target and still push something else the system needs out of its limits. A system has to score both, learn which of its actions keep doing harm, and drop them, or it learns only half of what experience teaches."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 7 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "Ashby's ultrastable system explains how an organism learns to keep its essential variables in limits, but nature builds that mechanism into organisms and no one builds it into organizations, so it must be built on purpose. Every action has an effectiveness (its explicit, predictable consequence), an efficiency (its consequences for the system's other needs, learned only by experience) and a consistency (how its efficiency changes as the system learns). An organization survives only if it is effective, attractive to its members and consistent at once. [1]"
+     "Ashby's ultrastable system explains how an organism learns to keep its essential variables in limits, but nature builds that mechanism into organisms and no one builds it into organizations, so it must be built on purpose. Every action has an effectiveness (its explicit, predictable consequence), an efficiency (its consequences for the system's other needs, learned only by experience) and a consistency (how its efficiency changes as the system learns). An organization survives only if it is effective, attractive to its members and consistent at once. [1]",
+     "This matters now because the usual answer, hitting the target is enough, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "A control system that only corrects deviations from plans. In a stable system feedback only corrects deviations from a plan that someone outside set. In an ultrastable system the aim of the control function is twofold: \"Ensure that plans are consistent with objectives\" and \"Ensure that plans are accomplished\". A system whose work items carry no objective to be measured against can only do the second. [1]",
@@ -1787,8 +1797,8 @@ export default {
      "The member knowing better than the organization. Organizational values forbid tasks that do not satisfy a member's needs \"even though that fact may not be known to the individual\", and \"an organization will be successful insofar as it knows better than the individual himself what actions by the individual will satisfy the individual's needs.\" Every owner intervention that corrects the system is a case where the reverse held. [1]"
     ],
     "approach": [
-     "P\u00e9rez L\u00f3pez separates three questions: did the action reach its target (effectiveness), what did it do to everything else (efficiency), and does the pattern repeat without growing harm (consistency). A system that only answers the first can win every task and still wear itself out. [2]",
-     "In the code [3]:"
+     "The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "A control system that only corrects deviations from plans: the system keeps its own goal hierarchy and turns bounded knobs toward each target (GOALS-1, `seed/worker/src/goals.js`); the goal furthest out of bounds becomes a task tree, gated on a fresh reading of that goal (PLAN-1, `seed/worker/src/planner.js`); a work item needs a done check, a prediction on a metric, an out-of-scope line and a live probe (SPEC-GATE-1, `seed/scripts/specgate.py`)",
@@ -1800,11 +1810,19 @@ export default {
      "The member knowing better than the organization: what the owner does not know is computed (known minus told), never asked (IGNORANCE-1, `foundation/ignorance.py`); a register of needs the owner is not expected to know, each with a probe (BLINDSPOT-1, `foundation/blindspots.py`); owner interventions are an essential variable held at 0 (SECOND-LOOP-2, `foundation/ultrastability.py`)"
     ],
     "practice": [
-     "For each settled action, read every other essential variable before and after, and file a verdict for the side effects as well as the target. When an action class keeps disturbing neighbours, file work against the class.",
-     "Bind each lesson you record to something that can fail: a check, a detector or a test. A lesson held only as a note will be forgotten."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "A control system that only corrects deviations from plans. Put in place: the system keeps its own goal hierarchy and turns bounded knobs toward each target. Check it with one number, share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py), and set a limit for it (>= 0.9 is the limit we use).",
+     "Not knowing that an essential variable is disturbed. Put in place: every essential variable is read each tick; one that cannot be read is never in bounds and files its own UNMEASURED item. Check it with one number, share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl), and set a limit for it (>= 0.95 is the limit we use).",
+     "Scoring only whether an action reached its target. Put in place: every settled decision, growth experiment and second-loop step gets an efficiency verdict beside its own: did another essential variable of its scope leave its limits while it was open. Check it with one number, share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py), and set a limit for it (>= 0.8 is the limit we use).",
+     "Repeating actions whose side effects keep growing. Put in place: an action class whose recent actions mostly disturbed other essential variables files a Q-FAS item to redesign or retire it, closed only when the same reading passes. Check it with one number, share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py), and set a limit for it (>= 0.9 is the limit we use).",
+     "Surviving on one level only. Put in place: the three levels are read every pass: k at or above its floor, the share of the executor's attempts that are merged, and that share not falling between the earlier and later half. Check it with one number, how many of the three survival levels hold now: effective, attractive, consistent (foundation/freeadapt.py), and set a limit for it (>= 3 is the limit we use).",
+     "A memory that leaves past mistakes out. Put in place: every recorded lesson is bound to a check, variable, detector or test, or carried by an open item until it is. Check it with one number, share of recorded lessons bound to a check, variable, detector or test (doctrine/lessons.json), and set a limit for it (>= 1.0 is the limit we use).",
+     "The member knowing better than the organization. Put in place: what the owner does not know is computed (known minus told), never asked. Check it with one number, owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl), and set a limit for it (<= 0 is the limit we use)."
     ],
     "practice_note": [
-     "2 of 7 findings hold. Short of target: a control system that only corrects deviations from plans (share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.241, n = None, from foundation/specgate.py over docs/issues); not knowing that an essential variable is disturbed (share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl) reads 0.723, n = 47, from ops/ultrastability.jsonl, latest reading per variable in the last 7 days); repeating actions whose side effects keep growing (share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py) reads 0.8, n = 20, from foundation/freeadapt.py over the same ledgers)."
+     "In our own system, 2 of 7 of these checks pass today. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.241 (n = None; source: foundation/specgate.py over docs/issues). Share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl) reads 0.723 (n = 47; source: ops/ultrastability.jsonl, latest reading per variable in the last 7 days). Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py) reads 0.884 (n = 216; source: ops/decisions/outcomes.jsonl, ops/growth/experiments.json and ops/ultrastability.jsonl). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Reading. The whole working paper was read from the IESE PDF the owner supplied; the passages quoted in the findings are verbatim.",
@@ -1819,15 +1837,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "Effective, but at what cost",
-     "approach": "Three levels of survival",
-     "practice": "Adding efficiency and consistency"
-    }
+    ]
    },
    "references": [
     {
@@ -1861,7 +1871,7 @@ export default {
     "data": "Theory, building on Barnard's The Functions of the Executive and Ashby's Design for a Brain. Chapter I cybernetic theory of organization, II building the model, III individuals as ultrastable systems, IV the control system of an organization, V the freely-adaptive-system.",
     "summary": "Ashby's ultrastable system explains how an organism learns to keep its essential variables in limits, but nature builds that mechanism into organisms and no one builds it into organizations, so it must be built on purpose. Every action has an effectiveness (its explicit, predictable consequence), an efficiency (its consequences for the system's other needs, learned only by experience) and a consistency (how its efficiency changes as the system learns). An organization survives only if it is effective, attractive to its members and consistent at once."
    },
-   "abstract": "Juan A. P\u00e9rez L\u00f3pez (IESE Business School, University of Navarra): Ashby's ultrastable system explains how an organism learns to keep its essential variables in limits, but nature builds that mechanism into organisms and no one builds it into organizations, so it must be built on purpose. Every action has an effectiveness (its explicit, predictable consequence), an efficiency (its consequences for the system's other needs, learned only by experience) and a consistency (how its efficiency changes as the system learns). An organization survives only if it is effective, attractive to its members and consistent at once. P\u00e9rez L\u00f3pez took Ashby's ultrastable system from the organism to the organization. He shows that every action has to be judged twice, on whether it reached its goal and on what it did to everything else the system needs, and that an organization survives only while it is effective, attractive and consistent at once. We state each of his points as a property this system can fail, measure it from the system's own ledgers, and built the reading that was missing: a second verdict on every settled action and the three survival levels. 2 of 7 findings hold today.",
+   "abstract": "Juan A. P\u00e9rez L\u00f3pez (IESE Business School, University of Navarra): Ashby's ultrastable system explains how an organism learns to keep its essential variables in limits, but nature builds that mechanism into organisms and no one builds it into organizations, so it must be built on purpose. Every action has an effectiveness (its explicit, predictable consequence), an efficiency (its consequences for the system's other needs, learned only by experience) and a consistency (how its efficiency changes as the system learns). An organization survives only if it is effective, attractive to its members and consistent at once. P\u00e9rez L\u00f3pez took Ashby's ultrastable system from the organism to the organization. He shows that every action has to be judged twice, on whether it reached its goal and on what it did to everything else the system needs, and that an organization survives only while it is effective, attractive and consistent at once. We state each of his points as a property this system can fail, measure it from the system's own ledgers, and built the reading that was missing: a second verdict on every settled action and the three survival levels. 2 of 7 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -2184,11 +2194,14 @@ export default {
    "title": "Requisite variety: why an AI system needs as many responses as it has kinds of trouble",
    "sections": {
     "summary": [
+     "Many people believe that a capable enough model can handle any failure by trying again. This paper argues otherwise: a retry is one response. A system facing many kinds of failure needs many kinds of response, and needs a way to grow new ones. That is Ashby's law, and it can be read from the system's own records.",
      "Ashby's law of requisite variety says a regulator can only hold its outcomes steady if it can answer each kind of disturbance with a fitting response. An AI system that meets every failure with the same retry has one response. We state the law as checks on this system's own records: does every loop have a way to close, does every failure get its own repair item, and does the second loop actually add new responses.",
-     "A retry is one response. A system facing many kinds of failure needs many kinds of response, and needs a way to grow new ones. That is Ashby's law, and it can be read from the system's own records."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 3 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "Only variety in the regulator can absorb variety in the disturbances. If the environment can throw more kinds of trouble at a system than the system has distinct responses, some outcomes will leave their limits no matter how well each response is tuned. [1]"
+     "Only variety in the regulator can absorb variety in the disturbances. If the environment can throw more kinds of trouble at a system than the system has distinct responses, some outcomes will leave their limits no matter how well each response is tuned. [1]",
+     "This matters now because the usual answer, retrying is enough, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "A loop with no response at all. A loop that has no closing probe and no server-side owner contributes no variety: nothing in it answers a disturbance. Every registered loop should carry both. [1]",
@@ -2196,8 +2209,8 @@ export default {
      "A response that is never checked against the world. Variety only counts if the response actually lands. A deploy that is not read back live may be a response that did nothing. [1]"
     ],
     "approach": [
-     "Requisite variety is a counting rule: a regulator can hold a system steady only if it has at least as many distinct responses as the disturbances have distinct effects. Two ways to meet it are to add responses or to cut the disturbances that reach the regulator. [2]",
-     "In the code [3]:"
+     "The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "A loop with no response at all: every loop declares a closing probe and a server owner (SERVER-OWNS-LOOPS-1, `instances/ultrastable/loop-registry.json`)",
@@ -2205,11 +2218,15 @@ export default {
      "A response that is never checked against the world: every item names a live closing probe (SPEC-GATE-1, `seed/scripts/specgate.py`)"
     ],
     "practice": [
-     "Make a list of the kinds of trouble your system has actually had in the last quarter. Next to each, write the response that handled it without a person. Rows with an empty right-hand side are your gaps; they are also your next work items.",
-     "Do not stop at writing the response. Give each one a check against the live system, because a response nobody verifies is only a hope about the world."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "A loop with no response at all. Put in place: every loop declares a closing probe and a server owner. Check it with one number, share of registered loops that declare a closing probe and a server-side owner, and set a limit for it (>= 1.0 is the limit we use).",
+     "A regulator that never adds a response. Put in place: reads unregulated disturbance classes from the work queue. Check it with one number, second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl), and set a limit for it (>= 1 is the limit we use).",
+     "A response that is never checked against the world. Put in place: every item names a live closing probe. Check it with one number, share of uploaded deploys proven live against their commit, and set a limit for it (>= 0.95 is the limit we use)."
     ],
     "practice_note": [
-     "Every finding above holds on the system's own records right now."
+     "In our own system, 3 of 3 of these checks pass today. Share of registered loops that declare a closing probe and a server-side owner reads 1.0 (n = 122; source: instances/ultrastable/loop-registry.json (declared)). Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl) reads 176 (n = 39595; source: ops/ultrastability.jsonl). Share of uploaded deploys proven live against their commit reads 0.999 (n = 1145; source: ops/deploys.jsonl (same window)). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "We state the law in our own words from chapter 11. We do not count disturbance classes directly; we read proxies from the loop registry, the second loop's log and the deploy ledger.",
@@ -2224,15 +2241,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "Fewer responses than problems",
-     "approach": "Matching variety to disturbance",
-     "practice": "Counting your responses"
-    }
+    ]
    },
    "references": [
     {
@@ -2266,7 +2275,7 @@ export default {
     "data": "Theory. Part III, Regulation and Control; chapter 11 states the law of requisite variety.",
     "summary": "Only variety in the regulator can absorb variety in the disturbances. If the environment can throw more kinds of trouble at a system than the system has distinct responses, some outcomes will leave their limits no matter how well each response is tuned."
    },
-   "abstract": "W. Ross Ashby (Chapman & Hall, London): Only variety in the regulator can absorb variety in the disturbances. If the environment can throw more kinds of trouble at a system than the system has distinct responses, some outcomes will leave their limits no matter how well each response is tuned. Ashby's law of requisite variety says a regulator can only hold its outcomes steady if it can answer each kind of disturbance with a fitting response. An AI system that meets every failure with the same retry has one response. We state the law as checks on this system's own records: does every loop have a way to close, does every failure get its own repair item, and does the second loop actually add new responses. 3 of 3 findings hold today.",
+   "abstract": "W. Ross Ashby (Chapman & Hall, London): Only variety in the regulator can absorb variety in the disturbances. If the environment can throw more kinds of trouble at a system than the system has distinct responses, some outcomes will leave their limits no matter how well each response is tuned. Ashby's law of requisite variety says a regulator can only hold its outcomes steady if it can answer each kind of disturbance with a fitting response. An AI system that meets every failure with the same retry has one response. We state the law as checks on this system's own records: does every loop have a way to close, does every failure get its own repair item, and does the second loop actually add new responses. 3 of 3 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -2300,7 +2309,7 @@ export default {
      "metric_label": "share of registered loops that declare a closing probe and a server-side owner",
      "measured": 1.0,
      "status": "met",
-     "n": 121,
+     "n": 122,
      "source": "instances/ultrastable/loop-registry.json (declared)",
      "item": null
     },
@@ -2415,11 +2424,14 @@ export default {
    "title": "The multistable system: what Ashby's journal says about letting many loops adapt at once",
    "sections": {
     "summary": [
+     "Many people believe that more feedback loops make an autonomous system more stable. This paper argues otherwise: loops that adapt at the same time on shared settings undo each other's work. Many loops are stable only when something keeps their trials apart and judges each change against the whole system.",
      "Ashby kept a journal for 44 years: 7,189 pages, indexed by his own hand. Its entries on the multistable system, DAMS and society return again and again to one problem: many parts adapting at once, each judging its change by a common indicator, undo each other. We took the archive's index as data, stated each principle in our own words with Ashby's page numbers, checked every one against this system's code, and built what was missing: a disperser that lets only one trial run on a shared step-function, a reading of the collisions that happened before it, and a search whose noise grows with the deviation.",
-     "Loops that adapt at the same time on shared settings undo each other's work. Many loops are stable only when something keeps their trials apart and judges each change against the whole system."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 7 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "Ashby's journal works out, page by page, how a system made of many parts can adapt: a multistable system whose parts adapt separately, kept apart by dispersion, testing the whole against the whole, losing versatility as step-functions are used up, and needing noise in proportion to how far an essential variable has strayed. [1]"
+     "Ashby's journal works out, page by page, how a system made of many parts can adapt: a multistable system whose parts adapt separately, kept apart by dispersion, testing the whole against the whole, losing versatility as step-functions are used up, and needing noise in proportion to how far an essential variable has strayed. [1]",
+     "This matters now because the usual answer, more loops, more stability, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "Many parts adapting on one shared setting at once. Ashby: parts of a multistable system can adapt simultaneously provided channel width is adequate and a disperser is provided (p. 4641); separate clusters adapt in the way that gives minimal interaction (p. 4178); trials within a larger trial only if functionally disconnected while they run (p. 4547). Two variables trying changes on the same step-function at once each judge the other's change as their own. [1]",
@@ -2431,8 +2443,8 @@ export default {
      "A concept in the register that the code does not carry. A concept named in the register is a claim that the code implements it. We read every mechanism the register names and count the concepts whose mechanisms all resolve in the repository. [1]"
     ],
     "approach": [
-     "The journal's multistable system is many ultrastable parts that share variables. Each part changing its settings is fine alone, but two parts changing one shared setting hide each other's effect. The fix in code is a lock: one unsettled trial per step-function, and later steps wait. [2]",
-     "In the code [3]:"
+     "The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "Many parts adapting on one shared setting at once: one trial per step-function at a time: a function under an unsettled trial holds every newcomer, and among newcomers the variable that has waited longest goes first (MULTISTABLE-1, `foundation/ultrastability.py`)",
@@ -2444,11 +2456,19 @@ export default {
      "A concept in the register that the code does not carry: each concept lists the mechanisms that implement it (ASHBY-KERNEL-1, `doctrine/ashby-concepts.json`); the check fails when a mechanism or marker is gone (ASHBY-KERNEL-1, `foundation/ashbymap.py`)"
     ],
     "practice": [
-     "If more than one automated process can tune the same parameter, put a single owner in front of it. Record which trial currently holds each parameter, and make every other step on it wait until the verdict is in.",
-     "Judge each change against every variable it could touch, not only the one it was aimed at. A fix that brings latency down by letting errors up has moved the trouble, not removed it."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "Many parts adapting on one shared setting at once. Put in place: one trial per step-function at a time: a function under an unsettled trial holds every newcomer, and among newcomers the variable that has waited longest goes first. Check it with one number, share of the second loop's parameter steps in the last 7 days that changed a step-function another variable's trial already held (MULTISTABLE-1), and set a limit for it (<= 0 is the limit we use).",
+     "Judging a change only by the variable it was made for. Put in place: every settled action is read against every other essential variable of its scope. Check it with one number, share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py), and set a limit for it (>= 0.8 is the limit we use).",
+     "Running out of step-functions. Put in place: versatility counts the step-functions that can still move in a declared direction. Check it with one number, share of declared step-functions that can still move in a direction their steps declare (ops: doctrine files the ladders name), and set a limit for it (>= 0.8 is the limit we use).",
+     "A search that ignores how far out the variable is. Put in place: the search draws first within a window around the current value whose width grows with the deviation, then over the whole range. Check it with one number, share of second-order steps that brought the variable back inside its limits and were kept, and set a limit for it (>= 0.25 is the limit we use).",
+     "Taking from an archive what is convenient. Put in place: every keyword and category gets a disposition; pending ones become work items a few per pass, most-referenced first. Check it with one number, share of Ashby's index keywords and Other Index categories with a disposition in doctrine/ashby-archive.json (ASHBY-ARCHIVE-1), and set a limit for it (>= 1.0 is the limit we use).",
+     "Principles that stay words. Put in place: each principle names the code that carries it and a probe; the check fails a built principle whose probe does not pass. Check it with one number, share of principles taken from Ashby's journal that are code with a passing probe (doctrine/ashby-archive.json), and set a limit for it (>= 1.0 is the limit we use).",
+     "A concept in the register that the code does not carry. Put in place: each concept lists the mechanisms that implement it. Check it with one number, share of concepts in doctrine/ashby-concepts.json whose every named mechanism resolves to a file and marker in this repository, and set a limit for it (>= 1.0 is the limit we use)."
     ],
     "practice_note": [
-     "3 of 7 findings hold. Short of target: many parts adapting on one shared setting at once (share of the second loop's parameter steps in the last 7 days that changed a step-function another variable's trial already held (MULTISTABLE-1) reads 0.562, n = 80, from ops/ultrastability.jsonl steps against doctrine/ultrastability.json ladders); a search that ignores how far out the variable is (share of second-order steps that brought the variable back inside its limits and were kept reads 0.012, n = 169, from ops/ultrastability.jsonl verdicts); taking from an archive what is convenient (share of Ashby's index keywords and Other Index categories with a disposition in doctrine/ashby-archive.json (ASHBY-ARCHIVE-1) reads 0.996, n = 693, from doctrine/ashby-archive.json (foundation/ashbyarchive.py))."
+     "In our own system, 3 of 7 of these checks pass today. Share of the second loop's parameter steps in the last 7 days that changed a step-function another variable's trial already held (MULTISTABLE-1) reads 0.562 (n = 80; source: ops/ultrastability.jsonl steps against doctrine/ultrastability.json ladders). Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py) reads 0.884 (n = 216; source: ops/decisions/outcomes.jsonl, ops/growth/experiments.json and ops/ultrastability.jsonl). Share of declared step-functions that can still move in a direction their steps declare (ops: doctrine files the ladders name) reads 1.0 (n = 13; source: doctrine/ultrastability.json ladders and the files they name). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Reading. The register is built from the archive's index pages, not from the handwritten page images; each principle cites the pages its index entries name. The journal's wording is not copied: principles are stated in our own words.",
@@ -2460,15 +2480,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "When several loops adapt together",
-     "approach": "One trial per knob",
-     "practice": "Running more than one loop"
-    }
+    ]
    },
    "references": [
     {
@@ -2502,7 +2514,7 @@ export default {
     "data": "25 volumes, 7,189 pages, 678 primary keywords and an Other Index of subject categories, read from the archive's index pages at its stated crawl delay; the register is doctrine/ashby-archive.json.",
     "summary": "Ashby's journal works out, page by page, how a system made of many parts can adapt: a multistable system whose parts adapt separately, kept apart by dispersion, testing the whole against the whole, losing versatility as step-functions are used up, and needing noise in proportion to how far an essential variable has strayed."
    },
-   "abstract": "W. Ross Ashby (The W. Ross Ashby Digital Archive (The Estate of W. Ross Ashby)): Ashby's journal works out, page by page, how a system made of many parts can adapt: a multistable system whose parts adapt separately, kept apart by dispersion, testing the whole against the whole, losing versatility as step-functions are used up, and needing noise in proportion to how far an essential variable has strayed. Ashby kept a journal for 44 years: 7,189 pages, indexed by his own hand. Its entries on the multistable system, DAMS and society return again and again to one problem: many parts adapting at once, each judging its change by a common indicator, undo each other. We took the archive's index as data, stated each principle in our own words with Ashby's page numbers, checked every one against this system's code, and built what was missing: a disperser that lets only one trial run on a shared step-function, a reading of the collisions that happened before it, and a search whose noise grows with the deviation. 3 of 7 findings hold today.",
+   "abstract": "W. Ross Ashby (The W. Ross Ashby Digital Archive (The Estate of W. Ross Ashby)): Ashby's journal works out, page by page, how a system made of many parts can adapt: a multistable system whose parts adapt separately, kept apart by dispersion, testing the whole against the whole, losing versatility as step-functions are used up, and needing noise in proportion to how far an essential variable has strayed. Ashby kept a journal for 44 years: 7,189 pages, indexed by his own hand. Its entries on the multistable system, DAMS and society return again and again to one problem: many parts adapting at once, each judging its change by a common indicator, undo each other. We took the archive's index as data, stated each principle in our own words with Ashby's page numbers, checked every one against this system's code, and built what was missing: a disperser that lets only one trial run on a shared step-function, a reading of the collisions that happened before it, and a search whose noise grows with the deviation. 3 of 7 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -2767,11 +2779,14 @@ export default {
    "title": "Every good regulator is a model: what Conant and Ashby mean for AI systems that run themselves",
    "sections": {
     "summary": [
+     "Many people believe that an AI agent can manage a system it has no explicit model of, because the model is in its weights. This paper argues otherwise: a regulator is only as good as its model of the thing it regulates. A system that runs itself needs an explicit, current model of its own parts, kept as data it can read and check.",
      "Conant and Ashby argued that the best possible regulator of a system must be, in effect, a model of that system. An AI system that runs a business without an explicit model of its own parts is regulating blind. We check whether this system keeps such a model: a knowledge graph of its own data, declared limits for what it must hold steady, and work items specific enough to be checked.",
-     "A regulator is only as good as its model of the thing it regulates. A system that runs itself needs an explicit, current model of its own parts, kept as data it can read and check."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 3 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "Under broad conditions, the simplest regulator that achieves the best outcome is one whose actions are a mapping of the regulated system's states. In plain terms: good control of a system requires a model of it, and the quality of control is bounded by the quality of the model. [1]"
+     "Under broad conditions, the simplest regulator that achieves the best outcome is one whose actions are a mapping of the regulated system's states. In plain terms: good control of a system requires a model of it, and the quality of control is bounded by the quality of the model. [1]",
+     "This matters now because the usual answer, the model is in the weights, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "A regulator with no model of the regulated system. Each system the platform runs should keep a model of its own data. Here that is the knowledge graph each system builds from its own tables. [1]",
@@ -2779,8 +2794,8 @@ export default {
      "Work items too vague to map to a state. If the regulator's actions are a mapping of system states, each action has to name the state it changes and how to check it. A work item without a done check and a live probe is an action mapped to nothing. [1]"
     ],
     "approach": [
-     "Conant and Ashby show that a regulator which does its job well must contain a model of what it regulates. In practice that means tables of what exists, what it depends on, and what outcome is wanted, kept current by the system rather than by a person. [2]",
-     "In the code [3]:"
+     "The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "A regulator with no model of the regulated system: every table becomes graph nodes and edges, kept each pass (DATAGRAPH-1, `seed/worker/src/datagraph.js`); every system has a row, built or pending (DATAGRAPH-1, `doctrine/knowledge-graph.json`)",
@@ -2788,11 +2803,15 @@ export default {
      "Work items too vague to map to a state: fails items with no done check, prediction, out-of-scope line or live probe (SPEC-GATE-1, `seed/scripts/specgate.py`)"
     ],
     "practice": [
-     "Write down the outcomes your system must hold as variables with limits, then build the graph of what feeds them. Rebuild it every pass so it cannot go stale.",
-     "Treat vague work items as a model failure. If an item has no done check and no live proof, nothing can map it onto a state of the system, so reject it at intake."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "A regulator with no model of the regulated system. Put in place: every table becomes graph nodes and edges, kept each pass. Check it with one number, share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending, and set a limit for it (>= 1.0 is the limit we use).",
+     "A model with no stated outcomes to hold. Put in place: essential variables declared with limits. Check it with one number, share of declared essential variables that have limits (doctrine/ultrastability.json), and set a limit for it (>= 1.0 is the limit we use).",
+     "Work items too vague to map to a state. Put in place: fails items with no done check, prediction, out-of-scope line or live probe. Check it with one number, share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py), and set a limit for it (>= 0.9 is the limit we use)."
     ],
     "practice_note": [
-     "2 of 3 findings hold. Short of target: work items too vague to map to a state (share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.241, n = None, from foundation/specgate.py over docs/issues)."
+     "In our own system, 2 of 3 of these checks pass today. Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending reads 1.0 (n = 7; source: doctrine/knowledge-graph.json (declared)). Share of declared essential variables that have limits (doctrine/ultrastability.json) reads 1.0 (n = 19; source: doctrine/ultrastability.json). Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.241 (n = None; source: foundation/specgate.py over docs/issues). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "The theorem is about optimal and simplest regulators. We use it as a design rule, not as proof that this system's model is good enough.",
@@ -2803,15 +2822,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "Regulating what you cannot describe",
-     "approach": "The model is the regulator",
-     "practice": "A model you can check"
-    }
+    ]
    },
    "references": [
     {
@@ -2846,7 +2857,7 @@ export default {
     "data": "Theorem with proof, in information-theoretic terms.",
     "summary": "Under broad conditions, the simplest regulator that achieves the best outcome is one whose actions are a mapping of the regulated system's states. In plain terms: good control of a system requires a model of it, and the quality of control is bounded by the quality of the model."
    },
-   "abstract": "Roger C. Conant, W. Ross Ashby (International Journal of Systems Science, vol. 1, no. 2, pp. 89-97): Under broad conditions, the simplest regulator that achieves the best outcome is one whose actions are a mapping of the regulated system's states. In plain terms: good control of a system requires a model of it, and the quality of control is bounded by the quality of the model. Conant and Ashby argued that the best possible regulator of a system must be, in effect, a model of that system. An AI system that runs a business without an explicit model of its own parts is regulating blind. We check whether this system keeps such a model: a knowledge graph of its own data, declared limits for what it must hold steady, and work items specific enough to be checked. 2 of 3 findings hold today.",
+   "abstract": "Roger C. Conant, W. Ross Ashby (International Journal of Systems Science, vol. 1, no. 2, pp. 89-97): Under broad conditions, the simplest regulator that achieves the best outcome is one whose actions are a mapping of the regulated system's states. In plain terms: good control of a system requires a model of it, and the quality of control is bounded by the quality of the model. Conant and Ashby argued that the best possible regulator of a system must be, in effect, a model of that system. An AI system that runs a business without an explicit model of its own parts is regulating blind. We check whether this system keeps such a model: a knowledge graph of its own data, declared limits for what it must hold steady, and work items specific enough to be checked. 2 of 3 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -2986,11 +2997,14 @@ export default {
    "title": "Five functions, one organization: reading the viable system model against an AI-run firm",
    "sections": {
     "summary": [
+     "Many people believe that if the reports from an AI system's agents all say green, the organization is healthy. This paper argues otherwise: beer's model keeps a channel that checks operations directly instead of through their own reports. In software that means proving each deploy live against its commit, not reading the agent's account of it.",
      "Stafford Beer applied Ashby's cybernetics to organizations in his viable system model: operations, coordination, control, intelligence and policy, each recursive. We ask whether an AI-run system has an owner for each function and an independent way to check that operations match the reports about them.",
-     "Beer's model keeps a channel that checks operations directly instead of through their own reports. In software that means proving each deploy live against its commit, not reading the agent's account of it."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 3 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "A viable organization has operational units that do the work, coordination among them, control of their resources, an intelligence function that watches the outside and the future, and a policy function that settles identity. Each operational unit can itself be a viable system. A separate audit channel checks operations directly, rather than through the reports operations make about themselves. [1]"
+     "A viable organization has operational units that do the work, coordination among them, control of their resources, an intelligence function that watches the outside and the future, and a policy function that settles identity. Each operational unit can itself be a viable system. A separate audit channel checks operations directly, rather than through the reports operations make about themselves. [1]",
+     "This matters now because the usual answer, green reports mean a healthy organization, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "A unit that is not itself viable. Each operational unit of the organization must be able to run and correct itself: its own code, clock, probe and settler. A unit that depends on a central manager for every correction is not an operational unit but an instruction. [1]",
@@ -2998,8 +3012,8 @@ export default {
      "Intelligence with no memory of what it learned. The intelligence function must turn what it learns about the environment into something the rest of the organization can use. The system keeps a graph of its own data, and every system carries one. [1]"
     ],
     "approach": [
-     "Beer's viable system model names five jobs any surviving organization does: operate, coordinate, control, look outward, and set identity. We map each to a manager in the registry, with the loops it owns and the code that settles what it files. [2]",
-     "In the code [3]:"
+     "The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "A unit that is not itself viable: every manager owns loops and the code that settles what it files (MANAGERS-1, `doctrine/managers.json`); the managers check (MANAGERS-1, `foundation/managers.py`)",
@@ -3007,11 +3021,15 @@ export default {
      "Intelligence with no memory of what it learned: every system declares a knowledge graph, built or pending (DATAGRAPH-1, `doctrine/knowledge-graph.json`); the graph is built and read each pass (DATAGRAPH-1, `seed/worker/src/datagraph.js`)"
     ],
     "practice": [
-     "Take your own organization and ask, for each of the five jobs, who or what does it. If a job has no owner, or its owner reports on itself without an outside check, that is the weak point.",
-     "Make operations prove themselves: have each deploy read back what is live and compare it to what was meant to ship. Keep a written memory of what was learned, in a form something can query."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "A unit that is not itself viable. Put in place: every manager owns loops and the code that settles what it files. Check it with one number, share of manager roles in doctrine/managers.json that name code, a clock, a closing probe and the code that settles what they file, and set a limit for it (>= 1.0 is the limit we use).",
+     "Operations judged by their own reports. Put in place: each deploy row records whether the live version matched the commit. Check it with one number, share of uploaded deploys proven live against their commit, and set a limit for it (>= 0.95 is the limit we use).",
+     "Intelligence with no memory of what it learned. Put in place: every system declares a knowledge graph, built or pending. Check it with one number, share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending, and set a limit for it (>= 1.0 is the limit we use)."
     ],
     "practice_note": [
-     "Every finding above holds on the system's own records right now."
+     "In our own system, 3 of 3 of these checks pass today. Share of manager roles in doctrine/managers.json that name code, a clock, a closing probe and the code that settles what they file reads 1.0 (n = 18; source: doctrine/managers.json). Share of uploaded deploys proven live against their commit reads 0.999 (n = 1145; source: ops/deploys.jsonl (same window)). Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending reads 1.0 (n = 7; source: doctrine/knowledge-graph.json (declared)). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.",
@@ -3027,15 +3045,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "A firm that cannot see itself",
-     "approach": "Five functions in code",
-     "practice": "Checking your own firm against the model"
-    }
+    ]
    },
    "references": [
     {
@@ -3069,7 +3079,7 @@ export default {
     "data": "Theory and case material from management practice. Beer extended the model in The Heart of Enterprise (1979).",
     "summary": "A viable organization has operational units that do the work, coordination among them, control of their resources, an intelligence function that watches the outside and the future, and a policy function that settles identity. Each operational unit can itself be a viable system. A separate audit channel checks operations directly, rather than through the reports operations make about themselves."
    },
-   "abstract": "Stafford Beer (Allen Lane, London): A viable organization has operational units that do the work, coordination among them, control of their resources, an intelligence function that watches the outside and the future, and a policy function that settles identity. Each operational unit can itself be a viable system. A separate audit channel checks operations directly, rather than through the reports operations make about themselves. Stafford Beer applied Ashby's cybernetics to organizations in his viable system model: operations, coordination, control, intelligence and policy, each recursive. We ask whether an AI-run system has an owner for each function and an independent way to check that operations match the reports about them. 3 of 3 findings hold today.",
+   "abstract": "Stafford Beer (Allen Lane, London): A viable organization has operational units that do the work, coordination among them, control of their resources, an intelligence function that watches the outside and the future, and a policy function that settles identity. Each operational unit can itself be a viable system. A separate audit channel checks operations directly, rather than through the reports operations make about themselves. Stafford Beer applied Ashby's cybernetics to organizations in his viable system model: operations, coordination, control, intelligence and policy, each recursive. We ask whether an AI-run system has an owner for each function and an independent way to check that operations match the reports about them. 3 of 3 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -3219,30 +3229,36 @@ export default {
    "title": "Control is of what is perceived: does every goal of an AI system have a reference and an actuator?",
    "sections": {
     "summary": [
+     "Many people believe that setting ambitious targets is enough to make an AI system improve. This paper argues otherwise: a target is only a reference. A control loop needs a way to act on what it senses. Counting the targets that have a bounded knob shows how many of a system's goals are loops and how many are wishes.",
      "William Powers described behavior as the control of perception: a system compares what it senses with a reference and acts to reduce the difference. A goal with a target but no way to act on it is a wish, not a control loop. We count how many targets in this system have a knob the system may turn.",
-     "A target is only a reference. A control loop needs a way to act on what it senses. Counting the targets that have a bounded knob shows how many of a system's goals are loops and how many are wishes."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 2 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "A control system has a reference value, a sensed value and an output that acts on the world to reduce the difference. Higher control systems set the references of lower ones. The loop is closed only when the output can change what is sensed. [1]"
+     "A control system has a reference value, a sensed value and an output that acts on the world to reduce the difference. Higher control systems set the references of lower ones. The loop is closed only when the output can change what is sensed. [1]",
+     "This matters now because the usual answer, ambitious targets make a system improve, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "A target with no actuator. A goal whose target the system cannot act on is a reference with no output. We count the target goals that have at least one bounded knob. Targets with none must file work, and that is a separate, counted path. [1]",
      "Control without reading the result. Output that is never compared with the result is not control. The second loop judges its own steps and keeps only those that brought the variable back in limits. [1]"
     ],
     "approach": [
-     "In Powers's account a control loop has a reference, a sensed value and an output that can move the sensed value. Remove the output and the loop is open. We list every target in the goals file and count how many have a knob the system may turn. [2]",
-     "In the code [3]:"
+     "The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "A target with no actuator: each target has a metric, a number and the knobs the system may turn (GOALS-1, `seed/autonomy/goals.json`); the goal loop reads each goal and moves at most one knob per goal toward its target (GOALS-1, `seed/worker/src/goals.js`)",
      "Control without reading the result: every step gets a verdict (SECOND-LOOP-2, `foundation/ultrastability.py`); a knob move is reviewed and reverted when the goal did not move (GOALS-1, `seed/worker/src/goals.js`)"
     ],
     "practice": [
-     "Open your goals file and put a column beside each target for the knob that moves it. Where the column is empty, either find a safe knob or mark the target measure-only and let it raise work items instead.",
-     "Then read the result. Each step gets a verdict, and only steps that brought the variable back are kept."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "A target with no actuator. Put in place: each target has a metric, a number and the knobs the system may turn. Check it with one number, share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn, and set a limit for it (>= 0.5 is the limit we use).",
+     "Control without reading the result. Put in place: every step gets a verdict. Check it with one number, share of second-order steps that brought the variable back inside its limits and were kept, and set a limit for it (>= 0.25 is the limit we use)."
     ],
     "practice_note": [
-     "None of these findings holds yet. Short of target: a target with no actuator (share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn reads 0.429, n = 7, from seed/autonomy/goals.json); control without reading the result (share of second-order steps that brought the variable back inside its limits and were kept reads 0.012, n = 169, from ops/ultrastability.jsonl verdicts)."
+     "In our own system, 0 of 2 of these checks pass today. Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn reads 0.429 (n = 7; source: seed/autonomy/goals.json). Share of second-order steps that brought the variable back inside its limits and were kept reads 0.012 (n = 169; source: ops/ultrastability.jsonl verdicts). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.",
@@ -3254,15 +3270,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "Targets without hands",
-     "approach": "Reference, perception, output",
-     "practice": "Giving each target a knob"
-    }
+    ]
    },
    "references": [
     {
@@ -3296,7 +3304,7 @@ export default {
     "data": "Theory of hierarchical control, with models and experiments in tracking tasks.",
     "summary": "A control system has a reference value, a sensed value and an output that acts on the world to reduce the difference. Higher control systems set the references of lower ones. The loop is closed only when the output can change what is sensed."
    },
-   "abstract": "William T. Powers (Aldine, Chicago): A control system has a reference value, a sensed value and an output that acts on the world to reduce the difference. Higher control systems set the references of lower ones. The loop is closed only when the output can change what is sensed. William Powers described behavior as the control of perception: a system compares what it senses with a reference and acts to reduce the difference. A goal with a target but no way to act on it is a wish, not a control loop. We count how many targets in this system have a knob the system may turn. 0 of 2 findings hold today.",
+   "abstract": "William T. Powers (Aldine, Chicago): A control system has a reference value, a sensed value and an output that acts on the world to reduce the difference. Higher control systems set the references of lower ones. The loop is closed only when the output can change what is sensed. William Powers described behavior as the control of perception: a system compares what it senses with a reference and acts to reduce the difference. A goal with a target but no way to act on it is a wish, not a control loop. We count how many targets in this system have a knob the system may turn. 0 of 2 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
@@ -3411,30 +3419,36 @@ export default {
    "title": "Who observes the observer? A system that measures its own research",
    "sections": {
     "summary": [
+     "Many people believe that an AI system's own report on how well it is doing is as good as an outside audit. This paper argues otherwise: the observer is part of the system. A self-report is only worth what its measurement is: each finding here is read from a ledger, an unmeasured one is shown as unmeasured, and every unmet one files its own work item.",
      "Heinz von Foerster called second-order cybernetics the cybernetics of observing systems: the observer is part of what is observed. A research program run by the system it studies must be held to its own measurements. We read how many of the program's findings are met, and how many work items are written so that they cannot be misread.",
-     "The observer is part of the system. A self-report is only worth what its measurement is: each finding here is read from a ledger, an unmeasured one is shown as unmeasured, and every unmet one files its own work item."
+     "It is written for people who build or run AI systems and want them to keep working without someone watching. It names 2 concrete problems, the mechanism that answers each one, and how to put that mechanism in place."
     ],
     "problem": [
-     "First-order cybernetics treats the system as observed from outside. Second-order cybernetics includes the observer: the one who describes the system is part of it, and descriptions change what they describe. A system that writes papers about itself is its own observer, and its papers are inputs to its own loops. [1]"
+     "First-order cybernetics treats the system as observed from outside. Second-order cybernetics includes the observer: the one who describes the system is part of it, and descriptions change what they describe. A system that writes papers about itself is its own observer, and its papers are inputs to its own loops. [1]",
+     "This matters now because the usual answer, a system's self-report is as good as an audit, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.",
+     "The problems in detail:"
     ],
     "problem_list": [
      "A research program that grades itself generously. The program is measured by the share of all its findings whose own measurement meets its target, excluding this finding. An unmeasured finding counts as not met. [1]",
      "Instructions the observer can misread. Work items are the system's descriptions of what to do. An item that passes intake has a machine-checkable done check, a prediction, an out-of-scope line and a live proof, so it cannot be read two ways by two agents. [1]"
     ],
     "approach": [
-     "Von Foerster's point is that an observer is part of what it observes. A research program that reports on itself needs measurements it cannot adjust, so every figure here is read from ledgers the program does not write. [2]",
-     "In the code [3]:"
+     "The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
+     "Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:"
     ],
     "approach_list": [
      "A research program that grades itself generously: every metric is read from the system's own ledgers (RESEARCH-1, `foundation/research.py`); the register of studies and questions (RESEARCH-1, `doctrine/research.json`)",
      "Instructions the observer can misread: the intake gate (SPEC-GATE-1, `foundation/specgate.py`); the shared engine (SPEC-GATE-1, `seed/scripts/specgate.py`)"
     ],
     "practice": [
-     "When you publish results about your own system, name the file each number came from and make the reader able to rerun the read. Publish what failed beside what passed.",
-     "Run the same rule on the instructions you give your agents. If two agents can read one instruction two ways, the observer is misreading, and the fix is a stricter intake gate."
+     "To apply this to your own system, one step per problem:"
+    ],
+    "practice_list": [
+     "A research program that grades itself generously. Put in place: every metric is read from the system's own ledgers. Check it with one number, share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1), and set a limit for it (>= 0.5 is the limit we use).",
+     "Instructions the observer can misread. Put in place: the intake gate. Check it with one number, share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py), and set a limit for it (>= 0.9 is the limit we use)."
     ],
     "practice_note": [
-     "1 of 2 findings hold. Short of target: instructions the observer can misread (share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.241, n = None, from foundation/specgate.py over docs/issues)."
+     "In our own system, 1 of 2 of these checks pass today. Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1) reads 0.564 (n = 55; source: research/studies, each finding measured as above). Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.241 (n = None; source: foundation/specgate.py over docs/issues). Where a check fails, a work item carries the fix, and it closes only when the same check passes."
     ],
     "tradeoffs": [
      "Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.",
@@ -3446,15 +3460,7 @@ export default {
      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
      "Start a system of your own on the same foundation: https://ultrastable.io/start",
      "Follow new papers by feed: https://ultrastable.io/research.atom"
-    ],
-    "headings": {
-     "summary": "Summary",
-     "tradeoffs": "Limits",
-     "action": "Next",
-     "problem": "The grader grades itself",
-     "approach": "Second-order observation",
-     "practice": "Auditing your own measurements"
-    }
+    ]
    },
    "references": [
     {
@@ -3488,7 +3494,7 @@ export default {
     "data": "Theory. The source URL is a secondary overview; the primary volume was not machine-read.",
     "summary": "First-order cybernetics treats the system as observed from outside. Second-order cybernetics includes the observer: the one who describes the system is part of it, and descriptions change what they describe. A system that writes papers about itself is its own observer, and its papers are inputs to its own loops."
    },
-   "abstract": "Heinz von Foerster (University of Illinois, Biological Computer Laboratory): First-order cybernetics treats the system as observed from outside. Second-order cybernetics includes the observer: the one who describes the system is part of it, and descriptions change what they describe. A system that writes papers about itself is its own observer, and its papers are inputs to its own loops. Heinz von Foerster called second-order cybernetics the cybernetics of observing systems: the observer is part of what is observed. A research program run by the system it studies must be held to its own measurements. We read how many of the program's findings are met, and how many work items are written so that they cannot be misread. 1 of 2 findings hold today.",
+   "abstract": "Heinz von Foerster (University of Illinois, Biological Computer Laboratory): First-order cybernetics treats the system as observed from outside. Second-order cybernetics includes the observer: the one who describes the system is part of it, and descriptions change what they describe. A system that writes papers about itself is its own observer, and its papers are inputs to its own loops. Heinz von Foerster called second-order cybernetics the cybernetics of observing systems: the observer is part of what is observed. A research program run by the system it studies must be held to its own measurements. We read how many of the program's findings are met, and how many work items are written so that they cannot be misread. 1 of 2 are met today; each one that is not is an open work item with a closing probe, and this paper is regenerated from the measurements after every merge.",
    "window": {
     "start": "2026-11-20T20:47:02Z",
     "end": "2026-12-01T12:07:06Z",
