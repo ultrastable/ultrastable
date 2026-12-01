@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-a-github-api-403-inside-collisions-prs-crashed-the-checks-of",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "A GitHub API 403 inside collisions --prs crashed the checks of an unrelated PR",
+  "body": "collisions.prs let urllib HTTPError escape, so a rate-limited read read as a failed check and the PR stayed blocked. 403/429/5xx is now unmeasured and exits 0 (COLLISIONS-READ-1); the migration-number check still runs.",
+  "probe": "grep:foundation/collisions.py::COLLISIONS-READ-1",
+  "session": "session_0156nqDu7SKthEf8aNpfXBmz"
+ },
+ "kind": "lesson",
+ "title": "A GitHub API 403 inside collisions --prs crashed the checks of an unrelated PR",
+ "session": "session_0156nqDu7SKthEf8aNpfXBmz"
+}

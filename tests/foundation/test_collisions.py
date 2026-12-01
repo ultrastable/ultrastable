@@ -57,6 +57,15 @@ class Collisions(unittest.TestCase):
         self.assertEqual(len(c.claim("o/r", "DATAGRAPH-1", "", api=api)), 1)
         self.assertEqual(c.claim("o/r", "KGRAPH-1", "", api=api), [])
 
+    def test_a_rate_limited_api_read_is_unmeasured_not_a_red_check(self):  # COLLISIONS-READ-1
+        import io, contextlib, os, urllib.error
+        from unittest import mock
+        err = urllib.error.HTTPError("u", 403, "Forbidden", {}, None)
+        out = io.StringIO()
+        with mock.patch.object(c, "prs", side_effect=err), mock.patch.dict(os.environ, {"PR_NUMBER": "5"}), contextlib.redirect_stdout(out):
+            self.assertEqual(c.main(["--prs"]), 0)
+        self.assertIn("unmeasured", out.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

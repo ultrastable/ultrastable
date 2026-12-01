@@ -18,7 +18,7 @@ Consumers: .github/workflows/checks.yml (--check and --prs on every PR), site/so
 agents/AGENTS.md. Tests: tests/foundation/test_collisions.py.
 """
 from __future__ import annotations
-import json, os, re, sys, urllib.request
+import json, os, re, sys, urllib.error, urllib.request
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -144,7 +144,11 @@ def main(argv=None) -> int:
         if not n:
             print("collisions: no PR number (pass --pr N or PR_NUMBER); nothing to compare")
             return 0
-        bad = prs(repo, int(n), token)
+        try:
+            bad = prs(repo, int(n), token)
+        except urllib.error.HTTPError as e:  # COLLISIONS-READ-1: a 403/429/5xx from the API read is unmeasured, never a red check; the PR was blocked by a rate limit, not by a clash
+            print(f"collisions: unmeasured (GitHub API HTTP {e.code}); the migration-number check above still ran")
+            return 0
         for b in bad:
             print(f"collisions: PR #{n} clashes with older open PR {b}")
         if not bad:
