@@ -13,7 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _repo import scratch  # noqa: E402  removed when the asking test ends
 
 STUDY = {"schema": "research-study/1", "id": "s1", "title": "T", "authors": ["A One", "B Two"], "institution": "U", "kind": "working paper", "version": "2026-11-19",
-         "data": "d", "summary": "Review is the bottleneck.", "findings": [
+         "data": "d", "summary": "Review is the bottleneck, and a study of many teams measured how long a change waits for a person to read it.",
+         "approach_text": ["Move review into the checks that run before a merge."], "practice_text": ["Find the longest wait in your own pipeline and replace it with a check."], "findings": [
              {"id": "F1", "concern": "wait", "claim": "c", "where": "w", "perspective": "economics", "mechanisms": [{"rule": "X-1", "path": "doctrine/research.json", "how": "h"}],
              "metric": "pr_merge_hours_median", "target": {"op": "<=", "value": 1.0}, "prediction": "pr_merge_hours_median <= 1 within 24 h"},
              {"id": "F2", "concern": "self", "claim": "c", "where": "w", "perspective": "oversight", "mechanisms": [{"rule": "X-2", "path": "doctrine/research.json", "how": "h"}],
@@ -119,6 +120,18 @@ class Research(unittest.TestCase):
         self.assertNotIn("(latest criticality tick) reads", md)  # WHITEPAPER-2: an unmeasured metric is never given a number
         page = (self.d / "site/research-data.js").read_text()
         self.assertIn('"study_id": "s1"', page)
+
+    def test_formula_lint_flags_shared_openings_and_missing_prose(self):
+        mk = lambda s, prose: {"slug": s, "sections": {"problem": [], "problem_list": [], "approach": ["a b c d.", "x"] if prose else [], "approach_list": [],
+                                                       "practice": ["Put in place the one thing today."] if prose else [], "practice_note": []}}
+        same = [mk(f"p{i}", True) for i in range(4)]
+        for i, p in enumerate(same):
+            p["sections"]["practice"] = [f"{w} the one thing here now." for w in ("Begin with", "Replace", "Count", "Write down")][i:i + 1]
+        self.assertEqual(R.formula_lint(same), [])
+        for p in same:
+            p["sections"]["practice"] = ["Put in place the one thing here now."]
+        self.assertTrue(any("formulaic" in x for x in R.formula_lint(same)))
+        self.assertTrue(any("no authored" in x for x in R.formula_lint([mk("q", False)])))
 
     def test_validate_flags_bad_study(self):
         R.run(self.d, apply=True, with_leads=False)

@@ -226,5 +226,8 @@
     "belief": "An autonomous system is under control when every action it takes is scored on whether it reached its own target.",
     "short": "Hitting the target is enough.",
     "counter": "An action can reach its target and still push something else the system needs out of its limits. A system has to score both, learn which of its actions keep doing harm, and drop them, or it learns only half of what experience teaches."
-  }
+  },
+ "headings": {"problem": "Effective, but at what cost", "approach": "Three levels of survival", "practice": "Adding efficiency and consistency"},
+ "approach_text": ["Pérez López separates three questions: did the action reach its target (effectiveness), what did it do to everything else (efficiency), and does the pattern repeat without growing harm (consistency). A system that only answers the first can win every task and still wear itself out."],
+ "practice_text": ["For each settled action, read every other essential variable before and after, and file a verdict for the side effects as well as the target. When an action class keeps disturbing neighbours, file work against the class.", "Bind each lesson you record to something that can fail: a check, a detector or a test. A lesson held only as a note will be forgotten."]
 }

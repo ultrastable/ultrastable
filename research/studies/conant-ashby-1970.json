@@ -65,5 +65,8 @@
       "target": {"op": ">=", "value": 0.9},
       "prediction": "spec_quality >= 0.9 within 336 h"
     }
-  ]
+  ],
+ "headings": {"problem": "Regulating what you cannot describe", "approach": "The model is the regulator", "practice": "A model you can check"},
+ "approach_text": ["Conant and Ashby show that a regulator which does its job well must contain a model of what it regulates. In practice that means tables of what exists, what it depends on, and what outcome is wanted, kept current by the system rather than by a person."],
+ "practice_text": ["Write down the outcomes your system must hold as variables with limits, then build the graph of what feeds them. Rebuild it every pass so it cannot go stale.", "Treat vague work items as a model failure. If an item has no done check and no live proof, nothing can map it onto a state of the system, so reject it at intake."]
 }

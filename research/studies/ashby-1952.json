@@ -151,5 +151,8 @@
     "belief": "AI systems are smart enough already; what holds them back is model capability.",
     "short": "AI is held back by model capability.",
     "counter": "What holds most AI systems back is an open loop: nothing checks the result against limits and changes the system when it fails. That is an engineering property, and it can be tested."
-  }
+  },
+ "headings": {"problem": "Why the loop never closes", "approach": "What Ashby's second loop does", "practice": "Try it on your own system"},
+ "approach_text": ["Ashby's machine has two feedback loops. Fast one: act, sense, correct. Slow one: when a variable that must stay bounded leaves its bounds, change the fast loop's own settings and keep changing them until things hold. The slow loop never needs to know why; it only needs to know that it has not yet succeeded."],
+ "practice_text": ["Start with the variables whose failure would end the system: money, uptime, whether anyone can still change it. Write each one down with a lower and upper limit. A variable with no limit cannot trigger anything, so it protects nothing.", "Then give the slow loop something it is allowed to change: a threshold, a retry count, a batch size. List those knobs and the range each may move in. Let it step one knob at a time, log the step with a prediction, and keep the change only if the variable came back."]
 }

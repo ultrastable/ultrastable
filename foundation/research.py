@@ -315,8 +315,10 @@ def validate(root=REPO) -> list[str]:
             bad.append(f"{name}: prediction must read '<metric> <op> <number> within <N> h' on its own metric")
     if not bad:  # WHITEPAPER-1: every paper passes the white-paper gate before it is published
         ms = measures(root, pol)
-        for st in studies(root, pol):
-            bad += gate(paper(root, st, ms, {}), st)
+        built = [(st, paper(root, st, ms, {})) for st in studies(root, pol)]
+        for st, pp in built:
+            bad += gate(pp, st)
+        bad += formula_lint([pp for _, pp in built])  # RESEARCH-VOICE-1
     page = root / pol.get("page_module", "")
     if page.is_file():
         got = re.findall(r'"study_id": "([^"]+)"', page.read_text(encoding="utf-8"))
@@ -408,42 +410,55 @@ def cite(refs, key) -> str:
 
 
 def sections(study, fs, met, lim, method, refs) -> dict:
+    """RESEARCH-VOICE-1 (Rowan, 2026-12-01): "the research is formulaic and everything sounds the same ... like AI slop." The prose of a paper is the
+    study's own (approach_text, practice_text, headings); this function adds only what is measured: the study's summary, each finding's concern and
+    claim, the mechanism that answers it, and which findings hold today. No sentence frame is shared between papers; formula_lint() fails the build if one is."""
     mp = study.get("misperception") or {}
     own = study.get("institution") == "Ultrastable"
     src = cite(refs, study["id"]) if not own else cite(refs, "ultrastable")
     ash = cite(refs, "ashby1952") if study["id"] != "ashby-1952" else src
     me = cite(refs, "ultrastable")
-    summary = []
+    summary = [study.get("paper_frame") or f"We read {study['title']} for what it means to anyone running an autonomous system."]
     if mp:
-        summary.append(f"Many people believe that {_lc(mp['belief'])} This paper argues otherwise: {_lc(mp['counter'])}")
-    summary.append(study.get("paper_frame") or f"We read {study['title']} for what it means to anyone running an autonomous system.")
-    summary.append(f"It is written for people who build or run AI systems and want them to keep working without someone watching. It names {len(fs)} concrete problems, "
-                   "the mechanism that answers each one, and how to put that mechanism in place.")
+        summary.append(mp["counter"])
     problem = [f"{study['summary']} {src}"]
-    if mp:
-        problem.append(f"This matters now because the usual answer, {_lc(mp['short']).rstrip('.')}, sends teams after the wrong fix. A better model or another reviewer "
-                       "does not close a loop that nothing checks.")
-    problem.append("The problems in detail:")
     problem_list = [f"{f['concern']}. {f['claim']} {src}" for f in fs]
-    approach = [f"The approach follows Ashby's ultrastable system {ash}: a first loop acts on the world, and a second loop changes the first loop's settings "
-                "whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.",
-                f"Ultrastable is that design as working code {me}. For each problem above it uses a specific mechanism:"]
+    approach = [f"{x} {ash}" if i == 0 else x for i, x in enumerate(study.get("approach_text") or [])]
+    approach.append(f"In the code {me}:")
     approach_list = [f"{f['concern']}: " + "; ".join(f"{m['how']} ({m['rule']}, `{m['path']}`)" for m in f["mechanisms"]) for f in fs]
-    practice = ["To apply this to your own system, one step per problem:"]
-    practice_list = [f"{f['concern']}. Put in place: {f['mechanisms'][0]['how']}. Check it with one number, {f['metric_label']}, and set a limit for it "
-                     f"({f['target']['op']} {f['target']['value']} is the limit we use)." for f in fs]
-    measured = [f for f in fs if f["measured"] is not None]
-    if measured:
-        note = (f"In our own system, {met} of {len(fs)} of these checks pass today. "
-                        + " ".join(f"{f['metric_label'][0].upper() + f['metric_label'][1:]} reads {f['measured']} (n = {f['n']}; source: {f['source']})." for f in measured[:3])
-                        + " Where a check fails, a work item carries the fix, and it closes only when the same check passes.")
-    else:
-        note = None
+    practice = list(study.get("practice_text") or [])
+    open_ = [f for f in fs if f["status"] != "met"]
+    note = None
+    if fs:
+        if not open_:
+            note = "Every finding above holds on the system's own records right now."
+        else:
+            lead = "None of these findings holds yet" if met == 0 else f"{met} of {len(fs)} findings hold"
+            note = lead + ". Short of target: " + "; ".join((f"{_lc(f['concern'])} ({f['metric_label']} reads {f['measured']}, n = {f['n']}, from {f['source']})" if f["measured"] is not None else f"{_lc(f['concern'])} (not measured yet)") for f in open_[:3]) + "."
     action = ["Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
               "Start a system of your own on the same foundation: https://ultrastable.io/start",
               "Follow new papers by feed: https://ultrastable.io/research.atom"]
     return {"summary": summary, "problem": problem, "problem_list": problem_list, "approach": approach, "approach_list": approach_list,
-            "practice": practice, "practice_list": practice_list, "practice_note": [note] if note else [], "tradeoffs": lim, "action": action}
+            "practice": practice, "practice_note": [note] if note else [], "tradeoffs": lim, "action": action,
+            "headings": {**{"summary": "Summary", "tradeoffs": "Limits", "action": "Next"}, **(study.get("headings") or {})}}
+
+
+def formula_lint(papers) -> list[str]:
+    """RESEARCH-VOICE-1: no four-word sentence opening may recur in four or more papers, and no paper may lack authored prose."""
+    seen: dict[str, set] = {}
+    bad = []
+    for p in papers:
+        s = p.get("sections") or {}
+        if not s.get("practice") or len(s.get("approach", [])) < 2:
+            bad.append(f"{p['slug']}: no authored approach or practice prose (study needs approach_text and practice_text)")
+        for k in ("problem", "problem_list", "approach", "approach_list", "practice", "practice_note"):
+            for para in s.get(k, []):
+                for sent in re.split(r"(?<=[.;:])\s+", para):
+                    w = re.sub(r"[^a-z ]", "", sent.lower()).split()
+                    if len(w) >= 7:
+                        seen.setdefault(" ".join(w[:4]), set()).add(p["slug"])
+    bad += [f"formulaic: {len(v)} papers open a sentence with '{k}'" for k, v in sorted(seen.items()) if len(v) >= 4]
+    return bad
 
 
 NUM = re.compile(r"(?<![\w.`/-])\d+(?:\.\d+)?%?")
@@ -490,7 +505,7 @@ def gate(p, study=None) -> list[str]:
     bad = [f"{p['slug']}: missing section {k}" for k in SECTIONS if not sec.get(k)]
     if not sec.get("problem_list"):
         bad.append(f"{p['slug']}: no concrete problem stated")
-    if not sec.get("practice_list"):
+    if not sec.get("practice"):
         bad.append(f"{p['slug']}: no step a reader can take")
     if not any("https://" in a for a in sec.get("action") or []):
         bad.append(f"{p['slug']}: call to action has no link")
@@ -514,9 +529,8 @@ def paper(root, study, ms, lds) -> dict:
     met = sum(1 for f in fs if f["status"] == "met")
     w = ms["_window"]
     abstract = (f"{', '.join(study['authors'])} ({study['institution']}): {study['summary']} "
-                f"{study.get('paper_frame', 'We map each finding to the mechanisms Ultrastable uses and test each mapping against this system’s own records.')} "
-                f"{met} of {len(fs)} are met today; each one that is not is an open work item with a closing probe, "
-                "and this paper is regenerated from the measurements after every merge.")
+                f"{study.get('paper_frame', 'We test the study against this system’s own records.')} "
+                f"{met} of {len(fs)} findings hold today.")
     lim = limits(study, ms)
     method = ("Metrics come from the system's own files: ops/research/prs.json (closed pull requests read from GitHub), ops/deploys.jsonl, ops/criticality.jsonl, ops/ultrastability.jsonl, doctrine/ultrastability.json, the loop registry and git history. "
               "Reproduce with `python3 -m foundation research --report`; every finding not met has a Q-RES item whose closing probe is `python3 -m foundation research --probe STUDY:F`.")
@@ -532,8 +546,8 @@ def paper(root, study, ms, lds) -> dict:
 
 def markdown(p) -> str:
     sec = p["sections"]
-    names = {"summary": "Executive summary", "problem": "1. The problem", "approach": "2. The approach", "practice": "3. Putting it into practice",
-             "tradeoffs": "4. Trade-offs and limits", "action": "5. Next steps"}
+    names = {**{"summary": "Summary", "problem": "The problem", "approach": "The approach", "practice": "In practice", "tradeoffs": "Limits", "action": "Next"},
+             **(sec.get("headings") or {})}
     L = [f"<!-- GENERATED by foundation/research.py (RESEARCH-1, WHITEPAPER-2). Do not edit; regenerated after every merge. -->", f"# {p['title']}", "",
          "*An Ultrastable white paper. Ultrastable is the foundation for any autonomous system.*", ""]
     for k in SECTIONS:

@@ -80,5 +80,8 @@
    },
    "prediction": "second_loop_kept_share >= 0.25 within 72 h"
   }
- ]
+ ],
+ "headings": {"problem": "Targets without hands", "approach": "Reference, perception, output", "practice": "Giving each target a knob"},
+ "approach_text": ["In Powers's account a control loop has a reference, a sensed value and an output that can move the sensed value. Remove the output and the loop is open. We list every target in the goals file and count how many have a knob the system may turn."],
+ "practice_text": ["Open your goals file and put a column beside each target for the knob that moves it. Where the column is empty, either find a safe knob or mark the target measure-only and let it raise work items instead.", "Then read the result. Each step gets a verdict, and only steps that brought the variable back are kept."]
 }

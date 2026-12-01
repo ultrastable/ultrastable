@@ -107,5 +107,8 @@
    "prediction": "kg_systems_share >= 1 within 168 h"
   }
  ],
- "source_id": "canon:beer-1972"
+ "source_id": "canon:beer-1972",
+ "headings": {"problem": "A firm that cannot see itself", "approach": "Five functions in code", "practice": "Checking your own firm against the model"},
+ "approach_text": ["Beer's viable system model names five jobs any surviving organization does: operate, coordinate, control, look outward, and set identity. We map each to a manager in the registry, with the loops it owns and the code that settles what it files."],
+ "practice_text": ["Take your own organization and ask, for each of the five jobs, who or what does it. If a job has no owner, or its owner reports on itself without an outside check, that is the weak point.", "Make operations prove themselves: have each deploy read back what is live and compare it to what was meant to ship. Keep a written memory of what was learned, in a form something can query."]
 }

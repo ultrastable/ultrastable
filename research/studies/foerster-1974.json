@@ -82,5 +82,8 @@
    "prediction": "spec_quality >= 0.9 within 72 h"
   }
  ],
- "source_id": "canon:vonfoerster-1974"
+ "source_id": "canon:vonfoerster-1974",
+ "headings": {"problem": "The grader grades itself", "approach": "Second-order observation", "practice": "Auditing your own measurements"},
+ "approach_text": ["Von Foerster's point is that an observer is part of what it observes. A research program that reports on itself needs measurements it cannot adjust, so every figure here is read from ledgers the program does not write."],
+ "practice_text": ["When you publish results about your own system, name the file each number came from and make the reader able to rerun the read. Publish what failed beside what passed.", "Run the same rule on the instructions you give your agents. If two agents can read one instruction two ways, the observer is misreading, and the fix is a stricter intake gate."]
 }

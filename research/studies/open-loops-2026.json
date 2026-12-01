@@ -155,5 +155,8 @@
       },
       "prediction": "self_deploys >= 1 within 336 h"
     }
-  ]
+  ],
+ "headings": {"problem": "The person in every step", "approach": "What a closed loop requires", "practice": "Closing a loop"},
+ "approach_text": ["A loop is closed when the system itself notices the outcome and acts on it. We count the places a person still appears in the path, and treat each as an open loop with its own work item and probe."],
+ "practice_text": ["Walk one change from idea to production and mark every point where it waits for a person. Replace each wait with an automatic owner, a trigger and a probe, in that order.", "Count human touches in the denominator of your own score. A number that ignores them makes the dependence invisible."]
 }

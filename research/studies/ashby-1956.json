@@ -65,5 +65,8 @@
       "target": {"op": ">=", "value": 0.95},
       "prediction": "deploy_verified_share >= 0.95 within 168 h"
     }
-  ]
+  ],
+ "headings": {"problem": "Fewer responses than problems", "approach": "Matching variety to disturbance", "practice": "Counting your responses"},
+ "approach_text": ["Requisite variety is a counting rule: a regulator can hold a system steady only if it has at least as many distinct responses as the disturbances have distinct effects. Two ways to meet it are to add responses or to cut the disturbances that reach the regulator."],
+ "practice_text": ["Make a list of the kinds of trouble your system has actually had in the last quarter. Next to each, write the response that handled it without a person. Rows with an empty right-hand side are your gaps; they are also your next work items.", "Do not stop at writing the response. Give each one a check against the live system, because a response nobody verifies is only a hope about the world."]
 }

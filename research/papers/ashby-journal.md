@@ -3,21 +3,15 @@
 
 *An Ultrastable white paper. Ultrastable is the foundation for any autonomous system.*
 
-## Executive summary
-
-Many people believe that more feedback loops make an autonomous system more stable. This paper argues otherwise: loops that adapt at the same time on shared settings undo each other's work. Many loops are stable only when something keeps their trials apart and judges each change against the whole system.
+## Summary
 
 Ashby kept a journal for 44 years: 7,189 pages, indexed by his own hand. Its entries on the multistable system, DAMS and society return again and again to one problem: many parts adapting at once, each judging its change by a common indicator, undo each other. We took the archive's index as data, stated each principle in our own words with Ashby's page numbers, checked every one against this system's code, and built what was missing: a disperser that lets only one trial run on a shared step-function, a reading of the collisions that happened before it, and a search whose noise grows with the deviation.
 
-It is written for people who build or run AI systems and want them to keep working without someone watching. It names 7 concrete problems, the mechanism that answers each one, and how to put that mechanism in place.
+Loops that adapt at the same time on shared settings undo each other's work. Many loops are stable only when something keeps their trials apart and judges each change against the whole system.
 
-## 1. The problem
+## When several loops adapt together
 
 Ashby's journal works out, page by page, how a system made of many parts can adapt: a multistable system whose parts adapt separately, kept apart by dispersion, testing the whole against the whole, losing versatility as step-functions are used up, and needing noise in proportion to how far an essential variable has strayed. [1]
-
-This matters now because the usual answer, more loops, more stability, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.
-
-The problems in detail:
 
 1. Many parts adapting on one shared setting at once. Ashby: parts of a multistable system can adapt simultaneously provided channel width is adequate and a disperser is provided (p. 4641); separate clusters adapt in the way that gives minimal interaction (p. 4178); trials within a larger trial only if functionally disconnected while they run (p. 4547). Two variables trying changes on the same step-function at once each judge the other's change as their own. [1]
 2. Judging a change only by the variable it was made for. Ashby: in the multistable system each part is not tested against its own environment alone, but the whole against the whole (p. 2889); making one variable more self-stable can make the whole unstable (p. 2423); parts communicate through the environment (p. 4215). [1]
@@ -27,11 +21,11 @@ The problems in detail:
 6. Principles that stay words. Ashby: 'knowing' means controlling (p. 4292); knowledge must mean control if it is to be objective (p. 4303). A principle taken from the journal counts only when it is code with a probe that finds it. [1]
 7. A concept in the register that the code does not carry. A concept named in the register is a claim that the code implements it. We read every mechanism the register names and count the concepts whose mechanisms all resolve in the repository. [1]
 
-## 2. The approach
+## One trial per knob
 
-The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.
+The journal's multistable system is many ultrastable parts that share variables. Each part changing its settings is fine alone, but two parts changing one shared setting hide each other's effect. The fix in code is a lock: one unsettled trial per step-function, and later steps wait. [2]
 
-Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:
+In the code [3]:
 
 1. Many parts adapting on one shared setting at once: one trial per step-function at a time: a function under an unsettled trial holds every newcomer, and among newcomers the variable that has waited longest goes first (MULTISTABLE-1, `foundation/ultrastability.py`)
 2. Judging a change only by the variable it was made for: every settled action is read against every other essential variable of its scope (FREELY-ADAPTIVE-1, `foundation/freeadapt.py`)
@@ -41,28 +35,22 @@ Ultrastable is that design as working code [3]. For each problem above it uses a
 6. Principles that stay words: each principle names the code that carries it and a probe; the check fails a built principle whose probe does not pass (ASHBY-ARCHIVE-1, `doctrine/ashby-archive.json`)
 7. A concept in the register that the code does not carry: each concept lists the mechanisms that implement it (ASHBY-KERNEL-1, `doctrine/ashby-concepts.json`); the check fails when a mechanism or marker is gone (ASHBY-KERNEL-1, `foundation/ashbymap.py`)
 
-## 3. Putting it into practice
+## Running more than one loop
 
-To apply this to your own system, one step per problem:
+If more than one automated process can tune the same parameter, put a single owner in front of it. Record which trial currently holds each parameter, and make every other step on it wait until the verdict is in.
 
-1. Many parts adapting on one shared setting at once. Put in place: one trial per step-function at a time: a function under an unsettled trial holds every newcomer, and among newcomers the variable that has waited longest goes first. Check it with one number, share of the second loop's parameter steps in the last 7 days that changed a step-function another variable's trial already held (MULTISTABLE-1), and set a limit for it (<= 0 is the limit we use).
-2. Judging a change only by the variable it was made for. Put in place: every settled action is read against every other essential variable of its scope. Check it with one number, share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py), and set a limit for it (>= 0.8 is the limit we use).
-3. Running out of step-functions. Put in place: versatility counts the step-functions that can still move in a declared direction. Check it with one number, share of declared step-functions that can still move in a direction their steps declare (ops: doctrine files the ladders name), and set a limit for it (>= 0.8 is the limit we use).
-4. A search that ignores how far out the variable is. Put in place: the search draws first within a window around the current value whose width grows with the deviation, then over the whole range. Check it with one number, share of second-order steps that brought the variable back inside its limits and were kept, and set a limit for it (>= 0.25 is the limit we use).
-5. Taking from an archive what is convenient. Put in place: every keyword and category gets a disposition; pending ones become work items a few per pass, most-referenced first. Check it with one number, share of Ashby's index keywords and Other Index categories with a disposition in doctrine/ashby-archive.json (ASHBY-ARCHIVE-1), and set a limit for it (>= 1.0 is the limit we use).
-6. Principles that stay words. Put in place: each principle names the code that carries it and a probe; the check fails a built principle whose probe does not pass. Check it with one number, share of principles taken from Ashby's journal that are code with a passing probe (doctrine/ashby-archive.json), and set a limit for it (>= 1.0 is the limit we use).
-7. A concept in the register that the code does not carry. Put in place: each concept lists the mechanisms that implement it. Check it with one number, share of concepts in doctrine/ashby-concepts.json whose every named mechanism resolves to a file and marker in this repository, and set a limit for it (>= 1.0 is the limit we use).
+Judge each change against every variable it could touch, not only the one it was aimed at. A fix that brings latency down by letting errors up has moved the trouble, not removed it.
 
-In our own system, 3 of 7 of these checks pass today. Share of the second loop's parameter steps in the last 7 days that changed a step-function another variable's trial already held (MULTISTABLE-1) reads 0.562 (n = 80; source: ops/ultrastability.jsonl steps against doctrine/ultrastability.json ladders). Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py) reads 0.884 (n = 216; source: ops/decisions/outcomes.jsonl, ops/growth/experiments.json and ops/ultrastability.jsonl). Share of declared step-functions that can still move in a direction their steps declare (ops: doctrine files the ladders name) reads 1.0 (n = 13; source: doctrine/ultrastability.json ladders and the files they name). Where a check fails, a work item carries the fix, and it closes only when the same check passes.
+3 of 7 findings hold. Short of target: many parts adapting on one shared setting at once (share of the second loop's parameter steps in the last 7 days that changed a step-function another variable's trial already held (MULTISTABLE-1) reads 0.562, n = 80, from ops/ultrastability.jsonl steps against doctrine/ultrastability.json ladders); a search that ignores how far out the variable is (share of second-order steps that brought the variable back inside its limits and were kept reads 0.012, n = 169, from ops/ultrastability.jsonl verdicts); taking from an archive what is convenient (share of Ashby's index keywords and Other Index categories with a disposition in doctrine/ashby-archive.json (ASHBY-ARCHIVE-1) reads 0.996, n = 693, from doctrine/ashby-archive.json (foundation/ashbyarchive.py)).
 
-## 4. Trade-offs and limits
+## Limits
 
 - Reading. The register is built from the archive's index pages, not from the handwritten page images; each principle cites the pages its index entries name. The journal's wording is not copied: principles are stated in our own words.
 - Coverage. Every keyword and category carries a disposition (mapped, background, not applicable or pending); pending ones are filed as work a few per pass, most-referenced first, so the share triaged rises over time rather than being claimed at once.
 - Collision history. The collision share reads the last 7 days of the second loop's steps, most of which ran before the disperser existed, so it falls only as those steps leave the window.
 - Source. Journal archive, version journal 1928 to 1972, digital archive 2008.
 
-## 5. Next steps
+## Next
 
 - Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable
 - Start a system of your own on the same foundation: https://ultrastable.io/start

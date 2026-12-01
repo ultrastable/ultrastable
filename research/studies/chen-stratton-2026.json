@@ -212,5 +212,8 @@
     "short": "More AI code means a bigger human review queue.",
     "counter": "Review is a bottleneck only when a person is the gate. Replace the queue with checks that can fail, live verification and automatic revert, and measure quality instead of waiting."
   },
-  "scale_compare": "a study of 655 firms over more than five years"
+  "scale_compare": "a study of 655 firms over more than five years",
+ "headings": {"problem": "Where review became the bottleneck", "approach": "What replaces the review queue", "practice": "Moving review into the checks"},
+ "approach_text": ["The study's worry is plain: when agents write more code, people reading pull requests become the limit. Our answer is to move review into the pipeline. A green pull request merges itself, every deploy is read back against production, and a failed read-back rolls the change back."],
+ "practice_text": ["Count what you ship by what is verified live, not by commits or lines. Then look at where a change waits: if the longest wait is a person, replace that wait with a check that can fail loudly.", "Give the merge lane a rule against stubs and elided code, because the cost the study measures comes from changes that look finished and are not. Register every approval step as a single point of failure and remove it or back it up."]
 }
