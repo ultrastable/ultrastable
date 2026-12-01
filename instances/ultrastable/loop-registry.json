@@ -4476,7 +4476,8 @@
    ],
    "workflows": [
     "outcome-watch.yml"
-   ]
+   ],
+   "server_owner": "github-actions"
   }
  ],
  "launch_registry": "instances/ultrastable/loops.json"

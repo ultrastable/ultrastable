@@ -405,6 +405,14 @@
     "17 5 * * *"
    ]
   },
+  "outcome-watch.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "17 */6 * * *"
+   ]
+  },
   "outreach.yml": {
    "events": [
     "workflow_dispatch"

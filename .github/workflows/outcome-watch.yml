@@ -32,6 +32,7 @@ jobs:
       - name: Read the live feeds, judge, file and escalate, allocate
         run: python3 -m foundation outcomewatch --run --apply
       - name: Land the series, the allocation and the items through the main writer
-        run: python3 scripts/land_data.py "chore(outcomewatch): live outcome readings and allocation" ops/outcomes.jsonl ops/portfolio.json docs/issues
+        run: |
+          python3 scripts/land_data.py "chore(outcomewatch): live outcome readings and allocation" ops/outcomes.jsonl ops/portfolio.json docs/issues
         env:
           GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
