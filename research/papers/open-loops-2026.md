@@ -22,7 +22,7 @@ We are not claiming the belief is false. We are claiming it is testable, and tha
 
 ## In the code today
 
-3 of 6 findings hold in the running system. Each line is re-read from the system's records after every merge.
+3 of 6 findings hold in the running system.
 
 - **O1, Every loop says how it closes**: holds. Share of registered loops that declare a closing probe and a server-side owner: 1.0 against >= 1.0 (n = 121; instances/ultrastable/loop-registry.json (declared)). Code: `foundation/loopowner.py`, `instances/ultrastable/loop-registry.json`.
 - **O2, Merging needs no person**: holds. Median hours from a pull request opening to its merge: 0.18 against <= 1.0 (n = 388; GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-01T12:10:16Z). Code: `seed/worker/src/sweeper.js`, `seed/worker/src/lane.js`.

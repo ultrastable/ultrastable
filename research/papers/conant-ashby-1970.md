@@ -17,7 +17,7 @@ This is the cheapest gap in the set to close, because it is about writing work d
 
 ## In the code today
 
-2 of 3 findings hold in the running system. Each line is re-read from the system's records after every merge.
+2 of 3 findings hold in the running system.
 
 - **R1, A regulator with no model of the regulated system**: holds. Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending: 1.0 against >= 1.0 (n = 7; doctrine/knowledge-graph.json (declared)). Code: `seed/worker/src/datagraph.js`, `doctrine/knowledge-graph.json`.
 - **R2, A model with no stated outcomes to hold**: holds. Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 against >= 1.0 (n = 19; doctrine/ultrastability.json). Code: `doctrine/ultrastability.json`.

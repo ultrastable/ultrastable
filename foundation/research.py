@@ -585,7 +585,7 @@ def markdown(p) -> str:
         else:
             L += [b["p"], ""]
     word = {"met": "holds", "not-met": "does not hold yet", "unmeasured": "not measured yet"}
-    L += ["## In the code today", "", f"{p['met']} of {p['total']} findings hold in the running system. Each line is re-read from the system's records after every merge.", ""]
+    L += ["## In the code today", "", f"{p['met']} of {p['total']} findings hold in the running system.", ""]
     for r in p["ledger"]:
         L.append(f"- **{r['id']}, {r['concern']}**: {word[r['status']]}. {r['metric'][0].upper() + r['metric'][1:]}: {_reading(r)}. Code: "
                  + ", ".join(f"`{c}`" for c in r["code"]) + (f". Work item {r['item']}." if r["item"] else "."))

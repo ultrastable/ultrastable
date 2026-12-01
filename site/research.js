@@ -37,7 +37,7 @@ function paperPage(p, asOf) {
   const body = (p.body || Object.values(p.sections || {}).flat().map(x => ({ p: x }))).map(b => b.h ? `<h2>${esc(b.h)}</h2>` : b.list ? `<ul>${b.list.map(x => `<li>${code(x)}</li>`).join("")}</ul>` : `<p>${code(b.p)}</p>`).join("");
   const rows = (p.ledger || []).map(r => `<tr><td><strong>${esc(r.id)}</strong> ${esc(r.concern)}</td><td>${r.code.map(c => `<a href="https://github.com/ultrastable/ultrastable/blob/main/${esc(c)}"><code>${esc(c)}</code></a>`).join("<br>")}</td>`
     + `<td>${esc(r.metric)}: ${esc(fmt(r.measured))} against ${esc(r.target)}<br><span class="muted">n = ${esc(fmt(r.n))}; ${esc(r.source)}</span></td><td>${esc(WORD[r.status])}${r.item ? `<br><span class="muted">${esc(r.item)}</span>` : ""}</td></tr>`).join("");
-  const ledger = `<section><h2>In the code today</h2><p>${esc(p.met)} of ${esc(p.total)} findings hold in the running system, re-read from its records after every merge.</p>`
+  const ledger = `<section><h2>In the code today</h2><p>${esc(p.met)} of ${esc(p.total)} findings hold in the running system.</p>`
     + `<div class="table-wrap"><table><thead><tr><th>Finding</th><th>Code</th><th>Live reading</th><th>Today</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
   const refs = `<section><h2>References</h2><ol>${(p.references || []).map(r => `<li>${esc(r.text)}${r.url ? ` <a href="${esc(r.url)}">${esc(r.url)}</a>` : ""}</li>`).join("")}</ol></section>`;
   return `<article class="paper"><div class="head"><p><a href="/research">Research</a></p><h1>${esc(p.title)}</h1><p class="muted">Updated ${esc(asOf)}</p>${share(p)}</div>`

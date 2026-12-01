@@ -26,7 +26,7 @@ The reason to publish it anyway is the fourth variable. If a paper says somethin
 
 ## In the code today
 
-1 of 5 findings hold in the running system. Each line is re-read from the system's records after every merge.
+1 of 5 findings hold in the running system.
 
 - **S1, A person acting as the slow loop**: does not hold yet. Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 69 against <= 0 (n = None; ops/provenance.jsonl, last 7 days). Code: `foundation/ultrastability.py`. Work item Q-RES-second-loop-2026-S1.
 - **S2, A slow loop that never learns**: does not hold yet. Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 against >= 0.25 (n = 169; ops/ultrastability.jsonl verdicts). Code: `foundation/ultrastability.py`. Work item Q-RES-second-loop-2026-S2.

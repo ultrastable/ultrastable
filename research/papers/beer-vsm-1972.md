@@ -21,7 +21,7 @@ All three hold today. They are the easier parts of the model. Coordination and p
 
 ## In the code today
 
-3 of 3 findings hold in the running system. Each line is re-read from the system's records after every merge.
+3 of 3 findings hold in the running system.
 
 - **B1, A unit that is not itself viable**: holds. Share of manager roles in doctrine/managers.json that name code, a clock, a closing probe and the code that settles what they file: 1.0 against >= 1.0 (n = 18; doctrine/managers.json). Code: `doctrine/managers.json`, `foundation/managers.py`.
 - **B2, Operations judged by their own reports**: holds. Share of uploaded deploys proven live against their commit: 0.999 against >= 0.95 (n = 1145; ops/deploys.jsonl (same window)). Code: `ops/deploys.jsonl`, `seed/worker/src/progress.js`.

@@ -17,7 +17,7 @@ Powers also insists that an output means nothing unless the result is read back.
 
 ## In the code today
 
-0 of 2 findings hold in the running system. Each line is re-read from the system's records after every merge.
+0 of 2 findings hold in the running system.
 
 - **P1, A target with no actuator**: does not hold yet. Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn: 0.429 against >= 0.5 (n = 7; seed/autonomy/goals.json). Code: `seed/autonomy/goals.json`, `seed/worker/src/goals.js`. Work item Q-RES-powers-1973-P1.
 - **P2, Control without reading the result**: does not hold yet. Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 against >= 0.25 (n = 169; ops/ultrastability.jsonl verdicts). Code: `foundation/ultrastability.py`, `seed/worker/src/goals.js`. Work item Q-RES-powers-1973-P2.

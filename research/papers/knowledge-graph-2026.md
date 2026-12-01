@@ -23,7 +23,7 @@ The graph is in place in every system, and that much is measured. Whether its le
 
 ## In the code today
 
-1 of 1 findings hold in the running system. Each line is re-read from the system's records after every merge.
+1 of 1 findings hold in the running system.
 
 - **K1, The graph keeps itself current**: holds. Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending: 1.0 against >= 1 (n = 7; doctrine/knowledge-graph.json (declared)). Code: `foundation/datagraph.py`, `seed/worker/src/graphai.js`.
 

@@ -21,7 +21,7 @@ The hardest of the five is the fourth. The homeostat's search ends when somethin
 
 ## In the code today
 
-4 of 5 findings hold in the running system. Each line is re-read from the system's records after every merge.
+4 of 5 findings hold in the running system.
 
 - **A1, An essential variable without limits**: holds. Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 against >= 1.0 (n = 19; doctrine/ultrastability.json). Code: `doctrine/ultrastability.json`, `foundation/ultrastability.py`.
 - **A2, A second loop that never acts**: holds. Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 against >= 1 (n = 39595; ops/ultrastability.jsonl). Code: `foundation/ultrastability.py`, `.github/workflows/watchdog.yml`.

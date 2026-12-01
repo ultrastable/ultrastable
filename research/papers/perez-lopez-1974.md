@@ -23,7 +23,7 @@ Several findings still fail, and the ledger shows which. The hardest is the last
 
 ## In the code today
 
-2 of 7 findings hold in the running system. Each line is re-read from the system's records after every merge.
+2 of 7 findings hold in the running system.
 
 - **P1, A control system that only corrects deviations from plans**: does not hold yet. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.241 against >= 0.9 (n = None; foundation/specgate.py over docs/issues). Code: `seed/worker/src/goals.js`, `seed/worker/src/planner.js`, `seed/scripts/specgate.py`. Work item Q-RES-perez-lopez-1974-P1.
 - **P2, Not knowing that an essential variable is disturbed**: does not hold yet. Share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl): 0.723 against >= 0.95 (n = 47; ops/ultrastability.jsonl, latest reading per variable in the last 7 days). Code: `foundation/ultrastability.py`, `foundation/redteam.py`. Work item Q-RES-perez-lopez-1974-P2.

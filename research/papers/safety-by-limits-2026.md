@@ -23,7 +23,7 @@ Limits only protect what someone thought to limit. A system can stay inside ever
 
 ## In the code today
 
-4 of 6 findings hold in the running system. Each line is re-read from the system's records after every merge.
+4 of 6 findings hold in the running system.
 
 - **S1, Everything that matters has limits**: holds. Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 against >= 1.0 (n = 19; doctrine/ultrastability.json). Code: `foundation/ultrastability.py`.
 - **S2, Unreviewed changes are not reverted more**: holds. Commits on main whose subject starts with Revert, per merged pull request in the window: 0.0 against <= 0.05 (n = 388; git log of main, subjects starting with Revert). Code: `seed/worker/src/sweeper.js`, `foundation/redmain.py`.

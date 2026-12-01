@@ -17,7 +17,7 @@ All three hold today. That is less than it sounds. Ashby's law sets a floor, not
 
 ## In the code today
 
-3 of 3 findings hold in the running system. Each line is re-read from the system's records after every merge.
+3 of 3 findings hold in the running system.
 
 - **V1, A loop with no response at all**: holds. Share of registered loops that declare a closing probe and a server-side owner: 1.0 against >= 1.0 (n = 121; instances/ultrastable/loop-registry.json (declared)). Code: `instances/ultrastable/loop-registry.json`.
 - **V2, A regulator that never adds a response**: holds. Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 against >= 1 (n = 39595; ops/ultrastability.jsonl). Code: `seed/worker/src/regulation.js`, `foundation/ultrastability.py`.

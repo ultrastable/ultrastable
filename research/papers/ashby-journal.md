@@ -21,7 +21,7 @@ A handful of index entries are not yet triaged, and four concepts in the registe
 
 ## In the code today
 
-3 of 7 findings hold in the running system. Each line is re-read from the system's records after every merge.
+3 of 7 findings hold in the running system.
 
 - **J1, Many parts adapting on one shared setting at once**: does not hold yet. Share of the second loop's parameter steps in the last 7 days that changed a step-function another variable's trial already held (MULTISTABLE-1): 0.562 against <= 0 (n = 80; ops/ultrastability.jsonl steps against doctrine/ultrastability.json ladders). Code: `foundation/ultrastability.py`. Work item Q-RES-ashby-journal-J1.
 - **J2, Judging a change only by the variable it was made for**: holds. Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py): 0.884 against >= 0.8 (n = 216; ops/decisions/outcomes.jsonl, ops/growth/experiments.json and ops/ultrastability.jsonl). Code: `foundation/freeadapt.py`.

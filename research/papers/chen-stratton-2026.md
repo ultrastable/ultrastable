@@ -23,7 +23,7 @@ There is also a gap we do not hide. Most of the changes merged here were opened 
 
 ## In the code today
 
-5 of 7 findings hold in the running system. Each line is re-read from the system's records after every merge.
+5 of 7 findings hold in the running system.
 
 - **F1, More code is not more shipped work**: holds. Verified live deploys per merged pull request in the same window: 2.948 against >= 0.5 (n = 388; ops/deploys.jsonl and the pull request snapshot). Code: `foundation/criticality.py`, `site/progress.js`.
 - **F2, Review becomes the bottleneck**: holds. Median hours from a pull request opening to its merge: 0.18 against <= 1.0 (n = 388; GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-01T12:10:16Z). Code: `seed/worker/src/sweeper.js`, `seed/worker/src/handoff.js`, `foundation/lanewatch.py`.
