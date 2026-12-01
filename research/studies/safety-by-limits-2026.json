@@ -150,8 +150,5 @@
       },
       "prediction": "loops_closing_probe_share >= 1 within 168 h"
     }
-  ],
- "headings": {"problem": "Safety without an approval queue", "approach": "Limits instead of approvals", "practice": "Replacing approval with limits"},
- "approach_text": ["The usual safety answer is a person who approves. Here the answer is a limit: declared variables, hard stops, and automatic reversion. One committed file or worker variable halts every schedule, webhook and workflow."],
- "practice_text": ["Make a list of what an approver is currently protecting you from. For each item, decide whether a limit, a check or a rollback could do the job, and build that. Keep the halt switch where one change stops everything.", "Measure the result: how many changes get reverted, how much work is thrown away, and whether what ships is proven live."]
+  ]
 }

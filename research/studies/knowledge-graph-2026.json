@@ -57,8 +57,5 @@
       },
       "prediction": "kg_systems_share >= 1 within 336 h"
     }
-  ],
- "headings": {"problem": "Knowledge nobody queries", "approach": "A graph that rebuilds daily", "practice": "Keeping a graph honest"},
- "approach_text": ["A knowledge graph is only worth having if it stays current without anyone tending it. Ours is rebuilt each day from the work items, studies and rules, and a probe fails when the graph is older than the data."],
- "practice_text": ["Build the graph from the files you already have, not a separate database someone must update. Add a freshness probe and let it fail the build when the graph lags."]
+  ]
 }

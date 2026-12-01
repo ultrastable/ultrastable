@@ -176,8 +176,5 @@
   "belief": "More feedback loops make an autonomous system more stable.",
   "short": "More loops, more stability.",
   "counter": "Loops that adapt at the same time on shared settings undo each other's work. Many loops are stable only when something keeps their trials apart and judges each change against the whole system."
- },
- "headings": {"problem": "When several loops adapt together", "approach": "One trial per knob", "practice": "Running more than one loop"},
- "approach_text": ["The journal's multistable system is many ultrastable parts that share variables. Each part changing its settings is fine alone, but two parts changing one shared setting hide each other's effect. The fix in code is a lock: one unsettled trial per step-function, and later steps wait."],
- "practice_text": ["If more than one automated process can tune the same parameter, put a single owner in front of it. Record which trial currently holds each parameter, and make every other step on it wait until the verdict is in.", "Judge each change against every variable it could touch, not only the one it was aimed at. A fix that brings latency down by letting errors up has moved the trouble, not removed it."]
+ }
 }

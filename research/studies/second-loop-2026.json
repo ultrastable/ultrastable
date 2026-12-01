@@ -130,8 +130,5 @@
    },
    "prediction": "essential_bounded_share >= 1.0 within 24 h"
   }
- ],
- "headings": {"problem": "Who plays the slow loop", "approach": "What we counted", "practice": "Taking a person out of the slow loop"},
- "approach_text": ["Ashby's slow loop changes the rules when the fast loop cannot cope. In this project a person played that part, by sending messages that redirected the system. We turned that dependence into variables: owner interventions, the keep rate of the loop's own steps, the quality of work specs, and the share of paper findings that hold."],
- "practice_text": ["Log every time a person redirects your system, and treat each as a slow-loop action you have not yet automated. Count them weekly and give the count a limit.", "Give the slow loop a way to learn from its own record: if almost every step it takes is reverted, change how it searches rather than how often."]
+ ]
 }

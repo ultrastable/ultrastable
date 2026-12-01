@@ -17,7 +17,7 @@ const share = (p, origin = "https://ultrastable.io") => {
 };
 
 function listPage(d) {
-  const papers = d.papers.map(p => `<li><a href="/research/${esc(p.slug)}"><strong>${esc(p.title)}</strong></a><br>${esc(String((p.sections && p.sections.summary && p.sections.summary[0]) || p.abstract).split(/(?<=\.)\s/)[0])} <span class="muted">(${esc(p.study.authors.join(", "))}, ${esc(p.study.version)}; ${esc(p.met)} of ${esc(p.total)} hold)</span></li>`).join("");
+  const papers = d.papers.map(p => `<li><a href="/research/${esc(p.slug)}"><strong>${esc(p.title)}</strong></a><br><span class="muted">${esc(p.met)} of ${esc(p.total)} findings met today · seeded by ${esc(p.study.title)} (${esc(p.study.authors.join(", "))})</span></li>`).join("");
   const persp = Object.entries(d.perspectives).map(([k, v]) => `<li>${esc(k)}: ${v ? "covered by a study" : "no study yet; intake looks for one first"}</li>`).join("");
   const qs = d.questions.map(q => `<tr><td>${esc(q.question)}</td><td>${esc(q.metric_label)}: ${esc(fmt(q.value))}</td><td>${esc(q.target.op)} ${esc(q.target.value)}</td><td>${esc(BADGE[q.status])}</td></tr>`).join("");
   const intake = (d.intake || []).length ? `<h2>Candidate studies</h2><ul>${d.intake.map(c => `<li><a href="${esc(c.url)}" rel="noopener">${esc(c.title)}</a> (${esc(c.perspective)})</li>`).join("")}</ul>` : "";
@@ -29,11 +29,12 @@ function listPage(d) {
 }
 
 // WHITEPAPER-2: a white paper, not a research paper: summary, problem, approach, practice, trade-offs, next steps, references. No forced tables.
-const SEC = [["summary", "Summary"], ["problem", "The problem"], ["approach", "The approach"], ["practice", "In practice"], ["tradeoffs", "Limits"], ["action", "Next"]];
+const SEC = [["summary", "Executive summary"], ["problem", "1. The problem"], ["approach", "2. The approach"], ["practice", "3. Putting it into practice"],
+  ["tradeoffs", "4. Trade-offs and limits"], ["action", "5. Next steps"]];
 const link = t => esc(t).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>');
 function paperPage(p, asOf) {
   const s = p.sections || {};
-  const body = SEC.map(([k, d]) => `<section><h2>${esc((s.headings || {})[k] || d)}</h2>`
+  const body = SEC.map(([k, h]) => `<section><h2>${h}</h2>`
     + (k === "tradeoffs" || k === "action" ? `<ul>${(s[k] || []).map(x => `<li>${link(x)}</li>`).join("")}</ul>` : (s[k] || []).map(x => `<p>${esc(x)}</p>`).join(""))
     + (s[k + "_list"] ? `<ol>${s[k + "_list"].map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : "")
     + (s[k + "_note"] || []).map(x => `<p>${esc(x)}</p>`).join("") + `</section>`).join("");
