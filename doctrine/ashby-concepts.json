@@ -457,43 +457,74 @@
       "status": "implemented"
     },
     {
-      "id": "habituation",
-      "url": "https://ashby.info/journal/index/index.html#habituation",
-      "pages": [4524, 5512, 5674],
-      "summary": "A disturbance repeated without consequence should come to produce less and less response, and that response decay depends on the operator applied more than on the machine. Not built: a detector that fires again and again with no change of state is not yet recognised as habituated.",
-      "mechanisms": [],
-      "status": "gap",
-      "item": "Q-ASHBY-habituation"
+     "id": "habituation",
+     "url": "https://ashby.info/journal/index/index.html#habituation",
+     "pages": [
+      4524,
+      5512,
+      5674
+     ],
+     "summary": "A disturbance repeated without consequence should come to produce less and less response, and that response decay depends on the operator applied more than on the machine. Built: once the last steps on a variable were reverted with its reading unmoved, the slow loop waits longer before each further step on it (patience doubles, capped).",
+     "mechanisms": [
+      "foundation/regulators.py::def habituation",
+      "foundation/ultrastability.py::reg.habituation(steps, vmap)"
+     ],
+     "status": "implemented"
     },
     {
-      "id": "markov-chain",
-      "url": "https://ashby.info/journal/index/index.html#markov",
-      "pages": [4539, 4700, 4904],
-      "summary": "A process with transition probabilities runs to its absorbing states, and ultrastability holds for such machines too. Not built: the kernel keeps no record of item status transitions, so absorbing states that are not on the allowed list and the expected ticks to closure cannot be read.",
-      "mechanisms": [],
-      "status": "gap",
-      "item": "Q-ASHBY-markov",
-      "keywords": ["absorbing", "stochastic"]
+     "id": "markov-chain",
+     "url": "https://ashby.info/journal/index/index.html#markov",
+     "pages": [
+      4539,
+      4700,
+      4904
+     ],
+     "summary": "A process with transition probabilities runs to its absorbing states, and ultrastability holds for such machines too. Built: item status transitions are read as an absorbing chain; absorbing states off the allowed list and the expected transitions to closure are readings.",
+     "mechanisms": [
+      "foundation/regulators.py::def chain",
+      "foundation/ashbymap.py::regulators.chain_readings(root)"
+     ],
+     "status": "implemented",
+     "keywords": [
+      "absorbing",
+      "stochastic"
+     ],
+     "reading": "item_absorbing_unlisted"
     },
     {
-      "id": "anticipation",
-      "url": "https://ashby.info/journal/index/index.html#anticipation",
-      "pages": [5845, 6328, 6347],
-      "summary": "A regulator that acts only on the error is always one disturbance behind; one that reads the cause can act before the limit is crossed. Not built: the goal loop computes each goal's trend and does not act on it.",
-      "mechanisms": [],
-      "status": "gap",
-      "item": "Q-ASHBY-anticipation",
-      "keywords": ["prediction", "error"]
+     "id": "anticipation",
+     "url": "https://ashby.info/journal/index/index.html#anticipation",
+     "pages": [
+      5845,
+      6328,
+      6347
+     ],
+     "summary": "A regulator that acts only on the error is always one disturbance behind; one that reads the cause can act before the limit is crossed. Built: a variable inside its limits whose recent run projects it outside them within three ticks is treated as out, so the slow loop steps before the breach.",
+     "mechanisms": [
+      "foundation/regulators.py::def anticipate",
+      "foundation/ultrastability.py::reg.anticipate("
+     ],
+     "status": "implemented",
+     "keywords": [
+      "prediction",
+      "error"
+     ]
     },
     {
-      "id": "gating",
-      "url": "https://ashby.info/journal/index/index.html#gating",
-      "pages": [6165],
-      "summary": "Adaptations to situations that recur need separate channels, so that adapting to one does not overwrite the adaptation to another. Not built: a knob holds one value whatever the situation.",
-      "mechanisms": [],
-      "status": "gap",
-      "item": "Q-ASHBY-gating",
-      "keywords": ["ancillary"]
+     "id": "gating",
+     "url": "https://ashby.info/journal/index/index.html#gating",
+     "pages": [
+      6165
+     ],
+     "summary": "Adaptations to situations that recur need separate channels, so that adapting to one does not overwrite the adaptation to another. Built: each step records the situation it was taken in (which other variables were out); when that situation recurs, the value kept there before is tried first.",
+     "mechanisms": [
+      "foundation/regulators.py::def recall",
+      "foundation/ultrastability.py::reg.situation(out_now - {key})"
+     ],
+     "status": "implemented",
+     "keywords": [
+      "ancillary"
+     ]
     }
   ],
   "not_applied": [

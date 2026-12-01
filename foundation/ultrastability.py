@@ -402,6 +402,8 @@ def tick(root=REPO, apply=False, now=None, read=None, tenants=True, fetch=None) 
     if held and apply:
         _common(root, c, sorted(held))
     targets = [t for t in targets if t[0] not in held]
+    from . import regulators as reg  # ASHBY-CONCEPTS-1: anticipation, habituation, gating
+    out_now = {k for k, v, x in targets if x is not None and not in_bounds(v, x)}
     busy = busy_functions(rows, {k: v for k, v, _ in targets})  # MULTISTABLE-1: a step-function under trial is not changed by a second variable
     deferred = []
     for key, v, value in targets:
@@ -421,12 +423,15 @@ def tick(root=REPO, apply=False, now=None, read=None, tenants=True, fetch=None) 
             continue
         ok = in_bounds(v, value)
         hist = [r for r in rows if r.get("ev") == "reading" and r["var"] == key and not r.get("unmeasured")]
+        # anticipation (journal p. 5845): inside its limits but projected out of them within the horizon counts as out, so the loop acts early
+        ahead = reg.anticipate([r["value"] for r in hist] + [value], v.get("min"), v.get("max")) if ok else None
         recent_out = 0
         for r in reversed(hist):
-            if r["ok"]:
+            if r["ok"] and not r.get("anticipated"):
                 break
             recent_out += 1
-        consecutive = 0 if ok else recent_out + 1
+        out_like = not ok or ahead is not None
+        consecutive = 0 if not out_like else recent_out + 1
         steps = [r for r in rows if r.get("ev") == "step" and r["var"] == key]
         verdicts = {r["step_id"] for r in rows if r.get("ev") == "verdict"}
         pending = next((s for s in reversed(steps) if s["id"] not in verdicts), None)
@@ -434,6 +439,8 @@ def tick(root=REPO, apply=False, now=None, read=None, tenants=True, fetch=None) 
         last_ok = max((i + 1 for i, r in enumerate(hist) if r["ok"]), default=0)
         episode = [s for s in steps if s["n"] > last_ok]
         entry = {"value": value, "ok": ok, "consecutive_out": consecutive}
+        if ahead is not None:
+            entry["anticipated"] = ahead
         if pending:
             since = len(hist) - pending["n"] + 1
             verdict = settle_verdict(root, c, pending, ok, since, v, value)
@@ -446,13 +453,23 @@ def tick(root=REPO, apply=False, now=None, read=None, tenants=True, fetch=None) 
                     _append(root, c, vr)
                     _settle(root, pending, verdict, value, v)
                 pending = None if verdict else pending
-        if not ok and not pending and consecutive >= c["patience_ticks"]:
+        vmap = {r["step_id"]: r["verdict"] for r in rows if r.get("ev") == "verdict"}
+        decay = reg.habituation(steps, vmap)  # habituation (journal p. 4524): the same response, reverted with the reading unmoved, comes less often
+        if decay > 1:
+            entry["habituation"] = decay
+        quiet = len(hist) + 1 - (steps[-1]["n"] if steps else 0)  # ticks since the last step on this variable
+        if out_like and not pending and consecutive >= c["patience_ticks"] and (decay == 1 or quiet >= c["patience_ticks"] * decay):
             idx = next((i for i in range(len(v["ladder"])) if not _taken(episode, i)), None)
-            draw = _search(root, key, v, episode, value) if idx is None else None
+            sit = reg.situation(out_now - {key})
+            # gating (journal p. 6165): a value kept before in this same situation is tried first, so adapting to one situation does not overwrite another
+            gated = next(((i, reg.recall(rows, key, i, sit)) for i, st in enumerate(v["ladder"]) if st.get("kind") == "param"
+                          and reg.recall(rows, key, i, sit) is not None and reg.recall(rows, key, i, sit) not in {s.get("after") for s in episode if s["idx"] == i}), None) if idx is None else None
+            draw = gated or (_search(root, key, v, episode, value) if idx is None else None)
             if draw:  # ASHBY-SEARCH-1: the ladder is spent and the variable is still out; keep changing step-functions to a field not yet tried
                 sidx, val = draw
                 step = v["ladder"][sidx]
-                row = {"at": now, "ev": "step", "var": key, "idx": sidx, "kind": "param", "search": True, "value": value, "what": f"search: {step['path']} = {val} (untried in this episode)",
+                row = {"at": now, "ev": "step", "var": key, "idx": sidx, "kind": "param", "search": True, "value": value, "situation": sit, "gated": bool(gated),
+                       "what": f"{'recall' if gated else 'search'}: {step['path']} = {val} ({'kept before in this situation' if gated else 'untried in this episode'})",
                        "id": f"{key}-s{len(episode)}-{now}", "n": len(hist) + 1, "consulted": v["first_order"], "prediction": f"{v['reading']} within bounds within {c['settle_ticks']} ticks"}
                 deferred.append({"key": key, "v": v, "row": row, "step": step, "set_to": val})
             elif idx is None:
@@ -464,7 +481,7 @@ def tick(root=REPO, apply=False, now=None, read=None, tenants=True, fetch=None) 
                         p.write_text(json.dumps({"id": inc, "title": f"{inc}: every second-order step failed to bring {v['name']} back in bounds; redesign", "body": f"**Owner:** executor\n**Trigger:** ladder exhausted for `{key}`\n**Done check:** cmd:python3 -m foundation ultrastability --check\n**Status:** open\n\nThe same failure three times is a design defect (GUIDING-DIRECTIVE section 2): change the structure, not the parameter.\n\nsize: L\n\n**Closing probe:** `python3 -m foundation ultrastability --tick` reads `{key}` inside its bounds.\n", "labels": ["p0", "agent-ready"], "milestone": "Now", "workstream": "Ultrastability"}, indent=2) + "\n", encoding="utf-8")
             else:
                 step = v["ladder"][idx]
-                row = {"at": now, "ev": "step", "var": key, "idx": idx, "kind": step["kind"], "value": value, "what": step["what"],
+                row = {"at": now, "ev": "step", "var": key, "idx": idx, "kind": step["kind"], "value": value, "what": step["what"], "situation": sit,
                        "id": f"{key}-{idx}-{now}", "n": len(hist) + 1, "consulted": v["first_order"], "prediction": f"{v['reading']} within bounds within {c['settle_ticks']} ticks"}
                 if step["kind"] == "param":
                     deferred.append({"key": key, "v": v, "row": row, "step": step, "set_to": None})
@@ -476,7 +493,7 @@ def tick(root=REPO, apply=False, now=None, read=None, tenants=True, fetch=None) 
                     out["steps"].append(row)
         out["variables"][key] = entry
         if apply:
-            _append(root, c, {"at": now, "ev": "reading", "var": key, "value": value, "ok": ok})
+            _append(root, c, {"at": now, "ev": "reading", "var": key, "value": value, "ok": ok, **({"anticipated": ahead} if ahead is not None else {})})
     out["dispersed"] = []
     for d, held_by in disperse(deferred, busy, rows):
         if held_by:  # waits for the next tick; its ladder position is not spent

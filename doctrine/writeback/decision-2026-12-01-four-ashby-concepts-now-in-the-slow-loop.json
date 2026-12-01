@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "decision-2026-12-01-four-ashby-concepts-now-in-the-slow-loop",
+  "kind": "decision",
+  "date": "2026-12-01",
+  "title": "Four Ashby concepts now in the slow loop",
+  "body": "anticipation, habituation, gating and the Markov reading of item states live in foundation/regulators.py and are called from ultrastability.tick and ashbymap.readings; ashby_concepts_bound_share reads 1.0.",
+  "probe": "grep:foundation/regulators.py::def anticipate"
+ },
+ "kind": "decision",
+ "title": "Four Ashby concepts now in the slow loop",
+ "session": ""
+}

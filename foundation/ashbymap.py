@@ -62,6 +62,8 @@ def readings(root=REPO) -> dict:
     rows = [json.loads(l) for l in led.read_text(encoding="utf-8").splitlines() if l.strip()] if led.exists() else []
     out.update(interference(rows))
     out.update(coverage(root))
+    from foundation import regulators
+    out.update(regulators.chain_readings(root))  # markov-chain: absorbing item states off the allowed list, expected transitions to closure
     return out
 
 

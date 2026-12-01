@@ -295,3 +295,39 @@ class SettleProgress(unittest.TestCase):
         self.assertEqual(u.settle_verdict(".", c, step, False, 3, v, 0.1), "reverted")
         self.assertIsNone(u.settle_verdict(".", c, step, False, 1, v, 0.3))
         self.assertEqual(u.settle_verdict(".", c, {"kind": "param", "value": None}, False, 3, v, 0.3), "reverted")
+
+
+class Regulators(unittest.TestCase):
+    """ASHBY-CONCEPTS-1: anticipation, habituation, gating and the Markov chain of item states (foundation/regulators.py)."""
+    def test_anticipation_fires_before_the_limit_and_not_after_a_recovery(self):
+        from foundation import regulators as r
+        self.assertIsNotNone(r.anticipate([0.2, 0.4, 0.6, 0.8], hi=1.0))
+        self.assertIsNone(r.anticipate([0.5, 0.5, 0.5, 0.5], hi=1.0))
+        self.assertIsNone(r.anticipate([5.0, 0.9, 0.5, 0.1], lo=0.0, hi=1.0))
+
+    def test_habituation_decays_the_response(self):
+        from foundation import regulators as r
+        steps = [{"id": str(i), "value": 3.0} for i in range(5)]
+        self.assertEqual(r.habituation(steps[:2], {s["id"]: "reverted" for s in steps}), 1)
+        self.assertEqual(r.habituation(steps[:3], {s["id"]: "reverted" for s in steps}), 2)
+        self.assertEqual(r.habituation(steps, {s["id"]: "reverted" for s in steps}), 4)
+        self.assertEqual(r.habituation(steps, {**{s["id"]: "reverted" for s in steps}, "4": "kept"}), 1)
+
+    def test_gating_recalls_the_value_kept_in_the_same_situation(self):
+        from foundation import regulators as r
+        rows = [{"ev": "step", "id": "a", "var": "x", "idx": 0, "situation": "spend", "after": 4},
+                {"ev": "verdict", "step_id": "a", "verdict": "kept"},
+                {"ev": "step", "id": "b", "var": "x", "idx": 0, "situation": "calm", "after": 7},
+                {"ev": "verdict", "step_id": "b", "verdict": "kept"}]
+        self.assertEqual(r.recall(rows, "x", 0, "spend"), 4)
+        self.assertEqual(r.recall(rows, "x", 0, "calm"), 7)
+        self.assertIsNone(r.recall(rows, "x", 0, r.situation(["cost", "spend"])))
+
+    def test_markov_chain_finds_absorbing_states_and_time_to_closure(self):
+        from foundation import regulators as r
+        rows = [{"at": "1", "id": "a", "event": "opened"}, {"at": "2", "id": "a", "event": "closed"},
+                {"at": "1", "id": "b", "event": "opened"}, {"at": "2", "id": "b", "event": "parked"}]
+        c = r.chain(rows)
+        self.assertEqual(sorted(c["absorbing"]), ["closed", "parked"])
+        self.assertEqual(c["absorbing_unlisted"], ["parked"])
+        self.assertEqual(c["expected_to_absorb"], 2.0)
