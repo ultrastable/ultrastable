@@ -1,0 +1,41 @@
+name: coverage
+# budget: ~2 min per run, once a day = ~60 min per month
+# trigger: daily; component health is read at day grain, matching the daily clocks it judges
+# free-alternative: `python3 -m foundation coverage --run --apply` from any cloud-hosted agent session with the repository and GH_TOKEN
+# COVERAGE-1: every app and component has a live probe; the run measures them all, files fix items for failing or unprobed ones, and records the coverage figure.
+on:
+  schedule:
+    - cron: "47 6 * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: coverage
+  cancel-in-progress: false
+jobs:
+  watch:
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+      id-token: write  # MAIN-WRITER-1: scripts/land_data.py presents the run's OIDC token
+    if: ${{ vars.HALT != '1' }}  # HALT-1: the owner's halt (repository variable HALT=1) stops every job
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 scripts/actions_guard.py coverage
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: pip install pyyaml
+      - name: Measure every component live, record the figure, file fix items
+        run: python3 -m foundation coverage --run --apply
+        env:
+          GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
+      - name: Land the snapshot, the history and the items through the main writer
+        run: |
+          python3 scripts/land_data.py "chore(coverage): live component coverage" ops/coverage.json ops/coverage.jsonl docs/issues
+        env:
+          GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}

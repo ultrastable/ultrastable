@@ -18,7 +18,7 @@ Ashby's design gives the remedy [2]. The share of well-formed work items is an e
 1 of 2 findings hold in the running system.
 
 - **O1, A research program that grades itself generously**: holds. Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.564 against >= 0.5 (n = 55; research/studies, each finding measured as above). Code: `foundation/research.py`, `doctrine/research.json`.
-- **O2, Instructions the observer can misread**: does not hold yet. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.241 against >= 0.9 (n = None; foundation/specgate.py over docs/issues). Code: `foundation/specgate.py`, `seed/scripts/specgate.py`. Work item Q-RES-foerster-1974-O2.
+- **O2, Instructions the observer can misread**: does not hold yet. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.226 against >= 0.9 (n = None; foundation/specgate.py over docs/issues). Code: `foundation/specgate.py`, `seed/scripts/specgate.py`. Work item Q-RES-foerster-1974-O2.
 
 ## References
 

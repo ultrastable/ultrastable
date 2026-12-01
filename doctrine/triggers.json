@@ -204,6 +204,14 @@
     "17 6 * * *"
    ]
   },
+  "coverage.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "47 6 * * *"
+   ]
+  },
   "demo-video.yml": {
    "events": [
     "push",

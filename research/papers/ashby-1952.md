@@ -27,7 +27,7 @@ The hardest of the five is the fourth. The homeostat's search ends when somethin
 - **A2, A second loop that never acts**: holds. Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 against >= 1 (n = 39595; ops/ultrastability.jsonl). Code: `foundation/ultrastability.py`, `.github/workflows/watchdog.yml`.
 - **A3, Nothing the second loop can change**: holds. Share of essential variables whose second loop can change a parameter of the first loop: 0.737 against >= 0.5 (n = 19; doctrine/ultrastability.json). Code: `doctrine/ultrastability.json`.
 - **A4, A search that stops before anything holds**: does not hold yet. Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 against >= 0.25 (n = 169; ops/ultrastability.jsonl verdicts). Code: `foundation/ultrastability.py`, `foundation/ultrastability.py`. Work item Q-RES-ashby-1952-A4.
-- **A5, AI systems leave their loops open**: holds. Share of registered loops that declare a closing probe and a server-side owner: 1.0 against >= 1.0 (n = 121; instances/ultrastable/loop-registry.json (declared)). Code: `foundation/closedloop.py`, `foundation/loopowner.py`.
+- **A5, AI systems leave their loops open**: holds. Share of registered loops that declare a closing probe and a server-side owner: 1.0 against >= 1.0 (n = 122; instances/ultrastable/loop-registry.json (declared)). Code: `foundation/closedloop.py`, `foundation/loopowner.py`.
 
 ## References
 

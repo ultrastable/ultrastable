@@ -21,7 +21,7 @@ This is the cheapest gap in the set to close, because it is about writing work d
 
 - **R1, A regulator with no model of the regulated system**: holds. Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending: 1.0 against >= 1.0 (n = 7; doctrine/knowledge-graph.json (declared)). Code: `seed/worker/src/datagraph.js`, `doctrine/knowledge-graph.json`.
 - **R2, A model with no stated outcomes to hold**: holds. Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 against >= 1.0 (n = 19; doctrine/ultrastability.json). Code: `doctrine/ultrastability.json`.
-- **R3, Work items too vague to map to a state**: does not hold yet. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.241 against >= 0.9 (n = None; foundation/specgate.py over docs/issues). Code: `seed/scripts/specgate.py`. Work item Q-RES-conant-ashby-1970-R3.
+- **R3, Work items too vague to map to a state**: does not hold yet. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.226 against >= 0.9 (n = None; foundation/specgate.py over docs/issues). Code: `seed/scripts/specgate.py`. Work item Q-RES-conant-ashby-1970-R3.
 
 ## References
 

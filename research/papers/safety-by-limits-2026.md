@@ -30,7 +30,7 @@ Limits only protect what someone thought to limit. A system can stay inside ever
 - **S3, What ships is proven live**: holds. Share of uploaded deploys proven live against their commit: 0.999 against >= 0.95 (n = 1145; ops/deploys.jsonl (same window)). Code: `deploy/deploy-workers.mjs`.
 - **S4, The system corrects itself when a limit is crossed**: does not hold yet. Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 against >= 0.25 (n = 169; ops/ultrastability.jsonl verdicts). Code: `foundation/ultrastability.py`. Work item Q-RES-safety-by-limits-2026-S4.
 - **S5, Little work is thrown away**: does not hold yet. Share of closed pull requests closed without merging: 0.224 against <= 0.2 (n = 500; GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-01T12:10:16Z). Code: `foundation/failure_audit.py`. Work item Q-RES-safety-by-limits-2026-S5.
-- **S6, One halt stops everything**: holds. Share of registered loops that declare a closing probe and a server-side owner: 1.0 against >= 1.0 (n = 121; instances/ultrastable/loop-registry.json (declared)). Code: `seed/worker/src/budget.js`.
+- **S6, One halt stops everything**: holds. Share of registered loops that declare a closing probe and a server-side owner: 1.0 against >= 1.0 (n = 122; instances/ultrastable/loop-registry.json (declared)). Code: `seed/worker/src/budget.js`.
 
 ## References
 

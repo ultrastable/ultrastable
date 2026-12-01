@@ -24,7 +24,7 @@ We are not claiming the belief is false. We are claiming it is testable, and tha
 
 3 of 6 findings hold in the running system.
 
-- **O1, Every loop says how it closes**: holds. Share of registered loops that declare a closing probe and a server-side owner: 1.0 against >= 1.0 (n = 121; instances/ultrastable/loop-registry.json (declared)). Code: `foundation/loopowner.py`, `instances/ultrastable/loop-registry.json`.
+- **O1, Every loop says how it closes**: holds. Share of registered loops that declare a closing probe and a server-side owner: 1.0 against >= 1.0 (n = 122; instances/ultrastable/loop-registry.json (declared)). Code: `foundation/loopowner.py`, `instances/ultrastable/loop-registry.json`.
 - **O2, Merging needs no person**: holds. Median hours from a pull request opening to its merge: 0.18 against <= 1.0 (n = 388; GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-01T12:10:16Z). Code: `seed/worker/src/sweeper.js`, `seed/worker/src/lane.js`.
 - **O3, Deploys are checked by the system**: holds. Share of uploaded deploys proven live against their commit: 0.999 against >= 0.95 (n = 1145; ops/deploys.jsonl (same window)). Code: `deploy/deploy-workers.mjs`.
 - **O4, No person in the path**: does not hold yet. Human touches counted by the latest criticality tick: 110 against <= 0 (n = 134; ops/criticality.jsonl at 2026-11-30T19:07:04Z). Code: `foundation/criticality.py`. Work item Q-RES-open-loops-2026-O4.
