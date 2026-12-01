@@ -7757,6 +7757,14 @@
    "title": "The workflow token's hourly API quota ran out and the lane kept going",
    "body": "At 21:45 UTC on 2026-12-01, with about 30 PRs open, GitHub answered the lane with 'API rate limit exceeded for installation'. The pass read the error text as run ids, and the collisions check on other PRs died on HTTP 403. LANE-QUOTA-1: the lane reads its remaining quota first (a free call) and skips the pass under a floor of 60; a run id must be a number. Nothing yet measures which loop spends the quota. Session: session_0156nqDtPh6QACwoBYcjAain",
    "probe": "grep:scripts/lane.sh::LANE-QUOTA-1"
+  },
+  {
+   "id": "lesson-2026-12-01-pilot-applications-were-stored-with-no-consumer",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Pilot applications were stored with no consumer",
+   "body": "The apply form stored applications for a year with contact optional and nothing reading them, while the page told applicants a person would reply. The hourly tick now tallies them and /api/pilot/status publishes counts; contact is required. Outbound reply to an applicant is egress and stays a gate.",
+   "probe": "grep:site/worker.js::pilotTally"
   }
  ]
 }

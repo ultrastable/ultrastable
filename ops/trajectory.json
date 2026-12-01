@@ -36,15 +36,15 @@
     0,
     113520
    ],
-   "share_recent": 0.261,
-   "share_trend": 0.261,
+   "share_recent": 0.262,
+   "share_trend": 0.262,
    "slope": 732.3871,
    "total": 113520
   },
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47978,
+   "recent7": 47986,
    "series": [
     0,
     0,
@@ -75,12 +75,12 @@
     0,
     0,
     0,
-    47978
+    47986
    ],
-   "share_recent": 0.11,
-   "share_trend": 0.11,
-   "slope": 309.5355,
-   "total": 47978
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "slope": 309.5871,
+   "total": 47986
   },
   {
    "area": "foundation",
@@ -118,8 +118,8 @@
     0,
     47913
    ],
-   "share_recent": 0.11,
-   "share_trend": 0.11,
+   "share_recent": 0.111,
+   "share_trend": 0.111,
    "slope": 309.1161,
    "total": 47913
   },
@@ -167,7 +167,7 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31966,
+   "recent7": 31191,
    "series": [
     0,
     0,
@@ -198,12 +198,12 @@
     0,
     0,
     0,
-    31966
+    31191
    ],
-   "share_recent": 0.074,
-   "share_trend": 0.074,
-   "slope": 206.2323,
-   "total": 31966
+   "share_recent": 0.072,
+   "share_trend": 0.072,
+   "slope": 201.2323,
+   "total": 31191
   },
   {
    "area": "tests/foundation",
@@ -739,47 +739,6 @@
    "total": 3543
   },
   {
-   "area": "research",
-   "quiet_days": 0,
-   "recent7": 3320,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    3320
-   ],
-   "share_recent": 0.008,
-   "share_trend": 0.008,
-   "slope": 21.4194,
-   "total": 3320
-  },
-  {
    "area": "seed/doctrine",
    "quiet_days": 0,
    "recent7": 2983,
@@ -819,6 +778,47 @@
    "share_trend": 0.007,
    "slope": 19.2452,
    "total": 2983
+  },
+  {
+   "area": "research",
+   "quiet_days": 0,
+   "recent7": 2952,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2952
+   ],
+   "share_recent": 0.007,
+   "share_trend": 0.007,
+   "slope": 19.0452,
+   "total": 2952
   },
   {
    "area": "seed/tests",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-12-01T23:02:12Z",
+ "at": "2026-12-01T23:06:43Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1760,7 +1760,7 @@
   {
    "loop": "provenance",
    "quiet_days": 0,
-   "rows": 587,
+   "rows": 588,
    "series": [
     0,
     0,
@@ -1791,9 +1791,9 @@
     17,
     9,
     37,
-    27
+    28
    ],
-   "slope": 2.503
+   "slope": 2.5095
   },
   {
    "loop": "resilience",
@@ -1950,7 +1950,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1125,
+   "rows": 1127,
    "series": [
     0,
     0,
@@ -1981,9 +1981,9 @@
     149,
     97,
     64,
-    80
+    82
    ],
-   "slope": 4.9956
+   "slope": 5.0085
   },
   {
    "loop": "ultrastability",
@@ -2026,7 +2026,7 @@
   {
    "loop": "worker-merge-evidence",
    "quiet_days": 0,
-   "rows": 38,
+   "rows": 39,
    "series": [
     0,
     0,
@@ -2057,9 +2057,9 @@
     1,
     0,
     0,
-    2
+    3
    ],
-   "slope": 0.1135
+   "slope": 0.1199
   },
   {
    "loop": "yearsim",
