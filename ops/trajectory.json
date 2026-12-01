@@ -44,7 +44,7 @@
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47486,
+   "recent7": 47494,
    "series": [
     0,
     0,
@@ -75,12 +75,12 @@
     0,
     0,
     0,
-    47486
+    47494
    ],
    "share_recent": 0.11,
    "share_trend": 0.11,
-   "slope": 306.3613,
-   "total": 47486
+   "slope": 306.4129,
+   "total": 47494
   },
   {
    "area": "foundation",
@@ -126,7 +126,7 @@
   {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 31878,
+   "recent7": 31941,
    "series": [
     0,
     0,
@@ -157,17 +157,17 @@
     0,
     0,
     0,
-    31878
+    31941
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "slope": 205.6645,
-   "total": 31878
+   "slope": 206.071,
+   "total": 31941
   },
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 30822,
+   "recent7": 30836,
    "series": [
     0,
     0,
@@ -198,12 +198,12 @@
     0,
     0,
     0,
-    30822
+    30836
    ],
    "share_recent": 0.072,
    "share_trend": 0.072,
-   "slope": 198.8516,
-   "total": 30822
+   "slope": 198.9419,
+   "total": 30836
   },
   {
    "area": "tests/foundation",
@@ -905,7 +905,7 @@
   {
    "area": "docs",
    "quiet_days": 0,
-   "recent7": 2143,
+   "recent7": 2145,
    "series": [
     0,
     0,
@@ -936,12 +936,12 @@
     0,
     0,
     0,
-    2143
+    2145
    ],
    "share_recent": 0.005,
    "share_trend": 0.005,
-   "slope": 13.8258,
-   "total": 2143
+   "slope": 13.8387,
+   "total": 2145
   },
   {
    "area": "agents",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-12-01T18:03:10Z",
+ "at": "2026-12-01T18:30:17Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1644,6 +1644,44 @@
    "slope": -0.0067
   },
   {
+   "loop": "outcomes",
+   "quiet_days": 0,
+   "rows": 4,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   "slope": 0.0258
+  },
+  {
    "loop": "perception-cost",
    "quiet_days": 4,
    "rows": 1,
@@ -1684,7 +1722,7 @@
   {
    "loop": "provenance",
    "quiet_days": 0,
-   "rows": 562,
+   "rows": 563,
    "series": [
     0,
     0,
@@ -1715,9 +1753,9 @@
     17,
     9,
     37,
-    2
+    3
    ],
-   "slope": 2.3417
+   "slope": 2.3482
   },
   {
    "loop": "resilience",
@@ -1874,7 +1912,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1107,
+   "rows": 1108,
    "series": [
     0,
     0,
@@ -1905,9 +1943,9 @@
     149,
     97,
     64,
-    62
+    63
    ],
-   "slope": 4.8794
+   "slope": 4.8859
   },
   {
    "loop": "ultrastability",

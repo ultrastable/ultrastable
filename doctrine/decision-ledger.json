@@ -7548,6 +7548,15 @@
    "title": "Managers judge live outcomes, not activity (OUTCOMEWATCH-1)",
    "body": "The homepage counts (26 solutions, 811 problems, 811 seeking) sat frozen for a week while every loop reported green: count-claims checked page vs data, impact-loop read the repo's own catalogue, and no manager read the live feed over time. outcomewatch reads each tenant's live /api/outcomes daily, judges stalled/regressing/unreadable over the metric's own window, files Q-OUTCOME items, escalates stuck delivery inside the system, and writes ops/portfolio.json which the ranker reads as outcome_stalled. (Session: session_0156nqDsTrqUFi8d8y5esJVb)",
    "probe": "grep:foundation/outcomewatch.py::OUTCOMEWATCH-1"
+  },
+  {
+   "id": "lesson-2026-12-01-read-budget-12-three-readers-of-the-org-database-that-grow-o",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "READ-BUDGET-12: three readers of the org database that grow or repeat are bounded",
+   "body": "Measured 2026-12-01 from D1 analytics and query insights on ultrastable-org: every hour of the day read 136,000 to 705,000 rows against max_rows_read_per_hour 120000, so the tick stayed lean and dispatched 0 all day. In the 16:00 hour (168,000 rows) three readers made up about 71,000: the free-tier history behind readRoi, 2,223 rows a read and 28,899 in the hour with a 15 minute cache; the router's neurons-today sum, 932 rows a call and 28,886 in the hour, growing with every call until midnight; and the webhook cleanup's NOT IN over every event and delivery, 1,666 rows a call and 13,328 in the hour. The ROI cache is kept for an hour; the day's neuron total is kept in the org key-value row airouter_neurons_day with the id of the last call counted; the cleanup uses NOT EXISTS over two new indexes (migration 0035). The limit in instances/ultrastable/cost-budgets.json is unchanged. Closing reading: rows read per hour on ultrastable-org for a full hour after deploy.",
+   "probe": "grep:seed/worker/src/airouter.js::airouter_neurons_day",
+   "session": "session_0156nqDufSAJUwj89zUfvMv7"
   }
  ]
 }
