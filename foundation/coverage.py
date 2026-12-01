@@ -44,7 +44,10 @@ def _iso(d: datetime) -> str:
 
 
 def _ts(s: str) -> datetime:
-    return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    """A timestamp read as UTC. COVERAGE-TZ-1: the tick's /health gives `2026-12-01 20:50:00` with no zone; subtracting it from an aware `now` raised TypeError,
+    which was reported as a failing loop for all 59 tick-run loops and the managers that own them."""
+    t = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
 # I/O, injectable so tests never touch the network.
