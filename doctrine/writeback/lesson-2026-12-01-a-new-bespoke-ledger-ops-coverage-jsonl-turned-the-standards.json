@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-a-new-bespoke-ledger-ops-coverage-jsonl-turned-the-standards",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "A new bespoke ledger (ops/coverage.jsonl) turned the standards check red for every pull request",
+  "body": "coverage wrote plain rows to ops/coverage.jsonl; test_spec_32_formats (openstd) fails any new non-CloudEvents ledger, so tests-b failed on every PR including main. Rows are now CloudEvents 1.0 (OPENSTD-COVERAGE-1). Lesson: a loop that adds a ledger must use openstd.cloudevent.",
+  "probe": "grep:foundation/coverage.py::OPENSTD-COVERAGE-1"
+ },
+ "kind": "lesson",
+ "title": "A new bespoke ledger (ops/coverage.jsonl) turned the standards check red for every pull request",
+ "session": ""
+}

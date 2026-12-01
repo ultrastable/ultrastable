@@ -280,7 +280,8 @@ def run(root=REPO, apply=False, now=None, ghf=gh, httpf=http, wf_lister=None) ->
             filed.append(_item(r))
     if apply:
         (root / SNAP).write_text(json.dumps({"at": _iso(now), **s, "components": rows}, indent=1) + "\n", encoding="utf-8")
-        ledger.append(root, LEDGER, [{"at": _iso(now), **s}])
+        from . import openstd  # OPENSTD-COVERAGE-1: a new ledger must be CloudEvents 1.0 (the standards check failed every pull request on the bespoke rows)
+        ledger.append(root, LEDGER, [openstd.cloudevent("org.ultrastable.coverage.run", "/loop/coverage", {"at": _iso(now), **s}, now=now)])
         for j in filed:
             (root / "docs/issues" / (j["id"] + ".json")).write_text(json.dumps(j, indent=2) + "\n", encoding="utf-8")
     return {"at": _iso(now), **s, "filed": [j["id"] for j in filed], "failing": [f"{r['kind']}:{r['id']}" for r in rows if r["state"] == "failing"][:30],
