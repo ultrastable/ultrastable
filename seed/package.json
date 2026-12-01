@@ -10,7 +10,7 @@
     "test": "node worker/test/run.mjs && python3 -m unittest discover -s tests"
   },
   "devDependencies": {
-    "wrangler": "4.168.0"
+    "wrangler": "4.169.0"
   },
   "cloudflare": {
     "bindings": {
