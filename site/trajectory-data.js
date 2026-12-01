@@ -38,14 +38,14 @@ export default {
     0,
     113520
    ],
-   "share_recent": 0.262,
-   "share_trend": 0.262,
+   "share_recent": 0.261,
+   "share_trend": 0.261,
    "total": 113520
   },
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 48037,
+   "recent7": 48045,
    "series": [
     0,
     0,
@@ -76,11 +76,11 @@ export default {
     0,
     0,
     0,
-    48037
+    48045
    ],
    "share_recent": 0.111,
    "share_trend": 0.111,
-   "total": 48037
+   "total": 48045
   },
   {
    "area": "foundation",
@@ -118,14 +118,14 @@ export default {
     0,
     47944
    ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
+   "share_recent": 0.11,
+   "share_trend": 0.11,
    "total": 47944
   },
   {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 32141,
+   "recent7": 32152,
    "series": [
     0,
     0,
@@ -156,16 +156,16 @@ export default {
     0,
     0,
     0,
-    32141
+    32152
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "total": 32141
+   "total": 32152
   },
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31183,
+   "recent7": 31741,
    "series": [
     0,
     0,
@@ -196,16 +196,16 @@ export default {
     0,
     0,
     0,
-    31183
+    31741
    ],
-   "share_recent": 0.072,
-   "share_trend": 0.072,
-   "total": 31183
+   "share_recent": 0.073,
+   "share_trend": 0.073,
+   "total": 31741
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 29734,
+   "recent7": 29775,
    "series": [
     0,
     0,
@@ -236,11 +236,11 @@ export default {
     0,
     0,
     0,
-    29734
+    29775
    ],
    "share_recent": 0.069,
    "share_trend": 0.069,
-   "total": 29734
+   "total": 29775
   },
   {
    "area": "doctrine/schemas",
@@ -323,7 +323,7 @@ export default {
    "total": 17693
   }
  ],
- "at": "2026-12-01T23:42:40Z",
+ "at": "2026-12-01T23:44:47Z",
  "days": 30,
  "findings": [
   {
@@ -363,10 +363,10 @@ export default {
    "why": "the told ledger had 6 rows, then none for 11 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "opened 1619, closed 1397",
+   "evidence": "opened 1621, closed 1475",
    "id": "issues",
    "kind": "drift",
-   "why": "issues are opening faster than they close: backlog grew by 222 over 30 days"
+   "why": "issues are opening faster than they close: backlog grew by 146 over 30 days"
   }
  ],
  "history_days": 1,
@@ -401,10 +401,10 @@ export default {
    0,
    0,
    0,
-   222
+   146
   ],
-  "closed": 1397,
-  "opened": 1619
+  "closed": 1475,
+  "opened": 1621
  },
  "loops": [
   {
@@ -484,7 +484,7 @@ export default {
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1130,
+   "rows": 1131,
    "series": [
     0,
     0,
@@ -515,7 +515,7 @@ export default {
     149,
     97,
     64,
-    85
+    86
    ]
   },
   {
