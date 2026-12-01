@@ -14,6 +14,35 @@ GRAPH_B = [{"filename": "seed/worker/migrations/0031_kgraph.sql", "status": "add
 
 
 class Collisions(unittest.TestCase):
+
+    def test_a_rate_limited_read_is_retried_and_a_refusal_does_not_crash_the_run(self):
+        """COLLISIONS-RATE-1: an unhandled 403 from GitHub failed the fast job of every pull request on 2026-12-01."""
+        import io, urllib.error
+        from unittest import mock
+        from foundation import collisions as C
+        def err(code, headers):
+            return urllib.error.HTTPError("u", code, "Forbidden", headers, io.BytesIO(b"{}"))
+        self.assertEqual(C._wait(err(403, {"retry-after": "7"})), 7.0)
+        self.assertEqual(C._wait(err(403, {"x-ratelimit-remaining": "0", "x-ratelimit-reset": "110"}), now=100), 10.0)
+        self.assertIsNone(C._wait(err(403, {})))                                   # a plain permission refusal is not retried
+        self.assertIsNone(C._wait(err(404, {"retry-after": "1"})))
+        calls, slept = [], []
+        class Resp(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        def urlopen(req, timeout=30):
+            calls.append(1)
+            if len(calls) == 1:
+                raise err(403, {"retry-after": "2"})
+            return Resp(b'[{"number": 1}]')
+        with mock.patch("urllib.request.urlopen", urlopen):
+            self.assertEqual(C._api("/x", "t", sleep=slept.append), [{"number": 1}])
+        self.assertEqual((len(calls), slept), (2, [2.0]))
+        with mock.patch.object(C, "prs", side_effect=err(403, {})), mock.patch.dict("os.environ", {"PR_NUMBER": "5"}):
+            out = io.StringIO()
+            with mock.patch("sys.stdout", out):
+                self.assertEqual(C.main(["--prs"]), 0)
+        self.assertIn("::warning::collisions: GitHub refused the reads (403", out.getvalue())
     def test_the_repository_passes(self):
         self.assertEqual(c.check(), [])
 

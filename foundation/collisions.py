@@ -18,7 +18,7 @@ Consumers: .github/workflows/checks.yml (--check and --prs on every PR), site/so
 agents/AGENTS.md. Tests: tests/foundation/test_collisions.py.
 """
 from __future__ import annotations
-import json, os, re, sys, urllib.request
+import json, os, re, sys, urllib.error, urllib.request
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -91,11 +91,35 @@ def clashes(mine: dict, theirs: dict) -> list[str]:
     return msgs
 
 
-def _api(path: str, token: str):
+def _wait(err, now=None) -> float | None:
+    """Seconds GitHub asks a rate-limited caller to wait (Retry-After, or x-ratelimit-reset when the limit is spent); None when the refusal is not
+    a rate limit."""
+    import time
+    h = getattr(err, "headers", None) or {}
+    if getattr(err, "code", None) not in (403, 429):
+        return None
+    if h.get("retry-after"):
+        return float(h["retry-after"])
+    if str(h.get("x-ratelimit-remaining", "")) == "0" and h.get("x-ratelimit-reset"):
+        return max(0.0, float(h["x-ratelimit-reset"]) - (now if now is not None else time.time()))
+    return 30.0 if err.code == 429 or "rate limit" in str(getattr(err, "reason", "")).lower() else None
+
+
+def _api(path: str, token: str, tries: int = 3, sleep=None):
+    """COLLISIONS-RATE-1 (2026-12-01): with thirty open PRs each check run read every older PR's files, the repository token hit GitHub's limit,
+    and an unhandled 403 failed the `fast` job of every pull request. A rate-limited read waits what GitHub asks (at most 60 s) and is retried."""
+    import time
     req = urllib.request.Request("https://api.github.com" + path, headers={"accept": "application/vnd.github+json", "user-agent": "ultrastable-collisions",
                                                                           **({"authorization": "Bearer " + token} if token else {})})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            w = _wait(e)
+            if w is None or w > 60 or i == tries - 1:
+                raise
+            (sleep or time.sleep)(w)
 
 
 def _files(repo, n, token):
@@ -144,7 +168,13 @@ def main(argv=None) -> int:
         if not n:
             print("collisions: no PR number (pass --pr N or PR_NUMBER); nothing to compare")
             return 0
-        bad = prs(repo, int(n), token)
+        try:
+            bad = prs(repo, int(n), token)
+        except urllib.error.HTTPError as e:
+            # COLLISIONS-RATE-1: GitHub refused the reads after the retries. The comparison did not run, and the run says so visibly instead of
+            # failing every pull request on a traceback; a real overlap of paths still conflicts at merge, where MERGE-NOW-1 reports it.
+            print(f"::warning::collisions: GitHub refused the reads ({e.code} {e.reason}); PR #{n} was not compared with the other open PRs on this run")
+            return 0
         for b in bad:
             print(f"collisions: PR #{n} clashes with older open PR {b}")
         if not bad:

@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-12-01-the-collision-check-survives-github-s-rate-limit-instead-of-",
+    "kind": "lesson",
+    "date": "2026-12-01",
+    "title": "The collision check survives GitHub's rate limit instead of failing every pull request",
+    "body": "COLLISIONS-RATE-1: collisions --prs read every older open PR with the repository token, hit GitHub's rate limit, and an unhandled 403 failed the fast job of every pull request. Rate-limited reads now wait and retry, and a refusal is reported as a warning; test_collisions ran and its 7 tests pass. Live: n/a.",
+    "probe": "grep:foundation/collisions.py::COLLISIONS-RATE-1"
+  },
+  "kind": "lesson",
+  "title": "The collision check survives GitHub's rate limit instead of failing every pull request",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}
