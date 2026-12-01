@@ -57,6 +57,19 @@ export const SELF_COLLECTED = /\.test\.m?js$|(?:^|\/)test_[^/]+\.py$|\/migration
 export function orphanGuard(files, isNew) {
   if (files.every(f => isNew(f.path)) && !files.some(f => SELF_COLLECTED.test(String(f.path)))) throw new Error('orphan: the change only adds files that nothing in the repository reads or runs (' + files.map(f => f.path).join(', ').slice(0, 120) + '); change the code that uses them in the same change, or add their test');
 }
+// NATIVE-MODULE-1 (2026-12-01, #3144): the one executor change that merged that day was a single new test. It called require() in a repository
+// of ES modules, wrote seed/standards/standards.json from inside the test, and looked for an entry the register does not hold: the test made the
+// item true for itself and changed nothing the system runs. Three rules refuse that shape before a pull request is opened.
+export const COMMONJS_RE = /(?:^|[^.\w$])require\s*\(\s*['"`]|\bmodule\.exports\b/;
+export const TEST_WRITES_RE = /\b(?:writeFileSync|appendFileSync|writeFile|appendFile)\s*\(/;
+export function moduleGuard(files, isNew, itemText = '') {
+  for (const f of files) {
+    const p = String(f.path);
+    if (/\.m?js$/.test(p) && COMMONJS_RE.test(f.content)) throw new Error('unfit: ' + p + ' uses require() or module.exports; this repository is ES modules (import and export)');
+    if (RUN_TEST.test(p) && /\.m?js$/.test(p) && TEST_WRITES_RE.test(f.content) && !/\b(?:tmpdir|mkdtemp)/.test(f.content)) throw new Error('unfit: ' + p + ' writes files from a test outside a temporary directory; a test reads the repository, it does not change it');
+  }
+  if (files.every(f => isNew(f.path) && RUN_TEST.test(String(f.path))) && !files.some(f => String(itemText).includes(String(f.path)))) throw new Error('test-only: the change adds only tests (' + files.map(f => f.path).join(', ').slice(0, 120) + ') and the item does not name them; change the code or data the item is about and test that');
+}
 const exportsOf = t => new Set([...t.matchAll(/export\s+(?:async\s+)?(?:function\*?|const|let|class)\s+([A-Za-z_$][\w$]*)/g)].map(m => m[1]));
 export function shrinkGuard(path, before, after) {
   if (before == null) return;
@@ -87,7 +100,7 @@ const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
 export function buildPrompt(item, current) {
   return `You are the Ultrastable executor. Make the smallest complete change that closes this item.\n\nITEM ${item.id}: ${item.title}\n${item.body}\n\n` +
     (current ? `CURRENT ${current.path}:\n${current.content.slice(0, 20000)}\n\n` : '') +
-    `Answer with one JSON object only: {"summary": string, "files": [{"path": string, "content": string}]} (full file contents, at most ${MAX_FILES} files, never under .github/ or autonomy/). The change must be code, tests or data that code reads: a change that only adds documents, specs or subtask records is refused. This repository runs JavaScript (.js, .mjs) and Python only: no TypeScript and no vitest or jest. Tests are *.test.js run by node:test, or test_*.py run by unittest. A new file must be used: edit the existing file that imports or reads it in the same change, or add its test; a change that only adds a file nothing reads is refused.`;
+    `Answer with one JSON object only: {"summary": string, "files": [{"path": string, "content": string}]} (full file contents, at most ${MAX_FILES} files, never under .github/ or autonomy/). The change must be code, tests or data that code reads: a change that only adds documents, specs or subtask records is refused. This repository runs JavaScript (.js, .mjs) and Python only: no TypeScript and no vitest or jest. Tests are *.test.js run by node:test, or test_*.py run by unittest. JavaScript here is ES modules: use import and export, never require() or module.exports. A test reads the repository and never writes to it. A change that only adds a test is refused unless the item names that test file. A new file must be used: edit the existing file that imports or reads it in the same change, or add its test; a change that only adds a file nothing reads is refused.`;
 }
 
 export const nativeProvider = {
@@ -181,7 +194,7 @@ export async function runDbQueue(env, { fetchImpl = fetch, agent = runCodeAgent,
     change = await agent(env, buildPrompt({ id: it.id, title: it.title, body }, cur)); guard(change.files);
     const fresh = new Set();
     for (const f of change.files) { const old = await gh.file(f.path); if (!old) fresh.add(f.path); shrinkGuard(f.path, old && old.content, f.content); }
-    substanceGuard(change.files, p => fresh.has(p)); stubGuard(change.files, p => fresh.has(p)); orphanGuard(change.files, p => fresh.has(p));
+    substanceGuard(change.files, p => fresh.has(p)); stubGuard(change.files, p => fresh.has(p)); orphanGuard(change.files, p => fresh.has(p)); moduleGuard(change.files, p => fresh.has(p), text);
   } catch (e) {
     const why = String(e && e.message).slice(0, 200);
     await db.prepare(`UPDATE items SET blocker = ?, updated_at = datetime('now') WHERE id = ?`).bind(`needs-code: worker-native attempt failed (${why}); retried after the other candidates`, it.id).run();
@@ -224,7 +237,7 @@ async function runRepoQueue(env, { fetchImpl = fetch, agent = runCodeAgent } = {
       change = await agent(env, buildPrompt({ id: row.id, title: item.title, body: item.body }, cur)); guard(change.files);
       const fresh = new Set();
       for (const f of change.files) { const old = await file(f.path); if (!old) fresh.add(f.path); shrinkGuard(f.path, old && old.content, f.content); }
-      substanceGuard(change.files, p => fresh.has(p)); stubGuard(change.files, p => fresh.has(p)); orphanGuard(change.files, p => fresh.has(p));
+      substanceGuard(change.files, p => fresh.has(p)); stubGuard(change.files, p => fresh.has(p)); orphanGuard(change.files, p => fresh.has(p)); moduleGuard(change.files, p => fresh.has(p), `${item.title}\n${item.body}`);
     }
     catch (e) { return { ok: false, detail: `${row.id}: ${String(e && e.message).slice(0, 200)}` }; }
     const main = await call('GET', `/repos/${repo}/git/ref/heads/main`);
