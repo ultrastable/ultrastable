@@ -45,7 +45,7 @@ export default {
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47494,
+   "recent7": 47569,
    "series": [
     0,
     0,
@@ -76,16 +76,16 @@ export default {
     0,
     0,
     0,
-    47494
+    47569
    ],
    "share_recent": 0.11,
    "share_trend": 0.11,
-   "total": 47494
+   "total": 47569
   },
   {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 47053,
+   "recent7": 47083,
    "series": [
     0,
     0,
@@ -116,11 +116,11 @@ export default {
     0,
     0,
     0,
-    47053
+    47083
    ],
    "share_recent": 0.109,
    "share_trend": 0.109,
-   "total": 47053
+   "total": 47083
   },
   {
    "area": "seed/worker",
@@ -205,7 +205,7 @@ export default {
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 29116,
+   "recent7": 29157,
    "series": [
     0,
     0,
@@ -236,11 +236,11 @@ export default {
     0,
     0,
     0,
-    29116
+    29157
    ],
    "share_recent": 0.068,
    "share_trend": 0.068,
-   "total": 29116
+   "total": 29157
   },
   {
    "area": "doctrine/schemas",
@@ -323,7 +323,7 @@ export default {
    "total": 17655
   }
  ],
- "at": "2026-12-01T18:30:17Z",
+ "at": "2026-12-01T18:50:37Z",
  "days": 30,
  "findings": [
   {
@@ -446,8 +446,8 @@ export default {
   },
   {
    "loop": "deploys",
-   "quiet_days": 1,
-   "rows": 1891,
+   "quiet_days": 0,
+   "rows": 1905,
    "series": [
     0,
     0,
@@ -478,13 +478,13 @@ export default {
     42,
     35,
     105,
-    0
+    14
    ]
   },
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1108,
+   "rows": 1109,
    "series": [
     0,
     0,
@@ -515,7 +515,7 @@ export default {
     149,
     97,
     64,
-    63
+    64
    ]
   },
   {

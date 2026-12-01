@@ -7557,6 +7557,24 @@
    "body": "Measured 2026-12-01 from D1 analytics and query insights on ultrastable-org: every hour of the day read 136,000 to 705,000 rows against max_rows_read_per_hour 120000, so the tick stayed lean and dispatched 0 all day. In the 16:00 hour (168,000 rows) three readers made up about 71,000: the free-tier history behind readRoi, 2,223 rows a read and 28,899 in the hour with a 15 minute cache; the router's neurons-today sum, 932 rows a call and 28,886 in the hour, growing with every call until midnight; and the webhook cleanup's NOT IN over every event and delivery, 1,666 rows a call and 13,328 in the hour. The ROI cache is kept for an hour; the day's neuron total is kept in the org key-value row airouter_neurons_day with the id of the last call counted; the cleanup uses NOT EXISTS over two new indexes (migration 0035). The limit in instances/ultrastable/cost-budgets.json is unchanged. Closing reading: rows read per hour on ultrastable-org for a full hour after deploy.",
    "probe": "grep:seed/worker/src/airouter.js::airouter_neurons_day",
    "session": "session_0156nqDufSAJUwj89zUfvMv7"
+  },
+  {
+   "id": "lesson-2026-12-01-ledger-events-1-a-new-event-ledger-is-written-as-cloudevents",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "LEDGER-EVENTS-1: a new event ledger is written as CloudEvents from its first row",
+   "body": "Measured 2026-12-01: OUTCOMEWATCH-1 (#3093) merged at 18:02 and its first pass at 18:13 appended four plain rows to ops/outcomes.jsonl. openstd --check reads an event ledger whose first or last line is not a CloudEvents 1.0 envelope as a new bespoke format, so the foundation job failed on main and on every pull request whose merge carried the file (#3098 at 18:35). foundation/outcomewatch.py now writes each row as an envelope whose id is the row's own identity, and wraps rows already in the ledger in place once; ledger.rows() unwraps, so readers see the same rows. The four rows on main were wrapped by that function.",
+   "probe": "grep:foundation/outcomewatch.py::def wrap_ledger",
+   "session": "session_0156nqDufSAJUwj89zUfvMv7"
+  },
+  {
+   "id": "lesson-2026-12-01-ready-no-run-1-a-head-on-which-no-job-has-run-gets-its-check",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "READY-NO-RUN-1: a head on which no job has run gets its checks started by the lane",
+   "body": "Measured 2026-11-30 on #2961: the lane marked the draft ready at 07:09 with the built-in token, which starts no workflow. The head then carried only the draft run, every job skipped and its gate read as pending (STALE-GATE-1), so the count of failed checks was 0 and the one branch of scripts/lane.sh that dispatches checks for such a head was never reached. The pull request waited 90 minutes with nothing running until a checks run was dispatched for it. scripts/lane.sh now starts checks whenever no job has run and none is running on a head, and leaves a draft marked ready on the same pass to its ready event only when LANE_PAT made that event.",
+   "probe": "grep:scripts/lane.sh::READY-NO-RUN-1",
+   "session": "session_0156nqDufSAJUwj89zUfvMv7"
   }
  ]
 }
