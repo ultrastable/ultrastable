@@ -691,6 +691,14 @@
       "url": "orphans.schema.json"
     },
     {
+      "name": "outcomes.json",
+      "description": "Contract for doctrine/outcomes.json",
+      "fileMatch": [
+        "doctrine/outcomes.json"
+      ],
+      "url": "outcomes.schema.json"
+    },
+    {
       "name": "partitions.json",
       "description": "Contract for doctrine/partitions.json",
       "fileMatch": [
