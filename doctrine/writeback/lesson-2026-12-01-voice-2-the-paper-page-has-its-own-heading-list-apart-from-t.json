@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-voice-2-the-paper-page-has-its-own-heading-list-apart-from-t",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "VOICE-2 the paper page has its own heading list apart from the generator",
+  "body": "PR 3113 changed the markdown headings in foundation/research.py but site/research.js holds a second fixed list, so the paper page kept one numbered skeleton over every paper. The page now takes the same headings and the problem heading from the study. Ran tests/foundation/test_research.py, 22 pass, and rendered powers-1973 through researchRoutes in node: headings read Summary, the study's claim, Where the answers live, What to run. Not measured: the page after deploy.",
+  "probe": "grep:site/research.js::Where the answers live",
+  "session": "session_0156nqDsD3rf97bBozkQVuW7"
+ },
+ "kind": "lesson",
+ "title": "VOICE-2 the paper page has its own heading list apart from the generator",
+ "session": "session_0156nqDsD3rf97bBozkQVuW7"
+}
