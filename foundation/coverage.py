@@ -35,6 +35,36 @@ CONF, SNAP, LEDGER = "doctrine/coverage.json", "ops/coverage.json", "ops/coverag
 KIND_ORDER = ("tenant", "site", "worker", "workflow", "loop", "manager")
 
 
+# COVERAGE-LEDGER-1 (2026-12-01): the first run wrote a plain row to ops/coverage.jsonl in a [skip ci] commit. The open-standards gate requires
+# every event ledger to be CloudEvents 1.0, so main failed its own check and every pull request with it. Rows are now events, and a row an older
+# run left behind is rewritten as one before the next append.
+def _event(row: dict) -> dict:
+    from . import cloudevents
+    return cloudevents.event("coverage", "reading", "foundation/coverage.py", row, id="coverage-" + str(row.get("at")), time=row.get("at") or False)
+
+
+def _conform(root) -> int:
+    from . import cloudevents
+    p = Path(root) / LEDGER
+    if not p.is_file():
+        return 0
+    out, n = [], 0
+    for l in p.read_text(encoding="utf-8").splitlines():
+        if not l.strip():
+            continue
+        try:
+            r = json.loads(l)
+        except ValueError:
+            n += 1
+            continue  # a line that is not JSON carries nothing a reader could use
+        if not cloudevents.is_event(r):
+            r, n = _event(r), n + 1
+        out.append(json.dumps(r, sort_keys=True))
+    if n:
+        p.write_text("\n".join(out) + ("\n" if out else ""), encoding="utf-8")
+    return n
+
+
 def load(root=REPO) -> dict:
     return json.loads((Path(root) / CONF).read_text(encoding="utf-8"))
 
@@ -277,7 +307,8 @@ def run(root=REPO, apply=False, now=None, ghf=gh, httpf=http, wf_lister=None) ->
             filed.append(_item(r))
     if apply:
         (root / SNAP).write_text(json.dumps({"at": _iso(now), **s, "components": rows}, indent=1) + "\n", encoding="utf-8")
-        ledger.append(root, LEDGER, [{"at": _iso(now), **s}])
+        _conform(root)
+        ledger.append(root, LEDGER, [_event({"at": _iso(now), **s})])
         for j in filed:
             (root / "docs/issues" / (j["id"] + ".json")).write_text(json.dumps(j, indent=2) + "\n", encoding="utf-8")
     return {"at": _iso(now), **s, "filed": [j["id"] for j in filed], "failing": [f"{r['kind']}:{r['id']}" for r in rows if r["state"] == "failing"][:30],
