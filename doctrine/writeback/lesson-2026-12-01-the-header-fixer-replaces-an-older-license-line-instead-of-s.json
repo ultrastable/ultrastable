@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-12-01-the-header-fixer-replaces-an-older-license-line-instead-of-s",
+    "kind": "lesson",
+    "date": "2026-12-01",
+    "title": "The header fixer replaces an older license line instead of stacking under it",
+    "body": "SPDX-REPLACE-1: publication --fix stacked the canonical SPDX header over files that already named an older identifier, so every regeneration put eight unrelated files into the agent's pull request and test_publication failed on main. The fixer now replaces the old line; test_publication ran and passes. Live: n/a.",
+    "probe": "grep:foundation/publication.py::SPDX-REPLACE-1"
+  },
+  "kind": "lesson",
+  "title": "The header fixer replaces an older license line instead of stacking under it",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}
