@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-self-compliance-is-one-figure-per-component",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "Self-compliance is one figure per component",
+  "body": "SELF-COMPLIANCE-1: foundation/selfcompliance.py audits each platform component with its own check and each tenant repo with tenantstd --live; tenant-sync repairs drifted tenants by scaffold PR. First reading 11 of 17: five tenant READMEs say .org while the registry says .app.",
+  "probe": "grep:foundation/selfcompliance.py::SELF-COMPLIANCE-1"
+ },
+ "kind": "lesson",
+ "title": "Self-compliance is one figure per component",
+ "session": ""
+}
