@@ -10,6 +10,8 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-01
 
+- 2026-12-01: chore(outcomewatch): live outcome readings and allocation [skip ci]
+- 2026-12-01: OUTCOMEWATCH-1: managers judge live tenant outcomes (#3093)
 - 2026-12-01: Bump wrangler from 4.168.0 to 4.169.0 in /seed in the npm group (#3077)
 - 2026-11-30: issueloop: file Q-ISSUE items for unprobed or failing issues (part 2/2) [skip ci]
 - 2026-11-30: issueloop: file Q-ISSUE items for unprobed or failing issues (part 1/2) [skip ci]
