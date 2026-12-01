@@ -101,7 +101,9 @@ export function analyze({ days, refused = 0, storage_gb = 0, mode = 'free-only',
 // READ-BUDGET-10: this reads seven days of every free-tier resource's samples (about 2,100 rows a resource, 102,000 rows an hour measured on 2026-11-26)
 // and /api/roi is public. The verdict moves by the day, so a read without an explicit clock is served from one org row for ROI_CACHE_MS; a caller that
 // passes `now` (a test, a replay) or `cache: false` always reads the samples.
-export const ROI_CACHE_MS = 900e3;
+// READ-BUDGET-12 (measured 2026-12-01, 16:00 hour): at 15 minutes the samples were still read 13 times in the hour, 2,223 rows a read and 28,899 rows,
+// the joint largest reader of the org database. Six of the seven days read never change and the seventh moves by the sample; an hour is kept.
+export const ROI_CACHE_MS = 3600e3;
 export async function readRoi(db, { env = {}, config = {}, now = null, cache = true } = {}) {
   const useCache = cache && !now;
   if (useCache) {

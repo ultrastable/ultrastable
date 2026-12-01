@@ -58,7 +58,28 @@ export function createRouter({ db, ai, models, now = () => Date.now(), config = 
   let prunedDay = null;  // once a day per isolate: cache rows past 7 days and call rows past 30 days (stats are one row per kind and model, kept)
   const prune = async () => { const d = day(now()); if (prunedDay === d) return; prunedDay = d; await db.prepare('DELETE FROM airouter_cache WHERE at<?1').bind(now() - 7 * 864e5).run(); await db.prepare('DELETE FROM airouter_calls WHERE at<?1').bind(now() - 30 * 864e5).run(); };
   const spent = async () => { const r = await db.prepare('SELECT COALESCE(SUM(usd),0) u FROM airouter_calls WHERE at>=?1').bind(Date.parse(month(now()) + '-01T00:00:00Z')).first(); return Number(r && r.u) || 0; };
-  const neuronsToday = async () => { const r = await db.prepare("SELECT COALESCE(SUM(neurons),0) n FROM airouter_calls WHERE at>=?1 AND tier='free'").bind(Date.parse(day(now()) + 'T00:00:00Z')).first(); return Number(r && r.n) || 0; };
+  // READ-BUDGET-12 (measured 2026-12-01, 16:00 hour): this sum re-read every free call of the day on each ask: 932 rows a call and 28,886 rows
+  // in the hour, the joint largest reader of the org database, and it grows with every call until midnight. Where the database has the org
+  // key-value table (the tick's own), the day's total is kept there with the id of the last call counted, the way roi.js keeps roi_cache, so an
+  // ask reads that row and only the calls logged since. Any writer of airouter_calls is counted and a lost update only moves the mark back.
+  // A database with no org table, or a row that does not parse, gets the full sum as before.
+  const sumDay = async d => { const r = await db.prepare("SELECT COALESCE(SUM(neurons),0) n FROM airouter_calls WHERE at>=?1 AND tier='free'").bind(Date.parse(d + 'T00:00:00Z')).first(); return Number(r && r.n) || 0; };
+  const neuronsToday = async () => {
+    const d = day(now());
+    let c = null;
+    try { c = JSON.parse(((await db.prepare("SELECT value FROM org WHERE key = 'airouter_neurons_day'").first()) || {}).value || 'null'); }
+    catch { return sumDay(d); }  // no org table here: nothing to keep the total in
+    const kept = c && c.day === d && Number.isFinite(Number(c.neurons)) && Number.isSafeInteger(Number(c.last_id)) ? c : null;
+    const r = kept
+      ? await db.prepare("SELECT COALESCE(SUM(CASE WHEN tier='free' THEN neurons ELSE 0 END),0) n, COALESCE(MAX(id),?1) m FROM airouter_calls WHERE id>?1").bind(Number(kept.last_id)).first()
+      : await db.prepare("SELECT COALESCE(SUM(CASE WHEN tier='free' THEN neurons ELSE 0 END),0) n, COALESCE(MAX(id),0) m FROM airouter_calls WHERE at>=?1").bind(Date.parse(d + 'T00:00:00Z')).first();
+    const total = (kept ? Number(kept.neurons) : 0) + (Number(r && r.n) || 0), mark = Number(r && r.m) || 0;
+    if (!kept || mark !== Number(kept.last_id)) {
+      try { await db.prepare("INSERT INTO org (key, value) VALUES ('airouter_neurons_day', ?1) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify({ day: d, neurons: total, last_id: mark })).run(); }
+      catch (e) { /* allow-silent: a total that is not kept only costs the next ask the full sum */ console.error('airouter: day total not kept:', e && e.message); }
+    }
+    return total;
+  };
   const stats = async kind => { const r = await db.prepare('SELECT model, calls, passes FROM airouter_stats WHERE kind=?1').bind(kind).all(); return Object.fromEntries((r.results || []).map(x => [x.model, x])); };
   const rate = s => s && s.calls >= cfg.min_calls_to_judge ? s.passes / s.calls : null;
 
