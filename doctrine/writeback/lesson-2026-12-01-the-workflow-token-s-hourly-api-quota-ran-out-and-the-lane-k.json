@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-the-workflow-token-s-hourly-api-quota-ran-out-and-the-lane-k",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "The workflow token's hourly API quota ran out and the lane kept going",
+  "body": "At 21:45 UTC on 2026-12-01, with about 30 PRs open, GitHub answered the lane with 'API rate limit exceeded for installation'. The pass read the error text as run ids, and the collisions check on other PRs died on HTTP 403. LANE-QUOTA-1: the lane reads its remaining quota first (a free call) and skips the pass under a floor of 60; a run id must be a number. Nothing yet measures which loop spends the quota. Session: session_0156nqDtPh6QACwoBYcjAain",
+  "probe": "grep:scripts/lane.sh::LANE-QUOTA-1"
+ },
+ "kind": "lesson",
+ "title": "The workflow token's hourly API quota ran out and the lane kept going",
+ "session": ""
+}
