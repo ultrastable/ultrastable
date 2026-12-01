@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ultrastable.io/schemas/doctrine/coverage.schema.json",
+  "title": "coverage (doctrine/coverage.json)",
+  "description": "Contract for doctrine/coverage.json. Generated as a floor by `python3 -m foundation configschema --gen`; tighten it by hand, it is never overwritten.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "max_items_per_run": {
+      "type": "number"
+    },
+    "min_window_hours": {
+      "type": "number"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "_doc",
+    "max_items_per_run",
+    "min_window_hours",
+    "version"
+  ]
+}

@@ -238,6 +238,12 @@ export default {
     "id": "outcome-watch",
     "source": "workflow",
     "what": "every day the managers read each tenant's live outcome feed, judge stalls, file and escalate fix items, allocate"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "coverage",
+    "source": "workflow",
+    "what": "every day every app and component is read by its live probe, the coverage figure recorded and fix items filed"
    }
   ],
   "watchdog_escalation": [
@@ -948,6 +954,7 @@ export default {
   "containment-boundary",
   "core-instance-sync",
   "cost-guard",
+  "coverage",
   "criticality-loop",
   "dashboard-snapshot",
   "demo-video",
@@ -2551,6 +2558,19 @@ export default {
     "workflows": [
      "outcome-watch"
     ]
+   },
+   {
+    "closing_probe": "grep:foundation/coverage.py::def run",
+    "id": "coverage",
+    "kind": "governance",
+    "owner": "portfolio-manager",
+    "server_owner": "github-actions",
+    "sla": "1 d",
+    "summary": "Every app and component (repositories, workflows, sites, workers, tenant feeds, loops, manager roles) is derived from the fleet map, GitHub, the loop registry and the manager roles, and read by one live probe per kind; a failing or unprobed component files a fix item that closes only on a healthy live reading, and the coverage figure (monitored of total) is recorded each run.",
+    "trigger": "daily (coverage.yml)",
+    "workflows": [
+     "coverage"
+    ]
    }
   ],
   "workers": [
@@ -2659,6 +2679,12 @@ export default {
     "id": "cost-guard",
     "loops": [
      "cost-guard"
+    ]
+   },
+   {
+    "id": "coverage",
+    "loops": [
+     "coverage"
     ]
    },
    {

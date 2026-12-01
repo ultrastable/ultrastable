@@ -360,6 +360,14 @@
       "workflow": "outcome-watch",
       "expected_interval_s": 86400,
       "periodic": true
+    },
+    {
+      "id": "coverage",
+      "what": "every day every app and component is read by its live probe, the coverage figure recorded and fix items filed",
+      "source": "workflow",
+      "workflow": "coverage",
+      "expected_interval_s": 86400,
+      "periodic": true
     }
   ],
   "chain": {
