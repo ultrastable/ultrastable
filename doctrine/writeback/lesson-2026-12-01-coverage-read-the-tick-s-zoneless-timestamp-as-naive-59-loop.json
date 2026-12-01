@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-coverage-read-the-tick-s-zoneless-timestamp-as-naive-59-loop",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "Coverage read the tick's zoneless timestamp as naive: 59 loops and every manager reported failing",
+  "body": "foundation/coverage.py tick() subtracted a zoneless started_at from an aware now; TypeError was caught and reported as failing for all tick-run loops (59) and the managers owning them. _ts now reads UTC (COVERAGE-TZ-1). max_items_per_run raised 12 to 30 so one pass can file every distinct failing class instead of draining over weeks.",
+  "probe": "grep:foundation/coverage.py::COVERAGE-TZ-1"
+ },
+ "kind": "lesson",
+ "title": "Coverage read the tick's zoneless timestamp as naive: 59 loops and every manager reported failing",
+ "session": ""
+}
