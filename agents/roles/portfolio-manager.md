@@ -46,7 +46,7 @@ You are a running loop, not a title. You own this code and close what it opens.
 - **Reads:** `ops/criticality.jsonl`, `ops/spinoff/ledger.jsonl`, `seed/autonomy/policy.json`
 - **Hands work to:** `program-manager`, `project-manager`, `product-manager`
 - **Cadence:** every 6 ticks (hourly); spinoff.yml daily
-- **Loops** (`instances/ultrastable/loop-registry.json`): `tick-heartbeat`, `predict-verify`, `trust-ledger`, `doctrine-amendment`, `guiding-directive`, `durable-facts`, `doc-consumption`, `components`, `ignition-ladder`, `spinoff`
+- **Loops** (`instances/ultrastable/loop-registry.json`): `tick-heartbeat`, `predict-verify`, `trust-ledger`, `doctrine-amendment`, `guiding-directive`, `durable-facts`, `doc-consumption`, `components`, `ignition-ladder`, `spinoff`, `coverage`
 - **Code:** `seed/worker/src/tick.js`, `foundation/criticality.py`, `foundation/spinoff.py`
 - **Clock:** `runtime`, `clock:tick-heartbeat`, `workflow:spinoff.yml` (`runtime` is your dispatch beat on the tick; `python3 -m foundation managers --live` reads it)
 - **Closing probe:** `python3 -m foundation criticality --check`
