@@ -150,6 +150,23 @@ export async function seedD1(b, api, A) {
   return J({ ok: true, uuid: id, created: !found, applied });
 }
 
+// RETIRE-SCRATCH-1 (2026-12-01): the daily boot proof deploys a whole runtime named ultrastable-seed-bootproof-<MMDDHHMM> and never stopped it. Ten of
+// them ticked every ten minutes for days as copies of the second tenant, each asking the account's one free model allowance for work, and the
+// platform's own managers fell to one model call an hour ("crawl mode") and dispatched nothing. This stops the clock of every scratch runtime but
+// the one named in `keep`: the schedule is set to none, nothing is deleted, and a deploy sets it again. Only names of that exact shape are touched.
+export const SCRATCH_SEED = /^ultrastable-seed-bootproof-\d{8}$/;
+export async function retireScratch(b, api, A) {
+  const list = await api("GET", `/accounts/${A}/workers/scripts`);
+  if (!list.success) return J({ ok: false, error: "scripts: " + JSON.stringify(list.errors || []).slice(0, 300) }, 502);
+  const names = (list.result || []).map(s => String(s.id || "")).filter(n => SCRATCH_SEED.test(n) && n !== String(b.keep || ""));
+  const retired = [];
+  for (const n of names) {
+    const r = await api("PUT", `/accounts/${A}/workers/scripts/${n}/schedules`, "[]", { "content-type": "application/json" });
+    retired.push({ name: n, ok: Boolean(r.success) });
+  }
+  return J({ ok: retired.every(r => r.ok), retired }, retired.every(r => r.ok) ? 200 : 502);
+}
+
 export async function internalDeploy(request, env, fetcher) {
   const u = new URL(request.url);
   if (!u.pathname.startsWith("/__internal/")) return null;
@@ -167,6 +184,7 @@ export async function internalDeploy(request, env, fetcher) {
   let b; try { b = await request.json(); } catch (e) { return J({ ok: false, error: "bad json" }, 400); }
   if (!ALLOWED.test(String(b.name || ""))) return J({ ok: false, error: "worker name not allowed: " + b.name }, 400);
   if (u.pathname === "/__internal/seed-d1") return seedD1(b, api, A);  // SEED-DEPLOY-1
+  if (u.pathname === "/__internal/retire-scratch") return retireScratch(b, api, A);  // RETIRE-SCRATCH-1
   if (u.pathname === "/__internal/deploy") {
     if (!Array.isArray(b.modules) || !b.modules.length || !b.main) return J({ ok: false, error: "modules and main are required" }, 400);
     // HOSTED-1: an app this platform hosts gets the address of its host's token route and a key that opens its one repository there. The key is

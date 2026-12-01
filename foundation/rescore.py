@@ -23,7 +23,7 @@ from __future__ import annotations
 import datetime as dt, json, re, sys
 from pathlib import Path
 
-from . import decisions, queue
+from . import decisions, queue, specgate
 
 REPO = Path(__file__).resolve().parents[1]
 LEDGER = "ops/decisions/rescore.jsonl"
@@ -117,7 +117,7 @@ def _item(root: Path, r: dict) -> str:
     iid = "Q-RESCORE-" + r["id"]
     f = root / "docs/issues" / f"{iid}.json"
     if not f.exists():
-        body = (f"**Owner:** reviewer\n**Trigger:** every executor run\n**Done check:** cmd:python3 -m foundation rescore --probe {r['id']}\n**Status:** open\n\n"
+        body = (f"**Owner:** reviewer\n**Trigger:** every executor run\n**Done check:** cmd:python3 -m foundation rescore --probe {r['id']}\n" + specgate.lines(iid, f"cmd:python3 -m foundation rescore --probe {r['id']}", root) + f"**Status:** open\n\n"
                 f"Held-out grading disagrees with the system's own score for decision {r['id']} (point `{r['point']}`): self {r['self_hit']}, strict rule {r['strict_hit']} "
                 f"({r['strict_why']}), second model {r['model_hit']} ({r.get('model') or 'unavailable'}). Correct the scorer or the evidence; the done check re-grades it. Source: foundation/rescore.py (RESCORE-1).")
         f.write_text(json.dumps({"id": iid, "title": f"{iid}: held-out grader disagrees with the self-score", "body": body, "labels": ["role:reviewer", "rescore"],

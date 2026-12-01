@@ -26,6 +26,7 @@ Detectors are argv lists run without a shell. Nothing here handles secret values
 """
 from __future__ import annotations
 import hashlib, json, re, subprocess, sys, time, urllib.request
+from . import specgate  # SPEC-FILERS-1
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -172,7 +173,8 @@ def _issue(x: dict, res: dict, streak: int, sus: dict, since_at: str) -> dict:
     if sus["named"]:
         cause += "Files the evidence names: " + ", ".join(f"`{f}`" for f in sus["named"]) + "\n"
     body = (f"**Owner:** {x['owner']}\n**Trigger:** the daily failure audit files it; the executor takes it in driver order\n"
-            f"**Done check:** cmd:python3 -m foundation failure_audit --probe {x['id']}\n**Status:** open\n\n"
+            f"**Done check:** cmd:python3 -m foundation failure_audit --probe {x['id']}\n"
+            + specgate.lines(f"Q-AUDIT-{x['id']}", f"cmd:python3 -m foundation failure_audit --probe {x['id']}") + f"**Status:** open\n\n"
             f"Failure mode `{x['failure_mode']}` detected by `{x['id']}`, failing since {since_at}.\nEvidence: {res['evidence']}\n"
             f"Signature: {res['signature']} (disposition: {mode}).\n"
             f"Suspected root cause: {x['root_cause']}\n{cause}Remedy: {x['remedy']}\n"

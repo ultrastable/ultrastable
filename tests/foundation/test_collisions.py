@@ -58,5 +58,45 @@ class Collisions(unittest.TestCase):
         self.assertEqual(c.claim("o/r", "KGRAPH-1", "", api=api), [])
 
 
+
+class ApiRetry(unittest.TestCase):
+    """COLLISION-RETRY-1: a refused read is tried again after the wait the API asks for; one that keeps failing still fails the check."""
+    def _run(self, replies):
+        import io, urllib.error
+        from foundation import collisions as C
+        calls, waits = [], []
+        class R:
+            def __init__(self, b): self.b = b
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return self.b
+        def opener(req, timeout=0):
+            r = replies[len(calls)]; calls.append(req.full_url)
+            if isinstance(r, int):
+                raise urllib.error.HTTPError(req.full_url, r, "refused", {"Retry-After": "2"}, io.BytesIO(b""))
+            return R(r)
+        old = C._open, C._sleep
+        C._open, C._sleep = opener, waits.append
+        try:
+            return C._api("/x", "t"), calls, waits
+        except Exception as e:
+            return e, calls, waits
+        finally:
+            C._open, C._sleep = old
+
+    def test_a_refused_read_is_retried_after_the_asked_wait(self):
+        got, calls, waits = self._run([403, 429, b'{"ok": 1}'])
+        self.assertEqual(got, {"ok": 1}); self.assertEqual(len(calls), 3); self.assertEqual(waits, [2.0, 2.0])
+
+    def test_a_read_that_keeps_failing_still_fails(self):
+        import urllib.error
+        got, calls, waits = self._run([403, 403, 403, 403])
+        self.assertIsInstance(got, urllib.error.HTTPError); self.assertEqual(len(calls), 4); self.assertEqual(len(waits), 3)
+
+    def test_a_missing_page_is_not_retried(self):
+        import urllib.error
+        got, calls, _ = self._run([404])
+        self.assertIsInstance(got, urllib.error.HTTPError); self.assertEqual(len(calls), 1)
+
 if __name__ == "__main__":
     unittest.main()

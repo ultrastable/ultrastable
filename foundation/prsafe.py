@@ -66,22 +66,38 @@ def in_main(repo, sha, base="main", api=gh_api):
     return c.get("ahead_by") == 0
 
 
+def red_head(repo, sha, api=gh_api):
+    """RED-CLOSE-1: True when the head's checks have all finished and at least one failed. Unreadable or still running is False."""
+    if not sha: return False
+    try: runs = (api(f"repos/{repo}/commits/{sha}/check-runs?per_page=100") or {}).get("check_runs") or []
+    except ApiError: return False
+    last = {}  # the newest run of each name decides: a draft's `checks` run fails on purpose and stays listed beside the later real one
+    for r in sorted(runs, key=lambda r: (r.get("started_at") or "", r.get("id") or 0)): last[r.get("name")] = r
+    runs = list(last.values())
+    if not runs or any(r.get("status") != "completed" for r in runs): return False
+    return any(r.get("conclusion") in ("failure", "timed_out", "action_required") for r in runs)
+
+
 def safe_close(repo, n, why, api=gh_api, sleep=time.sleep):
-    """Closes PR n only when it is really conflicted, after one refresh attempt, with its head pinned. Returns {closed, reason, ...}."""
+    """Closes PR n only when it is really conflicted, or (RED-CLOSE-1) its head's checks are finished and red, with its head pinned.
+    RED-CLOSE-1 (2026-12-01): a red PR is "mergeable" (state blocked), so this used to clear its ci-failed label, which restarted prbound's
+    clock every pass: #2895 stayed red and open for 77 h with the label put on and taken off 18 times. A red head is now closed, not cleared."""
     d = live(repo, n, api, sleep)
     v = verdict(d)
     if v == "closed": return {"closed": False, "reason": "already closed"}
-    if v in ("mergeable", "unknown"):
+    red = v != "conflict" and red_head(repo, (d.get("head") or {}).get("sha"), api)
+    if v in ("mergeable", "unknown") and not red:
         names = {l["name"] for l in d.get("labels", [])}
         for lab in STALE_LABELS:
             if lab in names:
                 try: api(f"repos/{repo}/issues/{n}/labels/{lab}", "DELETE")
                 except ApiError: pass
         return {"closed": False, "reason": f"{v}: not closed ({why}); stale labels cleared", "state": d.get("mergeable_state")}
-    try:
-        api(f"repos/{repo}/pulls/{n}/update-branch", "PUT")
-        return {"closed": False, "reason": "refreshed from main; merge state re-read next pass"}
-    except ApiError: pass  # a real conflict: update-branch refuses with 422
+    if not red:
+        try:
+            api(f"repos/{repo}/pulls/{n}/update-branch", "PUT")
+            return {"closed": False, "reason": "refreshed from main; merge state re-read next pass"}
+        except ApiError: pass  # a real conflict: update-branch refuses with 422
     sha = (d.get("head") or {}).get("sha")
     if not sha: return {"closed": False, "reason": "head sha unreadable"}
     if not in_main(repo, sha):
