@@ -35,3 +35,31 @@ class Schema(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AnticipationHabituation(unittest.TestCase):
+    def test_trend_predicts_breach_before_it_happens(self):
+        from foundation.regulator.anticipate import time_to_breach
+        self.assertAlmostEqual(time_to_breach([1, 2, 3, 4], hi=10), 6.0, places=1)
+        self.assertIsNone(time_to_breach([5, 5, 5, 5], hi=10))
+        self.assertIsNone(time_to_breach([1, 2], hi=10))
+        self.assertEqual(time_to_breach([1, 2, 30], hi=10), 0.0)
+
+    def test_registry_names_the_variable_before_the_bound(self):
+        from foundation.regulator import Store, EssentialVariable, Registry
+        r = Registry(Store(), [EssentialVariable("lat", hi=10)])
+        for v in (6, 7, 8, 9):
+            r.record("global", "lat", v)
+        self.assertEqual(r.anticipate(horizon=3)[0]["ev"], "lat")
+        self.assertEqual(r.step(), [])  # still in bounds: nothing fired, only named
+
+    def test_same_breach_unchanged_stops_drawing_responses(self):
+        from foundation.regulator import Store, EssentialVariable, Registry
+        r = Registry(Store(), [EssentialVariable("err", hi=1)])
+        fired = 0
+        for _ in range(8):
+            r.record("global", "err", 5)
+            fired += len(r.step())
+        self.assertEqual(fired, 3)
+        r.record("global", "err", 6)  # a changed value is new information
+        self.assertEqual(len(r.step()), 1)
