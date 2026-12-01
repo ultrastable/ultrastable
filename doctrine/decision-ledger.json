@@ -7600,6 +7600,47 @@
    "title": "The two apps outside any repository are watched by the operations manager",
    "body": "WATCH-EVERY-APP-1: Big Questions and Good News ran on ultrastable.app with no detector, registry entry or repository, so no manager would notice if either stopped. Two http detectors put them under the operations manager's health watch; run live, both pass. Live: both /health endpoints answered 200 with ok true on 2026-12-01.",
    "probe": "grep:doctrine/detectors.json::app-big-questions-health"
+  },
+  {
+   "id": "lesson-2026-12-01-a-loop-s-first-state-write-must-meet-the-gates-main-is-held-",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A loop's first state write must meet the gates main is held to: the coverage ledger is CloudEvents",
+   "body": "The coverage loop's first run committed a plain row to ops/coverage.jsonl with [skip ci]; the open-standards gate then failed on main and on every pull request. Rows are now CloudEvents 1.0 and an older row is rewritten before the next append. Tests pass and openstd --check verified ok.",
+   "probe": "grep:foundation/coverage.py::def _conform",
+   "session": "session_0156nqDsxJd4poRv2mkbug9e"
+  },
+  {
+   "id": "lesson-2026-12-01-a-scratch-boot-proof-runtime-is-stopped-after-its-proof",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A scratch boot-proof runtime is stopped after its proof",
+   "body": "RETIRE-SCRATCH-1: the daily boot proof left a full runtime ticking each day; ten of them spent the account's model allowance and the platform's managers dispatched nothing. seedlaunch.e2e_scratch now stops every scratch runtime's schedule through the site route retire-scratch; site/seedd1.test.mjs and test_bootproof ran and pass. Live: n/a until the site Worker carries the route.",
+   "probe": "grep:site/deployer.js::RETIRE-SCRATCH-1"
+  },
+  {
+   "id": "lesson-2026-12-01-the-ai-governor-decides-on-the-measured-account-total-not-it",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The AI governor decides on the measured account total, not its own over-count",
+   "body": "AI-GOV-MEASURED-1: the tick's estimate of its own model usage (70967 neurons) exceeded Cloudflare's measurement for the whole account (46550), so the governor held the platform in crawl and the managers dispatched nothing. measuredUsage caps the estimate at the measured total; budget.test.js ran and passes. Live: n/a until the tick redeploys.",
+   "probe": "grep:seed/worker/src/budget.js::AI-GOV-MEASURED-1"
+  },
+  {
+   "id": "lesson-2026-12-01-the-header-fixer-replaces-an-older-license-line-instead-of-s",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The header fixer replaces an older license line instead of stacking under it",
+   "body": "SPDX-REPLACE-1: publication --fix stacked the canonical SPDX header over files that already named an older identifier, so every regeneration put eight unrelated files into the agent's pull request and test_publication failed on main. The fixer now replaces the old line; test_publication ran and passes. Live: n/a.",
+   "probe": "grep:foundation/publication.py::SPDX-REPLACE-1"
+  },
+  {
+   "id": "lesson-2026-12-01-where-a-tenant-runs-follows-the-registries-so-a-move-reaches",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Where a tenant runs follows the registries, so a move reaches every tenant repository",
+   "body": "IDENTITY-FOLLOWS-REGISTRY-1: the scaffold kept each tenant's carried identity, so after the move to ultrastable.app every tenant repository kept naming ultrastable.org and tenant-repos failed every run. The registries now set where a registered tenant runs; on a copy of base-rates the scaffold rewrote every identity file to .app, and test_tenantstd ran and passes. Live: n/a until the next tenant-repos run.",
+   "probe": "grep:foundation/tenantstd.py::IDENTITY-FOLLOWS-REGISTRY-1"
   }
  ]
 }

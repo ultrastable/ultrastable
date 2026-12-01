@@ -44,7 +44,7 @@
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47698,
+   "recent7": 47723,
    "series": [
     0,
     0,
@@ -75,17 +75,17 @@
     0,
     0,
     0,
-    47698
+    47723
    ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
-   "slope": 307.729,
-   "total": 47698
+   "share_recent": 0.11,
+   "share_trend": 0.11,
+   "slope": 307.8903,
+   "total": 47723
   },
   {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 47502,
+   "recent7": 47575,
    "series": [
     0,
     0,
@@ -116,17 +116,17 @@
     0,
     0,
     0,
-    47502
+    47575
    ],
    "share_recent": 0.11,
    "share_trend": 0.11,
-   "slope": 306.4645,
-   "total": 47502
+   "slope": 306.9355,
+   "total": 47575
   },
   {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 31941,
+   "recent7": 31976,
    "series": [
     0,
     0,
@@ -157,17 +157,17 @@
     0,
     0,
     0,
-    31941
+    31976
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "slope": 206.071,
-   "total": 31941
+   "slope": 206.2968,
+   "total": 31976
   },
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 30832,
+   "recent7": 31509,
    "series": [
     0,
     0,
@@ -198,17 +198,17 @@
     0,
     0,
     0,
-    30832
+    31509
    ],
-   "share_recent": 0.072,
-   "share_trend": 0.072,
-   "slope": 198.9161,
-   "total": 30832
+   "share_recent": 0.073,
+   "share_trend": 0.073,
+   "slope": 203.2839,
+   "total": 31509
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 29305,
+   "recent7": 29383,
    "series": [
     0,
     0,
@@ -239,12 +239,12 @@
     0,
     0,
     0,
-    29305
+    29383
    ],
    "share_recent": 0.068,
    "share_trend": 0.068,
-   "slope": 189.0645,
-   "total": 29305
+   "slope": 189.5677,
+   "total": 29383
   },
   {
    "area": "doctrine/schemas",
@@ -282,8 +282,8 @@
     0,
     18361
    ],
-   "share_recent": 0.043,
-   "share_trend": 0.043,
+   "share_recent": 0.042,
+   "share_trend": 0.042,
    "slope": 118.4581,
    "total": 18361
   },
@@ -331,7 +331,7 @@
   {
    "area": "platform",
    "quiet_days": 0,
-   "recent7": 10903,
+   "recent7": 10905,
    "series": [
     0,
     0,
@@ -362,12 +362,12 @@
     0,
     0,
     0,
-    10903
+    10905
    ],
    "share_recent": 0.025,
    "share_trend": 0.025,
-   "slope": 70.3419,
-   "total": 10903
+   "slope": 70.3548,
+   "total": 10905
   },
   {
    "area": "seed/scripts",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-12-01T21:41:17Z",
+ "at": "2026-12-01T22:02:01Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1760,7 +1760,7 @@
   {
    "loop": "provenance",
    "quiet_days": 0,
-   "rows": 568,
+   "rows": 573,
    "series": [
     0,
     0,
@@ -1791,14 +1791,14 @@
     17,
     9,
     37,
-    8
+    13
    ],
-   "slope": 2.3804
+   "slope": 2.4127
   },
   {
    "loop": "resilience",
    "quiet_days": 0,
-   "rows": 1087,
+   "rows": 1092,
    "series": [
     0,
     0,
@@ -1829,14 +1829,14 @@
     157,
     109,
     64,
-    71
+    76
    ],
-   "slope": 4.6347
+   "slope": 4.667
   },
   {
    "loop": "saydo",
    "quiet_days": 0,
-   "rows": 947,
+   "rows": 948,
    "series": [
     0,
     0,
@@ -1867,9 +1867,9 @@
     141,
     94,
     49,
-    63
+    64
    ],
-   "slope": 4.143
+   "slope": 4.1495
   },
   {
    "loop": "seed-launches",
@@ -1950,7 +1950,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1114,
+   "rows": 1117,
    "series": [
     0,
     0,
@@ -1981,14 +1981,14 @@
     149,
     97,
     64,
-    69
+    72
    ],
-   "slope": 4.9246
+   "slope": 4.9439
   },
   {
    "loop": "ultrastability",
    "quiet_days": 0,
-   "rows": 39673,
+   "rows": 39712,
    "series": [
     0,
     0,
@@ -2019,9 +2019,9 @@
     5538,
     3713,
     1951,
-    2457
+    2496
    ],
-   "slope": 168.0385
+   "slope": 168.2901
   },
   {
    "loop": "worker-merge-evidence",
@@ -2064,7 +2064,7 @@
   {
    "loop": "yearsim",
    "quiet_days": 0,
-   "rows": 948,
+   "rows": 949,
    "series": [
     0,
     0,
@@ -2095,9 +2095,9 @@
     141,
     94,
     49,
-    63
+    64
    ],
-   "slope": 4.1451
+   "slope": 4.1515
   }
  ],
  "observed": {

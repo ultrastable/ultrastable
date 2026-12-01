@@ -134,7 +134,27 @@ def e2e_oidc(root=ROOT, wait_s=660, run=None, sleep=None, coldstart_live=None) -
             "coldstart": {r["capability"]: r["ok"] for r in contract}, "failed_stages": failed, "report": out.splitlines()[-3:]}
 
 
-def e2e_scratch(root=ROOT, wait_s=660, run=None, sleep=None, stamp=None) -> dict:
+def retire_scratch(root=ROOT) -> dict:
+    """RETIRE-SCRATCH-1: stop the clock of every scratch boot-proof runtime through the site's keyless route (deploy/deploy-seed.mjs). The proof is
+    the launch and its first /health; a scratch runtime left ticking spends the account's one model allowance, and ten of them starved the
+    platform's own managers (2026-12-01). Nothing is deleted."""
+    env = {**os.environ, "SEED_ONLY_EXTRA": "1", "SEED_EXTRA": "[]", "SEED_RETIRE_SCRATCH": "1"}
+    code, out = _run_env(["node", "deploy/deploy-seed.mjs"], root, env)
+    line = next((l for l in out.splitlines() if l.startswith("RETIRED ")), "")
+    try:
+        return {"ok": code == 0 and bool(line), **json.loads(line[8:] or "{}")}
+    except ValueError:
+        return {"ok": False, "error": out[-200:]}
+
+
+def e2e_scratch(root=ROOT, wait_s=660, run=None, sleep=None, stamp=None, retire=None) -> dict:
+    rec = _e2e_scratch(root, wait_s, run, sleep, stamp)
+    if "provision" not in rec.get("failed_stages", {}) or rec.get("deploy_exit") not in (0, None):  # something may be running: stop it
+        rec["retired"] = (retire or (lambda: retire_scratch(root)))()
+    return rec
+
+
+def _e2e_scratch(root=ROOT, wait_s=660, run=None, sleep=None, stamp=None) -> dict:
     """BOOTPROOF-1: a slug no earlier run used, built from the kernel and deployed with a D1 created from zero through the OIDC route, then probed
     on /health. The standing seeds prove upkeep; this proves a new system comes up from code alone, every day."""
     import time

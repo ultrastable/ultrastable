@@ -48,3 +48,25 @@ class Scratch(unittest.TestCase):
         # a deploy that writes no row is a failed provision, never a pass
         rec = seedlaunch.e2e_scratch(run=run, sleep=lambda s: None, stamp="11251200")
         self.assertFalse(rec["passed"]); self.assertEqual(rec["slug"], "bootproof-11251200"); self.assertIn("provision", rec["failed_stages"])
+
+    def test_a_launched_scratch_runtime_is_retired_after_its_proof(self):
+        """RETIRE-SCRATCH-1: ten scratch runtimes ticked for days and spent the model allowance the platform's managers run on."""
+        import json
+        from foundation import seedlaunch
+        calls = []
+
+        def run(argv):
+            res = seedlaunch.os.environ.get("SEED_RESULT")
+            return 0, ""
+        orig = seedlaunch._e2e_scratch
+        seedlaunch._e2e_scratch = lambda *a, **k: {"slug": "bootproof-11251200", "passed": True, "failed_stages": {}, "deploy_exit": 0}
+        try:
+            rec = seedlaunch.e2e_scratch(retire=lambda: calls.append(1) or {"ok": True, "retired": [{"name": "ultrastable-seed-bootproof-11251200", "ok": True}]})
+            self.assertEqual(len(calls), 1); self.assertTrue(rec["retired"]["ok"])
+            seedlaunch._e2e_scratch = lambda *a, **k: {"slug": "x", "passed": False, "failed_stages": {"verify_live": "no health"}, "deploy_exit": 0}
+            seedlaunch.e2e_scratch(retire=lambda: calls.append(1) or {"ok": True})
+            self.assertEqual(len(calls), 2)                                  # uploaded but not live: it may still tick, so it is stopped too
+        finally:
+            seedlaunch._e2e_scratch = orig
+        self.assertIn('SEED_RETIRE_SCRATCH === "1"', (seedlaunch.ROOT / "deploy" / "deploy-seed.mjs").read_text())
+        self.assertIn('"/__internal/retire-scratch"', (seedlaunch.ROOT / "site" / "deployer.js").read_text())
