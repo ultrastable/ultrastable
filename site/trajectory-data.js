@@ -38,14 +38,14 @@ export default {
     0,
     113520
    ],
-   "share_recent": 0.264,
-   "share_trend": 0.264,
+   "share_recent": 0.263,
+   "share_trend": 0.263,
    "total": 113520
   },
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47569,
+   "recent7": 47645,
    "series": [
     0,
     0,
@@ -76,16 +76,16 @@ export default {
     0,
     0,
     0,
-    47569
+    47645
    ],
-   "share_recent": 0.11,
-   "share_trend": 0.11,
-   "total": 47569
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "total": 47645
   },
   {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 47083,
+   "recent7": 47420,
    "series": [
     0,
     0,
@@ -116,11 +116,11 @@ export default {
     0,
     0,
     0,
-    47083
+    47420
    ],
-   "share_recent": 0.109,
-   "share_trend": 0.109,
-   "total": 47083
+   "share_recent": 0.11,
+   "share_trend": 0.11,
+   "total": 47420
   },
   {
    "area": "seed/worker",
@@ -205,7 +205,7 @@ export default {
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 29157,
+   "recent7": 29256,
    "series": [
     0,
     0,
@@ -236,16 +236,16 @@ export default {
     0,
     0,
     0,
-    29157
+    29256
    ],
    "share_recent": 0.068,
    "share_trend": 0.068,
-   "total": 29157
+   "total": 29256
   },
   {
    "area": "doctrine/schemas",
    "quiet_days": 0,
-   "recent7": 18323,
+   "recent7": 18361,
    "series": [
     0,
     0,
@@ -276,16 +276,16 @@ export default {
     0,
     0,
     0,
-    18323
+    18361
    ],
    "share_recent": 0.043,
    "share_trend": 0.043,
-   "total": 18323
+   "total": 18361
   },
   {
    "area": "instances",
    "quiet_days": 0,
-   "recent7": 17655,
+   "recent7": 17693,
    "series": [
     0,
     0,
@@ -316,14 +316,14 @@ export default {
     0,
     0,
     0,
-    17655
+    17693
    ],
    "share_recent": 0.041,
    "share_trend": 0.041,
-   "total": 17655
+   "total": 17693
   }
  ],
- "at": "2026-12-01T18:50:37Z",
+ "at": "2026-12-01T20:50:20Z",
  "days": 30,
  "findings": [
   {
@@ -484,7 +484,7 @@ export default {
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1109,
+   "rows": 1110,
    "series": [
     0,
     0,
@@ -515,7 +515,7 @@ export default {
     149,
     97,
     64,
-    64
+    65
    ]
   },
   {
