@@ -149,14 +149,25 @@ export function accountAllowance(full, shared, ownToday, accountToday) {
   return { ...shared, share: 1, ai_neurons_day: Math.max(0, Math.floor(full.ai_neurons_day - others)), sized_by: 'account reading' };
 }
 
+// AI-GOV-MEASURED-1 (2026-12-01): the tick decided on its own estimate of what it had used (sum of estimateNeurons over its ledger), and that
+// estimate ran far above what Cloudflare measured: 70,967 neurons "used" by the tick alone against 46,550 measured for the whole account. The
+// governor put the tick in crawl (one model call an hour) with the account at 70% of its allowance, refused 953 calls in a day and the managers
+// dispatched nothing. Nothing on the account can have used more than the account did, so with a measured reading the tick's own usage is capped
+// at it; the estimate stays visible as estimated_neurons_today.
+export function measuredUsage(u, accountToday) {
+  if (!Number.isFinite(accountToday) || !(u.ai_neurons_today > accountToday)) return u;
+  return { ...u, ai_neurons_today: accountToday, estimated_neurons_today: u.ai_neurons_today, sized_by: 'account reading' };
+}
+
 export class BudgetExhausted extends Error { constructor(msg) { super(msg); this.name = 'BudgetExhausted'; this.code = 'budget_exhausted'; } }
 
 // The AI handle every loop receives: a metered wrapper (null only when no AI binding exists) that
 // refuses a call (BudgetExhausted) once the per-tick or per-day allowance is reached and records every call in the ledger.
 export async function governedAI(db, ai, { config = {}, env = {}, now = Date.now(), share = 1, spend = null } = {}) {
   if (!ai) return { ai: null, state: null };
-  const b = budgetConfig(config, env), full = allowance(b, now), u = await usage(db, now);
+  const b = budgetConfig(config, env), full = allowance(b, now);
   const acct = spend && spend.measured && spend.used ? Number(spend.used.ai_neurons) : NaN;
+  const u = measuredUsage(await usage(db, now), acct);
   const sized = accountAllowance(full, withShare(full, share), u.ai_neurons_today, acct);
   const { a, lean } = applySpend(sized, spend);
   let d = decide(a, u);
@@ -199,8 +210,9 @@ async function bump(db, day, units, calls, refused) {
 
 // Read-only view for the dashboard and agents: the knob, what it buys, what was used, the mode, and the plain-words reason.
 export async function budgetView(db, { config = {}, env = {}, now = Date.now(), spend = null } = {}) {
-  const b = budgetConfig(config, env), full = allowance(b, now), u = await usage(db, now);
+  const b = budgetConfig(config, env), full = allowance(b, now);
   const acct = spend && spend.measured && spend.used ? Number(spend.used.ai_neurons) : NaN;
+  const u = measuredUsage(await usage(db, now), acct);
   const a = applySpend(accountAllowance(full, full, u.ai_neurons_today, acct), spend).a, d = decide(a, u);
   return { knob: { usd_per_month: b.usd_per_month, set_by: env.BUDGET_USD_PER_MONTH !== undefined && String(env.BUDGET_USD_PER_MONTH).trim() !== '' ? 'BUDGET_USD_PER_MONTH' : 'instance manifest', plan: b.plan },
     allowance: a, usage: u, mode: d.mode, why: d.why, spend_level: spend ? spend.level : null, prices: PRICES, as_of: new Date(now).toISOString() };

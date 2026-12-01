@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { mergeNow, prsForEvent, adoptClaims, latency, reconcile, makeGh } from '../src/mergenow.js';
+import { mergeNow, prsForEvent, adoptClaims, latency, reconcile, makeGh, rotate } from '../src/mergenow.js';
 import { GENERATED, isGenerated } from '../src/generated.js';
 
 const enc = (t) => Buffer.from(t).toString('base64');
@@ -125,4 +125,29 @@ test('GENERATED-BY-PATTERN-1: a class of generator-owned files is reconciled, a 
   const r = await reconcile(gh, 'o/r', { number: 7, head: { sha: 'h', ref: 'b' } });
   assert.deepEqual(r, { result: 'resolved', stripped: 1 });
   assert.ok(seen.some(x => x === 'POST /repos/o/r/merges'), 'main is merged into the branch after the paper takes main\'s copy');
+});
+
+test('MERGE-ROTATE-1: full passes rotate through every open PR instead of spending the cap on the newest every time', async () => {
+  assert.deepEqual(rotate([1, 2, 3, 4], 0), [1, 2, 3, 4]);
+  assert.deepEqual(rotate([1, 2, 3, 4], 2 * 60000), [3, 4, 1, 2]);
+  assert.deepEqual(rotate([], 5), []);
+  const prs = Array.from({ length: 12 }, (_, i) => 100 - i);  // newest first, as GitHub lists them
+  const seen = new Set();
+  for (let minute = 0; minute < 12; minute++) {
+    const calls = [];
+    const f = async (url, o = {}) => {
+      const path = url.replace('https://api.github.com', ''); calls.push((o.method || 'GET') + ' ' + path);
+      const R = (j) => ({ ok: true, status: 200, text: async () => JSON.stringify(j) });
+      if (/\/pulls\?state=open/.test(path)) return R(prs.map(number => ({ number })));
+      const m = /\/pulls\/(\d+)$/.exec(path);
+      if (m) return R({ ...base, number: +m[1], mergeable_state: 'blocked' });
+      if (path.includes('/check-runs')) return R({ check_runs: [{ name: 'checks', status: 'running' }] });
+      return R({ workflow_runs: [] });
+    };
+    const r = await mergeNow({ token: 't', repo: 'o/r', fetch: f, wait: async () => {}, cap: 12, now: minute * 60000 });
+    for (const c of calls) { const m = /GET \/repos\/o\/r\/pulls\/(\d+)$/.exec(c); if (m) seen.add(+m[1]); }
+    assert.ok(calls.length <= 12, 'the cap holds');
+    assert.ok(!r.held.some(h => / 0$/.test(h)), 'no hold recorded from a call the cap refused');
+  }
+  assert.equal(seen.size, prs.length, 'every open PR was read within a dozen passes');
 });

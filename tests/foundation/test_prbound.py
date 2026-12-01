@@ -36,3 +36,16 @@ class Bound(unittest.TestCase):
             self.assertEqual(prbound.main(["--apply"]), 0)
         self.assertEqual(closed, []); self.assertIn('"unmeasured": [3]', out.getvalue())
 if __name__ == "__main__": unittest.main()
+
+
+class BaseGuard(unittest.TestCase):
+    """RED-CLOSE-2: many pull requests red at once is main's failure, so none of them is closed for it."""
+    def test_half_of_open_red_together_holds_the_red_closes_only(self):
+        from foundation import prbound
+        close = [(1, "a failing check unrepaired for 70 min"), (2, "a failing check unrepaired for 80 min"), (3, "a failing check unrepaired for 61 min"), (4, "merge conflict with main unresolved for 40 min")]
+        kept, held = prbound.base_guard(close, 6)
+        self.assertEqual([n for n, _ in kept], [4]); self.assertEqual(len(held), 3)
+    def test_a_few_red_among_many_are_still_closed(self):
+        from foundation import prbound
+        close = [(1, "a failing check unrepaired for 70 min"), (2, "a failing check unrepaired for 80 min"), (3, "a failing check unrepaired for 90 min")]
+        self.assertEqual(prbound.base_guard(close, 20), (close, []))

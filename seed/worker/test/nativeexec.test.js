@@ -67,7 +67,7 @@ test('an item whose file: done check already passes is not re-worked', () => {
 
 // CODE-QUEUE-1: items the doer parked as needs-code are worked by the executor; the PR carries a Handoff block that closes the item.
 import { makeDb } from './d1shim.js';
-import { runDbQueue, pathsIn, deployFor, reopenClosedUnmerged } from '../src/nativeexec.js';
+import { runDbQueue, pathsIn, deployFor, reopenClosedUnmerged, verifyFor } from '../src/nativeexec.js';
 function codeDb() {
   const db = makeDb();
   db.raw.exec(`INSERT INTO items (id,title,owner_role,done_check,closing_probe,priority,status,blocker) VALUES
@@ -83,7 +83,7 @@ test('the D1 lane opens a PR for a needs-code item and marks it in-pr with the m
   const r = await runDbQueue({ ...env, DB: db }, { fetchImpl: f2, agent: ag, now: T });
   assert.equal(r.ok, true, r.detail);
   assert.ok(log.some(l => l.startsWith('POST /repos/o/r/git/refs')));
-  assert.match(bodies[0], /## Handoff\nitem: RM-1\nagent: worker-native \(workers-ai-glm\)\ndeploy: ultrastable-site/);
+  assert.match(bodies[0], /## Handoff\nitem: RM-1\nagent: worker-native \(workers-ai-glm\)\nverify: GET https:\/\/[^\n]+\ndeploy: ultrastable-site/);
   const it = db.raw.prepare("SELECT status, blocker FROM items WHERE id='RM-1'").get();
   assert.equal(it.status, 'blocked'); assert.match(it.blocker, /^in-pr: https:\/\/github.com\/o\/r\/pull\/7 \| agent: worker-native \| model: @cf\/zai-org\/glm-4.7-flash/);
   assert.match(db.raw.prepare("SELECT blocker FROM items WHERE id='OW-1'").get().blocker, /^owner-only/, 'owner-only items are never taken');
@@ -152,4 +152,11 @@ test('NATIVE-FIT-1: the three worker pull requests that sat red (#2922, #2924, #
   assert.doesNotThrow(() => both([{ path: 'tests/foundation/test_scoreboard.py', content: 'import unittest\n' }], fresh));
   assert.doesNotThrow(() => both([{ path: 'seed/worker/migrations/0099_scoreboard.sql', content: 'CREATE TABLE s (a TEXT);\n' }], fresh));
   assert.doesNotThrow(() => both([{ path: 'legacy/odd.spec.ts', content: 'x' }], old));  // an existing file is not judged here
+});
+
+// EXEC-VERIFY-1: a deploying executor PR always carries a verify line that driftguard accepts.
+test('verify line: the closing probe URL wins, else the target health, else none', () => {
+  assert.equal(verifyFor('ultrastable-site', 'curl https://ultrastable.io/llms.txt shows x'), 'GET https://ultrastable.io/llms.txt');
+  assert.equal(verifyFor('ultrastable-site, ultrastable-tick', 'grep a file'), 'GET https://ultrastable.io/health expect "ok"');
+  assert.equal(verifyFor('ultrastable-dashboard', ''), '');
 });

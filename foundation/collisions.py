@@ -18,7 +18,7 @@ Consumers: .github/workflows/checks.yml (--check and --prs on every PR), site/so
 agents/AGENTS.md. Tests: tests/foundation/test_collisions.py.
 """
 from __future__ import annotations
-import json, os, re, sys, urllib.error, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -91,11 +91,31 @@ def clashes(mine: dict, theirs: dict) -> list[str]:
     return msgs
 
 
+RETRIES, MAX_WAIT = 4, 60
+_open, _sleep = urllib.request.urlopen, time.sleep
+
+
 def _api(path: str, token: str):
     req = urllib.request.Request("https://api.github.com" + path, headers={"accept": "application/vnd.github+json", "user-agent": "ultrastable-collisions",
                                                                           **({"authorization": "Bearer " + token} if token else {})})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+    # COLLISION-RETRY-1 (2026-12-01): one HTTP 403 from the API (a secondary rate limit while many loops and pull requests ran) crashed this check
+    # and turned the `fast` job red on pull requests whose own checks were green (#3125, #3137). A refused or failed read is tried again after
+    # the wait the API asks for, a bounded number of times; a read that still fails raises, so the check stays closed and is never skipped.
+    last = None
+    for attempt in range(RETRIES):
+        try:
+            with _open(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 429, 500, 502, 503, 504):
+                raise
+            last, h = e, e.headers or {}
+            wait = h.get("Retry-After") or (max(0, int(h.get("X-RateLimit-Reset") or 0) - int(time.time())) if h.get("X-RateLimit-Remaining") == "0" else 0) or 5 * 3 ** attempt
+        except urllib.error.URLError as e:
+            last, wait = e, 5 * 3 ** attempt
+        if attempt < RETRIES - 1:
+            _sleep(min(float(wait), MAX_WAIT))
+    raise last
 
 
 def _files(repo, n, token):

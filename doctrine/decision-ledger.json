@@ -7600,6 +7600,106 @@
    "title": "The two apps outside any repository are watched by the operations manager",
    "body": "WATCH-EVERY-APP-1: Big Questions and Good News ran on ultrastable.app with no detector, registry entry or repository, so no manager would notice if either stopped. Two http detectors put them under the operations manager's health watch; run live, both pass. Live: both /health endpoints answered 200 with ok true on 2026-12-01.",
    "probe": "grep:doctrine/detectors.json::app-big-questions-health"
+  },
+  {
+   "id": "lesson-2026-12-01-a-loop-s-first-state-write-must-meet-the-gates-main-is-held-",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A loop's first state write must meet the gates main is held to: the coverage ledger is CloudEvents",
+   "body": "The coverage loop's first run committed a plain row to ops/coverage.jsonl with [skip ci]; the open-standards gate then failed on main and on every pull request. Rows are now CloudEvents 1.0 and an older row is rewritten before the next append. Tests pass and openstd --check verified ok.",
+   "probe": "grep:foundation/coverage.py::def _conform",
+   "session": "session_0156nqDsxJd4poRv2mkbug9e"
+  },
+  {
+   "id": "lesson-2026-12-01-a-scratch-boot-proof-runtime-is-stopped-after-its-proof",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A scratch boot-proof runtime is stopped after its proof",
+   "body": "RETIRE-SCRATCH-1: the daily boot proof left a full runtime ticking each day; ten of them spent the account's model allowance and the platform's managers dispatched nothing. seedlaunch.e2e_scratch now stops every scratch runtime's schedule through the site route retire-scratch; site/seedd1.test.mjs and test_bootproof ran and pass. Live: n/a until the site Worker carries the route.",
+   "probe": "grep:site/deployer.js::RETIRE-SCRATCH-1"
+  },
+  {
+   "id": "lesson-2026-12-01-the-ai-governor-decides-on-the-measured-account-total-not-it",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The AI governor decides on the measured account total, not its own over-count",
+   "body": "AI-GOV-MEASURED-1: the tick's estimate of its own model usage (70967 neurons) exceeded Cloudflare's measurement for the whole account (46550), so the governor held the platform in crawl and the managers dispatched nothing. measuredUsage caps the estimate at the measured total; budget.test.js ran and passes. Live: n/a until the tick redeploys.",
+   "probe": "grep:seed/worker/src/budget.js::AI-GOV-MEASURED-1"
+  },
+  {
+   "id": "lesson-2026-12-01-the-header-fixer-replaces-an-older-license-line-instead-of-s",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The header fixer replaces an older license line instead of stacking under it",
+   "body": "SPDX-REPLACE-1: publication --fix stacked the canonical SPDX header over files that already named an older identifier, so every regeneration put eight unrelated files into the agent's pull request and test_publication failed on main. The fixer now replaces the old line; test_publication ran and passes. Live: n/a.",
+   "probe": "grep:foundation/publication.py::SPDX-REPLACE-1"
+  },
+  {
+   "id": "lesson-2026-12-01-where-a-tenant-runs-follows-the-registries-so-a-move-reaches",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Where a tenant runs follows the registries, so a move reaches every tenant repository",
+   "body": "IDENTITY-FOLLOWS-REGISTRY-1: the scaffold kept each tenant's carried identity, so after the move to ultrastable.app every tenant repository kept naming ultrastable.org and tenant-repos failed every run. The registries now set where a registered tenant runs; on a copy of base-rates the scaffold rewrote every identity file to .app, and test_tenantstd ran and passes. Live: n/a until the next tenant-repos run.",
+   "probe": "grep:foundation/tenantstd.py::IDENTITY-FOLLOWS-REGISTRY-1"
+  },
+  {
+   "id": "decision-2026-12-01-a-paper-is-written-not-filled-into-a-template-studies-carry-",
+   "kind": "decision",
+   "date": "2026-12-01",
+   "title": "A paper is written, not filled into a template: studies carry their own essay and the gate refuses papers that read alike",
+   "body": "Thirteen papers shared one six-section skeleton and one index blurb. Each study now carries an authored essay; research --check refuses a missing essay, template phrases, shared headings, or shared wording above a 3% threshold. Tests pass (22 research, 4 thought, page test) and research --check verified 13 studies.",
+   "probe": "grep:foundation/research.py::def sameness",
+   "session": "session_0156nqDsxJd4poRv2mkbug9e"
+  },
+  {
+   "id": "lesson-2026-12-01-a-gate-that-exempts-the-system-s-own-filers-measures-a-probl",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A gate that exempts the system's own filers measures a problem it cannot fix: spec parts are written at the source",
+   "body": "The spec gate judged only items a pull request adds, so 80 of 89 loop item templates lacked a prediction, scope or closing probe and spec_quality was measured at 0.241. specgate.lines() now writes the parts for five filers, refresh() completes open items each lane pass, and check() fails when a file's count of incomplete templates rises. Tests pass (6 new); a dry run on a copy measured 0.787 after one refresh.",
+   "probe": "grep:seed/scripts/specgate.py::def filer_check",
+   "session": "session_0156nqDsxJd4poRv2mkbug9e"
+  },
+  {
+   "id": "lesson-2026-12-01-a-red-pr-read-as-mergeable-kept-clearing-its-own-close-timer",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A red PR read as mergeable kept clearing its own close timer",
+   "body": "prsafe.safe_close treated a PR blocked by red checks as mergeable and deleted its ci-failed label, so prbound's 60 min clock restarted every pass. #2895 sat red 77 h with the label added and removed 18 times. RED-CLOSE-1: a head whose checks are all finished and one failed is pinned under refs/archive and closed; running or green checks keep it open. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:foundation/prsafe.py::RED-CLOSE-1"
+  },
+  {
+   "id": "lesson-2026-12-01-one-refused-api-read-must-not-fail-every-pull-request-the-co",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "One refused API read must not fail every pull request: the collisions check retries, then fails closed",
+   "body": "A single HTTP 403 from the GitHub API crashed collisions --prs and turned the fast job red on two pull requests whose own checks were green. The read is now retried after the wait the API asks for, at most four times, and still raises if it keeps failing. Tests pass (three new cases verified).",
+   "probe": "grep:foundation/collisions.py::COLLISION-RETRY-1",
+   "session": "session_0156nqDsxJd4poRv2mkbug9e"
+  },
+  {
+   "id": "lesson-2026-12-01-self-compliance-is-one-figure-per-component",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Self-compliance is one figure per component",
+   "body": "SELF-COMPLIANCE-1: foundation/selfcompliance.py audits each platform component with its own check and each tenant repo with tenantstd --live; tenant-sync repairs drifted tenants by scaffold PR. First reading 11 of 17: five tenant READMEs say .org while the registry says .app.",
+   "probe": "grep:foundation/selfcompliance.py::SELF-COMPLIANCE-1"
+  },
+  {
+   "id": "lesson-2026-12-01-executor-prs-that-deploy-were-opened-without-a-verify-line",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Executor PRs that deploy were opened without a verify line",
+   "body": "The Worker-native executor wrote a Handoff with deploy but no verify, so driftguard failed every such PR (#3054, #2895) and they sat red for days. EXEC-VERIFY-1: verifyFor takes a URL from the item's closing probe, else the deploy target's own health URL. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:seed/worker/src/nativeexec.js::EXEC-VERIFY-1"
+  },
+  {
+   "id": "lesson-2026-12-01-full-merge-passes-rotate-through-every-open-pr",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Full merge passes rotate through every open PR",
+   "body": "MERGE-ROTATE-1: full merge passes walked open PRs newest first and stopped at the 40-call cap, so older green approved PRs were never read and waited over an hour. Passes now start at a rotating offset and stop cleanly at the budget; mergenow.test.js and the kernel tests ran and pass. Live: n/a until the tick Worker redeploys.",
+   "probe": "grep:seed/worker/src/mergenow.js::MERGE-ROTATE-1"
   }
  ]
 }
