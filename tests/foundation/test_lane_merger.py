@@ -131,6 +131,20 @@ class LaneMergesNeedsPat(unittest.TestCase):
         self.assertNotIn("#1 ci-failed", r.stdout)                      # every job skipped: the gate checked nothing
         self.assertNotIn("1", self.merges(calls))
 
+    def test_gate_run_id_1_a_draft_runs_gate_that_starts_after_the_ready_runs_jobs_is_no_verdict(self):
+        """GATE-RUN-ID-1: #3141's draft-run gate started at 22:12:37, after the ready run's jobs had started, and read as a failed verdict."""
+        u = lambda r: f"https://github.com/o/r/actions/runs/{r}/job/1"
+        runs = [{"name": "fast", "status": "completed", "conclusion": "skipped", "started_at": "2026-12-01T22:09:59Z", "details_url": u(1)},
+                {"name": "rest", "status": "in_progress", "conclusion": None, "started_at": "2026-12-01T22:12:27Z", "details_url": u(2)},
+                {"name": "checks", "status": "completed", "conclusion": "failure", "started_at": "2026-12-01T22:12:37Z", "details_url": u(1)}]
+        r, calls = self.run_lane({"1": pr("aaa1111")}, {"aaa1111": runs})
+        self.assertNotIn("#1 ci-failed", r.stdout)
+        self.assertFalse(any("ci-failed" in c["argv"] for c in calls))
+        self.assertNotIn("1", self.merges(calls))
+        runs[1].update(status="completed", conclusion="failure", details_url=u(1))   # the gate's own run had a job fail: a verdict
+        r, calls = self.run_lane({"1": pr("aaa1111")}, {"aaa1111": runs})
+        self.assertIn("#1 ci-failed", r.stdout)
+
     def test_ready_no_run_1_a_head_on_which_no_job_has_run_gets_checks_started(self):
         """#2961 waited 90 minutes: ready, every job of its only run skipped, the gate read as pending, and nothing dispatched `checks`."""
         skip = lambda n, at: {"name": n, "status": "completed", "conclusion": "skipped", "started_at": at}

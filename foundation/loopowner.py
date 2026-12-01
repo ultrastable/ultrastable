@@ -150,8 +150,19 @@ def failed_checks(pr: dict) -> list:
     job = max([c.get("startedAt") or "" for c in jobs], default="")
     # A gate whose jobs were all skipped checked nothing (the draft run): whether a skipped job happened to start before or after it is chance.
     ran = any((c.get("conclusion") or c.get("state") or c.get("status") or "").upper() != "SKIPPED" for c in jobs)
+    # GATE-RUN-ID-1 (2026-12-01, #3141): the draft run's gate waits on jobs that skip at once and can start after the ready run's jobs have
+    # started, so start order alone called it a verdict and the server adopted #3141 while its real jobs ran. The run id in each check's URL
+    # names the workflow run it belongs to: a gate is a verdict only when a job of its own run did not skip.
+    ran_in = {_run(c) for c in jobs if (c.get("conclusion") or c.get("state") or c.get("status") or "").upper() != "SKIPPED"}
     return sorted({c.get("name") or c.get("context") or "?" for c in roll if (c.get("conclusion") or c.get("state") or "").upper() in FAILED
-                   and not (c.get("name") == "checks" and jobs and ((c.get("startedAt") or "") < job or not ran))})
+                   and not (c.get("name") == "checks" and jobs and ((c.get("startedAt") or "") < job or not ran
+                                                                     or (_run(c) and _run(c) not in ran_in)))})
+
+
+def _run(check: dict) -> str:
+    """The workflow run a check belongs to, from its details URL (`.../actions/runs/<id>/job/<id>`); empty when the URL names none."""
+    m = re.search(r"/actions/runs/(\d+)", check.get("detailsUrl") or check.get("details_url") or "")
+    return m.group(1) if m else ""
 
 
 def state(pr: dict) -> str:
