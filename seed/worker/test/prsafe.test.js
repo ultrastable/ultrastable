@@ -28,7 +28,7 @@ test('a finished red head is pinned and closed, its label is not cleared', async
   assert.ok(!w.calls.some(c => c.endsWith('/update-branch')));
 });
 test('running or green checks keep the PR open', async () => {
-  for (const runs of [[{ status: 'in_progress' }, { status: 'completed', conclusion: 'failure' }], [{ status: 'completed', conclusion: 'success' }]]) {
+  for (const runs of [[{ name: 'a', status: 'in_progress' }, { name: 'b', status: 'completed', conclusion: 'failure' }], [{ status: 'completed', conclusion: 'success' }]]) {
     assert.equal((await safeClose(world(runs).call, 'o/r', 7, 'x', nap)).closed, false);
   }
 });
