@@ -167,6 +167,11 @@ lane: held on a High finding. SERVER-OWNS-LOOPS: the server lands a superseding 
   else
     echo "#$n merge failed: $out"
     case "$out" in *"already in progress"*|*"already merged"*) continue;; esac
+    # PR-RUN-POLICY-1 (2026-12-01, the lane check of #3120): a pull_request run holds only GITHUB_TOKEN, which the branch policy refuses for main;
+    # the lane workflow on main merges the same pull request with its own credential. The refusal is that design working, not a failed run.
+    if [ "${GITHUB_EVENT_NAME:-}" = pull_request ]; then
+      case "$out" in *"base branch policy prohibits the merge"*) echo "#$n left for the lane workflow on main (a pull_request run may not merge)"; continue;; esac
+    fi
     echo x >>"$_SAFE_FAILS"
     case "$out" in *workflow*) gh pr edit "$n" -R "$repo" --add-label needs-pat >/dev/null 2>&1;; esac
   fi
