@@ -77,6 +77,10 @@ test('US-33-R03: with Actions minutes gone the Worker gate decides, a run that r
   const stuck = new Date(Date.now() - 3 * 3600e3).toISOString();
   assert.equal(await realRed(pr({ runs: [{ id: 11, name: 'checks', status: 'queued', run_started_at: stuck }] }).f, 't', 'a/b', 'abc1234'), null, 'a run stuck in a queue for hours is not waited for');
   assert.equal(await realRed(pr({ runs: [{ id: 12, name: 'lane', status: 'in_progress', run_started_at: started }] }).f, 't', 'a/b', 'abc1234'), null, 'the lane run itself is never waited for');
+  // CANCELLED-NOT-GREEN-1: #3144 merged on the worker gate while its `checks` run had ended cancelled with a failed job
+  assert.match(await realRed(pr({ runs: [{ id: 13, name: 'checks', status: 'completed', conclusion: 'cancelled', created_at: '2026-12-01T22:17:14Z' }] }).f, 't', 'a/b', 'abc1234'), /checks cancelled: no verdict/);
+  assert.equal(await realRed(pr({ runs: [{ id: 13, name: 'checks', status: 'completed', conclusion: 'cancelled', created_at: '2026-12-01T22:17:14Z' }, { id: 14, name: 'checks', status: 'completed', conclusion: 'success', created_at: '2026-12-01T22:40:00Z' }] }).f, 't', 'a/b', 'abc1234'), null, 'a later green run of the same workflow replaces the cancelled one');
+  assert.equal(await realRed(pr({ runs: [{ id: 15, name: 'lane', status: 'completed', conclusion: 'cancelled', created_at: '2026-12-01T22:17:14Z' }] }).f, 't', 'a/b', 'abc1234'), null, 'a cancelled lane run is not a verdict on the change');
 });
 
 test('US-33-R04: one halt stops every recurring and self-triggering path of the Worker, and the Worker variable wins over the committed file', () => {
