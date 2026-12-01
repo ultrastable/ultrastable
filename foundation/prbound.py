@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 CONF = {"conflict_min": 30, "failed_min": 60, "max_open_h": 2, "episode_cap_min": 240}
 def _age_min(ts, now): return (now - datetime.fromisoformat(ts.replace("Z", "+00:00")).timestamp()) / 60
 BOUNDS = (("conflict", "conflict_min", "merge conflict with main unresolved for {} min"), ("ci-failed", "failed_min", "a failing check unrepaired for {} min"))
-def since(repo, n, api=None, pages=5):
+def since(repo, n, api=None, pages=5, first=False):
     """When each bounded label was last put on this pull request: {label: time}. Issue events come oldest first, so the last one read wins."""
     api, out = api or prsafe.gh_api, {}
     for page in range(1, pages + 1):
@@ -27,7 +27,7 @@ def since(repo, n, api=None, pages=5):
         for e in ev:
             if e.get("event") == "labeled" and (e.get("label") or {}).get("name") in ("conflict", "ci-failed"):
                 out[e["label"]["name"]] = e["created_at"]
-                out.setdefault("first:" + e["label"]["name"], e["created_at"])  # PR-BOUND-4: the first time, which a lane unlabel/relabel cycle cannot reset
+                if first: out.setdefault("first:" + e["label"]["name"], e["created_at"])  # PR-BOUND-4: the first time, which a lane unlabel/relabel cycle cannot reset
         if len(ev) < 100: break
     return out
 def read(prs, now=None, conf=CONF):
@@ -57,7 +57,7 @@ def main(argv):
     unread = []
     for p in prs:  # one events read per labelled pull request; an unreadable one is unmeasured, so it is not closed on a guess
         if {l["name"] for l in p["labels"]} & {"conflict", "ci-failed"}:
-            try: p["since"] = since(repo, p["number"])
+            try: p["since"] = since(repo, p["number"], first=True)
             except Exception as e: unread.append(p["number"]); print(f"#{p['number']} label time unmeasured: {e}")
     close, stale = read(prs)
     if "--apply" in argv:
