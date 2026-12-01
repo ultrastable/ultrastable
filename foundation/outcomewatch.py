@@ -44,6 +44,20 @@ def _ts(s: str) -> datetime:
     return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
 
 
+def enroll(root, reg) -> dict:
+    """COVERAGE-1: every live tenant of the fleet map is a tenant of the managers, with no edit here. A tenant that serves no outcome feed reads as unreadable,
+    so a new tenant without goals is a failure the managers file and fix, not a gap nobody sees."""
+    try:
+        fm = json.loads((Path(root) / "doctrine/fleet-map.json").read_text(encoding="utf-8"))["repos"]
+    except (OSError, ValueError, KeyError):
+        return reg
+    have = {t["url"].rstrip("/") for t in reg["tenants"]} | {t["id"] for t in reg["tenants"]}
+    extra = [{"id": r.split("/")[-1], "url": v["live"].rstrip("/"), "endpoint": "/api/outcomes", "owner": "program-manager", "repo": r, "discovered": True}
+             for r, v in sorted(fm.items()) if v.get("layer") == "tenant" and v.get("state") == "live" and v.get("live")
+             and v["live"].rstrip("/") not in have and r.split("/")[-1] not in have]
+    return {**reg, "tenants": reg["tenants"] + extra}
+
+
 def fetch(url: str, timeout=25):
     req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": "ultrastable-outcomewatch"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -234,7 +248,7 @@ def wrap_ledger(root=REPO) -> int:
 
 def run(root=REPO, apply=False, now=None, fetcher=fetch) -> dict:
     root, now = Path(root), now or datetime.now(timezone.utc)
-    reg = load(root)
+    reg = enroll(root, load(root))
     new = read(root, reg, now, fetcher)
     prior = ledger.rows(root, LEDGER)
     allrows = prior + new
@@ -262,7 +276,7 @@ def run(root=REPO, apply=False, now=None, fetcher=fetch) -> dict:
 def probe(tid: str, metric: str, root=REPO, now=None, fetcher=fetch) -> tuple[bool, str]:
     """Reads the live feed now, adds it to the ledger's series in memory, and judges. Exit 0 only for a metric observed moving (or met, or still warming)."""
     root, now = Path(root), now or datetime.now(timezone.utc)
-    reg = load(root)
+    reg = enroll(root, load(root))
     reg1 = {**reg, "tenants": [t for t in reg["tenants"] if t["id"] == tid]}
     if not reg1["tenants"]:
         return False, f"unknown tenant {tid}"
