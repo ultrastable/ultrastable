@@ -4445,10 +4445,10 @@
    "id": "outcome-watch",
    "kind": "governance",
    "summary": "The program, project and portfolio managers judge each tenant's OUTCOMES on its live feed: a metric that does not move over its stall window is a failure whatever the loops report; a stalled outcome files an item, an item whose delivery does not advance is escalated inside the system, and the portfolio allocation shifts ranker effort to the stalled tenants.",
-   "trigger": "every 6 hours (outcome-watch.yml)",
+   "trigger": "daily (outcome-watch.yml)",
    "owner": "program-manager",
    "closes_by": "system",
-   "sla": "6 h",
+   "sla": "1 d",
    "done": "ops/outcomes.jsonl has a reading from the last 12 hours for every tenant metric and every stalled metric has an open item or an escalation row",
    "paths": [
     {

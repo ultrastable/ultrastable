@@ -355,10 +355,10 @@
     },
     {
       "id": "outcome-watch",
-      "what": "every 6 hours the managers read each tenant's live outcome feed, judge stalls, file and escalate fix items, allocate",
+      "what": "every day the managers read each tenant's live outcome feed, judge stalls, file and escalate fix items, allocate",
       "source": "workflow",
       "workflow": "outcome-watch",
-      "expected_interval_s": 21600,
+      "expected_interval_s": 86400,
       "periodic": true
     }
   ],

@@ -1,11 +1,11 @@
 name: outcome-watch
-# budget: ~1 min per run, every 6 hours = ~120 min per month
-# trigger: every 6 hours; tenant outcome feeds move on a day scale, so a stall window of days is read at this grain
+# budget: ~1 min per run, once a day = ~30 min per month
+# trigger: daily; tenant outcome feeds move on a day scale, so a stall window of days is read at this grain
 # free-alternative: `python3 -m foundation outcomewatch --run --apply` from any cloud-hosted agent session with the repository
 # OUTCOMEWATCH-1: program, project and portfolio managers judge the live tenant outcome feeds (stalled, regressing, unreadable), file and escalate fix items, and write the allocation the ranker reads.
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 permissions: {}
 concurrency:
