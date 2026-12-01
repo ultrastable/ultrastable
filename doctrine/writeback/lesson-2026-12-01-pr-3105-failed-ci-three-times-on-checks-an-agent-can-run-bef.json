@@ -5,7 +5,7 @@
   "date": "2026-12-01",
   "title": "PR 3105 failed CI three times on checks an agent can run before pushing",
   "body": "Root causes: regen_generated.sh not run after adding a doctrine file, and writeback record left the session empty. Fixes: writeback record fills the session from CLAUDE_CODE_REMOTE_SESSION_ID, and .githooks/pre-push (installed by a SessionStart hook) runs regen and writeback check before every push.",
-  "probe": "file:.githooks/pre-push",
+  "probe": "grep:foundation/writeback.py::WRITEBACK-SESSION-1",
   "session": "session_0156nqDv4xXERkTZ1XraHdGe"
  },
  "kind": "lesson",
