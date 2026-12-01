@@ -14,6 +14,14 @@ here="$(dirname "$0")"
 wf_source=$(python3 "$here/lane_credential.py" source) || wf_source=none
 wf_token=""; wf_waiting=0; wf_merged=0
 echo "lane: workflow credential: $wf_source"
+# LANE-QUOTA-1 (2026-12-01): with about 30 pull requests open the workflow token's hourly API quota ran out at 21:45 UTC. Every call then failed,
+# the pass read the error text as run ids ("approving run { failed"), and checks on other pull requests died on HTTP 403. The quota read is free.
+# A pass that starts with fewer than LANE_QUOTA_FLOOR calls left does nothing and says so; the next pass after the reset does the work.
+left=$(gh api rate_limit --jq .resources.core.remaining) || left=""  # an unreadable quota is unmeasured: the pass goes on and its own calls say why
+if [[ "$left" =~ ^[0-9]+$ ]] && [ "$left" -lt "${LANE_QUOTA_FLOOR:-60}" ]; then
+  echo "::warning::lane: LANE-QUOTA-1: $left API calls left this hour (reset $(gh api rate_limit --jq '.resources.core.reset|todate' || echo unknown)); pass skipped, nothing merged or closed"
+  exit 0
+fi
 # LANE-FAST-1: LANE_ONLY_PR restricts the pass to the PR whose checks run is merging it (the checks workflow's lane job); the lane workflow sweeps all.
 for n in $(gh pr list -R "$repo" --state open --base main --json number --jq '.[].number'); do
   if [ -n "${LANE_ONLY_PR:-}" ] && [ "$n" != "$LANE_ONLY_PR" ]; then continue; fi
@@ -50,6 +58,7 @@ for n in $(gh pr list -R "$repo" --state open --base main --json number --jq '.[
   # required "checks" status, so the merge API keeps answering "checks is expected" although the dispatched run passed. Approve it; the run then reports.
   approved=0
   for rid in $(gh api "repos/$repo/actions/runs?head_sha=$sha&event=pull_request&status=action_required" --jq '.workflow_runs[].id'); do
+    [[ "$rid" =~ ^[0-9]+$ ]] || continue  # LANE-QUOTA-1: an error body is not a run id
     if gh api -X POST "repos/$repo/actions/runs/$rid/approve" >/dev/null; then echo "#$n approved pull_request run $rid"; approved=1; else echo "lane: approving run $rid on #$n failed" >&2; echo x >>"$_SAFE_FAILS"; fi
   done
   if [ "$approved" = 1 ]; then echo "#$n pending: its approved run reports next pass"; continue; fi
