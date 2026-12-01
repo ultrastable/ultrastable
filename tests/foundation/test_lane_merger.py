@@ -131,6 +131,26 @@ class LaneMergesNeedsPat(unittest.TestCase):
         self.assertNotIn("#1 ci-failed", r.stdout)                      # every job skipped: the gate checked nothing
         self.assertNotIn("1", self.merges(calls))
 
+    def test_ready_no_run_1_a_head_on_which_no_job_has_run_gets_checks_started(self):
+        """#2961 waited 90 minutes: ready, every job of its only run skipped, the gate read as pending, and nothing dispatched `checks`."""
+        skip = lambda n, at: {"name": n, "status": "completed", "conclusion": "skipped", "started_at": at}
+        draft_run = [{"name": "checks", "status": "completed", "conclusion": "failure", "started_at": "2026-11-30T07:08:13Z"},
+                     skip("fast", "2026-11-30T07:08:18Z"), skip("tests-a", "2026-11-30T07:08:22Z"), skip("foundation", "2026-11-30T07:08:12Z")]
+        dispatched = lambda calls, br: any(c["argv"][:3] == ["workflow", "run", "checks.yml"] and br in c["argv"] for c in calls)
+        r, calls = self.run_lane({"1": pr("aaa1111")}, {"aaa1111": draft_run})
+        self.assertTrue(dispatched(calls, "b-aaa1111"), r.stdout + r.stderr)
+        self.assertIn("#1 pending: no job has run on this head", r.stdout)
+        self.assertFalse(any("ci-failed" in c["argv"] for c in calls)); self.assertEqual(self.merges(calls), {})
+        r, calls = self.run_lane({"1": pr("aaa1111", draft=True)}, {"aaa1111": draft_run})
+        self.assertTrue(dispatched(calls, "b-aaa1111"), "a draft marked ready by the built-in token starts no run by itself")
+        r, calls = self.run_lane({"1": pr("aaa1111", draft=True)}, {"aaa1111": draft_run}, LANE_PAT=self.PAT)
+        self.assertFalse(dispatched(calls, "b-aaa1111"), "with the credential the ready event starts the run")
+        r, calls = self.run_lane({"1": pr("aaa1111")}, {"aaa1111": draft_run}, LANE_PAT=self.PAT)
+        self.assertTrue(dispatched(calls, "b-aaa1111"), "a head already ready with no run is started even with the credential")
+        going = draft_run + [{"name": "fast", "status": "in_progress", "conclusion": None, "started_at": "2026-11-30T08:38:05Z"}]
+        r, calls = self.run_lane({"1": pr("aaa1111")}, {"aaa1111": going})
+        self.assertFalse(dispatched(calls, "b-aaa1111"), "a run in progress is not started twice")
+
     def test_hold_is_skipped_even_with_a_credential(self):
         prs = {"1": pr("aaa1111", labels=("needs-pat", "hold"), files=(".github/workflows/lane.yml",))}
         r, calls = self.run_lane(prs, {"aaa1111": GREEN}, LANE_PAT=self.PAT)
