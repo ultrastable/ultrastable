@@ -1,4 +1,5 @@
-# SPDX-License-Identifier: LicenseRef-Ultrastable
+# SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
+# Copyright (c) Ultrastable
 # JOB-TRUST-1 (ZHC-R12): no workflow job holds untrusted text, secrets and write access at once (the rule of two, per job).
 # python3 -m foundation jobtrust --check   fails a job that holds all three and is not on the shrink-only baseline in doctrine/job-trust.json.
 import json, re, sys

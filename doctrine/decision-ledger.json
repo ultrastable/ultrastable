@@ -7583,6 +7583,64 @@
    "title": "Managers cover every component with a live probe (COVERAGE-1)",
    "body": "Rowan 2026-12-01: every app and component needs managers that monitor and improve it. coverage derives the inventory from the fleet map, GitHub, loop registry and manager roles (so new apps and workflows are enrolled automatically), reads one live probe per kind, treats a component with no probe as a failure item, and records monitored/total. outcomewatch now enrolls every live tenant of the fleet map; a tenant with no /api/outcomes feed reads as unreadable. (Session: session_0156nqDsTrqUFi8d8y5esJVb)",
    "probe": "grep:foundation/coverage.py::COVERAGE-1"
+  },
+  {
+   "id": "lesson-2026-12-01-voice-1-papers-written-from-each-study-s-own-data-held-by-a-",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "VOICE-1 papers written from each study's own data, held by a sameness check",
+   "body": "The 14 papers shared 268 six-word phrases across six or more papers because one skeleton filled every section. The generator now writes each sentence from the study's own frame, claims, mechanisms and readings, headings come from the study, a renamed study no longer leaves an orphan paper, and sameness() fails the test suite when papers repeat each other. Also built anticipation and habituation in the essential-variable registry and bound them in the Ashby concept register: concepts bound read 0.902 before and 0.951 after, still short of 1.0 because markov-chain and gating stay recorded gaps. Ran the research and regulator tests, 32 pass. Judgement of how the prose reads is a human call and is not measured here.",
+   "probe": "grep:foundation/research.py::def sameness",
+   "session": "session_0156nqDsD3rf97bBozkQVuW7"
+  },
+  {
+   "id": "lesson-2026-12-01-the-two-apps-outside-any-repository-are-watched-by-the-opera",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The two apps outside any repository are watched by the operations manager",
+   "body": "WATCH-EVERY-APP-1: Big Questions and Good News ran on ultrastable.app with no detector, registry entry or repository, so no manager would notice if either stopped. Two http detectors put them under the operations manager's health watch; run live, both pass. Live: both /health endpoints answered 200 with ok true on 2026-12-01.",
+   "probe": "grep:doctrine/detectors.json::app-big-questions-health"
+  },
+  {
+   "id": "lesson-2026-12-01-a-loop-s-first-state-write-must-meet-the-gates-main-is-held-",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A loop's first state write must meet the gates main is held to: the coverage ledger is CloudEvents",
+   "body": "The coverage loop's first run committed a plain row to ops/coverage.jsonl with [skip ci]; the open-standards gate then failed on main and on every pull request. Rows are now CloudEvents 1.0 and an older row is rewritten before the next append. Tests pass and openstd --check verified ok.",
+   "probe": "grep:foundation/coverage.py::def _conform",
+   "session": "session_0156nqDsxJd4poRv2mkbug9e"
+  },
+  {
+   "id": "lesson-2026-12-01-a-scratch-boot-proof-runtime-is-stopped-after-its-proof",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A scratch boot-proof runtime is stopped after its proof",
+   "body": "RETIRE-SCRATCH-1: the daily boot proof left a full runtime ticking each day; ten of them spent the account's model allowance and the platform's managers dispatched nothing. seedlaunch.e2e_scratch now stops every scratch runtime's schedule through the site route retire-scratch; site/seedd1.test.mjs and test_bootproof ran and pass. Live: n/a until the site Worker carries the route.",
+   "probe": "grep:site/deployer.js::RETIRE-SCRATCH-1"
+  },
+  {
+   "id": "lesson-2026-12-01-the-ai-governor-decides-on-the-measured-account-total-not-it",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The AI governor decides on the measured account total, not its own over-count",
+   "body": "AI-GOV-MEASURED-1: the tick's estimate of its own model usage (70967 neurons) exceeded Cloudflare's measurement for the whole account (46550), so the governor held the platform in crawl and the managers dispatched nothing. measuredUsage caps the estimate at the measured total; budget.test.js ran and passes. Live: n/a until the tick redeploys.",
+   "probe": "grep:seed/worker/src/budget.js::AI-GOV-MEASURED-1"
+  },
+  {
+   "id": "lesson-2026-12-01-the-header-fixer-replaces-an-older-license-line-instead-of-s",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The header fixer replaces an older license line instead of stacking under it",
+   "body": "SPDX-REPLACE-1: publication --fix stacked the canonical SPDX header over files that already named an older identifier, so every regeneration put eight unrelated files into the agent's pull request and test_publication failed on main. The fixer now replaces the old line; test_publication ran and passes. Live: n/a.",
+   "probe": "grep:foundation/publication.py::SPDX-REPLACE-1"
+  },
+  {
+   "id": "lesson-2026-12-01-where-a-tenant-runs-follows-the-registries-so-a-move-reaches",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Where a tenant runs follows the registries, so a move reaches every tenant repository",
+   "body": "IDENTITY-FOLLOWS-REGISTRY-1: the scaffold kept each tenant's carried identity, so after the move to ultrastable.app every tenant repository kept naming ultrastable.org and tenant-repos failed every run. The registries now set where a registered tenant runs; on a copy of base-rates the scaffold rewrote every identity file to .app, and test_tenantstd ran and passes. Live: n/a until the next tenant-repos run.",
+   "probe": "grep:foundation/tenantstd.py::IDENTITY-FOLLOWS-REGISTRY-1"
   }
  ]
 }

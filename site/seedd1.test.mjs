@@ -2,7 +2,7 @@
 // Copyright (c) Ultrastable
 // SEED-DEPLOY-1: the OIDC deploy route may create and migrate only a database named ultrastable-seed-<slug>.
 import assert from "node:assert/strict";
-import { internalDeploy, seedD1, SEED_DB } from "./deployer.js";
+import { internalDeploy, seedD1, SEED_DB, retireScratch, SCRATCH_SEED } from "./deployer.js";
 const sha = "a".repeat(64);
 function fake(existing) {
   const calls = [], ledger = new Set(); let made = !!existing;
@@ -45,3 +45,16 @@ const call = (h) => internalDeploy(new Request("https://site/__internal/seed-d1"
 assert.equal((await call({})).status, 404);
 assert.equal((await call({ "x-internal-key": "k" })).status, 200);
 console.log("seed d1: ok");
+
+// RETIRE-SCRATCH-1: only scratch boot-proof runtimes lose their clock; the kept one, the standing seeds and every platform worker are untouched
+{ const calls = []; const ids = ["ultrastable-seed-bootproof-11252158", "ultrastable-seed-bootproof-12011624", "ultrastable-seed-second-tenant", "ultrastable-tick",
+    "ultrastable-seed-bootproof-1125", "ultrastable-seed-bootproof-11252158-x", "ultrastable-what-works"];
+  const api = async (m, p, body) => { calls.push([m, p, body]); return m === "GET" ? { success: true, result: ids.map(id => ({ id })) } : { success: true }; };
+  const j = await (await retireScratch({ name: "ultrastable-seed-bootproof-12011624", keep: "ultrastable-seed-bootproof-12011624" }, api, "A")).json();
+  assert.deepEqual(j, { ok: true, retired: [{ name: "ultrastable-seed-bootproof-11252158", ok: true }] });
+  const puts = calls.filter(c => c[0] === "PUT");
+  assert.deepEqual(puts, [["PUT", "/accounts/A/workers/scripts/ultrastable-seed-bootproof-11252158/schedules", "[]"]]);
+  assert.ok(!calls.some(c => c[0] === "DELETE"), "nothing is deleted");
+  assert.ok(!SCRATCH_SEED.test("ultrastable-seed-second-tenant") && !SCRATCH_SEED.test("ultrastable-tick")); }
+{ const api = async (m) => m === "GET" ? { success: true, result: [{ id: "ultrastable-seed-bootproof-11252158" }] } : { success: false, errors: [{ message: "x" }] };
+  const r = await retireScratch({}, api, "A"); assert.equal(r.status, 502); assert.equal((await r.json()).ok, false); }

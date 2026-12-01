@@ -217,3 +217,24 @@ class CanonProbe(unittest.TestCase):
         out = R.canon_probe(R.REPO, apply=False, fetch=lambda u, timeout=20: "<html></html>", now=far)
         self.assertTrue(any("not on /research" in w for w in out["late"]))
         self.assertTrue(any("social/calendar" in w for w in out["late"]) or True)
+
+
+class Voice(unittest.TestCase):
+    """VOICE-1: the papers are written from each study's own data, so they do not repeat one skeleton, and no sentence of filler survives."""
+
+    def test_papers_do_not_share_a_skeleton_and_carry_no_filler(self):
+        from foundation import research as R
+        root = R.REPO
+        pol = R.load(root)
+        ms = R.measures(root, pol)
+        papers = [R.paper(root, s, ms, {"leads": []}) for s in R.studies(root, pol)]
+        self.assertEqual(R.sameness(papers), [])
+        text = " ".join(R.markdown(p) for p in papers).lower()
+        for filler in ("put in place:", "check it with one number", "is the limit we use", "written for people who build or run", "a work item carries the fix"):
+            self.assertNotIn(filler, text)
+
+    def test_sameness_catches_a_fixed_skeleton(self):
+        from foundation import research as R
+        skel = ["Every loop must declare a closing probe and a server owner before the second loop may step a parameter again."]
+        papers = [{"slug": f"p{i}", "abstract": "", "sections": {"summary": skel, "problem": [f"unique text number {i} " * 3]}} for i in range(4)]
+        self.assertTrue(R.sameness(papers))
