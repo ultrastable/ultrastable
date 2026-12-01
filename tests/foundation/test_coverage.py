@@ -97,3 +97,13 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LedgerRow(unittest.TestCase):
+    """COVERAGE-LEDGER-CE-1: every row the loop appends is a CloudEvent, so openstd keeps passing on main after a run."""
+    def test_reading_is_a_cloudevent_and_the_committed_ledger_passes(self):
+        from foundation import cloudevents, openstd
+        e = C.reading("2026-12-01T20:52:17Z", {"coverage": 0.9, "failing": 1})
+        self.assertEqual(cloudevents.conforms(e), [])
+        self.assertEqual(e["data"]["failing"], 1)
+        self.assertTrue(openstd.ledger_ok(Path(C.REPO), C.LEDGER))

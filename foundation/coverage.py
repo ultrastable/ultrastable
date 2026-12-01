@@ -28,9 +28,14 @@ import base64, json, re, subprocess, sys, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import ledger
+from . import cloudevents, ledger
 
 REPO = Path(__file__).resolve().parents[1]
+def reading(at, s) -> dict:
+    """COVERAGE-LEDGER-CE-1: one ledger row as a CloudEvent 1.0. The first row was a bare object, which openstd refuses, and main went red for every pull request."""
+    return cloudevents.event("coverage", "reading", "foundation/coverage", {"at": at, **s}, id=f"coverage-{at}", time=at)
+
+
 CONF, SNAP, LEDGER = "doctrine/coverage.json", "ops/coverage.json", "ops/coverage.jsonl"
 KIND_ORDER = ("tenant", "site", "worker", "workflow", "loop", "manager")
 
@@ -277,7 +282,7 @@ def run(root=REPO, apply=False, now=None, ghf=gh, httpf=http, wf_lister=None) ->
             filed.append(_item(r))
     if apply:
         (root / SNAP).write_text(json.dumps({"at": _iso(now), **s, "components": rows}, indent=1) + "\n", encoding="utf-8")
-        ledger.append(root, LEDGER, [{"at": _iso(now), **s}])
+        ledger.append(root, LEDGER, [reading(_iso(now), s)])
         for j in filed:
             (root / "docs/issues" / (j["id"] + ".json")).write_text(json.dumps(j, indent=2) + "\n", encoding="utf-8")
     return {"at": _iso(now), **s, "filed": [j["id"] for j in filed], "failing": [f"{r['kind']}:{r['id']}" for r in rows if r["state"] == "failing"][:30],

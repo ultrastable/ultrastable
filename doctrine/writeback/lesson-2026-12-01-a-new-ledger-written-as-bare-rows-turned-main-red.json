@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-a-new-ledger-written-as-bare-rows-turned-main-red",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "A new ledger written as bare rows turned main red",
+  "body": "PR 3107 added ops/coverage.jsonl with plain JSON rows. openstd requires every event ledger to be CloudEvents 1.0, the loop's first run on main wrote a row after the PR's own checks had passed, and every open PR then failed foundation. COVERAGE-LEDGER-CE-1: coverage.reading wraps each row as a CloudEvent and a test checks the committed ledger. Session: session_0156nqDtPh6QACwoBYcjAain",
+  "probe": "grep:foundation/coverage.py::COVERAGE-LEDGER-CE-1"
+ },
+ "kind": "lesson",
+ "title": "A new ledger written as bare rows turned main red",
+ "session": ""
+}
