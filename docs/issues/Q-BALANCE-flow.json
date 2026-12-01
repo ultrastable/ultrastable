@@ -1,7 +1,7 @@
 {
   "id": "Q-BALANCE-flow",
   "title": "Q-BALANCE-flow: issue inflow exceeds closures or items are past SLA",
-  "body": "**Owner:** executor\n**Trigger:** FLOW-BALANCE-1 tipped at 2026-12-01T23:43:39Z\n**Done check:** cmd:python3 -m foundation balance --probe\n**Status:** open\n\nDay: 21 filed (net) vs 0 closed. Week: 576 vs 633. SLA: 0 of 33 open items past their SLA, oldest 3.3 days.\n\nClose the oldest SLA breaches first (fix, or an honest disposition with evidence), and remove the cause of the busiest filing family.\n\nsize: M\n\n**Closing probe:** `python3 -m foundation balance --probe` exits 0.\n",
+  "body": "**Owner:** executor\n**Trigger:** FLOW-BALANCE-1 tipped at 2026-12-01T23:43:39Z\n**Done check:** cmd:python3 -m foundation balance --probe\n**Status:** open\n\nDay: 21 filed (net) vs 0 closed. Week: 576 vs 633. SLA: 0 of 33 open items past their SLA, oldest 3.3 days.\n\nClose the oldest SLA breaches first (fix, or an honest disposition with evidence), and remove the cause of the busiest filing family.\n\nsize: M\n\n**Closing probe:** `python3 -m foundation balance --probe` exits 0.\n\n\n**Vacuous:** 2026-12-01T23:48:51Z vacuous: the probe was never recorded failing on this item, so its pass cannot show the defect is gone; rewrite the probe so it fails while the defect exists\n",
   "labels": [
     "p0",
     "agent-ready"
