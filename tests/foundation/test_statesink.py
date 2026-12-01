@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
-# Copyright (c) Ultrastable
 # SPDX-License-Identifier: LicenseRef-Ultrastable
 import unittest
 from foundation import statesink

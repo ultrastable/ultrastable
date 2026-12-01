@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
-# Copyright (c) Ultrastable
 # SPDX-License-Identifier: LicenseRef-Ultrastable
 # STATE-SINK-1 (ZHC-R1): the staged move of machine state out of git, as data plus two readings.
 #   python3 -m foundation statesink --inventory   per state area: files, and the workflows and modules that name it (the writers and readers a move must handle)

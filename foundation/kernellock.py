@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
-# Copyright (c) Ultrastable
 # SPDX-License-Identifier: LicenseRef-Ultrastable
 # KERNEL-LOCK-1 (ZHC-R8, R9): the kernel is written once, in seed/; each tenant pins the kernel it runs.
 #   python3 -m foundation kernellock --check   every non-retired tenant has a row, one canary, pins are tree hashes of seed/ or null
