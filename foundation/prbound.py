@@ -6,7 +6,7 @@ bounded the wait. This runs model-free from the lane after its merge pass:
   --apply  closes a PR whose `conflict` label is older than conflict_min or whose `ci-failed` label is older than failed_min,
            with a comment that names the reason; the branch is kept, so nothing is lost, and the row goes to ops/prbound.jsonl.
   --check  exits 1 while any open PR is older than max_open_h (detector `pr-age-bound`, failure mode fm-pr-stale).
-A PR labelled `hold` is never closed. Read failures are unmeasured, never passed.
+PR-BOUND-4 (2026-12-01): a ci-failed or conflict label also closes on its FIRST application age (episode_cap_min), because the lane clears the label on a momentarily green head and every re-application restarted the clock. A PR labelled `hold` is never closed. Read failures are unmeasured, never passed.
 PR-NEVER-LOSE-1 (2026-11-27): #2615 was closed on a `conflict` label that was already stale (the branch merged cleanly). The label is only a candidate: the close goes through
 foundation/prsafe.safe_close, which re-reads the pull request live, refuses to close anything mergeable, tries update-branch, and pins the head under refs/archive first.
 PR-BOUND-3 (2026-11-27): the clock is the condition's, not the pull request's. PR-BOUND-2 counted minutes since the pull request opened, so one open for 31 minutes was
@@ -16,7 +16,7 @@ be read is unmeasured and never closes anything."""
 import json, os, sys, time
 from . import prsafe
 from datetime import datetime, timezone
-CONF = {"conflict_min": 30, "failed_min": 60, "max_open_h": 2}
+CONF = {"conflict_min": 30, "failed_min": 60, "max_open_h": 2, "episode_cap_min": 240}
 def _age_min(ts, now): return (now - datetime.fromisoformat(ts.replace("Z", "+00:00")).timestamp()) / 60
 BOUNDS = (("conflict", "conflict_min", "merge conflict with main unresolved for {} min"), ("ci-failed", "failed_min", "a failing check unrepaired for {} min"))
 def since(repo, n, api=None, pages=5):
@@ -25,7 +25,9 @@ def since(repo, n, api=None, pages=5):
     for page in range(1, pages + 1):
         ev = api(f"repos/{repo}/issues/{n}/events?per_page=100&page={page}")
         for e in ev:
-            if e.get("event") == "labeled" and (e.get("label") or {}).get("name") in ("conflict", "ci-failed"): out[e["label"]["name"]] = e["created_at"]
+            if e.get("event") == "labeled" and (e.get("label") or {}).get("name") in ("conflict", "ci-failed"):
+                out[e["label"]["name"]] = e["created_at"]
+                out.setdefault("first:" + e["label"]["name"], e["created_at"])  # PR-BOUND-4: the first time, which a lane unlabel/relabel cycle cannot reset
         if len(ev) < 100: break
     return out
 def read(prs, now=None, conf=CONF):
@@ -37,7 +39,10 @@ def read(prs, now=None, conf=CONF):
         for lab, key, why in BOUNDS:  # PR-BOUND-3: the first bounded label it carries decides, on that label's own clock
             if lab in labels:
                 at = (p.get("since") or {}).get(lab)
+                first = (p.get("since") or {}).get("first:" + lab)
                 if at and _age_min(at, now) >= conf[key]: close.append((p["number"], why.format(int(_age_min(at, now)))))
+                elif first and _age_min(first, now) >= conf["episode_cap_min"]:  # PR-BOUND-4: the lane clears the label when a head looks green and the next check puts it back, so the per-label clock restarts forever (#2895, #2922, #2924, #3054 sat 1-3 days)
+                    close.append((p["number"], f"a failing check first seen {int(_age_min(first, now))} min ago, never repaired (label cleared and re-applied {lab})"))
                 break
         h = _age_min(p["createdAt"], now) / 60
         if h >= conf["max_open_h"]: stale.append((p["number"], round(h, 1)))

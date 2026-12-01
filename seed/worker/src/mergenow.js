@@ -120,7 +120,12 @@ export async function mergeNow({ token, repo, numbers = null, fetch: f = fetch, 
       (r.result === 'resolved' ? out.reconciled : r.result === 'code-conflict' ? out.conflicts : out.errors).push(`${tag}${r.why ? ' ' + r.why : ''}`);
       continue;  // the new head raises its checks; the check_suite event merges it
     }
-    if (st === 'behind') { const u = await gh('PUT', `/repos/${repo}/pulls/${n}/update-branch`, { expected_head_sha: d.head.sha }); (u.ok ? out.refreshed : out.errors).push(u.ok ? tag : `${tag} update ${u.status}`); continue; }
+    // LANE-NO-CANCEL-1 (issue 3053): update-branch pushes a new head, which cancels the checks already running on the old one, so a PR behind a busy main
+    // was refreshed again before any run could finish and never went green. A PR with a check still running is left to finish; it is refreshed after.
+    if (st === 'behind') {
+      const cr = await gh('GET', `/repos/${repo}/commits/${d.head.sha}/check-runs?per_page=100`);
+      if (cr.ok && (cr.json?.check_runs || []).some(c => c.status !== 'completed')) { out.held.push(`${tag} behind, checks running`); continue; }
+      const u = await gh('PUT', `/repos/${repo}/pulls/${n}/update-branch`, { expected_head_sha: d.head.sha }); (u.ok ? out.refreshed : out.errors).push(u.ok ? tag : `${tag} update ${u.status}`); continue; }
     // LANE-APPROVE-1: a pull_request run waiting in action_required is the required `checks`; approve it so it reports
     const waiting = await gh('GET', `/repos/${repo}/actions/runs?head_sha=${d.head.sha}&event=pull_request&status=action_required`);
     let ap = 0;

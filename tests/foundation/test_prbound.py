@@ -8,6 +8,10 @@ def ts(min_ago):
     return datetime.fromtimestamp(NOW - min_ago * 60, timezone.utc).isoformat().replace("+00:00", "Z")
 def pr(n, created, updated, *labels, labelled=None): return {"number": n, "createdAt": ts(created), "updatedAt": ts(updated), "labels": [{"name": l} for l in labels], "since": {l: ts(created if labelled is None else labelled) for l in labels}}
 class Bound(unittest.TestCase):
+    def test_a_flapping_label_cannot_reset_the_clock(self):  # PR-BOUND-4
+        p = pr(11, 3000, 1, "ci-failed", labelled=5); p["since"]["first:ci-failed"] = ts(2000)
+        q = pr(12, 3000, 1, "ci-failed", labelled=5); q["since"]["first:ci-failed"] = ts(100)
+        self.assertEqual([n for n, _ in prbound.read([p, q], NOW)[0]], [11])
     def test_closes_past_bound_only(self):
         close, _ = prbound.read([pr(1, 50, 1, "conflict"), pr(2, 20, 1, "conflict"), pr(3, 90, 1, "ci-failed"), pr(4, 50, 1, "ci-failed")], NOW)
         self.assertEqual([n for n, _ in close], [1, 3])

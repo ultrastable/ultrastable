@@ -79,6 +79,11 @@ test('a behind PR is updated from main', async () => {
   const r = await mergeNow({ token: 't', repo: 'o/r', numbers: [7], fetch: f, wait: async () => {} });
   assert.deepEqual(r.refreshed, ['o/r#7']);
 });
+test('a behind PR with a check running is not refreshed, so its checks are not cancelled (LANE-NO-CANCEL-1)', async () => {
+  const { f, calls } = fake({ pr: { ...base, mergeable_state: 'behind' }, runs: [{ name: 'checks', status: 'in_progress' }] });
+  const r = await mergeNow({ token: 't', repo: 'o/r', numbers: [7], fetch: f, wait: async () => {} });
+  assert.deepEqual(r.refreshed, []); assert.ok(!calls.some(c => c.includes('update-branch')));
+});
 test('events that name a PR, a finished suite or a move of main start a pass; others do not', () => {
   const repository = { full_name: 'o/r' };
   assert.deepEqual(prsForEvent('pull_request', { action: 'opened', repository, pull_request: { number: 3, base: { ref: 'main' } } }), { repo: 'o/r', numbers: [3] });
