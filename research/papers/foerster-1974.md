@@ -28,7 +28,7 @@ Each of these has an answer in the repository, named here by rule and path [3].
 1. Every metric is read from the system's own ledgers. Watch share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1); it should stay at or above 0.5.
 2. Run it so that share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) stays at or above 0.9: The intake gate.
 
-1 of 2 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.225 against at or above 0.9 (n = None).
+1 of 2 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.256 against at or above 0.9 (n = None).
 
 ## What this does not show
 

@@ -32,6 +32,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
           LANE_PAT: ${{ secrets.LANE_PAT }}
+      - name: Audit every component and tenant against its own check, repair drifted tenants (SELF-COMPLIANCE-1)
+        # One figure, compliant out of audited, in ops/compliance.json; a failure files Q-COMPLY-<id>; a tenant that drifted from the standard gets a PR from the scaffold.
+        run: python3 -m foundation selfcompliance --run --apply || echo "::warning::selfcompliance, at least one component is not compliant (see ops/compliance.json)"
+        env:
+          GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
+          LANE_PAT: ${{ secrets.LANE_PAT }}
       - name: Measure drift and upstream flow (SYNC-BOTH-WAYS-1)
         run: python3 -m foundation.tenantsync --metrics --apply
       - name: Read every copy against its source (FLEET-MAP-1)
@@ -48,5 +54,5 @@ jobs:
           python3 -m foundation balance --gate --apply  # FLOW-BALANCE-1: the one filing gate before any item lands
           if [ -f ops/balance-held.jsonl ]; then git add ops/balance-held.jsonl; fi
           if [ -f ops/fleet-map.json ]; then git add ops/fleet-map.json; fi
-          git add ops/tenant-sync/ledger.jsonl ops/tenant-sync/metrics.json docs/issues
+          git add ops/compliance.json ops/tenant-sync/ledger.jsonl ops/tenant-sync/metrics.json docs/issues
           git diff --cached --quiet || (git commit -qm "tenant-sync: ledger" && python3 tools/push_main.py)
