@@ -1,13 +1,16 @@
 # SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 # Copyright (c) Ultrastable
 """PROSE-1 and the lesson `no-template-leaks`: published papers and page data carry no template or placeholder text."""
-import tempfile, unittest
+import unittest
 from pathlib import Path
 from foundation import prose
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _repo import scratch  # noqa: E402
 
 
 def _root(text: str) -> Path:
-    d = Path(tempfile.mkdtemp())
+    d = scratch()
     (d / "research/papers").mkdir(parents=True)
     (d / "research/papers/a.md").write_text(text, encoding="utf-8")
     return d
