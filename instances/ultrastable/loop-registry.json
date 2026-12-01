@@ -4478,6 +4478,44 @@
     "outcome-watch.yml"
    ],
    "server_owner": "github-actions"
+  },
+  {
+   "id": "coverage",
+   "kind": "governance",
+   "summary": "Every app and component (repositories, workflows, sites, workers, tenant feeds, loops, manager roles) is derived from the fleet map, GitHub, the loop registry and the manager roles, and read by one live probe per kind; a failing or unprobed component files a fix item that closes only on a healthy live reading, and the coverage figure (monitored of total) is recorded each run.",
+   "trigger": "daily (coverage.yml)",
+   "owner": "portfolio-manager",
+   "closes_by": "system",
+   "sla": "1 d",
+   "done": "ops/coverage.json is from the last 36 hours and every failing or unprobed component has an item or a recorded cap",
+   "paths": [
+    {
+     "id": "primary",
+     "how": "coverage.yml runs python3 -m foundation coverage --run --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation coverage --run --apply from an agent session with the repository and GH_TOKEN",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/coverage.py::def run",
+   "writeback": [
+    "ops/coverage.json",
+    "ops/coverage.jsonl",
+    "docs/issues"
+   ],
+   "system_path": [
+    "foundation/coverage.py",
+    "doctrine/coverage.json",
+    "foundation/outcomewatch.py",
+    ".github/workflows/coverage.yml"
+   ],
+   "workflows": [
+    "coverage.yml"
+   ],
+   "server_owner": "github-actions"
   }
  ],
  "launch_registry": "instances/ultrastable/loops.json"
