@@ -4440,6 +4440,44 @@
    "workflows": [
     "worklog.yml"
    ]
+  },
+  {
+   "id": "outcome-watch",
+   "kind": "governance",
+   "summary": "The program, project and portfolio managers judge each tenant's OUTCOMES on its live feed: a metric that does not move over its stall window is a failure whatever the loops report; a stalled outcome files an item, an item whose delivery does not advance is escalated inside the system, and the portfolio allocation shifts ranker effort to the stalled tenants.",
+   "trigger": "daily (outcome-watch.yml)",
+   "owner": "program-manager",
+   "closes_by": "system",
+   "sla": "1 d",
+   "done": "ops/outcomes.jsonl has a reading from the last 12 hours for every tenant metric and every stalled metric has an open item or an escalation row",
+   "paths": [
+    {
+     "id": "primary",
+     "how": "outcome-watch.yml runs python3 -m foundation outcomewatch --run --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation outcomewatch --run --apply from an agent session with the repository",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/outcomewatch.py::def judge",
+   "writeback": [
+    "ops/outcomes.jsonl",
+    "ops/portfolio.json",
+    "docs/issues"
+   ],
+   "system_path": [
+    "foundation/outcomewatch.py",
+    "doctrine/outcomes.json",
+    "foundation/prioritize.py",
+    ".github/workflows/outcome-watch.yml"
+   ],
+   "workflows": [
+    "outcome-watch.yml"
+   ],
+   "server_owner": "github-actions"
   }
  ],
  "launch_registry": "instances/ultrastable/loops.json"

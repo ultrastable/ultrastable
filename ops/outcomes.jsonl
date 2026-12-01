@@ -1,0 +1,4 @@
+{"at": "2026-12-01T18:13:15Z", "direction": "up", "metric": "solutions", "tenant": "ps", "value": 26}
+{"at": "2026-12-01T18:13:15Z", "direction": "up", "metric": "ready_to_implement", "tenant": "ps", "value": 15}
+{"at": "2026-12-01T18:13:15Z", "direction": "up", "metric": "problems_with_evidence_entry", "tenant": "ps", "value": 21}
+{"at": "2026-12-01T18:13:15Z", "direction": "down", "goal": 0, "metric": "problems_seeking_solution", "tenant": "ps", "value": 811}

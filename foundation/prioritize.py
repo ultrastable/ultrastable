@@ -46,6 +46,8 @@ def live_signals(root=REPO) -> dict:
     """Binding-constraint signals read from the repo's own computed state. A failure to read is logged, not swallowed, and binds nothing."""
     sig = {}
     try:
+        from . import outcomewatch  # OUTCOMEWATCH-1, read first: it needs no network
+        sig["outcome_stalled"] = outcomewatch.signal(root)
         from . import criticality
         r = criticality.compute(root, feed_ok=True)
         sig["cost_over_budget"] = r.get("cost", 0) > 1.0
