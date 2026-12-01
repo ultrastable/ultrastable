@@ -39,6 +39,8 @@ if a[:1] == ["api"] and "/check-runs" in a[1]:
 if a[:2] == ["pr", "merge"]:
     pr = state["prs"][a[2]]
     touches = any(f["path"].startswith(".github/workflows/") for f in pr.get("files", []))
+    if state.get("policy_refuses") and os.environ.get("GH_TOKEN") == "builtin":
+        print("X Pull request o/r#" + a[2] + " is not mergeable: the base branch policy prohibits the merge."); sys.exit(1)
     if touches and os.environ.get("GH_TOKEN") != state["workflow_token"]:
         print("refusing to allow a GitHub App to create or update workflow `.github/workflows/x.yml` without `workflows` permission"); sys.exit(1)
     sys.exit(0)
@@ -70,7 +72,7 @@ class LaneMergesNeedsPat(unittest.TestCase):
         d = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         gh = d / "bin" / "gh"; gh.parent.mkdir()
         gh.write_text(FAKE_GH); gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
-        (d / "state.json").write_text(json.dumps({"prs": prs, "checks": checks, "workflow_token": self.PAT, "has_issues": has_issues}))
+        (d / "state.json").write_text(json.dumps({"prs": prs, "checks": checks, "workflow_token": self.PAT, "has_issues": has_issues, "policy_refuses": env.pop("POLICY_REFUSES", False)}))
         (d / "log.jsonl").write_text("")
         e = {"PATH": f"{gh.parent}:{os.environ['PATH']}", "GITHUB_REPOSITORY": "o/r", "GH_TOKEN": "builtin", "FAKE_GH_STATE": str(d / "state.json"),
              "FAKE_GH_LOG": str(d / "log.jsonl"), "HOME": str(d), **env}
@@ -93,6 +95,14 @@ class LaneMergesNeedsPat(unittest.TestCase):
         self.assertIn("lane: workflow credential: none", r.stdout)
         self.assertIn("#1 needs-pat: green on aaa1111, not merged", r.stdout)
         self.assertIn("lane: needs-pat merged=0 waiting=1 credential=none", r.stdout)
+
+    def test_a_pull_request_run_refused_by_branch_policy_is_not_a_failed_run(self):
+        """PR-RUN-POLICY-1: the lane check of #3120 went red because its pull_request run could not merge #3108 with GITHUB_TOKEN."""
+        r, _ = self.run_lane({"2": pr("bbb2222")}, {"bbb2222": GREEN}, POLICY_REFUSES=True, GITHUB_EVENT_NAME="pull_request")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("#2 left for the lane workflow on main", r.stdout)
+        r, _ = self.run_lane({"2": pr("bbb2222")}, {"bbb2222": GREEN}, POLICY_REFUSES=True, GITHUB_EVENT_NAME="schedule")
+        self.assertNotEqual(r.returncode, 0, "on main the same refusal is a real failure")
 
     def test_with_lane_pat_the_workflow_pr_merges_on_green_at_its_head_commit(self):
         prs = {"1": pr("aaa1111", labels=("needs-pat",), files=(".github/workflows/lane.yml",)), "2": pr("bbb2222")}
