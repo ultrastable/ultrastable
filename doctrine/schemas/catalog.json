@@ -219,6 +219,14 @@
       "url": "competitors.schema.json"
     },
     {
+      "name": "compliance-audit.json",
+      "description": "Contract for doctrine/compliance-audit.json",
+      "fileMatch": [
+        "doctrine/compliance-audit.json"
+      ],
+      "url": "compliance-audit.schema.json"
+    },
+    {
       "name": "components.json",
       "description": "Contract for doctrine/components.json",
       "fileMatch": [
@@ -977,14 +985,6 @@
         "doctrine/self-baseline.json"
       ],
       "url": "self-baseline.schema.json"
-    },
-    {
-      "name": "self-compliance.json",
-      "description": "Contract for doctrine/self-compliance.json",
-      "fileMatch": [
-        "doctrine/self-compliance.json"
-      ],
-      "url": "self-compliance.schema.json"
     },
     {
       "name": "self-improvement.json",

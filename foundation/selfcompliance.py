@@ -7,14 +7,14 @@ audited), and a component that fails is repaired or filed by the same loop. Word
                                                           --apply also files Q-COMPLY-<id> per failure and repairs drifted tenants (scaffold, branch, PR)
   python3 -m foundation selfcompliance --probe ID         exit 0 when that component passes now (the closing probe of its item)
   python3 -m foundation selfcompliance --check            registry well formed, every probe is a foundation command, tests and clock exist
-Data: doctrine/self-compliance.json (platform components), doctrine/tenant-repos.json (tenants). Output: ops/compliance.json, read by
+Data: doctrine/compliance-audit.json (platform components), doctrine/tenant-repos.json (tenants). Output: ops/compliance.json, read by
 foundation/selfcompliance.py itself (the trend) and rendered by the dashboard. Tests: tests/foundation/test_selfcompliance.py."""
 from __future__ import annotations
 import datetime as dt, json, os, subprocess, sys, tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-REG, OUT = "doctrine/self-compliance.json", "ops/compliance.json"
+REG, OUT = "doctrine/compliance-audit.json", "ops/compliance.json"
 
 
 def load(root=REPO) -> dict:
