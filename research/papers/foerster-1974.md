@@ -3,51 +3,41 @@
 
 *An Ultrastable white paper. Ultrastable is the foundation for any autonomous system.*
 
-## Executive summary
+## Summary
 
-Many people believe that an AI system's own report on how well it is doing is as good as an outside audit. This paper argues otherwise: the observer is part of the system. A self-report is only worth what its measurement is: each finding here is read from a ledger, an unmeasured one is shown as unmeasured, and every unmet one files its own work item.
+The usual view: an AI system's own report on how well it is doing is as good as an outside audit. The observer is part of the system. A self-report is only worth what its measurement is: each finding here is read from a ledger, an unmeasured one is shown as unmeasured, and every unmet one files its own work item.
 
 Heinz von Foerster called second-order cybernetics the cybernetics of observing systems: the observer is part of what is observed. A research program run by the system it studies must be held to its own measurements. We read how many of the program's findings are met, and how many work items are written so that they cannot be misread.
 
-It is written for people who build or run AI systems and want them to keep working without someone watching. It names 2 concrete problems, the mechanism that answers each one, and how to put that mechanism in place.
-
-## 1. The problem
+## Why “A system's self-report is as good as an audit” does not hold
 
 First-order cybernetics treats the system as observed from outside. Second-order cybernetics includes the observer: the one who describes the system is part of it, and descriptions change what they describe. A system that writes papers about itself is its own observer, and its papers are inputs to its own loops. [1]
-
-This matters now because the usual answer, a system's self-report is as good as an audit, sends teams after the wrong fix. A better model or another reviewer does not close a loop that nothing checks.
-
-The problems in detail:
 
 1. A research program that grades itself generously. The program is measured by the share of all its findings whose own measurement meets its target, excluding this finding. An unmeasured finding counts as not met. [1]
 2. Instructions the observer can misread. Work items are the system's descriptions of what to do. An item that passes intake has a machine-checkable done check, a prediction, an out-of-scope line and a live proof, so it cannot be read two ways by two agents. [1]
 
-## 2. The approach
+## Where the answers live
 
-The approach follows Ashby's ultrastable system [2]: a first loop acts on the world, and a second loop changes the first loop's settings whenever a variable that matters leaves its limits, and keeps changing them until it is back inside.
-
-Ultrastable is that design as working code [3]. For each problem above it uses a specific mechanism:
+Each of these has an answer in the repository, named here by rule and path [3].
 
 1. A research program that grades itself generously: every metric is read from the system's own ledgers (RESEARCH-1, `foundation/research.py`); the register of studies and questions (RESEARCH-1, `doctrine/research.json`)
 2. Instructions the observer can misread: the intake gate (SPEC-GATE-1, `foundation/specgate.py`); the shared engine (SPEC-GATE-1, `seed/scripts/specgate.py`)
 
-## 3. Putting it into practice
+## What to run
 
-To apply this to your own system, one step per problem:
+1. Every metric is read from the system's own ledgers. Watch share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1); it should stay at or above 0.5.
+2. Run it so that share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) stays at or above 0.9: The intake gate.
 
-1. A research program that grades itself generously. Put in place: every metric is read from the system's own ledgers. Check it with one number, share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1), and set a limit for it (>= 0.5 is the limit we use).
-2. Instructions the observer can misread. Put in place: the intake gate. Check it with one number, share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py), and set a limit for it (>= 0.9 is the limit we use).
+1 of 2 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.256 against at or above 0.9 (n = None).
 
-In our own system, 1 of 2 of these checks pass today. Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1) reads 0.564 (n = 55; source: research/studies, each finding measured as above). Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.241 (n = None; source: foundation/specgate.py over docs/issues). Where a check fails, a work item carries the fix, and it closes only when the same check passes.
-
-## 4. Trade-offs and limits
+## What this does not show
 
 - Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.
 - Secondary source. The linked page is an overview, not the 1974 volume; the claim about the observer is stated at a level the overview supports.
 - Circularity. The share of met findings includes findings measured by the same machinery that files work for the unmet ones; the paper reports unmeasured findings as unmeasured and never as met.
 - Source. Edited volume, version 1974.
 
-## 5. Next steps
+## Go further
 
 - Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable
 - Start a system of your own on the same foundation: https://ultrastable.io/start

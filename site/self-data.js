@@ -238,6 +238,12 @@ export default {
     "id": "outcome-watch",
     "source": "workflow",
     "what": "every day the managers read each tenant's live outcome feed, judge stalls, file and escalate fix items, allocate"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "coverage",
+    "source": "workflow",
+    "what": "every day every app and component is read by its live probe, the coverage figure recorded and fix items filed"
    }
   ],
   "watchdog_escalation": [
@@ -948,6 +954,7 @@ export default {
   "containment-boundary",
   "core-instance-sync",
   "cost-guard",
+  "coverage",
   "criticality-loop",
   "dashboard-snapshot",
   "demo-video",
@@ -2551,6 +2558,19 @@ export default {
     "workflows": [
      "outcome-watch"
     ]
+   },
+   {
+    "closing_probe": "grep:foundation/coverage.py::def run",
+    "id": "coverage",
+    "kind": "governance",
+    "owner": "portfolio-manager",
+    "server_owner": "github-actions",
+    "sla": "1 d",
+    "summary": "Every app and component (repositories, workflows, sites, workers, tenant feeds, loops, manager roles) is derived from the fleet map, GitHub, the loop registry and the manager roles, and read by one live probe per kind; a failing or unprobed component files a fix item that closes only on a healthy live reading, and the coverage figure (monitored of total) is recorded each run.",
+    "trigger": "daily (coverage.yml)",
+    "workflows": [
+     "coverage"
+    ]
    }
   ],
   "workers": [
@@ -2659,6 +2679,12 @@ export default {
     "id": "cost-guard",
     "loops": [
      "cost-guard"
+    ]
+   },
+   {
+    "id": "coverage",
+    "loops": [
+     "coverage"
     ]
    },
    {
@@ -2974,13 +3000,13 @@ export default {
  },
  "readings": {
   "access-check:claims_drift": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "access-check:spend": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 76.24
@@ -2992,19 +3018,19 @@ export default {
    "value": 0.0
   },
   "access-check:value": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 0.0
   },
   "air-quality:claims_drift": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "air-quality:spend": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 76.24
@@ -3016,19 +3042,19 @@ export default {
    "value": 0.0
   },
   "air-quality:value": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 0.0
   },
   "blindspot:claims_drift": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "blindspot:spend": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 3.812
@@ -3040,25 +3066,25 @@ export default {
    "value": 0.0
   },
   "blindspot:value": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": true,
    "unmeasured": false,
    "value": 2.02
   },
   "claims_drift": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": true,
    "unmeasured": false,
    "value": 0
   },
   "country-snapshot:claims_drift": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "country-snapshot:spend": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 76.24
@@ -3070,25 +3096,25 @@ export default {
    "value": 0.0
   },
   "country-snapshot:value": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 0.0
   },
   "deploy_health": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": true,
    "unmeasured": false,
    "value": 1.0
   },
   "free-tier-meter:claims_drift": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "free-tier-meter:spend": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 76.24
@@ -3100,31 +3126,31 @@ export default {
    "value": 0.0
   },
   "free-tier-meter:value": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "happy_paths": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": true,
    "unmeasured": false,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 0.692
   },
   "loop-ledger:claims_drift": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "loop-ledger:spend": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
@@ -3136,19 +3162,19 @@ export default {
    "value": 0.0
   },
   "loop-ledger:value": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "numbers-board:claims_drift": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "numbers-board:spend": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 76.24
@@ -3160,25 +3186,25 @@ export default {
    "value": 0.0
   },
   "numbers-board:value": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "owner_interventions": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 69
   },
   "portfolio-board:claims_drift": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "portfolio-board:spend": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 76.24
@@ -3190,70 +3216,70 @@ export default {
    "value": 0.0
   },
   "portfolio-board:value": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "research_in_code": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 0.564
   },
   "second_loop_keep_rate": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 0.067
   },
   "self_shipping": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 0.714
   },
   "spec_quality": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
-   "value": 0.241
+   "value": 0.225
   },
   "spend": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 3.812
   },
   "stalled_clocks": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 5
   },
   "survival_levels": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": true,
    "unmeasured": false,
    "value": 3
   },
   "ui_findings": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": true,
    "unmeasured": false,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": true,
    "unmeasured": false,
    "value": 730
   },
   "value": {
-   "at": "2026-12-01T12:48:01Z",
+   "at": "2026-12-01T21:36:56Z",
    "in_bounds": true,
    "unmeasured": false,
-   "value": 1.312
+   "value": 4.722
   }
  },
  "self": {
