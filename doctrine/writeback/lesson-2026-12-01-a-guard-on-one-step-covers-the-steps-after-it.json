@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-a-guard-on-one-step-covers-the-steps-after-it",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "A guard on one step covers the steps after it",
+  "body": "LANE-QUOTA-2: the lane pass stood down on a spent hourly quota at 23:02 UTC, and the next step in the same job called the same API and failed the run on HTTP 403. The pass now writes quota=low to the step output and the three follow-up steps read it and stand down too. Session: session_0156nqDtPh6QACwoBYcjAain",
+  "probe": "grep:.github/workflows/lane.yml::LANE-QUOTA-2"
+ },
+ "kind": "lesson",
+ "title": "A guard on one step covers the steps after it",
+ "session": ""
+}
