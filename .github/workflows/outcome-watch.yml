@@ -7,16 +7,17 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
-permissions:
-  contents: write
-  pull-requests: write
-  actions: write
-  id-token: write  # MAIN-WRITER-1: scripts/land_data.py presents the run's OIDC token
+permissions: {}
 concurrency:
   group: outcome-watch
   cancel-in-progress: false
 jobs:
   watch:
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+      id-token: write  # MAIN-WRITER-1: scripts/land_data.py presents the run's OIDC token
     if: ${{ vars.HALT != '1' }}  # HALT-1: the owner's halt (repository variable HALT=1) stops every job
     runs-on: ubuntu-24.04
     timeout-minutes: 8
