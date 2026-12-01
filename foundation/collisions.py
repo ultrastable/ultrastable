@@ -102,7 +102,8 @@ def _api(path: str, token: str, tries: int = 3, sleep=time.sleep, opener=urllib.
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             if e.code not in (403, 429) and e.code < 500 or i == tries - 1:
-                raise Unreadable(f"GitHub answered HTTP {e.code} for {path}") from e
+                h = e.headers or {}  # name the cause: a spent hourly quota reads remaining 0 with its reset time
+                raise Unreadable(f"GitHub answered HTTP {e.code} for {path} (rate limit remaining {h.get('x-ratelimit-remaining', '?')}, resets at {h.get('x-ratelimit-reset', '?')})") from e
             wait = (e.headers or {}).get("retry-after") or ""
             sleep(min(60, int(wait)) if wait.isdigit() else 5 * (i + 1))
 
