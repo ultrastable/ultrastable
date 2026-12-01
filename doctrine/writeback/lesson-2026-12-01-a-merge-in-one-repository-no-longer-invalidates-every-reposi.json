@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-12-01-a-merge-in-one-repository-no-longer-invalidates-every-reposi",
+    "kind": "lesson",
+    "date": "2026-12-01",
+    "title": "A merge in one repository no longer invalidates every repository's cached changelog",
+    "body": "LIVE-STAMP-REPO-1: the changelog's cache stamp counted unclassified rows across all repositories, so any merge invalidated every repository's kept answer and the readers walked 400 rows again (26,799 rows in 134 calls an hour, the org database's largest reader while the tick ran lean). The count is now per repository; the new test ran and fails without the change and passes with it. Live: n/a.",
+    "probe": "grep:seed/worker/src/livechanges.js::LIVE-STAMP-REPO-1"
+  },
+  "kind": "lesson",
+  "title": "A merge in one repository no longer invalidates every repository's cached changelog",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}

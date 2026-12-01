@@ -43,6 +43,46 @@ export default {
    "total": 113520
   },
   {
+   "area": "doctrine",
+   "quiet_days": 0,
+   "recent7": 47921,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    47921
+   ],
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "total": 47921
+  },
+  {
    "area": "foundation",
    "quiet_days": 0,
    "recent7": 47902,
@@ -83,49 +123,9 @@ export default {
    "total": 47902
   },
   {
-   "area": "doctrine",
-   "quiet_days": 0,
-   "recent7": 47862,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    47862
-   ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
-   "total": 47862
-  },
-  {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 32026,
+   "recent7": 32080,
    "series": [
     0,
     0,
@@ -156,16 +156,16 @@ export default {
     0,
     0,
     0,
-    32026
+    32080
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "total": 32026
+   "total": 32080
   },
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 30999,
+   "recent7": 31017,
    "series": [
     0,
     0,
@@ -196,11 +196,11 @@ export default {
     0,
     0,
     0,
-    30999
+    31017
    ],
    "share_recent": 0.072,
    "share_trend": 0.072,
-   "total": 30999
+   "total": 31017
   },
   {
    "area": "tests/foundation",
@@ -323,7 +323,7 @@ export default {
    "total": 17693
   }
  ],
- "at": "2026-12-01T22:40:43Z",
+ "at": "2026-12-01T22:47:08Z",
  "days": 30,
  "findings": [
   {
@@ -484,7 +484,7 @@ export default {
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1119,
+   "rows": 1121,
    "series": [
     0,
     0,
@@ -515,7 +515,7 @@ export default {
     149,
     97,
     64,
-    74
+    76
    ]
   },
   {

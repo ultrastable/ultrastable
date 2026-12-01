@@ -10,6 +10,20 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-01
 
+- 2026-12-01: Full merge passes rotate through every open PR (#3138)
+- 2026-12-01: Give executor PRs the verify line their checks require (#3111)
+- 2026-12-01: ZERO-MINUTES-1: worker merged #3140
+- 2026-12-01: COLLISION-RETRY-1: a refused API read is retried, then fails closed (#3140)
+- 2026-12-01: Self-compliance: one audited figure per component, drifted tenants repaired (#3124)
+- 2026-12-01: SPEC-FILERS-1: the loops' own filers meet the spec gate at the source (#3125)
+- 2026-12-01: RESEARCH-VOICE-1: authored essays, own index lines and posts (1/2, on top of #3113) (#3137)
+- 2026-12-01: Close red PRs instead of clearing their timer (#3109)
+- 2026-12-01: The AI governor decides on the measured account total, not its own over-count (#3110)
+- 2026-12-01: Where a tenant runs follows the registries, so a move reaches every tenant repository (#3121)
+- 2026-12-01: The header fixer replaces an older license line instead of stacking under it (#3112)
+- 2026-12-01: A scratch boot-proof runtime is stopped after its proof (#3108)
+- 2026-12-01: COVERAGE-LEDGER-1: coverage ledger meets the open-standards gate (main is red without it) (#3130)
+- 2026-12-01: The two apps outside any repository are watched by the operations manager (#3123)
 - 2026-12-01: research: VOICE-1 papers written from each study's data, sameness check; anticipation and habituation built (#3113)
 - 2026-12-01: chore(coverage): live component coverage [skip ci]
 - 2026-12-01: feat(coverage): managers monitor every app and component (#3107)
