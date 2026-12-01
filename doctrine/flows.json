@@ -18,7 +18,8 @@
     "ext.ledger_literature": "replication papers and their citation records published on OpenAlex, read from a GitHub runner by the Replication Ledger's OpenAlex mirror (OpenAlex refuses the Worker without a key)",
     "ext.supply_chain": "OpenSSF Scorecard results and the SPDX SBOM GitHub's dependency graph exports for this repository (read weekly by supply-chain.yml)",
     "ext.config_files": "configuration and ledger files that any worker or person commits to the repositories (read by openstd.yml against doctrine/open-standards.json)",
-    "ext.tenant_outcomes": "each tenant's live public outcome feed (/api/outcomes), read over HTTPS every 6 hours by outcome-watch; the tenant's own loops move the numbers"
+    "ext.tenant_outcomes": "each tenant's live public outcome feed (/api/outcomes), read over HTTPS every 6 hours by outcome-watch; the tenant's own loops move the numbers",
+    "ext.live_components": "every deployed app, site, worker and workflow of the fleet, read live over HTTPS and the GitHub API by coverage"
   },
   "flows": {
     "qnfo-sauce": {
@@ -109,6 +110,10 @@
         {
           "signal": "portfolio.allocation",
           "via": "file:ops/portfolio.json"
+        },
+        {
+          "signal": "coverage.figure",
+          "via": "file:ops/coverage.json"
         }
       ],
       "outflows": [
@@ -2704,6 +2709,36 @@
       "bindings": [
         "LANE_PAT"
       ]
+    },
+    "coverage": {
+      "inflows": [
+        {
+          "signal": "component.health",
+          "via": "http:live-components"
+        },
+        {
+          "signal": "main.merged",
+          "via": "github:main"
+        },
+        {
+          "signal": "deploys.record",
+          "via": "file:ops/deploys.jsonl"
+        }
+      ],
+      "outflows": [
+        {
+          "signal": "issue.filed",
+          "via": "file:docs/issues"
+        },
+        {
+          "signal": "coverage.figure",
+          "via": "file:ops/coverage.json"
+        }
+      ],
+      "feedback": "a fix item closes only when its probe reads the component healthy live; a component with no probe files an item to build one; the next run re-measures every component",
+      "bindings": [
+        "LANE_PAT"
+      ]
     }
   },
   "implicit_producers": {
@@ -2720,7 +2755,8 @@
     "ledger.literature": "ext.ledger_literature",
     "supplychain.reading": "ext.supply_chain",
     "config.files": "ext.config_files",
-    "tenant.outcomes": "ext.tenant_outcomes"
+    "tenant.outcomes": "ext.tenant_outcomes",
+    "component.health": "ext.live_components"
   },
   "pending": []
 }
