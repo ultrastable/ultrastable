@@ -58,6 +58,8 @@ class Registry:
         """Evaluate once. In-bounds => no-op (returns []). Breach => one logged step-change each."""
         fired = []
         for v, val, why in self.breaches():
+            if self.habituated(v.scope, v.name, val):
+                continue
             tried = self._tried(v.scope, v.name)
             action = next((a for a in self.menu if a not in tried), self.menu[-1])
             if action == self.menu[-1] and action in {r["action"] for r in self.s.db.execute(
@@ -71,6 +73,29 @@ class Registry:
                           "action": action, "prediction": pred})
         self.s.db.commit()
         return fired
+
+    def habituated(self, scope, name, value, repeats=3):
+        """ASHBY habituation (Q-ASHBY-habituation): the same breach at the same value after `repeats` step-changes that changed nothing is not a new
+        disturbance. It stops drawing a response each tick; a changed value is new information and ends the habituation."""
+        rows = self.s.db.execute("SELECT outcome FROM step_change WHERE scope=? AND ev=? ORDER BY id DESC LIMIT ?", (scope, name, repeats)).fetchall()
+        if len(rows) < repeats or any(r["outcome"] == "restored" for r in rows):
+            return False
+        vals = self.s.db.execute("SELECT value FROM ev_reading WHERE scope=? AND name=? ORDER BY id DESC LIMIT ?", (scope, name, repeats)).fetchall()
+        return len(vals) == repeats and all(r["value"] == value for r in vals)
+
+    def history(self, scope, name, n=8):
+        rows = self.s.db.execute("SELECT value FROM ev_reading WHERE scope=? AND name=? ORDER BY id DESC LIMIT ?", (scope, name, n)).fetchall()
+        return [r["value"] for r in reversed(rows)]
+
+    def anticipate(self, horizon=3):
+        """ASHBY anticipation: variables still in bounds whose trend crosses one within `horizon` readings. Fires nothing; returns what to act on early."""
+        from .anticipate import time_to_breach
+        out = []
+        for (scope, name), v in sorted(self.vars.items()):
+            t = time_to_breach(self.history(scope, name), v.lo, v.hi)
+            if t is not None and 0 < t <= horizon:
+                out.append({"scope": scope, "ev": name, "ticks_to_breach": round(t, 2)})
+        return out
 
     def resolve(self, scope, ev):
         """Score pending step-changes: restored iff the variable is back in bounds."""

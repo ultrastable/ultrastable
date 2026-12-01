@@ -91,6 +91,21 @@ class T(unittest.TestCase):
         again = C.run(root, apply=True, now=NOW, ghf=fake_gh(failing={"a.yml", "b.yml"}), httpf=web(), wf_lister=lister)
         self.assertFalse(set(again["filed"]) & set(out["filed"]))  # an item is filed once
 
+    def test_the_ledger_is_cloudevents_and_an_older_plain_row_is_rewritten(self):
+        from foundation import cloudevents, openstd
+        root = scratch()
+        for rel in ("doctrine/fleet-map.json", "doctrine/clocks.json", "doctrine/managers.json", "instances/ultrastable/loop-registry.json", "doctrine/coverage.json"):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True); (root / rel).write_text((ROOT / rel).read_text(encoding="utf-8"), encoding="utf-8")
+        (root / "docs/issues").mkdir(parents=True, exist_ok=True); (root / "ops").mkdir(exist_ok=True)
+        (root / C.LEDGER).write_text(json.dumps({"at": "2026-12-01T20:52:17Z", "coverage": 0.9}) + "\n")  # what the first run left on main
+        C.run(root, apply=True, now=NOW, ghf=fake_gh(failing=set()), httpf=web(), wf_lister=lister)
+        rows = [json.loads(l) for l in (root / C.LEDGER).read_text().splitlines()]
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all(cloudevents.is_event(r) and r["type"].endswith("coverage.reading") for r in rows))
+        self.assertEqual(rows[0]["data"]["coverage"], 0.9, "the older reading is kept, inside the envelope")
+        self.assertTrue(openstd.ledger_ok(root, C.LEDGER))
+        self.assertTrue(openstd.ledger_ok(ROOT, C.LEDGER), "the ledger on main conforms")
+
     def test_probe_closes_only_on_a_healthy_reading(self):
         self.assertTrue(C.probe("workflow", "ultrastable/ultrastable/a.yml", ROOT, NOW, fake_gh(), web(), lister)[0])
         self.assertFalse(C.probe("workflow", "ultrastable/ultrastable/a.yml", ROOT, NOW, fake_gh(failing={"a.yml"}), web(), lister)[0])
