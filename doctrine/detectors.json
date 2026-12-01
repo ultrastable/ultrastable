@@ -1180,6 +1180,28 @@
    "remedy": "Read the idle item's last comments for the cause, fix the loop in the tenant by pull request, and let the tenant's automerge land it; add the cause to doctrine/LESSONS.md and a lint where code can hold it."
   },
   {
+   "id": "app-big-questions-health",
+   "failure_mode": "fm-tenant-unhealthy",
+   "kind": "http",
+   "url": "https://bigquestions.ultrastable.app/health",
+   "json_ok": true,
+   "timeout": 15,
+   "root_cause": "the big-questions Worker on ultrastable.app stopped answering or reports ok false; it runs outside any tenant repository, so no tenant loop of its own watches it (WATCH-EVERY-APP-1, 2026-12-01)",
+   "owner": "operations",
+   "remedy": "Read https://bigquestions.ultrastable.app/health and the big-questions Worker's cron runs; its source is only in the Cloudflare account until it moves into a repository (issue #2921)."
+  },
+  {
+   "id": "app-good-news-health",
+   "failure_mode": "fm-tenant-unhealthy",
+   "kind": "http",
+   "url": "https://goodnews.ultrastable.app/health",
+   "json_ok": true,
+   "timeout": 15,
+   "root_cause": "the good-news Worker on ultrastable.app stopped answering or reports ok false; it runs outside any tenant repository, so no tenant loop of its own watches it (WATCH-EVERY-APP-1, 2026-12-01)",
+   "owner": "operations",
+   "remedy": "Read https://goodnews.ultrastable.app/health and the good-news Worker's cron runs; its source is only in the Cloudflare account until it moves into a repository (issue #2921)."
+  },
+  {
    "id": "stewardship-live",
    "failure_mode": "fm-manager-not-running",
    "kind": "command",

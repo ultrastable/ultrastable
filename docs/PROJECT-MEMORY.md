@@ -10,6 +10,11 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-01
 
+- 2026-12-01: research: VOICE-1 papers written from each study's data, sameness check; anticipation and habituation built (#3113)
+- 2026-12-01: chore(coverage): live component coverage [skip ci]
+- 2026-12-01: feat(coverage): managers monitor every app and component (#3107)
+- 2026-12-01: fix(lane): a head on which no job has run gets its checks started (READY-NO-RUN-1); two owner-held causes recorded as gates (#3098)
+- 2026-12-01: perf(tick): three readers of the org database that grow or repeat are bounded (READ-BUDGET-12) (#3097)
 - 2026-12-01: chore(outcomewatch): live outcome readings and allocation [skip ci]
 - 2026-12-01: OUTCOMEWATCH-1: managers judge live tenant outcomes (#3093)
 - 2026-12-01: Bump wrangler from 4.168.0 to 4.169.0 in /seed in the npm group (#3077)
