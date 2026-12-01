@@ -3,7 +3,7 @@
  "id": "powers-1973",
  "order": 10,
  "title": "Behavior: The Control of Perception",
- "paper_title": "A thermostat with no heater",
+ "paper_title": "Control is of what is perceived: does every goal of an AI system have a reference and an actuator?",
  "paper_frame": "William Powers described behavior as the control of perception: a system compares what it senses with a reference and acts to reduce the difference. A goal with a target but no way to act on it is a wish, not a control loop. We count how many targets in this system have a knob the system may turn.",
  "authors": [
   "William T. Powers"
@@ -80,43 +80,5 @@
    },
    "prediction": "second_loop_kept_share >= 0.25 within 72 h"
   }
- ],
- "essay": {
-  "dek": "Powers said behaviour is the control of what is perceived. A goal with a target and no way to act on it is a reference and nothing else.",
-  "abstract": "William Powers described behaviour as the control of perception: a system compares what it senses with a reference and acts to reduce the difference. A target with nothing to act on is a wish. This paper counts how many of this system's goals have a bounded knob the system may turn, and checks whether its changes are read back against what they were meant to move.",
-  "sections": [
-   {
-    "h": "Start with the thermostat",
-    "p": [
-     "A thermostat has a reference, a temperature it wants, and a sensor. It also has a way to act: it can switch a heater on. Remove the heater and you still have a number and a reading, and you can display the gap between them in a dashboard. You no longer have control. [1]"
-    ]
-   },
-   {
-    "h": "Goals that are thermostats without heaters",
-    "p": [
-     "A great many goals in organizations are like this. They state the target, they measure the gap, and nothing in the system is allowed to change anything to close it. The check here is plain: for every target goal, count how many have at least one bounded setting the system may turn."
-    ]
-   },
-   {
-    "h": "Reading the result",
-    "p": [
-     "Acting is half. Output that is never compared with what happened is not control either. The second loop here judges its own steps and keeps only the ones that brought the variable back inside its limits. A knob move that did not help the goal is reviewed and reverted."
-    ]
-   },
-   {
-    "h": "Measure-only goals",
-    "p": [
-     "Some targets have no knob on purpose, because no safe one exists. These do not move a value; they raise a work item for someone or something else to handle. Counting that path separately is the honest way to keep the knob share from looking better than it is."
-    ]
-   }
-  ],
-  "records_h": "Knobs and verdicts, counted",
-  "records_intro": "A low number here is the reading, not a typo.",
-  "limits_h": "What counting knobs cannot tell you",
-  "posts": {
-   "short": "A thermostat with no heater still has a target and a display. It just cannot control anything.",
-   "medium": "Powers described behaviour as the control of what is perceived. We counted how many of our own goals have a bounded knob the system may turn, and whether its changes are read back. Neither number is good yet.",
-   "long": "A goal with a target and no way to act on it is a thermostat with no heater: a number, a gauge and no control.\n\nFollowing William Powers, we counted how many of our goals have a bounded setting the system may turn, and whether its steps get judged against what they were meant to move. Both counts are still short of the target."
-  }
- }
+ ]
 }

@@ -3,7 +3,7 @@
   "id": "perez-lopez-1974",
   "order": 6,
   "source_id": "canon:perez-lopez-1974",
-  "paper_title": "Three ways to be right about an action",
+  "paper_title": "Effective is not enough: Pérez López's freely-adaptive system and the two kinds of learning an autonomous system needs",
   "paper_frame": "Pérez López took Ashby's ultrastable system from the organism to the organization. He shows that every action has to be judged twice, on whether it reached its goal and on what it did to everything else the system needs, and that an organization survives only while it is effective, attractive and consistent at once. We state each of his points as a property this system can fail, measure it from the system's own ledgers, and built the reading that was missing: a second verdict on every settled action and the three survival levels.",
   "title": "Organizational Theory: A Cybernetic Approach",
   "authors": [
@@ -226,49 +226,5 @@
     "belief": "An autonomous system is under control when every action it takes is scored on whether it reached its own target.",
     "short": "Hitting the target is enough.",
     "counter": "An action can reach its target and still push something else the system needs out of its limits. A system has to score both, learn which of its actions keep doing harm, and drop them, or it learns only half of what experience teaches."
-  },
-  "essay": {
-    "dek": "Pérez López said an action has to be judged on whether it hit its goal, what it did to everything else, and whether that is getting better or worse.",
-    "abstract": "Pérez López carried Ashby's ultrastable system from the organism to the organization. His point is that scoring an action only on whether it reached its target misses what the action did to the rest of the system. He separates effectiveness, efficiency and consistency, and says an organization survives only while it manages all three. This paper takes each of his claims as a testable property of an autonomous system and reports which of them our records support.",
-    "sections": [
-      {
-        "h": "Effective",
-        "p": [
-          "An action is effective when it does what it was meant to. The predicted result happens. If it does not, the model of the world behind the action is wrong, and that is useful to know. Most dashboards for AI systems stop here: did the task finish, did the test pass. [1]"
-        ]
-      },
-      {
-        "h": "Efficient",
-        "p": [
-          "An action can be effective and still do harm elsewhere. A fix that works for one metric and quietly raises the cost of another is effective and not efficient. The two are separate lessons. When the predicted result does not happen, the model is incorrect; when it happens and something unwanted follows, the model is incomplete. Telling those apart needs every action to be read against every other thing the system cares about."
-        ]
-      },
-      {
-        "h": "Consistent",
-        "p": [
-          "Consistency is about trend. If the side effects of a kind of action keep growing every time it is repeated, a system that goes on repeating it is spending its future. Pérez López defines an ultrastable system as one with a built-in mechanism that drops action alternatives once they have been shown to lose efficiency. [1]"
-        ]
-      },
-      {
-        "h": "The memory problem",
-        "p": [
-          "He also warns about selective memory: a system's recollection can quietly leave out the entries that show its earlier actions were wrong. The test for a system that records its failures is whether those records change anything, or whether they sit in a file that nothing reads."
-        ]
-      },
-      {
-        "h": "And the member who knows less",
-        "p": [
-          "His last claim is the odd one. An organization succeeds to the extent it knows better than its members what will satisfy their needs. Each owner correction of something the system should have caught is evidence the system did not know it. We count those occasions."
-        ]
-      }
-    ],
-    "records_h": "Our own system against his claims",
-    "records_intro": "The measurable ones, with the ones that fail marked by open items.",
-    "limits_h": "The usual cautions",
-    "posts": {
-      "short": "Pérez López: an action has to be judged on its goal, on what it did to everything else, and on whether that is improving.",
-      "medium": "We took Pérez López's three levels, effectiveness, efficiency and consistency, as testable claims about an autonomous system and measured our own against each. Some pass. The memory and owner-knowledge ones do not.",
-      "long": "Scoring an action only on whether it hit its target misses what the action did to everything else. Pérez López, building on Ashby, asks for three separate judgments: did it work, what did it cost the rest, and is that getting better or worse.\n\nWe turned each into a measurement on our own system. Several fail, and the paper shows which."
-    }
   }
 }
