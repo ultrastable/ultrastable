@@ -293,7 +293,9 @@ def escalate(m: dict, root=REPO, apply=False) -> list[str]:
             continue
         k = next((c for c in m["classes"] if c["class"] == s["class"]), {})
         body = (f"**Owner:** executor\n**Trigger:** the failure miner files it after every merge and daily\n"
-                f"**Done check:** cmd:python3 -m foundation failmine --probe {s['sig']}\n**Status:** open\n\n"
+                f"**Done check:** cmd:python3 -m foundation failmine --probe {s['sig']}\n"
+                + __import__("foundation.specgate", fromlist=["tail"]).tail(f"cmd:python3 -m foundation failmine --probe {s['sig']}", "other failure classes; the fix is in the owning mechanism named below, not in this item")
+                + "**Status:** open\n\n"
                 f"Recurring failure, class `{s['class']}`, seen {s['count']} times (open {s['open']}, last {s['last']}).\n"
                 f"Signature: {s['signature']}\nEvents: {', '.join(s['ids'])}\n"
                 f"Root cause (5 whys): {k.get('root_cause', '')}\nOwning mechanism: {k.get('owner', '')}\n"

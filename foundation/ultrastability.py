@@ -380,6 +380,9 @@ def _item(root, c, key, v, idx, step, value) -> str:
 
 
 def tick(root=REPO, apply=False, now=None, read=None, tenants=True, fetch=None) -> dict:
+    if apply:  # SPEC-REPAIR-1: a format repair needs no model, so it runs as a reconcile step every tick instead of waiting on an item
+        from . import specgate
+        specgate.repair(root, apply=True)
     root = Path(root)
     c = load(root)
     now = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")

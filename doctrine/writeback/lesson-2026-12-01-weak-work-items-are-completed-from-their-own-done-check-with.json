@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-12-01-weak-work-items-are-completed-from-their-own-done-check-with",
+    "kind": "lesson",
+    "date": "2026-12-01",
+    "title": "Weak work items are completed from their own done check, with no model",
+    "body": "SPEC-REPAIR-1: spec_quality read 0.241 because items filed before each filer fix stayed weak and the only remedy waited on a starved executor. specgate.repair completes an open item from its own done check on every applied second-loop tick; on a copy of the queue spec_quality went from 0.241 to 0.983, and test_specrepair with the filer suites ran and pass. Live: n/a until the watchdog runs on main.",
+    "probe": "grep:seed/scripts/specgate.py::SPEC-REPAIR-1"
+  },
+  "kind": "lesson",
+  "title": "Weak work items are completed from their own done check, with no model",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}

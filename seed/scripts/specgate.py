@@ -76,10 +76,60 @@ def check(root=REPO) -> list[str]:
             if i not in base and (new is None or i in new)]
 
 
+DONE = re.compile(r"\*\*Done check:\*\*\s*(cmd:\S[^\n]*|GET https?://[^\n]+)")
+VACUOUS = re.compile(r"\*\*Prediction:\*\*\s*[a-z_.]+\s*>=\s*0(\.0+)?\s+within\s+\d+\s*h")
+
+
+def tail(done: str, scope: str, hours: int = 168) -> str:
+    """SPEC-REPAIR-1: the three lines a filer owes besides its done check, derived from that check. The prediction is that the item's own done
+    check passes within the window; that can fail, unlike `<share> >= 0`, which was true the day it was filed."""
+    probe = done[4:] if done.startswith("cmd:") else done
+    return (f"**Prediction:** done_check == 1 within {hours} h\n**Out of scope:** {scope}\n**Closing probe:** `{probe}`\n")
+
+
+def repair(root=REPO, apply=False) -> list[str]:
+    """SPEC-REPAIR-1 (2026-12-01): spec_quality read 0.241 (132 of 174 open items missing parts). The filers were fixed one by one, but items filed
+    before each fix stayed weak, and the ladder's only remedy was an item asking a model to rewrite them, which the starved executor never took.
+    This fills what an open item lacks from its own done check, with no model: a prediction that the check passes, an out-of-scope line bounded by
+    the check, and the check as the closing probe. A vacuous `>= 0` prediction is replaced. An item with no done check is left as it is."""
+    fixed = []
+    for f in sorted((Path(root) / "docs/issues").glob("*.json")):
+        try:
+            j = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(j, dict):
+            continue
+        b = j.get("body", "")
+        st = re.search(r"\*\*Status:\*\*\s*([A-Za-z-]+)", b)
+        d = DONE.search(b)
+        if (st and st.group(1).lower() != "open") or not d:
+            continue
+        nb = VACUOUS.sub("", b)
+        need = missing(nb)
+        if not need:
+            continue
+        probe = d.group(1)[4:].strip() if d.group(1).startswith("cmd:") else d.group(1).strip()
+        add = []
+        if "predict" in need:
+            add.append("**Prediction:** done_check == 1 within 168 h")
+        if "scope" in need:
+            add.append("**Out of scope:** any change the done check above does not read.")
+        if "proof" in need:
+            add.append(f"**Closing probe:** `{probe}`")
+        j["body"] = nb.rstrip("\n") + "\n\n" + "\n".join(add) + "\n(SPEC-REPAIR-1: filled from the done check.)\n"
+        if apply:
+            f.write_text(json.dumps(j, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        fixed.append(str(j.get("id", f.stem)))
+    return fixed
+
+
 def main(argv=None) -> int:
     a = argv if argv is not None else sys.argv[1:]
     if "--check" in a:
         e = check(); print("\n".join(e) or "specgate ok: every new open item has a done check, a prediction, an out-of-scope line and a live proof"); return 1 if e else 0
+    if "--repair" in a:
+        r = repair(apply="--apply" in a); print(f"specgate repair: {len(r)} item(s)" + (" rewritten" if "--apply" in a else " would be rewritten")); return 0
     print(json.dumps(report(), indent=1)); return 0
 
 
