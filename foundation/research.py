@@ -315,8 +315,12 @@ def validate(root=REPO) -> list[str]:
             bad.append(f"{name}: prediction must read '<metric> <op> <number> within <N> h' on its own metric")
     if not bad:  # WHITEPAPER-1: every paper passes the white-paper gate before it is published
         ms = measures(root, pol)
-        for st in studies(root, pol):
-            bad += gate(paper(root, st, ms, {}), st)
+        ps = [paper(root, st, ms, {}) for st in studies(root, pol)]
+        for st, pp in zip(studies(root, pol), ps):
+            bad += gate(pp, st)
+            if not st.get("essay"):
+                bad.append(f"{st['id']}: the study has no authored essay (RESEARCH-VOICE-1); a paper is written, not filled into a template")
+        bad += alike(ps)
     page = root / pol.get("page_module", "")
     if page.is_file():
         got = re.findall(r'"study_id": "([^"]+)"', page.read_text(encoding="utf-8"))
@@ -490,13 +494,14 @@ def sourced_numbers(p, study=None) -> set:
             add(f.get(k))
     add(p.get("derived")); add(p.get("window")); add(p.get("study")); add(p.get("references")); add(p.get("title")); add(p.get("met")); add(p.get("total"))
     if study:
-        add(study)
+        add({k: v for k, v in study.items() if k != "essay"})  # RESEARCH-VOICE-1: authored prose is checked against the data, never added to it
     return ok
 
 
 def unsourced(p, study=None) -> list[str]:
     ok = sourced_numbers(p, study)
     text = " ".join(" ".join(v) for v in (p.get("sections") or {}).values()) + " " + p.get("abstract", "")
+    text += " " + _essay_text(p) + " " + " ".join(p.get("dek", "").split()) + " " + " ".join(" ".join(v) for v in (p.get("posts") or {}).values())
     text = re.sub(r"\[\d+\]", "", text)  # citation markers are not claims
     text = re.sub(r"https?://\S+|`[^`]*`|[A-Z][A-Z0-9-]*-\d+", "", text)  # links, code paths and rule ids are not claims
     out = []
@@ -513,6 +518,8 @@ def unsourced(p, study=None) -> list[str]:
 def gate(p, study=None) -> list[str]:
     """What a white paper lacks before it may be published (WHITEPAPER-2): a clear problem, a concrete approach, an actionable path, and no number
     that does not trace to a measurement or a cited source (NO-MADE-UP-NUMBERS-1)."""
+    if p.get("essay"):
+        return essay_gate(p, study)
     sec = p.get("sections") or {}
     bad = [f"{p['slug']}: missing section {k}" for k in SECTIONS if not sec.get(k) and not sec.get(k + "_list")]
     if not sec.get("problem_list"):
@@ -523,6 +530,94 @@ def gate(p, study=None) -> list[str]:
         bad.append(f"{p['slug']}: call to action has no link")
     if not p.get("references") or not re.search(r"\[\d+\]", " ".join(sec.get("problem", []) + sec.get("approach", []))):
         bad.append(f"{p['slug']}: problem or approach cites nothing")
+    if len(p.get("abstract", "")) < 200:
+        bad.append(f"{p['slug']}: summary too short")
+    nums = unsourced(p, study)
+    if nums:
+        bad.append(f"{p['slug']}: numbers with no source: {', '.join(nums)}")
+    return bad
+
+
+# RESEARCH-VOICE-1 (Rowan, 2026-12-01): "the research itself is formulaic and everything sounds the same ... like AI slop." Every paper had been
+# poured into one six-section skeleton with the same sentences. A study now carries its own essay (headings, argument, voice) and the generator adds only
+# what is measured: the records section, the limits and the links. `sameness` refuses a set of papers that read alike.
+VOICE_BANNED = ("this paper argues otherwise", "many people believe that", "one step per problem", "put in place:", "check it with one number", "is the limit we use",
+                "it names", "concrete problems", "the mechanism that answers", "an ultrastable white paper", "in plain terms", "this matters now because")
+SHARED_HEADINGS = {"references", "links"}
+
+
+def essay_blocks(study, fs, lim, action) -> list[dict]:
+    e = study["essay"]
+    blocks = [{k: sec[k] for k in ("h", "p", "list") if sec.get(k)} for sec in e["sections"]]
+    rec = []
+    for f in fs:
+        lab = f["metric_label"][0].upper() + f["metric_label"][1:]
+        val = "not measured" if f["measured"] is None else f["measured"]
+        rec.append(f"{lab}: {val} (limit {f['target']['op']} {f['target']['value']}, n = {f['n']}). " + ("Holds." if f["status"] == "met" else f"Not yet; open item {f['item']}."))
+    blocks.append({"h": e["records_h"], "p": [e["records_intro"]], "list": rec})
+    blocks.append({"h": e["limits_h"], "p": [], "list": lim})
+    blocks.append({"h": "Links", "p": [], "list": action})
+    return blocks
+
+
+def _grams(text, n=7):
+    w = re.findall(r"[a-z0-9']+", text.lower())
+    return {" ".join(w[i:i + n]) for i in range(max(0, len(w) - n + 1))}
+
+
+def _essay_text(p) -> str:
+    return " ".join(" ".join(b.get("p", []) + b.get("list", [])) for b in p.get("essay", [])[:-3])  # the authored part only
+
+
+def alike(papers) -> list[str]:
+    """RESEARCH-VOICE-1 (beside VOICE-1's sameness(), which measures phrasing shared with most other papers): papers that share headings, boilerplate or wording read as one template. Empty means they are distinct."""
+    bad, seen, grams = [], {}, {}
+    for p in papers:
+        for b in p.get("essay", []):
+            h = b["h"].strip().lower()
+            if h in SHARED_HEADINGS:
+                continue
+            if h in seen and seen[h] != p["slug"]:
+                bad.append(f"{p['slug']}: heading {b['h']!r} is also in {seen[h]}")
+            seen.setdefault(h, p["slug"])
+        grams[p["slug"]] = _grams(_essay_text(p))
+    slugs = sorted(grams)
+    for i, a in enumerate(slugs):
+        for b in slugs[i + 1:]:
+            small = min(len(grams[a]), len(grams[b])) or 1
+            share = len(grams[a] & grams[b]) / small
+            if share > 0.03:
+                bad.append(f"{a} and {b}: {round(100 * share)}% of their wording is shared (limit 3%)")
+    dek_first = {}
+    for p in papers:
+        w = (p.get("dek") or "").split()[:2]
+        key = " ".join(w).lower()
+        if key and key in dek_first and dek_first[key] != p["slug"]:
+            bad.append(f"{p['slug']}: its one-line summary opens like {dek_first[key]}'s ({key!r})")
+        dek_first.setdefault(key, p["slug"])
+    return bad
+
+
+def essay_gate(p, study=None) -> list[str]:
+    bad, e = [], p.get("essay") or []
+    authored = e[:-3]
+    if len(authored) < 3:
+        bad.append(f"{p['slug']}: the essay needs at least three authored sections")
+    text = _essay_text(p)
+    for b in authored:
+        if not b.get("p") or sum(len(x.split()) for x in b["p"] + b.get("list", [])) < 40:
+            bad.append(f"{p['slug']}: section {b.get('h')!r} has under 40 words of argument")
+    low = (text + " " + p.get("abstract", "") + " " + p.get("dek", "")).lower()
+    for ph in VOICE_BANNED:
+        if ph in low:
+            bad.append(f"{p['slug']}: template phrase {ph!r}")
+    if not re.search(r"\[\d+\]", text):
+        bad.append(f"{p['slug']}: the essay cites nothing")
+    if not any("https://" in a for b in e[-1:] for a in b.get("list", [])):
+        bad.append(f"{p['slug']}: no link to the code")
+    dek = p.get("dek", "")
+    if not 40 <= len(dek) <= 220 or re.match(r"\d", dek) or "findings met" in dek.lower():
+        bad.append(f"{p['slug']}: the one-line summary must be 40 to 220 characters, written, with no score")
     if len(p.get("abstract", "")) < 200:
         bad.append(f"{p['slug']}: summary too short")
     nums = unsourced(p, study)
@@ -547,8 +642,15 @@ def paper(root, study, ms, lds) -> dict:
     method = ("Metrics come from the system's own files: ops/research/prs.json (closed pull requests read from GitHub), ops/deploys.jsonl, ops/criticality.jsonl, ops/ultrastability.jsonl, doctrine/ultrastability.json, the loop registry and git history. "
               "Reproduce with `python3 -m foundation research --report`; every finding not met has a Q-RES item whose closing probe is `python3 -m foundation research --probe STUDY:F`.")
     refs = references(study)
-    return {"study_id": study["id"], "slug": study["id"], "order": study.get("order", 9), "title": study.get("paper_title") or f"What {study['title']} means for an autonomous system",
-            "sections": sections(study, fs, met, lim, method, refs), "references": refs,
+    out_extra = {}
+    secs = sections(study, fs, met, lim, method, refs)
+    if study.get("essay"):
+        e = study["essay"]
+        out_extra = {"essay": essay_blocks(study, fs, lim, secs["action"]), "dek": e["dek"], "posts": e.get("posts", {})}
+        abstract = e["abstract"]
+        secs = {"summary": [abstract]}  # the limits and links are in the essay blocks; repeating them here only grew the page module
+    return {**out_extra, "study_id": study["id"], "slug": study["id"], "order": study.get("order", 9), "title": study.get("paper_title") or f"What {study['title']} means for an autonomous system",
+            "sections": secs, "references": refs,
             "derived": ([round(100 * (1 - ms["system_authored_share"]["value"]))] if ms["system_authored_share"]["value"] is not None else []) + [ms["self_deploys"]["value"]],
             "study": {k: study[k] for k in ("title", "authors", "institution", "kind", "version", "data", "summary")},
             "abstract": abstract, "window": w, "findings": fs, "met": met, "total": len(fs), "limits": lim,
@@ -557,6 +659,13 @@ def paper(root, study, ms, lds) -> dict:
 
 
 def markdown(p) -> str:
+    if p.get("essay"):
+        L = ["<!-- GENERATED by foundation/research.py (RESEARCH-1, RESEARCH-VOICE-1). Do not edit; the essay is the study's own text and regenerates after every merge. -->", f"# {p['title']}", "", f"*{p['dek']}*", ""]
+        for b in p["essay"]:
+            L += [f"## {b['h']}", ""] + [x + "\n" for x in b.get("p", [])]
+            L += [(f"{n}. {x}" if len(b["list"]) > 1 and b["h"] == p["essay"][-3]["h"] else f"- {x}") for n, x in enumerate(b.get("list", []), 1)] + ([""] if b.get("list") else [])
+        L += ["## References", ""] + [f"{n}. {r['text']}" + (f" {r['url']}" if r.get("url") else "") for n, r in enumerate(p["references"], 1)] + [""]
+        return "\n".join(L)
     sec = p["sections"]
     names = {"summary": "Summary", "problem": (f"Why “{sec['heading_problem']}” does not hold" if sec.get("heading_problem") else "The problem"),
              "approach": "Where the answers live", "practice": "What to run", "tradeoffs": "What this does not show", "action": "Go further"}
@@ -587,6 +696,8 @@ def write_page(root, pol, papers, ms, intake_state) -> None:
     papers = [p for p in papers if not gate(p, by.get(p["study_id"]))]
     for msg in sameness(papers):
         print("research: VOICE-1 " + msg, file=sys.stderr)
+    for why in alike(papers):
+        print("research: papers read alike (RESEARCH-VOICE-1): " + why, file=sys.stderr)
     for p in papers:
         (root / pol["papers_dir"] / f"{p['slug']}.md").write_text(markdown(p), encoding="utf-8")
     for old in sorted((root / pol["papers_dir"]).glob("*.md")):  # a paper whose study was renamed or dropped does not linger as an orphan
@@ -738,8 +849,8 @@ def canon(root=REPO, apply=False) -> dict:
                 f"**Done check:** cmd:python3 -m foundation research --probe intake:canon:{c['id']}\n"
                 f"**Prediction:** research_findings_met_share >= 0 within 336 h\n**Out of scope:** paraphrase from secondary sources; numbers not in the original\n**Status:** open\n\n"
                 f"Read {c['title']} by {c['authors']} ({c['year']}) from {where}. Add research/studies/{c['id']}.json with \"source_id\": \"canon:{c['id']}\", "
-                f"a misperception it answers for AI systems, and findings bound to metrics in foundation/research.py METRICS, each with a mechanism path in this repository. "
-                f"State the ideas in our own words with page or chapter. Then run research --run --apply; the thought loop posts it.")
+                f"a misperception it answers for AI systems, an `essay` (a title of its own, a one-line `dek`, sections whose headings no other paper uses, written in a voice that fits this source, never the shape of an earlier paper) and findings bound to metrics in foundation/research.py METRICS, each with a mechanism path in this repository. "
+                f"State the ideas in our own words with page or chapter; `research --check` refuses an essay that reuses another paper's headings or wording. Then run research --run --apply; the thought loop posts it.")
         if apply and _issue(root, iid, f"research canon: {c['title'][:80]} ({c['authors']}, {c['year']})", body, ["role:product-manager", "research"]):
             filed.append(iid)
     return {"remaining": len(todo), "filed": filed}

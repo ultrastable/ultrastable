@@ -2,7 +2,7 @@
   "schema": "research-study/1",
   "id": "chen-stratton-2026",
   "order": 2,
-  "paper_title": "Review without a queue: what Chen and Stratton (2026) mean for an autonomous system",
+  "paper_title": "The review queue is a choice",
   "paper_frame": "We map each of their findings to the mechanisms Ultrastable uses instead of a human review queue, and test each mapping against this system's own records.",
   "title": "Artificial Intelligence in the Firm: Bottlenecks in Software Production",
   "authors": [
@@ -212,5 +212,45 @@
     "short": "More AI code means a bigger human review queue.",
     "counter": "Review is a bottleneck only when a person is the gate. Replace the queue with checks that can fail, live verification and automatic revert, and measure quality instead of waiting."
   },
-  "scale_compare": "a study of 655 firms over more than five years"
+  "scale_compare": "a study of 655 firms over more than five years",
+  "essay": {
+    "dek": "Chen and Stratton found that AI coding tools move the bottleneck to code review. Whether review has to be a person's queue is a design question.",
+    "abstract": "Chen and Stratton studied firms adopting AI coding tools and found that code output rises far more than finished software, with code review absorbing the difference. We take their findings one at a time and ask what a system would need if a person were not the gate. Each answer is checked against this system's own pull requests and deploys, and the checks that fail are listed.",
+    "sections": [
+      {
+        "h": "What did they find?",
+        "p": [
+          "After firms adopted AI agents, pull requests opened rose steeply while work resolved and deployed to production rose by much less. The wait for a reviewer got longer, active review took longer, and reviewers left more comments on each change. Interviewees also described outages traced to AI-written commits. [1]",
+          "The mechanism is easy to follow. If review capacity is fixed and volume grows, the queue grows."
+        ]
+      },
+      {
+        "h": "Does that make review the problem?",
+        "p": [
+          "It makes a person-shaped review the problem. The study treats review as the quality gate, and a gate that only humans can operate gets slower as input rises. A different gate would be one that can fail on its own: tests, a live read-back after every deploy, and an automatic revert when the read-back disagrees.",
+          "We are not claiming that removes the need for judgment. We are claiming the queue is a property of the design, and designs change."
+        ]
+      },
+      {
+        "h": "What gets given up?",
+        "p": [
+          "Several things the study's firms still rely on. A person who knows the code well enough to spot trouble by sight. A single senior approver, which the interviews show can be a single point of failure. Comfort that somebody read the diff. In their place the system keeps checks that run every time and a registry of every place one person could hold things up."
+        ]
+      },
+      {
+        "h": "Where do we stand on it?",
+        "p": [
+          "Ahead on some points and behind on others, and the records below separate them. The honest weak spot is authorship: most changes measured here were still started by code-agent sessions under the owner's account, not by the system's own loops, so our review numbers describe a process that was shaped from outside."
+        ]
+      }
+    ],
+    "records_h": "Each finding against our own pull requests and deploys",
+    "records_intro": "Their findings are about firms. Ours are about one system, so the comparison is of direction, not of size.",
+    "limits_h": "Why these numbers prove less than they seem to",
+    "posts": {
+      "short": "AI coding tools shift the bottleneck to review. Whether review has to be a person's queue is a design choice.",
+      "medium": "Chen and Stratton found that more AI-written code means longer waits for review. We went through their findings one by one and checked what a system with no approval queue does about each, using our own deploys and pull requests.",
+      "long": "A 2026 study of firms using AI coding agents found code output rising much faster than finished software, with review as the bottleneck.\n\nWe asked a narrower question: what if the gate were a check that can fail, a live read-back after deploy and an automatic revert, instead of a person? The paper goes through each of their findings and says where our own records agree and where they do not."
+    }
+  }
 }
