@@ -1,27 +1,18 @@
-const fs = require('fs');
-const path = require('path');
-const assert = require('assert');
+// SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
+// Copyright (c) Ultrastable
+// STD-REGISTER-READ-1: the register is read, never rewritten. The earlier file here used require() in an ES module (red on main for every pull request)
+// and wrote seed/standards/standards.json from inside a test, looking for an STD-14 entry the register does not hold.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
-// Path to the standards.json file relative to this test file
-const standardsPath = path.join(__dirname, '..', '..', 'standards', 'standards.json');
+const reg = JSON.parse(readFileSync(new URL('../../standards/standards.json', import.meta.url), 'utf8'));
 
-// Load the existing standards.json
-let data = JSON.parse(fs.readFileSync(standardsPath, 'utf8'));
-
-// Find the STD-14 entry
-const std14 = data.entries.find(e => e.id === 'STD-14');
-assert(std14, 'STD-14 entry not found in standards.json');
-
-// Update its support status to "supported"
-std14.support = 'supported';
-
-// Write the updated JSON back to file
-fs.writeFileSync(standardsPath, JSON.stringify(data, null, 2) + '\n', 'utf8');
-
-// Verify the change by reloading the file
-data = JSON.parse(fs.readFileSync(standardsPath, 'utf8'));
-const updatedStd14 = data.entries.find(e => e.id === 'STD-14');
-assert.strictEqual(updatedStd14.support, 'supported', 'STD-14 support status should be "supported"');
-
-// Export nothing – the test is executed by node:test
-module.exports = {};
+test('the standards register has unique ids, each with a status and a support value', () => {
+  const ids = reg.entries.map(e => e.id);
+  assert.equal(new Set(ids).size, ids.length, 'duplicate standard id');
+  for (const e of reg.entries) {
+    assert.ok(e.id && typeof e.status === 'string' && e.status, `${e.id}: no status`);
+    assert.ok('support' in e, `${e.id}: no support field`);
+  }
+});
