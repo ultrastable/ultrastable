@@ -7575,6 +7575,14 @@
    "body": "Measured 2026-11-30 on #2961: the lane marked the draft ready at 07:09 with the built-in token, which starts no workflow. The head then carried only the draft run, every job skipped and its gate read as pending (STALE-GATE-1), so the count of failed checks was 0 and the one branch of scripts/lane.sh that dispatches checks for such a head was never reached. The pull request waited 90 minutes with nothing running until a checks run was dispatched for it. scripts/lane.sh now starts checks whenever no job has run and none is running on a head, and leaves a draft marked ready on the same pass to its ready event only when LANE_PAT made that event.",
    "probe": "grep:scripts/lane.sh::READY-NO-RUN-1",
    "session": "session_0156nqDufSAJUwj89zUfvMv7"
+  },
+  {
+   "id": "lesson-2026-12-01-managers-cover-every-component-with-a-live-probe-coverage-1",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Managers cover every component with a live probe (COVERAGE-1)",
+   "body": "Rowan 2026-12-01: every app and component needs managers that monitor and improve it. coverage derives the inventory from the fleet map, GitHub, loop registry and manager roles (so new apps and workflows are enrolled automatically), reads one live probe per kind, treats a component with no probe as a failure item, and records monitored/total. outcomewatch now enrolls every live tenant of the fleet map; a tenant with no /api/outcomes feed reads as unreadable. (Session: session_0156nqDsTrqUFi8d8y5esJVb)",
+   "probe": "grep:foundation/coverage.py::COVERAGE-1"
   }
  ]
 }
