@@ -35,3 +35,21 @@ test('classifyPending marks a trivial merge trivial and a logic change substanti
   assert.deepEqual(seen, { 1: 'trivial', 2: 'substantive' });
   assert.deepEqual((await classifyPending({ db, token: 't', fetch: f })).classified, {}, 'nothing left to classify');
 });
+
+test('LIVE-STAMP-REPO-1: a pending change in another repository does not invalidate this one\'s kept answer', async () => {
+  const db = makeDb();
+  for (const s of readFileSync(new URL('../migrations/0022_live_changes.sql', import.meta.url), 'utf8').split(';').map(x => x.trim()).filter(Boolean)) await db.prepare(s).run();
+  const ins = (repo, n) => db.prepare('INSERT INTO live_changes (n, repo, title, by_origin, merged_at, url) VALUES (?,?,?,?,?,?)').bind(n, repo, 't' + n, 'bot', `2026-12-01T0${n}:00:00Z`, 'u').run();
+  await ins('o/a', 1); await ins('o/b', 2);
+  await db.prepare('INSERT INTO live_changes_meta (repo, refreshed_at) VALUES (?,?)').bind('o/a', '2026-12-01T10:00:00Z').run();
+  let walks = 0; const prep = db.prepare.bind(db);
+  db.prepare = sql => { if (/SELECT n, title, by_origin/.test(sql)) walks++; return prep(sql); };
+  await readLiveChanges(db, 'o/a');
+  assert.equal(walks, 1);
+  await ins('o/b', 3);                                     // another repository gets a merge that is not yet classified
+  await readLiveChanges(db, 'o/a');
+  assert.equal(walks, 1, 'o/a is answered from its kept reading');
+  await ins('o/a', 4);                                     // its own new row still refreshes it
+  await readLiveChanges(db, 'o/a');
+  assert.equal(walks, 2);
+});
