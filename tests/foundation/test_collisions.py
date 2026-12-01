@@ -60,3 +60,31 @@ class Collisions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Retry(unittest.TestCase):
+    """COLLISIONS-RETRY-1: a refused read is retried; one that stays refused is named, never a traceback and never a pass."""
+    def opener(self, codes):
+        import io, urllib.error
+        seq = iter(codes)
+        class R:
+            def __enter__(s): return s
+            def __exit__(s, *a): return False
+            def read(s): return b'{"ok": true}'
+        def op(req, timeout=0):
+            code = next(seq)
+            if code == 200: return R()
+            raise urllib.error.HTTPError(req.full_url, code, "x", {"retry-after": "1"}, io.BytesIO(b""))
+        return op
+    def test_a_403_then_a_200_is_read(self):
+        waits = []
+        self.assertEqual(c._api("/x", "", sleep=waits.append, opener=self.opener([403, 200])), {"ok": True})
+        self.assertEqual(waits, [1])
+    def test_three_refusals_raise_unreadable(self):
+        with self.assertRaises(c.Unreadable):
+            c._api("/x", "", sleep=lambda s: None, opener=self.opener([403, 403, 403]))
+    def test_a_404_is_not_retried(self):
+        waits = []
+        with self.assertRaises(c.Unreadable):
+            c._api("/x", "", sleep=waits.append, opener=self.opener([404]))
+        self.assertEqual(waits, [])

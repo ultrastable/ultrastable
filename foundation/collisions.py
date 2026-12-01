@@ -18,7 +18,7 @@ Consumers: .github/workflows/checks.yml (--check and --prs on every PR), site/so
 agents/AGENTS.md. Tests: tests/foundation/test_collisions.py.
 """
 from __future__ import annotations
-import json, os, re, sys, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -91,11 +91,24 @@ def clashes(mine: dict, theirs: dict) -> list[str]:
     return msgs
 
 
-def _api(path: str, token: str):
+def _api(path: str, token: str, tries: int = 3, sleep=time.sleep, opener=urllib.request.urlopen):
+    """COLLISIONS-RETRY-1 (2026-12-01): GitHub answered one files read with 403 while about 25 pull requests ran checks at once, and the traceback
+    failed `fast` on #3109. A 403, 429 or 5xx is retried after the wait GitHub names (capped at 60 s); a read that still fails raises Unreadable."""
     req = urllib.request.Request("https://api.github.com" + path, headers={"accept": "application/vnd.github+json", "user-agent": "ultrastable-collisions",
                                                                           **({"authorization": "Bearer " + token} if token else {})})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+    for i in range(tries):
+        try:
+            with opener(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 429) and e.code < 500 or i == tries - 1:
+                raise Unreadable(f"GitHub answered HTTP {e.code} for {path}") from e
+            wait = (e.headers or {}).get("retry-after") or ""
+            sleep(min(60, int(wait)) if wait.isdigit() else 5 * (i + 1))
+
+
+class Unreadable(Exception):
+    pass
 
 
 def _files(repo, n, token):
@@ -144,7 +157,11 @@ def main(argv=None) -> int:
         if not n:
             print("collisions: no PR number (pass --pr N or PR_NUMBER); nothing to compare")
             return 0
-        bad = prs(repo, int(n), token)
+        try:
+            bad = prs(repo, int(n), token)
+        except Unreadable as e:
+            print(f"collisions: unmeasured, not passed: {e} after retries; re-run this job")
+            return 1
         for b in bad:
             print(f"collisions: PR #{n} clashes with older open PR {b}")
         if not bad:
