@@ -3730,7 +3730,7 @@ export default {
    "surface": "README.md"
   },
   {
-   "claim": "live-deploys: 1883",
+   "claim": "live-deploys: 1895",
    "detail": "",
    "how": "generated from code: {\"n\": {\"jsonl_count\": {\"file\": \"ops/deploys.jsonl\", \"where\": {\"live_matches_commit\": true, \"uploaded\": true}}}}",
    "id": "live-deploys",
@@ -3954,8 +3954,6 @@ export default {
  "summary": {
   "drift": 0,
   "pass": 436,
-  "sentences": 409,
-  "text_only": 402,
   "total": 436
  }
 };
