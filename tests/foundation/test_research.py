@@ -20,6 +20,12 @@ STUDY = {"schema": "research-study/1", "id": "s1", "title": "T", "authors": ["A 
              "metric": "system_authored_share", "target": {"op": ">=", "value": 0.5}, "prediction": "system_authored_share >= 0.5 within 24 h"},
              {"id": "F3", "concern": "self deploys", "claim": "c", "where": "w", "perspective": "oversight", "mechanisms": [{"rule": "X-3", "path": "doctrine/research.json", "how": "h"}],
              "metric": "self_deploys", "target": {"op": ">=", "value": 1}, "prediction": "self_deploys >= 1 within 24 h"}]}
+_W = "Queues grow when capacity is fixed and volume rises, so the wait belongs to the design and a different gate would behave differently under the same load, which is the whole point of asking the question at all here."
+ESSAY = {"dek": "Why a queue is a property of the design and what replaces it.", "abstract": _W + " " + _W,
+         "sections": [{"h": "Queues", "p": [_W + " [1]"]}, {"h": "Gates", "p": ["A gate that can fail by itself needs no reader. " + _W.replace("Queues", "Lines")[:150] + " and that changes who waits for whom in practice every single day of the week."]},
+                      {"h": "Costs", "p": ["Something is given up when the reader goes: sight of the diff, a familiar approver, comfort. In return the checks run every time, and every place one person could hold things up is written down and tested on a schedule by the system."]}],
+         "records_h": "Counts", "records_intro": "Read from the ledgers.", "limits_h": "Caveats"}
+STUDY["essay"] = ESSAY
 
 
 def repo(prs, criticality=None):
@@ -128,6 +134,24 @@ class Research(unittest.TestCase):
         errs = "\n".join(R.validate(self.d))
         self.assertIn("unknown metric", errs)
         self.assertIn("nope.py does not exist", errs)
+
+    def test_a_study_without_an_essay_is_refused(self):
+        (self.d / "research/studies/s1.json").write_text(json.dumps({k: v for k, v in STUDY.items() if k != "essay"}))
+        self.assertIn("no authored essay", "\n".join(R.validate(self.d)))
+
+    def test_template_phrases_and_scores_in_the_summary_line_are_refused(self):
+        e = dict(ESSAY, dek="3 of 5 findings met today, seeded by a study of queues and gates.")
+        e["sections"] = [dict(ESSAY["sections"][0], p=["Many people believe that queues are natural. This paper argues otherwise: " + _W + " [1]"])] + ESSAY["sections"][1:]
+        (self.d / "research/studies/s1.json").write_text(json.dumps(dict(STUDY, essay=e)))
+        errs = "\n".join(R.validate(self.d))
+        self.assertIn("template phrase", errs)
+        self.assertIn("one-line summary", errs)
+
+    def test_two_papers_that_read_alike_are_refused(self):
+        (self.d / "research/studies/s2.json").write_text(json.dumps(dict(STUDY, id="s2")))
+        errs = "\n".join(R.validate(self.d))
+        self.assertIn("is also in", errs)
+        self.assertIn("wording is shared", errs)
 
     def test_intake_files_uncovered_perspective_first(self):
         feed = ('<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/2611.00001v1</id><title>Prompt injection in coding agents</title>'
