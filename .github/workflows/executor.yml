@@ -28,7 +28,9 @@ permissions:
 jobs:
   # SPARK-QUEUE-1: the chain cap is decided outside the executor's concurrency group, so a capped spark never displaces a queued dispatch (measured 2026-11-17: capped workflow_run sparks cancelled manual and Worker dispatches)
   spark:
-    if: ${{ vars.HALT != '1' }}  # HALT-1
+    # SPARK-REAL-RUN-1, measured 2026-12-01 20:45 to 22:15 UTC: 83 sparks ran, each 21 s on a runner, and every one decided not to go. They follow
+    # every finished lane run, and 66 of 84 lane runs in that window were skipped or cancelled and had done nothing. A spark now follows only a run that succeeded.
+    if: ${{ vars.HALT != '1' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}  # HALT-1
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     outputs:

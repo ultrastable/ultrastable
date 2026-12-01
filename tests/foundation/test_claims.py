@@ -197,6 +197,10 @@ class Curated(unittest.TestCase):
                     "<p>Your data is never shared with anyone at all, ever.</p>")                       # nothing binds this one
             c = claims.coverage(d, fetch=lambda u: page)
             self.assertEqual(c["live_unbound"], {"u": ["Your data is never shared with anyone at all, ever."]})
+            def gone(u): raise OSError("HTTP Error 410: Gone")
+            def down(u): raise OSError("HTTP Error 503: Service Unavailable")
+            self.assertEqual(claims.coverage(d, fetch=gone)["pages"], [{"url": "u", "ok": True, "detail": "retired (410 Gone)"}])  # CLAIMS-RETIRED-1
+            self.assertFalse(claims.coverage(d, fetch=down)["pages"][0]["ok"], "a 503 stays unmeasured")
             (d / "gen.py").unlink()   # the module loses its generator: its strings stop binding anything
             self.assertEqual(len(claims.coverage(d, fetch=lambda u: page)["live_unbound"]["u"]), 2)
 

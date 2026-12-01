@@ -60,10 +60,24 @@ def merged_text(branch_text: str, local_text: str, rel: str) -> str:
         return local_text
     have = set(branch_text.splitlines())
     new = [l for l in local_text.splitlines() if l.strip() and l not in have]
-    if not new:
+    if not new and len(branch_text) <= MAX_LEDGER_BYTES:
         return branch_text
     base = branch_text if not branch_text or branch_text.endswith("\n") else branch_text + "\n"
-    return base + "\n".join(new) + "\n"
+    return bound(base + ("\n".join(new) + "\n" if new else ""))
+
+
+MAX_LEDGER_BYTES = 30_000_000  # LEDGER-BOUND-1
+
+
+def bound(text: str, limit: int | None = None) -> str:
+    """LEDGER-BOUND-1 (2026-12-01): a ledger on the evidence branch keeps its newest rows inside `limit` bytes, whole lines only. ops/contracts.jsonl grew to
+    104.8 MB there (354,476 rows) because every pass kept every row; GitHub declines a push of a blob over 100 MB ("pre-receive hook declined"), so the fleet's
+    verdict publish failed from 2026-11-27 and, with it, every later fleet step. A ledger bounded here can always be pushed; the older rows stay in git history."""
+    limit = MAX_LEDGER_BYTES if limit is None else limit
+    if len(text) <= limit:
+        return text
+    cut = text.find("\n", len(text) - limit)
+    return text[cut + 1:] if cut >= 0 else ""
 
 
 SEGMENT_LIMIT = 40 * 1024 * 1024  # LEDGER-SEGMENT-1: GitHub refuses any blob over 100 MB
@@ -144,7 +158,7 @@ def publish(root, paths: list[str], message: str, branch: str = "loop-evidence",
         r = _git(root, "push", "-q", remote, f"{sha}:refs/heads/{branch}")
         if r.returncode == 0:
             return {"ok": True, "step": "push", "detail": f"{changed} file(s) on {branch} at {sha[:12]}", "sha": sha}
-        last = r.stderr.decode()[-300:]
+        last = r.stderr.decode()[-1500:]  # FLEET-COMPLETES-1: 300 characters cut off the reason a push was declined
         time.sleep(attempt * 2)
     return {"ok": False, "step": "push", "detail": last}
 

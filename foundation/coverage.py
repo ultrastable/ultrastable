@@ -74,10 +74,10 @@ def _iso(d: datetime) -> str:
 
 
 def _ts(s: str) -> datetime:
-    """D1 writes "YYYY-MM-DD HH:MM:SS" with no zone, and it is UTC. A naive value read as naive made every tick-run loop, and so every
-    manager, "failing" on a TypeError in the first live reading (0 of 18 managers healthy, 2026-12-01)."""
-    d = datetime.fromisoformat(str(s).strip().replace(" ", "T", 1).replace("Z", "+00:00"))
-    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    """A timestamp read as UTC. COVERAGE-TZ-1: the tick's /health gives `2026-12-01 20:50:00` with no zone; subtracting it from an aware `now` raised TypeError,
+    which was reported as a failing loop for all 59 tick-run loops and the managers that own them."""
+    t = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
 # I/O, injectable so tests never touch the network.
@@ -289,20 +289,9 @@ def _item(r: dict) -> dict:
             "labels": ["role:operations", "agent-ready", "coverage", "ignition"], "milestone": "Now", "workstream": "Coverage"}
 
 
-def live_workflows(repo: str, ghf=gh) -> list[str]:
-    """Active workflows whose file is still on the default branch. GitHub keeps a deleted workflow 'active' with its old runs, so the
-    first reading counted smoke-explore.yml and smoke-run-once.yml, deleted weeks ago, as failing."""
-    try:
-        files = {f["name"] for f in ghf(f"repos/{repo}/contents/.github/workflows")}
-    except (OSError, KeyError, TypeError, ValueError):
-        files = None
-    names = sorted(w["path"].rsplit("/", 1)[-1] for w in ghf(f"repos/{repo}/actions/workflows?per_page=100")["workflows"] if w.get("state") == "active")
-    return [n for n in names if files is None or n in files]
-
-
 def run(root=REPO, apply=False, now=None, ghf=gh, httpf=http, wf_lister=None) -> dict:
     root, now = Path(root), now or datetime.now(timezone.utc)
-    lister = wf_lister or (lambda repo: live_workflows(repo, ghf))
+    lister = wf_lister or (lambda repo: sorted(w["path"].rsplit("/", 1)[-1] for w in ghf(f"repos/{repo}/actions/workflows?per_page=100")["workflows"] if w.get("state") == "active"))
 
     def safe_lister(repo):
         try:

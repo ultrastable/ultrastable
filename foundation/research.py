@@ -544,7 +544,7 @@ def gate(p, study=None) -> list[str]:
 VOICE_BANNED = ("this paper argues otherwise", "many people believe that", "one step per problem", "put in place:", "check it with one number", "is the limit we use",
                 "it names", "concrete problems", "the mechanism that answers", "an ultrastable white paper", "in plain terms", "this matters now because")
 SHARED_HEADINGS = {"references", "links"}
-ESSAY_PENDING = {"perez-lopez-1974", "ashby-1956", "ashby-journal", "conant-ashby-1970", "beer-vsm-1972", "powers-1973", "foerster-1974"}  # shrink-only; emptied by the change that carries their essays
+ESSAY_PENDING = set()  # shrink-only and now empty: every study carries its essay, so a new one without it fails the check
 
 
 def essay_blocks(study, fs, lim, action) -> list[dict]:

@@ -67,6 +67,13 @@ export async function realRed(f, token, repo, sha, budget = null) {
   const now = Date.now();
   const live = (runs.json.workflow_runs || []).find(r => r.status !== 'completed' && r.name !== 'lane' && now - Date.parse(r.run_started_at || r.created_at || 0) < 3600e3);
   if (live) return `${live.name || 'run'} still running`;
+  // CANCELLED-NOT-GREEN-1 (2026-12-01, #3144): its `checks` run ended `cancelled` (one job was cancelled) with the foundation job and the gate failed.
+  // Only runs that ended `failure` were read, so the pull request merged on the worker gate and main went red for every open pull request.
+  // The newest run of each workflow decides: one that was cancelled or timed out gave no verdict, and no verdict holds.
+  const newest = new Map();
+  for (const r of [...(runs.json.workflow_runs || [])].sort((x, y) => String(x.created_at || '').localeCompare(String(y.created_at || '')) || (x.id || 0) - (y.id || 0))) if (r.name !== 'lane') newest.set(r.name, r);
+  const none = [...newest.values()].find(r => r.status === 'completed' && ['cancelled', 'timed_out'].includes(r.conclusion));
+  if (none) return `${none.name || 'run'} ${none.conclusion}: no verdict`;
   for (const run of (runs.json.workflow_runs || []).filter(r => r.conclusion === 'failure')) {
     const jobs = await gh(f, token, 'GET', `/repos/${repo}/actions/runs/${run.id}/jobs?per_page=30`, undefined, budget);
     if (!jobs.ok) return `jobs ${jobs.status}`;

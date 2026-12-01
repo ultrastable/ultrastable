@@ -38,6 +38,10 @@ def lister(repo):
 
 
 class T(unittest.TestCase):
+    def test_a_zoneless_timestamp_is_read_as_utc(self):  # COVERAGE-TZ-1
+        self.assertEqual(C._ts("2026-12-01 20:50:00".replace(" ", "T")).utcoffset(), timedelta(0))
+        self.assertEqual((datetime(2026, 12, 1, 21, 0, tzinfo=timezone.utc) - C._ts("2026-12-01T20:50:00")).total_seconds(), 600)
+
     def test_interval(self):
         self.assertEqual(C.interval_hours("17 */6 * * *"), 6.0)
         self.assertEqual(C.interval_hours("17 6 * * *"), 24.0)

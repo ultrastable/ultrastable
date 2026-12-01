@@ -226,7 +226,7 @@ function pilot() {
     + "<div class=\"card\"><h3 class=\"card-title\">What you get</h3><p class=\"meta\">" + esc(g.you_get) + " In return: " + esc(g.we_get) + ".</p></div>"
     + "<div class=\"card\"><h3 class=\"card-title\">What to tell us</h3>" + list(g.apply_fields) + "<p class=\"meta\">Price: " + esc(g.price) + ".</p></div>"
     + "<div class=\"card\"><h3 class=\"card-title\">Where it runs</h3><p class=\"meta\">" + esc(P.why) + "</p></div>"
-    + "<h2 id=\"apply\">Apply</h2><form id=\"pf\" class=\"card\" method=\"post\" action=\"/api/pilot\">" + [["system", g.apply_fields[0]], ["keeps_doing", g.apply_fields[1]], ["measure", g.apply_fields[2]], ["budget", g.apply_fields[3]], ["runs_on", g.apply_fields[4]], ["contact", "How we reach you (email)"]].map(function (x) { return "<p><label>" + esc(x[1]) + "<br><textarea name=\"" + x[0] + "\" rows=\"2\" maxlength=\"1500\" style=\"width:100%\"" + (x[0] === "contact" ? "" : " required") + "></textarea></label></p>"; }).join("") + "<p><button class=\"btn btn-primary\" type=\"submit\">Send application</button></p><p id=\"pr\" class=\"meta\" role=\"status\"></p></form>"
+    + "<h2 id=\"apply\">Apply</h2><form id=\"pf\" class=\"card\" method=\"post\" action=\"/api/pilot\">" + [["system", g.apply_fields[0]], ["keeps_doing", g.apply_fields[1]], ["measure", g.apply_fields[2]], ["budget", g.apply_fields[3]], ["runs_on", g.apply_fields[4]], ["contact", "How we reach you (email)"]].map(function (x) { return "<p><label>" + esc(x[1]) + "<br><textarea name=\"" + x[0] + "\" rows=\"2\" maxlength=\"1500\" style=\"width:100%\"" + " required" + "></textarea></label></p>"; }).join("") + "<p><button class=\"btn btn-primary\" type=\"submit\">Send application</button></p><p id=\"pr\" class=\"meta\" role=\"status\"></p></form>"
     + "<script>document.getElementById('pf').addEventListener('submit',function(e){e.preventDefault();var f=e.target;fetch('/api/pilot',{method:'POST',body:new FormData(f),headers:{accept:'application/json'}}).then(function(r){return r.json()}).then(function(j){document.getElementById('pr').textContent=j.message||j.error||'Something went wrong.'}).catch(function(){document.getElementById('pr').textContent='Could not send; use the email link.'})})</script>"
     + "<div class=\"us-actions\"><a class=\"btn\" href=\"" + href + "\">Or apply by email</a><a class=\"btn\" href=\"/dashboard\">See the dashboard</a></div>"
     + "<p class=\"meta\">Your answers are scored and stored when you apply; to reach a person, email the pilot team. The form above is the interview: it scores your answers against the four system-test questions.</p>");
@@ -674,7 +674,7 @@ function systemTest(idea) {
 }
 
 // PILOT-1: the application is the interview. The four system-test questions (VISION.md) are scored here; a poor fit is told so, plainly.
-const PILOT_FIELDS = ["system", "keeps_doing", "measure", "budget", "runs_on"];
+const PILOT_FIELDS = ["system", "keeps_doing", "measure", "budget", "runs_on", "contact"]; // PILOT-REACH-1: contact is required; an application with no way to answer it is refused
 function scorePilot(a) {
   const missing = PILOT_FIELDS.filter(function (k) { return !String(a[k] || "").trim(); });
   if (missing.length) return { ok: false, error: "Please answer: " + missing.join(", ") };
@@ -688,13 +688,13 @@ function scorePilot(a) {
 async function pilotApplication(request, env) {
   const f = await request.formData().catch(function () { return null; });
   if (!f) return json({ error: "Send the application as a form." }, 400);
-  const a = {}; PILOT_FIELDS.concat(["contact"]).forEach(function (k) { a[k] = String(f.get(k) || "").trim().slice(0, 1500); });
+  const a = {}; PILOT_FIELDS.forEach(function (k) { a[k] = String(f.get(k) || "").trim().slice(0, 1500); });
   const r = scorePilot(a);
   if (!r.ok) return json({ error: r.error }, 400);
   const lim = await limited(request, env); if (lim) return lim;
   const id = newId();
   await env.ASSETS.put("pilot:" + new Date().toISOString() + ":" + id, JSON.stringify({ a: a, fit: r.fit, checks: r.checks }), { expirationTtl: 31536000 });
-  return json({ id: id, fit: r.fit, checks: r.checks, message: r.fit ? "Thank you. This reads as a fit for the system test; your answers are scored and stored. Email the pilot team to start the conversation." : "Thank you. As written this does not yet pass the system test (a loop to close, a measure that can be wrong, upkeep that never ends, a monthly budget). Tell us more and apply again." }, 201);
+  return json({ id: id, fit: r.fit, checks: r.checks, message: r.fit ? "Thank you. This reads as a fit for the system test; your answers are scored and stored. Fitting applications are read by the system each hour and counted at /api/pilot/status; the pilot team replies to the contact you gave." : "Thank you. As written this does not yet pass the system test (a loop to close, a measure that can be wrong, upkeep that never ends, a monthly budget). Tell us more and apply again." }, 201);
 }
 
 async function takeIdea(request, env, ctx) {
@@ -897,6 +897,12 @@ export async function watchTick(env) {
     return { status: "unreachable", fails: f.n, error: f.last };
   }
 }
+// PILOT-REACH-1: every stored application has a code consumer. The tick reads them and publishes counts only; no applicant text leaves the store.
+export async function pilotTally(env) {
+  const keys = await kvList(env, "pilot:", 1000); let fit = 0, reachable = 0;
+  for (const k of keys) { const v = await jget(env, k); if (v && v.fit) { fit++; if (v.a && v.a.contact) reachable++; } }
+  return { received: keys.length, fit, fit_with_contact: reachable };
+}
 export async function tick(env, ctx, now) {
   const t = now || new Date(), out = { at: t.toISOString() }, h = await jget(env, "health:models");
   if (!h || t - new Date(h.at) > 23 * 3600e3) out.health = await probeModels(env);
@@ -907,6 +913,7 @@ export async function tick(env, ctx, now) {
   { const ar = await archiveEvidence({ host: CANON, fetchFn: fetch, now: t, last: await jget(env, "promote:archive") }); if (ar) { await jput(env, "promote:archive", ar); out.archive = ar.status; } } /* ATTENTION-1: third-party timestamped copies of the record */
   if (env.DB) { const lr = await jget(env, "promote:reach"); if (!lr || t - new Date(lr.at) > DAY_MS_REACH) { try { await jput(env, "promote:reach", await reachRows(env.DB, t)); out.reach = "measured"; } catch (e) { out.reach = "error: " + String(e).slice(0, 80); } } } /* ATTENTION-1: reach measured server-side, once a day */
   out.upkeep = (await upkeepRound(env, (await kvList(env, "state:", 300)).slice(-300), { now: t, lint, improve: (b, html, ins) => aiHtml(env, b, html, ins), visited: (id) => (env.DB ? viewedRecently(env.DB, id, t).catch(() => true) : true) }, 2).catch(e => { console.error("upkeep failed", String(e).slice(0, 120)); return []; })).length; // SITE-UPKEEP-1: at most two model passes a tick, each site once a week
+  { const pt = await pilotTally(env).catch(e => ({ error: String(e).slice(0, 80) })); await jput(env, "pilotstat:tally", { ...pt, at: t.toISOString() }); out.pilot = pt; }
   out.webhooks = await tickWebhooks(env, t).catch(e => String(e).slice(0, 120)); // WEBHOOKS-1: outbound callbacks ride this tick, no new cron
   out.watchdog = await watchTick(env); // LOOPPROOF-1: this Worker is the second producer of the org heartbeat
   out.zones = await zoneCutover(env).catch(e => ({ status: "error", error: String(e).slice(0, 120) })); // ZONE-CUTOVER-1
@@ -1219,6 +1226,7 @@ const handler = {
     if (u.pathname === "/demo") return demoResponse(u, request, env, shell, HTML, DASH.asof_at); // DEMO-DASHBOARD-1: the live record as a dashboard
     if (u.pathname === "/live" || u.pathname === "/api/live" || u.pathname === "/api/freshness" || u.pathname === "/changelog.xml" || u.pathname === "/changelog.json") return liveResponse(u, request, env, shell, HTML, DASH.asof_at);
     if (request.method === "POST" && u.pathname === "/api/idea") return takeIdea(request, env, ctx);
+    if (request.method === "GET" && u.pathname === "/api/pilot/status") return json(await jget(env, "pilotstat:tally") || { received: 0, fit: 0, fit_with_contact: 0, at: null });
     if (request.method === "POST" && u.pathname === "/api/pilot") return pilotApplication(request, env);
     if (request.method === "POST" && u.pathname === "/api/answer") return takeAnswer(request, env, ctx);
     if (request.method === "POST" && u.pathname === "/api/change") return takeChange(request, env, ctx);
