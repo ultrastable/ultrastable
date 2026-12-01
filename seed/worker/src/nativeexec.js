@@ -105,6 +105,16 @@ const PATH_RE = /\b(?:[\w.-]+\/)+[\w.-]+\.(?:m?js|py|json|sql|toml|md)\b/g;
 export const pathsIn = text => [...new Set(String(text || '').match(PATH_RE) || [])].slice(0, 4);
 export const deployFor = paths => [...new Set(paths.map(p => p.startsWith('seed/worker/') ? 'ultrastable-tick' : p.startsWith('site/') ? 'ultrastable-site' : p.startsWith('dashboard/') ? 'ultrastable-dashboard' : null).filter(Boolean))].join(', ');
 
+// EXEC-VERIFY-1 (2026-12-01): every executor PR that deploys must say how the change is read live, or driftguard fails it.
+// #3054 and #2895 sat red for days on "deploys ultrastable-site with no verify line". A URL in the item's closing probe wins; else the target's own health.
+export const LIVE = { 'ultrastable-site': 'https://ultrastable.io/health', 'ultrastable-tick': 'https://ultrastable-tick.ultrastable.workers.dev/health' };
+export const verifyFor = (deploy, probe = '') => {
+  const url = (String(probe).match(/https:\/\/[^\s"'`)<>]+/) || [])[0];
+  if (url) return `GET ${url}`;
+  const first = String(deploy).split(/,\s*/).find(d => LIVE[d]);
+  return first ? `GET ${LIVE[first]} expect "ok"` : '';
+};
+
 export const slugOf = id => String(id).toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 60);
 
 export async function reopenClosedUnmerged(db, tenant = '') {
@@ -180,7 +190,8 @@ export async function runDbQueue(env, { fetchImpl = fetch, agent = runCodeAgent,
   const stamp = new Date(now).toISOString().replace(/[-:T]/g, '').slice(0, 12);
   const branch = `worker/${slugOf(it.id)}-${stamp}`;
   const deploy = deployFor(change.files.map(f => f.path));
-  const handoff = `\n## Handoff\nitem: ${it.id}\nagent: worker-native (${change.adapter})\n${deploy ? `deploy: ${deploy}\n` : ''}`;
+  const verify = deploy ? verifyFor(deploy, it.closing_probe) : '';
+  const handoff = `\n## Handoff\nitem: ${it.id}\nagent: worker-native (${change.adapter})\n${verify ? `verify: ${verify}\n` : ''}${deploy ? `deploy: ${deploy}\n` : ''}`;
   const pr = await openPr(gh, { id: it.id, branch, change, title: it.title, extraBody: handoff });
   if (pr.ok) await db.prepare(`UPDATE items SET blocker = ?, updated_at = datetime('now') WHERE id = ?`).bind(`in-pr: ${pr.url} | agent: worker-native | model: ${change.model || change.adapter}`.slice(0, 400), it.id).run();
   return pr;
