@@ -97,3 +97,18 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LedgerStandard(unittest.TestCase):
+    def test_legacy_lines_become_cloudevents(self):
+        import json, tempfile
+        from pathlib import Path
+        from foundation import coverage
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / coverage.LEDGER
+            p.parent.mkdir(parents=True)
+            p.write_text(json.dumps({"at": "2026-12-01T20:52:17Z", "coverage": 0.5}) + "\n")
+            self.assertEqual(coverage._migrate_ledger(d), 1)
+            ev = json.loads(p.read_text())
+            self.assertEqual((ev["specversion"], ev["type"], ev["data"]["coverage"]), ("1.0", coverage.EVENT, 0.5))
+            self.assertEqual(coverage._migrate_ledger(d), 0)
