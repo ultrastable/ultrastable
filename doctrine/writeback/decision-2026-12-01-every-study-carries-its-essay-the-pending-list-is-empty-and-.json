@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "decision-2026-12-01-every-study-carries-its-essay-the-pending-list-is-empty-and-",
+  "kind": "decision",
+  "date": "2026-12-01",
+  "title": "Every study carries its essay: the pending list is empty and a study without one fails the check",
+  "body": "The remaining seven papers (Perez Lopez, Ashby 1956, the Ashby journal, Conant and Ashby, Beer, Powers, von Foerster) now have authored essays, and ESSAY_PENDING is empty. Tests pass and research --check verified 13 studies with no shared headings and wording overlap under the 3% threshold.",
+  "probe": "grep:foundation/research.py::ESSAY_PENDING = set()",
+  "session": "session_0156nqDsxJd4poRv2mkbug9e"
+ },
+ "kind": "decision",
+ "title": "Every study carries its essay: the pending list is empty and a study without one fails the check",
+ "session": "session_0156nqDsxJd4poRv2mkbug9e"
+}
