@@ -183,6 +183,27 @@ class LiveBlock(unittest.TestCase):
         (d / "ultrastable.json").write_text(json.dumps(ident2))
         self.assertTrue(any("says slug 'other'" in b for b in T.check_tenant(d, STD, None)))
 
+    def test_where_a_registered_tenant_runs_follows_the_registries(self):
+        """IDENTITY-FOLLOWS-REGISTRY-1: after the move to ultrastable.app the carried identity kept naming ultrastable.org; the scaffold said
+        "unchanged" and the identity check, which reads the registries, failed every run."""
+        slug = "base-rates"
+        _, want = T.deployment(slug, REPO)
+        self.assertTrue(want and want.endswith(".ultrastable.app"), want)
+        e = scratch()
+        for f in (REPO / "instances" / slug).iterdir():
+            shutil.copy(f, e / f.name)
+        T.scaffold(e, slug, REPO, STD)
+        ident = json.loads((e / "ultrastable.json").read_text())["identity"]
+        stale = {**ident, "public_url": want.replace(".ultrastable.app", ".ultrastable.org"), "summary": "The tenant's own summary stays."}
+        (e / "ultrastable.json").write_text(json.dumps({"identity": stale}))
+        self.assertIn("the registries say " + want, "\n".join(T.check_tenant(e, STD, REPO)))
+        T.scaffold(e, slug, REPO, STD)
+        got = json.loads((e / "ultrastable.json").read_text())["identity"]
+        self.assertEqual(got["public_url"], want)
+        self.assertEqual(got["summary"], "The tenant's own summary stays.")                       # only where it runs changes
+        self.assertNotIn(".ultrastable.org", (e / "README.md").read_text())
+        self.assertFalse(any("public_url" in b or "Live URL" in b for b in T.check_tenant(e, STD, REPO)))
+
     def test_the_block_goes_under_the_title_and_the_tenants_own_words_are_kept(self):
         d = planned()
         (d / "README.md").write_text("# Mine\n\nMy own words.\n")

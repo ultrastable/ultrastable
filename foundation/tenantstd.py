@@ -518,6 +518,13 @@ def scaffold(tenant: Path, slug: str, root: Path | None = None, std: dict | None
         have = normalize_identity(have, _json(root / "doctrine/topology.json"), _json(root / "github/repo-standard.json"), std["core_repo"])
         if "loop" not in have and idea_loop(slug, tenant, root):  # the loop the repository's own IDEA.md states, so its surfaces can say it
             have = {**have, "loop": idea_loop(slug, tenant, root)}
+        # IDENTITY-FOLLOWS-REGISTRY-1 (2026-12-01): where a tenant runs is the registries' to say. The carried identity won every run, so after the
+        # tenant apps moved to ultrastable.app every tenant kept naming ultrastable.org, the scaffold reported "unchanged" and the identity check,
+        # which reads the registries, failed every day. The carried values stay; where it runs is taken from the registries when they know the tenant.
+        if slug in (_json(root / REG) or {}).get("tenants", {}):
+            reg = identity(slug, tenant, std, root)
+            if (have.get("public_url") or "").rstrip("/") != (reg.get("public_url") or "").rstrip("/"):
+                have = {**have, **{k: reg[k] for k in ("public_url", "runs_as", "status")}}
     ident = ident or (have if isinstance(have, dict) and have.get("slug") == slug else None) or identity(slug, tenant, std, root)
     sc, ctx = std["scaffold"], context(slug, tenant, std, root, ident)
     ctx["live_block"] = live_block(slug, root)
