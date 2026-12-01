@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ultrastable.io/schemas/doctrine/outcomes.schema.json",
+  "title": "outcomes (doctrine/outcomes.json)",
+  "description": "Contract for doctrine/outcomes.json. Generated as a floor by `python3 -m foundation configschema --gen`; tighten it by hand, it is never overwritten.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "stall_days": {
+          "type": "number"
+        },
+        "escalate_after_days": {
+          "type": "number"
+        },
+        "max_feed_age_hours": {
+          "type": "number"
+        }
+      }
+    },
+    "tenants": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "_doc",
+    "defaults",
+    "tenants",
+    "version"
+  ]
+}

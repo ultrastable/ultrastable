@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
+# Copyright (c) Ultrastable
 """OUTCOMEWATCH-1: managers judge live outcomes. A flat series is stalled, a moving one is not, a frozen or unreachable feed is a failure, escalation stays in the system."""
 import json, sys, unittest
 from datetime import datetime, timedelta, timezone
