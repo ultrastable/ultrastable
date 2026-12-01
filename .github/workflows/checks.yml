@@ -255,7 +255,7 @@ jobs:
   tests-a:
     if: ${{ vars.HALT != '1' && (github.event.pull_request.draft != true) }}  # HALT-1
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15  # TESTS-TIMEOUT-1, measured 2026-12-01: half 1 took 369 s and 371 s, and was cancelled at the 8-minute limit on #3127 (463 s); a limit at the job's own duration fails by chance
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -269,7 +269,7 @@ jobs:
   tests-b:
     if: ${{ vars.HALT != '1' && (github.event.pull_request.draft != true) }}  # HALT-1
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15  # TESTS-TIMEOUT-1, measured 2026-12-01: half 1 took 369 s and 371 s, and was cancelled at the 8-minute limit on #3127 (463 s); a limit at the job's own duration fails by chance
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
