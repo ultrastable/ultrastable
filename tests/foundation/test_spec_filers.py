@@ -1,16 +1,17 @@
 # SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 """SPEC-FILERS-1: the loops' own filers are held to the spec gate at the source, and items filed earlier are completed without inventing anything."""
-import json, tempfile, unittest
+import json, unittest
 from pathlib import Path
 
 from foundation import specgate as S
+from _repo import scratch
 
 ROOT = Path(__file__).resolve().parents[2]
 CONF = {"baseline": [], "families": {"^Q-ISSUE-": {"scope": "other issues"}, "^Q-AUDIT-": {"hours": 168, "scope": "silencing the detector"}}}
 
 
 def repo(items, conf=CONF):
-    d = Path(tempfile.mkdtemp())
+    d = scratch()
     (d / "doctrine").mkdir(); (d / "docs/issues").mkdir(parents=True)
     (d / "doctrine/specgate.json").write_text(json.dumps(conf))
     for iid, body in items.items():
