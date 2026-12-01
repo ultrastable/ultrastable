@@ -100,5 +100,11 @@ for (const { slug, instance, ai, host_repo } of todo) {
   rows.push(row);
   if (!verifyOnly && !onlyExtra) appendFileSync(new URL("../ops/deploys.jsonl", import.meta.url), JSON.stringify(row) + "\n");
 }
+// RETIRE-SCRATCH-1: a scratch boot-proof runtime is a proof, not a system. With SEED_RETIRE_SCRATCH=1 every ultrastable-seed-bootproof-<stamp>
+// Worker loses its schedule through the site route (site/deployer.js retireScratch); foundation/seedlaunch.py reads the RETIRED line.
+if (process.env.SEED_RETIRE_SCRATCH === "1" && !dryRun) {
+  try { const j = await site("/__internal/retire-scratch", { name: "ultrastable-seed-second-tenant", keep: process.env.SEED_RETIRE_KEEP || "" }); console.log("RETIRED " + JSON.stringify({ retired: j.retired })); }
+  catch (e) { console.log(`::warning::retire-scratch: ${String(e.message).slice(0, 200)}`); process.exitCode = 1; }
+}
 if (process.env.SEED_RESULT) writeFileSync(process.env.SEED_RESULT, JSON.stringify(rows));
 process.exit(rows.every(r => r.live_ok) ? 0 : 1);

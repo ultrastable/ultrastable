@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-12-01-where-a-tenant-runs-follows-the-registries-so-a-move-reaches",
+    "kind": "lesson",
+    "date": "2026-12-01",
+    "title": "Where a tenant runs follows the registries, so a move reaches every tenant repository",
+    "body": "IDENTITY-FOLLOWS-REGISTRY-1: the scaffold kept each tenant's carried identity, so after the move to ultrastable.app every tenant repository kept naming ultrastable.org and tenant-repos failed every run. The registries now set where a registered tenant runs; on a copy of base-rates the scaffold rewrote every identity file to .app, and test_tenantstd ran and passes. Live: n/a until the next tenant-repos run.",
+    "probe": "grep:foundation/tenantstd.py::IDENTITY-FOLLOWS-REGISTRY-1"
+  },
+  "kind": "lesson",
+  "title": "Where a tenant runs follows the registries, so a move reaches every tenant repository",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}

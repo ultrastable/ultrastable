@@ -7592,6 +7592,31 @@
    "body": "The 14 papers shared 268 six-word phrases across six or more papers because one skeleton filled every section. The generator now writes each sentence from the study's own frame, claims, mechanisms and readings, headings come from the study, a renamed study no longer leaves an orphan paper, and sameness() fails the test suite when papers repeat each other. Also built anticipation and habituation in the essential-variable registry and bound them in the Ashby concept register: concepts bound read 0.902 before and 0.951 after, still short of 1.0 because markov-chain and gating stay recorded gaps. Ran the research and regulator tests, 32 pass. Judgement of how the prose reads is a human call and is not measured here.",
    "probe": "grep:foundation/research.py::def sameness",
    "session": "session_0156nqDsD3rf97bBozkQVuW7"
+  },
+  {
+   "id": "lesson-2026-12-01-the-two-apps-outside-any-repository-are-watched-by-the-opera",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The two apps outside any repository are watched by the operations manager",
+   "body": "WATCH-EVERY-APP-1: Big Questions and Good News ran on ultrastable.app with no detector, registry entry or repository, so no manager would notice if either stopped. Two http detectors put them under the operations manager's health watch; run live, both pass. Live: both /health endpoints answered 200 with ok true on 2026-12-01.",
+   "probe": "grep:doctrine/detectors.json::app-big-questions-health"
+  },
+  {
+   "id": "lesson-2026-12-01-a-loop-s-first-state-write-must-meet-the-gates-main-is-held-",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A loop's first state write must meet the gates main is held to: the coverage ledger is CloudEvents",
+   "body": "The coverage loop's first run committed a plain row to ops/coverage.jsonl with [skip ci]; the open-standards gate then failed on main and on every pull request. Rows are now CloudEvents 1.0 and an older row is rewritten before the next append. Tests pass and openstd --check verified ok.",
+   "probe": "grep:foundation/coverage.py::def _conform",
+   "session": "session_0156nqDsxJd4poRv2mkbug9e"
+  },
+  {
+   "id": "lesson-2026-12-01-a-scratch-boot-proof-runtime-is-stopped-after-its-proof",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A scratch boot-proof runtime is stopped after its proof",
+   "body": "RETIRE-SCRATCH-1: the daily boot proof left a full runtime ticking each day; ten of them spent the account's model allowance and the platform's managers dispatched nothing. seedlaunch.e2e_scratch now stops every scratch runtime's schedule through the site route retire-scratch; site/seedd1.test.mjs and test_bootproof ran and pass. Live: n/a until the site Worker carries the route.",
+   "probe": "grep:site/deployer.js::RETIRE-SCRATCH-1"
   }
  ]
 }

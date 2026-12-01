@@ -155,7 +155,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 39634,
+     "n": 39712,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
@@ -1524,7 +1524,7 @@ export default {
      "The check fails a variable with no limits, then hold share of declared essential variables that have limits (doctrine/ultrastability.json) at or above 1.0."
     ],
     "practice_note": [
-     "1 of 5 hold today. Short of the limit: owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl) reads 69 against at or below 0 (n = None); share of second-order steps that brought the variable back inside its limits and were kept reads 0.012 against at or above 0.25 (n = 169); share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.225 against at or above 0.9 (n = None)."
+     "1 of 5 hold today. Short of the limit: owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl) reads 69 against at or below 0 (n = None); share of second-order steps that brought the variable back inside its limits and were kept reads 0.012 against at or above 0.25 (n = 169); share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.256 against at or above 0.9 (n = None)."
     ],
     "tradeoffs": [
      "Source. Own R&D question set, regenerated from this system's records, version 2026-11-25."
@@ -1647,7 +1647,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 72 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.225,
+     "measured": 0.256,
      "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
@@ -1786,7 +1786,7 @@ export default {
      "Run it so that owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl) stays at or below 0: What the owner does not know is computed (known minus told), never asked."
     ],
     "practice_note": [
-     "2 of 7 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.225 against at or above 0.9 (n = None); share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl) reads 0.723 against at or above 0.95 (n = 47); share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py) reads 0.8 against at or above 0.9 (n = 20)."
+     "2 of 7 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.256 against at or above 0.9 (n = None); share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl) reads 0.723 against at or above 0.95 (n = 47); share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py) reads 0.8 against at or above 0.9 (n = 20)."
     ],
     "tradeoffs": [
      "Reading. The whole working paper was read from the IESE PDF the owner supplied; the passages quoted in the findings are verbatim.",
@@ -1878,7 +1878,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 336 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.225,
+     "measured": 0.256,
      "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
@@ -2300,7 +2300,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 39634,
+     "n": 39712,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
@@ -2760,7 +2760,7 @@ export default {
      "Hold share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) at or above 0.9 by this route: Fails items with no done check, prediction, out-of-scope line or live probe."
     ],
     "practice_note": [
-     "2 of 3 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.225 against at or above 0.9 (n = None)."
+     "2 of 3 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.256 against at or above 0.9 (n = None)."
     ],
     "tradeoffs": [
      "The theorem is about optimal and simplest regulators. We use it as a design rule, not as proof that this system's model is good enough.",
@@ -2896,7 +2896,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 336 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.225,
+     "measured": 0.256,
      "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
@@ -3382,7 +3382,7 @@ export default {
      "Run it so that share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) stays at or above 0.9: The intake gate."
     ],
     "practice_note": [
-     "1 of 2 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.225 against at or above 0.9 (n = None)."
+     "1 of 2 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.256 against at or above 0.9 (n = None)."
     ],
     "tradeoffs": [
      "Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.",
@@ -3497,7 +3497,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 72 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.225,
+     "measured": 0.256,
      "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
