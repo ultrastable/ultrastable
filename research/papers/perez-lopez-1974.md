@@ -43,7 +43,7 @@ Each of these has an answer in the repository, named here by rule and path [3].
 6. Every recorded lesson is bound to a check, variable, detector or test, or carried by an open item until it is. Watch share of recorded lessons bound to a check, variable, detector or test (doctrine/lessons.json); it should stay at or above 1.0.
 7. Run it so that owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl) stays at or below 0: What the owner does not know is computed (known minus told), never asked.
 
-2 of 7 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.225 against at or above 0.9 (n = None); share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl) reads 0.723 against at or above 0.95 (n = 47); share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py) reads 0.8 against at or above 0.9 (n = 20).
+2 of 7 hold today. Short of the limit: share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py) reads 0.256 against at or above 0.9 (n = None); share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl) reads 0.723 against at or above 0.95 (n = 47); share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py) reads 0.8 against at or above 0.9 (n = 20).
 
 ## What this does not show
 
