@@ -69,7 +69,7 @@ class Filers(unittest.TestCase):
     def test_this_repository_is_inside_its_baseline_and_the_repaired_filers_pass(self):
         self.assertEqual(S._m.filer_check(ROOT), [])
         base = json.loads((ROOT / "doctrine/specgate.json").read_text())["filer_baseline"]
-        for f in ("foundation/issueloop.py", "foundation/failure_audit.py", "foundation/failmine.py", "foundation/rescore.py", "foundation/ciwatch.py"):
+        for f in ("foundation/issueloop.py", "foundation/failure_audit.py", "foundation/failmine.py", "foundation/rescore.py", "foundation/ciwatch.py", "foundation/coverage.py"):
             self.assertNotIn(f, base, f)
 
 

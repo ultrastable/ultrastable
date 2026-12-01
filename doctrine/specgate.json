@@ -55,6 +55,10 @@
   "^Q-CIFAIL-": {
    "hours": 168,
    "scope": "skipping, disabling or weakening the failing workflow or its tests; other workflows"
+  },
+  "^Q-COVERAGE-": {
+   "hours": 168,
+   "scope": "removing the component from the inventory or loosening its probe; other components"
   }
  },
  "filer_baseline": {
