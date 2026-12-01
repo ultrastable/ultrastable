@@ -221,3 +221,26 @@ test('SPEND-SOFT-1: throttle and crawl hold model calls to the free allocation; 
   const g = await governedAI(db, ai, { config: { budget: { usd_per_month: 30, plan: 'paid' } }, now: NOW, spend: { level: 'crawl', measured: true, used: {}, knobs: { ai: 'free-allocation-lean' } } });
   assert.equal(g.state.mode, 'lean'); await g.ai.run('m', {}); await assert.rejects(() => g.ai.run('m', {}), BudgetExhausted);
 });
+
+import { measuredUsage } from '../src/budget.js';
+test('AI-GOV-MEASURED-1: an own estimate above the measured account total is capped at it, so the tick is not put in crawl on a wrong number', async () => {
+  const u = { ai_neurons_today: 70967, ai_usd_month_to_date: 0.67 };
+  assert.deepEqual(measuredUsage(u, NaN), u, 'no reading: the estimate stands');
+  assert.deepEqual(measuredUsage(u, 80000), u, 'an estimate under the account total stands');
+  const m = measuredUsage(u, 46550);
+  assert.equal(m.ai_neurons_today, 46550); assert.equal(m.estimated_neurons_today, 70967);
+  // the live case of 2026-12-01: paid plan, 30 USD a month, 66,651 neurons a day, account measured at 46,550
+  const a = { ai_neurons_day: 66651, variable_usd_month: 25 };
+  assert.equal(decide(a, u).mode, 'crawl', 'on the estimate: crawl');
+  assert.equal(decide(accountAllowance(a, a, m.ai_neurons_today, 46550), m).mode, 'normal', 'on the measured total: normal');
+  // and the governor itself, end to end, with a ledger that over-counts
+  const { raw, db } = mkdb(); const ai = fakeAI();
+  const g0 = await governedAI(db, ai, { config: { budget: { usd_per_month: 30, plan: 'paid' } }, now: NOW });
+  const day = g0.state.allowance.ai_neurons_day;
+  await db.prepare("INSERT INTO budget_ledger (day, kind, units, calls, refused) VALUES (?1,'ai_neurons',?2,1,0) ON CONFLICT(day, kind) DO UPDATE SET units=excluded.units").bind(new Date(NOW).toISOString().slice(0, 10), day + 1000).run();
+  const spend = { level: 'full', measured: true, used: { ai_neurons: Math.floor(day * 0.5) }, knobs: { ai: 'any' } };
+  assert.equal((await governedAI(db, ai, { config: { budget: { usd_per_month: 30, plan: 'paid' } }, now: NOW })).state.mode, 'crawl', 'no reading: the over-count decides');
+  const g = await governedAI(db, ai, { config: { budget: { usd_per_month: 30, plan: 'paid' } }, now: NOW, spend });
+  assert.equal(g.state.mode, 'normal'); await g.ai.run('m', {});
+  assert.equal((await budgetView(db, { config: { budget: { usd_per_month: 30, plan: 'paid' } }, now: NOW, spend })).mode, 'normal', 'the view agrees with the governor');
+});

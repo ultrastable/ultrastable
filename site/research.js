@@ -12,14 +12,13 @@ const fmt = v => (v === null || v === undefined ? "not measured" : String(v));
 // THOUGHT-1: the hook travels with every paper, so a reader never wonders why a paper about AI limits sits next to a catalogue of public-health fixes.
 const HOOK = `<section class="card"><h2>Why these papers exist</h2><p>Ultrastable runs on Ultrastable. These papers are written, measured and republished by the system itself, from its own records. <a href="https://ultrastable.org">Practical Solutions</a> is one example of a system it runs: a free, evidence-based catalogue of fixes for global problems that keeps its own evidence current. The subject is the example; the point is what a self-running system can do for any work that has to keep running.</p></section>`;
 const share = (p, origin = "https://ultrastable.io") => {
-  const url = `${origin}/research/${p.slug}`, text = `${p.title}. ${p.met} of ${p.total} tests met, measured by the system on itself.`;
+  const url = `${origin}/research/${p.slug}`, text = p.dek ? `${p.title}. ${p.dek}` : `${p.title}. ${p.met} of ${p.total} tests met, measured by the system on itself.`;
   return `<p class="muted">Share: <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}" rel="noopener">LinkedIn</a> · <a href="https://bsky.app/intent/compose?text=${encodeURIComponent(text + " " + url)}" rel="noopener">Bluesky</a> · <a href="/research.atom">Feed</a></p>`;
 };
 
 function listPage(d) {
   // PROSE-1: papers are grouped by how much of each holds today and each carries its own opening line, so the page is not one identical row repeated.
-  const dek = s => (String(s || "").match(/^.+?[.!?](?=\s|$)/) || [""])[0];
-  const row = p => `<li><a href="/research/${esc(p.slug)}"><strong>${esc(p.title)}</strong></a>${dek(p.study.summary) ? `<br>${esc(dek(p.study.summary))}` : ""}<br><span class="muted">${esc(p.study.authors.join(", "))}, ${esc(p.study.version)} · ${esc(p.met)}/${esc(p.total)}</span></li>`;
+  const row = p => `<li><a href="/research/${esc(p.slug)}"><strong>${esc(p.title)}</strong></a>${p.dek ? `<br>${esc(p.dek)}` : ""}<br><span class="muted">On ${esc(p.study.title)}, ${esc(p.study.authors.join(" and "))}, ${esc(p.study.version)} · ${esc(p.met)}/${esc(p.total)} findings hold</span></li>`;
   const tier = p => (p.total && p.met === p.total ? 0 : p.total && p.met / p.total >= 0.5 ? 1 : 2);
   const TIERS = [["Holding in this system", "Every finding in these papers passes its check today."], ["Partly holding", "At least half the findings pass; each one that does not has an open work item."], ["Mostly open", "Fewer than half pass. These are the papers that currently show the most work left."]];
   const papers = TIERS.map(([h, note], i) => { const ps = d.papers.filter(p => tier(p) === i); return ps.length ? `<h3>${h} (${ps.length})</h3><p class="muted">${note}</p><ul class="list">${ps.map(row).join("")}</ul>` : ""; }).join("");
@@ -38,14 +37,19 @@ function listPage(d) {
 const SEC = [["summary", "Executive summary"], ["problem", "1. The problem"], ["approach", "2. The approach"], ["practice", "3. Putting it into practice"],
   ["tradeoffs", "4. Trade-offs and limits"], ["action", "5. Next steps"]];
 const link = t => esc(t).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>');
+function essayBody(p) {
+  const last = p.essay.length - 1;
+  return p.essay.map((b, i) => `<section><h2>${esc(b.h)}</h2>` + (b.p || []).map(x => `<p>${esc(x)}</p>`).join("")
+    + (b.list && b.list.length ? (i === last ? `<ul>${b.list.map(x => `<li>${link(x)}</li>`).join("")}</ul>` : `<ul>${b.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`) : "") + `</section>`).join("");
+}
 function paperPage(p, asOf) {
   const s = p.sections || {};
-  const body = SEC.map(([k, h]) => `<section><h2>${h}</h2>`
+  const body = p.essay ? essayBody(p) : SEC.map(([k, h]) => `<section><h2>${h}</h2>`
     + (k === "tradeoffs" || k === "action" ? `<ul>${(s[k] || []).map(x => `<li>${link(x)}</li>`).join("")}</ul>` : (s[k] || []).map(x => `<p>${esc(x)}</p>`).join(""))
     + (s[k + "_list"] ? `<ol>${s[k + "_list"].map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : "")
     + (s[k + "_note"] || []).map(x => `<p>${esc(x)}</p>`).join("") + `</section>`).join("");
   const refs = `<section><h2>References</h2><ol>${(p.references || []).map(r => `<li>${esc(r.text)}${r.url ? ` <a href="${esc(r.url)}">${esc(r.url)}</a>` : ""}</li>`).join("")}</ol></section>`;
-  return `<article class="paper"><div class="head"><p><a href="/research">Research</a> / White paper</p><h1>${esc(p.title)}</h1><p class="muted">An Ultrastable white paper · updated ${esc(asOf)}</p>${share(p)}</div>`
+  return `<article class="paper"><div class="head"><p><a href="/research">Research</a> / White paper</p><h1>${esc(p.title)}</h1><p class="muted">${p.dek ? esc(p.dek) + " · " : ""}Updated ${esc(asOf)}</p>${share(p)}</div>`
     + body + refs + HOOK + `<p class="muted">Generated from the system's own records. JSON: <a href="/api/research/${esc(p.slug)}">/api/research/${esc(p.slug)}</a></p></article>`;
 }
 

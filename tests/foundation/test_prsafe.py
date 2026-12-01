@@ -67,3 +67,30 @@ class Recover(unittest.TestCase):
         r = prsafe.recover("o/r", api=api, now=1_795_000_000 + 1_000_000, apply=True); self.assertEqual(r["reopened"], [])
 
 if __name__ == "__main__": unittest.main()
+
+
+class RedClose(unittest.TestCase):
+    """RED-CLOSE-1: a finished red head is closed (pinned first), not cleared; a running or green one is left alone."""
+    def world(self, runs):
+        w = World(pr(mergeable=True, mergeable_state="blocked", labels=[{"name": "ci-failed"}]), update_ok=True)
+        base = w.api
+        def api(path, method="GET", fields=None):
+            if "/check-runs" in path: w.calls.append((method, path)); return {"check_runs": runs}
+            return base(path, method, fields)
+        w.api = api
+        return w
+    def test_red_head_is_closed_with_its_head_pinned(self):  # the #2895 failure: label cleared 18 times, open 77 h
+        w = self.world([{"name": "a", "status": "completed", "conclusion": "failure"}, {"name": "b", "status": "completed", "conclusion": "success"}])
+        r = close(w)
+        self.assertTrue(r["closed"]); self.assertTrue(w.refs)
+        self.assertNotIn(("DELETE", "repos/o/r/issues/7/labels/ci-failed"), w.calls)
+        self.assertFalse(any(p.endswith("/update-branch") for _, p in w.calls))
+    def test_running_checks_are_not_red(self):
+        w = self.world([{"name": "a", "status": "in_progress", "conclusion": None}, {"name": "b", "status": "completed", "conclusion": "failure"}])
+        self.assertFalse(close(w)["closed"])
+    def test_a_stale_draft_failure_beside_a_later_green_run_is_not_red(self):
+        runs = [{"name": "checks", "status": "completed", "conclusion": "failure", "started_at": "2026-12-01T21:07:00Z"},
+                {"name": "checks", "status": "completed", "conclusion": "success", "started_at": "2026-12-01T21:20:00Z"}]
+        self.assertFalse(close(self.world(runs))["closed"])
+    def test_green_head_is_not_closed(self):
+        self.assertFalse(close(self.world([{"status": "completed", "conclusion": "success"}]))["closed"])

@@ -28,7 +28,7 @@ import base64, json, re, subprocess, sys, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import ledger
+from . import ledger, specgate  # SPEC-FILERS-1: item spec parts come from the one writer
 
 REPO = Path(__file__).resolve().parents[1]
 CONF, SNAP, LEDGER = "doctrine/coverage.json", "ops/coverage.json", "ops/coverage.jsonl"
@@ -281,7 +281,7 @@ def _item(r: dict) -> dict:
     ask = ("Build a live outcome probe for this component in foundation/coverage.py (Reader) so it is read every run; a component nothing watches is a failure."
            if un else "Find why the live reading fails, repair the component or its loop, deploy, and verify the reading is healthy.")
     body = (f"**Owner:** operations\n**Trigger:** coverage pass: {r['kind']} {r['id']} is {r['state']}: {r['why']}\n"
-            f"**Done check:** cmd:python3 -m foundation coverage --probe {r['kind']} {r['id']}\n**Status:** open\n\nCOVERAGE-1: {ask} The item closes only when the probe reads the component healthy live.\n\nsize: M")
+            f"**Done check:** cmd:python3 -m foundation coverage --probe {r['kind']} {r['id']}\n" + specgate.lines(iid, f"cmd:python3 -m foundation coverage --probe {r['kind']} {r['id']}") + f"**Status:** open\n\nCOVERAGE-1: {ask} The item closes only when the probe reads the component healthy live.\n\nsize: M")
     return {"id": iid, "title": f"{iid}: {r['kind']} {r['id']} {r['state']}"[:240], "body": body,
             "labels": ["role:operations", "agent-ready", "coverage", "ignition"], "milestone": "Now", "workstream": "Coverage"}
 

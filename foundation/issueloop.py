@@ -114,7 +114,8 @@ def file_items(root, res):
             continue
         p.parent.mkdir(parents=True, exist_ok=True)
         probe = f"cmd:python3 -m foundation issueloop --closed {r['repo']}#{r['number']}"
-        body = (f"**Owner:** executor\n**Trigger:** issueloop, daily\n**Done check:** {probe}\n**Status:** open\n\n"
+        from . import specgate  # SPEC-FILERS-1: the item's spec parts come from the one writer
+        body = (f"**Owner:** executor\n**Trigger:** issueloop, daily\n**Done check:** {probe}\n{specgate.lines(i, probe, root)}**Status:** open\n\n"
                 f"ISSUE-LOOP-1: {r['repo']}#{r['number']} ({r['title']}) is {r['verdict']}: {r['evidence']}. Fix it in code and close it, or add a "
                 "`Closing probe:` line the loop can run (file, grep, allow-listed cmd, or GET url expect \"text\").\n\nsize: S\n")
         p.write_text(json.dumps({"id": i, "title": f"{i}: {r['title']}"[:200], "body": body, "labels": ["p2", "agent-ready"], "milestone": "Now", "workstream": "Issues"}, indent=2) + "\n", encoding="utf-8")

@@ -51,6 +51,7 @@
   python3 -m foundation datagraph [--check|--list|--live]                        DATAGRAPH-1: every system keeps a knowledge graph of all its data
   python3 -m foundation livelinks [--check [--readme PATH --id ID]|--write README --id ID|--block ID|--live]   LIVE-LINKS-1: every README says where its code runs
   python3 -m foundation fleetcontract [--check|--live [--apply|--record]|--probe ID|--list]   FLEET-CONTRACT-1: one contract per system; statements hold front to back and back to front
+  python3 -m foundation selfcompliance [--run [--apply]|--probe ID|--check]   SELF-COMPLIANCE-1: every component audited by its own check, one compliant-of-audited figure, failures repaired or filed
   python3 -m foundation tenantstd [--check [--tenant PATH]|--scaffold PATH --slug S|--measure PATH|--table PATH...|--live]   TENANT-STANDARD-1: one standard, one scaffold and one check for every tenant repository
   python3 -m foundation managers [--check|--report [--with-live]|--live]   MANAGERS-1: every manager role is a running loop that owns code; the seed carries every manager
   python3 -m foundation fleetmap [--check|--drift [--apply]|--probe REPO|--list]   FLEET-MAP-1: one map of every repository; a copy that differs from its source is never ok
@@ -439,6 +440,9 @@ def main(argv=None) -> int:
     if _av[:1] == ["fleetcontract"]:
         from . import fleetcontract
         return fleetcontract.main(_av[1:])
+    if _av[:1] == ["selfcompliance"]:
+        from . import selfcompliance
+        return selfcompliance.main(_av[1:])
     if _av[:1] == ["tenantstd"]:
         from . import tenantstd
         return tenantstd.main(_av[1:])

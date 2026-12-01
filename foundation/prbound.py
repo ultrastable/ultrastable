@@ -42,6 +42,12 @@ def read(prs, now=None, conf=CONF):
         h = _age_min(p["createdAt"], now) / 60
         if h >= conf["max_open_h"]: stale.append((p["number"], round(h, 1)))
     return close, stale
+def base_guard(close, n_open):
+    """RED-CLOSE-2: when at least 3 pull requests and half of all open ones are past the failing-check bound together, the cause is main
+    (2026-12-01: a ledger row on main failed `foundation` on every open pull request). Those closes are held; conflict closes still go."""
+    red = [c for c in close if "failing check" in c[1]]
+    if len(red) >= 3 and len(red) * 2 >= n_open: return [c for c in close if c not in red], red
+    return close, []
 def main(argv):
     repo = os.environ.get("GITHUB_REPOSITORY", "ultrastable/ultrastable")
     try:
@@ -55,6 +61,8 @@ def main(argv):
             try: p["since"] = since(repo, p["number"])
             except Exception as e: unread.append(p["number"]); print(f"#{p['number']} label time unmeasured: {e}")
     close, stale = read(prs)
+    close, held = base_guard(close, len(prs))
+    if held: print(f"RED-CLOSE-2: {len(held)} of {len(prs)} open pull requests are red at once, which points at main, not at them; none closed for a failing check this pass")
     if "--apply" in argv:
         for n, why in close:
             try:

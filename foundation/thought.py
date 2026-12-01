@@ -69,6 +69,14 @@ def pieces(paper: dict, study: dict, cfg: dict) -> dict:
     fact = f"Measured: {_label(lead)} = {_val(lead)}."
     out = {}
     lim = cfg["channels"]["bluesky"]["limit"]
+    px = paper.get("posts") or {}
+    if px.get("short") and px.get("medium") and px.get("long"):  # RESEARCH-VOICE-1: a paper with its own essay is announced in its own words, not the shared template
+        out["bluesky"] = f"{px['short']}\n{hk['short']} {url}"
+        tail = f"\n\n{hk['medium']} {ps['url']}\n\n{url}"
+        out["mastodon"] = _clip(px["medium"], cfg["channels"]["mastodon"]["limit"] - len(tail)) + tail
+        out["linkedin"] = "\n\n".join([paper["title"], px["long"], f"Measured in the system's own records: {_label(lead)} = {_val(lead)}.",
+                                         hk["long"].format(ps_what=ps["what"]) + f" {ps['url']}", f"Full paper, method and limits: {url}"])
+        return out
     head = f"Common belief: {mp['short']}\nOur records: {paper['met']} of {paper['total']} tests met."
     tail = f"{hk['short']} {url}"
     room = lim - len(head) - len(tail) - 2

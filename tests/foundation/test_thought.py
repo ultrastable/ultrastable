@@ -36,13 +36,16 @@ class Thought(unittest.TestCase):
                 self.assertEqual(T.guard(t, ch, p, self.cfg, self.st[p["study_id"]]), [], (p["slug"], ch))
             for ch in ("mastodon", "linkedin"):
                 self.assertIn("Practical Solutions", ps[ch], "the spotlight is shared")
-            self.assertIn(f"{p['met']} of {p['total']}", ps["linkedin"])
+            if p.get("posts"):  # RESEARCH-VOICE-1: a paper with its own essay is announced in its own words
+                self.assertIn(p["posts"]["long"], ps["linkedin"]); self.assertIn(p["posts"]["short"], ps["bluesky"]); self.assertNotIn("Common belief", ps["mastodon"])
+            else:
+                self.assertIn(f"{p['met']} of {p['total']}", ps["linkedin"])
 
     def test_guard_refuses_invented_numbers_ridicule_and_missing_hook(self):
         p = self.data["papers"][0]
         st = self.st[p["study_id"]]
         good = T.pieces(p, st, self.cfg)["mastodon"]
-        self.assertTrue(any("number 9999" in e for e in T.guard(good.replace("Common belief", "9999 people think"), "mastodon", p, self.cfg, st)))
+        self.assertTrue(any("number 9999" in e for e in T.guard("9999 people think. " + good, "mastodon", p, self.cfg, st)))
         self.assertTrue(any("blocked" in e for e in T.guard(good + " what a stupid idea", "mastodon", p, self.cfg, st)))
         self.assertTrue(any("hook" in e for e in T.guard(good.replace("Ultrastable runs on Ultrastable", "Ultrastable"), "mastodon", p, self.cfg, st)))
         self.assertTrue(any("link" in e for e in T.guard(good.replace("https://ultrastable.io/research/", "https://example.org/"), "mastodon", p, self.cfg, st)))
