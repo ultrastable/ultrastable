@@ -1,0 +1,13 @@
+{
+  "id": "Q-COVERAGE-TENANT-ULTRASTABLE-REPLICATION-LEDGER",
+  "title": "Q-COVERAGE-TENANT-ULTRASTABLE-REPLICATION-LEDGER: tenant ultrastable/replication-ledger failing",
+  "body": "**Owner:** operations\n**Trigger:** coverage pass: tenant ultrastable/replication-ledger is failing: https://replication-ledger.ultrastable.app/api/outcomes -> 404: no valid outcome feed (the tenant must serve its goals there)\n**Done check:** cmd:python3 -m foundation coverage --probe tenant ultrastable/replication-ledger\n**Status:** open\n\nCOVERAGE-1: Find why the live reading fails, repair the component or its loop, deploy, and verify the reading is healthy. The item closes only when the probe reads the component healthy live.\n\nsize: M",
+  "labels": [
+    "role:operations",
+    "agent-ready",
+    "coverage",
+    "ignition"
+  ],
+  "milestone": "Now",
+  "workstream": "Coverage"
+}
