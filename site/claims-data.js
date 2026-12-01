@@ -3954,8 +3954,6 @@ export default {
  "summary": {
   "drift": 0,
   "pass": 436,
-  "sentences": 409,
-  "text_only": 402,
   "total": 436
  }
 };
