@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-12-01-the-ai-governor-decides-on-the-measured-account-total-not-it",
+    "kind": "lesson",
+    "date": "2026-12-01",
+    "title": "The AI governor decides on the measured account total, not its own over-count",
+    "body": "AI-GOV-MEASURED-1: the tick's estimate of its own model usage (70967 neurons) exceeded Cloudflare's measurement for the whole account (46550), so the governor held the platform in crawl and the managers dispatched nothing. measuredUsage caps the estimate at the measured total; budget.test.js ran and passes. Live: n/a until the tick redeploys.",
+    "probe": "grep:seed/worker/src/budget.js::AI-GOV-MEASURED-1"
+  },
+  "kind": "lesson",
+  "title": "The AI governor decides on the measured account total, not its own over-count",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}
