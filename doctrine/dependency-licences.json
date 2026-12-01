@@ -200,9 +200,9 @@
    "spdx": "MIT",
    "verdict": "ok",
    "where": [
+    ".github/workflows/coverage.yml",
     ".github/workflows/executor.yml",
-    ".github/workflows/loop.yml",
-    ".github/workflows/outcome-watch.yml"
+    ".github/workflows/loop.yml"
    ]
   }
  ]
