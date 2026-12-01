@@ -4,6 +4,8 @@
 Ultrastable is the foundation for any autonomous system.
 
   python3 -m foundation stewardship --check    exit 1 naming each component with no monitoring or no improving manager and loop
+  python3 -m foundation stewardship --live     read the runtime: exit 1 naming each component whose monitoring or improving manager is not ticking
+                                               (missing, late, stopped or unmeasured); this is detector stewardship-live
   python3 -m foundation stewardship --report   every component with its kind, managers and loops, as JSON
 
 Components are read, never typed: live repositories and their Workers and front ends from doctrine/fleet-map.json, workflows from
@@ -74,8 +76,29 @@ def evaluate(root=REPO) -> tuple[list[dict], list[str]]:
     return rows, problems
 
 
+def live(root=REPO, states=None) -> list[str]:
+    """A component is stewarded only while both its managers tick in the runtime. Unmeasured is never stewarded."""
+    if states is None:
+        from . import managers
+        states = {m["id"]: m["state"] for m in managers.live(root)}
+    rows, problems = evaluate(root)
+    for r in rows:
+        for side in ("monitor", "improve"):
+            st = states.get(r[side]["manager"], "missing")
+            if st not in ("ticking", "off"):
+                problems.append(f"{r['id']}: {side} manager {r[side]['manager']} is {st}")
+    return problems
+
+
 def main(argv=None) -> int:
     argv = argv or sys.argv[1:]
+    if "--live" in argv:
+        problems = live()
+        bad = sorted({p.split(": ", 1)[1] for p in problems if ": " in p})
+        for b in bad:
+            print(b)
+        print(f"stewardship live: {len(problems)} component-manager gap(s)")
+        return 1 if problems else 0
     rows, problems = evaluate()
     if "--report" in argv:
         print(json.dumps({"components": rows, "problems": problems}, indent=1))

@@ -30,3 +30,14 @@ class Stewardship(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StewardshipLive(unittest.TestCase):
+    def test_component_is_unstewarded_unless_both_managers_tick(self):
+        rows, _ = stewardship.evaluate(REPO)
+        mgrs = {r[s]["manager"] for r in rows for s in ("monitor", "improve")}
+        self.assertEqual(stewardship.live(REPO, {m: "ticking" for m in mgrs}), [])
+        states = {m: "ticking" for m in mgrs}
+        states["uiux-manager"] = "unmeasured"
+        gaps = stewardship.live(REPO, states)
+        self.assertTrue(gaps and all("uiux-manager is unmeasured" in g for g in gaps))
