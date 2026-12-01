@@ -24,7 +24,7 @@ import json, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import ledger
+from . import cloudevents, ledger
 
 REPO = Path(__file__).resolve().parents[1]
 REGISTRY, LEDGER, PORTFOLIO = "doctrine/outcomes.json", "ops/outcomes.jsonl", "ops/portfolio.json"
@@ -203,6 +203,35 @@ def allocate(verdicts: dict) -> dict:
     return {"tenants": tenants, "stalled_any": any(t["failing"] for t in tenants.values())}
 
 
+def _event(r: dict) -> dict:
+    """LEDGER-EVENTS-1: one ledger row as a CloudEvents 1.0 envelope. The id is the row's own identity (tenant, metric, kind, time), so a row wrapped
+    twice is the same event; ledger.rows() hands back the payload, so every reader sees the row as before."""
+    kind = "escalation" if r.get("event") == "escalate" else "reading"
+    who = f"{r.get('tenant', '-')}/{r.get('metric', '-')}" + (f"/{r.get('item', '-')}/{r.get('level', '-')}" if kind == "escalation" else "")
+    at = r.get("at") if isinstance(r.get("at"), str) and re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", r.get("at") or "") else False
+    return cloudevents.event("outcomewatch", kind, "foundation/outcomewatch", r, subject=who, id=f"outcomewatch-{kind}-{who}-{r.get('at', '')}".replace("/", "-"), time=at)
+
+
+def wrap_ledger(root=REPO) -> int:
+    """LEDGER-EVENTS-1 (measured 2026-12-01): the first pass after OUTCOMEWATCH-1 merged wrote plain rows, and `openstd --check` reads an event ledger
+    that is not CloudEvents 1.0 as a new bespoke format, so the foundation job failed on main and on every pull request that carried the file. Rows
+    already in the ledger that are not envelopes are wrapped in place, once; returns how many were wrapped."""
+    p = Path(root) / LEDGER
+    if not p.is_file():
+        return 0
+    out, n = [], 0
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        if not cloudevents.is_event(r):
+            r, n = _event(r), n + 1
+        out.append(json.dumps(r, sort_keys=True))
+    if n:
+        p.write_text("\n".join(out) + "\n", encoding="utf-8")
+    return n
+
+
 def run(root=REPO, apply=False, now=None, fetcher=fetch) -> dict:
     root, now = Path(root), now or datetime.now(timezone.utc)
     reg = load(root)
@@ -215,7 +244,8 @@ def run(root=REPO, apply=False, now=None, fetcher=fetch) -> dict:
     esc = delivery(root, bad, reg, now, rows=allrows)
     written = []
     if apply:
-        ledger.append(root, LEDGER, new + esc)
+        wrap_ledger(root)
+        ledger.append(root, LEDGER, [_event(r) for r in new + esc])
         for j in filed:
             p = _issue_path(root, j["id"])
             if not p.exists():

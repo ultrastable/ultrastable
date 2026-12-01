@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-ledger-events-1-a-new-event-ledger-is-written-as-cloudevents",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "LEDGER-EVENTS-1: a new event ledger is written as CloudEvents from its first row",
+  "body": "Measured 2026-12-01: OUTCOMEWATCH-1 (#3093) merged at 18:02 and its first pass at 18:13 appended four plain rows to ops/outcomes.jsonl. openstd --check reads an event ledger whose first or last line is not a CloudEvents 1.0 envelope as a new bespoke format, so the foundation job failed on main and on every pull request whose merge carried the file (#3098 at 18:35). foundation/outcomewatch.py now writes each row as an envelope whose id is the row's own identity, and wraps rows already in the ledger in place once; ledger.rows() unwraps, so readers see the same rows. The four rows on main were wrapped by that function.",
+  "probe": "grep:foundation/outcomewatch.py::def wrap_ledger",
+  "session": "session_0156nqDufSAJUwj89zUfvMv7"
+ },
+ "kind": "lesson",
+ "title": "LEDGER-EVENTS-1: a new event ledger is written as CloudEvents from its first row",
+ "session": "session_0156nqDufSAJUwj89zUfvMv7"
+}
