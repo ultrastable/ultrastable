@@ -7684,6 +7684,22 @@
    "title": "Self-compliance is one figure per component",
    "body": "SELF-COMPLIANCE-1: foundation/selfcompliance.py audits each platform component with its own check and each tenant repo with tenantstd --live; tenant-sync repairs drifted tenants by scaffold PR. First reading 11 of 17: five tenant READMEs say .org while the registry says .app.",
    "probe": "grep:foundation/selfcompliance.py::SELF-COMPLIANCE-1"
+  },
+  {
+   "id": "lesson-2026-12-01-executor-prs-that-deploy-were-opened-without-a-verify-line",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Executor PRs that deploy were opened without a verify line",
+   "body": "The Worker-native executor wrote a Handoff with deploy but no verify, so driftguard failed every such PR (#3054, #2895) and they sat red for days. EXEC-VERIFY-1: verifyFor takes a URL from the item's closing probe, else the deploy target's own health URL. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:seed/worker/src/nativeexec.js::EXEC-VERIFY-1"
+  },
+  {
+   "id": "lesson-2026-12-01-full-merge-passes-rotate-through-every-open-pr",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Full merge passes rotate through every open PR",
+   "body": "MERGE-ROTATE-1: full merge passes walked open PRs newest first and stopped at the 40-call cap, so older green approved PRs were never read and waited over an hour. Passes now start at a rotating offset and stop cleanly at the budget; mergenow.test.js and the kernel tests ran and pass. Live: n/a until the tick Worker redeploys.",
+   "probe": "grep:seed/worker/src/mergenow.js::MERGE-ROTATE-1"
   }
  ]
 }

@@ -43,6 +43,46 @@ export default {
    "total": 113520
   },
   {
+   "area": "doctrine",
+   "quiet_days": 0,
+   "recent7": 47905,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    47905
+   ],
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "total": 47905
+  },
+  {
    "area": "foundation",
    "quiet_days": 0,
    "recent7": 47902,
@@ -83,49 +123,9 @@ export default {
    "total": 47902
   },
   {
-   "area": "doctrine",
-   "quiet_days": 0,
-   "recent7": 47862,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    47862
-   ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
-   "total": 47862
-  },
-  {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 32026,
+   "recent7": 32094,
    "series": [
     0,
     0,
@@ -156,16 +156,16 @@ export default {
     0,
     0,
     0,
-    32026
+    32094
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "total": 32026
+   "total": 32094
   },
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 30999,
+   "recent7": 31603,
    "series": [
     0,
     0,
@@ -196,11 +196,11 @@ export default {
     0,
     0,
     0,
-    30999
+    31603
    ],
-   "share_recent": 0.072,
-   "share_trend": 0.072,
-   "total": 30999
+   "share_recent": 0.073,
+   "share_trend": 0.073,
+   "total": 31603
   },
   {
    "area": "tests/foundation",
@@ -278,8 +278,8 @@ export default {
     0,
     18409
    ],
-   "share_recent": 0.043,
-   "share_trend": 0.043,
+   "share_recent": 0.042,
+   "share_trend": 0.042,
    "total": 18409
   },
   {
@@ -323,7 +323,7 @@ export default {
    "total": 17693
   }
  ],
- "at": "2026-12-01T22:40:43Z",
+ "at": "2026-12-01T22:44:56Z",
  "days": 30,
  "findings": [
   {
@@ -484,7 +484,7 @@ export default {
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1119,
+   "rows": 1120,
    "series": [
     0,
     0,
@@ -515,7 +515,7 @@ export default {
     149,
     97,
     64,
-    74
+    75
    ]
   },
   {
