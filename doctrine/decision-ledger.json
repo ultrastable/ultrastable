@@ -7708,6 +7708,55 @@
    "title": "A merge in one repository no longer invalidates every repository's cached changelog",
    "body": "LIVE-STAMP-REPO-1: the changelog's cache stamp counted unclassified rows across all repositories, so any merge invalidated every repository's kept answer and the readers walked 400 rows again (26,799 rows in 134 calls an hour, the org database's largest reader while the tick ran lean). The count is now per repository; the new test ran and fails without the change and passes with it. Live: n/a.",
    "probe": "grep:seed/worker/src/livechanges.js::LIVE-STAMP-REPO-1"
+  },
+  {
+   "id": "decision-2026-12-01-every-study-carries-its-essay-the-pending-list-is-empty-and-",
+   "kind": "decision",
+   "date": "2026-12-01",
+   "title": "Every study carries its essay: the pending list is empty and a study without one fails the check",
+   "body": "The remaining seven papers (Perez Lopez, Ashby 1956, the Ashby journal, Conant and Ashby, Beer, Powers, von Foerster) now have authored essays, and ESSAY_PENDING is empty. Tests pass and research --check verified 13 studies with no shared headings and wording overlap under the 3% threshold.",
+   "probe": "grep:foundation/research.py::ESSAY_PENDING = set()",
+   "session": "session_0156nqDsxJd4poRv2mkbug9e"
+  },
+  {
+   "id": "lesson-2026-12-01-a-draft-run-s-failed-gate-is-told-apart-by-its-run-id-not-it",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A draft run's failed gate is told apart by its run id, not its start time",
+   "body": "GATE-RUN-ID-1: the draft run's checks gate started after the ready run's jobs on #3141, so the start-order rule read it as a verdict and the server adopted the PR while its real jobs ran. loopowner.failed_checks and lane.sh now count a failed gate only when a job in its own workflow run (from the details URL) did not skip; the replay tests ran and fail without the fix, pass with it. Live: n/a.",
+   "probe": "grep:foundation/loopowner.py::GATE-RUN-ID-1"
+  },
+  {
+   "id": "lesson-2026-12-01-a-pull-request-run-s-lane-does-not-fail-on-merges-the-branch",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A pull-request run's lane does not fail on merges the branch policy reserves for main",
+   "body": "PR-RUN-POLICY-1: scripts/lane.sh counted a branch-policy merge refusal in a pull_request run as a failed run, so the lane check of #3120 went red over other pull requests. The refusal is now logged and the merge is made by the lane workflow on main; test_lane_merger ran and its 14 tests pass. Live: n/a.",
+   "probe": "grep:scripts/lane.sh::PR-RUN-POLICY-1"
+  },
+  {
+   "id": "lesson-2026-12-01-the-executor-sparked-83-times-in-90-minutes-and-never-went",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The executor sparked 83 times in 90 minutes and never went",
+   "body": "Measured from the Actions run list, 2026-12-01 20:45 to 22:15 UTC: 800 runs, of them 249 ciwatch, 182 watchdog, 92 executor, 92 worklog, 84 lane and 73 checks. 83 executor sparks each held a runner for 21 s and decided not to go, because a spark follows every finished lane run and 66 of the 84 lane runs were skipped or cancelled. Jobs on open PRs sat queued over 20 minutes in the same window. SPARK-REAL-RUN-1: a spark follows only a lane or deploy run that succeeded. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:.github/workflows/executor.yml::SPARK-REAL-RUN-1"
+  },
+  {
+   "id": "lesson-2026-12-01-the-test-halves-were-timing-out-at-their-own-duration",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The test halves were timing out at their own duration",
+   "body": "tests-a ran 369 s and 371 s against an 8 minute limit and was cancelled at 463 s on PR 3127, the PR that fixes red main. The same lesson was already written on the fast job on 2026-11-27 and not applied to the test halves. TESTS-TIMEOUT-1: both halves get 15 minutes. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:.github/workflows/checks.yml::TESTS-TIMEOUT-1"
+  },
+  {
+   "id": "lesson-2026-12-01-the-workflow-token-s-hourly-api-quota-ran-out-and-the-lane-k",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "The workflow token's hourly API quota ran out and the lane kept going",
+   "body": "At 21:45 UTC on 2026-12-01, with about 30 PRs open, GitHub answered the lane with 'API rate limit exceeded for installation'. The pass read the error text as run ids, and the collisions check on other PRs died on HTTP 403. LANE-QUOTA-1: the lane reads its remaining quota first (a free call) and skips the pass under a floor of 60; a run id must be a number. Nothing yet measures which loop spends the quota. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:scripts/lane.sh::LANE-QUOTA-1"
   }
  ]
 }
