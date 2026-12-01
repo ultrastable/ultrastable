@@ -10,6 +10,16 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-01
 
+- 2026-12-01: fix(stalls): bound evidence ledgers, fleet runs after a failure, prbound first-label cap, no update-branch over running checks (#3114)
+- 2026-12-01: ZERO-MINUTES-1: worker merged #3117
+- 2026-12-01: research: remove the formulaic voice, add a lint that keeps it out (#3117)
+- 2026-12-01: RESEARCH-VOICE-1: the remaining seven essays; essay required for every study (2/2) (#3146)
+- 2026-12-01: A pull-request run's lane does not fail on merges the branch policy reserves for main (#3126)
+- 2026-12-01: Stop the executor sparking after lane runs that did nothing (#3142)
+- 2026-12-01: A draft run's failed gate is told apart by its run id, not its start time (#3143)
+- 2026-12-01: Lane skips a pass when its API quota is spent (#3139)
+- 2026-12-01: ZERO-MINUTES-1: worker merged #3144
+- 2026-12-01: ROADMAP-AGENT-STANDARDS-WAVE: QNFO.REACH #7: standards wave STD-4 to STD-14, click-first (#3144)
 - 2026-12-01: Full merge passes rotate through every open PR (#3138)
 - 2026-12-01: Give executor PRs the verify line their checks require (#3111)
 - 2026-12-01: ZERO-MINUTES-1: worker merged #3140

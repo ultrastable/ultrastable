@@ -164,7 +164,11 @@ def main(argv=None) -> int:
         if not n:
             print("collisions: no PR number (pass --pr N or PR_NUMBER); nothing to compare")
             return 0
-        bad = prs(repo, int(n), token)
+        try:
+            bad = prs(repo, int(n), token)
+        except urllib.error.HTTPError as e:  # COLLISIONS-READ-1: a 403/429/5xx from the API read is unmeasured, never a red check; the PR was blocked by a rate limit, not by a clash
+            print(f"collisions: unmeasured (GitHub API HTTP {e.code}); the migration-number check above still ran")
+            return 0
         for b in bad:
             print(f"collisions: PR #{n} clashes with older open PR {b}")
         if not bad:
