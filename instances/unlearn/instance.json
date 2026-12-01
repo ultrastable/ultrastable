@@ -64,5 +64,11 @@
   },
   "facts": {
     "has_institution": false
+  },
+  "system_test": {
+    "loop": "An hourly cron re-grades every entry and every six hours discovery walks Europe PMC for new papers; a guarded draft publishes itself unless readers vote it down.",
+    "measure": "share of entries whose evidence was checked within 7 days (/api/freshness) and the reader shift share, target 0.3 (/api/metrics)",
+    "upkeep": "new reviews and replications are published every week, sources rot and grades must move when the evidence does",
+    "run_cost": "5 USD a month for the back end, with an AI cap of 200 calls a day"
   }
 }

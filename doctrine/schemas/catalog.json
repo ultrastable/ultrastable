@@ -987,6 +987,14 @@
       "url": "self-baseline.schema.json"
     },
     {
+      "name": "self-compliance.json",
+      "description": "Contract for doctrine/self-compliance.json",
+      "fileMatch": [
+        "doctrine/self-compliance.json"
+      ],
+      "url": "self-compliance.schema.json"
+    },
+    {
       "name": "self-improvement.json",
       "description": "Contract for doctrine/self-improvement.json",
       "fileMatch": [

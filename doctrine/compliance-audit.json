@@ -12,6 +12,7 @@
   {"id": "docs", "what": "every document has a consumer", "probe": ["docs_audit", "--check"]},
   {"id": "managers", "what": "every role is a running loop", "probe": ["managers", "--check"]},
   {"id": "platform-repos", "what": "every repository is declared", "probe": ["platformaudit", "--check"]},
-  {"id": "outcomes", "what": "outcome managers cover every tenant", "probe": ["outcomewatch", "--check"]}
+  {"id": "outcomes", "what": "outcome managers cover every tenant", "probe": ["outcomewatch", "--check"]},
+  {"id": "pilot-test", "what": "every active app answers the four /pilot questions it sells in its own manifest", "probe": ["selfcomply", "--check"]}
  ]
 }

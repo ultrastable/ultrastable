@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ultrastable.io/schemas/doctrine/self-compliance.schema.json",
+  "title": "self-compliance (doctrine/self-compliance.json)",
+  "description": "Contract for doctrine/self-compliance.json. Generated as a floor by `python3 -m foundation configschema --gen`; tighten it by hand, it is never overwritten.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "type": "string"
+    },
+    "version": {
+      "type": "number"
+    },
+    "answer_keys": {
+      "type": "object",
+      "properties": {
+        "loop": {
+          "type": "string"
+        },
+        "measure": {
+          "type": "string"
+        },
+        "upkeep": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "string"
+        }
+      }
+    },
+    "interval_words": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "min_answer_chars": {
+      "type": "number"
+    },
+    "exempt": {
+      "type": "object",
+      "properties": {
+        "qnfo": {
+          "type": "string"
+        },
+        "demo-child": {
+          "type": "string"
+        },
+        "spinoffs": {
+          "type": "string"
+        }
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "_doc",
+    "answer_keys",
+    "exempt",
+    "interval_words",
+    "min_answer_chars",
+    "version"
+  ]
+}
