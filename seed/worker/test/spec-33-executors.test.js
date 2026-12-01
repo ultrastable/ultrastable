@@ -128,7 +128,7 @@ test('US-33-R64: the Worker-native executor alternates its two queues by ten-min
   const db = codeDb(); const g = nativeGh(); const bodies = []; const f = async (u, o = {}) => { if (o.method === 'POST' && u.endsWith('/pulls')) bodies.push(JSON.parse(o.body)); return g.f(u, o); };
   const r = await runNative(nenv(db), { fetchImpl: f, agent, now: T_EVEN });
   assert.equal(r.ok, true); assert.match(r.url, /pull\/7$/); const branch = g.calls.find(c => c.path === '/repos/o/r/git/refs').body.ref; assert.match(branch, /^refs\/heads\/worker\/rm-2-\d{12}$/, 'the highest priority value is taken first (RM-2 is 9, RM-1 is 5)');
-  assert.match(bodies[0].body, /## Handoff\nitem: RM-2\nagent: worker-native \(workers-ai-glm\)\ndeploy: ultrastable-tick\n$/); assert.equal(bodies[0].base, 'main'); assert.match(bodies[0].title, /^RM-2: /);
+  assert.match(bodies[0].body, /## Handoff\nitem: RM-2\nagent: worker-native \(workers-ai-glm\)\nverify: GET https:\/\/ultrastable-tick\.ultrastable\.workers\.dev\/health expect "ok"\ndeploy: ultrastable-tick\n$/); assert.equal(bodies[0].base, 'main'); assert.match(bodies[0].title, /^RM-2: /);
   const it = db.raw.prepare("SELECT status, blocker FROM items WHERE id = 'RM-2'").get(); assert.equal(it.status, 'blocked'); assert.match(it.blocker, /^in-pr: https:\/\/github\.com\/o\/r\/pull\/7 \| agent: worker-native \| model: @cf\/zai-org\/glm-4\.7-flash$/);
   assert.match(db.raw.prepare("SELECT blocker FROM items WHERE id = 'OW-1'").get().blocker, /^owner-only/, 'an owner-only item is never taken');
   const again = await runDbQueue(nenv(db), { fetchImpl: g.f, agent, now: T_EVEN }); assert.equal(again.ok, true, 'the other needs-code item is next');
