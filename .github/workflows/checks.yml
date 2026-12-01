@@ -165,6 +165,7 @@ jobs:
           python3 -m foundation cleanroom --check  # CLEANROOM-1: the clean-room bootstrap is wired and scheduled
           python3 -m foundation fullstack --check  # FULLSTACK-1: repository, back end and public front end for every system
           python3 -m foundation fleetcontract --check  # FLEET-CONTRACT-1: every live system carries the one contract module; one surface list
+          python3 -m foundation selfcomply --check  # SELF-COMPLY-1: every active app passes the four /pilot questions it sells
           python3 -m foundation tenantstd --check  # TENANT-STANDARD-1: every tenant vendors the standard's base files; one scaffold writes every standard file
           python3 -m foundation fleetmap --check  # FLEET-MAP-1: every repository of the org is one row; every copy names its source and its sync
           python3 -m foundation surfaces --check  # SYSTEM-MANIFEST-1: the kernel manifest is valid and every surface equals what it renders

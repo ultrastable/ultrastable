@@ -1,4 +1,5 @@
-# SPDX-License-Identifier: LicenseRef-Ultrastable
+# SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
+# Copyright (c) Ultrastable
 import unittest
 import _repo  # noqa: E402  (tests/foundation is on sys.path under discover)
 from foundation import kernellock

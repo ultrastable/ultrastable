@@ -1108,3 +1108,6 @@ Rowan: "Ashby's website is a wealth of useful information to incorporate in Ultr
 
 ## 2026-11-27: round 2 lands as ten bounded slices (Session: session_0156nqDroaiS542i2iu8RdAL)
 Slice 1 carries the requirement-id forms and reuse report in `scripts/spec_ids.py`, the protected-path reason check in `scripts/protected_paths.py` and the self-host record parser in `workers/tools/selfhost_check.py` and `review_gate.py`, with their tests; the duplicate-definition check of `spec_ids --check` stays strict. Protected paths of a split landing travel in one slice, the first. Generated files are left to main's regeneration (PR-NO-GENERATED-1).
+
+## 2026-12-01: SELF-COMPLY-1, every app passes the test /pilot sells
+Rowan: "All ultra-stable apps must be fully self-compliant." The pilot asks four questions of a customer's system (loop, measure, upkeep, cost, in `doctrine/pilot-offer.json`). `python3 -m foundation selfcomply --check` (in checks.yml, data `doctrine/self-compliance.json`) fails when an active app's own manifest does not answer all four, states no loop interval, has no goals or has no monthly budget. Ultrastable itself and Unlearn had no answers; both now do. A question added to /pilot fails every app until it is answered. QNFO is exempt by name with its reason. Eight files carried the short `LicenseRef-Ultrastable` header and now carry the USL-1.0 pair.

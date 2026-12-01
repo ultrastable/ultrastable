@@ -1,0 +1,12 @@
+{
+ "_doc": "SELF-COMPLY-1 (Rowan, 2026-12-01: \"All ultra-stable apps must be fully self-compliant\"): every Ultrastable app passes the test that /pilot sells. The four questions come from doctrine/pilot-offer.json who_for.questions, so a question added to the page fails every app until it answers it. Read by foundation/selfcomply.py (--check in checks.yml). An app in state planned or retired, or with no entry in doctrine/tenant-repos.json, is measured, never failed. The cost answer must state a figure. An exempt slug names its reason.",
+ "version": 1,
+ "answer_keys": {"loop": "loop", "measure": "measure", "upkeep": "upkeep", "cost": "run_cost"},
+ "interval_words": ["hour", "hourly", "daily", "day", "week", "weekly", "minute", "every", "cron", "tick"],
+ "min_answer_chars": 20,
+ "exempt": {
+  "qnfo": "QNFO is the separate research fleet the platform was generalised from, not an Ultrastable app; its manifest records adoption only (instance.json kind research, budget 0).",
+  "demo-child": "fixture for the bootstrap tests, no manifest of its own",
+  "spinoffs": "registry folder, not an app"
+ }
+}

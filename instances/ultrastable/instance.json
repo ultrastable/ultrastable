@@ -14,5 +14,6 @@
   "disclosure": {"public_allowed": true, "gate": "none", "safe_now_only": false},
   "ip": {"has_invention": false, "priority_filed": false, "has_practitioner": false},
   "budget": {"usd_per_month": 30, "plan": "paid", "actions_minutes_monthly": 2000},
-  "spend": {"target_usd_day": 5, "soft": true, "tenants": [{"id": "ultrastable", "share": 0.6, "scripts": ["ultrastable-*"]}, {"id": "practical-solutions", "share": 0.4, "scripts": ["tenant-ps-*"]}]}
+  "spend": {"target_usd_day": 5, "soft": true, "tenants": [{"id": "ultrastable", "share": 0.6, "scripts": ["ultrastable-*"]}, {"id": "practical-solutions", "share": 0.4, "scripts": ["tenant-ps-*"]}]},
+  "system_test": {"loop": "Every 10 minutes the seed Worker's cron tick reads the work queue, dispatches items to agents, and the server-side lane merges each green pull request, deploys it and probes the result.", "measure": "the metrics in instances/ultrastable/objectives.json (M-tick-heartbeat, M-acting, M-closing, M-site-up and the rest), each with a limit that can breach", "upkeep": "CI failures, model retirements, Cloudflare and GitHub changes and new owner rules arrive every week and each becomes a work item", "run_cost": "30 USD a month (Workers Paid plus usage), kept under the soft daily throttle in instances/ultrastable/cost-budgets.json"}
 }
