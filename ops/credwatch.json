@@ -2,7 +2,7 @@
  "rows": [
   {
    "name": "CF_DEPLOY_TOKEN",
-   "state": "unmeasured",
+   "state": "ok",
    "expires": null
   },
   {
@@ -19,7 +19,7 @@
   },
   {
    "name": "GITHUB_ADMIN_APP",
-   "state": "unmeasured",
+   "state": "ok",
    "expires": null
   },
   {

@@ -1015,3 +1015,4 @@
 {"at": "2026-11-30T23:35:41Z", "clocks": 49, "kind": "beat", "seq": 1013, "stalled": 5, "stalled_ids": ["unlearn-beat", "what-works-beat", "replication-ledger-beat", "open-questions-beat", "base-rates-beat"], "unmeasured": 0}
 {"at": "2026-11-30T23:46:29Z", "clocks": 49, "kind": "beat", "seq": 1014, "stalled": 5, "stalled_ids": ["unlearn-beat", "what-works-beat", "replication-ledger-beat", "open-questions-beat", "base-rates-beat"], "unmeasured": 0}
 {"at": "2026-12-01T00:17:14Z", "clocks": 49, "kind": "beat", "seq": 1015, "stalled": 5, "stalled_ids": ["unlearn-beat", "what-works-beat", "replication-ledger-beat", "open-questions-beat", "base-rates-beat"], "unmeasured": 0}
+{"at": "2026-12-01T00:22:57Z", "clocks": 49, "kind": "beat", "seq": 1016, "stalled": 5, "stalled_ids": ["unlearn-beat", "what-works-beat", "replication-ledger-beat", "open-questions-beat", "base-rates-beat"], "unmeasured": 0}
