@@ -7899,6 +7899,23 @@
    "title": "A test that makes itself true closes nothing",
    "body": "NATIVE-MODULE-1: the executor's one merged change of the day, #3144, was a single new test. It called require() in a repository of ES modules, wrote the standards register from inside the test, and looked for an entry the register does not hold. The executor now turns that shape away before it opens a pull request: CommonJS in a JavaScript file, a test that writes outside a temporary directory, and a change made only of tests the item does not name. The prompt states the same three rules. Session: session_0156nqDtPh6QACwoBYcjAain",
    "probe": "grep:seed/worker/src/nativeexec.js::NATIVE-MODULE-1"
+  },
+  {
+   "id": "lesson-2026-12-01-a-shared-budget-needs-a-meter-on-each-spender",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A shared budget needs a meter on each spender",
+   "body": "QUOTA-METER-1: the workflow token's hourly API quota ran out several hours running on 2026-12-01 and no log said which loop spent it. The lane pass now prints what it started and ended with, and the collisions check prints how many calls it made and what the response headers say is left. The numbers land in the run logs, where the next reading of the spend comes from. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:scripts/lane.sh::QUOTA-METER-1"
+  },
+  {
+   "id": "lesson-2026-12-01-a-template-leak-is-counted-in-the-published-papers-and-page-",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A template leak is counted in the published papers and page data, and the research list page groups papers instead of repeating one row",
+   "body": "Rowan, 2026-12-01: the research papers read as stamped from a template and every entry on /research had identical formatting. foundation/prose.py now fails on placeholder text (an unfilled field, TODO, undefined, NaN, [object Object]) in research/papers and the page data, and binds the lesson no-template-leaks to its tests. site/research.js groups papers by how many findings hold and shows each paper's own opening line. Repeated phrasing across papers is checked where the papers are generated (the parallel research change), not here, so the two do not duplicate.",
+   "probe": "grep:foundation/prose.py::LEAK",
+   "session": "session_0156nqDv2LkwoVhTQKXeix15"
   }
  ]
 }
