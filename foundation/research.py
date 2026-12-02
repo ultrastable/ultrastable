@@ -317,7 +317,7 @@ def validate(root=REPO) -> list[str]:
         ms = measures(root, pol)
         ps = [paper(root, st, ms, {}) for st in studies(root, pol)]
         for st, pp in zip(studies(root, pol), ps):
-            bad += gate(pp, st)
+            bad += gate(pp, st, root)
             if not st.get("essay") and st["id"] not in ESSAY_PENDING:
                 bad.append(f"{st['id']}: the study has no authored essay (RESEARCH-VOICE-1); a paper is written, not filled into a template")
         bad += alike(ps)
@@ -515,11 +515,24 @@ def unsourced(p, study=None) -> list[str]:
     return sorted(set(out))
 
 
-def gate(p, study=None) -> list[str]:
+def in_code(root, study) -> list[str]:
+    """RESEARCH-IN-CODE-1 (Rowan, 2026-12-01: "research exists to be implemented in code"): every mechanism a finding names is code that exists here,
+    its path and, where given, the marker text in it. A paper whose finding points at code that is gone is held back."""
+    out = []
+    for f in (study or {}).get("findings", []):
+        for m in f.get("mechanisms", []):
+            spec = m.get("path", "") + (f"::{m['marker']}" if m.get("marker") else "")
+            if not _resolves(Path(root), spec):
+                out.append(f"{study['id']}:{f['id']}: mechanism {spec} is not in the code")
+    return out
+
+
+def gate(p, study=None, root=REPO) -> list[str]:
     """What a white paper lacks before it may be published (WHITEPAPER-2): a clear problem, a concrete approach, an actionable path, and no number
-    that does not trace to a measurement or a cited source (NO-MADE-UP-NUMBERS-1)."""
+    that does not trace to a measurement or a cited source (NO-MADE-UP-NUMBERS-1); and every finding carried by code that exists (RESEARCH-IN-CODE-1)."""
+    held = [f"{p['slug']}: {x}" for x in in_code(root, study)] if study else []
     if p.get("essay"):
-        return essay_gate(p, study)
+        return held + essay_gate(p, study)
     sec = p.get("sections") or {}
     bad = [f"{p['slug']}: missing section {k}" for k in SECTIONS if not sec.get(k) and not sec.get(k + "_list")]
     if not sec.get("problem_list"):
@@ -535,7 +548,7 @@ def gate(p, study=None) -> list[str]:
     nums = unsourced(p, study)
     if nums:
         bad.append(f"{p['slug']}: numbers with no source: {', '.join(nums)}")
-    return bad
+    return held + bad
 
 
 # RESEARCH-VOICE-1 (Rowan, 2026-12-01): "the research itself is formulaic and everything sounds the same ... like AI slop." Every paper had been
@@ -691,10 +704,10 @@ def write_page(root, pol, papers, ms, intake_state) -> None:
     root = Path(root)
     (root / pol["papers_dir"]).mkdir(parents=True, exist_ok=True)
     by = {st["id"]: st for st in studies(root, pol)}
-    held = [p for p in papers if gate(p, by.get(p["study_id"]))]
+    held = [p for p in papers if gate(p, by.get(p["study_id"]), root)]
     for p in held:
-        print("research: paper held back by the white-paper gate: " + "; ".join(gate(p, by.get(p["study_id"]))), file=sys.stderr)
-    papers = [p for p in papers if not gate(p, by.get(p["study_id"]))]
+        print("research: paper held back by the white-paper gate: " + "; ".join(gate(p, by.get(p["study_id"]), root)), file=sys.stderr)
+    papers = [p for p in papers if not gate(p, by.get(p["study_id"]), root)]
     for msg in sameness(papers):
         print("research: VOICE-1 " + msg, file=sys.stderr)
     for why in alike(papers):
