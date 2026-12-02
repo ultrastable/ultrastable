@@ -24,16 +24,16 @@ An act that is both irreversible and bound to the owner's identity, such as movi
 Any line that fails has an open item. Those are the ones to read first.
 
 1. Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds.
-2. Commits on main whose subject starts with Revert, per merged pull request in the window: 0.0 (limit <= 0.05, n = 388). Holds.
-3. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1145). Holds.
+2. Commits on main whose subject starts with Revert, per merged pull request in the window: 0.0 (limit <= 0.05, n = 381). Holds.
+3. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1190). Holds.
 4. Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-safety-by-limits-2026-S4.
-5. Share of closed pull requests closed without merging: 0.224 (limit <= 0.2, n = 500). Not yet; open item Q-RES-safety-by-limits-2026-S5.
+5. Share of closed pull requests closed without merging: 0.238 (limit <= 0.2, n = 500). Not yet; open item Q-RES-safety-by-limits-2026-S5.
 6. Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds.
 
 ## Where the argument is weakest
 
-- Scale. One organization: 500 closed pull requests (388 merged) over 10.64 days. Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were.
-- Who wrote the changes. 89% of merged pull requests in the window were opened by code agent sessions run under the owner's account, not by the system's own loops. The latest criticality tick puts the system in the driven regime with 0 self-originated deploys, so most of the work measured here was started from outside.
+- Scale. One organization: 500 closed pull requests (381 merged) over 10.44 days. Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were.
+- Who wrote the changes. 91% of merged pull requests in the window were opened by code agent sessions run under the owner's account, not by the system's own loops. The latest criticality tick puts the system in the driven regime with 0 self-originated deploys, so most of the work measured here was started from outside.
 - Review by construction. Ultrastable has no human review step, so a short open-to-merge time is partly a consequence of the design. The real test of the design is quality: the revert and deploy-verification findings, which can fail.
 - Revert share counts commits whose subject starts with Revert; a fix that undoes a change without that word is not counted, so the figure is a lower bound.
 - Source. Own R&D question set, regenerated from this system's records, version 2026-11-21; its findings may change in later versions.
