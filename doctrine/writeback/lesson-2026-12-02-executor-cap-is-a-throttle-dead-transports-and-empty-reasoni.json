@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-02-executor-cap-is-a-throttle-dead-transports-and-empty-reasoni",
+  "kind": "lesson",
+  "date": "2026-12-02",
+  "title": "Executor cap is a throttle; dead transports and empty reasoning replies do not spend it",
+  "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. 2026-12-02: the site AI route answered 502 to every rung, 90 failed attempts filled the 48/day cap and halted the executor after the fix deployed. CAP-THROTTLE-1: attempts where no model answered do not count, and past the cap one attempt an hour still runs. LADDER-EMPTY-1: a reasoning model with empty content (finish_reason=length) passes to the next rung in the same attempt.",
+  "probe": "grep:foundation/clock.py::CAP-THROTTLE-1",
+  "session": "session_0156nqDuRp7b7awPx2U21uNr"
+ },
+ "kind": "lesson",
+ "title": "Executor cap is a throttle; dead transports and empty reasoning replies do not spend it",
+ "session": "session_0156nqDuRp7b7awPx2U21uNr"
+}

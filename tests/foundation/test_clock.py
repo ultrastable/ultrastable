@@ -28,7 +28,9 @@ class Clock(unittest.TestCase):
 
     def test_chain_is_bounded_and_backs_off(self):
         self.assertEqual(C.should_chain(1, 4, 5, ["success"], 3), (True, "5 takeable item(s), 1 of 4 runs used today"))
-        self.assertFalse(C.should_chain(4, 4, 5, [], 3)[0])          # daily cap
+        self.assertFalse(C.should_chain(4, 4, 5, [], 3)[0])          # daily cap, last attempt just now
+        self.assertTrue(C.should_chain(90, 48, 5, [], 3, since_last_s=3700)[0])   # CAP-THROTTLE-1: past the cap, one an hour
+        self.assertFalse(C.should_chain(90, 48, 5, [], 3, since_last_s=600)[0])
         self.assertFalse(C.should_chain(0, 4, 0, [], 3)[0])          # nothing to do
         self.assertFalse(C.should_chain(0, 4, -1, [], 3)[0])         # queue unreadable
         self.assertFalse(C.should_chain(1, 4, 5, ["failure"] * 3, 3)[0])   # three failures in a row
@@ -55,6 +57,15 @@ class Clock(unittest.TestCase):
                 {"at": "not a time", "host": "github-actions:schedule", "issue": "Q-9", "result": "failed"}]
         self.assertEqual(C.attempts_last_24h(rows, now), 2)
         self.assertTrue(C.should_chain(C.attempts_last_24h(rows, now), 4, 5, ["success"] * 20, 3)[0])  # 20 gated wake-ups no longer fill the cap
+
+    def test_dead_transport_does_not_fill_the_cap(self):  # CAP-THROTTLE-1
+        now = C._ts("2026-12-02T05:00:00Z")
+        dead = {"at": "2026-12-02T04:00:00Z", "host": "github-actions:x", "issue": "Q-1", "result": "failed",
+                "detail": "RuntimeError: every code agent rung failed: workers-ai-glm: HTTPError: HTTP Error 502: Bad Gateway"}
+        real = {**dead, "detail": "ValueError: the FIND text is not in the file", "at": "2026-12-02T04:30:00Z"}
+        self.assertEqual(C.attempts_last_24h([dead, real], now), 1)
+        self.assertEqual(C.last_attempt_age_s([dead, real], now), 1800)
+        self.assertEqual(C.last_attempt_age_s([], now), float("inf"))
 
     def test_wake_ups_are_counted_per_hour_whatever_they_did(self):
         from datetime import datetime, timezone

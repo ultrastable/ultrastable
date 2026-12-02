@@ -93,8 +93,26 @@ class Claims(unittest.TestCase):
     def test_live_unreachable_is_drift_not_pass(self):
         rows, drift = claims.live(ROOT, fetch=lambda u: (_ for _ in ()).throw(OSError("offline")))
         self.assertEqual(len(drift), len(rows)); self.assertTrue(all("unmeasured" in r["detail"] for r in drift))
-        ok_rows, ok_drift = claims.live(ROOT, fetch=lambda u: " ".join(c for l in claims.load(ROOT)["live"] if l["url"] == u for c in l["contains"]))
+        def good(u):  # a body that holds every string and satisfies every JSON assertion made of this url
+            allp = claims.load(ROOT)["live"] + json.loads((Path(ROOT) / "doctrine/live-probes.json").read_text())["probes"]
+            ls = [l for l in allp if l["url"] == u]
+            if not any(l.get("json") for l in ls):
+                return " ".join(c for l in ls for c in l["contains"])
+            doc = {c.strip('"'): {} for l in ls for c in l["contains"]}  # a quoted key string appears as the key itself
+            for a in (a for l in ls for a in l.get("json", [])):
+                *head, last = a["path"].split("."); d = doc
+                for k in head:
+                    d = d.setdefault(k, {})
+                d[last] = a["value"] + 1 if a["op"] == ">" else "ok" if a["op"] == "!=" else a["value"]
+            return json.dumps(doc)
+        ok_rows, ok_drift = claims.live(ROOT, fetch=good)
         self.assertEqual(ok_drift, [])
+
+    def test_live_json_probe_reads_the_deployed_number(self):  # LIVE-PROBE-1
+        self.assertEqual(claims.json_misses([{"path": "a.b", "op": ">=", "value": 1}], '{"a": {"b": 2}}'), [])
+        self.assertEqual(claims.json_misses([{"path": "a.b", "op": ">=", "value": 1}], '{"a": {"b": 0}}'), ["a.b >= 1 (read 0)"])
+        self.assertEqual(claims.json_misses([{"path": "a.c", "op": "==", "value": 0}], '{"a": {}}'), ["a.c == 0 (read None)"])
+        self.assertEqual(claims.json_misses([{"path": "s", "op": "!=", "value": "stalled"}], "<html>"), ["the body is not JSON"])
 
 
 

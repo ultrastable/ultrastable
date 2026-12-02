@@ -83,8 +83,12 @@ def call(prompt: str, attempt: int = 0, role: str = "author", root=REPO, env=Non
         tried.add(a["id"])
         try:
             return _call_one(prompt, a, role, root, env, send)
-        except ValueError:
-            raise
+        except ValueError as e:
+            # LADDER-EMPTY-1 (2026-12-02): a reasoning model that spent its whole budget thinking gave no answer at all, so the next rung answers
+            # in the same attempt; a reply that came back and was wrong still spends the attempt
+            if not str(e).startswith("empty model content"):
+                raise
+            errs.append(f"{a['id']}: {str(e)[:120]}")
         except Exception as e:  # transport failure: recorded by _call_one, the rung is DOWN; ask the next one
             errs.append(f"{a['id']}: {type(e).__name__}: {str(e)[:120]}")
 
