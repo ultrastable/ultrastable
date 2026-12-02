@@ -5,7 +5,7 @@ export default {
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 216895,
+   "recent7": 217053,
    "series": [
     0,
     0,
@@ -36,11 +36,11 @@ export default {
     11765,
     13843,
     18283,
-    24412
+    24570
    ],
    "share_recent": 0.606,
    "share_trend": 0.411,
-   "total": 289859
+   "total": 290017
   },
   {
    "area": "doctrine",
@@ -118,7 +118,7 @@ export default {
     0,
     0
    ],
-   "share_recent": 0.138,
+   "share_recent": 0.137,
    "share_trend": -0.114,
    "total": 123638
   },
@@ -323,11 +323,11 @@ export default {
    "total": 31241
   }
  ],
- "at": "2026-12-02T05:51:14Z",
+ "at": "2026-12-02T06:00:24Z",
  "days": 30,
  "findings": [
   {
-   "evidence": "recent7 216895 lines, prior weekly mean 22206.4",
+   "evidence": "recent7 217053 lines, prior weekly mean 22206.4",
    "id": "site",
    "kind": "hotspot",
    "why": "site drew 61% of the last week's change, 9.8x its earlier weekly pace"
@@ -339,49 +339,49 @@ export default {
    "why": "site's share of attention moved 41 points between the first and second half of the window"
   },
   {
-   "evidence": "quiet_days 11; system change in the last 7 days 357885",
+   "evidence": "quiet_days 11; system change in the last 7 days 358043",
    "id": "ip",
    "kind": "neglected",
    "why": "ip had 31241 lines of change, then nothing for 11 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 11; system change in the last 7 days 357885",
+   "evidence": "quiet_days 11; system change in the last 7 days 358043",
    "id": "business",
    "kind": "neglected",
    "why": "business had 3916 lines of change, then nothing for 11 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 12; system change in the last 7 days 357885",
+   "evidence": "quiet_days 12; system change in the last 7 days 358043",
    "id": "demos",
    "kind": "neglected",
    "why": "demos had 1346 lines of change, then nothing for 12 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 13; system change in the last 7 days 357885",
+   "evidence": "quiet_days 13; system change in the last 7 days 358043",
    "id": "GLOSSARY.md",
    "kind": "neglected",
    "why": "GLOSSARY.md had 961 lines of change, then nothing for 13 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 12; system change in the last 7 days 357885",
+   "evidence": "quiet_days 12; system change in the last 7 days 358043",
    "id": "deploy/transfer",
    "kind": "neglected",
    "why": "deploy/transfer had 510 lines of change, then nothing for 12 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 12; system change in the last 7 days 357885",
+   "evidence": "quiet_days 12; system change in the last 7 days 358043",
    "id": "products",
    "kind": "neglected",
    "why": "products had 507 lines of change, then nothing for 12 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 14; system change in the last 7 days 357885",
+   "evidence": "quiet_days 14; system change in the last 7 days 358043",
    "id": "docs/ops",
    "kind": "neglected",
    "why": "docs/ops had 396 lines of change, then nothing for 14 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 11; system change in the last 7 days 357885",
+   "evidence": "quiet_days 11; system change in the last 7 days 358043",
    "id": "docs/ip",
    "kind": "neglected",
    "why": "docs/ip had 268 lines of change, then nothing for 11 days while the rest of the system moved"
@@ -431,16 +431,16 @@ export default {
    -3303,
    -3257,
    -3409,
-   -3620
+   -3628
   ],
-  "closed": 5290,
+  "closed": 5298,
   "opened": 1670
  },
  "loops": [
   {
    "loop": "ultrastability",
    "quiet_days": 0,
-   "rows": 40804,
+   "rows": 40843,
    "series": [
     0,
     0,
@@ -471,7 +471,7 @@ export default {
     3713,
     1951,
     2613,
-    975
+    1014
    ]
   },
   {
@@ -514,7 +514,7 @@ export default {
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1181,
+   "rows": 1182,
    "series": [
     0,
     0,
@@ -545,13 +545,13 @@ export default {
     97,
     64,
     87,
-    49
+    50
    ]
   },
   {
    "loop": "resilience",
    "quiet_days": 0,
-   "rows": 1122,
+   "rows": 1123,
    "series": [
     0,
     0,
@@ -582,7 +582,7 @@ export default {
     109,
     64,
     82,
-    24
+    25
    ]
   },
   {
@@ -625,7 +625,7 @@ export default {
   {
    "loop": "yearsim",
    "quiet_days": 0,
-   "rows": 976,
+   "rows": 977,
    "series": [
     0,
     0,
@@ -656,7 +656,44 @@ export default {
     94,
     49,
     67,
-    24
+    25
+   ]
+  },
+  {
+   "loop": "saydo",
+   "quiet_days": 0,
+   "rows": 976,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    112,
+    80,
+    55,
+    62,
+    143,
+    140,
+    141,
+    94,
+    49,
+    67,
+    25
    ]
   },
   {
@@ -694,43 +731,6 @@ export default {
     0,
     0,
     0
-   ]
-  },
-  {
-   "loop": "saydo",
-   "quiet_days": 0,
-   "rows": 975,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    8,
-    112,
-    80,
-    55,
-    62,
-    143,
-    140,
-    141,
-    94,
-    49,
-    67,
-    24
    ]
   }
  ],
