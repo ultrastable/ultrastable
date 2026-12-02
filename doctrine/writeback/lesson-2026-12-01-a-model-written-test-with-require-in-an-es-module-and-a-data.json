@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-a-model-written-test-with-require-in-an-es-module-and-a-data",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "A model-written test with require() in an ES module and a data write was red on main",
+  "body": "seed/worker/test/std14_support.test.js (from #3144) used require() in an ES module and rewrote seed/standards/standards.json, so every PR's foundation job failed. Replaced with a read-only register test (STD-REGISTER-READ-1). Lesson: model-written tests must import, carry the SPDX header and never write data.",
+  "probe": "grep:seed/worker/test/std14_support.test.js::STD-REGISTER-READ-1",
+  "session": "session_0156nqDu7SKthEf8aNpfXBmz"
+ },
+ "kind": "lesson",
+ "title": "A model-written test with require() in an ES module and a data write was red on main",
+ "session": "session_0156nqDu7SKthEf8aNpfXBmz"
+}
