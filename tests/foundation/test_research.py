@@ -180,6 +180,14 @@ class PostsWhole(unittest.TestCase):
         self.assertEqual(R.unsourced(p), ["41"])
 
 
+class ScoutGate(unittest.TestCase):
+    def test_scout_runs_research_check_before_its_skip_ci_commit(self):
+        """SCOUT-GATE-1: a [skip ci] bot commit must pass `research --check` first (2026-12-02 03:05 pass broke main)."""
+        w = (Path(__file__).resolve().parents[2] / ".github/workflows/scout.yml").read_text()
+        self.assertIn("python3 -m foundation research --check", w)
+        self.assertLess(w.index("python3 -m foundation research --check"), w.index("git commit -m \"scout:"))
+
+
 class LivePageHeadings(unittest.TestCase):
     def test_site_page_uses_the_generated_headings_not_one_numbered_skeleton(self):
         """VOICE-2: the live paper page once kept "1. The problem ... 5. Next steps" over every paper after the markdown had changed."""
@@ -285,3 +293,13 @@ class Voice(unittest.TestCase):
         skel = ["Every loop must declare a closing probe and a server owner before the second loop may step a parameter again."]
         papers = [{"slug": f"p{i}", "abstract": "", "sections": {"summary": skel, "problem": [f"unique text number {i} " * 3]}} for i in range(4)]
         self.assertTrue(R.sameness(papers))
+
+
+class ResearchInCode(unittest.TestCase):
+    """RESEARCH-IN-CODE-1: a paper whose finding names code that is not in the repository is held back."""
+    def test_missing_code_holds_the_paper(self):
+        st = json.loads(json.dumps(R.studies()[0]))
+        self.assertEqual(R.in_code(R.REPO, st), [])
+        st["findings"][0]["mechanisms"].append({"rule": "X-1", "path": "foundation/research.py", "marker": "text that is nowhere in the file", "how": "h"})
+        p = R.paper(R.REPO, st, R.measures(), {})
+        self.assertTrue(any("is not in the code" in b for b in R.gate(p, st)))

@@ -203,5 +203,42 @@ class Backup(unittest.TestCase):
         self.assertIn("unmeasured", backup.run(self.tmp, env={})["skipped"])
 
 
+    def test_download_drop_is_retried_drill_retry_1(self):
+        calls = []
+        def api(method, path, body=None, raw=False):
+            return {"result": {"status": "complete", "result": {"signed_url": "u"}}}
+        def flaky(url):
+            calls.append(url)
+            if len(calls) < 3:
+                raise OSError("SSL: UNEXPECTED_EOF_WHILE_READING")
+            return b"sql"
+        self.assertEqual(backup.export_sql(api, "id", ["t"], flaky, lambda s: None), b"sql")
+        self.assertEqual(len(calls), 3)
+
+    def test_download_that_keeps_failing_still_raises_drill_retry_1(self):
+        def api(method, path, body=None, raw=False):
+            return {"result": {"status": "complete", "result": {"signed_url": "u"}}}
+        def dead(url):
+            raise OSError("reset")
+        with self.assertRaises(OSError):
+            backup.export_sql(api, "id", ["t"], dead, lambda s: None)
+
+
+    def test_api_ssl_drop_is_retried_drill_retry_api_1(self):
+        import io, urllib.error
+        n = []
+        class R(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        def opener(req, timeout=None):
+            n.append(1)
+            if len(n) < 3:
+                raise urllib.error.URLError("SSL: UNEXPECTED_EOF_WHILE_READING")
+            return R(b'{"ok": true}')
+        api = backup.make_api("t", "a", opener=opener, sleep=lambda s: None)
+        self.assertEqual(api("GET", "x"), {"ok": True})
+        self.assertEqual(len(n), 3)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -296,7 +296,14 @@ def live_workflows(repo: str, ghf=gh) -> list[str]:
         files = {f["name"] for f in ghf(f"repos/{repo}/contents/.github/workflows")}
     except (OSError, KeyError, TypeError, ValueError):
         files = None
-    names = sorted(w["path"].rsplit("/", 1)[-1] for w in ghf(f"repos/{repo}/actions/workflows?per_page=100")["workflows"] if w.get("state") == "active")
+    ws, page = [], 1
+    while page <= 10:  # COVERAGE-PAGE-1: one page of 100 hid every workflow past the hundredth, so 62 loops read "a workflow of this loop was not read"
+        got = ghf(f"repos/{repo}/actions/workflows?per_page=100&page={page}")["workflows"]
+        ws += got
+        if len(got) < 100:
+            break
+        page += 1
+    names = sorted(w["path"].rsplit("/", 1)[-1] for w in ws if w.get("state") == "active")
     return [n for n in names if files is None or n in files]
 
 
