@@ -265,6 +265,10 @@ def apply_edits(edits: list[dict], root=REPO) -> list[str]:
             raise ValueError(f"{e.get('path')!r}: {why}")
         if e.get("edits") and "content" not in e:  # PATCH-EDIT-1: find-and-replace edits are resolved against the file as it stands; nothing is written until every edit of every file resolved
             f = Path(root) / e["path"]
+            if not f.is_file() and any(str(ed.get("find", "")).strip() for ed in e["edits"]):
+                # EDIT-NOPATH-1 (2026-12-02): models named item ids (ISSUE-DATA-942e5aafb7f9) and issue refs as files; say so instead of "FIND not in file"
+                raise ValueError(f"{e['path']}: no such file in the repository, so there is nothing to FIND in it. Edit a path that exists "
+                                 "(item ids and issue numbers are not files), or give the whole content to create a new file")
             text = f.read_text(encoding="utf-8") if f.is_file() else ""
             for ed in e["edits"]:
                 text = agents.apply_edit(text, str(ed.get("find", "")), str(ed.get("replace", "")), e["path"])
