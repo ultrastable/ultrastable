@@ -94,7 +94,8 @@ class Claims(unittest.TestCase):
         rows, drift = claims.live(ROOT, fetch=lambda u: (_ for _ in ()).throw(OSError("offline")))
         self.assertEqual(len(drift), len(rows)); self.assertTrue(all("unmeasured" in r["detail"] for r in drift))
         def good(u):  # a body that holds every string and satisfies every JSON assertion made of this url
-            ls = [l for l in claims.load(ROOT)["live"] if l["url"] == u]
+            allp = claims.load(ROOT)["live"] + json.loads((Path(ROOT) / "doctrine/live-probes.json").read_text())["probes"]
+            ls = [l for l in allp if l["url"] == u]
             if not any(l.get("json") for l in ls):
                 return " ".join(c for l in ls for c in l["contains"])
             doc = {c.strip('"'): {} for l in ls for c in l["contains"]}  # a quoted key string appears as the key itself

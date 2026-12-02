@@ -302,7 +302,9 @@ def live(root=REPO, fetch=None):
     import urllib.request
     reg = load(root)
     rows, drift = [], []
-    for l in reg["live"]:
+    lp = Path(root) / "doctrine/live-probes.json"  # LIVE-PROBE-1: JSON probes live in their own small register
+    extra = json.loads(lp.read_text("utf-8"))["probes"] if lp.is_file() else []
+    for l in reg["live"] + extra:
         try:
             if fetch:
                 body = fetch(l["url"])

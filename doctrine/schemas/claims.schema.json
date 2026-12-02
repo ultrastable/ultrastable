@@ -204,23 +204,6 @@
        "minLength": 1
       },
       "minItems": 1
-     },
-     "claim": {
-      "type": "string",
-      "minLength": 1
-     },
-     "json": {
-      "type": "array",
-      "items": {
-       "type": "object",
-       "required": ["path", "op", "value"],
-       "properties": {
-        "path": {"type": "string", "minLength": 1},
-        "op": {"enum": [">=", ">", "==", "!=", "<="]},
-        "value": {}
-       },
-       "additionalProperties": false
-      }
      }
     },
     "additionalProperties": false,
