@@ -224,5 +224,21 @@ class Backup(unittest.TestCase):
             backup.export_sql(api, "id", ["t"], dead, lambda s: None)
 
 
+    def test_api_ssl_drop_is_retried_drill_retry_api_1(self):
+        import io, urllib.error
+        n = []
+        class R(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        def opener(req, timeout=None):
+            n.append(1)
+            if len(n) < 3:
+                raise urllib.error.URLError("SSL: UNEXPECTED_EOF_WHILE_READING")
+            return R(b'{"ok": true}')
+        api = backup.make_api("t", "a", opener=opener, sleep=lambda s: None)
+        self.assertEqual(api("GET", "x"), {"ok": True})
+        self.assertEqual(len(n), 3)
+
+
 if __name__ == "__main__":
     unittest.main()

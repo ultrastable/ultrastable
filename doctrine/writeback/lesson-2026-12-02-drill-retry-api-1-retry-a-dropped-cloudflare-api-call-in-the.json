@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-12-02-drill-retry-api-1-retry-a-dropped-cloudflare-api-call-in-the",
+    "kind": "lesson",
+    "date": "2026-12-02",
+    "title": "DRILL-RETRY-API-1: retry a dropped Cloudflare API call in the drill",
+    "body": "The SSL EOF that fails the drill also hits the D1 API call, not only the download. make_api retries transport errors three times; HTTP errors raise at once.",
+    "probe": "grep:foundation/backup.py::DRILL-RETRY-API-1"
+  },
+  "kind": "lesson",
+  "title": "DRILL-RETRY-API-1: retry a dropped Cloudflare API call in the drill",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}

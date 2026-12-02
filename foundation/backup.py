@@ -41,17 +41,23 @@ def check(root=REPO) -> list[str]:
     return errs
 
 
-def make_api(token: str, acct: str):
+def make_api(token: str, acct: str, opener=urllib.request.urlopen, sleep=time.sleep):
     """api(method, path, body=None, raw=False): JSON result by default, bytes with raw=True. Errors carry the status and path, never the token."""
     def api(method, path, body=None, raw=False):
         data = body if isinstance(body, (bytes, type(None))) else json.dumps(body).encode()
         req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acct}/{path}", method=method, data=data,
                                      headers={"authorization": "Bearer " + token, "content-type": "application/octet-stream" if isinstance(body, bytes) else "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                b = r.read()
-        except urllib.error.HTTPError as e:
-            raise OSError(f"{method} {path.split('?')[0]}: HTTP {e.code}") from None
+        for i in range(3):  # DRILL-RETRY-API-1: an SSL EOF on the API call itself failed run 46811812458 after DRILL-RETRY-1 covered only the download
+            try:
+                with opener(req, timeout=120) as r:
+                    b = r.read()
+                break
+            except urllib.error.HTTPError as e:
+                raise OSError(f"{method} {path.split('?')[0]}: HTTP {e.code}") from None
+            except OSError:
+                if i == 2:
+                    raise
+                sleep(2 * (i + 1))
         return b if raw else json.loads(b)
     return api
 
