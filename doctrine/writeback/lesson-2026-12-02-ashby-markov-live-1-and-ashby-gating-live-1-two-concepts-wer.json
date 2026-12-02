@@ -1,14 +1,1 @@
-{
- "row": {
-  "id": "lesson-2026-12-02-ashby-markov-live-1-and-ashby-gating-live-1-two-concepts-wer",
-  "kind": "lesson",
-  "date": "2026-12-02",
-  "title": "ASHBY-MARKOV-LIVE-1 and ASHBY-GATING-LIVE-1 two concepts were marked implemented while nothing called them",
-  "body": "doctrine/ashby-concepts.json marked markov-chain and gating implemented on foundation/regulator/absorbing.py and gating.py, and grep found no caller of either outside their tests, so the register's bound share counted library code no loop ran. Both now run in the Worker: chain.js reads item outcome histories from D1 and feeds the builtin metric items_stuck_absorbing to the new core goal core.close.stuck, and goals.js keeps one value per goal knob for each free-tier situation in goal_knob_gates. Ran seed/worker test/run.mjs: 1174 pass, including 10 new tests; seed Python tests 206 pass. Two things found while wiring: items parked behind the owner gate wait by design and would have kept the goal red, so they are excluded; and the new goal has no knob, so targets_with_knobs_share falls from 0.429 to 0.375. Not measured: the live metric value after deploy.",
-  "probe": "grep:seed/worker/src/tick.js::items_stuck_absorbing",
-  "session": "session_0156nqDsD3rf97bBozkQVuW7"
- },
- "kind": "lesson",
- "title": "ASHBY-MARKOV-LIVE-1 and ASHBY-GATING-LIVE-1 two concepts were marked implemented while nothing called them",
- "session": "session_0156nqDsD3rf97bBozkQVuW7"
-}
+{"row": {"id": "lesson-2026-12-02-ashby-markov-live-1-and-ashby-gating-live-1-two-concepts-wer", "kind": "lesson", "date": "2026-12-02", "title": "ASHBY-MARKOV-LIVE-1 and ASHBY-GATING-LIVE-1 two concepts were marked implemented while nothing called them", "body": "doctrine/ashby-concepts.json marked markov-chain and gating implemented on foundation/regulator/absorbing.py and gating.py, and grep found no caller of either outside their tests, so the register's bound share counted library code no loop ran. Both now run in the Worker: chain.js reads item outcome histories from D1 and feeds the builtin metric items_stuck_absorbing to the new core goal core.close.stuck, and goals.js keeps one value per goal knob for each free-tier situation in goal_knob_gates. Ran seed/worker test/run.mjs: 1174 pass, including 10 new tests; seed Python tests 206 pass. Two things found while wiring: items parked behind the owner gate wait by design and would have kept the goal red, so they are excluded; and the new goal has no knob, so targets_with_knobs_share falls from 0.429 to 0.375. Not measured: the live metric value after deploy.", "probe": "grep:seed/worker/src/tick.js::items_stuck_absorbing", "session": "session_0156nqDsD3rf97bBozkQVuW7"}, "kind": "lesson", "title": "ASHBY-MARKOV-LIVE-1 and ASHBY-GATING-LIVE-1 two concepts were marked implemented while nothing called them", "session": "session_0156nqDsD3rf97bBozkQVuW7"}

@@ -23,7 +23,7 @@ Some targets have no knob on purpose, because no safe one exists. These do not m
 
 A low number here is the reading, not a typo.
 
-1. Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn: 0.375 (limit >= 0.5, n = 8). Not yet; open item Q-RES-powers-1973-P1.
+1. Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn: 0.5 (limit >= 0.5, n = 8). Holds.
 2. Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-powers-1973-P2.
 
 ## What counting knobs cannot tell you

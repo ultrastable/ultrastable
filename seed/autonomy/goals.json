@@ -177,6 +177,19 @@
       "effect": 1,
       "cooldown_h": 24,
       "review_h": 24
+    },
+    {
+      "id": "core.doer.recheck",
+      "goal_id": "core.close.stuck",
+      "what": "Parked items waiting on a probe that the doer re-verifies each tick (higher clears items stuck past the cap sooner, at a few more reads per tick).",
+      "config_path": "doer.recheck_per_tick",
+      "value": 20,
+      "min": 10,
+      "max": 60,
+      "step": 10,
+      "effect": -1,
+      "cooldown_h": 24,
+      "review_h": 24
     }
   ],
   "tenant_feeds": [

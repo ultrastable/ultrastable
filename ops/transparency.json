@@ -1,10 +1,10 @@
 {
  "schema": "ultrastable-transparency/v1",
- "generated": "2026-11-27T07:46:06Z",
- "commit": "f5b939b84",
+ "generated": "2026-12-02T05:01:37Z",
+ "commit": "1591cfc",
  "access": "read-only for everyone; changes require the owner's e-mailed code",
  "scoreboard": {
-  "managers_and_loops": 120,
+  "managers_and_loops": 122,
   "loops_with_evidence": 2,
   "components": {
    "live": 24
@@ -16,13 +16,13 @@
   "open_gaps": 2,
   "open_prs": 0,
   "merged_prs_listed": 0,
-  "prs_merged_total": 208,
-  "prs_merged_unattended": 6,
-  "backlog_open": 21,
-  "backlog_items": 1245
+  "prs_merged_total": 243,
+  "prs_merged_unattended": 3,
+  "backlog_open": 27,
+  "backlog_items": 1478
  },
  "unknowns": {
-  "units": 142,
+  "units": 144,
   "units_questioned": 3,
   "coverage": 0.021,
   "asked": 3,
@@ -56,59 +56,1174 @@
  },
  "throughput": {
   "queue": {
-   "items": 1245,
+   "items": 1478,
    "by_status": {
-    "closed": 1212,
-    "open": 21,
-    "done": 12
+    "closed": 1439,
+    "done": 12,
+    "open": 27
    },
-   "takeable_now": 17
+   "takeable_now": 11
   },
   "merged": {
-   "total": 208,
+   "total": 243,
    "by_origin": {
     "unattended executor": {
-     "prs": 6,
+     "prs": 3,
      "lines_added": 0,
      "lines_removed": 0
     },
     "agent session": {
-     "prs": 150,
+     "prs": 148,
      "lines_added": 0,
      "lines_removed": 0
     },
     "bot": {
-     "prs": 1,
+     "prs": 2,
      "lines_added": 0,
      "lines_removed": 0
     },
     "other": {
-     "prs": 51,
+     "prs": 90,
      "lines_added": 0,
      "lines_removed": 0
     }
    },
    "per_day": {
-    "2026-11-21": 28,
-    "2026-11-22": 31,
-    "2026-11-23": 4,
-    "2026-11-25": 72,
-    "2026-11-26": 56,
-    "2026-11-27": 17
+    "2026-11-25": 10,
+    "2026-11-26": 50,
+    "2026-11-27": 86,
+    "2026-11-28": 9,
+    "2026-11-29": 3,
+    "2026-11-30": 18,
+    "2026-12-01": 33,
+    "2026-12-02": 34
    },
-   "median_hours_open_to_merge": 0.16
+   "median_hours_open_to_merge": 0.27
   },
   "changelog": [
+   {
+    "date": "2026-12-02",
+    "changes": [
+     {
+      "n": 3271,
+      "title": "Executor cap throttles instead of halting; site claims probed live",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3271"
+     },
+     {
+      "n": 3265,
+      "title": "research: hold a paper whose finding names code that is not in the repo",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3265"
+     },
+     {
+      "n": 3262,
+      "title": "SCOUT-GATE-1: scout runs research --check before its skip-ci commit",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3262"
+     },
+     {
+      "n": 3269,
+      "title": "DRILL-RETRY-1: retry a dropped D1 export download",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3269"
+     },
+     {
+      "n": 3270,
+      "title": "Score queue items by what their done check proves (USEFUL-1)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3270"
+     },
+     {
+      "n": 3264,
+      "title": "fix(coverage): list every page of workflows so 62 loops are measured",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3264"
+     },
+     {
+      "n": 3258,
+      "title": "Build Markov absorbing states and gating (ASHBY-KERNEL-1)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3258"
+     },
+     {
+      "n": 3261,
+      "title": "pilot: say what exists (hand setup, free pilots); record the reply-to-applicant gate",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3261"
+     },
+     {
+      "n": 3259,
+      "title": "site: VOICE-2 live paper page uses the generated headings for papers without an essay (resubmits #3134)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3259"
+     },
+     {
+      "n": 3256,
+      "title": "The backup drill reads KV values in parallel and reports its progress",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3256"
+     },
+     {
+      "n": 3251,
+      "title": "SITE-BUDGET-1: stop the site refusing the executor's model calls",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3251"
+     },
+     {
+      "n": 3250,
+      "title": "Read a workflow clock in one API call; keep the meter out of probe evidence (CLOCK-ONE-CALL-1)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3250"
+     },
+     {
+      "n": 3255,
+      "title": "POSTS-WHOLE-1: fix the number gate that turned main red",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3255"
+     },
+     {
+      "n": 3240,
+      "title": "Run the ciwatch pass once per run (CIWATCH-ONE-SCAN-1)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3240"
+     },
+     {
+      "n": 3245,
+      "title": "Show k to three figures with who drove the deploys (CRIT-HEADLINE-1)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3245"
+     },
+     {
+      "n": 3241,
+      "title": "Print the API quota left after each foundation command on a runner (QUOTA-METER-3)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3241"
+     },
+     {
+      "n": 3246,
+      "title": "redmain: repair a red deploy gate",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3246"
+     },
+     {
+      "n": 3232,
+      "title": "The daily pass no longer starts a backup drill it cannot finish",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3232"
+     },
+     {
+      "n": 3235,
+      "title": "The knowledge-graph pass reads the graph once instead of four times",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3235"
+     },
+     {
+      "n": 3236,
+      "title": "The backup drill skips the boot proof's scratch databases",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3236"
+     },
+     {
+      "n": 3233,
+      "title": "Do not adopt a PR as ci-failed for the lane's own run or the fallback gate (NOT-A-VERDICT-1)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3233"
+     },
+     {
+      "n": 3220,
+      "title": "Run the completion sweep daily, not on every PR event (SWEEP-DAILY-1)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3220"
+     },
+     {
+      "n": 3216,
+      "title": "Print the API quota at the start of every guarded workflow (QUOTA-METER-2)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3216"
+     },
+     {
+      "n": 3200,
+      "title": "Tell the executor which jobs failed on its last attempt",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3200"
+     },
+     {
+      "n": 3156,
+      "title": "Stop the executor shipping a test that makes its own item true",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3156"
+     },
+     {
+      "n": 3162,
+      "title": "Print what the lane and the collisions check spend of the API quota",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3162"
+     },
+     {
+      "n": 3212,
+      "title": "chore(cleanroom): record the clean-room bootstrap run (CLEANROOM-1) [skip ci]",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3212"
+     },
+     {
+      "n": 3194,
+      "title": "The per-repository pending count reads its partial index instead of the whole repository",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3194"
+     },
+     {
+      "n": 3209,
+      "title": "ciwatch: file failing-workflow items (CIWATCH-1) [skip ci]",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3209"
+     },
+     {
+      "n": 3129,
+      "title": "PROSE-1: count template leaks in the papers; group the research list page",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3129"
+     },
+     {
+      "n": 3169,
+      "title": "Time-box the loop pass, and close smoke items only on a live pass",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3169"
+     },
+     {
+      "n": 3208,
+      "title": "branchsweep: merge the branches main lacks",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3208"
+     },
+     {
+      "n": 3154,
+      "title": "Say on the claims page how many sentences are only text-matched",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3154"
+     },
+     {
+      "n": 3105,
+      "title": "Every component gets a monitoring and an improving manager",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3105"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "changes": [
+     {
+      "n": 3139,
+      "title": "Lane skips a pass when its API quota is spent",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3139"
+     },
+     {
+      "n": 3146,
+      "title": "RESEARCH-VOICE-1: the remaining seven essays; essay required for every study (2/2)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3146"
+     },
+     {
+      "n": 3137,
+      "title": "RESEARCH-VOICE-1: authored essays, own index lines and posts (1/2, on top of #3113)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3137"
+     },
+     {
+      "n": 3125,
+      "title": "SPEC-FILERS-1: the loops' own filers meet the spec gate at the source",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3125"
+     },
+     {
+      "n": 3109,
+      "title": "Close red PRs instead of clearing their timer",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3109"
+     },
+     {
+      "n": 3155,
+      "title": "Hold the Worker's merge when the checks run was cancelled",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3155"
+     },
+     {
+      "n": 3152,
+      "title": "Stand the lane's follow-up steps down when the quota is spent",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3152"
+     },
+     {
+      "n": 3150,
+      "title": "Stop cancelled lane runs waking the worklog reap",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3150"
+     },
+     {
+      "n": 3153,
+      "title": "Leave labels alone when a head's checks can't be read",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3153"
+     },
+     {
+      "n": 3124,
+      "title": "Self-compliance: one audited figure per component, drifted tenants repaired",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3124"
+     },
+     {
+      "n": 3114,
+      "title": "fix(stalls): bound evidence ledgers, fleet runs after a failure, prbound first-label cap, no update-branch over running checks",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3114"
+     },
+     {
+      "n": 3111,
+      "title": "Give executor PRs the verify line their checks require",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3111"
+     },
+     {
+      "n": 3117,
+      "title": "research: remove the formulaic voice, add a lint that keeps it out",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3117"
+     },
+     {
+      "n": 3126,
+      "title": "A pull-request run's lane does not fail on merges the branch policy reserves for main",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3126"
+     },
+     {
+      "n": 3142,
+      "title": "Stop the executor sparking after lane runs that did nothing",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3142"
+     },
+     {
+      "n": 3143,
+      "title": "A draft run's failed gate is told apart by its run id, not its start time",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3143"
+     },
+     {
+      "n": 3144,
+      "title": "ROADMAP-AGENT-STANDARDS-WAVE: QNFO.REACH #7: standards wave STD-4 to STD-14, click-first",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3144"
+     },
+     {
+      "n": 3133,
+      "title": "Stop the test jobs timing out at their own duration",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3133"
+     },
+     {
+      "n": 3145,
+      "title": "A merge in one repository no longer invalidates every repository's cached changelog",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3145"
+     },
+     {
+      "n": 3138,
+      "title": "Full merge passes rotate through every open PR",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3138"
+     },
+     {
+      "n": 3140,
+      "title": "COLLISION-RETRY-1: a refused API read is retried, then fails closed",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3140"
+     },
+     {
+      "n": 3113,
+      "title": "research: VOICE-1 papers written from each study's data, sameness check; anticipation and habituation built",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3113"
+     },
+     {
+      "n": 3110,
+      "title": "The AI governor decides on the measured account total, not its own over-count",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3110"
+     },
+     {
+      "n": 3108,
+      "title": "A scratch boot-proof runtime is stopped after its proof",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3108"
+     },
+     {
+      "n": 3121,
+      "title": "Where a tenant runs follows the registries, so a move reaches every tenant repository",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3121"
+     },
+     {
+      "n": 3112,
+      "title": "The header fixer replaces an older license line instead of stacking under it",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3112"
+     },
+     {
+      "n": 3130,
+      "title": "COVERAGE-LEDGER-1: coverage ledger meets the open-standards gate (main is red without it)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3130"
+     },
+     {
+      "n": 3123,
+      "title": "The two apps outside any repository are watched by the operations manager",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3123"
+     },
+     {
+      "n": 3107,
+      "title": "feat(coverage): managers monitor every app and component",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3107"
+     },
+     {
+      "n": 3098,
+      "title": "fix(lane): a head on which no job has run gets its checks started (READY-NO-RUN-1); two owner-held causes recorded as gates",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3098"
+     },
+     {
+      "n": 3097,
+      "title": "perf(tick): three readers of the org database that grow or repeat are bounded (READ-BUDGET-12)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3097"
+     },
+     {
+      "n": 3093,
+      "title": "OUTCOMEWATCH-1: managers judge live tenant outcomes",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3093"
+     },
+     {
+      "n": 3077,
+      "title": "Bump wrangler from 4.168.0 to 4.169.0 in /seed in the npm group",
+      "by": "bot",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/3077"
+     }
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "changes": [
+     {
+      "n": 2961,
+      "title": "perf(tick): reconcile and the alert settle read the org database by key (READ-BUDGET-11)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2961"
+     },
+     {
+      "n": 2926,
+      "title": "DOMAIN-SPLIT-1: move What Works to what-works.ultrastable.app",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2926"
+     },
+     {
+      "n": 2930,
+      "title": "DOMAIN-SPLIT-1: move unlearn to unlearn.ultrastable.app",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2930"
+     },
+     {
+      "n": 2931,
+      "title": "DOMAIN-SPLIT-1: move replication-ledger to replication-ledger.ultrastable.app",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2931"
+     },
+     {
+      "n": 2928,
+      "title": "DOMAIN-SPLIT-1: move open-questions to open-questions.ultrastable.app",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2928"
+     },
+     {
+      "n": 2927,
+      "title": "DOMAIN-SPLIT-1: move base-rates to base-rates.ultrastable.app",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2927"
+     },
+     {
+      "n": 2950,
+      "title": "A gate whose jobs were all skipped is not a verdict",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2950"
+     },
+     {
+      "n": 2949,
+      "title": "fix(actions-guard): visibility comes from the run's event payload, not an API call (GUARD-PAYLOAD-1)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2949"
+     },
+     {
+      "n": 2945,
+      "title": "A branch's edit to an existing ledger row survives the merge",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2945"
+     },
+     {
+      "n": 2946,
+      "title": "The tenant mover follows ledger probes and the smoke checks the old domain",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2946"
+     },
+     {
+      "n": 2947,
+      "title": "A work record missing a field still renders",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2947"
+     },
+     {
+      "n": 2948,
+      "title": "A pull-request run of the lane does not try to write main",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2948"
+     },
+     {
+      "n": 2942,
+      "title": "Point the ledger-openalex workflow at replication-ledger.ultrastable.app",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2942"
+     },
+     {
+      "n": 2944,
+      "title": "An older run's checks gate is not a ci-failed verdict",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2944"
+     },
+     {
+      "n": 2943,
+      "title": "fix(worker): a change the checks are certain to refuse opens no pull request (NATIVE-FIT-1)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2943"
+     },
+     {
+      "n": 2940,
+      "title": "fix(transparency): the /live snapshot gathers its sources side by side against one deadline (LIVE-DEADLINE-1)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2940"
+     },
+     {
+      "n": 2933,
+      "title": "fix(snapshot): the daily D1 copy reads a page at a time and counts its attempts first (SNAPSHOT-BOUNDED-1)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2933"
+     },
+     {
+      "n": 2932,
+      "title": "UNKNOWNS-TEST-ORDER: the gap test no longer depends on which question is asked first",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2932"
+     }
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "changes": [
+     {
+      "n": 2918,
+      "title": "fix: issues and PRs resolve themselves in time (SELF-RESOLVE-1); retriage parses empty fields; cloud-session branches are reaped",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2918"
+     },
+     {
+      "n": 2920,
+      "title": "DIRECTED-LAUNCH-1: one request launches an app at <slug>.ultrastable.app",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2920"
+     },
+     {
+      "n": 2919,
+      "title": "feat(audit): tenant-flow files a finding when a live site lags its main",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2919"
+     }
+    ]
+   },
+   {
+    "date": "2026-11-28",
+    "changes": [
+     {
+      "n": 2848,
+      "title": "chore(tenants): remove the six conformance-pending exceptions; the fleet reads 12 of 12 conforming (REPO-CONFORM-2)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2848"
+     },
+     {
+      "n": 2875,
+      "title": "fix(scout): the bot commit that skips CI runs the standards check itself (OPEN-STANDARDS-1)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2875"
+     },
+     {
+      "n": 2899,
+      "title": "static-content: record page changes (STATIC-CONTENT-1) [skip ci]",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2899"
+     },
+     {
+      "n": 2890,
+      "title": "fix(tick): file an item when the GitHub-only loop watch cannot read or dispatch a loop",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2890"
+     },
+     {
+      "n": 2876,
+      "title": "lane: start on pull_request events so a draft PR is not left to the daily sweep",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2876"
+     },
+     {
+      "n": 2869,
+      "title": "runner: refuse unfit targets, reject uninstalled imports and invalid JSON",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2869"
+     },
+     {
+      "n": 2871,
+      "title": "feat(tenantstd): TEST-COVERAGE-1 and the stuck-queue lesson",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2871"
+     },
+     {
+      "n": 2870,
+      "title": "feat: TEST-COVERAGE-1, CloudEvents research ledger, and ciwatch covering tenants and idle queues",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2870"
+     },
+     {
+      "n": 2878,
+      "title": "fix(deploydrift): measure tenant Workers against their repository and redeploy when behind",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2878"
+     }
+    ]
+   },
    {
     "date": "2026-11-27",
     "changes": [
      {
-      "n": 2661,
-      "title": "Implement active hard-limit regulation in free-tier meter config to automatically divert spend on breach and ensure the closing probe fails while out of bounds. (#Q-ULTRA-free-tier-meter-spend-REDESIGN)",
-      "by": "unattended executor",
+      "n": 2844,
+      "title": "docs(handoff): what the resumed specification run shipped, and what it did not (SHIP-PLAN-1)",
+      "by": "other",
       "plus": 0,
       "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2661"
+      "url": "https://github.com/ultrastable/ultrastable/pull/2844"
+     },
+     {
+      "n": 2843,
+      "title": "feat(foundation): hits window, owner-action wording and spec tests",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2843"
+     },
+     {
+      "n": 2839,
+      "title": "feat(core): ladder, kernel, predict, trust and the other modules cite their requirements",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2839"
+     },
+     {
+      "n": 2830,
+      "title": "feat(runtime): console and tick routes, launcher bundle and platform adapters",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2830"
+     },
+     {
+      "n": 2838,
+      "title": "feat(core): claims, elicit, vault, sla and walkthrough reconciled with their requirements",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2838"
+     },
+     {
+      "n": 2827,
+      "title": "feat(storage): tenant store statement classes, vector port, migration apply and export classifier",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2827"
+     },
+     {
+      "n": 2828,
+      "title": "feat(packs): sandboxed hosted packs, egress guard and fleet stagger skips",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2828"
+     },
+     {
+      "n": 2829,
+      "title": "feat(tools): text-form vendoring, install, self-start and release verification",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2829"
+     },
+     {
+      "n": 2825,
+      "title": "feat(seed): bootstrap policy guard, runtime manifest, dashboard connection status and test citations",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2825"
+     },
+     {
+      "n": 2815,
+      "title": "chore(spec-ids): requirement-id forms, reuse report and protected-change reasons",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2815"
+     },
+     {
+      "n": 2819,
+      "title": "feat(seed): tick Worker holds, criticality ratio, health fields and spec tests",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2819"
+     },
+     {
+      "n": 2817,
+      "title": "feat(fleet): kernel lock per tenant and canary-first pin bump (R8, R9)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2817"
+     },
+     {
+      "n": 2803,
+      "title": "Write the perception-cost ledger as CloudEvents; fixes red main",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2803"
+     },
+     {
+      "n": 2801,
+      "title": "feat(kit): the system definition names what machine-readable by birth means; one tenant repository standard (REPO-CONFORM-2 3/3)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2801"
+     },
+     {
+      "n": 2789,
+      "title": "feat(shape): staged state-out-of-git plan (R1 stage 0)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2789"
+     },
+     {
+      "n": 2791,
+      "title": "Fold repo map and impact onto the regulator engine; fix perception-cost landing",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2791"
+     },
+     {
+      "n": 2787,
+      "title": "SPEC-AUDIT-ITEMS-1: audit items meet the spec gate",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2787"
+     },
+     {
+      "n": 2743,
+      "title": "feat(kit): machine-readable conformance reader and core-root conformance (REPO-CONFORM-2 2/3)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2743"
+     },
+     {
+      "n": 2747,
+      "title": "feat(checks): rule of two per workflow job (R12)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2747"
+     },
+     {
+      "n": 2746,
+      "title": "Add repo map, conclusion cache, impact tests and sampled audit",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2746"
+     },
+     {
+      "n": 2752,
+      "title": "feat(lane): measure red merges to main (R5)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2752"
+     },
+     {
+      "n": 2740,
+      "title": "feat(deploy): health gate after deploy (R6)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2740"
+     },
+     {
+      "n": 2744,
+      "title": "CYBERNETICS-DEDUP-1: one paper per canon source",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2744"
+     },
+     {
+      "n": 2721,
+      "title": "CYBERNETICS-PROGRAM-1: Beer, Powers, Ashby journal and von Foerster studies",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2721"
+     },
+     {
+      "n": 2718,
+      "title": "feat(deploy): watchdog redeploys a Worker behind main (R6)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2718"
+     },
+     {
+      "n": 2706,
+      "title": "feat(deploy): read live Workers against main (R6)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2706"
+     },
+     {
+      "n": 2708,
+      "title": "feat(executor): refuse a model reply of the wrong shape (R12)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2708"
+     },
+     {
+      "n": 2702,
+      "title": "feat(kit): render every identity file from one manifest; deploy button builds from the repo root (REPO-CONFORM-2 1/3)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2702"
+     },
+     {
+      "n": 2701,
+      "title": "feat(deploy): roll back drifted Worker deploys (R6)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2701"
+     },
+     {
+      "n": 2696,
+      "title": "fix(site): growth hits window in milliseconds and cached (READ-BUDGET-12)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2696"
+     },
+     {
+      "n": 2689,
+      "title": "feat(checks): tests-protected guard (ZHC-R11)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2689"
+     },
+     {
+      "n": 2826,
+      "title": "deploy-workers: record live-verified deploy [skip ci]",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2826"
+     },
+     {
+      "n": 2745,
+      "title": "foundation: CODE-REGULATOR-1 algedonic preempt, stable-prefix check, PostToolUse token feed (stacked on #2742)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2745"
+     },
+     {
+      "n": 2768,
+      "title": "foundation: CODE-REGULATOR-1 failure-mode hardening (stacked on #2766)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2768"
+     },
+     {
+      "n": 2687,
+      "title": "feat(executor): canary every coder route before trusting it (ZHC-R14)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2687"
+     },
+     {
+      "n": 2690,
+      "title": "feat(checks): refuse executor PRs that only undo main's last day (ZHC-R13)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2690"
+     },
+     {
+      "n": 2688,
+      "title": "fix(executor): carry the trailers into the squash merge (ZHC-R7)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2688"
+     },
+     {
+      "n": 2697,
+      "title": "feat(checks): workflow tokens read-only at the top, identities registered (ZHC-R4)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2697"
+     },
+     {
+      "n": 2681,
+      "title": "fix(sweeper): refresh behind PRs only where the base requires it (ZHC-R3)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2681"
+     },
+     {
+      "n": 2698,
+      "title": "feat(research): cybernetics canon program with two new Ashby papers",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2698"
      },
      {
       "n": 2653,
@@ -119,12 +1234,76 @@
       "url": "https://github.com/ultrastable/ultrastable/pull/2653"
      },
      {
-      "n": 2631,
-      "title": "feat(goals): essential variables hold objective knobs (PEREZ-LOPEZ-1)",
+      "n": 2663,
+      "title": "feat(repos): core reads 15/15 standard files; design questions answered with probes",
       "by": "agent session",
       "plus": 0,
       "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2631"
+      "url": "https://github.com/ultrastable/ultrastable/pull/2663"
+     },
+     {
+      "n": 2804,
+      "title": "kernel 9.2.0: complete self-contained kernel, check, skills",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2804"
+     },
+     {
+      "n": 2694,
+      "title": "fix(lane): a pull request carries no generator-owned files, so main moving under it cannot kill it (PR-NO-GENERATED-1)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2694"
+     },
+     {
+      "n": 2615,
+      "title": "feat(research): P\u00e9rez L\u00f3pez 1974 freely-adaptive system, audited and built (FREELY-ADAPTIVE-1)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2615"
+     },
+     {
+      "n": 2646,
+      "title": "redmain: repair a red deploy gate",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2646"
+     },
+     {
+      "n": 2807,
+      "title": "regen-generated: refresh generated data after merge (REGEN-GENERATED-1) [skip ci]",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2807"
+     },
+     {
+      "n": 2665,
+      "title": "perf(tick): serve goal samples and live changes from keyed caches (READ-BUDGET-11)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2665"
+     },
+     {
+      "n": 2661,
+      "title": "Implement active hard-limit regulation in free-tier meter config to automatically divert spend on breach and ensure the closing probe fails while out of bounds. (#Q-ULTRA-free-tier-meter-spend-REDESIGN)",
+      "by": "unattended executor",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2661"
+     },
+     {
+      "n": 2682,
+      "title": "fix(ci): restore actions-budget.json and refuse executor changes that drop a config key (SCHEMA-KEEP-1)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2682"
      },
      {
       "n": 2629,
@@ -135,12 +1314,188 @@
       "url": "https://github.com/ultrastable/ultrastable/pull/2629"
      },
      {
-      "n": 2646,
-      "title": "redmain: repair a red deploy gate",
+      "n": 2822,
+      "title": "Protect the owner-owned kernel registries in the protected-path gate",
       "by": "agent session",
       "plus": 0,
       "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2646"
+      "url": "https://github.com/ultrastable/ultrastable/pull/2822"
+     },
+     {
+      "n": 2818,
+      "title": "Kernel check fails when a pinned signature escapes the recognition lint",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2818"
+     },
+     {
+      "n": 2755,
+      "title": "Pin Kernel 9.1.0 text with doctrine/kernel.lock",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2755"
+     },
+     {
+      "n": 2766,
+      "title": "foundation: CODE-REGULATOR-1 sampled audit (P8) and D1 schema export",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2766"
+     },
+     {
+      "n": 2790,
+      "title": "Fix red main from the spinoff snapshot, and gate spinoff data",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2790"
+     },
+     {
+      "n": 2765,
+      "title": "spinoff: portfolio tick",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2765"
+     },
+     {
+      "n": 2756,
+      "title": "Treat spinoffs/registry.js as generated so spinoff PRs pass SUBSTANCE-1",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2756"
+     },
+     {
+      "n": 2753,
+      "title": "fix(deploy): seed D1 route skips a duplicate ADD COLUMN",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2753"
+     },
+     {
+      "n": 2742,
+      "title": "foundation: add CODE-REGULATOR-1 (repo model, conclusion cache, essential-variable step-changes, impact selection)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2742"
+     },
+     {
+      "n": 2751,
+      "title": "feat(research): server-side probes for the paper pipeline (CANON-2)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2751"
+     },
+     {
+      "n": 2748,
+      "title": "Deploy the backup site script from site/edge.js",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2748"
+     },
+     {
+      "n": 2739,
+      "title": "Live recency probe, per-section dates, and unstick the spinoff headroom refresh",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2739"
+     },
+     {
+      "n": 2722,
+      "title": "feat(ashby): the journal's concept index is a register with a disposition per entry; one trial per step-function (ASHBY-ARCHIVE-1, MULTISTABLE-1)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2722"
+     },
+     {
+      "n": 2712,
+      "title": "Show last-updated time and update schedule on every site page (RECENCY-1)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2712"
+     },
+     {
+      "n": 2716,
+      "title": "fix(research): the Conant and Ashby summary states its idea without addressing the reader",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2716"
+     },
+     {
+      "n": 2710,
+      "title": "build(deps): Bump ossf/scorecard-action from 2.4.4 to 2.6.0 in the actions group",
+      "by": "bot",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2710"
+     },
+     {
+      "n": 2705,
+      "title": "fix(regen): every pure generator runs at pull-request time (REGEN-PARITY-1)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2705"
+     },
+     {
+      "n": 2704,
+      "title": "fix(lane): the closer times a conflict from when it began, not from when the pull request opened (PR-BOUND-3)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2704"
+     },
+     {
+      "n": 2664,
+      "title": "fix(checks): a skipped required check no longer counts as passed (SKIPPED-NOT-GREEN-1)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2664"
+     },
+     {
+      "n": 2686,
+      "title": "feat(agents): one short entry file; standing rules fetched by path (AGENT-ENTRY-1)",
+      "by": "other",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2686"
+     },
+     {
+      "n": 2695,
+      "title": "fix(executor): take only the org's own issues and fence issue text as data (ZHC-R12)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2695"
+     },
+     {
+      "n": 2680,
+      "title": "fix(executor): a model-level failure no longer downs the provider route; retire GitHub Models rungs (LADDER-1)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2680"
+     },
+     {
+      "n": 2631,
+      "title": "feat(goals): essential variables hold objective knobs (PEREZ-LOPEZ-1)",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2631"
      },
      {
       "n": 2622,
@@ -244,6 +1599,38 @@
     "date": "2026-11-26",
     "changes": [
      {
+      "n": 2580,
+      "title": "feat(seed): repo conformance check for machine-readable files",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2580"
+     },
+     {
+      "n": 2545,
+      "title": "Product manager pass: 0 growth and repair item(s) filed",
+      "by": "agent session",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2545"
+     },
+     {
+      "n": 2589,
+      "title": "Fix async handler, mount route, test wire, update handoff. (#Q-LITE-webmention-wire)",
+      "by": "unattended executor",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2589"
+     },
+     {
+      "n": 2566,
+      "title": "Implement inbound webmention receiver in lite.js to record external referrals as reach (#Q-IMPROVE-webmention)",
+      "by": "unattended executor",
+      "plus": 0,
+      "minus": 0,
+      "url": "https://github.com/ultrastable/ultrastable/pull/2566"
+     },
+     {
       "n": 2594,
       "title": "feat: the steward, principles enforcement and GitHub pull helpers (WI)",
       "by": "other",
@@ -266,14 +1653,6 @@
       "plus": 0,
       "minus": 0,
       "url": "https://github.com/ultrastable/ultrastable/pull/2588"
-     },
-     {
-      "n": 2589,
-      "title": "Fix async handler, mount route, test wire, update handoff. (#Q-LITE-webmention-wire)",
-      "by": "unattended executor",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2589"
      },
      {
       "n": 2587,
@@ -308,14 +1687,6 @@
       "url": "https://github.com/ultrastable/ultrastable/pull/2583"
      },
      {
-      "n": 2580,
-      "title": "feat(seed): repo conformance check for machine-readable files",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2580"
-     },
-     {
       "n": 2581,
       "title": "feat: the ladder and modelport modules (W04)",
       "by": "other",
@@ -340,28 +1711,12 @@
       "url": "https://github.com/ultrastable/ultrastable/pull/2575"
      },
      {
-      "n": 2566,
-      "title": "Implement inbound webmention receiver in lite.js to record external referrals as reach (#Q-IMPROVE-webmention)",
-      "by": "unattended executor",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2566"
-     },
-     {
       "n": 2544,
       "title": "feat: the describe, doors, elicit, fleet and walkthrough modules (W02)",
       "by": "other",
       "plus": 0,
       "minus": 0,
       "url": "https://github.com/ultrastable/ultrastable/pull/2544"
-     },
-     {
-      "n": 2545,
-      "title": "Product manager pass: 0 growth and repair item(s) filed",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2545"
      },
      {
       "n": 2530,
@@ -642,54 +1997,6 @@
       "plus": 0,
       "minus": 0,
       "url": "https://github.com/ultrastable/ultrastable/pull/2388"
-     },
-     {
-      "n": 2369,
-      "title": "fix: seed/ is the one source for the template again; carry the clean room and coherence check from #2276 (Q-FLEETMAP-seed, CLEANROOM-1, COHERENCE-1)",
-      "by": "other",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2369"
-     },
-     {
-      "n": 2366,
-      "title": "feat: plug in competitors' best steps; keep second-loop steps that make progress",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2366"
-     },
-     {
-      "n": 2380,
-      "title": "fix(lane): PR age bound from open time; fix main red (openstd land, post hook)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2380"
-     },
-     {
-      "n": 2368,
-      "title": "fix(executor): model calls through the site AI binding, and a detector for a dead code-agent ladder",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2368"
-     },
-     {
-      "n": 2260,
-      "title": "OPEN-STANDARDS-1: open standards registry and gate",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2260"
-     },
-     {
-      "n": 2365,
-      "title": "fix: the kit passes its own suites as a standalone template; a shelved item keeps its lesson tracked",
-      "by": "other",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2365"
      }
     ]
    },
@@ -775,1021 +2082,6 @@
       "plus": 0,
       "minus": 0,
       "url": "https://github.com/ultrastable/ultrastable/pull/2238"
-     },
-     {
-      "n": 2355,
-      "title": "fix: bounded self-migration, write routes answer a read with 405, the org's security policy meets the repository standard",
-      "by": "other",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2355"
-     },
-     {
-      "n": 2227,
-      "title": "REDTEAM-1: red-team the system's own blind spots",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2227"
-     },
-     {
-      "n": 2273,
-      "title": "Apply open standards: JSON Schema for every config, Backstage catalog, CycloneDX SBOM, devcontainer (STANDARDS-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2273"
-     },
-     {
-      "n": 2233,
-      "title": "Second loop reads itself: owner interventions, keep rate, spec gate, research in code",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2233"
-     },
-     {
-      "n": 2244,
-      "title": "feat: one contract, one repository standard, running managers and measured standards across the fleet",
-      "by": "other",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2244"
-     },
-     {
-      "n": 2293,
-      "title": "POSTMERGE-DISPATCH-1: the lane dispatches every push workflow a bot merge touched",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2293"
-     },
-     {
-      "n": 2234,
-      "title": "Fix the root causes of today's failures, each with a check; keyless ledger discovery",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2234"
-     },
-     {
-      "n": 2243,
-      "title": "Every surface works together from the first deploy; one command proves it",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2243"
-     },
-     {
-      "n": 2274,
-      "title": "feat(standards): one standards kit for JSON Schema, CloudEvents and W3C PROV; manifest as a schema (OPEN-STANDARDS-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2274"
-     },
-     {
-      "n": 2228,
-      "title": "Guard today's failures in code: PR collisions, GitHub 5xx, merges during running checks, graph liveness, repo settings",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2228"
-     },
-     {
-      "n": 2242,
-      "title": "Fix failure-audit evidence push and unroutable detectors",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2242"
-     },
-     {
-      "n": 2232,
-      "title": "Root-cause launch-day failures: hold merges with no checks, flag owner-deferred deploys, catch spelled-out claims",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2232"
-     },
-     {
-      "n": 2226,
-      "title": "Detect silent failures: bundle, overlap, live citation, stuck runs, class register",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2226"
-     },
-     {
-      "n": 2224,
-      "title": "Write the papers as white papers, link them everywhere, and check fleet discoverability",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2224"
-     },
-     {
-      "n": 2222,
-      "title": "Make the white papers and every fleet property findable",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2222"
-     },
-     {
-      "n": 2221,
-      "title": "core/impact: split items that failed twice into smaller children",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2221"
-     },
-     {
-      "n": 2204,
-      "title": "tenant-repos: push a tenant's split with the platform token, not the run's own",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2204"
-     },
-     {
-      "n": 2185,
-      "title": "Daily self-test for silent loops and frozen pages; unfreeze /balance and /changelog (SELFTEST-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2185"
-     },
-     {
-      "n": 2186,
-      "title": "Let product-manager PRs pass CI: test_pm stops reading the live queue",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2186"
-     },
-     {
-      "n": 2190,
-      "title": "Knowledge graph skips underscore bookkeeping tables (DATAGRAPH-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2190"
-     },
-     {
-      "n": 2184,
-      "title": "FULLSTACK-1: a public page and its own repository for every seed",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2184"
-     },
-     {
-      "n": 2213,
-      "title": "Replication Ledger: Europe PMC most-cited first, name search, OpenAlex key support",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2213"
-     },
-     {
-      "n": 2193,
-      "title": "Seed graph step never SELECTs secret-shaped or platform tables (DATAGRAPH-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2193"
-     },
-     {
-      "n": 2189,
-      "title": "Close lane items when their PR closes; site search, llms-full, Server-Timing, Early Hints",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2189"
-     },
-     {
-      "n": 2165,
-      "title": "Repair five red loops: self-coding models, spinoff deploy, UI audit of retired apps, ciwatch push, checksrun timeout",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2165"
-     },
-     {
-      "n": 2112,
-      "title": "LAUNCH-PATH-1: anyone can launch an idea with no code agent",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2112"
-     },
-     {
-      "n": 2201,
-      "title": "Replication Ledger: read replications from Europe PMC when OpenAlex refuses",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2201"
-     },
-     {
-      "n": 2158,
-      "title": "DATAGRAPH-1: every system keeps a knowledge graph of all its data",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2158"
-     },
-     {
-      "n": 2179,
-      "title": "Create tenant repositories with the platform's own administration app; read Practical Solutions' real back end (TENANT-REPO-2)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2179"
-     },
-     {
-      "n": 2116,
-      "title": "Sandbox every deployment as a tenant with its own repo",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2116"
-     },
-     {
-      "n": 2191,
-      "title": "Replication Ledger: name the knowledge graph on the front end (/graph)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2191"
-     },
-     {
-      "n": 2183,
-      "title": "KGRAPH-AI-1: Workers AI layer on the knowledge graph",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2183"
-     },
-     {
-      "n": 2192,
-      "title": "Product manager pass: 0 growth and repair item(s) filed",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2192"
-     },
-     {
-      "n": 2145,
-      "title": "STATIC-CONTENT-1: a page that never changes is a failure mode",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2145"
-     },
-     {
-      "n": 2123,
-      "title": "Keep generated data fresh, and make every system update itself and the platform (SYNC-BOTH-WAYS-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2123"
-     },
-     {
-      "n": 2124,
-      "title": "Register What Works for progress, stickiness, the showcase and the social queue",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2124"
-     },
-     {
-      "n": 2151,
-      "title": "Knowledge graphs: tenants map their own records with the shared engine (DATAGRAPH-1 built rows)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2151"
-     },
-     {
-      "n": 2132,
-      "title": "List and cross-link every Ultrastable system; let seeded systems register themselves (DISCOVER-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2132"
-     },
-     {
-      "n": 2160,
-      "title": "Replication Ledger: OpenAlex polite pool and one 429 retry",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2160"
-     },
-     {
-      "n": 2150,
-      "title": "Replication Ledger keeps itself current: hourly discovery beat",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2150"
-     },
-     {
-      "n": 2134,
-      "title": "Read every tenant's health parts live and ship tenant merges within the hour (TENANT-HEALTH-1, TENANT-DEPLOY-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2134"
-     },
-     {
-      "n": 2122,
-      "title": "org profile probe: no pipe into grep -q (SLA-ISSUE-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2122"
-     },
-     {
-      "n": 2127,
-      "title": "Replication Ledger front end, deployed by the platform; FULLSTACK-1 for every tenant",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2127"
-     },
-     {
-      "n": 2133,
-      "title": "Keep tenant redeploys running when another tenant's repo cannot be created; judge Unlearn on its own feeds",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2133"
-     },
-     {
-      "n": 2121,
-      "title": "Turn on auto-merge and auto-delete in every repo by default",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2121"
-     },
-     {
-      "n": 2099,
-      "title": "Improve loop that always has work, with front-end and back-end lanes, in every system (IMPROVE-1, FRONTEND-AUTO-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2099"
-     },
-     {
-      "n": 2119,
-      "title": "Replication Ledger: first slice as its own tenant (TENANT-REPO-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2119"
-     },
-     {
-      "n": 2113,
-      "title": "Deploy What Works: Worker, D1 and route in the topology",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2113"
-     },
-     {
-      "n": 2118,
-      "title": "Branch cleanup: keep evidence branches, skip repos it cannot read",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2118"
-     },
-     {
-      "n": 2101,
-      "title": "Move Unlearn's code to its own repo",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2101"
-     },
-     {
-      "n": 2115,
-      "title": "Run branch cleanup from the lane's completion sweep",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2115"
-     },
-     {
-      "n": 2108,
-      "title": "Add What Works, a living atlas of policy evidence, as a tenant",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2108"
-     },
-     {
-      "n": 2111,
-      "title": "Fix the branch sweep so stale branches actually get deleted",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2111"
-     },
-     {
-      "n": 2085,
-      "title": "Restart the growth loop and code agents after the 11-22 stall",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2085"
-     },
-     {
-      "n": 2086,
-      "title": "Measure growth and shipped code without a token in Actions",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2086"
-     },
-     {
-      "n": 2110,
-      "title": "org profile probe: find its issue by exact title (SLA-ISSUE-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2110"
-     },
-     {
-      "n": 2103,
-      "title": "Delete every branch once its PR is merged or closed",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2103"
-     },
-     {
-      "n": 2045,
-      "title": "Bump the actions group with 2 updates",
-      "by": "bot",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2045"
-     },
-     {
-      "n": 2100,
-      "title": "Run retriage and the org profile probe on the fleet clock (SLA-ISSUE-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2100"
-     },
-     {
-      "n": 2088,
-      "title": "core/impact: generic impact and reach closed loop",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2088"
-     },
-     {
-      "n": 2084,
-      "title": "Put parked/ PRs on the SLA ladder; stop the sweep reopening them (PARKED-PR-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2084"
-     },
-     {
-      "n": 2081,
-      "title": "ROADMAP-AGENT-AGENT-SCOREBOARD: QNFO.OPS #AGENT-SCOREBOARD: Per-agent and per-harness quality scoreboard from intake attri",
-      "by": "other",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2081"
-     }
-    ]
-   },
-   {
-    "date": "2026-11-23",
-    "changes": [
-     {
-      "n": 2037,
-      "title": "ciwatch: file failing-workflow items (CIWATCH-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2037"
-     },
-     {
-      "n": 2021,
-      "title": "automerge: parked/claude/project-thread-wvp65d",
-      "by": "other",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2021"
-     },
-     {
-      "n": 2004,
-      "title": "SEED-AUTONOMY-1: judge a deployed seed on its own ignition stage, not on /health answering",
-      "by": "other",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/2004"
-     },
-     {
-      "n": 1992,
-      "title": "ROADMAP-AGENT-WBA-OUTBOUND: QNFO.INFRA #8: sign outbound agent fetches and cache peer directories",
-      "by": "other",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1992"
-     }
-    ]
-   },
-   {
-    "date": "2026-11-22",
-    "changes": [
-     {
-      "n": 1950,
-      "title": "STICKY-1: file stickiness findings above the shared originate cap",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1950"
-     },
-     {
-      "n": 1976,
-      "title": "core/ui: mobile header, slim family bar, mobile spacing",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1976"
-     },
-     {
-      "n": 1968,
-      "title": "Record Unlearn's repository as a gate with a probe (TENANT-REPO-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1968"
-     },
-     {
-      "n": 1966,
-      "title": "Tenant repos: third credential route through the lane App (TENANT-REPO-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1966"
-     },
-     {
-      "n": 1963,
-      "title": "CHANGELOG-FRESH-1: public changelog ingests new commits every daily pass",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1963"
-     },
-     {
-      "n": 1930,
-      "title": "TENANT-PROMO-1: promotion is part of every tenant's role; Unlearn promotes itself",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1930"
-     },
-     {
-      "n": 1942,
-      "title": "Owner console self-fixing: close fixed checks, retire seeded tasks, quiet digest (OWNER-QUIET-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1942"
-     },
-     {
-      "n": 1935,
-      "title": "Every tenant app gets its own repository (TENANT-REPO-1); Unlearn moves to ultrastable/unlearn",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1935"
-     },
-     {
-      "n": 1941,
-      "title": "POST-FEEDBACK-1: engagement feedback loop for social posts",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1941"
-     },
-     {
-      "n": 1940,
-      "title": "DEPTH-1: idea bank uses foundation/ideas.py depth(), one rule",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1940"
-     },
-     {
-      "n": 1939,
-      "title": "CHANGE-1: behaviour-change library required by the depth bar",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1939"
-     },
-     {
-      "n": 1934,
-      "title": "DEPTH-1: depth bar for self-chosen apps; retire shallow spinoffs; seed three deep apps",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1934"
-     },
-     {
-      "n": 1926,
-      "title": "STICKY-1: every system measured and promoted for freshness, breadth, depth, diversity",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1926"
-     },
-     {
-      "n": 1936,
-      "title": "lane: server-owned loops (SERVER-OWNS-LOOPS-1) [skip ci]",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1936"
-     },
-     {
-      "n": 1928,
-      "title": "DEPTH-1: front-door ideas at Unlearn depth",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1928"
-     },
-     {
-      "n": 1929,
-      "title": "POST-QUALITY-1: quality gate for social posts",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1929"
-     },
-     {
-      "n": 1927,
-      "title": "Unlearn: famous findings, retold, and a reason to come back every day",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1927"
-     },
-     {
-      "n": 1925,
-      "title": "IDEA-BANK-1: diverse front-door ideas, each proven to boot through the seed",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1925"
-     },
-     {
-      "n": 1924,
-      "title": "Unlearn: 52 entries and loops that improve the encyclopedia by themselves",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1924"
-     },
-     {
-      "n": 1922,
-      "title": "Unlearn: rebuild as a clickable evidence encyclopedia of beliefs to unlearn",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1922"
-     },
-     {
-      "n": 1920,
-      "title": "Fold Intent Yield into the core; close it out as a separate project",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1920"
-     },
-     {
-      "n": 1919,
-      "title": "Node 24 on every workflow, plus a Node maintenance horizon check (carries #1918)",
-      "by": "other",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1919"
-     },
-     {
-      "n": 1913,
-      "title": "Close offsite-backup: the tick's first daily D1 copy is in R2",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1913"
-     },
-     {
-      "n": 1911,
-      "title": "Handoff deploys bind live R2 buckets (tick gets AUDIT); close cloudflare-alerts",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1911"
-     },
-     {
-      "n": 1902,
-      "title": "Sweep: CLAIM-BLIND-MERGE-1, Dependabot writeback, seed balance engine, watchdog ledgers",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1902"
-     },
-     {
-      "n": 1908,
-      "title": "Unlearn: carry the play-research principles in code",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1908"
-     },
-     {
-      "n": 1906,
-      "title": "One-year survival: Cloudflare alerts reach a loop, daily D1 copy to R2, compatibility dates advance",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1906"
-     },
-     {
-      "n": 1907,
-      "title": "Close dependency drift with a compatibility-date loop; list Unlearn in the progress monitor; second-tenant is a fixture",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1907"
-     },
-     {
-      "n": 1904,
-      "title": "Record disposition of the closed dependabot actions bump",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1904"
-     },
-     {
-      "n": 1903,
-      "title": "SEED-DEPLOY-1: start a seed's first tick and accept its 503-until-ticked health",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1903"
-     },
-     {
-      "n": 1901,
-      "title": "Exempt dependabot-only ranges from the write-back check",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1901"
-     }
-    ]
-   },
-   {
-    "date": "2026-11-21",
-    "changes": [
-     {
-      "n": 1895,
-      "title": "SEED-DEPLOY-2 + SINGLE-ACCOUNT-2: seeds go live through OIDC; nothing acts on the retired account",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1895"
-     },
-     {
-      "n": 1890,
-      "title": "SEED-DEPLOY-1: write the generated worker config before deploying a seed",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1890"
-     },
-     {
-      "n": 1891,
-      "title": "Intent Yield: bring the seed under SEED-LIFECYCLE-1",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1891"
-     },
-     {
-      "n": 1894,
-      "title": "SEED-LAUNCH-1: record the token open loop",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1894"
-     },
-     {
-      "n": 1878,
-      "title": "Unlearn: serve at unlearn.ultrastable.org (no wildcard route there)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1878"
-     },
-     {
-      "n": 1855,
-      "title": "SEED-LAUNCH-1: every seed is built, deployed, year-gated and probed live by the system",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1855"
-     },
-     {
-      "n": 1875,
-      "title": "Deploy: print deploy warnings; an unreadable zone route list is a warning",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1875"
-     },
-     {
-      "n": 1886,
-      "title": "SEED-LAUNCH-1: pin the ultrastable account for seed launches",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1886"
-     },
-     {
-      "n": 1885,
-      "title": "SEED-LAUNCH-1: live probe waits through the first cron tick",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1885"
-     },
-     {
-      "n": 1879,
-      "title": "SEED-DEPLOY-1: deploy seeds over the OIDC route with a seed-scoped D1 create-and-migrate",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1879"
-     },
-     {
-      "n": 1859,
-      "title": "Deployer: tenant host route wins over a wildcard zone route (TENANT-ROUTE-1)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1859"
-     },
-     {
-      "n": 1876,
-      "title": "queue: closing-probe verdicts for 2 item(s) (QUEUE-PERSIST-1) [skip ci]",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1876"
-     },
-     {
-      "n": 1874,
-      "title": "SEED-DEPLOY-1: deploy admitted seeds server-side and probe /health",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1874"
-     },
-     {
-      "n": 1858,
-      "title": "SEED-LIFECYCLE-1: every seed is built, deployed, live and a year unattended before it counts as done",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1858"
-     },
-     {
-      "n": 1856,
-      "title": "SEED-ADMIT-1: admit every seed through the year simulation before it counts as launched",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1856"
-     },
-     {
-      "n": 1853,
-      "title": "Intent Yield: owner directives kept per unit of attention, daily and unattended",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1853"
-     },
-     {
-      "n": 1852,
-      "title": "Unlearn: tenant app, phase 1 Worker, hourly loop and year safeguards",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1852"
-     },
-     {
-      "n": 1854,
-      "title": "Fix the root cause of recurring gate-skipped failures by changing the merge audit to read the full checks run status instead of mergeable_state. (#Q-RECUR-7f3c1db956)",
-      "by": "unattended executor",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1854"
-     },
-     {
-      "n": 1851,
-      "title": "Raise hard error in GH helper on bad status to prevent silent failures and stuck loops (#Q-RECUR-5f8b2445f4)",
-      "by": "unattended executor",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1851"
-     },
-     {
-      "n": 1808,
-      "title": "Carry TEMPLATE-CODE-ONLY-1, YEAR-SIM-1 and SAY-DO-1 onto main (closed by SLA sweep)",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1808"
-     },
-     {
-      "n": 1821,
-      "title": "PROBE-REAL-1: real probes for scope items; QNFO fleet inventory; scout sources",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1821"
-     },
-     {
-      "n": 1814,
-      "title": "PORT-BRANCH-claude-branch-root-cause-1: carry sweeper retrigger test; close item",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1814"
-     },
-     {
-      "n": 1816,
-      "title": "Fix root causes of recurring failures: shallow-clone times, skipped-checks merge gate, in-tick schema heal",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1816"
-     },
-     {
-      "n": 1815,
-      "title": "Uptime probes send a named user agent",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1815"
-     },
-     {
-      "n": 1811,
-      "title": "Fix red main: shelved items are not done",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1811"
-     },
-     {
-      "n": 1850,
-      "title": "Modify resolve_generated.py to handle concurrent writes to generated files by using a locking mechanism. (#Q-RECUR-0f61587b9e)",
-      "by": "unattended executor",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1850"
-     },
-     {
-      "n": 1786,
-      "title": "Full flagship README; DOCS-SYNC-1 keeps docs and site links true to the code",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1786"
-     },
-     {
-      "n": 1813,
-      "title": "Queue: close 5 items whose probes pass",
-      "by": "agent session",
-      "plus": 0,
-      "minus": 0,
-      "url": "https://github.com/ultrastable/ultrastable/pull/1813"
      }
     ]
    }
@@ -1797,35 +2089,36 @@
   "deploys": {
    "site_runs": 50,
    "by_conclusion": {
-    "failure": 2,
-    "success": 46,
-    "cancelled": 2
+    "success": 48,
+    "failure": 2
    },
    "latest": {
-    "conclusion": "failure",
-    "createdAt": "2026-11-27T04:43:14Z",
-    "event": "workflow_dispatch",
-    "headSha": "d8a7666c03a7de6a289da423a7cb22e7e6d67805"
+    "conclusion": "success",
+    "createdAt": "2026-12-02T04:25:24Z",
+    "event": "push",
+    "headSha": "5fb1aa8ab04d57bfaa8387ef308fcb6d6497e635"
    },
    "per_day_success": {
-    "2026-11-22": 10,
-    "2026-11-23": 1,
-    "2026-11-25": 19,
+    "2026-11-25": 6,
     "2026-11-26": 13,
-    "2026-11-27": 3
+    "2026-11-27": 14,
+    "2026-11-28": 1,
+    "2026-11-30": 4,
+    "2026-12-01": 5,
+    "2026-12-02": 5
    }
   },
   "executor": {
    "runs": 30,
    "by_conclusion": {
-    "": 1,
-    "failure": 15,
-    "success": 14
+    "skipped": 25,
+    "success": 3,
+    "failure": 2
    },
    "prs_opened_unattended": 0,
-   "prs_merged_unattended": 6,
+   "prs_merged_unattended": 3,
    "attempts": {},
-   "log_rows": 24
+   "log_rows": 25
   },
   "model_cost": {
    "calls": 65,
@@ -1867,612 +2160,53 @@
  },
  "stages": [
   {
-   "id": "heartbeat",
-   "what": "the Cloudflare tick ran",
-   "sla_s": 900,
-   "age_s": 237.8,
-   "status": "fresh",
-   "missed": 0
-  },
-  {
-   "id": "author",
-   "what": "an executor run started (it reaches the model route)",
-   "sla_s": 43200,
-   "age_s": 13.8,
-   "status": "fresh",
-   "missed": 0
-  },
-  {
-   "id": "pr",
-   "what": "an unattended pull request was opened",
-   "sla_s": 172800,
-   "age_s": null,
-   "status": "missing",
-   "missed": 1
-  },
-  {
-   "id": "merge",
-   "what": "an unattended pull request merged to main",
-   "sla_s": 259200,
-   "age_s": null,
-   "status": "missing",
-   "missed": 1
-  },
-  {
-   "id": "deploy",
-   "what": "the site deployed after the last change to it (merge to live lag)",
-   "sla_s": 900,
-   "age_s": 362.8,
-   "status": "fresh",
-   "missed": 0
-  },
-  {
-   "id": "publish",
-   "what": "the public record was republished",
-   "sla_s": 93600,
-   "age_s": 58650.8,
-   "status": "fresh",
-   "missed": 0
+   "id": "stages",
+   "status": "unmeasured",
+   "why": "no answer inside the 150 s the whole snapshot has (LIVE-DEADLINE-1)"
   }
  ],
- "settlement": {
-  "counts": {
-   "merged": 0,
-   "closed": 0,
-   "parked": 188,
-   "failed": 0,
-   "expired": 0,
-   "open": 0
-  },
-  "names": [
-   {
-    "name": "Q-SYNC-DRIFT-practical-solutions",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-second_loop_keep_rate-REDESIGN",
-    "state": "parked",
-    "failures": 1
-   },
-   {
-    "name": "Q-EXP-cd9db55b",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-SPEC-20-GATE",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-SPEC-14-KIT-SLOT",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-EXP-d6b832ee",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-FIND-replication-ledger",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-FIND-ultrastable",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-FIND-unlearn",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-FIND-what-works",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-STALL-replication-ledger-beat",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-CIFAIL-ultrastable-pages-enable",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-STALL-what-works-beat",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-CLEANROOM-boot",
-    "state": "parked",
-    "failures": 2
-   },
-   {
-    "name": "Q-CIFAIL-ultrastable-cleanroom",
-    "state": "parked",
-    "failures": 1
-   },
-   {
-    "name": "Q-DISCLOSE-spec-tooling",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-SHIP-adapter",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-FLEETMAP-seed",
-    "state": "parked",
-    "failures": 1
-   },
-   {
-    "name": "Q-SHIP-slices",
-    "state": "parked",
-    "failures": 2
-   },
-   {
-    "name": "Q-AUDIT-seed-launch",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-AUDIT-cost-runaway",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-AUDIT-d1-growth",
-    "state": "parked",
-    "failures": 1
-   },
-   {
-    "name": "Q-CIFAIL-mergeaudit-2529",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-spend-2",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-IMPROVE-fe-font-display",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-access-check-spend-2",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-air-quality-spend-2",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-blindspot-spend-2",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-access-check-spend-3",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-air-quality-spend-3",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-CIFAIL-mergeaudit-2545",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-CIFAIL-ultrastable-worklog",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-CIFAIL-mergeaudit-2589",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-CIFAIL-mergeaudit-2596",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-blindspot-spend-3",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-country-snapshot-spend-3",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-free-tier-meter-spend-3",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-numbers-board-spend-3",
-    "state": "parked",
-    "failures": 1
-   },
-   {
-    "name": "Q-ULTRA-access-check-spend-REDESIGN",
-    "state": "parked",
-    "failures": 3
-   },
-   {
-    "name": "Q-ULTRA-air-quality-spend-REDESIGN",
-    "state": "parked",
-    "failures": 1
-   }
-  ],
-  "unsettled": []
- },
+ "settlement": {},
  "product_manager": {
-  "generated": "2026-11-27T07:45:01Z",
-  "blindspots": {
-   "domains": {
-    "ok": true,
-    "soonest": "2027-11-10",
-    "filed": []
-   },
-   "backup": {
-    "skipped": "unmeasured: no server-side Cloudflare route in this environment"
-   },
-   "answered": [],
-   "filed": [
-    "Q-BLIND-email-authentication",
-    "Q-BLIND-one-click-unsubscribe"
-   ],
-   "gaps": [
-    "email-authentication",
-    "terms-of-use",
-    "legal-entity",
-    "succession",
-    "tax-and-bookkeeping",
-    "one-click-unsubscribe"
-   ],
-   "unmeasured": []
-  },
-  "targets": [
-   {
-    "id": "pageviews_7d",
-    "baseline": 1310,
-    "target": 1500,
-    "expected_today": 1414.0,
-    "value": 13086,
-    "behind": false,
-    "progress": 61.98
-   },
-   {
-    "id": "visitors_7d",
-    "baseline": 564,
-    "target": 650,
-    "expected_today": 611.1,
-    "value": 3616,
-    "behind": false,
-    "progress": 35.49
-   },
-   {
-    "id": "agent_hits_7d",
-    "baseline": 817,
-    "target": 1000,
-    "expected_today": 917.1,
-    "value": 11664,
-    "behind": false,
-    "progress": 59.27
-   },
-   {
-    "id": "pilot_page_views_7d",
-    "baseline": 326,
-    "target": 400,
-    "expected_today": 366.5,
-    "value": 4119,
-    "behind": false,
-    "progress": 51.26
-   }
-  ],
-  "experiments": [
-   {
-    "item": "Q-GROW-second-tenant-deploying",
-    "metric": "pilot_page_views_7d",
-    "baseline": 1408,
-    "predicted_pct": 15,
-    "started": "2026-11-17T16:52:10Z",
-    "check_after_days": 7,
-    "verdict": "kept",
-    "moved_pct": 173.9,
-    "reviewed": "2026-11-25T17:21:19Z"
-   },
-   {
-    "item": "Q-GROW-AGENT-DIRECTORIES",
-    "metric": "agent_hits_7d",
-    "baseline": null,
-    "predicted_pct": 10,
-    "started": "2026-11-21T15:19:17Z",
-    "check_after_days": 7,
-    "verdict": null
-   },
-   {
-    "item": "Q-GROW-CASE-STUDY",
-    "metric": "pilot_page_views_7d",
-    "baseline": null,
-    "predicted_pct": 10,
-    "started": "2026-11-21T15:19:17Z",
-    "check_after_days": 7,
-    "verdict": null
-   },
-   {
-    "item": "Q-GROW-CHANGELOG-FEED",
-    "metric": "agent_hits_7d",
-    "baseline": null,
-    "predicted_pct": 15,
-    "started": "2026-11-21T15:19:17Z",
-    "check_after_days": 7,
-    "verdict": null
-   },
-   {
-    "item": "Q-GROW-DEMO-DASHBOARD",
-    "metric": "pilot_page_views_7d",
-    "baseline": null,
-    "predicted_pct": 10,
-    "started": "2026-11-21T15:19:17Z",
-    "check_after_days": 7,
-    "verdict": null
-   },
-   {
-    "item": "Q-GROW-front-door-example-systems",
-    "metric": "pilot_page_views_7d",
-    "baseline": null,
-    "predicted_pct": 15,
-    "started": "2026-11-21T15:19:17Z",
-    "check_after_days": 7,
-    "verdict": null
-   },
-   {
-    "item": "Q-GROW-adaptive-follow-ups",
-    "metric": "visitors_7d",
-    "baseline": 3164,
-    "predicted_pct": 15,
-    "started": "2026-11-25T17:21:19Z",
-    "check_after_days": 7,
-    "verdict": null
-   },
-   {
-    "item": "Q-GROW-shorter-pilot-form",
-    "metric": "pilot_page_views_7d",
-    "baseline": 3856,
-    "predicted_pct": 15,
-    "started": "2026-11-25T17:21:19Z",
-    "check_after_days": 7,
-    "verdict": null
-   }
-  ],
-  "knobs": {
-   "values": {
-    "target_growth_share": 0.4,
-    "chain_max_runs_per_day": 4,
-    "window_merges": 20
-   },
-   "last": {
-    "reviewed": null,
-    "changed": null
-   }
-  },
-  "filed": {
-   "growth": [],
-   "repair": [],
-   "insight": [],
-   "uiux": [],
-   "order": []
-  },
-  "insight": {
-   "generated": "2026-11-27",
-   "measured": false,
-   "why": "no hits source (no CLOUDFLARE_API_TOKEN and no rows)",
-   "filed": []
-  },
-  "uiux": {
-   "filed": [],
-   "blocking": null,
-   "happy_path_pass_share": null,
-   "unmeasured": [
-    "analytics: no CLOUDFLARE_API_TOKEN, funnels and experiments not read",
-    "audit: report older than fresh_days"
-   ]
-  },
-  "stages": [
-   {
-    "id": "heartbeat",
-    "status": "fresh",
-    "missed": 0
-   },
-   {
-    "id": "author",
-    "status": "fresh",
-    "missed": 0
-   },
-   {
-    "id": "pr",
-    "status": "missing",
-    "missed": 1
-   },
-   {
-    "id": "merge",
-    "status": "missing",
-    "missed": 1
-   },
-   {
-    "id": "deploy",
-    "status": "fresh",
-    "missed": 0
-   },
-   {
-    "id": "publish",
-    "status": "fresh",
-    "missed": 0
-   }
-  ],
-  "weekly": {
-   "week": "2026-W48",
-   "generated": "2026-11-25T17:21:19Z",
-   "previous_week": null,
-   "metrics": [
-    {
-     "id": "pageviews_7d",
-     "value": 11924,
-     "previous": null,
-     "delta_pct": null,
-     "target": 1500,
-     "breach": false
-    },
-    {
-     "id": "visitors_7d",
-     "value": 3164,
-     "previous": null,
-     "delta_pct": null,
-     "target": 650,
-     "breach": false
-    },
-    {
-     "id": "agent_hits_7d",
-     "value": 9314,
-     "previous": null,
-     "delta_pct": null,
-     "target": 1000,
-     "breach": false
-    },
-    {
-     "id": "pilot_page_views_7d",
-     "value": 3856,
-     "previous": null,
-     "delta_pct": null,
-     "target": 400,
-     "breach": false
-    }
-   ],
-   "breaches": [],
-   "verdicts": [
-    {
-     "item": "Q-GROW-second-tenant-deploying",
-     "metric": "pilot_page_views_7d",
-     "verdict": "kept",
-     "moved_pct": 173.9
-    }
-   ],
-   "next_experiments": [
-    {
-     "item": "Q-GROW-USE-CASE-PAGES",
-     "title": "GROW-7: one page per kind of system the product runs (club site, service fleet, research desk) with a deep link into the interview",
-     "metric": "pageviews_7d",
-     "prediction": "pageviews_7d >= 13712 within 168 h",
-     "closing_probe": "file:site/usecases.js"
-    },
-    {
-     "item": "Q-GROW-SHARE-CARDS",
-     "title": "GROW-9: a share card per page generated from the live record",
-     "metric": "visitors_7d",
-     "prediction": "visitors_7d >= 3638 within 168 h",
-     "closing_probe": "file:site/cards.js"
-    },
-    {
-     "item": "Q-GROW-MARKDOWN-PAGES",
-     "title": "GROW-11: markdown content negotiation for every page",
-     "metric": "agent_hits_7d",
-     "prediction": "agent_hits_7d >= 11176 within 168 h",
-     "closing_probe": "grep:site/worker.js::text/markdown"
-    }
-   ],
-   "verdict_history": [
-    {
-     "item": "Q-GROW-second-tenant-deploying",
-     "verdict": "kept"
-    }
-   ]
-  },
-  "knob_log": [
-   {
-    "at": "2026-11-19T16:31:14Z",
-    "knob": "chain_max_runs_per_day",
-    "old": 4,
-    "new": 5,
-    "why": "work is waiting and nothing merged unattended in 7 days: more attempts per day",
-    "prediction": "executor_merged_7d rises above 0 within 7 days",
-    "metric": "executor_merged_7d",
-    "baseline": 0,
-    "reviewed": "reverted"
-   },
-   {
-    "at": "2026-11-26T17:43:08Z",
-    "knob": "chain_max_runs_per_day",
-    "old": 4,
-    "new": 4,
-    "why": "reverted: executor_merged_7d was no better after 7 days",
-    "prediction": "restores the previous value",
-    "metric": "executor_merged_7d",
-    "baseline": 0,
-    "reviewed": null
-   }
-  ]
+  "error": "no answer inside the 150 s the whole snapshot has (LIVE-DEADLINE-1)"
  },
  "growth": {
   "mix": {
-   "growth": 0,
+   "growth": 3,
    "fix": 0,
-   "maintenance": 20,
+   "maintenance": 17,
    "total": 20,
-   "growth_share": 0.0,
+   "growth_share": 0.15,
    "target": 0.4
   },
   "target_growth_share": 0.4,
-  "growth_items_takeable": 0,
-  "items_takeable": 17,
+  "growth_items_takeable": 1,
+  "items_takeable": 11,
   "metrics": [
    {
     "id": "pageviews_7d",
     "what": "human page views in the last 7 days (first-party, cookieless, bots excluded)",
-    "value": 13086,
+    "value": 8647,
     "target": 1500,
     "breach": false
    },
    {
     "id": "visitors_7d",
     "what": "distinct visitors in the last 7 days",
-    "value": 3616,
+    "value": 2467,
     "target": 650,
     "breach": false
    },
    {
     "id": "agent_hits_7d",
     "what": "requests from bots and agents in the last 7 days (discovery documents, MCP, llms.txt)",
-    "value": 11668,
+    "value": 17485,
     "target": 1000,
     "breach": false
    },
    {
     "id": "pilot_page_views_7d",
     "what": "views of the pilot application page in the last 7 days",
-    "value": 4119,
+    "value": 4990,
     "target": 400,
     "breach": false
    }
@@ -2485,7 +2219,7 @@
    "what": "the org's heartbeat on Cloudflare (cron every 10 minutes): reconcile, claims, gates, predictions, dispatch",
    "source": "d1",
    "route": "health",
-   "last_beat_age_s": 306.5,
+   "last_beat_age_s": 513.6,
    "expected_interval_s": 600,
    "beats_24h": 1,
    "expected_24h": 144.0,
@@ -2496,7 +2230,7 @@
    "id": "executor",
    "what": "the unattended executor: takes the top backlog item through the code agents to a pull request",
    "source": "workflow",
-   "last_beat_age_s": 25.5,
+   "last_beat_age_s": 120.6,
    "expected_interval_s": 21600,
    "beats_24h": 60,
    "expected_24h": 4.0,
@@ -2507,9 +2241,9 @@
    "id": "transparency",
    "what": "the public live record on ultrastable.io/live",
    "source": "workflow",
-   "last_beat_age_s": 58719.5,
+   "last_beat_age_s": 18003.6,
    "expected_interval_s": 86400,
-   "beats_24h": 1,
+   "beats_24h": 2,
    "expected_24h": 1.0,
    "median_jitter_s": null,
    "status": "ticking"
@@ -2518,9 +2252,9 @@
    "id": "deploy-site",
    "what": "merge to live site deploy",
    "source": "workflow",
-   "last_beat_age_s": 10944.5,
+   "last_beat_age_s": 2023.6,
    "expected_interval_s": 86400,
-   "beats_24h": 13,
+   "beats_24h": 11,
    "expected_24h": 1.0,
    "median_jitter_s": null,
    "status": "ticking"
@@ -2529,18 +2263,18 @@
    "id": "scout",
    "what": "the weekly scout of the state of the art: sources read, findings filed, sources re-weighted",
    "source": "workflow",
-   "last_beat_age_s": 222538.5,
+   "last_beat_age_s": 6855.6,
    "expected_interval_s": 604800,
-   "beats_24h": 0,
+   "beats_24h": 1,
    "expected_24h": 0.1,
-   "median_jitter_s": 186577.0,
+   "median_jitter_s": 263647.0,
    "status": "ticking"
   },
   {
    "id": "a11y",
    "what": "A11Y-LOOP-1: the weekly accessibility and layout audit of every public page",
    "source": "workflow",
-   "last_beat_age_s": 143111.5,
+   "last_beat_age_s": 565120.6,
    "expected_interval_s": 604800,
    "beats_24h": 0,
    "expected_24h": 0.1,
@@ -2558,7 +2292,7 @@
    "id": "claims",
    "what": "words checked against code and the deployed site",
    "source": "workflow",
-   "last_beat_age_s": 52024.5,
+   "last_beat_age_s": 5138.6,
    "expected_interval_s": 86400,
    "beats_24h": 1,
    "expected_24h": 1.0,
@@ -2569,7 +2303,7 @@
    "id": "watchdog",
    "what": "RESILIENCE-1: the GitHub watchdog that probes every clock and restarts the stopped ones; the tick Worker dispatches it again when it is older than 12 hours",
    "source": "workflow",
-   "last_beat_age_s": 7.5,
+   "last_beat_age_s": 117.6,
    "expected_interval_s": 43200,
    "beats_24h": 60,
    "expected_24h": 2.0,
@@ -2580,11 +2314,11 @@
    "id": "temporal",
    "what": "the daily trend read: series per component, loop and entry, and what they show",
    "source": "workflow",
-   "last_beat_age_s": 53722.5,
+   "last_beat_age_s": 9757.6,
    "expected_interval_s": 86400,
    "beats_24h": 1,
    "expected_24h": 1.0,
-   "median_jitter_s": 1726.0,
+   "median_jitter_s": 2907.0,
    "status": "ticking"
   },
   {
@@ -2592,7 +2326,7 @@
    "what": "Unlearn tenant beat (cron 41 * * * * on ultrastable-unlearn; a visit catches up a silent cron): check a batch of encyclopedia entries against Crossref and Europe PMC, re-learn coaching move weights, measure, open the next phase, prune",
    "source": "d1",
    "route": "health",
-   "last_beat_age_s": 240.0,
+   "last_beat_age_s": 1140.0,
    "expected_interval_s": 3600,
    "beats_24h": 1,
    "expected_24h": 24.0,
@@ -2603,11 +2337,11 @@
    "id": "intent-yield",
    "what": "the daily intent yield: every owner directive's own probe, restatements charged to the original, /yield",
    "source": "workflow",
-   "last_beat_age_s": 50167.5,
+   "last_beat_age_s": 631.6,
    "expected_interval_s": 86400,
    "beats_24h": 1,
    "expected_24h": 1.0,
-   "median_jitter_s": 3276.0,
+   "median_jitter_s": 3920.5,
    "status": "ticking"
   },
   {
@@ -2615,7 +2349,7 @@
    "what": "What Works tenant beat (cron 17 * * * * on ultrastable-what-works; a visit catches up a silent cron): check a batch of programmes against Crossref, OpenAlex and Europe PMC (a refusing index rested for an hour, one beat at a time), read new trials in, re-grade and log every move",
    "source": "d1",
    "route": "health",
-   "last_beat_age_s": 1680.0,
+   "last_beat_age_s": 2580.0,
    "expected_interval_s": 3600,
    "beats_24h": 1,
    "expected_24h": 24.0,
@@ -2633,95 +2367,95 @@
    "id": "funding-maintenance",
    "what": "the weekly re-verification of funding registry rows at their primary sources",
    "source": "workflow",
-   "last_beat_age_s": 304993.5,
+   "last_beat_age_s": 118732.6,
    "expected_interval_s": 604800,
    "beats_24h": 0,
    "expected_24h": 0.1,
-   "median_jitter_s": 124780.5,
+   "median_jitter_s": 7926.0,
    "status": "ticking"
   },
   {
    "id": "cost-guard",
    "what": "the daily cost reading against budgets (D1 rows read, Workers AI neurons) and the criticality log",
    "source": "workflow",
-   "last_beat_age_s": 53657.5,
+   "last_beat_age_s": 9582.6,
    "expected_interval_s": 86400,
    "beats_24h": 1,
    "expected_24h": 1.0,
-   "median_jitter_s": 12646.0,
+   "median_jitter_s": 9527.0,
    "status": "ticking"
   },
   {
    "id": "backup-drill",
    "what": "the weekly export and restore drill of every D1 database and KV namespace",
    "source": "workflow",
-   "last_beat_age_s": 314448.5,
+   "last_beat_age_s": 986.6,
    "expected_interval_s": 604800,
-   "beats_24h": 0,
+   "beats_24h": 3,
    "expected_24h": 0.1,
-   "median_jitter_s": 602671.0,
+   "median_jitter_s": 602029.0,
    "status": "ticking"
   },
   {
    "id": "social-post",
    "what": "the daily publish of gate-cleared posts and the thought-leadership pass",
    "source": "workflow",
-   "last_beat_age_s": 28403.5,
+   "last_beat_age_s": 83452.6,
    "expected_interval_s": 86400,
    "beats_24h": 1,
    "expected_24h": 1.0,
-   "median_jitter_s": 4826.0,
+   "median_jitter_s": 4730.0,
    "status": "ticking"
   },
   {
    "id": "demo-video",
    "what": "the weekly rebuild of the demo video from the storyboard (pushes to the storyboard also start it; only scheduled and dispatched runs are beats)",
    "source": "workflow",
-   "last_beat_age_s": 306252.5,
+   "last_beat_age_s": 119892.6,
    "expected_interval_s": 604800,
    "beats_24h": 0,
    "expected_24h": 0.1,
-   "median_jitter_s": 336077.0,
+   "median_jitter_s": 172268.0,
    "status": "ticking"
   },
   {
    "id": "outreach",
    "what": "the weekly outreach pass: programmes, packets, guard, queue and the intro lane",
    "source": "workflow",
-   "last_beat_age_s": 306984.5,
+   "last_beat_age_s": 120536.6,
    "expected_interval_s": 604800,
    "beats_24h": 0,
    "expected_24h": 0.1,
-   "median_jitter_s": 44299.0,
+   "median_jitter_s": 8567.0,
    "status": "ticking"
   },
   {
    "id": "spinoff",
    "what": "the daily spinoff pass over the idea queue and the free-tier headroom",
    "source": "workflow",
-   "last_beat_age_s": 52162.5,
+   "last_beat_age_s": 5566.6,
    "expected_interval_s": 86400,
    "beats_24h": 1,
    "expected_24h": 1.0,
-   "median_jitter_s": 2011.0,
+   "median_jitter_s": 4187.0,
    "status": "ticking"
   },
   {
    "id": "product-manager",
    "what": "the daily product manager pass: growth mix, insight findings, improvement items",
    "source": "workflow",
-   "last_beat_age_s": 50671.5,
+   "last_beat_age_s": 2277.6,
    "expected_interval_s": 86400,
-   "beats_24h": 1,
+   "beats_24h": 3,
    "expected_24h": 1.0,
-   "median_jitter_s": 31749.0,
+   "median_jitter_s": 33077.0,
    "status": "ticking"
   },
   {
    "id": "fleet",
    "what": "the daily fleet queue pass across every repository: dispositions, balance, drift (the tick Worker may also dispatch it; every run is a beat)",
    "source": "workflow",
-   "last_beat_age_s": -3.5,
+   "last_beat_age_s": 462.6,
    "expected_interval_s": 86400,
    "beats_24h": 60,
    "expected_24h": 1.0,
@@ -2732,29 +2466,29 @@
    "id": "issues",
    "what": "the daily issue sweep: triage and SLA (issue events also start the workflow; only scheduled and dispatched runs are beats)",
    "source": "workflow",
-   "last_beat_age_s": 54050.5,
+   "last_beat_age_s": 10637.6,
    "expected_interval_s": 86400,
    "beats_24h": 1,
    "expected_24h": 1.0,
-   "median_jitter_s": 1385.5,
+   "median_jitter_s": 1609.0,
    "status": "ticking"
   },
   {
    "id": "retriage",
    "what": "the weekly re-triage of open issues",
    "source": "workflow",
-   "last_beat_age_s": 307709.5,
+   "last_beat_age_s": 121065.6,
    "expected_interval_s": 604800,
    "beats_24h": 0,
    "expected_24h": 0.1,
-   "median_jitter_s": 335716.5,
+   "median_jitter_s": 70409.0,
    "status": "ticking"
   },
   {
    "id": "uiux",
    "what": "UIUX-1: the weekly browser audit of every user page and path",
    "source": "workflow",
-   "last_beat_age_s": 143776.5,
+   "last_beat_age_s": 565785.6,
    "expected_interval_s": 604800,
    "beats_24h": 0,
    "expected_24h": 0.1,
@@ -2765,11 +2499,47 @@
    "id": "cleanroom",
    "what": "the daily clean-room bootstrap: a sandbox system from the seed alone, a simulated day, teardown, and the satellite agent-file coherence check",
    "source": "workflow",
-   "last_beat_age_s": 9008.5,
+   "last_beat_age_s": 2489.6,
    "expected_interval_s": 86400,
-   "beats_24h": 26,
+   "beats_24h": 16,
    "expected_24h": 1.0,
-   "median_jitter_s": 85279.0,
+   "median_jitter_s": 84047.0,
+   "status": "ticking"
+  },
+  {
+   "id": "open-questions-beat",
+   "what": "Open Questions tenant beat (cron 9 2 * * 1 on ultrastable-open-questions)",
+   "source": "d1",
+   "status": "unmeasured",
+   "why": "no CLOUDFLARE_API_TOKEN on this host and no health route declared"
+  },
+  {
+   "id": "base-rates-beat",
+   "what": "Base Rates tenant beat (cron 8 * * * * on ultrastable-base-rates)",
+   "source": "d1",
+   "status": "unmeasured",
+   "why": "no CLOUDFLARE_API_TOKEN on this host and no health route declared"
+  },
+  {
+   "id": "outcome-watch",
+   "what": "every day the managers read each tenant's live outcome feed, judge stalls, file and escalate fix items, allocate",
+   "source": "workflow",
+   "last_beat_age_s": 38848.6,
+   "expected_interval_s": 86400,
+   "beats_24h": 2,
+   "expected_24h": 1.0,
+   "median_jitter_s": 84544.0,
+   "status": "ticking"
+  },
+  {
+   "id": "coverage",
+   "what": "every day every app and component is read by its live probe, the coverage figure recorded and fix items filed",
+   "source": "workflow",
+   "last_beat_age_s": 17805.6,
+   "expected_interval_s": 86400,
+   "beats_24h": 3,
+   "expected_24h": 1.0,
+   "median_jitter_s": 80633.5,
    "status": "ticking"
   }
  ],
@@ -4572,6 +4342,30 @@
    "cycle_metric": null,
    "last_plus": null,
    "last_run": null
+  },
+  {
+   "loop": "outcome-watch",
+   "kind": "governance",
+   "summary": "The program, project and portfolio managers judge each tenant's OUTCOMES on its live feed: a metric that does not move over its stall window is a failure whatever the loops report; a stalled outcome files an item, an item whose delivery does not advance is escalated inside the system, and the portfolio allocation shifts ranker effort to the stalled tenants.",
+   "owner": "program-manager",
+   "trigger": "daily (outcome-watch.yml)",
+   "sla": "1 d",
+   "closing_probe": "grep:foundation/outcomewatch.py::def judge",
+   "cycle_metric": null,
+   "last_plus": null,
+   "last_run": null
+  },
+  {
+   "loop": "coverage",
+   "kind": "governance",
+   "summary": "Every app and component (repositories, workflows, sites, workers, tenant feeds, loops, manager roles) is derived from the fleet map, GitHub, the loop registry and the manager roles, and read by one live probe per kind; a failing or unprobed component files a fix item that closes only on a healthy live reading, and the coverage figure (monitored of total) is recorded each run.",
+   "owner": "portfolio-manager",
+   "trigger": "daily (coverage.yml)",
+   "sla": "1 d",
+   "closing_probe": "grep:foundation/coverage.py::def run",
+   "cycle_metric": null,
+   "last_plus": null,
+   "last_run": null
   }
  ],
  "claims": {
@@ -4980,364 +4774,364 @@
  "changes": {
   "commits": [
    {
-    "sha": "f5b939b84",
-    "at": "2026-11-27T07:38:27+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
+    "sha": "1591cfc",
+    "at": "2026-12-02T05:42:30+01:00",
+    "author": "Claude",
+    "subject": "seed: Markov chain and gating run in the tick (ASHBY-MARKOV-LIVE-1, ASHBY-GATING-LIVE-1)",
     "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/f5b939b849e657e8e94712ee86206c4415f4bfc1"
+    "item": "ASHBY-MARKOV-LIVE-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/1591cfc35558ca8cec091c314185aec42ff62f80"
    },
    {
-    "sha": "9665456e7",
-    "at": "2026-11-27T07:32:55+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/9665456e769688ccfc23eeba20cd540604fb0ff6"
-   },
-   {
-    "sha": "5247d4bbb",
-    "at": "2026-11-27T07:32:33+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 4 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/5247d4bbb399a97abeb301d4c465c59876849925"
-   },
-   {
-    "sha": "fea6388a9",
-    "at": "2026-11-27T07:27:42+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 6 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/fea6388a923b3408c6674f6a36fce42c26a97e9b"
-   },
-   {
-    "sha": "8af162040",
-    "at": "2026-11-27T07:17:41+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/8af162040411066cc1547dcfa5afb3ca497717b1"
-   },
-   {
-    "sha": "8f8ec8b8c",
-    "at": "2026-11-27T07:12:28+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 6 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/8f8ec8b8cca5d61f75257bb68d92a2da747f28ad"
-   },
-   {
-    "sha": "00d179af6",
-    "at": "2026-11-27T07:11:26+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/00d179af67192909fe782cadd70eb77f921abfb2"
-   },
-   {
-    "sha": "16075163a",
-    "at": "2026-11-27T07:05:25+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/16075163a3fd62c2bf6aa962c62830173720cbd8"
-   },
-   {
-    "sha": "b97cb6f48",
-    "at": "2026-11-27T07:02:24+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 2 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/b97cb6f48cbddb9391d5b8f4336f8451968994d7"
-   },
-   {
-    "sha": "9a2b45255",
-    "at": "2026-11-27T06:59:22+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 6 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/9a2b45255db78ba0b3e40bf772d3af6efe60b0f9"
-   },
-   {
-    "sha": "f5230e25a",
-    "at": "2026-11-27T06:47:13+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/f5230e25a3a0b1a56fbb18a344979620475a3dd8"
-   },
-   {
-    "sha": "648cba881",
-    "at": "2026-11-27T06:42:44+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 2 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/648cba881590fcf499b8b325da7b27eb10c2767a"
-   },
-   {
-    "sha": "dbd5bb02f",
-    "at": "2026-11-27T06:41:22+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/dbd5bb02f61398bd8929b7c72bcda5570daeea2e"
-   },
-   {
-    "sha": "962cf12bd",
-    "at": "2026-11-27T06:36:30+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 7 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/962cf12bd0579f26731f7dd55a9e593c99179094"
-   },
-   {
-    "sha": "0e715d8a2",
-    "at": "2026-11-27T06:29:26+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/0e715d8a2c5276018a420c310e19c3b6c2428e10"
-   },
-   {
-    "sha": "d891744a5",
-    "at": "2026-11-27T06:22:52+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 3 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/d891744a533741ae526d97571468a1ecd2558e6e"
-   },
-   {
-    "sha": "6dc991e4f",
-    "at": "2026-11-27T06:22:06+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/6dc991e4f5ba8702eebdf0ea2571065caae0e2c8"
-   },
-   {
-    "sha": "54d6e57e7",
-    "at": "2026-11-27T06:19:16+00:00",
-    "author": "github-actions[bot]",
-    "subject": "Implement active hard-limit regulation in free-tier meter config to automatically divert spend on breach and ensure the closing probe fails while out of bounds. (#Q-ULTRA-free-tier-meter-spend-REDESIGN) (#2661)",
-    "pr": 2661,
-    "item": "Q-ULTRA-",
-    "url": "https://github.com/ultrastable/ultrastable/commit/54d6e57e7d0cdd7b7bd0abb1f94f68e9632a83a0"
-   },
-   {
-    "sha": "e197c0e40",
-    "at": "2026-11-27T06:18:33+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 3 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/e197c0e402d62b208042c2618d55a9f52d00ecfc"
-   },
-   {
-    "sha": "0c18c29c5",
-    "at": "2026-11-27T06:03:26+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 3 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/0c18c29c5bc281d7b96f797b27c1eed14067aa02"
-   },
-   {
-    "sha": "dced05671",
-    "at": "2026-11-27T06:01:47+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/dced056710bc3701457d5349396f6dcfb24e3a40"
-   },
-   {
-    "sha": "3e363a963",
-    "at": "2026-11-27T05:58:09+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 7 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/3e363a96316d73083a61ca976f8a441983050e0d"
-   },
-   {
-    "sha": "a17a8f0a2",
-    "at": "2026-11-27T05:48:11+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/a17a8f0a227f3c2ed815a97af2543798a2b0ac6d"
-   },
-   {
-    "sha": "718cf7c69",
-    "at": "2026-11-27T05:42:56+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 6 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/718cf7c694f4b2f011c1459a93f620e3776a10f4"
-   },
-   {
-    "sha": "7bcf4af22",
-    "at": "2026-11-27T05:38:41+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/7bcf4af221cddc11760ff780c5c350565d77da6d"
-   },
-   {
-    "sha": "8a91eddac",
-    "at": "2026-11-27T05:34:09+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 4 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/8a91eddac761261cc91746262c04e9616bb68282"
-   },
-   {
-    "sha": "1ad4637d0",
-    "at": "2026-11-27T05:29:38+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/1ad4637d07bda414d74231da366007133e8194cb"
-   },
-   {
-    "sha": "58a077120",
-    "at": "2026-11-27T05:25:52+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 6 item(s) (QUEUE-PERSIST-1) [skip ci]",
-    "pr": null,
-    "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/58a077120cbcd9525b62e1ac1f41bef36068b771"
-   },
-   {
-    "sha": "967723bf5",
-    "at": "2026-11-27T05:21:23+00:00",
-    "author": "github-actions[bot]",
-    "subject": "redmain: repair a red deploy gate (#2646)",
-    "pr": 2646,
-    "item": null,
-    "url": "https://github.com/ultrastable/ultrastable/commit/967723bf5f2769440708caa88782efef589ef04b"
-   },
-   {
-    "sha": "b5335afc9",
-    "at": "2026-11-27T05:19:31+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "deploy-ultrastable: record live-verified deploy [skip ci]",
-    "pr": null,
-    "item": null,
-    "url": "https://github.com/ultrastable/ultrastable/commit/b5335afc9c03c24df71b8ecc54d2455beff2cb81"
-   },
-   {
-    "sha": "fc3a2b141",
-    "at": "2026-11-27T05:16:36+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
-    "pr": null,
-    "item": "RESILIENCE-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/fc3a2b14141afba369ac972e51f806cdd75548c0"
-   },
-   {
-    "sha": "f319a06b7",
-    "at": "2026-11-27T05:16:22+00:00",
+    "sha": "ea211ae",
+    "at": "2026-12-02T04:28:21+00:00",
     "author": "ultrastable-209646[bot]",
     "subject": "regen-generated: refresh generated data after merge (REGEN-GENERATED-1) [skip ci]",
     "pr": null,
     "item": "REGEN-GENERATED-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/f319a06b73495492dd2ab87b505a8d51418b42f8"
+    "url": "https://github.com/ultrastable/ultrastable/commit/ea211aed96f903e6b7e5d7ee1196d97a74816291"
    },
    {
-    "sha": "f31144b29",
-    "at": "2026-11-27T05:16:08+00:00",
+    "sha": "c935ea9",
+    "at": "2026-12-02T04:27:13+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "deploy-ultrastable: record live-verified deploy [skip ci]",
+    "pr": null,
+    "item": null,
+    "url": "https://github.com/ultrastable/ultrastable/commit/c935ea99c0e52832a9d4b5e6d435a5636b35a54e"
+   },
+   {
+    "sha": "1227956",
+    "at": "2026-12-02T04:26:21+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "regen-generated: refresh generated data after merge (REGEN-GENERATED-1) [skip ci]",
+    "pr": null,
+    "item": "REGEN-GENERATED-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/122795679162790ca041103fb01c962552ef7fa9"
+   },
+   {
+    "sha": "c7cff7a",
+    "at": "2026-12-02T04:25:49+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
+    "pr": null,
+    "item": "RESILIENCE-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/c7cff7abf5a0b1dd9aff0110f6c67a45bf410323"
+   },
+   {
+    "sha": "bc4d4f1",
+    "at": "2026-12-02T05:25:24+01:00",
+    "author": "Rowan Brad Quni-Gudzinas",
+    "subject": "Build Markov absorbing states and gating (ASHBY-KERNEL-1) (#3258)",
+    "pr": 3258,
+    "item": "ASHBY-KERNEL-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/bc4d4f1eacc3369b1de81a24f27ab4a3885c085a"
+   },
+   {
+    "sha": "5fb1aa8",
+    "at": "2026-12-02T05:25:19+01:00",
+    "author": "Rowan Brad Quni-Gudzinas",
+    "subject": "pilot: say what exists (hand setup, free pilots); record the reply-to-applicant gate (#3261)",
+    "pr": 3261,
+    "item": null,
+    "url": "https://github.com/ultrastable/ultrastable/commit/5fb1aa8ab04d57bfaa8387ef308fcb6d6497e635"
+   },
+   {
+    "sha": "099dc37",
+    "at": "2026-12-02T04:25:10+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "provenance - public changelog (CHANGELOG-FRESH-1) [skip ci]",
+    "pr": null,
+    "item": "CHANGELOG-FRESH-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/099dc374194d5a40a74ffa21368b7a042444fa79"
+   },
+   {
+    "sha": "ae838e7",
+    "at": "2026-12-02T04:24:59+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "queue: closing-probe verdicts for 2 item(s) (QUEUE-PERSIST-1) [skip ci]",
+    "pr": null,
+    "item": "QUEUE-PERSIST-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/ae838e71a732de1f5194c1ab869c0d288bb0bef2"
+   },
+   {
+    "sha": "2253ea6",
+    "at": "2026-12-02T05:24:18+01:00",
+    "author": "Rowan Brad Quni-Gudzinas",
+    "subject": "site: VOICE-2 live paper page uses the generated headings for papers without an essay (resubmits #3134) (#3259)",
+    "pr": 3259,
+    "item": "VOICE-2",
+    "url": "https://github.com/ultrastable/ultrastable/commit/2253ea66882abce38dfbc19412e388475567facf"
+   },
+   {
+    "sha": "e463f9b",
+    "at": "2026-12-02T04:23:34+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "deploy-ultrastable: record live-verified deploy [skip ci]",
+    "pr": null,
+    "item": null,
+    "url": "https://github.com/ultrastable/ultrastable/commit/e463f9bfefbcbcb576683c30be7e8617c4dae81a"
+   },
+   {
+    "sha": "789f32b",
+    "at": "2026-12-02T04:20:34+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "regen-generated: refresh generated data after merge (REGEN-GENERATED-1) [skip ci]",
+    "pr": null,
+    "item": "REGEN-GENERATED-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/789f32be5a97e6ff939bb6be2aefdf35cf7b0c2f"
+   },
+   {
+    "sha": "b34fee6",
+    "at": "2026-12-02T04:19:44+00:00",
     "author": "ultrastable-209646[bot]",
     "subject": "chore(cleanroom): record the clean-room bootstrap run (CLEANROOM-1) [skip ci]",
     "pr": null,
     "item": "CLEANROOM-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/f31144b29e401a8e500e48086c8ede80a1b07b0d"
+    "url": "https://github.com/ultrastable/ultrastable/commit/b34fee60b68d88ef13fe89926c6466152355b6d0"
    },
    {
-    "sha": "f831ed8d2",
-    "at": "2026-11-27T05:15:58+00:00",
+    "sha": "4f5f075",
+    "at": "2026-12-02T04:13:05+00:00",
     "author": "ultrastable-209646[bot]",
-    "subject": "deploy-workers: record live-verified deploy [skip ci]",
-    "pr": null,
-    "item": null,
-    "url": "https://github.com/ultrastable/ultrastable/commit/f831ed8d29d177ceb653b0bfea0901f4f47248af"
-   },
-   {
-    "sha": "bb889c3d6",
-    "at": "2026-11-27T05:12:53+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "queue: closing-probe verdicts for 6 item(s) (QUEUE-PERSIST-1) [skip ci]",
+    "subject": "queue: closing-probe verdicts for 3 item(s) (QUEUE-PERSIST-1) [skip ci]",
     "pr": null,
     "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/bb889c3d63c4e137e6b678154016ca0d566b4f3c"
+    "url": "https://github.com/ultrastable/ultrastable/commit/4f5f075b4af834be88b4f5cd18c225ecb7919ee5"
    },
    {
-    "sha": "93bbbaa4e",
-    "at": "2026-11-27T06:12:47+01:00",
+    "sha": "852d56c",
+    "at": "2026-12-02T05:11:14+01:00",
     "author": "Rowan Brad Quni-Gudzinas",
-    "subject": "feat(seed): essential-variable registry, connectance, world model, observer (#2620) (#2653)",
-    "pr": 2620,
+    "subject": "The backup drill reads KV values in parallel and reports its progress (#3256)",
+    "pr": 3256,
     "item": null,
-    "url": "https://github.com/ultrastable/ultrastable/commit/93bbbaa4eea925769e5c0afbb0df95c4539aff1e"
+    "url": "https://github.com/ultrastable/ultrastable/commit/852d56cac9997d3124d4956b2dcf5c041dbb71a3"
    },
    {
-    "sha": "04a5034be",
-    "at": "2026-11-27T05:09:14+00:00",
+    "sha": "da58f6e",
+    "at": "2026-12-02T05:10:33+01:00",
+    "author": "Rowan Brad Quni-Gudzinas",
+    "subject": "SITE-BUDGET-1: stop the site refusing the executor's model calls (#3251)",
+    "pr": 3251,
+    "item": "SITE-BUDGET-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/da58f6e8f690fa1fa97e1a7d3ef230acb2a68a7d"
+   },
+   {
+    "sha": "5fb120c",
+    "at": "2026-12-02T04:10:30+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
+    "pr": null,
+    "item": "RESILIENCE-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/5fb120cd7e6dd17bef09681bd8ec0599c5de39e4"
+   },
+   {
+    "sha": "5a25d6c",
+    "at": "2026-12-02T05:07:41+01:00",
+    "author": "Rowan Brad Quni-Gudzinas",
+    "subject": "Read a workflow clock in one API call; keep the meter out of probe evidence (CLOCK-ONE-CALL-1) (#3250)",
+    "pr": 3250,
+    "item": "CLOCK-ONE-CALL-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/5a25d6c67ed8f70a84b2d50f4f153f25e57d16e1"
+   },
+   {
+    "sha": "be35797",
+    "at": "2026-12-02T04:05:38+00:00",
     "author": "ultrastable-209646[bot]",
     "subject": "queue: closing-probe verdicts for 8 item(s) (QUEUE-PERSIST-1) [skip ci]",
     "pr": null,
     "item": "QUEUE-PERSIST-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/04a5034be052e141592831494ee1efea1fd07cce"
+    "url": "https://github.com/ultrastable/ultrastable/commit/be35797e82c57f3df1c56906c40fa8938b94894d"
    },
    {
-    "sha": "7a0782eab",
-    "at": "2026-11-27T05:02:55+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "deploy-ultrastable: record live-verified deploy [skip ci]",
-    "pr": null,
-    "item": null,
-    "url": "https://github.com/ultrastable/ultrastable/commit/7a0782eabb10d4157dc72c501d9b4dbc15847992"
-   },
-   {
-    "sha": "b440a555a",
-    "at": "2026-11-27T05:02:35+00:00",
-    "author": "ultrastable-209646[bot]",
-    "subject": "lane: server-owned loops (SERVER-OWNS-LOOPS-1) [skip ci]",
-    "pr": null,
-    "item": "SERVER-OWNS-LOOPS-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/b440a555aee52bf17faf03b5b3f5acac70673095"
-   },
-   {
-    "sha": "e8c9f22df",
-    "at": "2026-11-27T04:59:13+00:00",
+    "sha": "0564edf",
+    "at": "2026-12-02T04:00:41+00:00",
     "author": "ultrastable-209646[bot]",
     "subject": "regen-generated: refresh generated data after merge (REGEN-GENERATED-1) [skip ci]",
     "pr": null,
     "item": "REGEN-GENERATED-1",
-    "url": "https://github.com/ultrastable/ultrastable/commit/e8c9f22df0136b781e75187f32b276b5ccb79fb9"
+    "url": "https://github.com/ultrastable/ultrastable/commit/0564edf6cc9c756ccfd3d88af1ad00baf49948cf"
+   },
+   {
+    "sha": "30e39b5",
+    "at": "2026-12-02T04:59:52+01:00",
+    "author": "Rowan Brad Quni-Gudzinas",
+    "subject": "POSTS-WHOLE-1: fix the number gate that turned main red (#3255)",
+    "pr": 3255,
+    "item": "POSTS-WHOLE-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/30e39b593390d9468a251c3c8180dac317a7e1b4"
+   },
+   {
+    "sha": "691ea3a",
+    "at": "2026-12-02T03:59:29+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
+    "pr": null,
+    "item": "RESILIENCE-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/691ea3a4a6d0ba3d4fe96e88a97d8a293d0a8b41"
+   },
+   {
+    "sha": "b408951",
+    "at": "2026-12-02T03:54:34+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "queue: closing-probe verdicts for 5 item(s) (QUEUE-PERSIST-1) [skip ci]",
+    "pr": null,
+    "item": "QUEUE-PERSIST-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/b40895151bf3707f8f461d253f9992fb6bd05434"
+   },
+   {
+    "sha": "9b21eab",
+    "at": "2026-12-02T03:49:25+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
+    "pr": null,
+    "item": "RESILIENCE-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/9b21eab5f05fdfd37f7a1c9974bb02ea5df70161"
+   },
+   {
+    "sha": "4355266",
+    "at": "2026-12-02T03:47:45+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "deploy-ultrastable: record live-verified deploy [skip ci]",
+    "pr": null,
+    "item": null,
+    "url": "https://github.com/ultrastable/ultrastable/commit/4355266e07d0ef87105b37b7b276bf6cbe82b299"
+   },
+   {
+    "sha": "14ee20a",
+    "at": "2026-12-02T03:45:27+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "queue: closing-probe verdicts for 8 item(s) (QUEUE-PERSIST-1) [skip ci]",
+    "pr": null,
+    "item": "QUEUE-PERSIST-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/14ee20a5b2458752cad2d9f4514e9689d75bc117"
+   },
+   {
+    "sha": "5f3c8f6",
+    "at": "2026-12-02T03:40:06+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
+    "pr": null,
+    "item": "RESILIENCE-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/5f3c8f6cac9e675ac44a12297ef4a72db9c6c43c"
+   },
+   {
+    "sha": "5bb1c6f",
+    "at": "2026-12-02T03:38:52+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "chore(cleanroom): record the clean-room bootstrap run (CLEANROOM-1) [skip ci]",
+    "pr": null,
+    "item": "CLEANROOM-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/5bb1c6fd2b70eca4cb1c8ddcee4bfaf081898a9c"
+   },
+   {
+    "sha": "654a059",
+    "at": "2026-12-02T03:35:54+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "queue: closing-probe verdicts for 3 item(s) (QUEUE-PERSIST-1) [skip ci]",
+    "pr": null,
+    "item": "QUEUE-PERSIST-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/654a059a57cce86de646f31370869dddb21d068e"
+   },
+   {
+    "sha": "8230aac",
+    "at": "2026-12-02T03:30:23+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
+    "pr": null,
+    "item": "RESILIENCE-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/8230aacf034d898ecb2f983800b997ceb9d13434"
+   },
+   {
+    "sha": "119afd0",
+    "at": "2026-12-02T03:26:47+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "queue: closing-probe verdicts for 9 item(s) (QUEUE-PERSIST-1) [skip ci]",
+    "pr": null,
+    "item": "QUEUE-PERSIST-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/119afd028199f9d33a1bf1a22883678f2afa2ab4"
+   },
+   {
+    "sha": "1eccac1",
+    "at": "2026-12-02T03:19:51+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "watchdog: clock probe (RESILIENCE-1) [skip ci]",
+    "pr": null,
+    "item": "RESILIENCE-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/1eccac1f50a8577c5f19251b4873d8b60840a486"
+   },
+   {
+    "sha": "804962e",
+    "at": "2026-12-02T03:16:00+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "queue: closing-probe verdicts for 3 item(s) (QUEUE-PERSIST-1) [skip ci]",
+    "pr": null,
+    "item": "QUEUE-PERSIST-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/804962e6c5c4bdf898aa7003062b1c9968941352"
+   },
+   {
+    "sha": "32b9c9c",
+    "at": "2026-12-02T03:15:15+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "tenant-sync: ledger [skip ci]",
+    "pr": null,
+    "item": null,
+    "url": "https://github.com/ultrastable/ultrastable/commit/32b9c9cedb85e8882056945013aa6478b8230446"
+   },
+   {
+    "sha": "4fd1402",
+    "at": "2026-12-02T03:05:48+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "scout: weekly scout and rnd pass, findings filed, profiles refreshed, sources re-weighted (part 2/2) [skip ci]",
+    "pr": null,
+    "item": null,
+    "url": "https://github.com/ultrastable/ultrastable/commit/4fd1402bf68759d3908ef3a355903c18db5bfeed"
+   },
+   {
+    "sha": "1a672af",
+    "at": "2026-12-02T03:05:41+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "scout: weekly scout and rnd pass, findings filed, profiles refreshed, sources re-weighted (part 1/2) [skip ci]",
+    "pr": null,
+    "item": null,
+    "url": "https://github.com/ultrastable/ultrastable/commit/1a672af5d099765e8145647806b9e8d34a3b2a35"
+   },
+   {
+    "sha": "a63f051",
+    "at": "2026-12-02T03:05:00+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "queue: closing-probe verdicts for 4 item(s) (QUEUE-PERSIST-1) [skip ci]",
+    "pr": null,
+    "item": "QUEUE-PERSIST-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/a63f051ebcdead35cbe2a92ba60f38a1830f8acc"
+   },
+   {
+    "sha": "b325298",
+    "at": "2026-12-02T03:04:15+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "regen-generated: refresh generated data after merge (REGEN-GENERATED-1) [skip ci]",
+    "pr": null,
+    "item": "REGEN-GENERATED-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/b3252982e968c524378ca1770a31f073f254301e"
+   },
+   {
+    "sha": "c249a34",
+    "at": "2026-12-02T03:02:38+00:00",
+    "author": "ultrastable-209646[bot]",
+    "subject": "lane: server-owned loops (SERVER-OWNS-LOOPS-1) [skip ci]",
+    "pr": null,
+    "item": "SERVER-OWNS-LOOPS-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/c249a34cbfdff0aeff435d0b6ab8d86ff2ab3fe3"
+   },
+   {
+    "sha": "fa09e47",
+    "at": "2026-12-02T04:02:14+01:00",
+    "author": "Rowan Brad Quni-Gudzinas",
+    "subject": "Run the ciwatch pass once per run (CIWATCH-ONE-SCAN-1) (#3240)",
+    "pr": 3240,
+    "item": "CIWATCH-ONE-SCAN-1",
+    "url": "https://github.com/ultrastable/ultrastable/commit/fa09e4778bfd7ec0f859deb4283dc38ed475785a"
    }
   ],
   "pull_requests": []

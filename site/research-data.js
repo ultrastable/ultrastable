@@ -1624,7 +1624,7 @@ export default {
       "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 74 (limit <= 0, n = None). Not yet; open item Q-RES-second-loop-2026-S1.",
       "Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-second-loop-2026-S2.",
       "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.786 (limit >= 0.9, n = None). Not yet; open item Q-RES-second-loop-2026-S3.",
-      "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.582 (limit >= 1.0, n = 55). Not yet; open item Q-RES-second-loop-2026-S4.",
+      "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.6 (limit >= 1.0, n = 55). Not yet; open item Q-RES-second-loop-2026-S4.",
       "Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds."
      ]
     },
@@ -1802,7 +1802,7 @@ export default {
      },
      "prediction": "research_findings_met_share >= 1.0 within 72 h",
      "metric_label": "share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1)",
-     "measured": 0.582,
+     "measured": 0.6,
      "status": "not-met",
      "n": 55,
      "source": "research/studies, each finding measured as above",
@@ -3450,7 +3450,7 @@ export default {
       "A low number here is the reading, not a typo."
      ],
      "list": [
-      "Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn: 0.375 (limit >= 0.5, n = 8). Not yet; open item Q-RES-powers-1973-P1.",
+      "Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn: 0.5 (limit >= 0.5, n = 8). Holds.",
       "Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-powers-1973-P2."
      ]
     },
@@ -3558,11 +3558,11 @@ export default {
      },
      "prediction": "targets_with_knobs_share >= 0.5 within 72 h",
      "metric_label": "share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn",
-     "measured": 0.375,
-     "status": "not-met",
+     "measured": 0.5,
+     "status": "met",
      "n": 8,
      "source": "seed/autonomy/goals.json",
-     "item": "Q-RES-powers-1973-P1"
+     "item": null
     },
     {
      "id": "P2",
@@ -3596,7 +3596,7 @@ export default {
      "item": "Q-RES-powers-1973-P2"
     }
    ],
-   "met": 0,
+   "met": 1,
    "total": 2,
    "limits": [
     "Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.",
@@ -3655,7 +3655,7 @@ export default {
       "Both are read from the ledgers; neither is allowed to vouch for itself."
      ],
      "list": [
-      "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.582 (limit >= 0.5, n = 55). Holds.",
+      "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.6 (limit >= 0.5, n = 55). Holds.",
       "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.786 (limit >= 0.9, n = None). Not yet; open item Q-RES-foerster-1974-O2."
      ]
     },
@@ -3763,7 +3763,7 @@ export default {
      },
      "prediction": "research_findings_met_share >= 0.5 within 72 h",
      "metric_label": "share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1)",
-     "measured": 0.582,
+     "measured": 0.6,
      "status": "met",
      "n": 55,
      "source": "research/studies, each finding measured as above",

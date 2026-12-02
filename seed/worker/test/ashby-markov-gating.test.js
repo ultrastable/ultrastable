@@ -9,6 +9,7 @@ import { chainOf, gateRecall } from '../src/ashby.js';
 import { itemChain } from '../src/chain.js';
 import { goalsStep, knobValues, situationOf } from '../src/goals.js';
 import { METRICS } from '../src/tick.js';
+import { recheckLimit, RECHECK_DEFAULT } from '../src/doer.js';
 
 const H = { a: ['open', 'claimed', 'verified'], b: ['open', 'claimed', 'verified'], c: ['open', 'parked'], d: ['open', 'open', 'claimed', 'verified'] };
 
@@ -74,6 +75,20 @@ test('every builtin goal in seed/autonomy/goals.json names a metric the tick has
   assert.ok(g, 'core.close.stuck is a core goal');
   assert.deepEqual([g.spec, g.op, g.target], ['items_stuck_absorbing', '<=', 0]);
   for (const x of cfg.goals.filter(x => x.source === 'builtin')) assert.ok(METRICS[x.spec], `${x.id} names ${x.spec}, which METRICS lacks`);
+  const k = cfg.knobs.find(x => x.goal_id === 'core.close.stuck');
+  assert.ok(k, 'core.close.stuck has a knob');
+  assert.equal(k.config_path, 'doer.recheck_per_tick');
+});
+
+test('a stuck count above 0 raises the recheck cap, and the doer reads the cap the goal loop set', async () => {
+  const real = JSON.parse(readFileSync(new URL('../../autonomy/goals.json', import.meta.url), 'utf8'));
+  const cfg = { control: { achieve_after: 3, stale_days: 14 }, goals: [{ ...real.goals.find(x => x.id === 'core.close.stuck'), parent_id: null }],
+    knobs: [real.knobs.find(x => x.id === 'core.doer.recheck')] };
+  const db = makeDb(), now = Date.parse('2026-12-02T06:00:00Z');
+  assert.equal(await recheckLimit(db, {}), RECHECK_DEFAULT);  // no knob row yet: the default
+  const r = await goalsStep(db, { now, nowIso: new Date(now).toISOString(), config: {} }, cfg, { builtins: { items_stuck_absorbing: async () => 5 } });
+  assert.deepEqual(r.adjusted, [{ knob: 'core.doer.recheck', old: 20, new: 30, goal: 'core.close.stuck' }]);
+  assert.equal(await recheckLimit(db, {}), 30);
 });
 
 test('gateRecall moves only knobs that learned a different value for a new situation', () => {
