@@ -56,6 +56,22 @@ class Rank(unittest.TestCase):
         top = live[:len(open_pins)]
         self.assertTrue(not open_pins or set(open_pins) & set(top), "pinned critical-path items lead the queue")
 
+class Usefulness(unittest.TestCase):
+    CONF2 = dict(CONF, usefulness={"behaviour": 1.0, "text": 0.75, "document": 0.5})
+
+    def test_an_item_that_proves_behaviour_outranks_one_that_proves_a_document(self):
+        a = item("A", "CORE a", "**Owner:** staff\n**Done check:** cmd:python3 -m foundation x --check\n")
+        b = item("B", "CORE b", "**Owner:** staff\n**Done check:** grep:docs/notes.md::text\n")
+        rows = P.score_items([b, a], self.CONF2, now=0)
+        self.assertEqual([r["id"] for r in rows], ["A", "B"])
+        self.assertEqual([r["use"] for r in rows], [1.0, 0.5])
+
+    def test_no_readable_check_is_not_zero(self):
+        self.assertEqual(P.usefulness("no check here", self.CONF2), 1.0)
+
+    def test_the_live_config_sets_the_weights(self):
+        self.assertEqual(set(P.load()["usefulness"]) - {"_doc"}, {"behaviour", "text", "document"})
+
 
 if __name__ == "__main__":
     unittest.main()

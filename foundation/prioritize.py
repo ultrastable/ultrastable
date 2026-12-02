@@ -57,6 +57,23 @@ def live_signals(root=REPO) -> dict:
     return sig
 
 
+def usefulness(body: str, conf: dict) -> float:
+    """USEFUL-1: how much finishing an item changes the world, from what its own done check proves. A check that runs a foundation command or test
+    reads behaviour (1.0); one that only finds text in a file proves the text exists (less); one that only looks at docs proves a document exists
+    (least), and a document no code consumes is not an output. Items with no readable check stay at 1.0: unknown is never zero."""
+    w = conf.get("usefulness", {})
+    m = re.search(r"\*\*Done check:\*\*\s*(\S+)", body)
+    if not m:
+        return 1.0
+    chk = m.group(1)
+    if chk.startswith("cmd:") and "grep" not in chk:
+        return float(w.get("behaviour", 1.0))
+    target = re.sub(r"^(grep|file|cmd):(git grep)?", "", chk)
+    if target.startswith(("docs/", "research/")) or target.endswith(".md"):
+        return float(w.get("document", 0.5))
+    return float(w.get("text", 0.75))
+
+
 def pareto_fronts(points: list[tuple]) -> list[int]:
     """Front index per point (0 = non-dominated), maximizing every coordinate."""
     n, front, left, k = len(points), [None] * len(points), set(range(len(points))), 0
@@ -95,10 +112,11 @@ def score_items(items: list[dict], conf: dict, now: float | None = None, signals
         unb = mentions[str(it["id"])]
         size = _size(it["body"])
         pin = conf["pins"]["bonus"] if str(it["id"]) in conf["pins"]["ids"] else 0
-        raw = gw + conf["unblocks_weight"] * unb + bonus + age + pin
+        use = usefulness(it["body"], conf)
+        raw = (gw + conf["unblocks_weight"] * unb + bonus + age) * use + pin
         div = conf["size_divisor"].get(size, 1.5)
         rows.append({"id": it["id"], "title": it["title"], "goal": goal, "goals": [g for _, g in hits], "unblocks": unb, "size": size,
-                     "held": held, "score": raw / div, "_pt": (round(gw, 3), unb, round(1 / div, 3))})
+                     "held": held, "use": use, "score": raw / div, "_pt": (round(gw, 3), unb, round(1 / div, 3))})
     fronts = pareto_fronts([r["_pt"] for r in rows])
     for r, f in zip(rows, fronts):
         r["front"] = f
