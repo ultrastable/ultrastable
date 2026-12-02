@@ -36,56 +36,15 @@
     0,
     113520
    ],
-   "share_recent": 0.26,
-   "share_trend": 0.26,
+   "share_recent": 0.261,
+   "share_trend": 0.261,
    "slope": 732.3871,
    "total": 113520
   },
   {
-   "area": "foundation",
-   "quiet_days": 0,
-   "recent7": 48414,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    48414
-   ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
-   "slope": 312.3484,
-   "total": 48414
-  },
-  {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 48395,
+   "recent7": 48412,
    "series": [
     0,
     0,
@@ -116,12 +75,53 @@
     0,
     0,
     0,
-    48395
+    48412
    ],
    "share_recent": 0.111,
    "share_trend": 0.111,
-   "slope": 312.2258,
-   "total": 48395
+   "slope": 312.3355,
+   "total": 48412
+  },
+  {
+   "area": "foundation",
+   "quiet_days": 0,
+   "recent7": 48412,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    48412
+   ],
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "slope": 312.3355,
+   "total": 48412
   },
   {
    "area": "seed/worker",
@@ -167,7 +167,7 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31720,
+   "recent7": 31220,
    "series": [
     0,
     0,
@@ -198,12 +198,12 @@
     0,
     0,
     0,
-    31720
+    31220
    ],
-   "share_recent": 0.073,
-   "share_trend": 0.073,
-   "slope": 204.6452,
-   "total": 31720
+   "share_recent": 0.072,
+   "share_trend": 0.072,
+   "slope": 201.4194,
+   "total": 31220
   },
   {
    "area": "tests/foundation",
@@ -782,7 +782,7 @@
   {
    "area": "research",
    "quiet_days": 0,
-   "recent7": 2960,
+   "recent7": 2952,
    "series": [
     0,
     0,
@@ -813,12 +813,12 @@
     0,
     0,
     0,
-    2960
+    2952
    ],
    "share_recent": 0.007,
    "share_trend": 0.007,
-   "slope": 19.0968,
-   "total": 2960
+   "slope": 19.0452,
+   "total": 2952
   },
   {
    "area": "seed/tests",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-12-02T04:44:14Z",
+ "at": "2026-12-02T04:47:21Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1950,7 +1950,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1172,
+   "rows": 1173,
    "series": [
     0,
     0,
@@ -1981,9 +1981,9 @@
     97,
     64,
     87,
-    40
+    41
    ],
-   "slope": 4.7951
+   "slope": 4.8016
   },
   {
    "loop": "ultrastability",

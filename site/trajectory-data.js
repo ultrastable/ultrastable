@@ -38,54 +38,14 @@ export default {
     0,
     113520
    ],
-   "share_recent": 0.26,
-   "share_trend": 0.26,
+   "share_recent": 0.261,
+   "share_trend": 0.261,
    "total": 113520
-  },
-  {
-   "area": "foundation",
-   "quiet_days": 0,
-   "recent7": 48414,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    48414
-   ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
-   "total": 48414
   },
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 48395,
+   "recent7": 48412,
    "series": [
     0,
     0,
@@ -116,11 +76,51 @@ export default {
     0,
     0,
     0,
-    48395
+    48412
    ],
    "share_recent": 0.111,
    "share_trend": 0.111,
-   "total": 48395
+   "total": 48412
+  },
+  {
+   "area": "foundation",
+   "quiet_days": 0,
+   "recent7": 48412,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    48412
+   ],
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "total": 48412
   },
   {
    "area": "seed/worker",
@@ -165,7 +165,7 @@ export default {
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31720,
+   "recent7": 31220,
    "series": [
     0,
     0,
@@ -196,11 +196,11 @@ export default {
     0,
     0,
     0,
-    31720
+    31220
    ],
-   "share_recent": 0.073,
-   "share_trend": 0.073,
-   "total": 31720
+   "share_recent": 0.072,
+   "share_trend": 0.072,
+   "total": 31220
   },
   {
    "area": "tests/foundation",
@@ -323,7 +323,7 @@ export default {
    "total": 17697
   }
  ],
- "at": "2026-12-02T04:44:14Z",
+ "at": "2026-12-02T04:47:21Z",
  "days": 30,
  "findings": [
   {
@@ -484,7 +484,7 @@ export default {
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1172,
+   "rows": 1173,
    "series": [
     0,
     0,
@@ -515,7 +515,7 @@ export default {
     97,
     64,
     87,
-    40
+    41
    ]
   },
   {
