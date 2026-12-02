@@ -1,0 +1,12 @@
+{
+  "id": "Q-COMPLY-tenant-base-rates",
+  "title": "Q-COMPLY-tenant-base-rates: tenant-base-rates fails its compliance check",
+  "body": "**Owner:** program-manager\n**Trigger:** selfcompliance audit: `tenant-base-rates` (tenant) fails its own check\n**Done check:** cmd:python3 -m foundation selfcompliance --probe tenant-base-rates\n**Status:** open\n\nSELF-COMPLIANCE-1: live: README.md Live URL is https://base-rates.ultrastable.org; the registry says base-rates runs at https://base-rates.ultrastable.app; live: README.md Live block is not the one the registries render; run python3 -m foundation tenantstd --scaffold on this repository; identity: ultrastable.json publ\nMake the component pass the check it names, in the repository where the defect lives; never weaken the check.\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation selfcompliance --probe tenant-base-rates\n\n**Prediction:** component_failures <= 0 within 48 h (read from ops/compliance.json by `python3 -m foundation selfcompliance --probe ID`)\n\n**Out of scope:** loosening, skipping or excusing the check, or removing the component from doctrine/compliance-audit.json.",
+  "labels": [
+    "role:program-manager",
+    "agent-ready",
+    "self-compliance"
+  ],
+  "milestone": "Now",
+  "workstream": "Compliance"
+}
