@@ -375,7 +375,7 @@ def intake(root=REPO) -> list[dict]:
 
 def is_own(iid) -> bool:
     """This loop's items: Q-INTAKE-* and Q-SELF-<signal kind>-*. Other Q-SELF-* items (hand-filed self-reference work) are not the code agent's."""
-    return str(iid).startswith(("Q-INTAKE-",) + tuple(f"Q-SELF-{k.replace('_', '-')}-" for k in ("failing_test", "bare_except", "unused_import", "todo", "ci_failure", "unknown")))
+    return str(iid).startswith(("Q-INTAKE-",) + tuple(f"Q-SELF-{k.replace('_', '-')}-" for k in ("failing_test", "bare_except", "unused_import", "todo", "ci_failure", "unknown", "untested_function")))  # every kind item_for() can file; a missing one is never parked or capped (2026-12-02: untested_function was left out, so its parked item took the only slot every run)
 
 
 def open_self_ids(root=REPO) -> set[str]:
