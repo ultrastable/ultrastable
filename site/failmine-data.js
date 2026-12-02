@@ -2,19 +2,19 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const FAILMINE = {
  "schema": "ultrastable-failmine/1",
- "at": "2026-11-30T17:24:51Z",
- "events": 473,
- "open": 112,
- "signatures": 143,
- "recurrence_rate": 0.698,
- "mttr_hours_mean": 55.1,
- "mttr_hours_median": 6.5,
- "remediated": 361,
+ "at": "2026-12-02T00:18:51Z",
+ "events": 510,
+ "open": 76,
+ "signatures": 157,
+ "recurrence_rate": 0.692,
+ "mttr_hours_mean": 60.0,
+ "mttr_hours_median": 23.2,
+ "remediated": 434,
  "classes": [
   {
    "class": "pr-stuck",
-   "events": 150,
-   "open": 11,
+   "events": 163,
+   "open": 2,
    "signatures": 2,
    "root_cause": "nothing server-side owns the PR after the session that opened it ends",
    "owner": "seed/worker/src/sweeper.js lane",
@@ -22,8 +22,8 @@ export const FAILMINE = {
   },
   {
    "class": "merge-conflict",
-   "events": 127,
-   "open": 5,
+   "events": 131,
+   "open": 2,
    "signatures": 5,
    "root_cause": "two writers change one generated or append-only file and the second PR cannot apply",
    "owner": "scripts/resolve_generated.py, scripts/no_markers.py",
@@ -31,36 +31,36 @@ export const FAILMINE = {
   },
   {
    "class": "ci-red",
-   "events": 86,
-   "open": 37,
-   "signatures": 81,
+   "events": 105,
+   "open": 19,
+   "signatures": 87,
    "root_cause": "a change merged or main moved while a check was red",
    "owner": "foundation/redmain.py",
    "failure_mode": "fm-tests-red"
   },
   {
-   "class": "other",
-   "events": 33,
-   "open": 32,
-   "signatures": 21,
-   "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
-   "owner": "foundation/failmine.py",
-   "failure_mode": null
-  },
-  {
    "class": "gate-skipped",
-   "events": 31,
-   "open": 1,
+   "events": 34,
+   "open": 3,
    "signatures": 1,
    "root_cause": "a merge path reads mergeable_state instead of a green full checks run",
    "owner": "foundation/mergeaudit.py, green guard",
    "failure_mode": "fm-merge-without-checks"
   },
   {
+   "class": "other",
+   "events": 27,
+   "open": 26,
+   "signatures": 25,
+   "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
+   "owner": "foundation/failmine.py",
+   "failure_mode": null
+  },
+  {
    "class": "loop-stalled",
-   "events": 14,
-   "open": 12,
-   "signatures": 11,
+   "events": 16,
+   "open": 11,
+   "signatures": 13,
    "root_cause": "a loop has one trigger and that trigger did not fire",
    "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
    "failure_mode": "fm-clock-silent"
@@ -77,7 +77,7 @@ export const FAILMINE = {
   {
    "class": "quota-governor",
    "events": 10,
-   "open": 9,
+   "open": 8,
    "signatures": 10,
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "seed/worker/src/budget.js soft throttle",
@@ -85,9 +85,9 @@ export const FAILMINE = {
   },
   {
    "class": "credential",
-   "events": 8,
+   "events": 10,
    "open": 3,
-   "signatures": 8,
+   "signatures": 10,
    "root_cause": "a credential lapses with no renewal probe ahead of expiry",
    "owner": "foundation/credwatch.py, seed/worker/src/auth/",
    "failure_mode": null
@@ -107,16 +107,16 @@ export const FAILMINE = {
    "sig": "5f8b2445f4",
    "class": "pr-stuck",
    "signature": "ol-pr land or supersede pull request ci",
-   "count": 139,
-   "open": 11,
-   "last": "2026-11-30T03:29:02Z",
+   "count": 151,
+   "open": 2,
+   "last": "2026-12-01T23:25:05Z",
    "ids": [
-    "OL-PR-2895",
-    "OL-PR-2922",
-    "OL-PR-2924",
-    "OL-PR-2925",
-    "OL-PR-2933",
-    "OL-PR-2940"
+    "OL-PR-3142",
+    "OL-PR-3144",
+    "OL-PR-3129",
+    "OL-PR-3134",
+    "OL-PR-3150",
+    "OL-PR-3152"
    ],
    "disposition": "incident"
   },
@@ -124,16 +124,16 @@ export const FAILMINE = {
    "sig": "0f61587b9e",
    "class": "merge-conflict",
    "signature": "ol-pr land or supersede pull request conflict",
-   "count": 123,
-   "open": 3,
-   "last": "2026-11-30T03:01:35Z",
+   "count": 127,
+   "open": 1,
+   "last": "2026-12-01T21:39:48Z",
    "ids": [
-    "OL-PR-2664",
-    "OL-PR-2717",
-    "OL-PR-2801",
-    "OL-PR-2870",
     "OL-PR-2930",
-    "OL-PR-2931"
+    "OL-PR-2931",
+    "OL-PR-3105",
+    "OL-PR-3116",
+    "OL-PR-3119",
+    "OL-PR-3122"
    ],
    "disposition": "incident"
   },
@@ -141,33 +141,33 @@ export const FAILMINE = {
    "sig": "7f3c1db956",
    "class": "gate-skipped",
    "signature": "q-cifail-mergeaudit pr merged without a green checks",
-   "count": 31,
-   "open": 1,
-   "last": "2026-11-27T12:41:41Z",
+   "count": 34,
+   "open": 3,
+   "last": "2026-12-01T23:25:05Z",
    "ids": [
-    "Q-CIFAIL-mergeaudit-2529",
-    "Q-CIFAIL-mergeaudit-2545",
-    "Q-CIFAIL-mergeaudit-2589",
     "Q-CIFAIL-mergeaudit-2596",
     "Q-CIFAIL-mergeaudit-2644",
-    "Q-CIFAIL-mergeaudit-2765"
+    "Q-CIFAIL-mergeaudit-2765",
+    "Q-CIFAIL-mergeaudit-3140",
+    "Q-CIFAIL-mergeaudit-3117",
+    "Q-CIFAIL-mergeaudit-3144"
    ],
    "disposition": "incident"
   },
   {
-   "sig": "20bcba4f37",
-   "class": "other",
+   "sig": "be3e6aaca8",
+   "class": "ci-red",
    "signature": "q-audit audit merged pr",
-   "count": 12,
-   "open": 12,
+   "count": 17,
+   "open": 0,
    "last": "2026-11-27T12:41:41Z",
    "ids": [
-    "Q-AUDIT-2708",
-    "Q-AUDIT-2710",
-    "Q-AUDIT-2716",
+    "Q-AUDIT-2718",
     "Q-AUDIT-2722",
     "Q-AUDIT-2742",
-    "Q-AUDIT-2765"
+    "Q-AUDIT-2752",
+    "Q-AUDIT-2765",
+    "Q-AUDIT-2790"
    ],
    "disposition": "incident"
   },
@@ -175,16 +175,16 @@ export const FAILMINE = {
    "sig": "39caaf9374",
    "class": "pr-stuck",
    "signature": "ol-pr land or supersede pull request needs",
-   "count": 11,
+   "count": 12,
    "open": 0,
-   "last": "2026-11-25T16:04:47Z",
+   "last": "2026-12-01T22:49:11Z",
    "ids": [
-    "OL-PR-709",
     "OL-PR-710",
     "OL-PR-737",
     "OL-PR-812",
     "OL-PR-841",
-    "OL-PR-2127"
+    "OL-PR-2127",
+    "OL-PR-3114"
    ],
    "disposition": "incident"
   },
@@ -222,22 +222,6 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
-   "sig": "be3e6aaca8",
-   "class": "ci-red",
-   "signature": "q-audit audit merged pr",
-   "count": 5,
-   "open": 5,
-   "last": "2026-11-27T12:41:41Z",
-   "ids": [
-    "Q-AUDIT-2663",
-    "Q-AUDIT-2664",
-    "Q-AUDIT-2718",
-    "Q-AUDIT-2752",
-    "Q-AUDIT-2790"
-   ],
-   "disposition": "incident"
-  },
-  {
    "sig": "95160dac44",
    "class": "loop-stalled",
    "signature": "selftest workflows last scheduled runs all failed silent loop stop ultrastable practical solutions github",
@@ -256,14 +240,15 @@ export const FAILMINE = {
    "sig": "5585760d42",
    "class": "ci-red",
    "signature": "pr age bound open closable stale unmeasured",
-   "count": 2,
-   "open": 2,
-   "last": "2026-11-28T14:51:59Z",
+   "count": 3,
+   "open": 3,
+   "last": "2026-11-30T17:46:35Z",
    "ids": [
     "audit-pr-age-bound-2026-11-27T15:54:05Z",
-    "audit-pr-age-bound-2026-11-28T14:51:59Z"
+    "audit-pr-age-bound-2026-11-28T14:51:59Z",
+    "audit-pr-age-bound-2026-11-30T17:46:35Z"
    ],
-   "disposition": "mutate"
+   "disposition": "incident"
   },
   {
    "sig": "c706da2f45",
@@ -277,6 +262,19 @@ export const FAILMINE = {
     "audit-temporal-drift-2026-11-28T14:46:08Z"
    ],
    "disposition": "mutate"
+  },
+  {
+   "sig": "d9352b321a",
+   "class": "other",
+   "signature": "content drift trastable org megaproject cost overrun text is characters https base rates ultrastable",
+   "count": 2,
+   "open": 2,
+   "last": "2026-11-30T17:46:32Z",
+   "ids": [
+    "audit-content-drift-2026-11-28T14:51:57Z",
+    "audit-content-drift-2026-11-30T17:46:32Z"
+   ],
+   "disposition": "mutate"
   }
  ],
  "discovered": [],
@@ -284,11 +282,11 @@ export const FAILMINE = {
   "Q-RECUR-5f8b2445f4",
   "Q-RECUR-0f61587b9e",
   "Q-RECUR-7f3c1db956",
-  "Q-RECUR-20bcba4f37",
-  "Q-RECUR-39caaf9374",
   "Q-RECUR-be3e6aaca8",
+  "Q-RECUR-39caaf9374",
   "Q-RECUR-95160dac44",
   "Q-RECUR-5585760d42",
-  "Q-RECUR-c706da2f45"
+  "Q-RECUR-c706da2f45",
+  "Q-RECUR-d9352b321a"
  ]
 };

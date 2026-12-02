@@ -1,5 +1,17 @@
 {
  "actions-stuck": {
+  "status": "fail",
+  "signature": "d10b36aa74a5",
+  "streak": 1,
+  "since": "2026-12-02T00:37:21Z"
+ },
+ "app-big-questions-health": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "app-good-news-health": {
   "status": "pass",
   "signature": "",
   "streak": 0,
@@ -44,7 +56,7 @@
  "clock-measured": {
   "status": "fail",
   "signature": "4f323525c5e7",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-11-26T16:03:02Z"
  },
  "code-agent-ladder": {
@@ -62,12 +74,12 @@
  "content-drift": {
   "status": "fail",
   "signature": "4a84e9d8c072",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-11-26T16:03:01Z"
  },
  "cost-runaway": {
   "status": "fail",
-  "signature": "bd102e1e9532",
+  "signature": "1f6cf3780ffc",
   "streak": 1,
   "since": "2026-11-26T16:03:00Z"
  },
@@ -79,7 +91,7 @@
  },
  "d1-growth": {
   "status": "fail",
-  "signature": "bd102e1e9532",
+  "signature": "1f6cf3780ffc",
   "streak": 1,
   "since": "2026-11-26T16:03:00Z"
  },
@@ -104,7 +116,7 @@
  "dg-built-live": {
   "status": "fail",
   "signature": "dbaecb2a2059",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-11-25T21:07:45Z"
  },
  "dg-crons": {
@@ -138,16 +150,16 @@
   "since": ""
  },
  "dg-visibility": {
+  "status": "fail",
+  "signature": "61fcc094423d",
+  "streak": 1,
+  "since": "2026-12-02T00:37:24Z"
+ },
+ "discovered-20bcba4f37": {
   "status": "pass",
   "signature": "",
   "streak": 0,
   "since": ""
- },
- "discovered-20bcba4f37": {
-  "status": "fail",
-  "signature": "d04c350b09af",
-  "streak": 3,
-  "since": "2026-11-27T15:54:22Z"
  },
  "durable-facts": {
   "status": "pass",
@@ -158,7 +170,7 @@
  "fleet-contract": {
   "status": "fail",
   "signature": "0481690a9e35",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-11-28T14:51:53Z"
  },
  "foreign-ci-item": {
@@ -170,7 +182,7 @@
  "foundation-tests": {
   "status": "fail",
   "signature": "f77d1bb58da8",
-  "streak": 3,
+  "streak": 4,
   "since": "2026-11-21T13:41:13Z"
  },
  "green-guard": {
@@ -200,14 +212,14 @@
  "live-verify": {
   "status": "fail",
   "signature": "3a77af090a37",
-  "streak": 5,
+  "streak": 6,
   "since": "2026-11-25T21:07:16Z"
  },
  "managers-live": {
-  "status": "fail",
-  "signature": "c779adf47b86",
-  "streak": 1,
-  "since": "2026-11-30T17:46:29Z"
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
  },
  "merge-bypass": {
   "status": "pass",
@@ -241,15 +253,15 @@
  },
  "pr-age-bound": {
   "status": "fail",
-  "signature": "25ccc85a8ba6",
+  "signature": "dba930259975",
   "streak": 1,
   "since": "2026-11-27T15:54:05Z"
  },
  "pr-lost": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
+  "status": "fail",
+  "signature": "e6273d02c9ac",
+  "streak": 1,
+  "since": "2026-12-02T00:39:17Z"
  },
  "regen-push": {
   "status": "pass",
@@ -265,8 +277,8 @@
  },
  "repo-conform": {
   "status": "fail",
-  "signature": "0453042fc9c4",
-  "streak": 2,
+  "signature": "4b76ac2509d1",
+  "streak": 1,
   "since": "2026-11-27T15:54:21Z"
  },
  "retry-spin": {
@@ -295,7 +307,7 @@
  },
  "seed-autonomous": {
   "status": "fail",
-  "signature": "8def6358cf14",
+  "signature": "9ed7ff169b97",
   "streak": 1,
   "since": "2026-11-24T16:27:15Z"
  },
@@ -330,14 +342,14 @@
   "since": ""
  },
  "selftest-data": {
-  "status": "fail",
-  "signature": "577c01f51832",
-  "streak": 1,
-  "since": "2026-11-30T17:42:47Z"
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
  },
  "selftest-workflows": {
   "status": "fail",
-  "signature": "1346d1d4f9c3",
+  "signature": "e6711c841890",
   "streak": 1,
   "since": "2026-11-25T21:07:12Z"
  },
@@ -361,7 +373,7 @@
  },
  "sla-breach": {
   "status": "fail",
-  "signature": "3e7381712aac",
+  "signature": "128aadfe8f77",
   "streak": 1,
   "since": "2026-11-21T18:56:59Z"
  },
@@ -383,22 +395,28 @@
   "streak": 0,
   "since": ""
  },
+ "stewardship-live": {
+  "status": "fail",
+  "signature": "05c968152559",
+  "streak": 1,
+  "since": "2026-12-02T00:39:23Z"
+ },
  "temporal-drift": {
   "status": "fail",
-  "signature": "fb60b5e0cfc7",
+  "signature": "aef61505208e",
   "streak": 1,
   "since": "2026-11-21T13:41:18Z"
  },
  "tenant-flow": {
   "status": "fail",
-  "signature": "b1d97889b40e",
-  "streak": 2,
+  "signature": "7fb9691d01f0",
+  "streak": 1,
   "since": "2026-11-28T14:52:22Z"
  },
  "tenant-health": {
   "status": "fail",
   "signature": "d10b36aa74a5",
-  "streak": 2,
+  "streak": 3,
   "since": "2026-11-28T14:46:32Z"
  },
  "vision": {
