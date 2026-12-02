@@ -8301,6 +8301,15 @@
    "body": "SILENT-CATCH-1, 2026-12-02. PR 3362, the first executor-made merge, changed only tests, so criticality.compute read self_deploys 0 at 19:53 UTC. selfcode now senses empty catch blocks in site/*.js and seed/worker/src/*.js (8 in 4 files) and files each file as an item whose fix logs the error in deployed code. The selfcode tests passed. Session: session_0156nqDuRp7b7awPx2U21uNr",
    "probe": "grep:foundation/selfcode.py::SILENT-CATCH-1",
    "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-empty-catch-fixes-are-mechanical-models-failed-all-seven-tri",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Empty catch fixes are mechanical; models failed all seven tries",
+   "body": "SILENT-CATCH-MECH-1, 2026-12-02. Between 20:18 and 21:17 UTC all 7 executor attempts on silent_catch items failed: the FIND text was not copied exactly from 46-180 KB files, or the reviewer could not see the lines. mechfix now computes the edit (log the caught error, keep the binding, insert no quotes); node --check passed on all four files with the edit applied, and the mechfix tests passed. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:foundation/mechfix.py::SILENT-CATCH-MECH-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
   }
  ]
 }
