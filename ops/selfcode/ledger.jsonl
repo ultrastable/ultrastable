@@ -46,3 +46,5 @@
 {"at": "2026-12-02T20:43:15Z", "before": 2, "id": "Q-SELF-silent-catch-site-worker-js", "key": "site/worker.js", "kind": "silent_catch", "schema": "ultrastable-selfcode/1", "status": "filed"}
 {"at": "2026-12-02T21:14:15Z", "before": 0, "id": "Q-SELF-silent-catch-site-worker-js", "key": "Q-SELF-silent-catch-site-worker-js", "kind": "parked", "schema": "ultrastable-selfcode/1", "status": "failed"}
 {"at": "2026-12-02T21:14:35Z", "before": 1, "id": "Q-SELF-silent-catch-site-controlplane-js", "key": "site/controlplane.js", "kind": "silent_catch", "schema": "ultrastable-selfcode/1", "status": "filed"}
+{"at": "2026-12-02T21:52:58Z", "before": 0, "id": "Q-SELF-silent-catch-site-controlplane-js", "key": "Q-SELF-silent-catch-site-controlplane-js", "kind": "parked", "schema": "ultrastable-selfcode/1", "status": "failed"}
+{"at": "2026-12-02T21:53:15Z", "before": 1, "id": "Q-SELF-silent-catch-site-oauth-js", "key": "site/oauth.js", "kind": "silent_catch", "schema": "ultrastable-selfcode/1", "status": "filed"}
