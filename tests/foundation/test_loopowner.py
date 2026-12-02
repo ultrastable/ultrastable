@@ -20,6 +20,17 @@ class LoopOwner(unittest.TestCase):
                                                     {"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-11-30T04:03:12Z"}]}
         self.assertEqual(loopowner.failed_checks(draft), [])    # every job skipped: the gate checked nothing, whatever the start order
         self.assertEqual(loopowner.state(real), "ci-failed")
+
+    def test_gate_run_id_1_a_draft_runs_gate_that_starts_after_the_ready_runs_jobs_is_no_verdict(self):
+        """GATE-RUN-ID-1: #3141 at 22:12, the draft run's gate (run 46756779501) started after the ready run's jobs (run 46757017049) had."""
+        u = lambda r: f"https://github.com/o/r/actions/runs/{r}/job/1"
+        roll = [{"name": "fast", "conclusion": "SKIPPED", "startedAt": "2026-12-01T22:09:59Z", "detailsUrl": u(46756779501)},
+                {"name": "rest", "status": "IN_PROGRESS", "startedAt": "2026-12-01T22:12:27Z", "detailsUrl": u(46757017049)},
+                {"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-12-01T22:12:37Z", "detailsUrl": u(46756779501)}]
+        self.assertEqual(loopowner.failed_checks({"statusCheckRollup": roll}), [])
+        self.assertEqual(loopowner.state({"number": 1, "statusCheckRollup": roll}), "lane")
+        roll[0]["conclusion"] = "FAILURE"                                # a job of the gate's own run failed: the gate is a verdict
+        self.assertEqual(loopowner.failed_checks({"statusCheckRollup": roll}), ["checks", "fast"])
     def test_repo_is_clean(self):
         self.assertEqual(loopowner.check(REPO), [])
 

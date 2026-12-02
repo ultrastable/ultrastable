@@ -39,6 +39,8 @@ if a[:1] == ["api"] and "/check-runs" in a[1]:
 if a[:2] == ["pr", "merge"]:
     pr = state["prs"][a[2]]
     touches = any(f["path"].startswith(".github/workflows/") for f in pr.get("files", []))
+    if state.get("policy_refuses") and os.environ.get("GH_TOKEN") == "builtin":
+        print("X Pull request o/r#" + a[2] + " is not mergeable: the base branch policy prohibits the merge."); sys.exit(1)
     if touches and os.environ.get("GH_TOKEN") != state["workflow_token"]:
         print("refusing to allow a GitHub App to create or update workflow `.github/workflows/x.yml` without `workflows` permission"); sys.exit(1)
     sys.exit(0)
@@ -70,7 +72,7 @@ class LaneMergesNeedsPat(unittest.TestCase):
         d = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         gh = d / "bin" / "gh"; gh.parent.mkdir()
         gh.write_text(FAKE_GH); gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
-        (d / "state.json").write_text(json.dumps({"prs": prs, "checks": checks, "workflow_token": self.PAT, "has_issues": has_issues}))
+        (d / "state.json").write_text(json.dumps({"prs": prs, "checks": checks, "workflow_token": self.PAT, "has_issues": has_issues, "policy_refuses": env.pop("POLICY_REFUSES", False)}))
         (d / "log.jsonl").write_text("")
         e = {"PATH": f"{gh.parent}:{os.environ['PATH']}", "GITHUB_REPOSITORY": "o/r", "GH_TOKEN": "builtin", "FAKE_GH_STATE": str(d / "state.json"),
              "FAKE_GH_LOG": str(d / "log.jsonl"), "HOME": str(d), **env}
@@ -93,6 +95,14 @@ class LaneMergesNeedsPat(unittest.TestCase):
         self.assertIn("lane: workflow credential: none", r.stdout)
         self.assertIn("#1 needs-pat: green on aaa1111, not merged", r.stdout)
         self.assertIn("lane: needs-pat merged=0 waiting=1 credential=none", r.stdout)
+
+    def test_a_pull_request_run_refused_by_branch_policy_is_not_a_failed_run(self):
+        """PR-RUN-POLICY-1: the lane check of #3120 went red because its pull_request run could not merge #3108 with GITHUB_TOKEN."""
+        r, _ = self.run_lane({"2": pr("bbb2222")}, {"bbb2222": GREEN}, POLICY_REFUSES=True, GITHUB_EVENT_NAME="pull_request")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("#2 left for the lane workflow on main", r.stdout)
+        r, _ = self.run_lane({"2": pr("bbb2222")}, {"bbb2222": GREEN}, POLICY_REFUSES=True, GITHUB_EVENT_NAME="schedule")
+        self.assertNotEqual(r.returncode, 0, "on main the same refusal is a real failure")
 
     def test_with_lane_pat_the_workflow_pr_merges_on_green_at_its_head_commit(self):
         prs = {"1": pr("aaa1111", labels=("needs-pat",), files=(".github/workflows/lane.yml",)), "2": pr("bbb2222")}
@@ -130,6 +140,20 @@ class LaneMergesNeedsPat(unittest.TestCase):
         r, calls = self.run_lane({"1": pr("aaa1111")}, {"aaa1111": skipped})
         self.assertNotIn("#1 ci-failed", r.stdout)                      # every job skipped: the gate checked nothing
         self.assertNotIn("1", self.merges(calls))
+
+    def test_gate_run_id_1_a_draft_runs_gate_that_starts_after_the_ready_runs_jobs_is_no_verdict(self):
+        """GATE-RUN-ID-1: #3141's draft-run gate started at 22:12:37, after the ready run's jobs had started, and read as a failed verdict."""
+        u = lambda r: f"https://github.com/o/r/actions/runs/{r}/job/1"
+        runs = [{"name": "fast", "status": "completed", "conclusion": "skipped", "started_at": "2026-12-01T22:09:59Z", "details_url": u(1)},
+                {"name": "rest", "status": "in_progress", "conclusion": None, "started_at": "2026-12-01T22:12:27Z", "details_url": u(2)},
+                {"name": "checks", "status": "completed", "conclusion": "failure", "started_at": "2026-12-01T22:12:37Z", "details_url": u(1)}]
+        r, calls = self.run_lane({"1": pr("aaa1111")}, {"aaa1111": runs})
+        self.assertNotIn("#1 ci-failed", r.stdout)
+        self.assertFalse(any("ci-failed" in c["argv"] for c in calls))
+        self.assertNotIn("1", self.merges(calls))
+        runs[1].update(status="completed", conclusion="failure", details_url=u(1))   # the gate's own run had a job fail: a verdict
+        r, calls = self.run_lane({"1": pr("aaa1111")}, {"aaa1111": runs})
+        self.assertIn("#1 ci-failed", r.stdout)
 
     def test_ready_no_run_1_a_head_on_which_no_job_has_run_gets_checks_started(self):
         """#2961 waited 90 minutes: ready, every job of its only run skipped, the gate read as pending, and nothing dispatched `checks`."""

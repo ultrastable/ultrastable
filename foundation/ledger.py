@@ -60,10 +60,50 @@ def merged_text(branch_text: str, local_text: str, rel: str) -> str:
         return local_text
     have = set(branch_text.splitlines())
     new = [l for l in local_text.splitlines() if l.strip() and l not in have]
-    if not new:
+    if not new and len(branch_text) <= MAX_LEDGER_BYTES:
         return branch_text
     base = branch_text if not branch_text or branch_text.endswith("\n") else branch_text + "\n"
-    return base + "\n".join(new) + "\n"
+    return bound(base + ("\n".join(new) + "\n" if new else ""))
+
+
+MAX_LEDGER_BYTES = 30_000_000  # LEDGER-BOUND-1
+
+
+def bound(text: str, limit: int | None = None) -> str:
+    """LEDGER-BOUND-1 (2026-12-01): a ledger on the evidence branch keeps its newest rows inside `limit` bytes, whole lines only. ops/contracts.jsonl grew to
+    104.8 MB there (354,476 rows) because every pass kept every row; GitHub declines a push of a blob over 100 MB ("pre-receive hook declined"), so the fleet's
+    verdict publish failed from 2026-11-27 and, with it, every later fleet step. A ledger bounded here can always be pushed; the older rows stay in git history."""
+    limit = MAX_LEDGER_BYTES if limit is None else limit
+    if len(text) <= limit:
+        return text
+    cut = text.find("\n", len(text) - limit)
+    return text[cut + 1:] if cut >= 0 else ""
+
+
+SEGMENT_LIMIT = 40 * 1024 * 1024  # LEDGER-SEGMENT-1: GitHub refuses any blob over 100 MB
+
+
+def split_ledger(text: str, limit: int = SEGMENT_LIMIT) -> tuple[str, str]:
+    """LEDGER-SEGMENT-1: a ledger over `limit` bytes keeps its newest lines (about half the limit) and hands back the older ones to be written as
+    a sealed segment beside it. Nothing is dropped. Before this, ops/contracts.jsonl reached 104.8 MB on loop-evidence, every push of the
+    branch was refused, and fleet.yml failed on every run (2026-12-01)."""
+    if len(text.encode("utf-8")) <= limit:
+        return "", text
+    lines, keep, size = text.splitlines(keepends=True), [], 0
+    for line in reversed(lines):
+        n = len(line.encode("utf-8"))
+        if size + n > limit // 2 and keep:
+            break
+        keep.append(line); size += n
+    keep.reverse()
+    return "".join(lines[:len(lines) - len(keep)]), "".join(keep)
+
+
+def segment_name(rel: str, taken: set[str]) -> str:
+    stem, n = rel[:-len(".jsonl")], 1
+    while f"{stem}.part{n}.jsonl" in taken:
+        n += 1
+    return f"{stem}.part{n}.jsonl"
 
 
 def publish(root, paths: list[str], message: str, branch: str = "loop-evidence", remote: str = "origin", tries: int = 4) -> dict:
@@ -94,6 +134,15 @@ def publish(root, paths: list[str], message: str, branch: str = "loop-evidence",
                 text = merged_text(old, p.read_text(encoding="utf-8"), rel)
                 if tip and text == old:
                     continue
+                if rel.endswith(".jsonl"):
+                    sealed, text = split_ledger(text)
+                    if sealed:
+                        taken = set(_git(root, "ls-files", "--cached", env=env).stdout.decode().splitlines())
+                        seg = segment_name(rel, taken)
+                        sb = _git(root, "hash-object", "-w", "--stdin", data=sealed.encode("utf-8")).stdout.decode().strip()
+                        r = _git(root, "update-index", "--add", "--cacheinfo", f"100644,{sb},{seg}", env=env)
+                        if r.returncode:
+                            return {"ok": False, "step": "update-index", "detail": r.stderr.decode()[-300:]}
                 blob = _git(root, "hash-object", "-w", "--stdin", data=text.encode("utf-8")).stdout.decode().strip()
                 r = _git(root, "update-index", "--add", "--cacheinfo", f"100644,{blob},{rel}", env=env)
                 if r.returncode:
@@ -109,7 +158,7 @@ def publish(root, paths: list[str], message: str, branch: str = "loop-evidence",
         r = _git(root, "push", "-q", remote, f"{sha}:refs/heads/{branch}")
         if r.returncode == 0:
             return {"ok": True, "step": "push", "detail": f"{changed} file(s) on {branch} at {sha[:12]}", "sha": sha}
-        last = r.stderr.decode()[-300:]
+        last = r.stderr.decode()[-1500:]  # FLEET-COMPLETES-1: 300 characters cut off the reason a push was declined
         time.sleep(attempt * 2)
     return {"ok": False, "step": "push", "detail": last}
 

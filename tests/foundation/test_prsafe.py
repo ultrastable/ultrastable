@@ -94,3 +94,13 @@ class RedClose(unittest.TestCase):
         self.assertFalse(close(self.world(runs))["closed"])
     def test_green_head_is_not_closed(self):
         self.assertFalse(close(self.world([{"status": "completed", "conclusion": "success"}]))["closed"])
+    def test_an_unreadable_check_read_changes_nothing(self):  # RED-UNREAD-1: a spent API quota took ci-failed off #2895, #2924 and #3054
+        w = self.world([])
+        base = w.api
+        def api(path, method="GET", fields=None):
+            if "/check-runs" in path: raise prsafe.ApiError("HTTP 403: API rate limit exceeded for installation")
+            return base(path, method, fields)
+        w.api = api
+        r = close(w)
+        self.assertFalse(r["closed"]); self.assertIn("unreadable", r["reason"])
+        self.assertFalse(any(m in ("DELETE", "PUT", "PATCH") for m, _ in w.calls))

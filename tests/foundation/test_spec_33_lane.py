@@ -165,7 +165,7 @@ class Bounds(unittest.TestCase):
 
     def test_us_33_r55_a_pull_request_the_lane_labelled_conflict_or_ci_failed_is_closed_past_its_bound_with_its_branch_kept_and_a_held_one_is_never_closed(self):
         """US-33-R55"""
-        self.assertEqual(prbound.CONF, {"conflict_min": 30, "failed_min": 60, "max_open_h": 2})
+        self.assertEqual(prbound.CONF, {"conflict_min": 30, "failed_min": 60, "max_open_h": 2, "episode_cap_min": 240})
         now = NOW.timestamp()
         close, stale = prbound.read([self.PR(1, 31, "conflict"), self.PR(2, 29, "conflict"), self.PR(3, 61, "ci-failed"), self.PR(4, 59, "ci-failed"), self.PR(5, 500, "conflict", "hold"), self.PR(6, 130), self.PR(7, 119)], now)
         self.assertEqual([n for n, _ in close], [1, 3]); self.assertIn("merge conflict with main unresolved for 31 min", close[0][1]); self.assertIn("a failing check unrepaired for 61 min", close[1][1])

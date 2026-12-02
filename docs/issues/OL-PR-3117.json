@@ -1,0 +1,12 @@
+{
+  "id": "OL-PR-3117",
+  "title": "OL-PR-3117: land or supersede pull request #3117 (ci-failed)",
+  "body": "**Owner:** operations\n**Trigger:** lane pass: pull request #3117 is ci-failed\n**Done check:** cmd:python3 -m foundation loopowner --closed 3117\n**Status:** closed\n\nSERVER-OWNS-LOOPS-1: the server owns pull request #3117 (`ccr-90216f4f-051448` at ad203fde04, opened by rwnq8): research: remove the formulaic voice, add a lint that keeps it out. The session that opened it is not its closer and is never asked to act. A check failed on the head commit. Read the failing run, then land the same change so that every check passes: push a fix to the branch, or open a new pull request from main that carries the change and close this one as superseded. Failed checks: checks, fast, tests-a. Files (3): doctrine/writeback/lesson-2026-12-01-pilot-applications-were-stored-with-no-consumer.json, site/site.test.mjs, site/worker.js.\n\n**Prediction:** open_prs <= 0 within 24 h\n**Out of scope:** changing what pull request #3117 does; land it as written or carry it onto main unchanged.\n\n**Closing probe:** `python3 -m foundation loopowner --closed 3117` exits 0 (pull request #3117 is merged or closed).\n\n**Evidence:** closing probe passed (2 consecutive passes after a recorded failure): pull request is merged\n",
+  "labels": [
+    "role:operations",
+    "open-loop",
+    "server-owned"
+  ],
+  "milestone": "Now",
+  "workstream": "Open loops"
+}

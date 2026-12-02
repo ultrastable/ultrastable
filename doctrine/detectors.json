@@ -1200,6 +1200,22 @@
    "root_cause": "the good-news Worker on ultrastable.app stopped answering or reports ok false; it runs outside any tenant repository, so no tenant loop of its own watches it (WATCH-EVERY-APP-1, 2026-12-01)",
    "owner": "operations",
    "remedy": "Read https://goodnews.ultrastable.app/health and the good-news Worker's cron runs; its source is only in the Cloudflare account until it moves into a repository (issue #2921)."
+  },
+  {
+   "id": "stewardship-live",
+   "failure_mode": "fm-manager-not-running",
+   "kind": "command",
+   "run": [
+    "python3",
+    "-m",
+    "foundation",
+    "stewardship",
+    "--live"
+   ],
+   "timeout": 120,
+   "root_cause": "a component's monitoring or improving manager is not ticking in the runtime, so the component is covered only on paper",
+   "owner": "org-designer",
+   "remedy": "Read python3 -m foundation stewardship --live, then python3 -m foundation managers --live for the named manager and follow detector managers-live's remedy. Never move a component to a different kind or into exempt to pass."
   }
  ]
 }

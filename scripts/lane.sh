@@ -14,6 +14,15 @@ here="$(dirname "$0")"
 wf_source=$(python3 "$here/lane_credential.py" source) || wf_source=none
 wf_token=""; wf_waiting=0; wf_merged=0
 echo "lane: workflow credential: $wf_source"
+# LANE-QUOTA-1 (2026-12-01): with about 30 pull requests open the workflow token's hourly API quota ran out at 21:45 UTC. Every call then failed,
+# the pass read the error text as run ids ("approving run { failed"), and checks on other pull requests died on HTTP 403. The quota read is free.
+# A pass that starts with fewer than LANE_QUOTA_FLOOR calls left does nothing and says so; the next pass after the reset does the work.
+left=$(gh api rate_limit --jq .resources.core.remaining) || left=""  # an unreadable quota is unmeasured: the pass goes on and its own calls say why
+if [[ "$left" =~ ^[0-9]+$ ]] && [ "$left" -lt "${LANE_QUOTA_FLOOR:-60}" ]; then
+  echo "::warning::lane: LANE-QUOTA-1: $left API calls left this hour (reset $(gh api rate_limit --jq '.resources.core.reset|todate' || echo unknown)); pass skipped, nothing merged or closed"
+  [ -z "${GITHUB_OUTPUT:-}" ] || echo "quota=low" >>"$GITHUB_OUTPUT"  # LANE-QUOTA-2: the workflow's later steps call the same API and stand down too
+  exit 0
+fi
 # LANE-FAST-1: LANE_ONLY_PR restricts the pass to the PR whose checks run is merging it (the checks workflow's lane job); the lane workflow sweeps all.
 for n in $(gh pr list -R "$repo" --state open --base main --json number --jq '.[].number'); do
   if [ -n "${LANE_ONLY_PR:-}" ] && [ "$n" != "$LANE_ONLY_PR" ]; then continue; fi
@@ -50,12 +59,15 @@ for n in $(gh pr list -R "$repo" --state open --base main --json number --jq '.[
   # required "checks" status, so the merge API keeps answering "checks is expected" although the dispatched run passed. Approve it; the run then reports.
   approved=0
   for rid in $(gh api "repos/$repo/actions/runs?head_sha=$sha&event=pull_request&status=action_required" --jq '.workflow_runs[].id'); do
+    [[ "$rid" =~ ^[0-9]+$ ]] || continue  # LANE-QUOTA-1: an error body is not a run id
     if gh api -X POST "repos/$repo/actions/runs/$rid/approve" >/dev/null; then echo "#$n approved pull_request run $rid"; approved=1; else echo "lane: approving run $rid on #$n failed" >&2; echo x >>"$_SAFE_FAILS"; fi
   done
   if [ "$approved" = 1 ]; then echo "#$n pending: its approved run reports next pass"; continue; fi
   # SKIPPED-NOT-GREEN-1: one verdict per check name, the newest run's. A head can carry several runs of one name (a dispatched run and a
   # pull_request run, or a re-run); an old failure a newer run replaced no longer holds the PR, and an old success no longer hides a newer failure.
-  runs=$(gh api "repos/$repo/commits/$sha/check-runs?per_page=100" --jq '[.check_runs[]|select(.name!="lane")]|group_by(.name)|map(max_by(.started_at // ""))|([.[]|select(.name!="checks")|.started_at // ""]|max // "") as $job|([.[]|select(.name!="checks")]|(length>0 and all(.conclusion=="skipped"))) as $none|map(if .name=="checks" and .conclusion!="success" and ((.started_at // "") < $job or $none) then .status="queued"|.conclusion=null else . end)')
+  # GATE-RUN-ID-1 (2026-12-01, #3141): the draft run's gate can start after the ready run's jobs have started, so start order alone read it as a
+  # verdict. The run id in each check's details URL names its workflow run: a failed gate whose own run skipped every job checked nothing.
+  runs=$(gh api "repos/$repo/commits/$sha/check-runs?per_page=100" --jq '[.check_runs[]|select(.name!="lane")|.run=(((.details_url // "")|capture("/actions/runs/(?<r>[0-9]+)")|.r) // "")] as $all|([$all[]|select(.name!="checks" and (.status!="completed" or .conclusion!="skipped"))|.run]|unique) as $ran|$all|group_by(.name)|map(max_by(.started_at // ""))|([.[]|select(.name!="checks")|.started_at // ""]|max // "") as $job|([.[]|select(.name!="checks")]|(length>0 and all(.conclusion=="skipped"))) as $none|map(if .name=="checks" and .conclusion!="success" and ((.started_at // "") < $job or $none or (.run != "" and ((.run|IN($ran[]))|not))) then .status="queued"|.conclusion=null else . end)')
   # STALE-GATE-1 (2026-11-30, #2942 and #2932): `checks` is the gate that runs after the parallel jobs. A gate that started before the newest
   # job run belongs to an older run of the workflow (the draft run, whose gate fails without checking anything); the head was labelled
   # ci-failed and handed to the server while its real jobs were still running. Such a gate reads as
@@ -156,6 +168,11 @@ lane: held on a High finding. SERVER-OWNS-LOOPS: the server lands a superseding 
   else
     echo "#$n merge failed: $out"
     case "$out" in *"already in progress"*|*"already merged"*) continue;; esac
+    # PR-RUN-POLICY-1 (2026-12-01, the lane check of #3120): a pull_request run holds only GITHUB_TOKEN, which the branch policy refuses for main;
+    # the lane workflow on main merges the same pull request with its own credential. The refusal is that design working, not a failed run.
+    if [ "${GITHUB_EVENT_NAME:-}" = pull_request ]; then
+      case "$out" in *"base branch policy prohibits the merge"*) echo "#$n left for the lane workflow on main (a pull_request run may not merge)"; continue;; esac
+    fi
     echo x >>"$_SAFE_FAILS"
     case "$out" in *workflow*) gh pr edit "$n" -R "$repo" --add-label needs-pat >/dev/null 2>&1;; esac
   fi

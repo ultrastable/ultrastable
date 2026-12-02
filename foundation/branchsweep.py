@@ -342,6 +342,8 @@ def remote_prune(repos, token, prefixes=("claude/", "agent/", "worker/", "ccr-")
         st, info = _api(token, "GET", f"/repos/{repo}", fetch)
         if st != 200 or not info:
             out["remote"].append({"repo": repo, "unreadable": st}); continue
+        if info.get("archived"):  # an archived repository is read-only: every delete there is a 403, and nothing new lands to go stale
+            out["remote"].append({"repo": repo, "skipped": "archived"}); continue
         default = info.get("default_branch", "main")
         st, brs = _api(token, "GET", f"/repos/{repo}/branches?per_page=100", fetch)
         if st != 200 or not isinstance(brs, list):

@@ -171,6 +171,7 @@ jobs:
           python3 -m foundation livelinks --check  # LIVE-LINKS-1: the README names where the platform and every system run
           python3 -m foundation coverage --check  # COVERAGE-1: every component kind has a live probe, a daily run and a workflow
           python3 -m foundation outcomewatch --check  # OUTCOMEWATCH-1: the managers judge live tenant outcomes; the ranker, workflow and registry exist
+          python3 -m foundation stewardship --check  # STEWARDSHIP-1: every component has a monitoring and an improving manager
           python3 -m foundation selfcompliance --check  # SELF-COMPLIANCE-1: every component is audited by its own check and the figure is written
           python3 -m foundation managers --check  # MANAGERS-1: every role is a loop with code, a clock, a probe and a settler; every loop has a manager; the seed carries every manager
           python3 -m foundation rulerefs --check  # RULE-REFS-1: every path, command, test, workflow and route the rule files name resolves
@@ -256,7 +257,7 @@ jobs:
   tests-a:
     if: ${{ vars.HALT != '1' && (github.event.pull_request.draft != true) }}  # HALT-1
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15  # TESTS-TIMEOUT-1, measured 2026-12-01: half 1 took 369 s and 371 s, and was cancelled at the 8-minute limit on #3127 (463 s); a limit at the job's own duration fails by chance
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -270,7 +271,7 @@ jobs:
   tests-b:
     if: ${{ vars.HALT != '1' && (github.event.pull_request.draft != true) }}  # HALT-1
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15  # TESTS-TIMEOUT-1, measured 2026-12-01: half 1 took 369 s and 371 s, and was cancelled at the 8-minute limit on #3127 (463 s); a limit at the job's own duration fails by chance
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
