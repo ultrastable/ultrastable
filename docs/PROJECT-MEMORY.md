@@ -10,6 +10,14 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-02
 
+- 2026-12-02: The daily pass no longer starts a backup drill it cannot finish (#3232)
+- 2026-12-02: Print the API quota at the start of every guarded workflow (QUOTA-METER-2) (#3216)
+- 2026-12-02: Run the completion sweep daily, not on every PR event (SWEEP-DAILY-1) (#3220)
+- 2026-12-02: queue: closing-probe verdicts for 36 item(s) (QUEUE-PERSIST-1) (part 2/2) [skip ci]
+- 2026-12-02: queue: closing-probe verdicts for 36 item(s) (QUEUE-PERSIST-1) (part 1/2) [skip ci]
+- 2026-12-02: ZERO-MINUTES-1: worker merged #3212
+- 2026-12-02: chore(cleanroom): record the clean-room bootstrap run (CLEANROOM-1) [skip ci] (#3212)
+- 2026-12-02: The per-repository pending count reads its partial index instead of the whole repository (#3194)
 - 2026-12-02: branchsweep: merge the branches main lacks (#3208)
 - 2026-12-02: Time-box the loop pass, and close smoke items only on a live pass (#3169)
 - 2026-12-02: Print what the lane and the collisions check spend of the API quota (#3162)
