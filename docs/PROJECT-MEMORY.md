@@ -10,6 +10,12 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-02
 
+- 2026-12-02: Print the API quota left after each foundation command on a runner (QUOTA-METER-3) (#3241)
+- 2026-12-02: redmain: repair a red deploy gate (#3246)
+- 2026-12-02: Show k to three figures with who drove the deploys (CRIT-HEADLINE-1) (#3245)
+- 2026-12-02: The knowledge-graph pass reads the graph once instead of four times (#3235)
+- 2026-12-02: The backup drill skips the boot proof's scratch databases (#3236)
+- 2026-12-02: Do not adopt a PR as ci-failed for the lane's own run or the fallback gate (NOT-A-VERDICT-1) (#3233)
 - 2026-12-02: The daily pass no longer starts a backup drill it cannot finish (#3232)
 - 2026-12-02: Print the API quota at the start of every guarded workflow (QUOTA-METER-2) (#3216)
 - 2026-12-02: Run the completion sweep daily, not on every PR event (SWEEP-DAILY-1) (#3220)
