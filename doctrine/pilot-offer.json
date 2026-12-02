@@ -14,7 +14,7 @@
  "includes": {
   "heading": "What the pilot includes",
   "items": [
-   "A tenant of the same shape Ultrastable runs on itself, in your own account.",
+   "A tenant of the same shape Ultrastable runs on itself, in your own account. The Ultrastable team sets it up by hand: there is no packaged installer yet.",
    "Your objectives and metrics, written with you and probed from the first day.",
    "The loops that close them, each with a stated interval and an owner.",
    "A monthly budget you set, which the system keeps inside.",
@@ -30,6 +30,6 @@
   "revision": "After each month the fee is compared with the measured cost of that month (model calls, compute and storage from the cost log). A fee that sat above or below the rule by more than the stated tolerance is revised in the next month's offer.",
   "tolerance_pct": null,
   "revised_from": "throughput.model_cost in the live record, and each pilot's own cost log",
-  "default_in_effect": "No list price. Each pilot is quoted after its first measured cycle."
+  "default_in_effect": "No list price is set, and pilots are free while the market is tested. A paid pilot would be quoted after its first measured cycle, by the rule above."
  }
 }

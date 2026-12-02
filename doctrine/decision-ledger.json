@@ -8038,6 +8038,102 @@
    "body": "foundation/research.py unsourced joined each post string by character, so 2026 was checked as 2, 0, 2 and 6. The gate passed only while every digit happened to be a measured value; when no measure read 6 the chen-stratton paper was held back and tests-b and foundation went red on main and on every open pull request. A post is now read whole; the test is PostsWhole in tests/foundation/test_research.py and passes. Session: session_0156nqDtPh6QACwoBYcjAain",
    "probe": "grep:foundation/research.py::POSTS-WHOLE-1",
    "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-a-workflow-clock-is-read-in-one-api-call-and-the-meter-stays",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A workflow clock is read in one API call, and the meter stays out of evidence",
+   "body": "QUOTA-METER-3 showed one clock heal pass spending 102 API calls (4198 to 4096 left, executor run 46801968016, 03:23 UTC 2026-12-02): gh run list looks each of 24 workflows up before listing its runs. foundation/clock.py now asks for the runs by workflow file in one call. The same readings showed the meter's own line inside the evidence that foundation queue records from the probes it runs (fleet run 46801968268), so a command started by another foundation command no longer prints it. Prediction: clock heal spends at most 40 calls within 2 h of the merge. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:foundation/clock.py::CLOCK-ONE-CALL-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-site-budget-1-the-site-governed-the-executor-s-model-calls-a",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "SITE-BUDGET-1: the site governed the executor's model calls as a free account with a budget of 0",
+   "body": "The executor's model calls go through the site Worker's AI binding. budgetEnv gave that governor no plan, no budget and no account reading, so the site's share was 1,425 neurons a day and one code-writing call used it. On 2026-12-01 the site ledger counted 1,825 calls turned away while the account had used 3,722 of 66,650 neurons. The change is in seed/worker/src/budget.js (accountSpend) and doctrine/topology.json (CF_PLAN, BUDGET_USD_PER_MONTH), held by foundation/topology.py budget_vars; tests pass, and the live probe is the site ledger's refused count after deploy. The canary row now carries the reply body's reason. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:seed/worker/src/budget.js::SITE-BUDGET-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-the-backup-drill-reads-kv-values-in-parallel-and-reports-its",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The backup drill reads KV values in parallel and reports its progress",
+   "body": "DRILL-KV-PARALLEL-1: the drill read 2,445 KV values one request at a time and was still cancelled at 15 minutes on 2026-12-02 after the scratch databases were excluded; it now reads a page 16 at a time in key order (same byte budget, byte-exact values) and prints one timed line per store. The new test ran and fails without the change (5.0 s) and passes with it. Live: KV key counts and read times measured on the account.",
+   "probe": "grep:foundation/backup.py::DRILL-KV-PARALLEL-1"
+  },
+  {
+   "id": "lesson-2026-12-01-voice-2-the-paper-page-has-its-own-heading-list-apart-from-t",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "VOICE-2 the paper page has its own heading list apart from the generator",
+   "body": "PR 3113 changed the markdown headings in foundation/research.py but site/research.js holds a second fixed list, so the paper page kept one numbered skeleton over every paper. The page now takes the same headings and the problem heading from the study. Ran tests/foundation/test_research.py, 22 pass, and rendered powers-1973 through researchRoutes in node: headings read Summary, the study's claim, Where the answers live, What to run. Not measured: the page after deploy.",
+   "probe": "grep:site/research.js::Where the answers live",
+   "session": "session_0156nqDsD3rf97bBozkQVuW7"
+  },
+  {
+   "id": "lesson-2026-12-02-the-pilot-page-promised-an-installer-and-a-fee-the-product-p",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The pilot page promised an installer and a fee the product page denies",
+   "body": "/pilot said a tenant is installed in your account and quoted a monthly fee; /how and /product say there is no packaged installer and pilots are free. The offer data now says setup is by hand and pilots are free while the market is tested. The reply-to-applicant step is egress and is recorded as a gate.",
+   "probe": "grep:doctrine/pilot-offer.json::no packaged installer yet",
+   "session": "session_0156nqDrwe9s23ZA5EweFs4S"
+  },
+  {
+   "id": "lesson-2026-12-02-markov-absorbing-states-and-gating-are-built-as-pure-functio",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Markov absorbing states and gating are built as pure functions the concept map binds",
+   "body": "A concept the map listed as a gap closes when its mechanism exists and its test passes; absorbing.py reads stuck states from item status histories and gating.py keeps one value per situation.",
+   "probe": "grep:foundation/regulator/gating.py::class Gated",
+   "session": "session_0156nqDv2LkwoVhTQKXeix15"
+  },
+  {
+   "id": "lesson-2026-12-02-coverage-listed-only-the-first-100-workflows-62-loops-unmeas",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Coverage listed only the first 100 workflows: 62 loops unmeasured",
+   "body": "live_workflows read actions/workflows?per_page=100 once; the repository has 144, so every loop owning a later workflow read 'a workflow of this loop was not read'. Now pages up to 10 (COVERAGE-PAGE-1).",
+   "probe": "grep:foundation/coverage.py::COVERAGE-PAGE-1",
+   "session": "session_0156nqDu7SKthEf8aNpfXBmz"
+  },
+  {
+   "id": "lesson-2026-12-02-a-queue-item-is-scored-by-what-its-done-check-proves-not-onl",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A queue item is scored by what its done check proves, not only by the goal its title names",
+   "body": "An item whose check runs a command reads behaviour; one that only finds text or a document proves that text exists. prioritize.usefulness scales the score by that, so work that changes behaviour ranks above work that adds a file.",
+   "probe": "grep:foundation/prioritize.py::def usefulness",
+   "session": "session_0156nqDv2LkwoVhTQKXeix15"
+  },
+  {
+   "id": "lesson-2026-12-02-drill-retry-1-retry-a-dropped-d1-export-download",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "DRILL-RETRY-1: retry a dropped D1 export download",
+   "body": "One transient SSL EOF on a D1 export download failed a 306-second drill. The download is retried up to three times; a persistent failure still raises.",
+   "probe": "grep:foundation/backup.py::DRILL-RETRY-1"
+  },
+  {
+   "id": "decision-2026-12-02-research-papers-held-to-the-code",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Research papers held to the code",
+   "body": "research.gate holds a paper whose finding names a mechanism path or marker not in the repository (RESEARCH-IN-CODE-1). Gating and the item-state chain landed separately in #3258, so this change carries only the gate.",
+   "probe": "grep:foundation/research.py::def in_code",
+   "session": "session_0156nqDrYkzuJcua78o8WaVM"
+  },
+  {
+   "id": "lesson-2026-12-02-scout-gate-1-scout-runs-research-check-before-its-skip-ci-co",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "SCOUT-GATE-1: scout runs research --check before its skip-ci commit",
+   "body": "A scout pass commits to main with [skip ci], so a red research check reached main on 2026-12-02. The scout step now runs research --check before committing.",
+   "probe": "grep:.github/workflows/scout.yml::SCOUT-GATE-1"
   }
  ]
 }
