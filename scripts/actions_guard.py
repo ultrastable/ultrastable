@@ -38,5 +38,17 @@ def main(name):
     time.sleep(60)
     return 0
 
+def meter(name, run=None):
+    """QUOTA-METER-2 (2026-12-02): the hourly API quota was spent by 00:41 UTC and one lane pass accounted for 142 of the calls (run 46779029687);
+    the other loops printed nothing. Every guarded workflow now prints what was left when it started, so the drop between two lines names the
+    spender. Reading the quota is not counted against it. An unreadable quota prints as unread and never fails the run."""
+    r = (run or subprocess.run)(["gh", "api", "rate_limit", "--jq", ".resources.core.remaining"], capture_output=True, text=True)
+    left = r.stdout.strip() if not r.returncode and r.stdout.strip().isdigit() else "unread"
+    print(f"{name}: QUOTA-METER-2: {left} API calls left at the start of the run")
+    return left
+
+
 if __name__ == "__main__":
+    if os.environ.get("GITHUB_ACTIONS") and os.environ.get("GH_TOKEN"):
+        meter(sys.argv[1])
     sys.exit(main(sys.argv[1]))
