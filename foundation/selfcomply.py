@@ -7,6 +7,7 @@ with a stated interval, a monthly budget the system keeps inside, and a register
 
   python3 -m foundation selfcomply --check     exit 1 with one line per gap in an active app (in checks.yml)
   python3 -m foundation selfcomply --table     one row per app, every part, never fails
+  python3 selfcomply.py --tenant PATH            an app reads its own instance.json against its vendored copies (tenantstd --check --tenant runs it)
 Data: doctrine/self-compliance.json. Tests: tests/foundation/test_selfcomply.py."""
 from __future__ import annotations
 import json, re, sys
@@ -21,7 +22,18 @@ def _j(root: Path, rel: str):
 
 
 def apps(root=REPO) -> list[str]:
-    return sorted(p.parent.name for p in (Path(root) / "instances").glob("*/instance.json"))
+    root = Path(root)
+    own = {p.parent.name for p in (root / "instances").glob("*/instance.json")}
+    reg = _j(root, "doctrine/tenant-repos.json").get("tenants", {})
+    return sorted(own | {s for s, t in reg.items() if t.get("state") not in INACTIVE})
+
+
+def manifest(slug: str, root=REPO) -> dict | None:
+    root = Path(root)
+    p = root / f"instances/{slug}/instance.json"
+    if p.is_file():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return _j(root, "doctrine/self-compliance.json").get("manifests", {}).get(slug)
 
 
 def state(slug: str, reg: dict) -> str:
@@ -31,10 +43,13 @@ def state(slug: str, reg: dict) -> str:
     return t.get("state", "unregistered") if t else "unregistered"
 
 
-def gaps(slug: str, root=REPO) -> list[str]:
+def gaps(slug: str, root=REPO, m: dict | None = None, std: dict | None = None, offer: dict | None = None) -> list[str]:
     root = Path(root)
-    std, offer, reg = _j(root, "doctrine/self-compliance.json"), _j(root, "doctrine/pilot-offer.json"), _j(root, "doctrine/tenant-repos.json")
-    m = _j(root, f"instances/{slug}/instance.json")
+    std = std or _j(root, "doctrine/self-compliance.json")
+    offer = offer or _j(root, "doctrine/pilot-offer.json")
+    m = m if m is not None else manifest(slug, root)
+    if m is None:
+        return ["no manifest: neither instances/<slug>/instance.json nor doctrine/self-compliance.json manifests answers the pilot questions"]
     out, st = [], m.get("system_test") or {}
     for q in offer["who_for"]["questions"]:
         key = std["answer_keys"].get(q["id"])
@@ -67,8 +82,29 @@ def report(root=REPO) -> list[dict]:
     return rows
 
 
+def _slug(t: Path) -> str:
+    """The app's slug: its ultrastable.json identity slug, else the folder name."""
+    try:
+        return json.loads((t / "ultrastable.json").read_text(encoding="utf-8"))["identity"]["slug"]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return t.resolve().name
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
+    if "--tenant" in argv:  # an app reading itself from its own repository and its vendored copies
+        t = Path(argv[argv.index("--tenant") + 1])
+        v = t / "vendor/ultrastable"
+        try:
+            std = json.loads((v / "self-compliance.json").read_text(encoding="utf-8"))
+            slug = _slug(t)
+            m = json.loads((t / "instance.json").read_text(encoding="utf-8")) if (t / "instance.json").is_file() else std.get("manifests", {}).get(slug)
+            g = gaps(slug, t, m=m, std=std, offer=json.loads((v / "pilot-offer.json").read_text(encoding="utf-8"))) if slug not in std["exempt"] else []
+        except (OSError, ValueError) as e:
+            g = [f"cannot read the app's own answers ({type(e).__name__}: {e}); unread is never a pass"]
+        for x in g:
+            print(f"selfcomply: {x}")
+        return 1 if g else 0
     rows = report()
     if "--table" in argv:
         for r in rows:

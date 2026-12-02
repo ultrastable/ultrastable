@@ -56,7 +56,7 @@
    "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
    "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
    "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
-   "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json"
+   "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json", "foundation/selfcomply.py": "vendor/ultrastable/tools/selfcomply.py", "doctrine/self-compliance.json": "vendor/ultrastable/self-compliance.json", "doctrine/pilot-offer.json": "vendor/ultrastable/pilot-offer.json"
   },
   "rule": "every vendored file lives under `dir`, is listed in VENDORED_FROM with its sha256 and is never edited by hand; a second vendor directory is a defect"
  },

@@ -1,12 +1,48 @@
 {
- "_doc": "SELF-COMPLY-1 (Rowan, 2026-12-01: \"All ultra-stable apps must be fully self-compliant\"): every Ultrastable app passes the test that /pilot sells. The four questions come from doctrine/pilot-offer.json who_for.questions, so a question added to the page fails every app until it answers it. Read by foundation/selfcomply.py (--check in checks.yml). An app in state planned or retired, or with no entry in doctrine/tenant-repos.json, is measured, never failed. The cost answer must state a figure. An exempt slug names its reason.",
+ "_doc": "SELF-COMPLY-1 (Rowan, 2026-12-01: \"All ultra-stable apps must be fully self-compliant\"): every Ultrastable app passes the test that /pilot sells. The four questions come from doctrine/pilot-offer.json who_for.questions, so a question added to the page fails every app until it answers it. Read by foundation/selfcomply.py (--check in checks.yml). An app in state planned or retired, or with no entry in doctrine/tenant-repos.json, is measured, never failed. The cost answer must state a figure. An exempt slug names its reason. A registered tenant whose manifest lives only in its own repository carries its answers under `manifests`, sourced from that repository; a registered active tenant with neither fails. `selfcomply --tenant PATH` is the same reading run by an app on itself, from vendor/ultrastable/ (vendored by doctrine/tenant-standard.json vendor.base, run by tenantstd --check --tenant).",
  "version": 1,
- "answer_keys": {"loop": "loop", "measure": "measure", "upkeep": "upkeep", "cost": "run_cost"},
- "interval_words": ["hour", "hourly", "daily", "day", "week", "weekly", "minute", "every", "cron", "tick"],
+ "answer_keys": {
+  "loop": "loop",
+  "measure": "measure",
+  "upkeep": "upkeep",
+  "cost": "run_cost"
+ },
+ "interval_words": [
+  "hour",
+  "hourly",
+  "daily",
+  "day",
+  "week",
+  "weekly",
+  "minute",
+  "every",
+  "cron",
+  "tick"
+ ],
  "min_answer_chars": 20,
  "exempt": {
   "qnfo": "QNFO is the separate research fleet the platform was generalised from, not an Ultrastable app; its manifest records adoption only (instance.json kind research, budget 0).",
   "demo-child": "fixture for the bootstrap tests, no manifest of its own",
   "spinoffs": "registry folder, not an app"
+ },
+ "manifests": {
+  "practical-solutions": {
+   "source": "ultrastable/practical-solutions README.md and worker/wrangler.template.jsonc",
+   "goals": [
+    "Find units that beat what their context predicts, check each with an independent method and publish a brief",
+    "Register a dated prediction for each brief and score it when the date arrives"
+   ],
+   "budget": {
+    "usd_per_month": 30,
+    "shared_with": "ultrastable",
+    "why": "runs on the ultrastable Cloudflare account under the account budget in instances/ultrastable/instance.json; it has no budget of its own"
+   },
+   "system_test": {
+    "loop": "Every 10 minutes the Worker cron reads public data, fits what each unit's context predicts, flags units that beat it and checks each with an independent method.",
+    "measure": "its own dated predictions, each scored when its date arrives; a wrong prediction counts against it",
+    "upkeep": "new data releases and new problems keep arriving, so the next brief and the next prediction are always available",
+    "run_cost": "inside the 30 USD a month account budget shared with Ultrastable"
+   }
+  }
  }
 }

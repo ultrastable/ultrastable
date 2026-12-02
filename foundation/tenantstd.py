@@ -313,6 +313,21 @@ def conformance(tenant: Path, std: dict, root: Path | None = None) -> list[str]:
     return [f"conform: {x['path']} {x['state']}: {x['why']} ({x.get('standard')})" for x in rows if not x.get("ok")]
 
 
+def pilot_test(tenant: Path) -> list[str]:
+    """SELF-COMPLY-1: the app answers the four /pilot questions in its own manifest, read by its vendored selfcomply.py in its own process.
+    A missing tool is already a vendor finding (vendor.base), so it is not repeated here."""
+    tool = Path(tenant) / "vendor/ultrastable/tools/selfcomply.py"
+    if not tool.is_file():
+        return []
+    env = {**__import__("os").environ, "PYTHONDONTWRITEBYTECODE": "1"}
+    try:
+        r = subprocess.run([sys.executable, str(tool), "--tenant", str(Path(tenant).resolve())], capture_output=True, text=True, timeout=120, env=env)
+    except (OSError, subprocess.SubprocessError) as e:
+        return [f"pilot-test: selfcomply.py could not run ({type(e).__name__}); unmeasured, never a pass (SELF-COMPLY-1)"]
+    return [f"pilot-test: {l.removeprefix('selfcomply: ')} (SELF-COMPLY-1)" for l in r.stdout.splitlines() if l.strip()] or (
+        [f"pilot-test: selfcomply.py exited {r.returncode} with no finding (SELF-COMPLY-1)"] if r.returncode else [])
+
+
 def _test_coverage(tenant: Path, pkg: dict) -> list[str]:
     """TEST-COVERAGE-1 (open-questions, 2026-11-28): github/verify.test.mjs sat in the repository for days and `npm test` never ran it, so CI
     stayed green on code nothing tested. Every directory holding a *.test.mjs/*.test.js (outside vendor/ and node_modules) must be named
@@ -385,6 +400,7 @@ def check_tenant(tenant: Path, std: dict | None = None, root: Path | None = None
     for y in sorted(wf.glob("*.y*ml")) if wf.is_dir() else []:
         bad += [f"workflow {y.name}: {b}" for b in lint_workflow(y.read_text(encoding="utf-8"), std)]
     bad += _vendor_problems(tenant, std)
+    bad += pilot_test(tenant)
     held = conformance(tenant, std, root)
     if pending(slug, std):  # held by a dated exception: read and handed back as excused, never dropped
         pv = _pending_vendor(std, bad)
