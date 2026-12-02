@@ -17,12 +17,17 @@ const share = (p, origin = "https://ultrastable.io") => {
 };
 
 function listPage(d) {
-  const papers = d.papers.map(p => `<li><a href="/research/${esc(p.slug)}"><strong>${esc(p.title)}</strong></a>${p.dek ? `<br>${esc(p.dek)}` : ""}<br><span class="muted">On ${esc(p.study.title)}, ${esc(p.study.authors.join(" and "))}, ${esc(p.study.version)}</span></li>`).join("");
+  // PROSE-1: papers are grouped by how much of each holds today and each carries its own opening line, so the page is not one identical row repeated.
+  const row = p => `<li><a href="/research/${esc(p.slug)}"><strong>${esc(p.title)}</strong></a>${p.dek ? `<br>${esc(p.dek)}` : ""}<br><span class="muted">On ${esc(p.study.title)}, ${esc(p.study.authors.join(" and "))}, ${esc(p.study.version)} · ${esc(p.met)}/${esc(p.total)} findings hold</span></li>`;
+  const tier = p => (p.total && p.met === p.total ? 0 : p.total && p.met / p.total >= 0.5 ? 1 : 2);
+  const TIERS = [["Holding in this system", "Every finding in these papers passes its check today."], ["Partly holding", "At least half the findings pass; each one that does not has an open work item."], ["Mostly open", "Fewer than half pass. These are the papers that currently show the most work left."]];
+  const papers = TIERS.map(([h, note], i) => { const ps = d.papers.filter(p => tier(p) === i); return ps.length ? `<h3>${h} (${ps.length})</h3><p class="muted">${note}</p><ul class="list">${ps.map(row).join("")}</ul>` : ""; }).join("");
   const persp = Object.entries(d.perspectives).map(([k, v]) => `<li>${esc(k)}: ${v ? "covered by a study" : "no study yet; intake looks for one first"}</li>`).join("");
   const qs = d.questions.map(q => `<tr><td>${esc(q.question)}</td><td>${esc(q.metric_label)}: ${esc(fmt(q.value))}</td><td>${esc(q.target.op)} ${esc(q.target.value)}</td><td>${esc(BADGE[q.status])}</td></tr>`).join("");
-  const intake = (d.intake || []).length ? `<h2>Candidate studies</h2><ul>${d.intake.map(c => `<li><a href="${esc(c.url)}" rel="noopener">${esc(c.title)}</a> (${esc(c.perspective)})</li>`).join("")}</ul>` : "";
+  const byPersp = {}; for (const c of d.intake || []) (byPersp[c.perspective] ||= []).push(c);  // one heading per perspective instead of the same tag on every line
+  const intake = Object.keys(byPersp).length ? `<h2>Candidate studies</h2>` + Object.entries(byPersp).map(([k, cs]) => `<h3>${esc(k)} (${cs.length})</h3><ul>${cs.map(c => `<li><a href="${esc(c.url)}" rel="noopener">${esc(c.title)}</a></li>`).join("")}</ul>`).join("") : "";
   return `<div class="head"><h1>Research</h1><p>Ultrastable studies outside research on AI systems, maps each concern it raises to the mechanisms this system uses, and tests that answer against its own records. Where the system falls short, the shortfall is shown here and is an open work item until a measurement closes it. Machine-readable: <a href="/api/research">/api/research</a>.</p></div>`
-    + `<section><h2>White papers</h2><ul class="list">${papers}</ul></section>` + HOOK
+    + `<section><h2>White papers</h2>${papers}</section>` + HOOK
     + `<section><h2>Our own R&amp;D questions</h2><div class="table-wrap"><table><thead><tr><th>Question</th><th>Measured</th><th>Target</th><th>Status</th></tr></thead><tbody>${qs}</tbody></table></div></section>`
     + `<section><h2>Perspectives</h2><ul>${persp}</ul>${intake}</section>`
     + `<p class="muted">Generated ${esc(d.as_of)} from the system's ledgers.</p>`;

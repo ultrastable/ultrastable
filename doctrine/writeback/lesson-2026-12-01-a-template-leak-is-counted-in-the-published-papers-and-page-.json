@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-a-template-leak-is-counted-in-the-published-papers-and-page-",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "A template leak is counted in the published papers and page data, and the research list page groups papers instead of repeating one row",
+  "body": "Rowan, 2026-12-01: the research papers read as stamped from a template and every entry on /research had identical formatting. foundation/prose.py now fails on placeholder text (an unfilled field, TODO, undefined, NaN, [object Object]) in research/papers and the page data, and binds the lesson no-template-leaks to its tests. site/research.js groups papers by how many findings hold and shows each paper's own opening line. Repeated phrasing across papers is checked where the papers are generated (the parallel research change), not here, so the two do not duplicate.",
+  "probe": "grep:foundation/prose.py::LEAK",
+  "session": "session_0156nqDv2LkwoVhTQKXeix15"
+ },
+ "kind": "lesson",
+ "title": "A template leak is counted in the published papers and page data, and the research list page groups papers instead of repeating one row",
+ "session": "session_0156nqDv2LkwoVhTQKXeix15"
+}
