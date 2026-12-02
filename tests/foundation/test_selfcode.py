@@ -102,6 +102,11 @@ class Rails(unittest.TestCase):
         self.assertNotEqual(res["filed"][0], first[0])  # the parked item is on cooldown, the other file is filed
         self.assertTrue(any(r["id"] == first[0] and r["status"] == "failed" for r in selfcode.ledger_rows(d)))
 
+    def test_every_kind_item_for_files_is_the_loops_own(self):
+        kinds = set(json.loads((ROOT / "doctrine/selfcode.json").read_text())["kinds"]) | {"ci_failure", "unknown"}
+        for k in kinds:
+            self.assertTrue(selfcode.is_own(selfcode.item_for({"kind": k, "key": "foundation/x.py", "count": 1, "detail": []})["id"]), k)
+
     def test_kill_switch(self):
         d = tree({})
         c = json.loads((d / "doctrine/selfcode.json").read_text()); c["enabled"] = False
