@@ -1012,3 +1012,4 @@
 {"at": "2026-12-02T20:34:15Z", "match_share": 0.989, "summary": {"changes": {"gaps": 1, "total": 17}, "claims": {"gaps": 0, "total": 436}, "loops": {"gaps": 0, "total": 1}, "rules": {"gaps": 4, "total": 108}, "year": {"gaps": 1, "total": 2}}}
 {"at": "2026-12-02T21:04:03Z", "match_share": 0.989, "summary": {"changes": {"gaps": 1, "total": 17}, "claims": {"gaps": 0, "total": 436}, "loops": {"gaps": 0, "total": 1}, "rules": {"gaps": 4, "total": 108}, "year": {"gaps": 1, "total": 2}}}
 {"at": "2026-12-02T21:11:58Z", "match_share": 0.989, "summary": {"changes": {"gaps": 1, "total": 17}, "claims": {"gaps": 0, "total": 436}, "loops": {"gaps": 0, "total": 1}, "rules": {"gaps": 4, "total": 108}, "year": {"gaps": 1, "total": 2}}}
+{"at": "2026-12-02T22:29:07Z", "match_share": 0.989, "summary": {"changes": {"gaps": 1, "total": 19}, "claims": {"gaps": 0, "total": 436}, "loops": {"gaps": 0, "total": 1}, "rules": {"gaps": 4, "total": 108}, "year": {"gaps": 1, "total": 2}}}

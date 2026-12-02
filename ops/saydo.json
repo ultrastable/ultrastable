@@ -1,9 +1,25 @@
 {
- "at": "2026-12-02T21:11:58Z",
+ "at": "2026-12-02T22:29:07Z",
  "gaps": 6,
  "match_share": 0.989,
  "sources": {
   "changes": [
+   {
+    "did": [
+     "site/oauth.js"
+    ],
+    "id": "03a93b09bd0a",
+    "ok": true,
+    "said": "Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.js (SILENT-CATCH-MECH-1, comput"
+   },
+   {
+    "did": [
+     "site/controlplane.js"
+    ],
+    "id": "f940943da075",
+    "ok": true,
+    "said": "Log error with context in empty catch block in site/controlplane.js (#Q-SELF-silent-catch-site-controlplane-js) (#3375)"
+   },
    {
     "did": [
      "tests/foundation/test_closedloop.py",
@@ -1113,7 +1129,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 247.6 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 248.9 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1182,7 +1198,7 @@
  "summary": {
   "changes": {
    "gaps": 1,
-   "total": 17
+   "total": 19
   },
   "claims": {
    "gaps": 0,
@@ -1201,5 +1217,5 @@
    "total": 2
   }
  },
- "total": 564
+ "total": 566
 }
