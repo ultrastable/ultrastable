@@ -53,6 +53,18 @@ def demoted(root=REPO, now=None) -> set[str]:
     return {k for k, r in last.items() if not r["pass"]}
 
 
+def said(ex) -> str:
+    """SITE-BUDGET-1: the provider's own words after the status. Every rung answered a bare "502 Bad Gateway" for days while the body said the site's
+    budget governor had refused the call; the reason was in the reply and never in the log."""
+    try:
+        j = json.loads(ex.read().decode("utf-8", "replace")) if hasattr(ex, "read") else {}
+    except Exception:  # an unreadable or non-JSON body adds nothing; the status line stands
+        return ""
+    e = ((j.get("errors") or [{}])[0] if isinstance(j, dict) else {}) or {}
+    d = e.get("detail") or e.get("message") or (j.get("error") if isinstance(j, dict) else "")
+    return f" ({str(d)[:160]})" if d else ""
+
+
 def run(root=REPO, env=None, send=None, apply=False, now=None) -> list[dict]:
     from pathlib import Path
     root, now, out = Path(root), now or datetime.now(timezone.utc), []
@@ -61,7 +73,7 @@ def run(root=REPO, env=None, send=None, apply=False, now=None) -> list[dict]:
             text = send(a, PROMPT, env) if send else agents.invoke(a, PROMPT, env)
             ok, why = judge(text)
         except Exception as ex:  # recorded as a failed canary; the next rung is still asked
-            ok, why = False, f"{type(ex).__name__}: {str(ex)[:100]}"
+            ok, why = False, f"{type(ex).__name__}: {str(ex)[:100]}{said(ex)}"
         out.append({"at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "id": a["id"], "route": a.get("route"), "model": a.get("model"), "pass": ok, "why": why})
     if apply and out:
         p = root / LEDGER; p.parent.mkdir(parents=True, exist_ok=True)

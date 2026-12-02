@@ -146,6 +146,24 @@ test('lazy governed env: a request with no model call reads nothing; a spent bud
   await assert.rejects(async () => { await env2.AI.run('m', {}).catch(e => { throw e; }); await env2.AI.run('m', {}); }, BudgetExhausted, 'crawl: at most the hour\'s one call, then refused');
 });
 
+test('SITE-BUDGET-1: a worker told the plan and bound to the org database sizes its allowance from the account reading', async () => {
+  const { budgetEnv, accountSpend } = await import('../src/budget.js');
+  const spendRow = (at, neurons) => ({ prepare: () => ({ first: async () => ({ value: JSON.stringify({ at: new Date(at).toISOString(), measured: true, level: 'full', knobs: { ai: 'any' }, used: { ai_neurons: neurons } }) }) }) });
+  // measured on 2026-12-02: the site ledger held 2,126 neurons, the account had used 3,722, and every executor call was refused
+  const { raw, db } = mkdb(); const ai = fakeAI();
+  await budgetEnv({ DB: db, AI: ai }, 0.15).AI.run('m', {});
+  raw.prepare("UPDATE budget_ledger SET units = 2126 WHERE kind='ai_neurons'").run();
+  const bare = budgetEnv({ DB: db, AI: ai }, 0.15);
+  await assert.rejects(async () => { await bare.AI.run('m', {}); await bare.AI.run('m', {}); }, BudgetExhausted, 'no plan and no reading: a free account with a budget of 0');
+  const told = budgetEnv({ DB: db, AI: ai, ORG: spendRow(Date.now(), 3722), CF_PLAN: 'paid', BUDGET_USD_PER_MONTH: '30' }, 0.15);
+  const before = ai.calls.length;
+  for (let i = 0; i < 5; i++) await told.AI.run('m', {});
+  assert.equal(ai.calls.length, before + 5, 'five calls in one request, as one executor run makes');
+  assert.equal(await accountSpend(spendRow(Date.now() - 3 * 3600e3, 1)), null, 'a reading older than 2 h is not used');
+  assert.equal(await accountSpend({ prepare() { throw new Error('no such table: org'); } }), null, 'an unreadable org database leaves the fixed share in effect');
+  assert.equal(await accountSpend(undefined), null);
+});
+
 test('every Workers AI call site in the workers goes through the governor', { skip: !existsSync(new URL('../../../site/worker.js', import.meta.url)) && 'platform-only: a generated system has no site or dashboard worker (SEED-ADMIT-1)' }, () => {
   const read = (p) => readFileSync(new URL('../../../' + p, import.meta.url), 'utf8');
   assert.match(read('site/worker.js'), /env = budgetEnv\(env, SHARES\.site\)/);
