@@ -75,10 +75,8 @@ class SilentCatch(unittest.TestCase):  # SILENT-CATCH-MECH-1
         self.assertNotIn('"', out, "no quote is inserted, so a catch inside a string literal stays valid")
 
     def test_call_for_answers_a_silent_catch_item(self):
-        import tempfile
-        from pathlib import Path
         from foundation import mechfix
-        d = Path(tempfile.mkdtemp()); (d / "site").mkdir(); (d / "site/a.js").write_text("try { f() } catch (e) {}\n")
+        d = scratch(); (d / "site").mkdir(); (d / "site/a.js").write_text("try { f() } catch (e) {}\n")
         issue = {"number": "Q-SELF-silent-catch-site-a-js", "body": "SELFCODE-1 signal `silent_catch` on `site/a.js` (1 finding(s))."}
         reply = mechfix.call_for(issue, d)("")
         self.assertEqual(reply["files"][0], {"path": "site/a.js", "content": "try { f() } catch (e) { console.error(e); }\n"})
