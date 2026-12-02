@@ -2583,3 +2583,4 @@
 {"age_days": 9.9, "at": "2026-12-02T12:03:06Z", "disposition": "shelved", "evidence": "open 238.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-open-questions", "rule": "ttl", "status_before": "open"}
 {"age_days": 6.8, "at": "2026-12-02T12:03:06Z", "disposition": "shelved", "evidence": "open 164.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 6.9, "at": "2026-12-02T12:03:06Z", "disposition": "shelved", "evidence": "open 164.6 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
+{"age_days": 14.9, "at": "2026-12-02T12:13:27Z", "disposition": "shelved", "evidence": "open 356.8 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-practical-solutions-deploy-tenant", "rule": "ttl", "status_before": "open"}
