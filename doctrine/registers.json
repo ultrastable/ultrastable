@@ -863,7 +863,7 @@
    "remediation": "the probe files Q-AUDIT-canon items for the stalled step",
    "status": "controlled",
    "cadence_ticks": 144,
-   "probe": "grep:foundation/research.py::def canon_probe"
+   "probe": "grep:foundation/research_intake.py::def canon_probe"
   },
   {
    "id": "fm-repo-nonconformant",

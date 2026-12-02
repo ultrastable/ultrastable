@@ -6727,7 +6727,7 @@
    "date": "2026-11-27",
    "title": "CANON-1 cybernetics research program",
    "body": "Ten primary sources (Ashby, Conant-Ashby, Wiener, McCulloch, Beer, Bateson, von Foerster, Pask, Perez Lopez) in doctrine/research.json canon; research --intake files the next one weekly as Q-RES-CANON; two papers ingested now.",
-   "probe": "grep:foundation/research.py::def canon\\(",
+   "probe": "grep:foundation/research_intake.py::def canon\\(",
    "session": "session_0156nqDsUQq8R5at568VZC1L"
   },
   {
@@ -6868,7 +6868,7 @@
    "date": "2026-11-27",
    "title": "CANON-2 probes for the paper pipeline",
    "body": "canon_probe files Q-AUDIT-canon items when a filed paper item has no study, a paper is not live on /research, or not posted socially inside its limit; unreadable page is unmeasured. Detector canon-late, failure mode fm-paper-late.",
-   "probe": "grep:foundation/research.py::def canon_probe",
+   "probe": "grep:foundation/research_intake.py::def canon_probe",
    "session": "session_0156nqDsUQq8R5at568VZC1L"
   },
   {
