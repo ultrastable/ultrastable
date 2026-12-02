@@ -53,3 +53,14 @@ test('LIVE-STAMP-REPO-1: a pending change in another repository does not invalid
   await readLiveChanges(db, 'o/a');
   assert.equal(walks, 2);
 });
+
+test('LIVE-PENDING-INDEX-1: the per-repository pending count reads the partial index, not every row of the repository', async () => {
+  const db = makeDb();
+  const seen = []; const prep = db.prepare.bind(db);
+  db.prepare = sql => { seen.push(sql); return prep(sql); };
+  await readLiveChanges(db, 'o/a');
+  const sql = seen.find(s => /COUNT\(\*\)/.test(s) && /substance IS NULL/.test(s) && /repo = \?/.test(s));
+  assert.ok(sql, 'the per-repository pending count ran');
+  const plan = db.raw.prepare('EXPLAIN QUERY PLAN ' + sql).all('o/a').map(r => r.detail).join(' ');
+  assert.match(plan, /live_changes_pending/);           // the planner alone picks live_changes_repo_merged and walks the repository (401 rows live)
+});
