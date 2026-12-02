@@ -26,9 +26,9 @@ Every line is read from the system's ledgers when this page is built.
 1. Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds.
 2. Median hours from a pull request opening to its merge: 0.18 (limit <= 1.0, n = 388). Holds.
 3. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1145). Holds.
-4. Human touches counted by the latest criticality tick: 110 (limit <= 0, n = 134). Not yet; open item Q-RES-open-loops-2026-O4.
+4. Human touches counted by the latest criticality tick: 79 (limit <= 0, n = 93). Not yet; open item Q-RES-open-loops-2026-O4.
 5. Share of merged pull requests opened by the system itself: 0.111 (limit >= 0.5, n = 388). Not yet; open item Q-RES-open-loops-2026-O5.
-6. Verified deploys the system originated and executed itself (latest criticality tick): 0 (limit >= 1, n = 134). Not yet; open item Q-RES-open-loops-2026-O6.
+6. Verified deploys the system originated and executed itself (latest criticality tick): 0 (limit >= 1, n = 93). Not yet; open item Q-RES-open-loops-2026-O6.
 
 ## Reading this with care
 

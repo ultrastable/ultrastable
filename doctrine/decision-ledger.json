@@ -7986,6 +7986,14 @@
    "body": "loopowner adopted pull requests 3216 and 3220 as ci-failed at 01:34 UTC on 2026-12-02 while their real jobs had just started. On 3216 the only failure was the lane's own run, which stopped on a spent API quota; on 3220 it was worker-gate, which says no to every workflow path by design. failed_checks now leaves both names out; a failing job still counts. Session: session_0156nqDtPh6QACwoBYcjAain",
    "probe": "grep:foundation/loopowner.py::NOT-A-VERDICT-1",
    "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-the-backup-drill-skips-the-boot-proof-s-scratch-databases",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The backup drill skips the boot proof's scratch databases",
+   "body": "DRILL-SCRATCH-1: 11 scratch boot-proof databases held 117 of the account's 222 MB, and exporting them put the weekly backup drill past its 15 minutes, so no drill has recorded since 2026-11-20. The drill now names them and never exports them; the new test ran and fails without the change and passes with it. Live: database sizes measured with the D1 list API on 2026-12-02.",
+   "probe": "grep:foundation/backup.py::DRILL-SCRATCH-1"
   }
  ]
 }
