@@ -25,7 +25,7 @@ Where a line fails, take it as the honest answer to the title.
 
 1. Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending: 1.0 (limit >= 1.0, n = 7). Holds.
 2. Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds.
-3. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.889 (limit >= 0.9, n = None). Not yet; open item Q-RES-conant-ashby-1970-R3.
+3. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.759 (limit >= 0.9, n = None). Not yet; open item Q-RES-conant-ashby-1970-R3.
 
 ## What the theorem does not say
 
