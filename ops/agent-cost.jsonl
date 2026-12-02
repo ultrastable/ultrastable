@@ -12364,3 +12364,5 @@
 {"at":"2026-12-02T16:46:12Z","role":"author","adapter":"workers-ai-qwen3","model":"@cf/qwen/qwen3.8-27b","family":"qwen","ok":false,"why":"HTTPError: HTTP Error 502: Bad Gateway {\"success\":false,\"errors\":[{\"code\":\"ai_run_failed\",\"message\":\"the model did not answer\",\"detail\":\"AI budget: crawl mode allows one model call an hour\"}]}","usd":0}
 {"at":"2026-12-02T19:22:48Z","role":"author","ok":true,"adapter":"workers-ai-gpt-oss","model":"@cf/openai/gpt-oss-20b","family":"openai","usd":0.0,"priced":false}
 {"at":"2026-12-02T19:23:01Z","role":"reviewer","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.000177,"priced":true}
+{"at":"2026-12-02T19:46:34Z","role":"author","ok":true,"adapter":"workers-ai-glm","model":"@cf/zai-org/glm-4.7-flash","family":"glm","usd":0.001806,"priced":true}
+{"at":"2026-12-02T19:46:47Z","role":"reviewer","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.000213,"priced":true}

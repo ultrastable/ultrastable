@@ -39,3 +39,5 @@
 {"at": "2026-12-02T15:48:19Z", "before": 7, "id": "Q-SELF-untested-function-foundation-handlers-py", "key": "foundation/handlers.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
 {"at": "2026-12-02T16:51:36Z", "before": 7, "id": "Q-SELF-untested-function-foundation-handlers-py", "key": "foundation/handlers.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
 {"at": "2026-12-02T18:18:15Z", "before": 7, "id": "Q-SELF-untested-function-foundation-handlers-py", "key": "foundation/handlers.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
+{"at": "2026-12-02T19:44:24Z", "before": 0, "id": "Q-SELF-untested-function-foundation-handlers-py", "key": "Q-SELF-untested-function-foundation-handlers-py", "kind": "parked", "schema": "ultrastable-selfcode/1", "status": "failed"}
+{"at": "2026-12-02T19:44:44Z", "before": 5, "id": "Q-SELF-untested-function-foundation-closedloop-py", "key": "foundation/closedloop.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
