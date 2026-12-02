@@ -8310,6 +8310,14 @@
    "body": "SILENT-CATCH-MECH-1, 2026-12-02. Between 20:18 and 21:17 UTC all 7 executor attempts on silent_catch items failed: the FIND text was not copied exactly from 46-180 KB files, or the reviewer could not see the lines. mechfix now computes the edit (log the caught error, keep the binding, insert no quotes); node --check passed on all four files with the edit applied, and the mechfix tests passed. Session: session_0156nqDuRp7b7awPx2U21uNr",
    "probe": "grep:foundation/mechfix.py::SILENT-CATCH-MECH-1",
    "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "decision-2026-12-02-executor-closed-q-self-silent-catch-site-controlplane-js-q-s",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Executor closed Q-SELF-silent-catch-site-controlplane-js: Q-SELF-silent-catch-site-controlplane-js: log the error in 1 empty catch block(s)",
+   "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: site/controlplane.js.",
+   "probe": "file:site/controlplane.js"
   }
  ]
 }
