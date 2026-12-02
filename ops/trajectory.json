@@ -85,7 +85,7 @@
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 48192,
+   "recent7": 48200,
    "series": [
     0,
     0,
@@ -116,12 +116,12 @@
     0,
     0,
     0,
-    48192
+    48200
    ],
    "share_recent": 0.111,
    "share_trend": 0.111,
-   "slope": 310.9161,
-   "total": 48192
+   "slope": 310.9677,
+   "total": 48200
   },
   {
    "area": "seed/worker",
@@ -167,7 +167,7 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31165,
+   "recent7": 31163,
    "series": [
     0,
     0,
@@ -198,12 +198,12 @@
     0,
     0,
     0,
-    31165
+    31163
    ],
    "share_recent": 0.072,
    "share_trend": 0.072,
-   "slope": 201.0645,
-   "total": 31165
+   "slope": 201.0516,
+   "total": 31163
   },
   {
    "area": "tests/foundation",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-12-02T00:34:35Z",
+ "at": "2026-12-02T00:41:12Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1105,10 +1105,10 @@
    0,
    0,
    0,
-   36
+   71
   ],
-  "closed": 1589,
-  "opened": 1625
+  "closed": 1558,
+  "opened": 1629
  },
  "loops": [
   {
@@ -1494,7 +1494,7 @@
   {
    "loop": "deploys",
    "quiet_days": 0,
-   "rows": 1970,
+   "rows": 1982,
    "series": [
     0,
     0,
@@ -1525,9 +1525,9 @@
     35,
     105,
     48,
-    31
+    43
    ],
-   "slope": 4.9499
+   "slope": 5.0274
   },
   {
    "loop": "executor-log",
@@ -1950,7 +1950,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1140,
+   "rows": 1141,
    "series": [
     0,
     0,
@@ -1981,9 +1981,9 @@
     97,
     64,
     87,
-    8
+    9
    ],
-   "slope": 4.5887
+   "slope": 4.5951
   },
   {
    "loop": "ultrastability",
@@ -2026,7 +2026,7 @@
   {
    "loop": "worker-merge-evidence",
    "quiet_days": 0,
-   "rows": 41,
+   "rows": 42,
    "series": [
     0,
     0,
@@ -2057,9 +2057,9 @@
     0,
     0,
     4,
-    1
+    2
    ],
-   "slope": 0.115
+   "slope": 0.1215
   },
   {
    "loop": "yearsim",
