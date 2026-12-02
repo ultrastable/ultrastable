@@ -5,8 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { makeDb } from './d1shim.js';
-import { chainOf, gateRecall } from '../src/ashby.js';
-import { itemChain } from '../src/chain.js';
+import { chainOf, gateRecall, dwellStuck } from '../src/ashby.js';
+import { itemChain, atMs } from '../src/chain.js';
 import { goalsStep, knobValues, situationOf } from '../src/goals.js';
 import { METRICS } from '../src/tick.js';
 import { recheckLimit, RECHECK_DEFAULT } from '../src/doer.js';
@@ -33,6 +33,28 @@ test('a state that items later leave is not absorbing, so a released item is not
   assert.deepEqual(c.stuck, []);
 });
 
+test('ASHBY-CHAIN-DWELL-1: a state others leave can still hold one item; a stay past the chain\'s own 90th-percentile stay is stuck', () => {
+  const h = 3600e3, now = Date.parse('2026-12-05T00:00:00Z'), t = Date.parse('2026-12-01T00:00:00Z');
+  const timed = { a: [['parked', t], ['verified', t + h]], b: [['parked', t], ['verified', t + 2 * h]],
+    long: [['failed', t], ['parked', now - 3 * 86400e3]], short: [['parked', now - 0.5 * h]], v: [['parked', t], ['verified', t + h]] };
+  const r = dwellStuck(timed, ['verified'], now);
+  assert.equal(r.limit_ms.parked, 86400e3);  // stays of 1-2 h, floored at a day
+  assert.deepEqual(r.stuck_items, { parked: ['long'] });
+  assert.deepEqual(chainOf(Object.fromEntries(Object.entries(timed).map(([k, v]) => [k, v.map(x => x[0])])), ['verified']).stuck, []);  // the pooled chain alone sees none
+});
+
+test('a state no item ever left counts any stay, however short', () => {
+  const now = Date.parse('2026-12-05T00:00:00Z');
+  const r = dwellStuck({ x: [['open', now - 120e3], ['limbo', now - 60e3]] }, ['verified'], now);
+  assert.equal(r.limit_ms.limbo, null);
+  assert.deepEqual(r.stuck_items, { limbo: ['x'] });
+});
+
+test('both formats the Worker writes `at` in read as the same UTC instant', () => {
+  assert.equal(atMs('2026-12-01 10:00:00'), atMs('2026-12-01T10:00:00.000Z'));
+  assert.ok(Number.isNaN(atMs('')));
+});
+
 const seedItems = (db, rows) => {
   for (const [id, status] of rows) db.raw.prepare(`INSERT INTO items (id, title, owner_role, done_check, status) VALUES (?, ?, 'executor', 'probe', ?)`).run(id, id, status);
 };
@@ -47,10 +69,14 @@ test('the tick metric counts open items stuck in an absorbing state, from D1 row
   outcome(db, 'C', 'failed', '2026-12-01T10:00:00Z'); outcome(db, 'C', 'verified', '2026-12-01T11:00:00Z');
   outcome(db, 'D', 'parked', '2026-12-01T09:00:00Z');  // parked too, but the item is done: not counted
   outcome(db, 'OLD', 'parked', '2026-10-01T09:00:00Z');  // outside the 30-day window
+  outcome(db, 'E', 'parked', '2026-11-20T09:00:00Z'); outcome(db, 'E', 'verified', '2026-11-20T10:00:00Z');  // parked is left once, after an hour
+  outcome(db, 'F', 'failed', '2026-11-25T09:00:00Z'); outcome(db, 'F', 'parked', '2026-11-26T09:00:00Z');   // and F has rested in it since
+  seedItems(db, [['E', 'done'], ['F', 'blocked']]);
   const r = await itemChain(db, now);
-  assert.deepEqual(r.absorbing, ['parked', 'verified']);
-  assert.deepEqual(r.stuck, { parked: ['B'] });
+  assert.deepEqual(r.absorbing, ['verified']);
+  assert.deepEqual(r.stuck, { parked: ['F'] });  // B parked 18 h ago, inside a day; F six days ago
   assert.equal(r.n, 1);
+  assert.equal(r.limit_h.parked, 24);
   assert.equal(await METRICS.items_stuck_absorbing(db, now), 1);
 });
 
