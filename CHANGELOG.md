@@ -6,6 +6,57 @@ All notable changes, in the Keep a Changelog 1.1 format; versions follow Semanti
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-02
+
+### Added
+
+- managers monitor every app and component (#3107)
+
+### Changed
+
+- Stop the executor shipping a test that makes its own item true (#3156)
+- Every component gets a monitoring and an improving manager (#3105)
+- Say on the claims page how many sentences are only text-matched (#3154)
+- Stop cancelled lane runs waking the worklog reap (#3150)
+- Stand the lane's follow-up steps down when the quota is spent (#3152)
+- Hold the Worker's merge when the checks run was cancelled (#3155)
+- ZERO-MINUTES-1: worker merged #3153
+- Leave labels alone when a head's checks can't be read (#3153)
+- ZERO-MINUTES-1: worker merged #3117
+- remove the formulaic voice, add a lint that keeps it out (#3117)
+- RESEARCH-VOICE-1: the remaining seven essays; essay required for every study (2/2) (#3146)
+- A pull-request run's lane does not fail on merges the branch policy reserves for main (#3126)
+- Stop the executor sparking after lane runs that did nothing (#3142)
+- A draft run's failed gate is told apart by its run id, not its start time (#3143)
+- Lane skips a pass when its API quota is spent (#3139)
+- ZERO-MINUTES-1: worker merged #3144
+- ROADMAP-AGENT-STANDARDS-WAVE: QNFO.REACH #7: standards wave STD-4 to STD-14, click-first (#3144)
+- Stop the test jobs timing out at their own duration (#3133)
+- A merge in one repository no longer invalidates every repository's cached changelog (#3145)
+- Full merge passes rotate through every open PR (#3138)
+- Give executor PRs the verify line their checks require (#3111)
+- ZERO-MINUTES-1: worker merged #3140
+- COLLISION-RETRY-1: a refused API read is retried, then fails closed (#3140)
+- Self-compliance: one audited figure per component, drifted tenants repaired (#3124)
+- SPEC-FILERS-1: the loops' own filers meet the spec gate at the source (#3125)
+- RESEARCH-VOICE-1: authored essays, own index lines and posts (1/2, on top of #3113) (#3137)
+- Close red PRs instead of clearing their timer (#3109)
+- The AI governor decides on the measured account total, not its own over-count (#3110)
+- Where a tenant runs follows the registries, so a move reaches every tenant repository (#3121)
+- The header fixer replaces an older license line instead of stacking under it (#3112)
+- A scratch boot-proof runtime is stopped after its proof (#3108)
+- COVERAGE-LEDGER-1: coverage ledger meets the open-standards gate (main is red without it) (#3130)
+- The two apps outside any repository are watched by the operations manager (#3123)
+- VOICE-1 papers written from each study's data, sameness check; anticipation and habituation built (#3113)
+- three readers of the org database that grow or repeat are bounded (READ-BUDGET-12) (#3097)
+- OUTCOMEWATCH-1: managers judge live tenant outcomes (#3093)
+- Bump wrangler from 4.168.0 to 4.169.0 in /seed in the npm group (#3077)
+
+### Fixed
+
+- bound evidence ledgers, fleet runs after a failure, prbound first-label cap, no update-branch over running checks (#3114)
+- a head on which no job has run gets its checks started (READY-NO-RUN-1); two owner-held causes recorded as gates (#3098)
+
 ## [0.4.0] - 2026-11-30
 
 ### Added
