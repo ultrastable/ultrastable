@@ -843,7 +843,9 @@ def quota_after(name, run=None, env=None):
     command prints what is left when it ends. Reading the quota is not counted against it; an unreadable quota prints as unread."""
     env = os.environ if env is None else env
     # not in `checks`: the test jobs start hundreds of these commands and must not each pay a network call or print an extra line
-    if not (env.get("GITHUB_ACTIONS") and (env.get("GH_TOKEN") or env.get("GITHUB_TOKEN"))) or env.get("GITHUB_WORKFLOW") == "checks":
+    # not for a command another foundation command started: `queue` keeps the output of the probes it runs as evidence, and the meter line
+    # ended up in that evidence (fleet run 46801968268). Only the command the workflow itself started prints.
+    if not (env.get("GITHUB_ACTIONS") and (env.get("GH_TOKEN") or env.get("GITHUB_TOKEN"))) or env.get("GITHUB_WORKFLOW") == "checks" or env.get("FOUNDATION_NESTED") not in (None, "", str(os.getpid())):
         return None
     import subprocess
     try:
@@ -856,6 +858,7 @@ def quota_after(name, run=None, env=None):
 
 
 if __name__ == "__main__":
+    os.environ.setdefault("FOUNDATION_NESTED", str(os.getpid()))  # children inherit it and stay quiet
     try:
         sys.exit(main())
     finally:

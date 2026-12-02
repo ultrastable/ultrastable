@@ -20,6 +20,10 @@ class QuotaAfter(unittest.TestCase):
         self.assertEqual(left, "412")
         self.assertIn("ciwatch: QUOTA-METER-3: 412 API calls left after foundation ciwatch", err)
 
+    def test_the_command_the_workflow_started_still_prints(self):
+        import os
+        self.assertEqual(self._call({**ON, "FOUNDATION_NESTED": str(os.getpid())}, lambda *a, **k: mock.Mock(returncode=0, stdout="7\n"))[0], "7")
+
     def test_an_unreadable_quota_is_unread_and_an_error_never_escapes(self):
         self.assertEqual(self._call(ON, lambda *a, **k: mock.Mock(returncode=1, stdout=""))[0], "unread")
         def boom(*a, **k):
@@ -29,7 +33,7 @@ class QuotaAfter(unittest.TestCase):
     def test_silent_off_the_runner_without_a_token_and_in_the_test_workflow(self):
         called = []
         run = lambda *a, **k: called.append(1) or mock.Mock(returncode=0, stdout="1\n")
-        for env in ({}, {"GITHUB_ACTIONS": "true"}, {**ON, "GITHUB_WORKFLOW": "checks"}):
+        for env in ({}, {"GITHUB_ACTIONS": "true"}, {**ON, "GITHUB_WORKFLOW": "checks"}, {**ON, "FOUNDATION_NESTED": "1"}):
             left, err = self._call(env, run)
             self.assertIsNone(left); self.assertEqual(err, "")
         self.assertEqual(called, [])
