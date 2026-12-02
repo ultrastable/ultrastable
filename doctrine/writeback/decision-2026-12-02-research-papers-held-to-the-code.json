@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "decision-2026-12-02-research-papers-held-to-the-code",
+  "kind": "decision",
+  "date": "2026-12-02",
+  "title": "Research papers held to the code",
+  "body": "research.gate holds a paper whose finding names a mechanism path or marker not in the repository (RESEARCH-IN-CODE-1). Gating and the item-state chain landed separately in #3258, so this change carries only the gate.",
+  "probe": "grep:foundation/research.py::def in_code",
+  "session": "session_0156nqDrYkzuJcua78o8WaVM"
+ },
+ "kind": "decision",
+ "title": "Research papers held to the code",
+ "session": "session_0156nqDrYkzuJcua78o8WaVM"
+}
