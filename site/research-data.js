@@ -3450,7 +3450,7 @@ export default {
       "A low number here is the reading, not a typo."
      ],
      "list": [
-      "Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn: 0.429 (limit >= 0.5, n = 7). Not yet; open item Q-RES-powers-1973-P1.",
+      "Share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn: 0.375 (limit >= 0.5, n = 8). Not yet; open item Q-RES-powers-1973-P1.",
       "Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-powers-1973-P2."
      ]
     },
@@ -3558,9 +3558,9 @@ export default {
      },
      "prediction": "targets_with_knobs_share >= 0.5 within 72 h",
      "metric_label": "share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn",
-     "measured": 0.429,
+     "measured": 0.375,
      "status": "not-met",
-     "n": 7,
+     "n": 8,
      "source": "seed/autonomy/goals.json",
      "item": "Q-RES-powers-1973-P1"
     },

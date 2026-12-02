@@ -61,6 +61,18 @@
       "target": 0
     },
     {
+      "id": "core.close.stuck",
+      "deadline": "2026-12-16",
+      "parent_id": "core.close",
+      "level": "target",
+      "statement": "Open items whose last outcome is a state items never leave: an absorbing state of the item chain that is not verified or superseded.",
+      "source": "builtin",
+      "spec": "items_stuck_absorbing",
+      "unit": "items",
+      "op": "<=",
+      "target": 0
+    },
+    {
       "id": "core.cost",
       "parent_id": "core.mission",
       "level": "objective",
