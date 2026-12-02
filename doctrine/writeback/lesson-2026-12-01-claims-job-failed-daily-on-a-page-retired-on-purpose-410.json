@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-claims-job-failed-daily-on-a-page-retired-on-purpose-410",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "claims job failed daily on a page retired on purpose (410)",
+  "body": "doctrine/claims.json live_pages lists blindspot.ultrastable.app, retired with 410 Gone; claims.coverage counted it unmeasured so claims.yml failed from 11-26. 410 is now a retired page, not drift (CLAIMS-RETIRED-1); other errors stay unmeasured.",
+  "probe": "grep:foundation/claims.py::CLAIMS-RETIRED-1"
+ },
+ "kind": "lesson",
+ "title": "claims job failed daily on a page retired on purpose (410)",
+ "session": ""
+}
