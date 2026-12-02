@@ -30,12 +30,13 @@
    "prediction": "area docs gets at least 3 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-30T19:05:48Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 1,
    "item": "Q-TEMPORAL-69713c50e8",
-   "reopened": 1
+   "reopened": 1,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "e5ddf8e610": {
    "id": "e5ddf8e610",
@@ -210,7 +211,7 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: 872 failures in a row, 375 in the last 3 days against 482 in the 14 before",
+   "evidence": "all: 971 failures in a row, 210 in the last 3 days against 763 in the 14 before",
    "prediction": "ledger:clocks:all has no failure in its next 3 events within 7 days",
    "files": [
     "foundation/clock.py"
@@ -218,8 +219,8 @@
    "last_good": "add800e814fc",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-11-30T19:05:48Z",
-   "runs": 8,
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 9,
    "item": "Q-TEMPORAL-67d6a95a40",
    "reopened": 0
   },
@@ -230,7 +231,7 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "pr-outcome: last event 85 h ago, it used to arrive every 1.8 h (47.5 intervals)",
+   "evidence": "pr-outcome: last event 116 h ago, it used to arrive every 1.8 h (65.0 intervals)",
    "prediction": "ledger:executor:pr-outcome records an event within 7 days",
    "files": [
     "foundation/executor.py"
@@ -238,8 +239,8 @@
    "last_good": "54d6e57e7d0c",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-11-30T19:05:48Z",
-   "runs": 8,
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 9,
    "item": "Q-TEMPORAL-4f9b20023a",
    "reopened": 0
   },
@@ -380,12 +381,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "cc4e8515de7b",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-28T15:36:50Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 3,
    "item": "Q-TEMPORAL-bfbb87dc25-r1",
-   "reopened": 1
+   "reopened": 1,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "381e97ef1d": {
    "id": "381e97ef1d",
@@ -400,12 +402,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "cc4e8515de7b",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-28T15:36:50Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 3,
    "item": "Q-TEMPORAL-381e97ef1d-r1",
-   "reopened": 1
+   "reopened": 1,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "458cb625ba": {
    "id": "458cb625ba",
@@ -441,12 +444,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "cc4e8515de7b",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-28T15:36:50Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 3,
    "item": "Q-TEMPORAL-b2caf01433-r1",
-   "reopened": 1
+   "reopened": 1,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "e127ef84b4": {
    "id": "e127ef84b4",
@@ -461,12 +465,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "cc4e8515de7b",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-28T15:36:50Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 3,
    "item": "Q-TEMPORAL-e127ef84b4-r1",
-   "reopened": 1
+   "reopened": 1,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "9a81e17b01": {
    "id": "9a81e17b01",
@@ -481,12 +486,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "cc4e8515de7b",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-28T15:36:50Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 3,
    "item": null,
-   "reopened": 1
+   "reopened": 1,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "c9d655385f": {
    "id": "c9d655385f",
@@ -535,7 +541,7 @@
    "area": "site",
    "advocate": "uiux-manager",
    "severity": "watch",
-   "evidence": "site/saydo-data.js edited 375 times in 3 days (outside generated and ledger paths)",
+   "evidence": "site/saydo-data.js edited 210 times in 3 days (outside generated and ledger paths)",
    "prediction": "site/saydo-data.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "site/saydo-data.js"
@@ -543,8 +549,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-23T18:00:44Z",
-   "last_seen": "2026-11-30T19:05:48Z",
-   "runs": 7,
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 8,
    "item": "Q-TEMPORAL-2ce384e48d",
    "reopened": 0
   },
@@ -614,14 +620,14 @@
    "area": "dashboard",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "decay: 1 commits in 3 days after 44 in the 14 days before (3.1 a day)",
+   "evidence": "decay: 1 commits in 3 days after 43 in the 14 days before (3.1 a day)",
    "prediction": "area dashboard gets at least 5 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-26T16:51:41Z",
-   "last_seen": "2026-11-30T19:05:48Z",
-   "runs": 5,
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 6,
    "item": "Q-TEMPORAL-76f2de809d",
    "reopened": 0
   },
@@ -638,12 +644,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "15410b941959",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-26T16:51:41Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 5,
    "item": "Q-TEMPORAL-3230293be3",
-   "reopened": 0
+   "reopened": 0,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "2bba156113": {
    "id": "2bba156113",
@@ -700,12 +707,13 @@
     "site/balance-data.js"
    ],
    "last_good": null,
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-26T16:51:41Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 5,
    "item": "Q-TEMPORAL-3cb24e3833",
-   "reopened": 0
+   "reopened": 0,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "3ee2a572c5": {
    "id": "3ee2a572c5",
@@ -718,12 +726,13 @@
    "prediction": "area research recent_rate returns below 3.0x baseline within 7 days",
    "files": [],
    "last_good": null,
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-27T16:37:32Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 4,
    "item": "Q-TEMPORAL-3ee2a572c5",
-   "reopened": 0
+   "reopened": 0,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "b7548c1895": {
    "id": "b7548c1895",
@@ -751,7 +760,7 @@
    "area": "research",
    "advocate": "research-publisher",
    "severity": "watch",
-   "evidence": "research/papers/second-loop-2026.md edited 77 times in 3 days (outside generated and ledger paths)",
+   "evidence": "research/papers/second-loop-2026.md edited 15 times in 3 days (outside generated and ledger paths)",
    "prediction": "research/papers/second-loop-2026.md is edited at most 5 times in 3 days within 7 days",
    "files": [
     "research/papers/second-loop-2026.md"
@@ -759,8 +768,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-27T16:37:32Z",
-   "last_seen": "2026-11-30T19:05:48Z",
-   "runs": 4,
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 5,
    "item": "Q-TEMPORAL-d133993544",
    "reopened": 0
   },
@@ -777,12 +786,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "cc4e8515de7b",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-30T19:05:48Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 1,
    "item": null,
-   "reopened": 1
+   "reopened": 1,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "3b2c4e015c": {
    "id": "3b2c4e015c",
@@ -797,12 +807,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "cc4e8515de7b",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-28T15:36:50Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 3,
    "item": null,
-   "reopened": 0
+   "reopened": 0,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "25d570cacc": {
    "id": "25d570cacc",
@@ -811,7 +822,7 @@
    "area": "research",
    "advocate": "research-publisher",
    "severity": "watch",
-   "evidence": "research/papers/conant-ashby-1970.md edited 40 times in 3 days (outside generated and ledger paths)",
+   "evidence": "research/papers/conant-ashby-1970.md edited 10 times in 3 days (outside generated and ledger paths)",
    "prediction": "research/papers/conant-ashby-1970.md is edited at most 5 times in 3 days within 7 days",
    "files": [
     "research/papers/conant-ashby-1970.md"
@@ -819,9 +830,9 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-28T15:36:50Z",
-   "last_seen": "2026-11-30T19:05:48Z",
-   "runs": 3,
-   "item": null,
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 4,
+   "item": "Q-TEMPORAL-25d570cacc",
    "reopened": 0
   },
   "dcdc452cd0": {
@@ -831,7 +842,7 @@
    "area": "research",
    "advocate": "research-publisher",
    "severity": "watch",
-   "evidence": "research/papers/perez-lopez-1974.md edited 40 times in 3 days (outside generated and ledger paths)",
+   "evidence": "research/papers/perez-lopez-1974.md edited 12 times in 3 days (outside generated and ledger paths)",
    "prediction": "research/papers/perez-lopez-1974.md is edited at most 5 times in 3 days within 7 days",
    "files": [
     "research/papers/perez-lopez-1974.md"
@@ -839,9 +850,9 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-28T15:36:50Z",
-   "last_seen": "2026-11-30T19:05:48Z",
-   "runs": 3,
-   "item": null,
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 4,
+   "item": "Q-TEMPORAL-dcdc452cd0",
    "reopened": 0
   },
   "88c0706bc7": {
@@ -857,12 +868,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "cc4e8515de7b",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-11-29T15:31:32Z",
    "last_seen": "2026-11-30T19:05:48Z",
    "runs": 2,
    "item": null,
-   "reopened": 0
+   "reopened": 0,
+   "settled_at": "2026-12-02T02:18:21Z"
   },
   "9619cff97e": {
    "id": "9619cff97e",
@@ -892,7 +904,7 @@
    "area": "research",
    "advocate": "research-publisher",
    "severity": "watch",
-   "evidence": "research/papers/ashby-1956.md edited 39 times in 3 days (outside generated and ledger paths)",
+   "evidence": "research/papers/ashby-1956.md edited 16 times in 3 days (outside generated and ledger paths)",
    "prediction": "research/papers/ashby-1956.md is edited at most 5 times in 3 days within 7 days",
    "files": [
     "research/papers/ashby-1956.md"
@@ -900,8 +912,82 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-29T15:31:32Z",
-   "last_seen": "2026-11-30T19:05:48Z",
-   "runs": 2,
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 3,
+   "item": "Q-TEMPORAL-3396753039",
+   "reopened": 0
+  },
+  "ec78027dc6": {
+   "id": "ec78027dc6",
+   "kind": "neglect",
+   "subject": "area:agents",
+   "area": "agents",
+   "advocate": "org-designer",
+   "severity": "act",
+   "evidence": "decay: 3 commits in 3 days after 82 in the 14 days before (5.9 a day)",
+   "prediction": "area agents gets at least 9 commits in 3 days within 7 days",
+   "files": [],
+   "last_good": null,
+   "status": "open",
+   "first_seen": "2026-12-02T02:18:21Z",
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 1,
+   "item": null,
+   "reopened": 0
+  },
+  "6a0423d089": {
+   "id": "6a0423d089",
+   "kind": "neglect",
+   "subject": "area:deploy",
+   "area": "deploy",
+   "advocate": "operations",
+   "severity": "act",
+   "evidence": "decay: 1 commits in 3 days after 59 in the 14 days before (4.2 a day)",
+   "prediction": "area deploy gets at least 6 commits in 3 days within 7 days",
+   "files": [],
+   "last_good": null,
+   "status": "open",
+   "first_seen": "2026-12-02T02:18:21Z",
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 1,
+   "item": null,
+   "reopened": 0
+  },
+  "8cb349a8da": {
+   "id": "8cb349a8da",
+   "kind": "neglect",
+   "subject": "area:workers-core",
+   "area": "workers-core",
+   "advocate": "infrastructure-manager",
+   "severity": "act",
+   "evidence": "untouched: 0 commits in 3 days after 83 in the 14 days before (5.9 a day)",
+   "prediction": "area workers-core gets at least 9 commits in 3 days within 7 days",
+   "files": [],
+   "last_good": null,
+   "status": "open",
+   "first_seen": "2026-12-02T02:18:21Z",
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 1,
+   "item": null,
+   "reopened": 0
+  },
+  "c2316b5378": {
+   "id": "c2316b5378",
+   "kind": "hotspot",
+   "subject": "file:research/papers/foerster-1974.md",
+   "area": "research",
+   "advocate": "research-publisher",
+   "severity": "watch",
+   "evidence": "research/papers/foerster-1974.md edited 10 times in 3 days (outside generated and ledger paths)",
+   "prediction": "research/papers/foerster-1974.md is edited at most 5 times in 3 days within 7 days",
+   "files": [
+    "research/papers/foerster-1974.md"
+   ],
+   "last_good": null,
+   "status": "open",
+   "first_seen": "2026-12-02T02:18:21Z",
+   "last_seen": "2026-12-02T02:18:21Z",
+   "runs": 1,
    "item": null,
    "reopened": 0
   }
@@ -1186,6 +1272,102 @@
    "first_seen": "2026-11-29T15:31:32Z",
    "settled_at": "2026-11-30T19:05:48Z",
    "runs": 1
+  },
+  {
+   "id": "69713c50e8",
+   "kind": "neglect",
+   "subject": "area:docs",
+   "first_seen": "2026-11-30T19:05:48Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 1
+  },
+  {
+   "id": "bfbb87dc25",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-agents",
+   "first_seen": "2026-11-28T15:36:50Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 3
+  },
+  {
+   "id": "381e97ef1d",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-dashboard",
+   "first_seen": "2026-11-28T15:36:50Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 3
+  },
+  {
+   "id": "b2caf01433",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-site",
+   "first_seen": "2026-11-28T15:36:50Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 3
+  },
+  {
+   "id": "e127ef84b4",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-tenants",
+   "first_seen": "2026-11-28T15:36:50Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 3
+  },
+  {
+   "id": "9a81e17b01",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-tick",
+   "first_seen": "2026-11-28T15:36:50Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 3
+  },
+  {
+   "id": "3230293be3",
+   "kind": "repeated_failure",
+   "subject": "ledger:deploys:ultrastable-seed-second-tenant",
+   "first_seen": "2026-11-26T16:51:41Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 5
+  },
+  {
+   "id": "3cb24e3833",
+   "kind": "hotspot",
+   "subject": "file:site/balance-data.js",
+   "first_seen": "2026-11-26T16:51:41Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 5
+  },
+  {
+   "id": "3ee2a572c5",
+   "kind": "hotspot",
+   "subject": "area:research",
+   "first_seen": "2026-11-27T16:37:32Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 4
+  },
+  {
+   "id": "d18b87ccc8",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-open-questions",
+   "first_seen": "2026-11-30T19:05:48Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 1
+  },
+  {
+   "id": "3b2c4e015c",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-spinoffs",
+   "first_seen": "2026-11-28T15:36:50Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 3
+  },
+  {
+   "id": "88c0706bc7",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-base-rates",
+   "first_seen": "2026-11-29T15:31:32Z",
+   "settled_at": "2026-12-02T02:18:21Z",
+   "runs": 2
   }
  ]
 }
