@@ -1,0 +1,14 @@
+{
+  "id": "Q-SELF-untested-function-foundation-publicread-py",
+  "title": "Q-SELF-untested-function-foundation-publicread-py: untested function in foundation/publicread.py",
+  "body": "**Owner:** code-agent\n**Trigger:** signal untested_function fires for foundation/publicread.py\n**Done check:** cmd:python3 -m foundation selfcode --probe untested_function foundation/publicread.py\n**Status:** closed\n\nSELFCODE-1 signal `untested_function` on `foundation/publicread.py` (2 finding(s)).\n\nAdd tests for the listed functions in tests/foundation/test_<module>.py (create the file when it does not exist): import the module, call each function with small real inputs and assert what it returns. Change no code under foundation/; a test that only names a function without asserting its result is rejected.\n\nFindings:\n- line 21: file_text() has no test that calls it\n- line 59: is_reach_error() has no test that calls it\n\nScope: only foundation/, scripts/, tests/, products/, site/, seed/ and docs/issues/. A change that does not make the done check pass is reverted.\n\n**Evidence:** closed by the pull request that carries this change\n",
+  "labels": [
+    "role:code-agent",
+    "ws:self",
+    "p6",
+    "raises-deploys",
+    "raises-self"
+  ],
+  "milestone": "Now",
+  "workstream": "Self"
+}
