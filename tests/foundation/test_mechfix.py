@@ -65,5 +65,22 @@ class Fix(unittest.TestCase):
                     compile(e["content"], f["key"], "exec")
 
 
+
+class SilentCatch(unittest.TestCase):  # SILENT-CATCH-MECH-1
+    def test_empty_catches_log_and_keep_their_binding(self):
+        from foundation import mechfix
+        out, n = mechfix.fill_catches("try { a() } catch {}\ntry { b() } catch (err) { }\nx = 'try{}catch(e){}';\n")
+        self.assertEqual(n, 3)
+        self.assertIn("catch (e) { console.error(e); }", out); self.assertIn("catch (err) { console.error(err); }", out)
+        self.assertNotIn('"', out, "no quote is inserted, so a catch inside a string literal stays valid")
+
+    def test_call_for_answers_a_silent_catch_item(self):
+        from foundation import mechfix
+        d = scratch(); (d / "site").mkdir(); (d / "site/a.js").write_text("try { f() } catch (e) {}\n")
+        issue = {"number": "Q-SELF-silent-catch-site-a-js", "body": "SELFCODE-1 signal `silent_catch` on `site/a.js` (1 finding(s))."}
+        reply = mechfix.call_for(issue, d)("")
+        self.assertEqual(reply["files"][0], {"path": "site/a.js", "content": "try { f() } catch (e) { console.error(e); }\n"})
+        self.assertIsNone(mechfix.call_for({**issue, "number": "Q-OTHER"}, d))
+
 if __name__ == "__main__":
     unittest.main()
