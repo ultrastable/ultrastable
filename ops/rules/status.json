@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T18:29:19Z",
+ "at": "2026-12-02T00:32:16Z",
  "probes": {
   "closed-loops/closedloop": {
    "status": "ok",
@@ -56,10 +56,10 @@
    "item": null
   },
   "no-merge-over-red/mergeaudit": {
-   "status": "ok",
-   "detail": "every recent merge had a green checks run",
+   "status": "violated",
+   "detail": "merged without green checks: #3117, #3209",
    "fixed": false,
-   "item": null
+   "item": "Q-RULE-no-merge-over-red-mergeaudit"
   },
   "no-merge-over-red/ciwatch": {
    "status": "ok",
@@ -244,7 +244,7 @@
    "statement": "Words match code: every public statement is bound to a probe of the running code (CLAIMS-1, WORDS-MATCH-CODE-1)."
   },
   "no-merge-over-red": {
-   "status": "enforced",
+   "status": "violated",
    "ci": 2,
    "probes": 2,
    "gaps": [],

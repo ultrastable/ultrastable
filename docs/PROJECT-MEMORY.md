@@ -8,8 +8,13 @@
 
 This file is the single source of truth for project memory. Chat memory, tool memory and platform memory stores are read-only pointers to this file and are never edited as a record. Every session starts by reading this file and ends by updating it. Nothing is done until it is deployed end to end; every open item is an issue or an owner card with a default in effect and a closing probe.
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
+- 2026-12-02: branchsweep: merge the branches main lacks (#3208)
+- 2026-12-02: Time-box the loop pass, and close smoke items only on a live pass (#3169)
+- 2026-12-02: Print what the lane and the collisions check spend of the API quota (#3162)
+- 2026-12-02: PROSE-1: count template leaks in the papers; group the research list page (#3129)
+- 2026-12-02: Stop the executor shipping a test that makes its own item true (#3156)
 - 2026-12-01: fix(stalls): bound evidence ledgers, fleet runs after a failure, prbound first-label cap, no update-branch over running checks (#3114)
 - 2026-12-01: ZERO-MINUTES-1: worker merged #3117
 - 2026-12-01: research: remove the formulaic voice, add a lint that keeps it out (#3117)
