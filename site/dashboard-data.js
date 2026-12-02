@@ -703,7 +703,7 @@ export default {
      "id": "criticality",
      "title": "Criticality",
      "source": "ops/criticality.jsonl",
-     "headline": "k = 105.204 (open)",
+     "headline": "k = 35.152 (open)",
      "rows": [
       [
        "ship",
