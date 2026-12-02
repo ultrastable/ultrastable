@@ -1,7 +1,7 @@
 {
- "at": "2026-12-02T03:58:50Z",
- "gaps": 7,
- "match_share": 0.988,
+ "at": "2026-12-02T04:09:51Z",
+ "gaps": 6,
+ "match_share": 0.989,
  "sources": {
   "changes": [
    {
@@ -688,12 +688,10 @@
    {
     "checks": 1,
     "external": [],
-    "failing": [
-     "python3 -m foundation research --check: chen-stratton-2026: numbers with no source: 6; site/research-data.js: papers ['ashby-1952', 'ashby-1956', 'ashby-journal', 'beer-vsm-1972', 'conant-ashby-1970', 'foerster-1974', 'knowledge-graph-2026'"
-    ],
+    "failing": [],
     "id": "RESEARCH-1",
     "missing": [],
-    "ok": false,
+    "ok": true,
     "unmeasured": []
    },
    {
@@ -1098,7 +1096,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 230.4 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 230.6 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1178,7 +1176,7 @@
    "total": 1
   },
   "rules": {
-   "gaps": 5,
+   "gaps": 4,
    "total": 108
   },
   "year": {
