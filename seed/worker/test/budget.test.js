@@ -262,3 +262,23 @@ test('AI-GOV-MEASURED-1: an own estimate above the measured account total is cap
   assert.equal(g.state.mode, 'normal'); await g.ai.run('m', {});
   assert.equal((await budgetView(db, { config: { budget: { usd_per_month: 30, plan: 'paid' } }, now: NOW, spend })).mode, 'normal', 'the view agrees with the governor');
 });
+
+test('EXEC-RESERVE-1: in crawl the executor still runs from its own daily reserve, then crawls like everyone else', async () => {
+  const { db, raw } = mkdb(), ai = fakeAI();
+  const cfg = { budget: { usd_per_month: 0, executor_reserve_neurons: 3000 } };
+  const NOW = Date.parse('2026-12-02T11:10:00Z');
+  const g = await governedAI(db, ai, { config: cfg, now: NOW });
+  for (let i = 0; i < 200; i++) { try { await g.ai.run('m', {}); } catch { break; } }  // spend the day's allowance
+  const c = await governedAI(db, ai, { config: cfg, now: NOW });
+  assert.equal(c.state.mode, 'crawl');
+  await c.ai.run('m', {});  // the hour's shared call
+  await assert.rejects(() => c.ai.run('m', {}), BudgetExhausted);
+  const before = ai.calls.length;
+  await c.ai.runReserved('m', {}); await c.ai.runReserved('m', {});  // the reserve answers past crawl
+  assert.equal(ai.calls.length, before + 2);
+  let refused = null;
+  for (let i = 0; i < 50; i++) { try { await c.ai.runReserved('m', {}); } catch (e) { refused = e; break; } }
+  assert.ok(refused instanceof BudgetExhausted, 'a used reserve falls back to crawl');
+  const r = raw.prepare("SELECT units, calls FROM budget_ledger WHERE day='2026-12-02' AND kind='ai_reserve'").get();
+  assert.ok(r.units >= 3000 && r.calls >= 2);
+});

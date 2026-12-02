@@ -103,6 +103,11 @@ export function budgetEnv(env, share) {
       if (!gov.ai) throw new BudgetExhausted('AI budget: ' + ((gov.state && gov.state.why) || 'frozen'));
       return gov.ai.run(model, input, opts);
     },
+    async runReserved(model, input, opts) {  // EXEC-RESERVE-1
+      if (!gov) gov = await accountSpend(env.ORG).then(spend => governedAI(env.DB, raw, { env, share, spend })).catch(e => { console.error('budget governor', e && e.message); return { ai: null, state: { why: 'governor unavailable' } }; });
+      if (!gov.ai) throw new BudgetExhausted('AI budget: ' + ((gov.state && gov.state.why) || 'frozen'));
+      return gov.ai.runReserved(model, input, opts);
+    },
   };
   return { ...env, AI, __budgeted: true };
 }
@@ -212,8 +217,34 @@ export async function governedAI(db, ai, { config = {}, env = {}, now = Date.now
       await bump(db, dayOf(now), n, 1, 0).catch(e => console.error('budget ledger', e && e.message));
       return res;
     },
+    // EXEC-RESERVE-1 (2026-12-02): the self-coding executor shares the account's AI allowance with every tenant loop. On 2026-12-02 the account
+    // had used 66,849 neurons by 11:10 UTC, the site fell to one call an hour, and every executor rung answered 502 while spend was $0.79 of the
+    // $5 daily target. The executor gets a small daily reserve that crawl does not take: past the day's allowance its calls still run until the
+    // reserve is used. The month's variable money stays a hard edge; nothing here runs once it is spent.
+    async runReserved(model, input, opts) {
+      const monthSpent = a.variable_usd_month > 0 && u.ai_usd_month_to_date >= a.variable_usd_month;
+      const reserve = Math.max(0, Number(b.executor_reserve_neurons ?? EXECUTOR_RESERVE_NEURONS) || 0);
+      const ok = !monthSpent && d.mode !== 'normal' && reserve > 0 && (await reserveUsed(db, dayOf(now))) < reserve;
+      if (!ok) return wrapped.run(model, input, opts);
+      const res = await ai.run(model, input, opts);
+      const text = typeof res === 'string' ? res : (res && (res.response ?? (res.choices && res.choices[0] && res.choices[0].message && res.choices[0].message.content))) || '';
+      const n = estimateNeurons(model, res && res.usage, text, b.model_rates);
+      used += n;
+      await bump(db, dayOf(now), n, 1, 0).catch(e => console.error('budget ledger', e && e.message));
+      await db.prepare("INSERT INTO budget_ledger (day, kind, units, calls, refused) VALUES (?1,'ai_reserve',?2,1,0) ON CONFLICT(day, kind) DO UPDATE SET units=units+excluded.units, calls=calls+1")
+        .bind(dayOf(now), n).run().catch(e => console.error('budget reserve', e && e.message));
+      return res;
+    },
   };
   return { ai: wrapped, state };
+}
+
+export const EXECUTOR_RESERVE_NEURONS = 10000;  // about 0.11 USD a day at Workers AI paid rates
+
+async function reserveUsed(db, day) {
+  await ensureLedger(db);
+  const r = await db.prepare("SELECT units FROM budget_ledger WHERE day=?1 AND kind='ai_reserve'").bind(day).first();
+  return r ? Number(r.units) || 0 : 0;
 }
 
 async function bump(db, day, units, calls, refused) {
