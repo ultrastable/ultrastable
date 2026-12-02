@@ -7848,6 +7848,49 @@
    "title": "A woken workflow reads why it was woken",
    "body": "WORKLOG-WAKE-1: in two hours 85 of 101 lane-woken worklog runs were cancelled. Each lane run woke the reap even when that lane run was itself cancelled or skipped, and each new wake killed the reap already running. The reap job now starts only after a lane run that passed, and a newer wake queues behind the running one. Session: session_0156nqDtPh6QACwoBYcjAain",
    "probe": "grep:.github/workflows/worklog.yml::WORKLOG-WAKE-1"
+  },
+  {
+   "id": "decision-2026-12-01-stewardship-1-every-component-has-a-monitoring-and-an-improv",
+   "kind": "decision",
+   "date": "2026-12-01",
+   "title": "STEWARDSHIP-1: every component has a monitoring and an improving manager",
+   "body": "Rowan 2026-12-01 directive is now foundation/stewardship.py with doctrine/stewardship.json, run in checks. First run covered 96 components.",
+   "probe": "grep:doctrine/stewardship.json::STEWARDSHIP-1"
+  },
+  {
+   "id": "lesson-2026-12-01-four-workflows-never-finished-an-oversized-ledger-a-self-can",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Four workflows never finished: an oversized ledger, a self-cancelling queue and an unbounded pass",
+   "body": "fleet.yml failed every run because ops/contracts.jsonl reached 104.8 MB on loop-evidence and GitHub refuses blobs over 100 MB; ledger.publish now seals older lines into .partN.jsonl segments. worklog.yml cancelled its own running job on every tick and lane event; it now queues. product-manager.yml hit its 8 minute timeout with no stage named; pm --run prints each stage's time and defers optional stages past PM_BUDGET_S. org-settings flagged has_projects forever because the administration app cannot set it; the override is gone. The coverage reader also counted deleted workflows.",
+   "probe": "grep:foundation/ledger.py::LEDGER-SEGMENT-1",
+   "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+  },
+  {
+   "id": "lesson-2026-12-01-pr-3105-failed-ci-three-times-on-checks-an-agent-can-run-bef",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "PR 3105 failed CI three times on checks an agent can run before pushing",
+   "body": "Root causes: regen_generated.sh not run after adding a doctrine file, and writeback record left the session empty. Fixes: writeback record fills the session from CLAUDE_CODE_REMOTE_SESSION_ID, and .githooks/pre-push (installed by a SessionStart hook) runs regen and writeback check before every push.",
+   "probe": "grep:foundation/writeback.py::WRITEBACK-SESSION-1",
+   "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+  },
+  {
+   "id": "lesson-2026-12-01-say-what-a-probe-shows",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Say what a probe shows",
+   "body": "CLAIMS-KIND-1: the claims page read 'verified against code' for every sentence, and 402 of the 409 sentences are checked only by a file existing or a text match in the repository. That shows the code is there. It does not show the code ran. The page now prints both counts from the registry so a reader does not take a text match for a live observation. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:foundation/claims.py::CLAIMS-KIND-1"
+  },
+  {
+   "id": "lesson-2026-12-01-six-failing-workflows-had-stale-paths-or-environment-depende",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Six failing workflows had stale paths or environment-dependent tests",
+   "body": "funding-maintenance read business/funding (moved to instances/ultrastable/funding); index wrote the retired IP register; spinoff's test_ideas assumed no OIDC route, true locally and false in CI; claims probed blindspot.ultrastable.app after the spinoff was retired (410); branchsweep tried to delete branches in archived repos (20 of 22 delete 403s). Each is fixed at the cause.",
+   "probe": "grep:scripts/funding_verify.py::instances",
+   "session": "session_0156nqDv4xXERkTZ1XraHdGe"
   }
  ]
 }

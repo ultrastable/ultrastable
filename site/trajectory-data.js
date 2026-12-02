@@ -38,54 +38,14 @@ export default {
     0,
     113520
    ],
-   "share_recent": 0.261,
-   "share_trend": 0.261,
+   "share_recent": 0.262,
+   "share_trend": 0.262,
    "total": 113520
-  },
-  {
-   "area": "doctrine",
-   "quiet_days": 0,
-   "recent7": 48045,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    48045
-   ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
-   "total": 48045
   },
   {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 47944,
+   "recent7": 48131,
    "series": [
     0,
     0,
@@ -116,11 +76,51 @@ export default {
     0,
     0,
     0,
-    47944
+    48131
    ],
-   "share_recent": 0.11,
-   "share_trend": 0.11,
-   "total": 47944
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "total": 48131
+  },
+  {
+   "area": "doctrine",
+   "quiet_days": 0,
+   "recent7": 48097,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    48097
+   ],
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "total": 48097
   },
   {
    "area": "seed/worker",
@@ -165,7 +165,7 @@ export default {
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31741,
+   "recent7": 31160,
    "series": [
     0,
     0,
@@ -196,16 +196,16 @@ export default {
     0,
     0,
     0,
-    31741
+    31160
    ],
-   "share_recent": 0.073,
-   "share_trend": 0.073,
-   "total": 31741
+   "share_recent": 0.072,
+   "share_trend": 0.072,
+   "total": 31160
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 29775,
+   "recent7": 29900,
    "series": [
     0,
     0,
@@ -236,16 +236,16 @@ export default {
     0,
     0,
     0,
-    29775
+    29900
    ],
    "share_recent": 0.069,
    "share_trend": 0.069,
-   "total": 29775
+   "total": 29900
   },
   {
    "area": "doctrine/schemas",
    "quiet_days": 0,
-   "recent7": 18409,
+   "recent7": 18464,
    "series": [
     0,
     0,
@@ -276,11 +276,11 @@ export default {
     0,
     0,
     0,
-    18409
+    18464
    ],
-   "share_recent": 0.042,
-   "share_trend": 0.042,
-   "total": 18409
+   "share_recent": 0.043,
+   "share_trend": 0.043,
+   "total": 18464
   },
   {
    "area": "instances",
@@ -323,7 +323,7 @@ export default {
    "total": 17693
   }
  ],
- "at": "2026-12-01T23:44:47Z",
+ "at": "2026-12-02T00:05:53Z",
  "days": 30,
  "findings": [
   {
@@ -333,40 +333,40 @@ export default {
    "why": "workers's share of attention moved 26 points between the first and second half of the window"
   },
   {
-   "evidence": "quiet_days 16",
+   "evidence": "quiet_days 17",
    "id": "loop:bindings",
    "kind": "neglected",
-   "why": "the bindings ledger had 15 rows, then none for 16 days: the loop that writes it has gone quiet"
+   "why": "the bindings ledger had 15 rows, then none for 17 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 14",
+   "evidence": "quiet_days 15",
    "id": "loop:ciwatch",
    "kind": "neglected",
-   "why": "the ciwatch ledger had 24 rows, then none for 14 days: the loop that writes it has gone quiet"
+   "why": "the ciwatch ledger had 24 rows, then none for 15 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 16",
+   "evidence": "quiet_days 7",
+   "id": "loop:contracts",
+   "kind": "neglected",
+   "why": "the contracts ledger had 1071 rows, then none for 7 days: the loop that writes it has gone quiet"
+  },
+  {
+   "evidence": "quiet_days 17",
    "id": "loop:issue-lifecycle",
    "kind": "neglected",
-   "why": "the issue-lifecycle ledger had 203 rows, then none for 16 days: the loop that writes it has gone quiet"
+   "why": "the issue-lifecycle ledger had 203 rows, then none for 17 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 16",
+   "evidence": "quiet_days 17",
    "id": "loop:metric-loop",
    "kind": "neglected",
-   "why": "the metric-loop ledger had 10 rows, then none for 16 days: the loop that writes it has gone quiet"
+   "why": "the metric-loop ledger had 10 rows, then none for 17 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 11",
+   "evidence": "quiet_days 12",
    "id": "loop:told",
    "kind": "neglected",
-   "why": "the told ledger had 6 rows, then none for 11 days: the loop that writes it has gone quiet"
-  },
-  {
-   "evidence": "opened 1621, closed 1475",
-   "id": "issues",
-   "kind": "drift",
-   "why": "issues are opening faster than they close: backlog grew by 146 over 30 days"
+   "why": "the told ledger had 6 rows, then none for 12 days: the loop that writes it has gone quiet"
   }
  ],
  "history_days": 1,
@@ -401,18 +401,17 @@ export default {
    0,
    0,
    0,
-   146
+   39
   ],
-  "closed": 1475,
-  "opened": 1621
+  "closed": 1583,
+  "opened": 1622
  },
  "loops": [
   {
    "loop": "ultrastability",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 39829,
    "series": [
-    0,
     0,
     0,
     0,
@@ -441,15 +440,15 @@ export default {
     5538,
     3713,
     1951,
-    2613
+    2613,
+    0
    ]
   },
   {
    "loop": "deploys",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 1939,
    "series": [
-    0,
     0,
     0,
     0,
@@ -478,15 +477,15 @@ export default {
     42,
     35,
     105,
-    48
+    48,
+    0
    ]
   },
   {
    "loop": "trajectory",
-   "quiet_days": 0,
-   "rows": 1131,
+   "quiet_days": 1,
+   "rows": 1132,
    "series": [
-    0,
     0,
     0,
     0,
@@ -515,15 +514,15 @@ export default {
     149,
     97,
     64,
-    86
+    87,
+    0
    ]
   },
   {
    "loop": "resilience",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 1098,
    "series": [
-    0,
     0,
     0,
     0,
@@ -552,15 +551,15 @@ export default {
     157,
     109,
     64,
-    82
+    82,
+    0
    ]
   },
   {
    "loop": "contracts",
-   "quiet_days": 6,
+   "quiet_days": 7,
    "rows": 1071,
    "series": [
-    0,
     0,
     0,
     0,
@@ -589,15 +588,15 @@ export default {
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "loop": "improvements",
-   "quiet_days": 4,
+   "quiet_days": 5,
    "rows": 975,
    "series": [
-    0,
     0,
     0,
     0,
@@ -626,15 +625,15 @@ export default {
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "loop": "yearsim",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 952,
    "series": [
-    0,
     0,
     0,
     0,
@@ -663,15 +662,15 @@ export default {
     141,
     94,
     49,
-    67
+    67,
+    0
    ]
   },
   {
    "loop": "saydo",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 951,
    "series": [
-    0,
     0,
     0,
     0,
@@ -700,7 +699,8 @@ export default {
     141,
     94,
     49,
-    67
+    67,
+    0
    ]
   }
  ],
