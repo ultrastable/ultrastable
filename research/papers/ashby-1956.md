@@ -28,7 +28,7 @@ The law says what is necessary and stops there. A system can hold plenty of dist
 Read from the system's own ledgers each time this page is built.
 
 1. Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds.
-2. Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 42091). Holds.
+2. Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 42130). Holds.
 3. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1192). Holds.
 
 ## Where the analogy strains

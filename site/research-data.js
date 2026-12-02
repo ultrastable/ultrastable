@@ -45,7 +45,7 @@ export default {
      ],
      "list": [
       "Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds.",
-      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 42091). Holds.",
+      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 42130). Holds.",
       "Share of essential variables whose second loop can change a parameter of the first loop: 0.737 (limit >= 0.5, n = 19). Holds.",
       "Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-ashby-1952-A4.",
       "Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds."
@@ -183,7 +183,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 42091,
+     "n": 42130,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
@@ -1621,7 +1621,7 @@ export default {
       "The lines that fail are the reason the paper exists."
      ],
      "list": [
-      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 58 (limit <= 0, n = None). Not yet; open item Q-RES-second-loop-2026-S1.",
+      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 57 (limit <= 0, n = None). Not yet; open item Q-RES-second-loop-2026-S1.",
       "Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-second-loop-2026-S2.",
       "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 1.0 (limit >= 0.9, n = None). Holds.",
       "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.673 (limit >= 1.0, n = 55). Not yet; open item Q-RES-second-loop-2026-S4.",
@@ -1719,7 +1719,7 @@ export default {
      },
      "prediction": "owner_interventions_7d <= 0 within 72 h",
      "metric_label": "owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl)",
-     "measured": 58,
+     "measured": 57,
      "status": "not-met",
      "n": null,
      "source": "ops/provenance.jsonl, last 7 days",
@@ -1909,7 +1909,7 @@ export default {
       "Share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py): 0.8 (limit >= 0.9, n = 20). Not yet; open item Q-RES-perez-lopez-1974-P4.",
       "How many of the three survival levels hold now: effective, attractive, consistent (foundation/freeadapt.py): 3 (limit >= 3, n = 3). Holds.",
       "Share of recorded lessons bound to a check, variable, detector or test (doctrine/lessons.json): 0.769 (limit >= 1.0, n = 1). Not yet; open item Q-RES-perez-lopez-1974-P6.",
-      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 58 (limit <= 0, n = None). Not yet; open item Q-RES-perez-lopez-1974-P7."
+      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 57 (limit <= 0, n = None). Not yet; open item Q-RES-perez-lopez-1974-P7."
      ]
     },
     {
@@ -2220,7 +2220,7 @@ export default {
      },
      "prediction": "owner_interventions_7d <= 0 within 336 h",
      "metric_label": "owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl)",
-     "measured": 58,
+     "measured": 57,
      "status": "not-met",
      "n": null,
      "source": "ops/provenance.jsonl, last 7 days",
@@ -2336,7 +2336,7 @@ export default {
      ],
      "list": [
       "Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds.",
-      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 42091). Holds.",
+      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 42130). Holds.",
       "Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1192). Holds."
      ]
     },
@@ -2475,7 +2475,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 42091,
+     "n": 42130,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
