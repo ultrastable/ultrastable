@@ -27,11 +27,11 @@ Ahead on some points and behind on others, and the records below separate them. 
 
 Their findings are about firms. Ours are about one system, so the comparison is of direction, not of size.
 
-1. Verified live deploys per merged pull request in the same window: 3.121 (limit >= 0.5, n = 381). Holds.
+1. Verified live deploys per merged pull request in the same window: 3.126 (limit >= 0.5, n = 381). Holds.
 2. Median hours from a pull request opening to its merge: 0.23 (limit <= 1.0, n = 381). Holds.
 3. Median hours to merge for pull requests the system's own workflows or App opened: 0.11 (limit <= 2.0, n = 36). Holds.
 4. Commits on main whose subject starts with Revert, per merged pull request in the window: 0.0 (limit <= 0.05, n = 381). Holds.
-5. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1190). Holds.
+5. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1192). Holds.
 6. Share of merged pull requests opened by the system itself: 0.094 (limit >= 0.5, n = 381). Not yet; open item Q-RES-chen-stratton-2026-F6.
 7. Verified deploys the system originated and executed itself (latest criticality tick): 0 (limit >= 1, n = 93). Not yet; open item Q-RES-chen-stratton-2026-F7.
 
