@@ -85,7 +85,7 @@
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 48607,
+   "recent7": 48615,
    "series": [
     0,
     0,
@@ -116,12 +116,12 @@
     0,
     0,
     0,
-    48607
+    48615
    ],
    "share_recent": 0.111,
    "share_trend": 0.111,
-   "slope": 313.5935,
-   "total": 48607
+   "slope": 313.6452,
+   "total": 48615
   },
   {
    "area": "seed/worker",
@@ -167,7 +167,7 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31097,
+   "recent7": 31779,
    "series": [
     0,
     0,
@@ -198,12 +198,12 @@
     0,
     0,
     0,
-    31097
+    31779
    ],
-   "share_recent": 0.071,
-   "share_trend": 0.071,
-   "slope": 200.6258,
-   "total": 31097
+   "share_recent": 0.073,
+   "share_trend": 0.073,
+   "slope": 205.0258,
+   "total": 31779
   },
   {
    "area": "tests/foundation",
@@ -323,8 +323,8 @@
     0,
     17697
    ],
-   "share_recent": 0.041,
-   "share_trend": 0.041,
+   "share_recent": 0.04,
+   "share_trend": 0.04,
    "slope": 114.1742,
    "total": 17697
   },
@@ -782,7 +782,7 @@
   {
    "area": "research",
    "quiet_days": 0,
-   "recent7": 2948,
+   "recent7": 2956,
    "series": [
     0,
     0,
@@ -813,12 +813,12 @@
     0,
     0,
     0,
-    2948
+    2956
    ],
    "share_recent": 0.007,
    "share_trend": 0.007,
-   "slope": 19.0194,
-   "total": 2948
+   "slope": 19.071,
+   "total": 2956
   },
   {
    "area": "seed/tests",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-12-02T20:01:23Z",
+ "at": "2026-12-02T20:04:09Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1532,7 +1532,7 @@
   {
    "loop": "executor-log",
    "quiet_days": 0,
-   "rows": 27,
+   "rows": 28,
    "series": [
     0,
     0,
@@ -1563,9 +1563,9 @@
     0,
     0,
     0,
-    2
+    3
    ],
-   "slope": 0.0536
+   "slope": 0.0601
   },
   {
    "loop": "improvements",
@@ -1950,7 +1950,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1229,
+   "rows": 1230,
    "series": [
     0,
     0,
@@ -1981,9 +1981,9 @@
     97,
     64,
     87,
-    97
+    98
    ],
-   "slope": 5.1628
+   "slope": 5.1693
   },
   {
    "loop": "ultrastability",
@@ -2026,7 +2026,7 @@
   {
    "loop": "worker-merge-evidence",
    "quiet_days": 0,
-   "rows": 44,
+   "rows": 45,
    "series": [
     0,
     0,
@@ -2057,9 +2057,9 @@
     0,
     0,
     4,
-    4
+    5
    ],
-   "slope": 0.1344
+   "slope": 0.1408
   },
   {
    "loop": "yearsim",
