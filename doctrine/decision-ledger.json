@@ -8117,6 +8117,23 @@
    "title": "DRILL-RETRY-1: retry a dropped D1 export download",
    "body": "One transient SSL EOF on a D1 export download failed a 306-second drill. The download is retried up to three times; a persistent failure still raises.",
    "probe": "grep:foundation/backup.py::DRILL-RETRY-1"
+  },
+  {
+   "id": "decision-2026-12-02-research-papers-held-to-the-code",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Research papers held to the code",
+   "body": "research.gate holds a paper whose finding names a mechanism path or marker not in the repository (RESEARCH-IN-CODE-1). Gating and the item-state chain landed separately in #3258, so this change carries only the gate.",
+   "probe": "grep:foundation/research.py::def in_code",
+   "session": "session_0156nqDrYkzuJcua78o8WaVM"
+  },
+  {
+   "id": "lesson-2026-12-02-scout-gate-1-scout-runs-research-check-before-its-skip-ci-co",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "SCOUT-GATE-1: scout runs research --check before its skip-ci commit",
+   "body": "A scout pass commits to main with [skip ci], so a red research check reached main on 2026-12-02. The scout step now runs research --check before committing.",
+   "probe": "grep:.github/workflows/scout.yml::SCOUT-GATE-1"
   }
  ]
 }

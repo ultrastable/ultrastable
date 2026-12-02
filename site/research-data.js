@@ -45,7 +45,7 @@ export default {
      ],
      "list": [
       "Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds.",
-      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40609). Holds.",
+      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40648). Holds.",
       "Share of essential variables whose second loop can change a parameter of the first loop: 0.737 (limit >= 0.5, n = 19). Holds.",
       "Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-ashby-1952-A4.",
       "Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds."
@@ -183,7 +183,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 40609,
+     "n": 40648,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
@@ -1621,10 +1621,10 @@ export default {
       "The lines that fail are the reason the paper exists."
      ],
      "list": [
-      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 74 (limit <= 0, n = None). Not yet; open item Q-RES-second-loop-2026-S1.",
+      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 75 (limit <= 0, n = None). Not yet; open item Q-RES-second-loop-2026-S1.",
       "Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-second-loop-2026-S2.",
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.974 (limit >= 0.9, n = None). Holds.",
-      "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.655 (limit >= 1.0, n = 55). Not yet; open item Q-RES-second-loop-2026-S4.",
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.872 (limit >= 0.9, n = None). Not yet; open item Q-RES-second-loop-2026-S3.",
+      "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.582 (limit >= 1.0, n = 55). Not yet; open item Q-RES-second-loop-2026-S4.",
       "Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds."
      ]
     },
@@ -1719,7 +1719,7 @@ export default {
      },
      "prediction": "owner_interventions_7d <= 0 within 72 h",
      "metric_label": "owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl)",
-     "measured": 74,
+     "measured": 75,
      "status": "not-met",
      "n": null,
      "source": "ops/provenance.jsonl, last 7 days",
@@ -1771,11 +1771,11 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 72 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.974,
-     "status": "met",
+     "measured": 0.872,
+     "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
-     "item": null
+     "item": "Q-RES-second-loop-2026-S3"
     },
     {
      "id": "S4",
@@ -1802,7 +1802,7 @@ export default {
      },
      "prediction": "research_findings_met_share >= 1.0 within 72 h",
      "metric_label": "share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1)",
-     "measured": 0.655,
+     "measured": 0.582,
      "status": "not-met",
      "n": 55,
      "source": "research/studies, each finding measured as above",
@@ -1835,7 +1835,7 @@ export default {
      "item": null
     }
    ],
-   "met": 2,
+   "met": 1,
    "total": 5,
    "limits": [
     "Source. Own R&D question set, regenerated from this system's records, version 2026-11-25."
@@ -1903,13 +1903,13 @@ export default {
       "The measurable ones, with the ones that fail marked by open items."
      ],
      "list": [
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.974 (limit >= 0.9, n = None). Holds.",
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.872 (limit >= 0.9, n = None). Not yet; open item Q-RES-perez-lopez-1974-P1.",
       "Share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl): 0.723 (limit >= 0.95, n = 47). Not yet; open item Q-RES-perez-lopez-1974-P2.",
       "Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py): 0.884 (limit >= 0.8, n = 216). Holds.",
       "Share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py): 0.8 (limit >= 0.9, n = 20). Not yet; open item Q-RES-perez-lopez-1974-P4.",
       "How many of the three survival levels hold now: effective, attractive, consistent (foundation/freeadapt.py): 3 (limit >= 3, n = 3). Holds.",
       "Share of recorded lessons bound to a check, variable, detector or test (doctrine/lessons.json): 0.769 (limit >= 1.0, n = 1). Not yet; open item Q-RES-perez-lopez-1974-P6.",
-      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 74 (limit <= 0, n = None). Not yet; open item Q-RES-perez-lopez-1974-P7."
+      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 75 (limit <= 0, n = None). Not yet; open item Q-RES-perez-lopez-1974-P7."
      ]
     },
     {
@@ -2024,11 +2024,11 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 336 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.974,
-     "status": "met",
+     "measured": 0.872,
+     "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
-     "item": null
+     "item": "Q-RES-perez-lopez-1974-P1"
     },
     {
      "id": "P2",
@@ -2220,14 +2220,14 @@ export default {
      },
      "prediction": "owner_interventions_7d <= 0 within 336 h",
      "metric_label": "owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl)",
-     "measured": 74,
+     "measured": 75,
      "status": "not-met",
      "n": null,
      "source": "ops/provenance.jsonl, last 7 days",
      "item": "Q-RES-perez-lopez-1974-P7"
     }
    ],
-   "met": 3,
+   "met": 2,
    "total": 7,
    "limits": [
     "Reading. The whole working paper was read from the IESE PDF the owner supplied; the passages quoted in the findings are verbatim.",
@@ -2336,7 +2336,7 @@ export default {
      ],
      "list": [
       "Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds.",
-      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40609). Holds.",
+      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40648). Holds.",
       "Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1192). Holds."
      ]
     },
@@ -2475,7 +2475,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 40609,
+     "n": 40648,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
@@ -2958,7 +2958,7 @@ export default {
      "list": [
       "Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending: 1.0 (limit >= 1.0, n = 7). Holds.",
       "Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds.",
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.974 (limit >= 0.9, n = None). Holds."
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.872 (limit >= 0.9, n = None). Not yet; open item Q-RES-conant-ashby-1970-R3."
      ]
     },
     {
@@ -3117,14 +3117,14 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 336 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.974,
-     "status": "met",
+     "measured": 0.872,
+     "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
-     "item": null
+     "item": "Q-RES-conant-ashby-1970-R3"
     }
    ],
-   "met": 3,
+   "met": 2,
    "total": 3,
    "limits": [
     "The theorem is about optimal and simplest regulators. We use it as a design rule, not as proof that this system's model is good enough.",
@@ -3655,8 +3655,8 @@ export default {
       "Both are read from the ledgers; neither is allowed to vouch for itself."
      ],
      "list": [
-      "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.655 (limit >= 0.5, n = 55). Holds.",
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.974 (limit >= 0.9, n = None). Holds."
+      "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.582 (limit >= 0.5, n = 55). Holds.",
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.872 (limit >= 0.9, n = None). Not yet; open item Q-RES-foerster-1974-O2."
      ]
     },
     {
@@ -3763,7 +3763,7 @@ export default {
      },
      "prediction": "research_findings_met_share >= 0.5 within 72 h",
      "metric_label": "share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1)",
-     "measured": 0.655,
+     "measured": 0.582,
      "status": "met",
      "n": 55,
      "source": "research/studies, each finding measured as above",
@@ -3794,14 +3794,14 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 72 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.974,
-     "status": "met",
+     "measured": 0.872,
+     "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
-     "item": null
+     "item": "Q-RES-foerster-1974-O2"
     }
    ],
-   "met": 2,
+   "met": 1,
    "total": 2,
    "limits": [
     "Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.",
