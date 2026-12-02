@@ -1,9 +1,17 @@
 {
- "at": "2026-12-02T16:57:20Z",
+ "at": "2026-12-02T19:46:48Z",
  "gaps": 6,
  "match_share": 0.989,
  "sources": {
   "changes": [
+   {
+    "did": [
+     "tests/foundation/test_publicread.py"
+    ],
+    "id": "bc5a66faa199",
+    "ok": true,
+    "said": "Added tests for file_text and is_reach_error with mocked dependencies. (#Q-SELF-untested-function-foundation-publicread-"
+   },
    {
     "did": [
      "actions-budget.json"
@@ -1096,7 +1104,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 243.4 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 246.2 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1156,7 +1164,7 @@
     "ok": true
    },
    {
-    "detail": "0.643 substantive server-originated changes a day (target 1)",
+    "detail": "0.714 substantive server-originated changes a day (target 1)",
     "id": "ships-daily",
     "ok": false
    }
@@ -1165,7 +1173,7 @@
  "summary": {
   "changes": {
    "gaps": 1,
-   "total": 15
+   "total": 16
   },
   "claims": {
    "gaps": 0,
@@ -1184,5 +1192,5 @@
    "total": 2
   }
  },
- "total": 562
+ "total": 563
 }
