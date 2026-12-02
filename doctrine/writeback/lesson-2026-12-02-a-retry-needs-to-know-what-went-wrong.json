@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-02-a-retry-needs-to-know-what-went-wrong",
+  "kind": "lesson",
+  "date": "2026-12-02",
+  "title": "A retry needs to know what went wrong",
+  "body": "EXEC-FEEDBACK-1: when an executor pull request was closed without merging, its item went back to the queue with the words 'previous PR closed' and the next attempt started blind. The handoff step now reads which jobs failed on the closed head and keeps their names, and the executor's next prompt for that item carries them. Session: session_0156nqDtPh6QACwoBYcjAain",
+  "probe": "grep:seed/worker/src/handoff.js::EXEC-FEEDBACK-1",
+  "session": "session_0156nqDtPh6QACwoBYcjAain"
+ },
+ "kind": "lesson",
+ "title": "A retry needs to know what went wrong",
+ "session": "session_0156nqDtPh6QACwoBYcjAain"
+}

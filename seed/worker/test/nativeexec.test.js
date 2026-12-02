@@ -175,3 +175,19 @@ test('NATIVE-MODULE-1: the shape of #3144 (CommonJS, a test that writes the regi
   moduleGuard([{ path: t, content: "import { writeFileSync, mkdtempSync } from 'node:fs';\nwriteFileSync(mkdtempSync('x') + '/a', '');\n" }, { path: 'seed/worker/src/x.js', content: 'export const a = 1;\n' }], isNew);
   moduleGuard([{ path: 'seed/worker/src/x.js', content: "export const a = policy.require('x');\n" }], () => false);
 });
+
+test('EXEC-FEEDBACK-1: the jobs that failed on a closed PR reach the next attempt', async () => {
+  const { failedChecks } = await import('../src/handoff.js');
+  assert.deepEqual(failedChecks([
+    { name: 'foundation', status: 'completed', conclusion: 'failure', started_at: '2026-12-01T22:38:00Z' },
+    { name: 'checks', status: 'completed', conclusion: 'failure', started_at: '2026-12-01T22:52:00Z' },
+    { name: 'fast', status: 'completed', conclusion: 'failure', started_at: '2026-12-01T22:00:00Z' },
+    { name: 'fast', status: 'completed', conclusion: 'success', started_at: '2026-12-01T22:37:00Z' },
+    { name: 'rest', status: 'in_progress' }]), ['foundation']);
+  assert.deepEqual(failedChecks(null), []);
+  const db = codeDb();
+  db.raw.exec(`UPDATE items SET blocker='in-pr: u' WHERE id='RM-1'`);
+  db.raw.exec(`INSERT INTO handoffs (id, repo, pr, item, state, detail) VALUES ('o/r#7','o/r',7,'RM-1','closed_unmerged','PR closed without merge; failed checks: foundation')`);
+  assert.equal(await reopenClosedUnmerged(db), 1);
+  assert.equal(db.raw.prepare("SELECT blocker FROM items WHERE id='RM-1'").get().blocker, 'needs-code: previous PR closed without merge; failed checks: foundation; retried by worker-native');
+});

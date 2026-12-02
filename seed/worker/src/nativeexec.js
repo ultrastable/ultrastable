@@ -132,7 +132,8 @@ export const slugOf = id => String(id).toLowerCase().replace(/[^a-z0-9-]/g, '-')
 
 export async function reopenClosedUnmerged(db, tenant = '') {
   if (!db) return 0;
-  const r = await db.prepare(`UPDATE items SET blocker = 'needs-code: previous PR closed without merge; retried by worker-native', updated_at = datetime('now')
+  const r = await db.prepare(`UPDATE items SET blocker = 'needs-code: previous PR closed without merge' || COALESCE((SELECT '; ' || substr(h.detail, instr(h.detail, 'failed checks:'), 160) FROM handoffs h
+      WHERE h.item = items.id AND h.state = 'closed_unmerged' AND h.detail LIKE '%failed checks:%' ORDER BY h.updated_at DESC LIMIT 1), '') || '; retried by worker-native', updated_at = datetime('now')
     WHERE status = 'blocked' AND blocker LIKE 'in-pr:%' AND (tenant_id IS NULL OR tenant_id = ?) AND id IN (SELECT item FROM handoffs WHERE state = 'closed_unmerged' AND item IS NOT NULL)`).bind(tenantOf(tenant)).run().catch(() => null);
   return (r && r.meta && r.meta.changes) || 0;
 }
