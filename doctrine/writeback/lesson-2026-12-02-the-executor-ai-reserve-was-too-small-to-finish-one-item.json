@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-02-the-executor-ai-reserve-was-too-small-to-finish-one-item",
+  "kind": "lesson",
+  "date": "2026-12-02",
+  "title": "The executor AI reserve was too small to finish one item",
+  "body": "RESERVE-SIZE-1, 2026-12-02. The 10,000-neuron executor reserve (EXEC-RESERVE-1) was spent after 43 calls, before one untested-function item finished; every later rung got 'crawl mode allows one model call an hour'. Raised to 50,000 (about 0.55 USD a day). Measured in ultrastable-ops budget_ledger: ai_reserve 10630 units, 43 calls. Session: session_0156nqDuRp7b7awPx2U21uNr",
+  "probe": "grep:seed/worker/src/budget.js::RESERVE-SIZE-1",
+  "session": "session_0156nqDuRp7b7awPx2U21uNr"
+ },
+ "kind": "lesson",
+ "title": "The executor AI reserve was too small to finish one item",
+ "session": "session_0156nqDuRp7b7awPx2U21uNr"
+}

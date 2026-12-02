@@ -239,7 +239,9 @@ export async function governedAI(db, ai, { config = {}, env = {}, now = Date.now
   return { ai: wrapped, state };
 }
 
-export const EXECUTOR_RESERVE_NEURONS = 10000;  // about 0.11 USD a day at Workers AI paid rates
+// RESERVE-SIZE-1 (2026-12-02): 10,000 lasted 43 calls. By 16:27 UTC it was spent, and every rung answered "crawl mode allows one model call an hour".
+// One executor item takes up to three attempts across several rungs, at about 250 neurons a call. 50,000 is about 0.55 USD a day, inside the $5/day target.
+export const EXECUTOR_RESERVE_NEURONS = 50000;
 
 async function reserveUsed(db, day) {
   await ensureLedger(db);
