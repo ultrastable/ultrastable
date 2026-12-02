@@ -51,3 +51,5 @@
 {"at": "2026-12-02T22:13:45Z", "before": 2, "id": "Q-SELF-untested-function-foundation-failover-py", "key": "foundation/failover.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
 {"at": "2026-12-02T22:33:19Z", "before": 0, "id": "Q-SELF-untested-function-foundation-failover-py", "key": "Q-SELF-untested-function-foundation-failover-py", "kind": "parked", "schema": "ultrastable-selfcode/1", "status": "failed"}
 {"at": "2026-12-02T22:33:39Z", "before": 4, "id": "Q-SELF-untested-function-foundation-agentwork-py", "key": "foundation/agentwork.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
+{"at": "2026-12-02T23:03:09Z", "before": 0, "id": "Q-SELF-untested-function-foundation-agentwork-py", "key": "Q-SELF-untested-function-foundation-agentwork-py", "kind": "parked", "schema": "ultrastable-selfcode/1", "status": "failed"}
+{"at": "2026-12-02T23:03:29Z", "before": 2, "id": "Q-SELF-untested-function-foundation-kernellock-py", "key": "foundation/kernellock.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
