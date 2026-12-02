@@ -1,13 +1,13 @@
 {
- "at": "2026-12-02T08:33:18Z",
+ "at": "2026-12-02T08:44:14Z",
  "windows": {
   "day": {
    "days": 1,
    "filed": 76,
    "superseded": 12,
    "net_inflow": 64,
-   "closed": 240,
-   "balance": 176,
+   "closed": 245,
+   "balance": 181,
    "ok": true
   },
   "week": {
@@ -42,28 +42,6 @@
  },
  "filed": null,
  "history": [
-  {
-   "at": "2026-12-02T01:14:22Z",
-   "day_in": 31,
-   "day_out": 187,
-   "week_in": 586,
-   "week_out": 774,
-   "week_balance": 188,
-   "open": 21,
-   "sla": 1.0,
-   "tipped": false
-  },
-  {
-   "at": "2026-12-02T01:14:32Z",
-   "day_in": 31,
-   "day_out": 187,
-   "week_in": 586,
-   "week_out": 774,
-   "week_balance": 188,
-   "open": 21,
-   "sla": 1.0,
-   "tipped": false
-  },
   {
    "at": "2026-12-02T01:23:56Z",
    "day_in": 31,
@@ -1025,6 +1003,28 @@
    "at": "2026-12-02T08:33:18Z",
    "day_in": 64,
    "day_out": 240,
+   "week_in": 617,
+   "week_out": 801,
+   "week_balance": 184,
+   "open": 26,
+   "sla": 1.0,
+   "tipped": false
+  },
+  {
+   "at": "2026-12-02T08:44:05Z",
+   "day_in": 64,
+   "day_out": 245,
+   "week_in": 617,
+   "week_out": 801,
+   "week_balance": 184,
+   "open": 26,
+   "sla": 1.0,
+   "tipped": false
+  },
+  {
+   "at": "2026-12-02T08:44:14Z",
+   "day_in": 64,
+   "day_out": 245,
    "week_in": 617,
    "week_out": 801,
    "week_balance": 184,
