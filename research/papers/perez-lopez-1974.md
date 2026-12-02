@@ -33,7 +33,7 @@ The measurable ones, with the ones that fail marked by open items.
 4. Share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py): 0.8 (limit >= 0.9, n = 20). Not yet; open item Q-RES-perez-lopez-1974-P4.
 5. How many of the three survival levels hold now: effective, attractive, consistent (foundation/freeadapt.py): 3 (limit >= 3, n = 3). Holds.
 6. Share of recorded lessons bound to a check, variable, detector or test (doctrine/lessons.json): 0.769 (limit >= 1.0, n = 1). Not yet; open item Q-RES-perez-lopez-1974-P6.
-7. Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 74 (limit <= 0, n = None). Not yet; open item Q-RES-perez-lopez-1974-P7.
+7. Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 73 (limit <= 0, n = None). Not yet; open item Q-RES-perez-lopez-1974-P7.
 
 ## The usual cautions
 
