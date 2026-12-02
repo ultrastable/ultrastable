@@ -38,7 +38,9 @@
     "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
     "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
     "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
-    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json"
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
    },
    "worker": "ultrastable-unlearn",
    "ai": true,
@@ -81,7 +83,9 @@
     "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
     "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
     "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
-    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json"
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
    },
    "worker": "ultrastable-what-works",
    "ai": true,
@@ -122,7 +126,9 @@
     "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
     "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
     "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
-    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json"
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
    },
    "worker": "ultrastable-replication-ledger",
    "ai": false,
@@ -164,7 +170,9 @@
     "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
     "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
     "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
-    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json"
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
    },
    "scaffold": {
     "beat_hours": 1,
@@ -211,7 +219,9 @@
     "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
     "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
     "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
-    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json"
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
    },
    "scaffold": {
     "beat_hours": 24,
@@ -242,7 +252,9 @@
     "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
     "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
     "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
-    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json"
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
    },
    "scaffold": {
     "beat_hours": 168,
