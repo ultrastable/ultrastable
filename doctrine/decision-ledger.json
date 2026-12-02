@@ -8091,6 +8091,15 @@
    "body": "A concept the map listed as a gap closes when its mechanism exists and its test passes; absorbing.py reads stuck states from item status histories and gating.py keeps one value per situation.",
    "probe": "grep:foundation/regulator/gating.py::class Gated",
    "session": "session_0156nqDv2LkwoVhTQKXeix15"
+  },
+  {
+   "id": "lesson-2026-12-02-coverage-listed-only-the-first-100-workflows-62-loops-unmeas",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Coverage listed only the first 100 workflows: 62 loops unmeasured",
+   "body": "live_workflows read actions/workflows?per_page=100 once; the repository has 144, so every loop owning a later workflow read 'a workflow of this loop was not read'. Now pages up to 10 (COVERAGE-PAGE-1).",
+   "probe": "grep:foundation/coverage.py::COVERAGE-PAGE-1",
+   "session": "session_0156nqDu7SKthEf8aNpfXBmz"
   }
  ]
 }
