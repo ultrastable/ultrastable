@@ -33,7 +33,7 @@ The ones that fail are the reason this is a reading list and not a finished job.
 4. Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-ashby-journal-J4.
 5. Share of Ashby's index keywords and Other Index categories with a disposition in doctrine/ashby-archive.json (ASHBY-ARCHIVE-1): 0.996 (limit >= 1.0, n = 693). Not yet; open item Q-RES-ashby-journal-J5.
 6. Share of principles taken from Ashby's journal that are code with a passing probe (doctrine/ashby-archive.json): 1.0 (limit >= 1.0, n = 10). Holds.
-7. Share of concepts in doctrine/ashby-concepts.json whose every named mechanism resolves to a file and marker in this repository: 0.951 (limit >= 1.0, n = 41). Not yet; open item Q-RES-ashby-journal-J7.
+7. Share of concepts in doctrine/ashby-concepts.json whose every named mechanism resolves to a file and marker in this repository: 1.0 (limit >= 1.0, n = 41). Holds.
 
 ## What a reading cannot do
 

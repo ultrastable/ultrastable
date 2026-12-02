@@ -188,6 +188,19 @@ class ScoutGate(unittest.TestCase):
         self.assertLess(w.index("python3 -m foundation research --check"), w.index("git commit -m \"scout:"))
 
 
+class LivePageHeadings(unittest.TestCase):
+    def test_site_page_uses_the_generated_headings_not_one_numbered_skeleton(self):
+        """VOICE-2: the live paper page once kept "1. The problem ... 5. Next steps" over every paper after the markdown had changed."""
+        from foundation import research as R
+        js = (R.REPO / "site" / "research.js").read_text(encoding="utf-8")
+        for old in ("Executive summary", "1. The problem", "3. Putting it into practice", "5. Next steps"):
+            self.assertNotIn(old, js)
+        self.assertIn("heading_problem", js)
+        for h in ("Where the answers live", "What to run", "What this does not show", "Go further"):
+            self.assertIn(h, js)
+            self.assertIn(h, R.markdown.__code__.co_consts + tuple(str(c) for c in R.markdown.__code__.co_consts))
+
+
 if __name__ == "__main__":
     unittest.main()
 
