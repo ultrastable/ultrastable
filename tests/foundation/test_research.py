@@ -170,6 +170,16 @@ class Research(unittest.TestCase):
         self.assertEqual(R.validate(ROOT), [])
 
 
+
+class PostsWhole(unittest.TestCase):
+    """POSTS-WHOLE-1: a post is read as one string. Joined by character, "2026" became 2, 0, 2, 6 and a paper was held back for a 6 nobody wrote."""
+    def test_a_year_in_a_post_is_one_number(self):
+        p = {"slug": "x", "posts": {"short": "A 2026 study of 7 firms."}, "title": "A 2026 study", "total": 7}
+        self.assertEqual(R.unsourced(p), [])
+        p["posts"]["short"] = "A 2026 study of 7 firms found 41 cases."
+        self.assertEqual(R.unsourced(p), ["41"])
+
+
 if __name__ == "__main__":
     unittest.main()
 
