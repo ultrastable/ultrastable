@@ -837,5 +837,26 @@ def main(argv=None) -> int:
     return 0 if rep["status"] == "ok" else 2
 
 
+def quota_after(name, run=None, env=None):
+    """QUOTA-METER-3 (2026-12-02): QUOTA-METER-2 prints what a workflow starts with, which showed about 300 API calls going in an executor run
+    (1438 to 1117 between 01:52 and 01:55 UTC) but not which of its nine commands spent them. On an Actions runner every `foundation NAME`
+    command prints what is left when it ends. Reading the quota is not counted against it; an unreadable quota prints as unread."""
+    env = os.environ if env is None else env
+    # not in `checks`: the test jobs start hundreds of these commands and must not each pay a network call or print an extra line
+    if not (env.get("GITHUB_ACTIONS") and (env.get("GH_TOKEN") or env.get("GITHUB_TOKEN"))) or env.get("GITHUB_WORKFLOW") == "checks":
+        return None
+    import subprocess
+    try:
+        r = (run or subprocess.run)(["gh", "api", "rate_limit", "--jq", ".resources.core.remaining"], capture_output=True, text=True, timeout=20)
+        left = r.stdout.strip() if not r.returncode and r.stdout.strip().isdigit() else "unread"
+    except Exception:  # the meter never changes a command's result
+        left = "unread"
+    print(f"{name}: QUOTA-METER-3: {left} API calls left after foundation {name}", file=sys.stderr)
+    return left
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    finally:
+        quota_after(sys.argv[1] if len(sys.argv) > 1 else "help")
