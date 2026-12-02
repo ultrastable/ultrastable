@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T00:04:07Z",
+ "at": "2026-12-02T00:06:40Z",
  "total": 178,
  "monitored": 107,
  "coverage": 0.6011,
@@ -206,67 +206,67 @@
    "kind": "loop",
    "id": "tick-heartbeat",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-portfolio-manager",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-project-manager",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-product-manager",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-staff",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-reviewer",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-operations",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-funding-manager",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-outreach-manager",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-outreach-coordinator",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "planning-roadmap",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -338,7 +338,7 @@
    "kind": "loop",
    "id": "outreach-send",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -350,73 +350,73 @@
    "kind": "loop",
    "id": "plussing",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "predict-verify",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "trust-ledger",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "memory-fresh",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "write-back",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "loop-registry",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "glossary",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "doctrine-check",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "recognition-lint",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "doctrine-amendment",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "gap-register",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "dashboard-snapshot",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -428,13 +428,13 @@
    "kind": "loop",
    "id": "guiding-directive",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "durable-facts",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -452,19 +452,19 @@
    "kind": "loop",
    "id": "doc-consumption",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "liveness",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "server-side-only",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -482,19 +482,19 @@
    "kind": "loop",
    "id": "orphan-artifacts",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "containment-boundary",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "session-reaper",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -506,67 +506,67 @@
    "kind": "loop",
    "id": "market-gaps",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "strange-loop-hygiene",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-research-publisher",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-marketing-manager",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-legal-ip-manager",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-customer-success",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-org-designer",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "triggers",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "qnfo-sauce",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "lifecycle",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "components",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -584,19 +584,19 @@
    "kind": "loop",
    "id": "agent-interop",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "terms-crosswalk",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "code-agents",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -644,19 +644,19 @@
    "kind": "loop",
    "id": "role-program-manager",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-infrastructure-manager",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "open-loop-sweeper",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -674,13 +674,13 @@
    "kind": "loop",
    "id": "role-design-manager",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-uiux-manager",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -692,13 +692,13 @@
    "kind": "loop",
    "id": "blindspots",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "unknowns",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -710,7 +710,7 @@
    "kind": "loop",
    "id": "ultrastability-loop",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -722,13 +722,13 @@
    "kind": "loop",
    "id": "loop-proof",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "ignition-ladder",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -812,7 +812,7 @@
    "kind": "loop",
    "id": "hosts",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -884,7 +884,7 @@
    "kind": "loop",
    "id": "improve",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -902,7 +902,7 @@
    "kind": "loop",
    "id": "managers",
    "state": "healthy",
-   "why": "last tick 213 s ago (limit 1800 s)"
+   "why": "last tick 367 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
