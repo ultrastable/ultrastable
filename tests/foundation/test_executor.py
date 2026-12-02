@@ -1,6 +1,7 @@
 """Executor: driver-order pick, path guard, edits, no-credential recording."""
 import json, os, sys, tempfile, unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -69,6 +70,14 @@ class Executor(unittest.TestCase):
         self.assertEqual(needsyou.check(), [])
 
 
+class ParkRetry(unittest.TestCase):
+    def test_retry_starts_on_another_rung_and_wraps(self):
+        with mock.patch("foundation.agent_ladder.rungs", return_value=[{}, {}, {}]):
+            self.assertEqual(executor.retry_rung(0, {}, "."), 0)
+            self.assertEqual(executor.retry_rung(0, {"retry": 4}, "."), 1)
+            self.assertEqual(executor.retry_rung(2, {"retry": 3}, "."), 2)
+
+
 class Baseline(unittest.TestCase):
     OUT = "FAIL: test_a (test_m.C.test_a)\n---\nERROR: test_b (test_m.C.test_b)\nFAIL: test_a (test_m.C.test_a)\n"
 
@@ -118,7 +127,15 @@ class QueueMode(unittest.TestCase):
                 executor.log(d, {"issue": "Q-2", "result": "failed"})
             self.assertEqual([i["number"] for i in queue.takeable(d)], ["Q-1"])
             queue.close(d, "Q-1", "closed by the pull request that carries this change")
-            self.assertEqual(queue.takeable(d), [])
+            with mock.patch.object(queue, "_age_s", return_value=60):
+                self.assertEqual(queue.takeable(d), [], "a parked item is not retried inside the gap")
+            with mock.patch.object(queue, "_age_s", return_value=7 * 3600):
+                retry = queue.takeable(d)  # PARK-RETRY-1: with the open queue empty the parked item comes back, told why it failed
+            self.assertEqual([(i["number"], i["retry"]) for i in retry], [("Q-2", 3)])
+            for _ in range(6):
+                executor.log(d, {"issue": "Q-2", "result": "failed", "detail": "FIND not found"})
+            with mock.patch.object(queue, "_age_s", return_value=7 * 3600):
+                self.assertEqual(queue.takeable(d), [], "nine straight failures retire the item")
             self.assertNotIn("Q-1: closed without evidence", "".join(queue.check(d)))
 
 
