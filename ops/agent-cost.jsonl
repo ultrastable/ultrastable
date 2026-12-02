@@ -12384,3 +12384,6 @@
 {"at":"2026-12-02T21:17:10Z","role":"author","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.00382,"priced":true}
 {"at":"2026-12-02T21:17:20Z","role":"author","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.00291,"priced":true}
 {"at":"2026-12-02T21:17:27Z","role":"author","ok":true,"adapter":"workers-ai-qwen-coder","model":"@cf/qwen/qwen2.5-coder-32b-instruct","family":"qwen","usd":0.0,"priced":false}
+{"at":"2026-12-02T21:27:29Z","role":"author","adapter":"workers-ai-glm","model":"@cf/zai-org/glm-4.7-flash","family":"glm","ok":false,"why":"unusable reply","usd":0.000479}
+{"at":"2026-12-02T21:27:41Z","role":"author","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.003688,"priced":true}
+{"at":"2026-12-02T21:29:33Z","role":"reviewer","adapter":"workers-ai-glm","model":"@cf/zai-org/glm-4.7-flash","family":"glm","ok":false,"why":"unusable reply","usd":9.1e-05}
