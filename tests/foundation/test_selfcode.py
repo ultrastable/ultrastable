@@ -34,6 +34,17 @@ class Sensors(unittest.TestCase):
         d = tree({"foundation/a.py": "import os  # noqa\nimport re\nfrom m import n\n__all__ = ['n']\nX = 'uses re inside a string'\n"})
         self.assertFalse([f for f in selfcode.sense_files(d) if f["kind"] == "unused_import"])
 
+    def test_untested_function_found_until_a_test_names_it(self):
+        d = tree({"foundation/m.py": "def add(a, b):\n    return a + b\n\n\ndef _private():\n    pass\n\n\ndef main():\n    pass\n",
+                  "scripts/s.py": "def helper():\n    return 1\n"})
+        by = {(f["kind"], f["key"]): f for f in selfcode.sense_files(d)}
+        self.assertEqual(by[("untested_function", "foundation/m.py")]["detail"], ["line 1: add() has no test that calls it"], "private and main are not counted")
+        self.assertNotIn(("untested_function", "scripts/s.py"), by, "only foundation modules are sensed")
+        self.assertIn("tests/foundation/test_<module>.py", selfcode.item_for(by[("untested_function", "foundation/m.py")])["body"])
+        self.assertFalse(selfcode.probe("untested_function", "foundation/m.py", d))
+        (d / "tests/foundation").mkdir(parents=True); (d / "tests/foundation/test_m.py").write_text("from foundation.m import add\nassert add(1, 2) == 3\n")
+        self.assertTrue(selfcode.probe("untested_function", "foundation/m.py", d))
+
     def test_probe_clears_when_fixed(self):
         d = tree({"foundation/a.py": "import os\n"})
         self.assertFalse(selfcode.probe("unused_import", "foundation/a.py", d))
