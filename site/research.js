@@ -33,9 +33,10 @@ function listPage(d) {
     + `<p class="muted">Generated ${esc(d.as_of)} from the system's ledgers.</p>`;
 }
 
-// WHITEPAPER-2: a white paper, not a research paper: summary, problem, approach, practice, trade-offs, next steps, references. No forced tables.
-const SEC = [["summary", "Executive summary"], ["problem", "1. The problem"], ["approach", "2. The approach"], ["practice", "3. Putting it into practice"],
-  ["tradeoffs", "4. Trade-offs and limits"], ["action", "5. Next steps"]];
+// WHITEPAPER-2: a white paper, not a research paper. VOICE-2: the headings match the generated markdown (foundation/research.py markdown()) and the
+// problem heading is the study's own claim, so the live page does not put one numbered skeleton over every paper.
+const SEC = [["summary", () => "Summary"], ["problem", s => s.heading_problem ? `Why \u201c${esc(s.heading_problem)}\u201d does not hold` : "The problem"],
+  ["approach", () => "Where the answers live"], ["practice", () => "What to run"], ["tradeoffs", () => "What this does not show"], ["action", () => "Go further"]];
 const link = t => esc(t).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>');
 function essayBody(p) {
   const last = p.essay.length - 1;
@@ -44,7 +45,7 @@ function essayBody(p) {
 }
 function paperPage(p, asOf) {
   const s = p.sections || {};
-  const body = p.essay ? essayBody(p) : SEC.map(([k, h]) => `<section><h2>${h}</h2>`
+  const body = p.essay ? essayBody(p) : SEC.map(([k, h]) => `<section><h2>${h(s)}</h2>`
     + (k === "tradeoffs" || k === "action" ? `<ul>${(s[k] || []).map(x => `<li>${link(x)}</li>`).join("")}</ul>` : (s[k] || []).map(x => `<p>${esc(x)}</p>`).join(""))
     + (s[k + "_list"] ? `<ol>${s[k + "_list"].map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : "")
     + (s[k + "_note"] || []).map(x => `<p>${esc(x)}</p>`).join("") + `</section>`).join("");
