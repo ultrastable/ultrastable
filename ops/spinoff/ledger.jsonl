@@ -64,3 +64,4 @@
 {"at": "2026-11-21T14:55:01Z", "channel": "indexnow", "event": "promote", "slug": "numbers-board", "status": 200}
 {"at": "2026-11-21T14:55:01Z", "channel": "indexnow", "event": "promote", "slug": "portfolio-board", "status": 200}
 {"at": "2026-11-27T12:20:36Z", "error": "ValueError: [{\"message\": \"not authorized for that account\", \"path\": [\"viewer\", \"accounts\", \"0\", \"d1\"], \"extensions\": {\"code\": \"authz\", \"timestamp\": \"2026-11-27T12", "event": "headroom-failed"}
+{"at": "2026-12-02T03:28:16Z", "error": "ValueError: [{\"message\": \"not authorized for that account\", \"path\": [\"viewer\", \"accounts\", \"0\", \"d1\"], \"extensions\": {\"code\": \"authz\", \"timestamp\": \"2026-12-02T03", "event": "headroom-failed"}
