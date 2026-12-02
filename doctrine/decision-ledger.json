@@ -8292,6 +8292,15 @@
    "title": "Executor closed Q-SELF-untested-function-foundation-closedloop-py: Create comprehensive unit tests for all untested functions in foundation/",
    "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: tests/foundation/test_closedloop.py.",
    "probe": "file:tests/foundation/test_closedloop.py"
+  },
+  {
+   "id": "lesson-2026-12-02-test-only-merges-ship-no-deploy-deployed-code-items-do",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Test-only merges ship no deploy; deployed-code items do",
+   "body": "SILENT-CATCH-1, 2026-12-02. PR 3362, the first executor-made merge, changed only tests, so criticality.compute read self_deploys 0 at 19:53 UTC. selfcode now senses empty catch blocks in site/*.js and seed/worker/src/*.js (8 in 4 files) and files each file as an item whose fix logs the error in deployed code. The selfcode tests passed. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:foundation/selfcode.py::SILENT-CATCH-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
   }
  ]
 }
