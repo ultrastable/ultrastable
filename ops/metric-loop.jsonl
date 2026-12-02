@@ -76,3 +76,12 @@
 {"at": "2026-11-26T15:47:44Z", "event": "guard-regression", "guard": "relapse_rate_7d", "target": "k"}
 {"at": "2026-11-26T15:47:44Z", "event": "guard-regression", "guard": "normalized_cost", "target": "open_items"}
 {"at": "2026-11-26T15:47:44Z", "event": "guard-regression", "guard": "relapse_rate_7d", "target": "open_items"}
+{"at": "2026-12-02T00:25:34Z", "event": "reading", "hit": false, "metric": "k", "value": 13.641}
+{"at": "2026-12-02T00:25:34Z", "event": "reading", "hit": true, "metric": "normalized_cost", "value": 3.812}
+{"at": "2026-12-02T00:25:34Z", "baseline": 3.812, "event": "remedy-start", "lever": "largest-reader", "metric": "normalized_cost"}
+{"at": "2026-12-02T00:25:34Z", "event": "reading", "hit": false, "metric": "open_items", "value": 24}
+{"at": "2026-12-02T00:25:34Z", "event": "reading", "hit": false, "metric": "relapse_rate_7d", "value": 0.062}
+{"at": "2026-12-02T00:25:34Z", "event": "reading", "hit": false, "metric": "families_without_doer", "value": 0}
+{"at": "2026-12-02T00:25:34Z", "event": "reading", "hit": true, "metric": "executor_success_share_7d", "value": 0.005}
+{"at": "2026-12-02T00:25:34Z", "baseline": 0.101, "event": "remedy-verdict", "lever": "smaller-items", "metric": "executor_success_share_7d", "value": 0.005, "verdict": "not-moved"}
+{"at": "2026-12-02T00:25:34Z", "event": "lever-exhausted", "metric": "executor_success_share_7d"}

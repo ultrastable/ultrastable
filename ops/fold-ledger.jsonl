@@ -48,3 +48,5 @@
 {"at": "2026-11-21T13:42:50Z", "body_sha256": "d25218b828ac01cc177da2b849ada758ca9818da85570a6cc59634457a78a476", "id": "OL-PR-936", "reason": "moot: pull request #936 merged", "refs": ["pr:936"]}
 {"at": "2026-11-25T16:05:09Z", "body_sha256": "48648fb7130dfdd3a85b411f671a4495e9dded54de33ffa836a2b4161b50c605", "id": "OL-PR-2112", "reason": "moot: pull request #2112 closed", "refs": ["pr:2112"]}
 {"at": "2026-11-25T16:05:09Z", "body_sha256": "ee7c4caae642daf7253770bcd355127a1024a7efaeeb1a7a9ec7aa4d2c77a95e", "id": "OL-PR-2113", "reason": "moot: pull request #2113 merged", "refs": ["pr:2113"]}
+{"at": "2026-12-02T00:25:34Z", "body_sha256": "79f0484eb6f4de9162cbd8966fc677b3ab5cca506288904e808670218e59850c", "id": "OL-PR-3106", "reason": "moot: pull request #3106 closed", "refs": ["pr:3106"]}
+{"at": "2026-12-02T00:25:34Z", "body_sha256": "b96d316819c0bdb84d77394c1c1f3f44cce0076eeb462ef96df46178daba6728", "id": "OL-PR-3134", "reason": "moot: pull request #3134 closed", "refs": ["pr:3134"]}
