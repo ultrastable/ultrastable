@@ -8213,6 +8213,15 @@
    "body": "SELF-COMPLIANCE-1: no Actions credential can write to an existing tenant repository (403 for github-actions[bot], tenant-sync ledger 2026-12-02). The route that works is the tenant's own daily vendor-sync: the core vendors tenant-repos.json and topology.json, tenantstd reconcile_identity corrects identity.public_url before render. Simulated on unlearn: README, manifest and live block all pass.",
    "probe": "grep:foundation/tenantstd.py::reconcile_identity",
    "session": "session_0156nqDsSqLEFR5nmA7Zv7Rs"
+  },
+  {
+   "id": "lesson-2026-12-02-the-executor-tells-a-model-when-it-edits-a-file-that-does-no",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The executor tells a model when it edits a file that does not exist",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. After ISSUE-ELSEWHERE-1, 06:28-08:06 UTC every failed attempt edited a path that is an item id (ISSUE-DATA-942e5aafb7f9) and got 'FIND text is not in the file', which reads as a copy error. EDIT-NOPATH-1 names the real fault so the retry picks a real file.",
+   "probe": "grep:foundation/executor.py::EDIT-NOPATH-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
   }
  ]
 }
