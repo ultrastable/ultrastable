@@ -186,6 +186,12 @@ class RepairLoop(unittest.TestCase):
         self.assertFalse(q.protected_probe("file:foundation/x.py"))
         self.assertFalse(q.protected_probe(""))
 
+    def test_issues_of_another_repository_are_not_takeable_here(self):  # ISSUE-ELSEWHERE-1
+        from foundation import queue as q
+        self.assertTrue(q.other_repo_issue("cmd:python3 -m foundation issueloop --closed ultrastable/practical-solutions#294"))
+        self.assertFalse(q.other_repo_issue("cmd:python3 -m foundation issueloop --closed ultrastable/ultrastable#12"))
+        self.assertFalse(q.other_repo_issue("grep:foundation/x.py::y"))
+
 
 class PortItems(unittest.TestCase):
     """PORT-EXEC-1: a PORT-<runtime> item closes on its adapter verify command; the evidence file is the change."""

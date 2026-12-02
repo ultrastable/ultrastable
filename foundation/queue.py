@@ -59,6 +59,14 @@ def protected_probe(probe: str) -> bool:
     return bool(m and m.group(1).startswith((".github/", "autonomy/")))
 
 
+def other_repo_issue(probe: str, here: str = "ultrastable/ultrastable") -> bool:
+    """ISSUE-ELSEWHERE-1 (2026-12-02): an item that closes when an issue in another repository closes cannot be done by editing this checkout.
+    25 Q-ISSUE-practical-solutions-* items took the executor's every attempt from 04:40 to 06:10 UTC, three failures each, the model inventing
+    file paths like `ultrastable/practical-solutions#294`. Those issues are worked in their own repository (crossrepo, EXECUTOR_TARGET_REPOS)."""
+    m = re.search(r"issueloop --closed ([\w.-]+/[\w.-]+)#\d+", probe or "")
+    return bool(m and m.group(1) != here)
+
+
 def fail_counts(root=REPO) -> dict[str, int]:
     """Consecutive failed executor rows per item (reset by any other result)."""
     fails: dict[str, int] = {}
@@ -81,6 +89,8 @@ def takeable(root=REPO, gated=True) -> list[dict]:
     for it in items(root):
         j = it["json"]
         if it["status"] != "open" or re.search(r"ROWAN|identity-bound", it["owner"], re.I) or fails.get(str(it["id"]), 0) >= 3:
+            continue
+        if other_repo_issue(it["probe"]):
             continue
         if protected_probe(it["probe"]):  # the executor may not write .github/ or autonomy/, so an item whose done check lives there can only fail (it starved the queue head on 2026-11-12)
             continue
