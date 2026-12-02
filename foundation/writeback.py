@@ -7,7 +7,7 @@ write-back.
   python3 -m foundation writeback outputs DIR... [--ignore GLOB]           files in session output folders that are missing from the repository
 """
 from __future__ import annotations
-import datetime as dt, fnmatch, hashlib, json, re, subprocess
+import datetime as dt, os, fnmatch, hashlib, json, re, subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -93,9 +93,17 @@ def _prov(root, kind: str, title: str, session: str, ref: str) -> str:
     return ref
 
 
+def _env_session() -> str:
+    """WRITEBACK-SESSION-1: a cloud session names itself in CLAUDE_CODE_REMOTE_SESSION_ID (cse_<id>); its commits carry
+    Claude-Session: .../session_<id>. Filling it here means `writeback check` cannot fail for a forgotten --session (PR 3105)."""
+    sid = os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID", "")
+    return "session_" + sid[4:] if sid.startswith("cse_") else ""
+
+
 def record(root, kind: str, title: str, body: str, *, session: str = "", owner: str = "", trigger: str = "", probe: str = "", term: str = "", source: str = "doctrine/glossary.json", today: str | None = None) -> str:
     from . import kernel, glossary
     root, day = Path(root), today or dt.date.today().isoformat()
+    session = session or _env_session()
     if not title.strip() or not body.strip():
         raise ValueError("a write-back needs a title and a body")
     if kind in ("lesson", "decision"):

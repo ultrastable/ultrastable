@@ -37,6 +37,10 @@
     },
     "$schema": {
       "type": "string"
+    },
+    "exclude_databases": {
+      "type": "string",
+      "description": "full-match regular expression; a D1 database whose name matches is not exported"
     }
   },
   "required": [

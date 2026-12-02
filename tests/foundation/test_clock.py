@@ -95,5 +95,21 @@ class PublicMinutes(unittest.TestCase):
         self.assertEqual(c.daily_cap(cfg, private=True), (4, "private"))
         self.assertEqual(c.daily_cap({"max_runs_per_day": 4}, private=False)[0], 4)
 
+class OneCall(unittest.TestCase):
+    def test_clock_one_call_1_a_workflow_with_a_file_here_is_read_in_one_api_call(self):
+        """24 workflow clocks at two calls or more each spent 102 API calls in one heal pass (executor run 46801968016)."""
+        from unittest import mock
+        calls = []
+        def run(cmd, **k):
+            calls.append(cmd)
+            return mock.Mock(returncode=0, stdout='[{"createdAt":"2026-12-02T03:00:00Z","event":"schedule"},{"createdAt":"2026-12-02T02:00:00Z","event":"push"}]')
+        beats = C.gh_run_beats("executor", C.REPO, ["schedule"], run)
+        self.assertEqual(len(beats), 1)
+        self.assertEqual(calls[0][:2], ["gh", "api"]); self.assertIn("actions/workflows/executor.yml/runs?per_page=60", calls[0][2])
+        C.gh_run_beats("no-such-workflow-file", C.REPO, None, run)
+        self.assertEqual(calls[1][:3], ["gh", "run", "list"])
+        self.assertEqual(C.gh_run_beats("executor", C.REPO, None, lambda cmd, **k: mock.Mock(returncode=1, stdout='{"message":"API rate limit exceeded"}')), [])
+
+
 if __name__ == "__main__":
     unittest.main()

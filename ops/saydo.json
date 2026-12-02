@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T23:30:45Z",
+ "at": "2026-12-02T04:09:51Z",
  "gaps": 6,
  "match_share": 0.989,
  "sources": {
@@ -133,17 +133,6 @@
     "id": "970134c47d88",
     "ok": true,
     "said": "Q-SELF-unused-import-foundation-doctrine-py: remove unused import fnmatch from foundation/doctrine.py (MECH-FIX-1, compu"
-   },
-   {
-    "did": [
-     "doctrine/decision-ledger.json",
-     "ultrastable/practical-solutions/css/style.css",
-     "ultrastable/practical-solutions/js/main.js",
-     "ultrastable/practical-solutions/js/main.test.js"
-    ],
-    "id": "263f815b6417",
-    "ok": true,
-    "said": "Add a CSS consumer in style.css and update a JS file to consume it (#Q-CIFAIL-practical-solutions-deploy-tenant) (#595)"
    }
   ],
   "claims": [
@@ -1107,7 +1096,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 269.4 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 230.6 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1167,7 +1156,7 @@
     "ok": true
    },
    {
-    "detail": "0.714 substantive server-originated changes a day (target 1)",
+    "detail": "0.643 substantive server-originated changes a day (target 1)",
     "id": "ships-daily",
     "ok": false
    }
@@ -1176,7 +1165,7 @@
  "summary": {
   "changes": {
    "gaps": 1,
-   "total": 16
+   "total": 15
   },
   "claims": {
    "gaps": 0,
@@ -1195,5 +1184,5 @@
    "total": 2
   }
  },
- "total": 563
+ "total": 562
 }

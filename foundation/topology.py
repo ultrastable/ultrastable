@@ -30,6 +30,21 @@ def stores(t) -> dict:
     return {k: {s["name"]: s for s in t["stores"].get(k, [])} for k in STORE_KINDS}
 
 
+GOVERNED = ("ultrastable-site", "ultrastable-dashboard")  # workers that meter their model calls through budgetEnv (seed/worker/src/budget.js)
+
+
+def budget_vars(root, w: dict) -> list[str]:
+    """SITE-BUDGET-1: a worker that governs its own model calls is told the plan and the monthly budget by worker variables, and they are the instance's
+    budget, not a second number. Without them the governor plans as a free account with a budget of 0 (1,425 neurons a day for the site on 2026-12-01)."""
+    p = Path(root) / "instances" / "ultrastable" / "instance.json"
+    v = (w.get("bindings") or {}).get("vars") or {}
+    if not p.is_file() or (w["id"] not in GOVERNED and "CF_PLAN" not in v and "BUDGET_USD_PER_MONTH" not in v):
+        return []
+    b = json.loads(p.read_text(encoding="utf-8")).get("budget") or {}
+    want = {"CF_PLAN": str(b.get("plan")), "BUDGET_USD_PER_MONTH": str(b.get("usd_per_month"))}
+    return [f"worker {w['id']}: var {k} is {v.get(k)!r}, the instance budget says {x!r} (SITE-BUDGET-1)" for k, x in want.items() if v.get(k) != x]
+
+
 def check(root=REPO) -> list[str]:
     t, bad = load(root), []
     st, ws = stores(t), {w["id"]: w for w in t["workers"]}
@@ -66,6 +81,7 @@ def check(root=REPO) -> list[str]:
         for bn, target in (b.get("services") or {}).items():
             if target not in ws:
                 bad.append(f"worker {wid}: service binding {bn} -> {target} is not a declared worker")
+        bad += budget_vars(root, w)
         for vn, v in (b.get("vars") or {}).items():
             if SECRETISH.search(str(v)):
                 bad.append(f"worker {wid}: var {vn} looks like a secret or an address; keep values out of the topology")

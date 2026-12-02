@@ -7848,6 +7848,196 @@
    "title": "A woken workflow reads why it was woken",
    "body": "WORKLOG-WAKE-1: in two hours 85 of 101 lane-woken worklog runs were cancelled. Each lane run woke the reap even when that lane run was itself cancelled or skipped, and each new wake killed the reap already running. The reap job now starts only after a lane run that passed, and a newer wake queues behind the running one. Session: session_0156nqDtPh6QACwoBYcjAain",
    "probe": "grep:.github/workflows/worklog.yml::WORKLOG-WAKE-1"
+  },
+  {
+   "id": "decision-2026-12-01-stewardship-1-every-component-has-a-monitoring-and-an-improv",
+   "kind": "decision",
+   "date": "2026-12-01",
+   "title": "STEWARDSHIP-1: every component has a monitoring and an improving manager",
+   "body": "Rowan 2026-12-01 directive is now foundation/stewardship.py with doctrine/stewardship.json, run in checks. First run covered 96 components.",
+   "probe": "grep:doctrine/stewardship.json::STEWARDSHIP-1"
+  },
+  {
+   "id": "lesson-2026-12-01-four-workflows-never-finished-an-oversized-ledger-a-self-can",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Four workflows never finished: an oversized ledger, a self-cancelling queue and an unbounded pass",
+   "body": "fleet.yml failed every run because ops/contracts.jsonl reached 104.8 MB on loop-evidence and GitHub refuses blobs over 100 MB; ledger.publish now seals older lines into .partN.jsonl segments. worklog.yml cancelled its own running job on every tick and lane event; it now queues. product-manager.yml hit its 8 minute timeout with no stage named; pm --run prints each stage's time and defers optional stages past PM_BUDGET_S. org-settings flagged has_projects forever because the administration app cannot set it; the override is gone. The coverage reader also counted deleted workflows.",
+   "probe": "grep:foundation/ledger.py::LEDGER-SEGMENT-1",
+   "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+  },
+  {
+   "id": "lesson-2026-12-01-pr-3105-failed-ci-three-times-on-checks-an-agent-can-run-bef",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "PR 3105 failed CI three times on checks an agent can run before pushing",
+   "body": "Root causes: regen_generated.sh not run after adding a doctrine file, and writeback record left the session empty. Fixes: writeback record fills the session from CLAUDE_CODE_REMOTE_SESSION_ID, and .githooks/pre-push (installed by a SessionStart hook) runs regen and writeback check before every push.",
+   "probe": "grep:foundation/writeback.py::WRITEBACK-SESSION-1",
+   "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+  },
+  {
+   "id": "lesson-2026-12-01-say-what-a-probe-shows",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Say what a probe shows",
+   "body": "CLAIMS-KIND-1: the claims page read 'verified against code' for every sentence, and 402 of the 409 sentences are checked only by a file existing or a text match in the repository. That shows the code is there. It does not show the code ran. The page now prints both counts from the registry so a reader does not take a text match for a live observation. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:foundation/claims.py::CLAIMS-KIND-1"
+  },
+  {
+   "id": "lesson-2026-12-01-six-failing-workflows-had-stale-paths-or-environment-depende",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "Six failing workflows had stale paths or environment-dependent tests",
+   "body": "funding-maintenance read business/funding (moved to instances/ultrastable/funding); index wrote the retired IP register; spinoff's test_ideas assumed no OIDC route, true locally and false in CI; claims probed blindspot.ultrastable.app after the spinoff was retired (410); branchsweep tried to delete branches in archived repos (20 of 22 delete 403s). Each is fixed at the cause.",
+   "probe": "grep:scripts/funding_verify.py::instances",
+   "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+  },
+  {
+   "id": "lesson-2026-12-01-a-test-that-makes-itself-true-closes-nothing",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A test that makes itself true closes nothing",
+   "body": "NATIVE-MODULE-1: the executor's one merged change of the day, #3144, was a single new test. It called require() in a repository of ES modules, wrote the standards register from inside the test, and looked for an entry the register does not hold. The executor now turns that shape away before it opens a pull request: CommonJS in a JavaScript file, a test that writes outside a temporary directory, and a change made only of tests the item does not name. The prompt states the same three rules. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:seed/worker/src/nativeexec.js::NATIVE-MODULE-1"
+  },
+  {
+   "id": "lesson-2026-12-01-a-shared-budget-needs-a-meter-on-each-spender",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A shared budget needs a meter on each spender",
+   "body": "QUOTA-METER-1: the workflow token's hourly API quota ran out several hours running on 2026-12-01 and no log said which loop spent it. The lane pass now prints what it started and ended with, and the collisions check prints how many calls it made and what the response headers say is left. The numbers land in the run logs, where the next reading of the spend comes from. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:scripts/lane.sh::QUOTA-METER-1"
+  },
+  {
+   "id": "lesson-2026-12-01-a-template-leak-is-counted-in-the-published-papers-and-page-",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A template leak is counted in the published papers and page data, and the research list page groups papers instead of repeating one row",
+   "body": "Rowan, 2026-12-01: the research papers read as stamped from a template and every entry on /research had identical formatting. foundation/prose.py now fails on placeholder text (an unfilled field, TODO, undefined, NaN, [object Object]) in research/papers and the page data, and binds the lesson no-template-leaks to its tests. site/research.js groups papers by how many findings hold and shows each paper's own opening line. Repeated phrasing across papers is checked where the papers are generated (the parallel research change), not here, so the two do not duplicate.",
+   "probe": "grep:foundation/prose.py::LEAK",
+   "session": "session_0156nqDv2LkwoVhTQKXeix15"
+  },
+  {
+   "id": "lesson-2026-12-02-a-smoke-repair-item-closed-on-a-grep-of-its-own-check-while-",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A smoke repair item closed on a grep of its own check while production stayed red",
+   "body": "Q-SMOKE-buffer-registration closed as already built (VACUOUS-CLOSE-1) because its done check grepped scripts/smoke_live.py, which always matches. smoke_issues.py now records each live result in ops/smoke-results.json and files items whose done check passes only when that live check passed.",
+   "probe": "grep:scripts/smoke_issues.py::SMOKE-DONE-LIVE-1",
+   "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+  },
+  {
+   "id": "lesson-2026-12-02-loop-yml-was-cancelled-on-every-takeover-because-the-loops-h",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "loop.yml was cancelled on every takeover because the loops had no time budget",
+   "body": "From 2026-11-27 the daily failover run took over and ran every loop in one pass, which outran the 6-minute job, so no pass wrote evidence. run_once now times each loop and defers the rest past LOOP_BUDGET_S; deferred loops run first next pass.",
+   "probe": "grep:foundation/launch.py::LOOP-BUDGET-1",
+   "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+  },
+  {
+   "id": "lesson-2026-12-02-a-retry-needs-to-know-what-went-wrong",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A retry needs to know what went wrong",
+   "body": "EXEC-FEEDBACK-1: when an executor pull request was closed without merging, its item went back to the queue with the words 'previous PR closed' and the next attempt started blind. The handoff step now reads which jobs failed on the closed head and keeps their names, and the executor's next prompt for that item carries them. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:seed/worker/src/handoff.js::EXEC-FEEDBACK-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-the-per-repository-pending-count-reads-its-partial-index-ins",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The per-repository pending count reads its partial index instead of the whole repository",
+   "body": "LIVE-PENDING-INDEX-1: the per-repository pending count from LIVE-STAMP-REPO-1 let the planner take the repo index and walk every row of the repository, 401 rows a call live and 65,256 rows in its first hour. INDEXED BY live_changes_pending reads 5 for the same count; the query-plan test ran and fails without the change and passes with it. Live: measured on ultrastable-org with EXPLAIN QUERY PLAN and meta.rows_read.",
+   "probe": "grep:seed/worker/src/livechanges.js::LIVE-PENDING-INDEX-1"
+  },
+  {
+   "id": "lesson-2026-12-02-the-completion-sweep-runs-daily-not-on-every-pull-request-ev",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The completion sweep runs daily, not on every pull request event",
+   "body": "The lane's sweep and drift probe were written for the daily run. When the pull_request trigger was added (LANE-DRAFT-1) their condition, anything but workflow_run, let them run on every opened, reopened and ready event, listing every branch and cleaning nine repositories each time. With the quota spent the branch list was an error message and the loop walked its words as branch names (lane run 46782157847). Both steps now run on the schedule or by hand, and an unreadable branch list sweeps nothing. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:scripts/completion_sweep.sh::SWEEP-DAILY-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-every-guarded-workflow-prints-the-api-quota-it-started-with",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Every guarded workflow prints the API quota it started with",
+   "body": "One lane pass spent 142 API calls (run 46779029687: 1020 at the start, 878 at the end) and the hourly quota was still gone by 00:41 UTC on 2026-12-02, so other loops spend most of it and none of them said how much. scripts/actions_guard.py runs first in 32 workflows; it now prints QUOTA-METER-2 with what was left. The drop between two lines names the spender. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:scripts/actions_guard.py::QUOTA-METER-2",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-the-daily-pass-no-longer-starts-a-backup-drill-it-cannot-fin",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The daily pass no longer starts a backup drill it cannot finish",
+   "body": "DRILL-NOT-INLINE-1: the 8-minute product-manager pass ran the full backup drill whenever its record was stale; the drill outgrew 15 minutes, every pass was cancelled before writing the record, and each one re-read every database (with the daily snapshot it held the tick in rows-read breach from 00:20 to 01:20 on 2026-12-02). The pass now only reports whether the drill is due; the new test ran and fails without the change and passes with it. Live: measured with D1 query analytics on ultrastable-org.",
+   "probe": "grep:foundation/blindspots.py::DRILL-NOT-INLINE-1"
+  },
+  {
+   "id": "lesson-2026-12-02-the-lane-s-own-run-and-the-worker-s-fallback-gate-are-not-fa",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The lane's own run and the Worker's fallback gate are not failed checks",
+   "body": "loopowner adopted pull requests 3216 and 3220 as ci-failed at 01:34 UTC on 2026-12-02 while their real jobs had just started. On 3216 the only failure was the lane's own run, which stopped on a spent API quota; on 3220 it was worker-gate, which says no to every workflow path by design. failed_checks now leaves both names out; a failing job still counts. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:foundation/loopowner.py::NOT-A-VERDICT-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-the-backup-drill-skips-the-boot-proof-s-scratch-databases",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The backup drill skips the boot proof's scratch databases",
+   "body": "DRILL-SCRATCH-1: 11 scratch boot-proof databases held 117 of the account's 222 MB, and exporting them put the weekly backup drill past its 15 minutes, so no drill has recorded since 2026-11-20. The drill now names them and never exports them; the new test ran and fails without the change and passes with it. Live: database sizes measured with the D1 list API on 2026-12-02.",
+   "probe": "grep:foundation/backup.py::DRILL-SCRATCH-1"
+  },
+  {
+   "id": "lesson-2026-12-02-the-knowledge-graph-pass-reads-the-graph-once-instead-of-fou",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The knowledge-graph pass reads the graph once instead of four times",
+   "body": "KG-ONE-READ-1: the knowledge-graph pass read all 26,195 nodes twice and all 5,401 edges four times, about 85,000 rows in the minute it ran, which tipped the org database over its 120,000-row hourly budget every six hours. It now reads each once and analyses its own writes in memory; the new test ran and fails without the change and passes with it, and shows the in-memory graph analyses the same as a fresh read. Live: measured with d1AnalyticsAdaptiveGroups on ultrastable-org.",
+   "probe": "grep:seed/worker/src/datagraph.js::KG-ONE-READ-1"
+  },
+  {
+   "id": "lesson-2026-12-02-the-criticality-panel-shows-k-to-three-figures-and-who-drove",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The criticality panel shows k to three figures and who drove the deploys",
+   "body": "The dashboard printed k = 105.204 from ops/criticality.jsonl (93 verified deploys over a cost of 0.884). Six figures tripped the site's own NUMFMT-1 test, so the fast job went red on every pull request from 02:19 UTC on 2026-12-02. The same record says self_deploys 0 and 79 deploys from an outside session, which the headline left out. scripts/build_dashboard.py now prints k with three figures and both counts, and the note says what the denominator holds. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:scripts/build_dashboard.py::CRIT-HEADLINE-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-ciwatch-ran-its-whole-pass-twice-in-every-run",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "ciwatch ran its whole pass twice in every run",
+   "body": "The quota meter (QUOTA-METER-2) showed 208 to 242 API calls going between a ciwatch start and the next reading on 2026-12-02 (02:05 to 02:12, 01:55 to 01:59, 02:15 to 02:18 UTC). The workflow ran the pass, pushed the ledger, reset to main and ran the pass again only to write the item files a second time. Those files are untracked and a hard reset leaves untracked files alone, so the second pass was all cost. It is gone. Prediction: the drop after a ciwatch start is at most 140 calls within 2 h of the merge. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:.github/workflows/ciwatch.yml::CIWATCH-ONE-SCAN-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-each-foundation-command-prints-the-api-quota-left-when-it-en",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Each foundation command prints the API quota left when it ends",
+   "body": "QUOTA-METER-2 showed the executor workflow starting at 1438 calls and the next reading at 1117 three minutes later (01:52 to 01:55 UTC, 2026-12-02), but an executor run is nine commands and nothing said which one spent them. foundation/__main__.py now prints QUOTA-METER-3 to stderr after every command on an Actions runner, except in the checks workflow where the test jobs start hundreds of commands. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:foundation/__main__.py::QUOTA-METER-3",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-posts-whole-1-the-number-gate-read-a-post-one-character-at-a",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "POSTS-WHOLE-1: the number gate read a post one character at a time",
+   "body": "foundation/research.py unsourced joined each post string by character, so 2026 was checked as 2, 0, 2 and 6. The gate passed only while every digit happened to be a measured value; when no measure read 6 the chen-stratton paper was held back and tests-b and foundation went red on main and on every open pull request. A post is now read whole; the test is PostsWhole in tests/foundation/test_research.py and passes. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:foundation/research.py::POSTS-WHOLE-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
   }
  ]
 }

@@ -187,5 +187,15 @@ class RemoteSweep(unittest.TestCase):
         ledger = (tmp / B.LEDGER).read_text().strip().splitlines()
         self.assertIn('"sha": "s1"', ledger[-1])
 
+    def test_archived_repository_is_skipped_without_a_delete(self):
+        calls = []
+        def fetch(method, url, headers):
+            calls.append(method)
+            return (200, {"default_branch": "main", "archived": True}) if url.endswith("/repos/o/old") else (404, None)
+        tmp = Path(tempfile.mkdtemp(prefix="ultrastable-test-bs2-")); self.addCleanup(shutil.rmtree, tmp, True)
+        out = B.remote_prune(["o/old"], "t", fetch=fetch, root=tmp, now=1)
+        self.assertEqual(out["remote"], [{"repo": "o/old", "skipped": "archived"}])
+        self.assertEqual(calls, ["GET"])
+
     def test_policy_lists_the_fleet(self):
         self.assertIn("ultrastable/practical-solutions", B.policy().get("fleet_repos", []))

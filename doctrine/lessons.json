@@ -124,7 +124,7 @@
    "id": "no-template-leaks",
    "lesson": "No placeholder or template text reaches a live page.",
    "source": "Rowan, 2026-11-25 (red team)",
-   "enforced_by": [],
+   "enforced_by": [{"kind": "test", "ref": "tests/foundation/test_prose.py::test_template_leak_is_caught"}, {"kind": "test", "ref": "tests/foundation/test_prose.py::test_published_papers_pass"}],
    "item": "Q-LESSON-no-template-leaks"
   },
   {

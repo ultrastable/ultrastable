@@ -53,6 +53,7 @@
   python3 -m foundation fleetcontract [--check|--live [--apply|--record]|--probe ID|--list]   FLEET-CONTRACT-1: one contract per system; statements hold front to back and back to front
   python3 -m foundation selfcompliance [--run [--apply]|--probe ID|--check]   SELF-COMPLIANCE-1: every component audited by its own check, one compliant-of-audited figure, failures repaired or filed
   python3 -m foundation tenantstd [--check [--tenant PATH]|--scaffold PATH --slug S|--measure PATH|--table PATH...|--live]   TENANT-STANDARD-1: one standard, one scaffold and one check for every tenant repository
+  python3 -m foundation stewardship [--check|--report]   STEWARDSHIP-1: every component of every system has a monitoring and an improving manager
   python3 -m foundation managers [--check|--report [--with-live]|--live]   MANAGERS-1: every manager role is a running loop that owns code; the seed carries every manager
   python3 -m foundation fleetmap [--check|--drift [--apply]|--probe REPO|--list]   FLEET-MAP-1: one map of every repository; a copy that differs from its source is never ok
   python3 -m foundation surfaces [--check|--render|--plan [github|wellknown|publiccode]] [--root DIR]   SYSTEM-MANIFEST-1: one manifest per system; every surface rendered from it
@@ -77,6 +78,7 @@
   python3 -m foundation loops [--verify|--list]                           the loop registry and its closing verifier
   python3 -m foundation kernel [--check|--lint FILE...|--metrics FILE...] the doctrine kernel as code
   python3 -m foundation kernel9 [--check [--json]]  KERNEL-9-1: kernel 9.2.0 clauses each bound to an existing enforcer and metric, byte budgets, vetoed irreversible step classes
+  python3 -m foundation prose [--check]                                    PROSE-1: no placeholder or template text in the published papers or the page data
   python3 -m foundation userbackend [--check|--scan]                      USER-BACKEND-1: no raw backend error reaches a user; one shared module per fix, every Worker consumes it
   python3 -m foundation standingorder [--check|--lint FILE...|--file-items|--baseline]  CODE-ONLY-ORDER: decisions live in code the system consumes; no report hands a decision to the owner
   python3 -m foundation directive [--check|--lint FILE...|--ledger|--probe|--bootstrap] the guiding directive as code
@@ -448,6 +450,9 @@ def main(argv=None) -> int:
     if _av[:1] == ["managers"]:
         from . import managers
         return managers.main(_av[1:])
+    if _av[:1] == ["stewardship"]:
+        from . import stewardship
+        return stewardship.main(_av[1:])
     if _av[:1] == ["surfaces"]:
         from . import surfaces
         return surfaces.main(_av[1:])
@@ -832,5 +837,29 @@ def main(argv=None) -> int:
     return 0 if rep["status"] == "ok" else 2
 
 
+def quota_after(name, run=None, env=None):
+    """QUOTA-METER-3 (2026-12-02): QUOTA-METER-2 prints what a workflow starts with, which showed about 300 API calls going in an executor run
+    (1438 to 1117 between 01:52 and 01:55 UTC) but not which of its nine commands spent them. On an Actions runner every `foundation NAME`
+    command prints what is left when it ends. Reading the quota is not counted against it; an unreadable quota prints as unread."""
+    env = os.environ if env is None else env
+    # not in `checks`: the test jobs start hundreds of these commands and must not each pay a network call or print an extra line
+    # not for a command another foundation command started: `queue` keeps the output of the probes it runs as evidence, and the meter line
+    # ended up in that evidence (fleet run 46801968268). Only the command the workflow itself started prints.
+    if not (env.get("GITHUB_ACTIONS") and (env.get("GH_TOKEN") or env.get("GITHUB_TOKEN"))) or env.get("GITHUB_WORKFLOW") == "checks" or env.get("FOUNDATION_NESTED") not in (None, "", str(os.getpid())):
+        return None
+    import subprocess
+    try:
+        r = (run or subprocess.run)(["gh", "api", "rate_limit", "--jq", ".resources.core.remaining"], capture_output=True, text=True, timeout=20)
+        left = r.stdout.strip() if not r.returncode and r.stdout.strip().isdigit() else "unread"
+    except Exception:  # the meter never changes a command's result
+        left = "unread"
+    print(f"{name}: QUOTA-METER-3: {left} API calls left after foundation {name}", file=sys.stderr)
+    return left
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    os.environ.setdefault("FOUNDATION_NESTED", str(os.getpid()))  # children inherit it and stay quiet
+    try:
+        sys.exit(main())
+    finally:
+        quota_after(sys.argv[1] if len(sys.argv) > 1 else "help")

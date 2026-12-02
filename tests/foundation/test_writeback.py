@@ -136,3 +136,14 @@ class DependabotExempt(unittest.TestCase):
         self.assertTrue(writeback.dependabot_only("dependabot[bot]\ndependabot[bot]\n"))
         self.assertFalse(writeback.dependabot_only("dependabot[bot]\nRowan\n"))
         self.assertFalse(writeback.dependabot_only(""))
+
+
+class EnvSession(unittest.TestCase):
+    def test_cloud_session_id_becomes_trailer_form(self):
+        import os
+        from unittest import mock
+        from foundation import writeback
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_REMOTE_SESSION_ID": "cse_ABC123"}):
+            self.assertEqual(writeback._env_session(), "session_ABC123")
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_REMOTE_SESSION_ID": ""}):
+            self.assertEqual(writeback._env_session(), "")

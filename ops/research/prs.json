@@ -1,14 +1,462 @@
 {
 "schema": "research-prs/1",
 "source": "GitHub REST pulls?state=closed, last 500 closed pull requests",
-"fetched_at": "2026-12-01T12:10:16Z",
+"fetched_at": "2026-12-02T03:05:10Z",
 "note": "author: session = a code agent session under the owner's account (outside input); system-actions / system-app = opened by the system's own workflows or GitHub App",
 "prs": [
+{
+"repo": "ultrastable/ultrastable",
+"number": 3246,
+"created_at": "2026-12-02T02:39:11Z",
+"merged_at": "2026-12-02T02:59:33Z",
+"author": "system-actions"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3245,
+"created_at": "2026-12-02T02:37:58Z",
+"merged_at": "2026-12-02T02:51:41Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3241,
+"created_at": "2026-12-02T02:36:13Z",
+"merged_at": "2026-12-02T02:59:38Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3240,
+"created_at": "2026-12-02T02:32:29Z",
+"merged_at": "2026-12-02T03:02:17Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3236,
+"created_at": "2026-12-02T02:22:26Z",
+"merged_at": "2026-12-02T02:34:32Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3235,
+"created_at": "2026-12-02T02:21:30Z",
+"merged_at": "2026-12-02T02:34:36Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3233,
+"created_at": "2026-12-02T01:35:44Z",
+"merged_at": "2026-12-02T01:59:43Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3232,
+"created_at": "2026-12-02T01:32:22Z",
+"merged_at": "2026-12-02T01:46:17Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3220,
+"created_at": "2026-12-02T00:54:37Z",
+"merged_at": "2026-12-02T01:44:32Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3216,
+"created_at": "2026-12-02T00:49:32Z",
+"merged_at": "2026-12-02T01:44:38Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3212,
+"created_at": "2026-12-02T00:34:55Z",
+"merged_at": "2026-12-02T00:40:58Z",
+"author": "system-app"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3209,
+"created_at": "2026-12-02T00:26:20Z",
+"merged_at": "2026-12-02T00:31:44Z",
+"author": "system-app"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3208,
+"created_at": "2026-12-02T00:19:05Z",
+"merged_at": "2026-12-02T00:28:08Z",
+"author": "system-actions"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3200,
+"created_at": "2026-12-02T00:18:31Z",
+"merged_at": "2026-12-02T00:31:55Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3194,
+"created_at": "2026-12-02T00:17:55Z",
+"merged_at": "2026-12-02T00:34:24Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3169,
+"created_at": "2026-12-02T00:10:50Z",
+"merged_at": "2026-12-02T00:27:08Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3162,
+"created_at": "2026-12-01T23:50:59Z",
+"merged_at": "2026-12-02T00:26:33Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3156,
+"created_at": "2026-12-01T23:28:31Z",
+"merged_at": "2026-12-02T00:17:13Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3155,
+"created_at": "2026-12-01T23:26:45Z",
+"merged_at": "2026-12-01T23:42:34Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3154,
+"created_at": "2026-12-01T23:24:44Z",
+"merged_at": "2026-12-02T00:02:37Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3153,
+"created_at": "2026-12-01T23:06:50Z",
+"merged_at": "2026-12-01T23:42:22Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3152,
+"created_at": "2026-12-01T23:05:19Z",
+"merged_at": "2026-12-01T23:42:43Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3150,
+"created_at": "2026-12-01T23:03:29Z",
+"merged_at": "2026-12-01T23:42:48Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3146,
+"created_at": "2026-12-01T22:31:36Z",
+"merged_at": "2026-12-01T22:57:49Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3145,
+"created_at": "2026-12-01T22:19:46Z",
+"merged_at": "2026-12-01T22:47:39Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3144,
+"created_at": "2026-12-01T22:17:09Z",
+"merged_at": "2026-12-01T22:54:17Z",
+"author": "system-app"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3143,
+"created_at": "2026-12-01T22:15:50Z",
+"merged_at": "2026-12-01T22:54:36Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3142,
+"created_at": "2026-12-01T22:13:46Z",
+"merged_at": "2026-12-01T22:54:44Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3141,
+"created_at": "2026-12-01T22:09:47Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3140,
+"created_at": "2026-12-01T22:08:58Z",
+"merged_at": "2026-12-01T22:34:14Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3139,
+"created_at": "2026-12-01T21:52:50Z",
+"merged_at": "2026-12-01T22:54:26Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3138,
+"created_at": "2026-12-01T21:51:43Z",
+"merged_at": "2026-12-01T22:41:41Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3137,
+"created_at": "2026-12-01T21:48:50Z",
+"merged_at": "2026-12-01T22:29:55Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3136,
+"created_at": "2026-12-01T21:46:05Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3134,
+"created_at": "2026-12-01T21:45:13Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3133,
+"created_at": "2026-12-01T21:42:35Z",
+"merged_at": "2026-12-01T22:47:55Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3130,
+"created_at": "2026-12-01T21:16:29Z",
+"merged_at": "2026-12-01T21:43:55Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3129,
+"created_at": "2026-12-01T21:14:52Z",
+"merged_at": "2026-12-02T00:24:23Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3127,
+"created_at": "2026-12-01T21:07:04Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3126,
+"created_at": "2026-12-01T21:06:31Z",
+"merged_at": "2026-12-01T22:55:13Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3125,
+"created_at": "2026-12-01T21:06:25Z",
+"merged_at": "2026-12-01T22:31:43Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3124,
+"created_at": "2026-12-01T21:04:13Z",
+"merged_at": "2026-12-01T22:31:55Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3123,
+"created_at": "2026-12-01T21:03:20Z",
+"merged_at": "2026-12-01T21:40:11Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3122,
+"created_at": "2026-12-01T21:02:27Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3121,
+"created_at": "2026-12-01T21:01:44Z",
+"merged_at": "2026-12-01T21:56:34Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3120,
+"created_at": "2026-12-01T20:59:55Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3119,
+"created_at": "2026-12-01T20:59:51Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3117,
+"created_at": "2026-12-01T20:57:53Z",
+"merged_at": "2026-12-01T23:04:39Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3116,
+"created_at": "2026-12-01T20:55:47Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3115,
+"created_at": "2026-12-01T20:53:52Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3114,
+"created_at": "2026-12-01T20:51:57Z",
+"merged_at": "2026-12-01T23:20:31Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3113,
+"created_at": "2026-12-01T20:51:50Z",
+"merged_at": "2026-12-01T21:28:52Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3112,
+"created_at": "2026-12-01T20:49:42Z",
+"merged_at": "2026-12-01T21:56:27Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3111,
+"created_at": "2026-12-01T20:48:34Z",
+"merged_at": "2026-12-01T22:39:01Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3110,
+"created_at": "2026-12-01T20:48:10Z",
+"merged_at": "2026-12-01T21:57:56Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3109,
+"created_at": "2026-12-01T20:48:03Z",
+"merged_at": "2026-12-01T22:28:01Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3108,
+"created_at": "2026-12-01T20:41:45Z",
+"merged_at": "2026-12-01T21:56:21Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3107,
+"created_at": "2026-12-01T20:41:10Z",
+"merged_at": "2026-12-01T20:49:53Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3106,
+"created_at": "2026-12-01T20:40:53Z",
+"merged_at": null,
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3105,
+"created_at": "2026-12-01T20:37:38Z",
+"merged_at": "2026-12-02T00:05:41Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3098,
+"created_at": "2026-12-01T18:31:04Z",
+"merged_at": "2026-12-01T18:48:15Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3097,
+"created_at": "2026-12-01T18:15:13Z",
+"merged_at": "2026-12-01T18:30:05Z",
+"author": "session"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3093,
+"created_at": "2026-12-01T17:37:35Z",
+"merged_at": "2026-12-01T18:02:53Z",
+"author": "session"
+},
 {
 "repo": "ultrastable/ultrastable",
 "number": 3077,
 "created_at": "2026-12-01T11:58:30Z",
 "merged_at": "2026-12-01T12:07:06Z",
+"author": "system-app"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 3054,
+"created_at": "2026-12-01T03:02:28Z",
+"merged_at": null,
 "author": "system-app"
 },
 {
@@ -160,6 +608,20 @@
 },
 {
 "repo": "ultrastable/ultrastable",
+"number": 2924,
+"created_at": "2026-11-30T00:34:30Z",
+"merged_at": null,
+"author": "system-app"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2922,
+"created_at": "2026-11-30T00:04:36Z",
+"merged_at": null,
+"author": "system-app"
+},
+{
+"repo": "ultrastable/ultrastable",
 "number": 2920,
 "created_at": "2026-11-29T20:18:51Z",
 "merged_at": "2026-11-29T20:35:46Z",
@@ -199,6 +661,13 @@
 "created_at": "2026-11-28T14:35:37Z",
 "merged_at": null,
 "author": "system-actions"
+},
+{
+"repo": "ultrastable/ultrastable",
+"number": 2895,
+"created_at": "2026-11-28T14:04:07Z",
+"merged_at": null,
+"author": "system-app"
 },
 {
 "repo": "ultrastable/ultrastable",
@@ -3034,475 +3503,6 @@
 "created_at": "2026-11-21T16:24:31Z",
 "merged_at": "2026-11-21T18:14:28Z",
 "author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1760,
-"created_at": "2026-11-21T16:22:12Z",
-"merged_at": "2026-11-21T16:56:44Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1759,
-"created_at": "2026-11-21T16:19:24Z",
-"merged_at": "2026-11-21T16:21:05Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1750,
-"created_at": "2026-11-21T15:19:40Z",
-"merged_at": "2026-11-21T15:21:12Z",
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1747,
-"created_at": "2026-11-21T14:55:12Z",
-"merged_at": "2026-11-21T15:02:14Z",
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1746,
-"created_at": "2026-11-21T14:53:27Z",
-"merged_at": null,
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1745,
-"created_at": "2026-11-21T14:48:48Z",
-"merged_at": "2026-11-21T14:51:03Z",
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1744,
-"created_at": "2026-11-21T14:03:58Z",
-"merged_at": "2026-11-21T14:11:13Z",
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1740,
-"created_at": "2026-11-21T13:41:28Z",
-"merged_at": "2026-11-21T13:44:37Z",
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1739,
-"created_at": "2026-11-21T13:23:39Z",
-"merged_at": "2026-11-21T13:29:58Z",
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1615,
-"created_at": "2026-11-21T12:18:04Z",
-"merged_at": "2026-11-21T12:20:31Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1492,
-"created_at": "2026-11-21T12:04:07Z",
-"merged_at": "2026-11-21T12:10:57Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1462,
-"created_at": "2026-11-21T12:02:17Z",
-"merged_at": "2026-11-21T12:18:38Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1461,
-"created_at": "2026-11-21T11:59:07Z",
-"merged_at": "2026-11-21T12:02:26Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1460,
-"created_at": "2026-11-21T11:56:50Z",
-"merged_at": "2026-11-21T12:01:04Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1459,
-"created_at": "2026-11-21T11:56:39Z",
-"merged_at": "2026-11-21T16:55:23Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1381,
-"created_at": "2026-11-21T11:50:42Z",
-"merged_at": "2026-11-21T11:55:47Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1380,
-"created_at": "2026-11-21T11:47:46Z",
-"merged_at": "2026-11-21T12:30:31Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1360,
-"created_at": "2026-11-21T11:45:58Z",
-"merged_at": "2026-11-21T11:52:19Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1345,
-"created_at": "2026-11-21T11:45:11Z",
-"merged_at": "2026-11-21T16:52:36Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1312,
-"created_at": "2026-11-21T11:43:30Z",
-"merged_at": null,
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1302,
-"created_at": "2026-11-21T11:40:06Z",
-"merged_at": "2026-11-21T11:43:54Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1268,
-"created_at": "2026-11-21T11:34:12Z",
-"merged_at": "2026-11-21T11:42:40Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1203,
-"created_at": "2026-11-21T11:25:42Z",
-"merged_at": "2026-11-21T11:28:22Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1188,
-"created_at": "2026-11-21T11:25:01Z",
-"merged_at": null,
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1100,
-"created_at": "2026-11-21T11:21:14Z",
-"merged_at": "2026-11-21T11:25:02Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1099,
-"created_at": "2026-11-21T11:21:06Z",
-"merged_at": "2026-11-21T11:25:17Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1098,
-"created_at": "2026-11-21T11:17:38Z",
-"merged_at": "2026-11-21T11:20:53Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1097,
-"created_at": "2026-11-21T11:08:48Z",
-"merged_at": "2026-11-21T11:18:14Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1096,
-"created_at": "2026-11-21T11:07:53Z",
-"merged_at": "2026-11-21T11:41:52Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1095,
-"created_at": "2026-11-21T11:07:51Z",
-"merged_at": "2026-11-21T11:16:44Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1094,
-"created_at": "2026-11-21T11:04:48Z",
-"merged_at": null,
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1093,
-"created_at": "2026-11-21T11:00:44Z",
-"merged_at": "2026-11-21T11:05:41Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1092,
-"created_at": "2026-11-21T10:56:13Z",
-"merged_at": "2026-11-21T11:03:39Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1091,
-"created_at": "2026-11-21T10:51:48Z",
-"merged_at": "2026-11-21T10:55:05Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 1090,
-"created_at": "2026-11-21T10:48:05Z",
-"merged_at": "2026-11-21T10:50:56Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 985,
-"created_at": "2026-11-21T10:43:43Z",
-"merged_at": null,
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 984,
-"created_at": "2026-11-21T10:43:43Z",
-"merged_at": "2026-11-21T10:47:25Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 937,
-"created_at": "2026-11-21T10:42:02Z",
-"merged_at": "2026-11-21T11:30:10Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 936,
-"created_at": "2026-11-21T10:40:05Z",
-"merged_at": "2026-11-21T11:17:02Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 935,
-"created_at": "2026-11-21T10:39:55Z",
-"merged_at": "2026-11-21T11:12:54Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 934,
-"created_at": "2026-11-21T10:39:09Z",
-"merged_at": "2026-11-21T10:39:34Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 933,
-"created_at": "2026-11-21T10:35:58Z",
-"merged_at": null,
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 932,
-"created_at": "2026-11-21T10:35:27Z",
-"merged_at": "2026-11-21T10:38:08Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 931,
-"created_at": "2026-11-21T10:25:07Z",
-"merged_at": "2026-11-21T10:55:52Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 930,
-"created_at": "2026-11-21T10:22:15Z",
-"merged_at": "2026-11-21T10:28:27Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 929,
-"created_at": "2026-11-21T10:19:55Z",
-"merged_at": "2026-11-21T10:34:11Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 850,
-"created_at": "2026-11-21T10:11:36Z",
-"merged_at": "2026-11-21T10:22:58Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 848,
-"created_at": "2026-11-21T09:59:58Z",
-"merged_at": "2026-11-21T10:18:07Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 847,
-"created_at": "2026-11-21T09:59:36Z",
-"merged_at": null,
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 846,
-"created_at": "2026-11-21T09:58:31Z",
-"merged_at": "2026-11-21T11:08:19Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 845,
-"created_at": "2026-11-21T09:56:03Z",
-"merged_at": "2026-11-21T10:01:35Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 844,
-"created_at": "2026-11-21T09:55:09Z",
-"merged_at": "2026-11-21T10:08:52Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 843,
-"created_at": "2026-11-21T09:55:08Z",
-"merged_at": "2026-11-21T10:15:57Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 842,
-"created_at": "2026-11-21T09:45:02Z",
-"merged_at": "2026-11-21T09:50:49Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 841,
-"created_at": "2026-11-21T08:03:06Z",
-"merged_at": "2026-11-21T08:30:48Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 840,
-"created_at": "2026-11-21T08:01:32Z",
-"merged_at": "2026-11-21T09:10:55Z",
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 839,
-"created_at": "2026-11-21T07:52:44Z",
-"merged_at": "2026-11-21T08:01:42Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 838,
-"created_at": "2026-11-21T07:29:32Z",
-"merged_at": "2026-11-21T07:47:36Z",
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 837,
-"created_at": "2026-11-21T07:24:55Z",
-"merged_at": "2026-11-21T07:51:22Z",
-"author": "system-app"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 836,
-"created_at": "2026-11-21T02:02:07Z",
-"merged_at": "2026-11-21T07:41:28Z",
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 835,
-"created_at": "2026-11-20T21:09:40Z",
-"merged_at": "2026-11-20T21:09:58Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 834,
-"created_at": "2026-11-20T21:00:29Z",
-"merged_at": "2026-11-20T21:06:59Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 833,
-"created_at": "2026-11-20T20:49:54Z",
-"merged_at": "2026-11-21T07:33:33Z",
-"author": "system-actions"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 832,
-"created_at": "2026-11-20T20:49:18Z",
-"merged_at": "2026-11-20T20:54:47Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 831,
-"created_at": "2026-11-20T20:48:34Z",
-"merged_at": "2026-11-20T20:54:27Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 830,
-"created_at": "2026-11-20T20:47:42Z",
-"merged_at": "2026-11-20T21:13:13Z",
-"author": "session"
-},
-{
-"repo": "ultrastable/ultrastable",
-"number": 829,
-"created_at": "2026-11-20T20:47:02Z",
-"merged_at": "2026-11-21T01:31:53Z",
-"author": "system-actions"
 }
 ]
 }

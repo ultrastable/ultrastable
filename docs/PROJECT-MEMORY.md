@@ -8,8 +8,27 @@
 
 This file is the single source of truth for project memory. Chat memory, tool memory and platform memory stores are read-only pointers to this file and are never edited as a record. Every session starts by reading this file and ends by updating it. Nothing is done until it is deployed end to end; every open item is an issue or an owner card with a default in effect and a closing probe.
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
+- 2026-12-02: Print the API quota left after each foundation command on a runner (QUOTA-METER-3) (#3241)
+- 2026-12-02: redmain: repair a red deploy gate (#3246)
+- 2026-12-02: Show k to three figures with who drove the deploys (CRIT-HEADLINE-1) (#3245)
+- 2026-12-02: The knowledge-graph pass reads the graph once instead of four times (#3235)
+- 2026-12-02: The backup drill skips the boot proof's scratch databases (#3236)
+- 2026-12-02: Do not adopt a PR as ci-failed for the lane's own run or the fallback gate (NOT-A-VERDICT-1) (#3233)
+- 2026-12-02: The daily pass no longer starts a backup drill it cannot finish (#3232)
+- 2026-12-02: Print the API quota at the start of every guarded workflow (QUOTA-METER-2) (#3216)
+- 2026-12-02: Run the completion sweep daily, not on every PR event (SWEEP-DAILY-1) (#3220)
+- 2026-12-02: queue: closing-probe verdicts for 36 item(s) (QUEUE-PERSIST-1) (part 2/2) [skip ci]
+- 2026-12-02: queue: closing-probe verdicts for 36 item(s) (QUEUE-PERSIST-1) (part 1/2) [skip ci]
+- 2026-12-02: ZERO-MINUTES-1: worker merged #3212
+- 2026-12-02: chore(cleanroom): record the clean-room bootstrap run (CLEANROOM-1) [skip ci] (#3212)
+- 2026-12-02: The per-repository pending count reads its partial index instead of the whole repository (#3194)
+- 2026-12-02: branchsweep: merge the branches main lacks (#3208)
+- 2026-12-02: Time-box the loop pass, and close smoke items only on a live pass (#3169)
+- 2026-12-02: Print what the lane and the collisions check spend of the API quota (#3162)
+- 2026-12-02: PROSE-1: count template leaks in the papers; group the research list page (#3129)
+- 2026-12-02: Stop the executor shipping a test that makes its own item true (#3156)
 - 2026-12-01: fix(stalls): bound evidence ledgers, fleet runs after a failure, prbound first-label cap, no update-branch over running checks (#3114)
 - 2026-12-01: ZERO-MINUTES-1: worker merged #3117
 - 2026-12-01: research: remove the formulaic voice, add a lint that keeps it out (#3117)
@@ -1137,3 +1156,6 @@ Rowan: "Ashby's website is a wealth of useful information to incorporate in Ultr
 
 ## 2026-11-27: round 2 lands as ten bounded slices (Session: session_0156nqDroaiS542i2iu8RdAL)
 Slice 1 carries the requirement-id forms and reuse report in `scripts/spec_ids.py`, the protected-path reason check in `scripts/protected_paths.py` and the self-host record parser in `workers/tools/selfhost_check.py` and `review_gate.py`, with their tests; the duplicate-definition check of `spec_ids --check` stays strict. Protected paths of a split landing travel in one slice, the first. Generated files are left to main's regeneration (PR-NO-GENERATED-1).
+
+## 2026-12-01: every component has managers (STEWARDSHIP-1)
+Rowan: "All ultra-stable apps must be fully autonomous and fully self-improving. They all must have managers capable of monitoring and improving the entire system and every component, everything." `foundation/stewardship.py` reads every component from code (live repos, their Workers and front ends in `doctrine/fleet-map.json`, every workflow, platform D1/KV stores, the seed kernel) and fails `checks` when one has no kind in `doctrine/stewardship.json`. Each kind names a monitoring and an improving manager from `seed/autonomy/managers.json`, so seeded systems carry them, each with a registered loop. First run: 96 components, none unmanaged.

@@ -28,7 +28,7 @@ Beer's coordination and policy functions are not covered by this study. Nor is h
 All three checks come from the system's ledgers.
 
 1. Share of manager roles in doctrine/managers.json that name code, a clock, a closing probe and the code that settles what they file: 1.0 (limit >= 1.0, n = 18). Holds.
-2. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1145). Holds.
+2. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1192). Holds.
 3. Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending: 1.0 (limit >= 1.0, n = 7). Holds.
 
 ## Beer's model and ours
@@ -36,8 +36,8 @@ All three checks come from the system's ledgers.
 - Reading. The source was not machine-read for this paper: its argument is stated in our own words from the publication's well-known content, with no quotation, and a reader should check the claim against the source linked above.
 - Mapping. Mapping an AI system's managers onto Beer's five systems is our interpretation; this paper measures that each manager is closed (owns code, clock, probe, settler) and that deploys are proven live by an independent read, not that the mapping is the only valid one.
 - Scope. Beer's model is also a claim about people in organizations; nothing here is a claim about people.
-- Scale. One organization: 500 closed pull requests (388 merged) over 10.64 days. Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were.
-- Who wrote the changes. 89% of merged pull requests in the window were opened by code agent sessions run under the owner's account, not by the system's own loops. The latest criticality tick puts the system in the driven regime with 0 self-originated deploys, so most of the work measured here was started from outside.
+- Scale. One organization: 500 closed pull requests (381 merged) over 10.44 days. Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were.
+- Who wrote the changes. 91% of merged pull requests in the window were opened by code agent sessions run under the owner's account, not by the system's own loops. The latest criticality tick puts the system in the driven regime with 0 self-originated deploys, so most of the work measured here was started from outside.
 - Review by construction. Ultrastable has no human review step, so a short open-to-merge time is partly a consequence of the design. The real test of the design is quality: the revert and deploy-verification findings, which can fail.
 - Revert share counts commits whose subject starts with Revert; a fix that undoes a change without that word is not counted, so the figure is a lower bound.
 - Source. Book, version 1972; its findings may change in later versions.

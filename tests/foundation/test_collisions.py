@@ -109,3 +109,24 @@ class ApiRetry(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_the_check_counts_its_calls_and_reads_what_is_left(self):  # QUOTA-METER-1
+        import io, contextlib, os
+        from unittest import mock
+        from foundation import collisions as C
+        class R:
+            headers = {"x-ratelimit-remaining": "412", "x-ratelimit-limit": "1000"}
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return b"[]"
+        old, C.METER["calls"] = C._open, 0
+        C._open = lambda req, timeout=0: R()
+        try:
+            C._api("/a", "t"); C._api("/b", "t")
+            self.assertEqual((C.METER["calls"], C.METER["left"], C.METER["limit"]), (2, "412", "1000"))
+            out = io.StringIO()
+            with mock.patch.object(C, "prs", return_value=[]), mock.patch.dict(os.environ, {"PR_NUMBER": "5"}), contextlib.redirect_stdout(out):
+                self.assertEqual(C.main(["--prs"]), 0)
+            self.assertIn("QUOTA-METER-1: 2 API calls; 412 of 1000 left this hour", out.getvalue())
+        finally:
+            C._open = old

@@ -97,6 +97,15 @@ class ActionsGuard(unittest.TestCase):
         self.assertEqual(self._run({"paused": True, "essential": ["checks"]}, "checks"), 0)
         self.assertEqual(self._run({"paused": False, "paused_workflows": ["scout"], "essential": []}, "uiux"), 0)
 
+    def test_quota_meter_2_prints_what_is_left_and_never_fails(self):
+        guard = _load("actions_guard")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(guard.meter("ciwatch", lambda *a, **k: mock.Mock(returncode=0, stdout="412\n", stderr="")), "412")
+            self.assertEqual(guard.meter("ciwatch", lambda *a, **k: mock.Mock(returncode=1, stdout="", stderr="API rate limit exceeded")), "unread")
+        self.assertIn("ciwatch: QUOTA-METER-2: 412 API calls left at the start of the run", out.getvalue())
+        self.assertIn("ciwatch: QUOTA-METER-2: unread API calls left", out.getvalue())
+
     def test_us_24_r59_a_public_repository_is_exempt_from_the_pause_and_a_run_the_pause_cannot_cancel_fails(self):
         guard, old = _load("actions_guard"), os.getcwd()
         calls = []

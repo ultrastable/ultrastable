@@ -11,7 +11,10 @@ repo="${GITHUB_REPOSITORY:?}"; KEEP="main loop-evidence session-evidence audit-e
 # the daily lane sweep was red on each run for that reason alone (found by the liveness probe, 2026-11-12). Ask once; skip the issue steps when off.
 issues_on=$(timeout 30 "$_GH_BIN" api "repos/$repo" --jq .has_issues 2>/dev/null || echo true)
 git fetch -q origin "+refs/heads/*:refs/remotes/origin/*" || echo "fetch failed" >&2
-for b in $(gh api "repos/$repo/branches" --paginate --jq '.[].name'); do
+# SWEEP-DAILY-1 (2026-12-02): with the API quota spent the branch list came back as an error message and the loop walked its words as branch
+# names, one failing call each (lane run 46782157847). An unreadable list is unmeasured: nothing is swept and the pass says so.
+branches=$(gh api "repos/$repo/branches" --paginate --jq '.[].name') || { echo "completion-sweep: SWEEP-DAILY-1: branch list unreadable; nothing swept this pass"; exit 0; }
+for b in $branches; do
   case " $KEEP " in *" $b "*) continue;; esac
   # a branch whose tip is under a day old may be a session that has just started: never touch it
   [ $(( $(date +%s) - $(git log -1 --format=%ct "origin/$b" 2>/dev/null || echo 0) )) -lt 86400 ] && continue

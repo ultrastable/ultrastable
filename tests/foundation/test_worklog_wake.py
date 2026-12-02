@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
+# Copyright (c) Ultrastable
 """WORKLOG-WAKE-1: the worklog reap is woken only by a lane run that did its pass, and a newer wake never kills a running reap."""
 import pathlib
 import unittest

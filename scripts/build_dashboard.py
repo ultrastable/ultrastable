@@ -49,8 +49,16 @@ def build(root=ROOT) -> dict:
         sha, asof_at = "", ""
     cl = [json.loads(x) for x in (root / "ops/criticality.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()] if (root / "ops/criticality.jsonl").is_file() else []
     last = cl[-1] if cl else None
-    crit_head = f"k = {last['k']} ({last['gate']})" if last else "no tick recorded yet"
-    crit_rows = [[c, "met" if ok else "not met"] for c, ok in last["clauses"].items()] if last else []
+    # CRIT-HEADLINE-1 (2026-12-02): the panel printed k = 105.204, six figures from a cost of 0.884, which failed the site's own precision test
+    # (NUMFMT-1) on every pull request. It also read as "the system sustains itself" while the same record says 0 of its 93 verified deploys came
+    # from its own loops and 79 were driven by an outside session. k is shown to three figures with those two counts beside it.
+    crit_head, crit_rows = "no tick recorded yet", []
+    if last:
+        own, outside = last.get("self_deploys"), (last.get("origins") or {}).get("outside")
+        crit_head = f"k = {last['k']:.3g} ({last['gate']})"
+        if own is not None and outside is not None:
+            crit_head += f"; {own} of {last['verified_deploys']} verified deploys came from the system's own loops, {outside} from an outside session"
+        crit_rows = [[c, "met" if ok else "not met"] for c, ok in last["clauses"].items()]
     live = j(root, "instances/ultrastable/live-runtime.json")
     tenant0 = {
         "level": 0, "panels": [
@@ -75,7 +83,7 @@ def build(root=ROOT) -> dict:
              "note": "Every open item carries an owner, a trigger and a done check the system runs."},
             {"id": "criticality", "title": "Criticality", "source": "ops/criticality.jsonl",
              "headline": crit_head, "rows": crit_rows,
-             "note": "Ship. Verify. Spend less than it earns. Feed the next loop. k = verified deploys / (cost + human touches); below 1 the queue is limited to deploys and cost."},
+             "note": "Ship. Verify. Spend less than it earns. Feed the next loop. k = verified deploys / (cost + items held for the owner); below 1 the queue is limited to deploys and cost. A deploy an outside session drove is counted beside k, not inside it."},
             {"id": "trust", "title": "Earned autonomy", "source": "instances/ultrastable/trust-ledger.json",
              "headline": f"{len(rows)} trust rows", "rows": [[k, v] for k, v in sorted(rungs.items())],
              "note": "Autonomy widens per surface and action from graded predictions, never by itself."},

@@ -1,0 +1,12 @@
+{
+  "id": "Q-SCOUT-crewai-85046252",
+  "title": "Q-SCOUT-crewai-85046252: 1.15.46 (crewai)",
+  "body": "**Owner:** product-manager\n**Trigger:** every scout pass\n**Done check:** cmd:python3 -m foundation scout --decided Q-SCOUT-crewai-85046252\n**Prediction:** scout_undecided <= 0 within 336 h\n**Status:** open\n\nScout finding from crewai (agent orchestration), score 4.8, matched gap:shared-backend, gap:site-agent-protocol-parity, component:agents-roles, need:evals, need:deploy.\n1.15.46\nhttps://github.com/crewAIInc/crewAI/releases/tag/1.15.46\n\n What's Changed \n Features \n \n Add Jev Choice decision tool \n Create a temporary account when deploy or evals need a login \n Answer human feedback in chat and skip classification for exact options \n Give conversational agents a typed state \n Let chat callers set listed state fields \n Record how the \n\nDecide: adopt (ship the change that closes a gap or adds the capability) or decline with a reason, then record `python3 -m foundation scout --adopt Q-SCOUT-crewai-85046252 --outcome adopted|declined --reason ...`. The outcome re-weights this source.\n\n**Out of scope:** work the release note does not name, and a decision recorded without a reason.\n\n**Closing probe:** cmd:python3 -m foundation scout --decided Q-SCOUT-crewai-85046252\n\n**Vacuous:** 2026-12-02T03:13:08Z vacuous: the probe was never recorded failing on this item, so its pass cannot show the defect is gone; rewrite the probe so it fails while the defect exists\n",
+  "labels": [
+    "role:product-manager",
+    "growth",
+    "scout"
+  ],
+  "milestone": "Next",
+  "workstream": "Growth"
+}

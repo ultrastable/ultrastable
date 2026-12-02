@@ -1,0 +1,14 @@
+{
+  "id": "Q-AUDIT-actions-stuck",
+  "title": "Q-AUDIT-actions-stuck: fm-actions-stuck failing (fail): silentfail --actions approves or dispatches the run and dispatches the issue loop; fix the repository approval setting if it recurs",
+  "body": "**Owner:** operations\n**Trigger:** the daily failure audit files it; the executor takes it in driver order\n**Done check:** cmd:python3 -m foundation failure_audit --probe actions-stuck\n**Closing probe:** cmd:python3 -m foundation failure_audit --probe actions-stuck\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** silencing, loosening or deleting the detector; other failure modes\n**Status:** open\n\nFailure mode `fm-actions-stuck` detected by `actions-stuck`, failing since 2026-12-02T00:37:21Z.\nEvidence: {\n \"actions\": {\n  \"stuck_runs\": [],\n  \"remedied\": [],\n  \"idea_issues\": [],\n  \"errors\": [\n   \"runs: HTTP 403\",\n   \"idea issues: HTTP 403\"\n  ]\n }\n}\n\nSignature: d10b36aa74a5 (disposition: fix).\nSuspected root cause: workflow runs sit at action_required, or an issue made with the built-in token triggered nothing\nChanged since the last passing commit c4157434f8: `.claude/settings.json`, `.githooks/pre-push`, `.github/workflows/checks.yml`, `.github/workflows/coverage.yml`, `.github/workflows/executor.yml`, `.github/workflows/index.yml`, `.github/workflows/lane.yml`, `.github/workflows/outcome-watch.yml`, `.github/workflows/tenant-sync.yml`, `.github/workflows/worklog.yml`, `CHANGELOG.md`, `README.md` (and 184 more)\nRemedy: silentfail --actions approves or dispatches the run and dispatches the issue loop; fix the repository approval setting if it recurs\nFix the earliest cause, so the detector passes; do not weaken or remove the detector.\n\n**Closing probe:** cmd:python3 -m foundation failure_audit --probe actions-stuck\n",
+  "labels": [
+    "role:operations",
+    "audit",
+    "fix",
+    "agent-ready",
+    "p1"
+  ],
+  "milestone": "Now",
+  "workstream": "Failure modes"
+}

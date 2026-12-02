@@ -48,6 +48,7 @@ import fnmatch, os, subprocess
 PATH = "doctrine/loop-ownership.json"
 ISSUES = "docs/issues"
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".selfhost"}
+NOT_VERDICT = ("lane", "worker-gate")  # NOT-A-VERDICT-1: results that say nothing about the code on the head
 FAILED = {"FAILURE", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE", "ERROR"}
 PR_FIELDS = "number,title,isDraft,mergeable,labels,headRefName,headRefOid,author,statusCheckRollup,files"
 
@@ -154,7 +155,11 @@ def failed_checks(pr: dict) -> list:
     # started, so start order alone called it a verdict and the server adopted #3141 while its real jobs ran. The run id in each check's URL
     # names the workflow run it belongs to: a gate is a verdict only when a job of its own run did not skip.
     ran_in = {_run(c) for c in jobs if (c.get("conclusion") or c.get("state") or c.get("status") or "").upper() != "SKIPPED"}
+    # NOT-A-VERDICT-1 (2026-12-02, #3216 and #3220): the lane's own run on a pull request failed because the API quota was spent, and the
+    # Worker's fallback gate says no to every workflow path by design. Neither checked the code, yet each handed a pull request to the server
+    # as ci-failed while its real jobs were still running.
     return sorted({c.get("name") or c.get("context") or "?" for c in roll if (c.get("conclusion") or c.get("state") or "").upper() in FAILED
+                   and (c.get("name") or c.get("context")) not in NOT_VERDICT
                    and not (c.get("name") == "checks" and jobs and ((c.get("startedAt") or "") < job or not ran
                                                                      or (_run(c) and _run(c) not in ran_in)))})
 

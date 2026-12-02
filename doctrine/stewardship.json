@@ -1,0 +1,12 @@
+{
+ "_doc": "STEWARDSHIP-1 (Rowan, 2026-12-01: \"All ultra-stable apps must be fully autonomous and fully self-improving. They all must have managers capable of monitoring and improving the entire system and every component, everything\"). Every component of every live system in doctrine/fleet-map.json (the repository, each Worker it deploys, its public front end, each platform workflow, each D1/KV store named in a platform wrangler file, and the seed kernel) is matched to a kind here. Each kind names a manager that monitors it and a manager that improves it, each with a loop in instances/ultrastable/loop-registry.json. Both managers must be in seed/autonomy/managers.json, so every system made from the seed runs them. A component of no kind, a kind with an unknown manager or loop, or a component listed in `unmanaged` fails `python3 -m foundation stewardship --check` (in checks). `exempt` holds a component id with a reason only; there is none today.",
+ "kinds": {
+  "repo":      {"monitor": {"manager": "operations", "loop": "liveness"}, "improve": {"manager": "product-manager", "loop": "plussing"}},
+  "worker":    {"monitor": {"manager": "infrastructure-manager", "loop": "liveness"}, "improve": {"manager": "product-manager", "loop": "product-manager-pass"}},
+  "front-end": {"monitor": {"manager": "uiux-manager", "loop": "uiux-loop"}, "improve": {"manager": "design-manager", "loop": "insight-loop"}},
+  "workflow":  {"monitor": {"manager": "operations", "loop": "actions-budget"}, "improve": {"manager": "infrastructure-manager", "loop": "failure-audit"}},
+  "storage":   {"monitor": {"manager": "infrastructure-manager", "loop": "cost-guard"}, "improve": {"manager": "operations", "loop": "failure-audit"}},
+  "kernel":    {"monitor": {"manager": "portfolio-manager", "loop": "components"}, "improve": {"manager": "org-designer", "loop": "doctrine-amendment"}}
+ },
+ "exempt": {}
+}

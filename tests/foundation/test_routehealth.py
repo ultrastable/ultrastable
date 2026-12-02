@@ -32,5 +32,14 @@ class RouteHealth(unittest.TestCase):
         self.assertNotIn("workers-ai-glm", [a["id"] for a in agent_ladder.rungs(d, ENV)] if bad == H.demoted(d) else ["skip-clock"])
         self.assertTrue(H.probe(d, now=NOW)[0])
 
+    def test_a_refusal_says_why(self):
+        """SITE-BUDGET-1: the reply body's reason is in the canary row, not only the status."""
+        import io, urllib.error
+        def send(a, p, e):
+            raise urllib.error.HTTPError("https://x", 502, "Bad Gateway", {}, io.BytesIO(json.dumps({"errors": [{"code": "ai_run_failed", "detail": "AI budget: crawl mode allows one model call an hour"}]}).encode()))
+        rows = H.run(repo(), ENV, send, now=NOW)
+        self.assertIn("502", rows[0]["why"]); self.assertIn("crawl mode allows one model call an hour", rows[0]["why"])
+        self.assertEqual(H.said(ValueError("x")), "")
+
     def test_no_rows_is_not_a_pass(self):
         self.assertFalse(H.probe(repo(), now=NOW)[0])

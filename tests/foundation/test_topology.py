@@ -10,6 +10,19 @@ class Topology(unittest.TestCase):
     def test_declaration_is_consistent(self):
         self.assertEqual(T.check(), [])
 
+    def test_governed_workers_carry_the_instance_budget(self):
+        """SITE-BUDGET-1: the site and the console get the plan and the budget from the instance manifest; a missing or different value fails."""
+        t = T.load()
+        site = next(w for w in t["workers"] if w["id"] == "ultrastable-site")
+        self.assertEqual(T.budget_vars(T.REPO, site), [])
+        self.assertEqual(site["bindings"]["vars"]["CF_PLAN"], "paid")
+        bare = {"id": "ultrastable-site", "bindings": {"vars": {}}}
+        self.assertEqual(len(T.budget_vars(T.REPO, bare)), 2)
+        self.assertEqual(T.budget_vars(T.REPO, {"id": "ultrastable-tick", "bindings": {}}), [])
+        with tempfile.TemporaryDirectory() as d:
+            T.render(T.REPO, d)
+            self.assertEqual(json.loads((Path(d) / "ultrastable-dashboard.json").read_text())["vars"]["BUDGET_USD_PER_MONTH"], "30")
+
     def test_render_every_worker_with_live_bindings_only(self):
         with tempfile.TemporaryDirectory() as d:
             files = T.render(T.REPO, d)

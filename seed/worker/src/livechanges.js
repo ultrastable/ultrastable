@@ -94,7 +94,10 @@ export async function readLiveChanges(db, repo = null) {
   // LIVE-STAMP-REPO-1 (2026-12-01): the stamp held the pending count of every repository, so a merge or a classification in any of the seven
   // invalidated every repository's kept answer and the next reader walked its 400 rows again: 134 such reads an hour, the largest reader of the
   // org database while the tick ran lean on its rows-read budget. A repository's answer now depends only on its own pending rows.
-  const pending = repo ? await db.prepare('SELECT COUNT(*) AS n FROM live_changes WHERE substance IS NULL AND repo = ?').bind(repo).first()
+  // LIVE-PENDING-INDEX-1 (2026-12-02): left to itself the planner took live_changes_repo_merged (repo=?) and walked every row of the repository,
+  // 401 rows a call on the live database and 65,256 rows in the hour after LIVE-STAMP-REPO-1 deployed. The partial index holds only the
+  // unclassified rows: forced, the same count read 5.
+  const pending = repo ? await db.prepare('SELECT COUNT(*) AS n FROM live_changes INDEXED BY live_changes_pending WHERE substance IS NULL AND repo = ?').bind(repo).first()
     : await db.prepare('SELECT COUNT(*) AS n FROM live_changes WHERE substance IS NULL').first();
   const sig = repo && meta && meta.at ? await getOrg(db, SIG(repo)) : null, signed = Boolean(sig && sig.sig && sig.at === meta.at);
   const stamp = `${signed ? 's:' + sig.sig : (meta && meta.at) || ''}|${pending ? pending.n : ''}`, key = repo || '*';

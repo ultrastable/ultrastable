@@ -13,7 +13,7 @@
 // A run starts only for an item the single-shot lane already failed, at most MAX_RUNS_PER_ITEM times, and one tick advances one phase, so the cost of a
 // run is bounded by MAX_STEPS and the spend governor in budget.js still applies to every call. Nothing here needs a session, a desktop or a person.
 import { runCodeAgent, applyEdit, ADAPTERS, BLOCK_FORMAT } from './codeagent.js';
-import { guard, shrinkGuard, stubGuard, substanceGuard, orphanGuard, github, openPr, slugOf, deployFor, pathsIn, PROTECTED } from './nativeexec.js';
+import { guard, shrinkGuard, stubGuard, substanceGuard, orphanGuard, moduleGuard, github, openPr, slugOf, deployFor, pathsIn, PROTECTED } from './nativeexec.js';
 import { tenantOf } from './tenant.js';
 import { recordPlan, settlePlan, safely } from './decisions.js';
 
@@ -248,7 +248,7 @@ async function verify(env, db, r, now, agent) {
 
 async function integrate(db, gh, r, now) {
   const ss = await steps(db, r.id), files = [...overlay(ss).values()];
-  try { substanceGuard(files, p => files.find(f => f.path === p).fresh); orphanGuard(files, p => files.find(f => f.path === p).fresh); } catch (e) { return fail(db, r, now, String(e && e.message)); }
+  try { substanceGuard(files, p => files.find(f => f.path === p).fresh); orphanGuard(files, p => files.find(f => f.path === p).fresh); moduleGuard(files, p => files.find(f => f.path === p).fresh, String(r.item || '') + '\n' + String(r.detail || '')); } catch (e) { return fail(db, r, now, String(e && e.message)); }
   const authors = [...new Set(ss.map(s => s.adapter).filter(Boolean))].join(', ');
   const deploy = deployFor(files.map(f => f.path));
   const extra = `\n## Orchestrated run\n${ss.map(s => `${s.n}. ${s.title} (${s.paths.join(', ')})`).join('\n')}\nReview: ${r.review || 'not run'}\n\n## Handoff\nitem: ${r.item}\nagent: worker-orchestrator (${authors})\n${deploy ? `deploy: ${deploy}\n` : ''}`;

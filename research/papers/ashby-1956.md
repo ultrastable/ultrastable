@@ -28,15 +28,15 @@ The law says what is necessary and stops there. A system can hold plenty of dist
 Read from the system's own ledgers each time this page is built.
 
 1. Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds.
-2. Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 39829). Holds.
-3. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1145). Holds.
+2. Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40492). Holds.
+3. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1192). Holds.
 
 ## Where the analogy strains
 
 - We state the law in our own words from chapter 11. We do not count disturbance classes directly; we read proxies from the loop registry, the second loop's log and the deploy ledger.
 - A declared closing probe is a response on paper. The deploy check is the only reading here that shows a response worked live.
-- Scale. One organization: 500 closed pull requests (388 merged) over 10.64 days. Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were.
-- Who wrote the changes. 89% of merged pull requests in the window were opened by code agent sessions run under the owner's account, not by the system's own loops. The latest criticality tick puts the system in the driven regime with 0 self-originated deploys, so most of the work measured here was started from outside.
+- Scale. One organization: 500 closed pull requests (381 merged) over 10.44 days. Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were.
+- Who wrote the changes. 91% of merged pull requests in the window were opened by code agent sessions run under the owner's account, not by the system's own loops. The latest criticality tick puts the system in the driven regime with 0 self-originated deploys, so most of the work measured here was started from outside.
 - Review by construction. Ultrastable has no human review step, so a short open-to-merge time is partly a consequence of the design. The real test of the design is quality: the revert and deploy-verification findings, which can fail.
 - Revert share counts commits whose subject starts with Revert; a fix that undoes a change without that word is not counted, so the figure is a lower bound.
 - Source. Book, version 1956; its findings may change in later versions.

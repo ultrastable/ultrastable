@@ -6,7 +6,7 @@ Exit code is 0 when the check ran; findings are in the report. Failures to fetch
 """
 import argparse, datetime, json, pathlib, sys, urllib.request, urllib.error
 
-REG = pathlib.Path(__file__).resolve().parent.parent / "business" / "funding" / "registry.json"
+REG = pathlib.Path(__file__).resolve().parent.parent / "instances" / "ultrastable" / "funding" / "registry.json"
 
 
 def check(reg, today, fetch):

@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-11-30T17:25:58.543Z",
+ "generated_at": "2026-12-02T00:23:00.384Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6665,
+   "cited_by_count": 6671,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -169,7 +169,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2232,
+   "cited_by_count": 2234,
    "works": [
     {
      "id": "https://openalex.org/W7222897309",
@@ -325,7 +325,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1240,
+   "cited_by_count": 1241,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -639,7 +639,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42026,
+   "cited_by_count": 42083,
    "works": [
     {
      "id": "https://openalex.org/W7239360975",
@@ -798,7 +798,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22703,
+   "cited_by_count": 22735,
    "works": [
     {
      "id": "https://openalex.org/W7237332307",
@@ -965,7 +965,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4095,
+   "cited_by_count": 4103,
    "works": [
     {
      "id": "https://openalex.org/W7237225438",
@@ -1133,7 +1133,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1587,
+   "cited_by_count": 1589,
    "works": [
     {
      "id": "https://openalex.org/W7203635371",
@@ -1294,7 +1294,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6562,
+   "cited_by_count": 6563,
    "works": [
     {
      "id": "https://openalex.org/W4399934621",
@@ -1628,7 +1628,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1702,
+   "cited_by_count": 1705,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1965,7 +1965,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 6901,
+   "cited_by_count": 6911,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2341,7 +2341,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11949,
+   "cited_by_count": 11959,
    "works": [
     {
      "id": "https://openalex.org/W7171489707",
@@ -2370,7 +2370,7 @@
     },
     {
      "id": "https://openalex.org/W7223452013",
-     "doi": "https://doi.org/10.62655/s-epub.2026.v18.i02.pp1-8",
+     "doi": null,
      "title": "EFFICACY OF IVERMECTIN IN COVID-19: A SYSTEMATIC REVIEW OF RANDOMISED CONTROLLED TRIALS",
      "publication_year": 2026,
      "authors": [
@@ -2526,7 +2526,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4449,
+   "cited_by_count": 4454,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2679,7 +2679,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2327,
+   "cited_by_count": 2328,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2831,7 +2831,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2786,
+   "cited_by_count": 2789,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -3156,7 +3156,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17263,
+   "cited_by_count": 17275,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3615,7 +3615,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51803,
+   "cited_by_count": 51875,
    "works": [
     {
      "id": "https://openalex.org/W7240558724",
@@ -3628,6 +3628,23 @@
      ],
      "venue": "Journal of Biomolecular Structure and Dynamics",
      "abstract": "Computational enzymology now draws on docking, molecular dynamics (MD), enhanced sampling, quantum mechanics/molecular mechanics (QM/MM), machine-learned potentials and generative models, yet individual studies seldom state which conclusions were tested against independent experiment and which remain model-derived hypotheses. Recent overviews mostly describe methods and applications; this review asks what each computational layer actually establishes about an enzyme, and when another layer is needed. It is a narrative review that treats a study as a case study only when a docking or MD step was tied to a QM/MM result or to an experimental readout such as kinetics, melting temperature, mutagenesis or structure. Worked examples include terpene synthases, the radical SAM enzyme QueE, the serine protease neuropsin, thermostability engineering of lipases and PET hydrolases, and a glycosidase specificity switch. Across these systems a docked pose behaves as a hypothesis that needs dynamic and energetic checks; MD explains stability and specificity changes mainly where a measurement exists; and QM/MM resolves bond chemistry but depends on the choice of QM region and on sampling. Deep-learning docking and machine-learned potentials are promising but limited by physical validity and training-domain coverage. The review sets out where the literature agrees, where it disagrees and what remains open, states its own limitations, and proposes a decision-point workflow and a reporting checklist (replicate simulations, convergence diagnostics, an explicit validation level) that would make future studies comparable. Computational observables are most persuasive as comparative descriptors that generate testable predictions."
+    },
+    {
+     "id": "https://openalex.org/W7240072984",
+     "doi": "https://doi.org/10.1016/j.sciaf.2026.e03789",
+     "title": "A review on Plasmodium kinome and their phosphorylation signaling networks: Novel avenues for antimalarial drug development",
+     "publication_year": 2026,
+     "authors": [
+      "Bright Selorm Addy",
+      "Peace Doe",
+      "Kwabena Oteng Boahen",
+      "Anthony Sarfo",
+      "Akua Frema Barfour",
+      "Samuel Korsah",
+      "Miriam Tagoe"
+     ],
+     "venue": "Scientific African",
+     "abstract": "The survival, development, and proliferation of Plasmodium parasites are governed by tightly regulated intracellular signaling pathways, many of which are mediated by protein kinases. Phosphorylation-driven signaling networks coordinate essential cellular processes throughout the parasite life cycle, including cell cycle progression, invasion, differentiation, and transmission between hosts. Although the Plasmodium kinome is markedly reduced in size compared with that of higher eukaryotes, it displays distinctive structural features, atypical regulatory motifs, and divergent activation mechanisms that set it apart from its human counterpart. These evolutionary differences provide a valuable opportunity for the identification of parasite-specific vulnerabilities that can be exploited for selective antimalarial drug development. This review synthesizes current knowledge of the Plasmodium kinome, with emphasis on the classification, functional roles, and stage-specific expression of key protein kinases that are indispensable for parasite viability and pathogenicity. Particular attention is given to kinases implicated in critical developmental transitions, including asexual blood-stage replication, sexual differentiation, and mosquito-stage development. The review also evaluates experimental strategies used to validate protein kinases as drug targets, including genetic manipulation, chemical inhibition and phosphoproteomic profiling. In addition, it discusses the technical and biological challenges associated with kinase-targeted antimalarial discovery, such as functional redundancy, limited genetic tractability, and divergence from canonical eukaryotic signaling paradigms. Finally, the review outlines emerging technologies and future research directions that may overcome existing limitations, thereby advancing kinase-centered approaches for next-generation antimalarial therapies."
     },
     {
      "id": "https://openalex.org/W7239737848",
@@ -3791,19 +3808,6 @@
      ],
      "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
      "abstract": "Apicomplexan parasites rely on host lipids for replication, yet how host transport machinery is coupled to the parasitophorous vacuole membrane (PVM) remains unresolved. Here, we uncover a host-parasite membrane contact site mechanism driving ceramide delivery to the vacuole. Host ceramide transfer protein (CERT) targets the PVM via its PH domain, cooperating with host VAP-B to promote sphingolipid accumulation and support Toxoplasma and Plasmodium development. By combining VAP-B proximity labeling with FFAT motif predictions, we identified TgVPS13 as a parasite-encoded FFAT effector that physically engages host VAP-B at the host-parasite interface. Conditional depletion of TgVPS13 markedly reduces vacuolar sphingolipid enrichment, partially impairs host CERT recruitment at the PVM, disrupts intravacuolar parasite organization, and severely restricts replication. Together, these findings establish a model in which TgVPS13-VAP-B tethering creates ER-PVM proximity, organizing a functional contact site that optimizes CERT-mediated ceramide transfer for efficient host lipid acquisition."
-    },
-    {
-     "id": "https://openalex.org/W7226982826",
-     "doi": "https://doi.org/10.1007/s11274-026-05392-0",
-     "title": "An AI-designed, recombinantly produced FtsZ-directed peptide with in vitro activity against pan-drug-resistant clinical isolates",
-     "publication_year": 2026,
-     "authors": [
-      "Yousif I. Yousif",
-      "Lina Qays Yaseen",
-      "Ahmed AbdulJabbar Suleiman"
-     ],
-     "venue": "World Journal of Microbiology and Biotechnology",
-     "abstract": ""
     }
    ]
   },
@@ -3811,7 +3815,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17902,
+   "cited_by_count": 17919,
    "works": [
     {
      "id": "https://openalex.org/W7233584635",
@@ -4010,7 +4014,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 457,
+   "cited_by_count": 458,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4122,7 +4126,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 859,
+   "cited_by_count": 860,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",

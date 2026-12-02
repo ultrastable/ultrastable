@@ -23,6 +23,8 @@ if [[ "$left" =~ ^[0-9]+$ ]] && [ "$left" -lt "${LANE_QUOTA_FLOOR:-60}" ]; then
   [ -z "${GITHUB_OUTPUT:-}" ] || echo "quota=low" >>"$GITHUB_OUTPUT"  # LANE-QUOTA-2: the workflow's later steps call the same API and stand down too
   exit 0
 fi
+# QUOTA-METER-1 (2026-12-01): the quota ran out every hour and nothing said which loop spent it. The pass prints what it started and ended with.
+echo "lane: QUOTA-METER-1: ${left:-unread} API calls left at the start of the pass"
 # LANE-FAST-1: LANE_ONLY_PR restricts the pass to the PR whose checks run is merging it (the checks workflow's lane job); the lane workflow sweeps all.
 for n in $(gh pr list -R "$repo" --state open --base main --json number --jq '.[].number'); do
   if [ -n "${LANE_ONLY_PR:-}" ] && [ "$n" != "$LANE_ONLY_PR" ]; then continue; fi
@@ -238,4 +240,6 @@ if [ "${GITHUB_WORKFLOW:-}" = lane ] || [ "${LANE_ADOPT:-}" = 1 ]; then
   fi
 fi
 
+end_left=$(gh api rate_limit --jq .resources.core.remaining) || end_left=unread
+echo "lane: QUOTA-METER-1: pass ended with $end_left API calls left (started with ${left:-unread})"
 safe_exit

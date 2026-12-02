@@ -31,6 +31,17 @@ class LoopOwner(unittest.TestCase):
         self.assertEqual(loopowner.state({"number": 1, "statusCheckRollup": roll}), "lane")
         roll[0]["conclusion"] = "FAILURE"                                # a job of the gate's own run failed: the gate is a verdict
         self.assertEqual(loopowner.failed_checks({"statusCheckRollup": roll}), ["checks", "fast"])
+
+    def test_not_a_verdict_1_the_lanes_own_run_and_the_workers_fallback_gate_are_not_failed_checks(self):
+        """#3216 at 01:34 (lane run failed on a spent API quota) and #3220 (worker-gate denies workflow paths) were adopted as ci-failed."""
+        roll = [{"name": "rest", "status": "IN_PROGRESS", "startedAt": "2026-12-02T01:34:14Z"},
+                {"name": "lane", "conclusion": "FAILURE", "startedAt": "2026-12-02T00:49:39Z"},
+                {"context": "worker-gate", "state": "FAILURE"}]
+        self.assertEqual(loopowner.failed_checks({"statusCheckRollup": roll}), [])
+        self.assertEqual(loopowner.state({"number": 1, "statusCheckRollup": roll}), "lane")
+        roll[0] = {"name": "rest", "conclusion": "FAILURE", "startedAt": "2026-12-02T01:34:14Z"}  # a real job failing still counts
+        self.assertEqual(loopowner.failed_checks({"statusCheckRollup": roll}), ["rest"])
+
     def test_repo_is_clean(self):
         self.assertEqual(loopowner.check(REPO), [])
 
