@@ -40100,3 +40100,42 @@
 {"at": "2026-12-02T01:56:59Z", "ev": "reading", "ok": false, "seq": 40099, "value": 76.24, "var": "portfolio-board:spend"}
 {"at": "2026-12-02T01:56:59Z", "ev": "reading", "ok": false, "seq": 40100, "unmeasured": true, "value": null, "var": "portfolio-board:claims_drift"}
 {"at": "2026-12-02T01:56:59Z", "ev": "reading", "ok": false, "seq": 40101, "unmeasured": true, "value": null, "var": "portfolio-board:value"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40102, "value": 3.812, "var": "spend"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": true, "seq": 40103, "value": 1.0, "var": "deploy_health"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": true, "seq": 40104, "value": 0, "var": "claims_drift"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": true, "seq": 40105, "value": 24.397, "var": "value"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40106, "value": 5, "var": "stalled_clocks"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": true, "seq": 40107, "value": 0, "var": "ui_findings"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": true, "seq": 40108, "value": 1.0, "var": "happy_paths"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": true, "seq": 40109, "value": 730, "var": "unattended_horizon"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40110, "value": 0.643, "var": "self_shipping"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40111, "value": 74, "var": "owner_interventions"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40112, "value": 0.067, "var": "second_loop_keep_rate"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40113, "value": 0.769, "var": "spec_quality"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40114, "value": 0.564, "var": "research_in_code"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40115, "value": 0.769, "var": "lessons_enforced"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": true, "seq": 40116, "value": 3, "var": "survival_levels"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40117, "value": 76.24, "var": "access-check:spend"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40118, "unmeasured": true, "value": null, "var": "access-check:claims_drift"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40119, "value": 0.0, "var": "access-check:value"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40120, "value": 76.24, "var": "air-quality:spend"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40121, "unmeasured": true, "value": null, "var": "air-quality:claims_drift"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40122, "value": 0.0, "var": "air-quality:value"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40123, "value": 3.812, "var": "blindspot:spend"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40124, "unmeasured": true, "value": null, "var": "blindspot:claims_drift"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": true, "seq": 40125, "value": 2.02, "var": "blindspot:value"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40126, "value": 76.24, "var": "country-snapshot:spend"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40127, "unmeasured": true, "value": null, "var": "country-snapshot:claims_drift"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40128, "value": 0.0, "var": "country-snapshot:value"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40129, "value": 76.24, "var": "free-tier-meter:spend"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40130, "unmeasured": true, "value": null, "var": "free-tier-meter:claims_drift"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40131, "unmeasured": true, "value": null, "var": "free-tier-meter:value"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40132, "unmeasured": true, "value": null, "var": "loop-ledger:spend"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40133, "unmeasured": true, "value": null, "var": "loop-ledger:claims_drift"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40134, "unmeasured": true, "value": null, "var": "loop-ledger:value"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40135, "value": 76.24, "var": "numbers-board:spend"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40136, "unmeasured": true, "value": null, "var": "numbers-board:claims_drift"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40137, "unmeasured": true, "value": null, "var": "numbers-board:value"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40138, "value": 76.24, "var": "portfolio-board:spend"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40139, "unmeasured": true, "value": null, "var": "portfolio-board:claims_drift"}
+{"at": "2026-12-02T02:07:25Z", "ev": "reading", "ok": false, "seq": 40140, "unmeasured": true, "value": null, "var": "portfolio-board:value"}

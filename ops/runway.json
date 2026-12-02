@@ -16,24 +16,17 @@
   },
   "failures": {
    "days": null,
-   "why": "4 open, oldest 1 days",
-   "open": 4
+   "why": "3 open, oldest 1 days",
+   "open": 3
   }
  },
  "failure_first_seen": {
   "Q-CIFAIL-did-it-work-vendor-sync": "2026-12-02",
-  "Q-CIFAIL-mergeaudit-3209": "2026-12-02",
   "Q-CIFAIL-mergeaudit-3212": "2026-12-02",
   "Q-CIFAIL-practical-solutions-plans": "2026-12-01"
  },
  "seed_verify": {
   "ultrastable": [
-   {
-    "at": "2026-12-01T09:06:30Z",
-    "url": "https://ultrastable.io/health",
-    "status": 200,
-    "ok": true
-   },
    {
     "at": "2026-12-01T09:16:52Z",
     "url": "https://ultrastable.io/health",
@@ -204,6 +197,12 @@
    },
    {
     "at": "2026-12-02T01:56:53Z",
+    "url": "https://ultrastable.io/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-02T02:07:15Z",
     "url": "https://ultrastable.io/health",
     "status": 200,
     "ok": true
@@ -211,12 +210,6 @@
   ],
   "unlearn": [
    {
-    "at": "2026-12-01T09:06:30Z",
-    "url": "https://unlearn.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-01T09:16:52Z",
     "url": "https://unlearn.ultrastable.app/health",
     "status": 200,
@@ -386,6 +379,12 @@
    },
    {
     "at": "2026-12-02T01:56:53Z",
+    "url": "https://unlearn.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-02T02:07:15Z",
     "url": "https://unlearn.ultrastable.app/health",
     "status": 200,
     "ok": true
@@ -575,13 +574,6 @@
   ],
   "what-works": [
    {
-    "at": "2026-12-01T09:06:30Z",
-    "url": "https://what-works.ultrastable.app/health",
-    "status": null,
-    "ok": false,
-    "error": "HTTP Error 503: Service Unavailable"
-   },
-   {
     "at": "2026-12-01T09:16:52Z",
     "url": "https://what-works.ultrastable.app/health",
     "status": null,
@@ -779,6 +771,13 @@
    },
    {
     "at": "2026-12-02T01:56:53Z",
+    "url": "https://what-works.ultrastable.app/health",
+    "status": null,
+    "ok": false,
+    "error": "HTTP Error 503: Service Unavailable"
+   },
+   {
+    "at": "2026-12-02T02:07:15Z",
     "url": "https://what-works.ultrastable.app/health",
     "status": null,
     "ok": false,
@@ -787,12 +786,6 @@
   ],
   "replication-ledger": [
    {
-    "at": "2026-12-01T09:06:30Z",
-    "url": "https://replication-ledger.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-01T09:16:52Z",
     "url": "https://replication-ledger.ultrastable.app/health",
     "status": 200,
@@ -962,6 +955,12 @@
    },
    {
     "at": "2026-12-02T01:56:53Z",
+    "url": "https://replication-ledger.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-02T02:07:15Z",
     "url": "https://replication-ledger.ultrastable.app/health",
     "status": 200,
     "ok": true
@@ -969,12 +968,6 @@
   ],
   "base-rates": [
    {
-    "at": "2026-12-01T09:06:30Z",
-    "url": "https://base-rates.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-01T09:16:52Z",
     "url": "https://base-rates.ultrastable.app/health",
     "status": 200,
@@ -1144,6 +1137,12 @@
    },
    {
     "at": "2026-12-02T01:56:53Z",
+    "url": "https://base-rates.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-02T02:07:15Z",
     "url": "https://base-rates.ultrastable.app/health",
     "status": 200,
     "ok": true
@@ -1151,12 +1150,6 @@
   ],
   "open-questions": [
    {
-    "at": "2026-12-01T09:06:30Z",
-    "url": "https://open-questions.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-01T09:16:52Z",
     "url": "https://open-questions.ultrastable.app/health",
     "status": 200,
@@ -1326,6 +1319,12 @@
    },
    {
     "at": "2026-12-02T01:56:53Z",
+    "url": "https://open-questions.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-02T02:07:15Z",
     "url": "https://open-questions.ultrastable.app/health",
     "status": 200,
     "ok": true
