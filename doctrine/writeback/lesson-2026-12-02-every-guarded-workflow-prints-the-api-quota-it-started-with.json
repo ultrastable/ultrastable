@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-02-every-guarded-workflow-prints-the-api-quota-it-started-with",
+  "kind": "lesson",
+  "date": "2026-12-02",
+  "title": "Every guarded workflow prints the API quota it started with",
+  "body": "One lane pass spent 142 API calls (run 46779029687: 1020 at the start, 878 at the end) and the hourly quota was still gone by 00:41 UTC on 2026-12-02, so other loops spend most of it and none of them said how much. scripts/actions_guard.py runs first in 32 workflows; it now prints QUOTA-METER-2 with what was left. The drop between two lines names the spender. Session: session_0156nqDtPh6QACwoBYcjAain",
+  "probe": "grep:scripts/actions_guard.py::QUOTA-METER-2",
+  "session": "session_0156nqDtPh6QACwoBYcjAain"
+ },
+ "kind": "lesson",
+ "title": "Every guarded workflow prints the API quota it started with",
+ "session": "session_0156nqDtPh6QACwoBYcjAain"
+}
