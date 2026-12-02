@@ -158,7 +158,8 @@
   "goal_match_fields": "id+title",
   "secondary_share": 0.25,
   "pareto_bonus": 10,
-  "constraints": [
+  "usefulness": {"_doc": "USEFUL-1 (Rowan, 2026-12-02: 'Score items on whether they're actually useful'). Multiplier on an item's score from what its done check proves: behaviour = it runs a command or test, text = it finds text in a file, document = it looks only at a document. Pins are not scaled. Tuned from settled outcomes; never edited to clear a breach.", "behaviour": 1.0, "text": 0.75, "document": 0.5},
+ "constraints": [
     {
       "goal": "run-on-cloudflare",
       "active": true,

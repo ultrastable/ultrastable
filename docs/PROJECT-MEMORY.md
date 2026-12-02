@@ -10,6 +10,20 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-02
 
+- 2026-12-02: research: hold a paper whose finding names code that is not in the repo (#3265)
+- 2026-12-02: SCOUT-GATE-1: scout runs research --check before its skip-ci commit (#3262)
+- 2026-12-02: DRILL-RETRY-1: retry a dropped D1 export download (#3269)
+- 2026-12-02: Score queue items by what their done check proves (USEFUL-1) (#3270)
+- 2026-12-02: fix(coverage): list every page of workflows so 62 loops are measured (#3264)
+- 2026-12-02: Build Markov absorbing states and gating (ASHBY-KERNEL-1) (#3258)
+- 2026-12-02: pilot: say what exists (hand setup, free pilots); record the reply-to-applicant gate (#3261)
+- 2026-12-02: site: VOICE-2 live paper page uses the generated headings for papers without an essay (resubmits #3134) (#3259)
+- 2026-12-02: The backup drill reads KV values in parallel and reports its progress (#3256)
+- 2026-12-02: SITE-BUDGET-1: stop the site refusing the executor's model calls (#3251)
+- 2026-12-02: Read a workflow clock in one API call; keep the meter out of probe evidence (CLOCK-ONE-CALL-1) (#3250)
+- 2026-12-02: POSTS-WHOLE-1: fix the number gate that turned main red (#3255)
+- 2026-12-02: scout: weekly scout and rnd pass, findings filed, profiles refreshed, sources re-weighted (part 2/2) [skip ci]
+- 2026-12-02: scout: weekly scout and rnd pass, findings filed, profiles refreshed, sources re-weighted (part 1/2) [skip ci]
 - 2026-12-02: Print the API quota left after each foundation command on a runner (QUOTA-METER-3) (#3241)
 - 2026-12-02: redmain: repair a red deploy gate (#3246)
 - 2026-12-02: Show k to three figures with who drove the deploys (CRIT-HEADLINE-1) (#3245)

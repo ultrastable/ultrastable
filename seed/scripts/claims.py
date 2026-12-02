@@ -271,12 +271,40 @@ def js(d, out=OUT):
     return "// SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0\n// " + d["_note"] + "\nexport default " + json.dumps(d, indent=1, sort_keys=True) + ";\n"
 
 
+OPS = {">=": lambda a, b: a >= b, ">": lambda a, b: a > b, "==": lambda a, b: a == b, "!=": lambda a, b: a != b, "<=": lambda a, b: a <= b}
+
+
+def json_misses(asserts: list[dict], body: str) -> list[str]:
+    """LIVE-PROBE-1: a live probe reads a number or a state from the deployed JSON, not a string in the repository. Each assertion is
+    {path: "a.b.c", op: ">=", value: 1}; a missing field, a non-JSON body or a failed comparison is a miss, with the value it read."""
+    if not asserts:
+        return []
+    try:
+        doc = json.loads(body)
+    except ValueError:
+        return ["the body is not JSON"]
+    out = []
+    for a in asserts:
+        v = doc
+        for k in a["path"].split("."):
+            v = v.get(k) if isinstance(v, dict) else None
+        try:
+            ok = v is not None and OPS[a["op"]](v, a["value"])
+        except TypeError:
+            ok = False
+        if not ok:
+            out.append(f"{a['path']} {a['op']} {a['value']!r} (read {v!r})")
+    return out
+
+
 def live(root=REPO, fetch=None):
     """Fetch each deployed surface and compare with the registry. Returns (rows, drift). An unreachable surface is unmeasured, not passed."""
     import urllib.request
     reg = load(root)
     rows, drift = [], []
-    for l in reg["live"]:
+    lp = Path(root) / "doctrine/live-probes.json"  # LIVE-PROBE-1: JSON probes live in their own small register
+    extra = json.loads(lp.read_text("utf-8"))["probes"] if lp.is_file() else []
+    for l in reg["live"] + extra:
         try:
             if fetch:
                 body = fetch(l["url"])
@@ -287,8 +315,10 @@ def live(root=REPO, fetch=None):
             row = {"id": l["id"], "url": l["url"], "pass": False, "detail": f"unmeasured: {e}"}
             rows.append(row); drift.append(row)
             continue
-        miss = [c for c in l["contains"] if c not in body]
+        miss = [c for c in l.get("contains", []) if c not in body] + json_misses(l.get("json", []), body)
         row = {"id": l["id"], "url": l["url"], "pass": not miss, "detail": ("missing: " + "; ".join(miss)) if miss else ""}
+        if l.get("claim"):
+            row["claim"] = l["claim"]
         rows.append(row)
         if miss:
             drift.append(row)
