@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-02-a-failing-component-files-its-own-item",
+  "kind": "lesson",
+  "date": "2026-12-02",
+  "title": "A failing component files its own item",
+  "body": "SELF-COMPLIANCE-1: selfcompliance --apply files Q-COMPLY-<id> per failing component with its own probe as the done check, so a tenant that cannot be repaired from Actions is still tracked and closes on its own check passing.",
+  "probe": "grep:foundation/selfcompliance.py::def file_items",
+  "session": "session_0156nqDsSqLEFR5nmA7Zv7Rs"
+ },
+ "kind": "lesson",
+ "title": "A failing component files its own item",
+ "session": "session_0156nqDsSqLEFR5nmA7Zv7Rs"
+}

@@ -20,6 +20,15 @@ class T(unittest.TestCase):
         self.assertEqual(m["compliant"], n - 1 + 1)
         self.assertEqual({r["id"] for r in m["components"] if not r["ok"]}, {"claims", "tenant-b"})
 
+    def test_a_failure_files_one_item_with_its_own_probe(self):
+        import json, tempfile
+        d = Path(tempfile.mkdtemp())
+        rows = [{"id": "tenant-x", "kind": "tenant", "ok": False, "detail": "live: wrong url"}, {"id": "claims", "kind": "platform", "ok": True, "detail": ""}]
+        self.assertEqual(S.file_items(d, rows), ["Q-COMPLY-tenant-x"])
+        item = json.loads((d / "docs/issues/Q-COMPLY-tenant-x.json").read_text())
+        self.assertIn("selfcompliance --probe tenant-x", item["body"])
+        self.assertEqual(S.file_items(d, rows), [])  # already on file
+
     def test_timeout_is_a_failure(self):
         import subprocess
         orig = S.subprocess.run

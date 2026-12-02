@@ -1,0 +1,12 @@
+{
+  "id": "Q-COMPLY-tenant-did-it-work",
+  "title": "Q-COMPLY-tenant-did-it-work: tenant-did-it-work fails its compliance check",
+  "body": "**Owner:** program-manager\n**Trigger:** selfcompliance audit: `tenant-did-it-work` (tenant) fails its own check\n**Done check:** cmd:python3 -m foundation selfcompliance --probe tenant-did-it-work\n**Status:** open\n\nSELF-COMPLIANCE-1: router: worker/index.js does not contain `/api/outcomes`\nMake the component pass the check it names, in the repository where the defect lives; never weaken the check.\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation selfcompliance --probe tenant-did-it-work\n\n**Prediction:** compliant_of_audited rises by 1 within 48 h (ops/compliance.json)\n\n**Out of scope:** loosening, skipping or excusing the check, or removing the component from doctrine/compliance-audit.json.",
+  "labels": [
+    "role:program-manager",
+    "agent-ready",
+    "self-compliance"
+  ],
+  "milestone": "Now",
+  "workstream": "Compliance"
+}

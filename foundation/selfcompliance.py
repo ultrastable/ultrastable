@@ -78,6 +78,29 @@ def repair_tenants(root, rows, apply=False, run=subprocess.run) -> list[dict]:
     return out
 
 
+def file_items(root, rows) -> list[str]:
+    """One queue item per failing component, closed by its own probe (SELF-COMPLIANCE-1). An item already on file is left alone."""
+    root, wrote = Path(root), []
+    for r in rows:
+        if r["ok"]:
+            continue
+        iid = "Q-COMPLY-" + r["id"]
+        p = root / "docs/issues" / (iid + ".json")
+        if p.exists():
+            continue
+        body = (f"**Owner:** program-manager\n**Trigger:** selfcompliance audit: `{r['id']}` ({r['kind']}) fails its own check\n"
+                f"**Done check:** cmd:python3 -m foundation selfcompliance --probe {r['id']}\n**Status:** open\n\n"
+                f"SELF-COMPLIANCE-1: {r['detail'][:400]}\nMake the component pass the check it names, in the repository where the defect lives; never weaken the check.\n\n"
+                f"size: M\n\n**Closing probe:** cmd:python3 -m foundation selfcompliance --probe {r['id']}\n\n"
+                f"**Prediction:** compliant_of_audited rises by 1 within 48 h (ops/compliance.json)\n\n"
+                f"**Out of scope:** loosening, skipping or excusing the check, or removing the component from doctrine/compliance-audit.json.")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"id": iid, "title": f"{iid}: {r['id']} fails its compliance check"[:240], "body": body,
+                                 "labels": ["role:program-manager", "agent-ready", "self-compliance"], "milestone": "Now", "workstream": "Compliance"}, indent=2) + "\n", encoding="utf-8")
+        wrote.append(iid)
+    return wrote
+
+
 def probe_one(root, cid) -> bool:
     c = {x["id"]: x for x in load(root)["components"]}.get(cid)
     if c:
@@ -127,6 +150,7 @@ def main(argv) -> int:
         m = measure(REPO)
         apply = "--apply" in argv
         m["repairs"] = repair_tenants(REPO, m["components"], apply) if apply else []
+        m["filed"] = file_items(REPO, m["components"]) if apply else []
         (REPO / OUT).write_text(json.dumps(m, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         for r in m["components"]:
             print(("ok   " if r["ok"] else "FAIL ") + r["id"] + ("" if r["ok"] else ": " + r["detail"][:160]))
