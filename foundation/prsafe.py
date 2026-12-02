@@ -67,10 +67,10 @@ def in_main(repo, sha, base="main", api=gh_api):
 
 
 def red_head(repo, sha, api=gh_api):
-    """RED-CLOSE-1: True when the head's checks have all finished and at least one failed. Unreadable or still running is False."""
+    """RED-CLOSE-1: True when the head's checks have all finished and at least one failed. Still running is False; unreadable is None (RED-UNREAD-1)."""
     if not sha: return False
     try: runs = (api(f"repos/{repo}/commits/{sha}/check-runs?per_page=100") or {}).get("check_runs") or []
-    except ApiError: return False
+    except ApiError: return None  # RED-UNREAD-1: unread is not "not red"; the caller leaves the label alone
     last = {}  # the newest run of each name decides: a draft's `checks` run fails on purpose and stays listed beside the later real one
     for r in sorted(runs, key=lambda r: (r.get("started_at") or "", r.get("id") or 0)): last[r.get("name")] = r
     runs = list(last.values())
@@ -86,6 +86,9 @@ def safe_close(repo, n, why, api=gh_api, sleep=time.sleep):
     v = verdict(d)
     if v == "closed": return {"closed": False, "reason": "already closed"}
     red = v != "conflict" and red_head(repo, (d.get("head") or {}).get("sha"), api)
+    if red is None:  # RED-UNREAD-1 (2026-12-01): at 22:57 UTC the hourly API quota was spent, the check read failed, and that was read as "not red":
+        # ci-failed came off #2895, #2924 and #3054 and their 60-minute bound started again. An unread head changes nothing this pass.
+        return {"closed": False, "reason": f"checks unreadable: not closed ({why}); labels left as they are", "state": d.get("mergeable_state")}
     if v in ("mergeable", "unknown") and not red:
         names = {l["name"] for l in d.get("labels", [])}
         for lab in STALE_LABELS:

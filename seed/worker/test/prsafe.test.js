@@ -36,3 +36,11 @@ test('a stale draft failure beside a later green run of the same name is not red
   const runs = [{ name: 'checks', status: 'completed', conclusion: 'failure', started_at: '2026-12-01T21:07:00Z' }, { name: 'checks', status: 'completed', conclusion: 'success', started_at: '2026-12-01T21:20:00Z' }];
   assert.equal((await safeClose(world(runs).call, 'o/r', 7, 'x', nap)).closed, false);
 });
+test('an unreadable check read changes nothing (RED-UNREAD-1)', async () => {
+  const w = world([]);
+  const call = async (m, p, b) => (p.includes('/check-runs') ? (w.calls.push(m + ' ' + p), { ok: false, status: 403 }) : w.call(m, p, b));
+  const r = await safeClose(call, 'o/r', 7, 'x', nap);
+  assert.equal(r.closed, false);
+  assert.match(r.reason, /unreadable/);
+  assert.ok(!w.calls.some(c => /^(DELETE|PUT|PATCH)/.test(c)));
+});
