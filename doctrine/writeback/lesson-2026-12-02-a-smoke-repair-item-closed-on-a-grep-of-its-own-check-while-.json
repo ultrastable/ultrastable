@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-02-a-smoke-repair-item-closed-on-a-grep-of-its-own-check-while-",
+  "kind": "lesson",
+  "date": "2026-12-02",
+  "title": "A smoke repair item closed on a grep of its own check while production stayed red",
+  "body": "Q-SMOKE-buffer-registration closed as already built (VACUOUS-CLOSE-1) because its done check grepped scripts/smoke_live.py, which always matches. smoke_issues.py now records each live result in ops/smoke-results.json and files items whose done check passes only when that live check passed.",
+  "probe": "grep:scripts/smoke_issues.py::SMOKE-DONE-LIVE-1",
+  "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+ },
+ "kind": "lesson",
+ "title": "A smoke repair item closed on a grep of its own check while production stayed red",
+ "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+}
