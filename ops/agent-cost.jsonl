@@ -12161,3 +12161,5 @@
 {"at":"2026-12-02T09:48:20Z","role":"author","ok":true,"adapter":"workers-ai-glm","model":"@cf/zai-org/glm-4.7-flash","family":"glm","usd":0.002716,"priced":true}
 {"at":"2026-12-02T09:49:22Z","role":"author","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.008658,"priced":true}
 {"at":"2026-12-02T09:49:28Z","role":"author","ok":true,"adapter":"workers-ai-qwen-coder","model":"@cf/qwen/qwen2.5-coder-32b-instruct","family":"qwen","usd":0.0,"priced":false}
+{"at":"2026-12-02T09:59:59Z","role":"author","ok":true,"adapter":"workers-ai-qwen-coder","model":"@cf/qwen/qwen2.5-coder-32b-instruct","family":"qwen","usd":0.0,"priced":false}
+{"at":"2026-12-02T10:00:12Z","role":"author","ok":true,"adapter":"workers-ai-gpt-oss","model":"@cf/openai/gpt-oss-20b","family":"openai","usd":0.0,"priced":false}
