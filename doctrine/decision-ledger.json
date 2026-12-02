@@ -8231,6 +8231,15 @@
    "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. 2026-12-02 11:10 UTC: the account had used 66,849 Workers AI neurons (spend 0.79 USD of the 5 USD day target) and the governor put every surface in crawl, one call an hour, so all five executor rungs answered 502 from routehealth on. EXEC-RESERVE-1: calls through the executor's model route (site /__internal/cf ai/run) draw from a 10,000-neuron daily reserve past crawl; the month's variable money is still a hard edge.",
    "probe": "grep:seed/worker/src/budget.js::EXEC-RESERVE-1",
    "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-executor-prs-must-not-carry-the-run-s-own-telemetry-ledgers",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Executor PRs must not carry the run's own telemetry ledgers",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. After EXEC-RESERVE-1 the executor opened its first PR in five days (#3332, 11:30 UTC). Its commit included ops/route-health.jsonl written by the run's routehealth step; openstd rejected it as a new bespoke format, checks failed, the branch went stale and the lane closed it at 12:12. RUN-LEDGERS-OUT-1 keeps the run's ledgers out of git add; they reach loop-evidence through executor_evidence.sh.",
+   "probe": "grep:foundation/executor.py::RUN-LEDGERS-OUT-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
   }
  ]
 }
