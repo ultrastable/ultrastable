@@ -7916,6 +7916,24 @@
    "body": "Rowan, 2026-12-01: the research papers read as stamped from a template and every entry on /research had identical formatting. foundation/prose.py now fails on placeholder text (an unfilled field, TODO, undefined, NaN, [object Object]) in research/papers and the page data, and binds the lesson no-template-leaks to its tests. site/research.js groups papers by how many findings hold and shows each paper's own opening line. Repeated phrasing across papers is checked where the papers are generated (the parallel research change), not here, so the two do not duplicate.",
    "probe": "grep:foundation/prose.py::LEAK",
    "session": "session_0156nqDv2LkwoVhTQKXeix15"
+  },
+  {
+   "id": "lesson-2026-12-02-a-smoke-repair-item-closed-on-a-grep-of-its-own-check-while-",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A smoke repair item closed on a grep of its own check while production stayed red",
+   "body": "Q-SMOKE-buffer-registration closed as already built (VACUOUS-CLOSE-1) because its done check grepped scripts/smoke_live.py, which always matches. smoke_issues.py now records each live result in ops/smoke-results.json and files items whose done check passes only when that live check passed.",
+   "probe": "grep:scripts/smoke_issues.py::SMOKE-DONE-LIVE-1",
+   "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+  },
+  {
+   "id": "lesson-2026-12-02-loop-yml-was-cancelled-on-every-takeover-because-the-loops-h",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "loop.yml was cancelled on every takeover because the loops had no time budget",
+   "body": "From 2026-11-27 the daily failover run took over and ran every loop in one pass, which outran the 6-minute job, so no pass wrote evidence. run_once now times each loop and defers the rest past LOOP_BUDGET_S; deferred loops run first next pass.",
+   "probe": "grep:foundation/launch.py::LOOP-BUDGET-1",
+   "session": "session_0156nqDv4xXERkTZ1XraHdGe"
   }
  ]
 }
