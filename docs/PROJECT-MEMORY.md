@@ -10,6 +10,10 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-02
 
+- 2026-12-02: ZERO-MINUTES-1: worker merged #3361
+- 2026-12-02: Count untested_function items as selfcode's own so a parked one gives way (SELFCODE-OWN-1) (#3361)
+- 2026-12-02: Raise the executor AI reserve to 50,000 neurons a day (RESERVE-SIZE-1) (#3350)
+- 2026-12-02: Retry parked items with another model and the last error (PARK-RETRY-1) (#3344)
 - 2026-12-02: Give the executor a steady supply of small test items (UNTESTED-FN-1) (#3343)
 - 2026-12-02: Executor PRs leave the run's telemetry ledgers out (#3336)
 - 2026-12-02: Executor model calls draw from a small daily AI reserve (#3331)
