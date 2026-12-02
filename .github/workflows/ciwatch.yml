@@ -44,8 +44,8 @@ jobs:
           # PUSH-RETRY-1: GitHub answered 500 on this push (run 45649056299) and the whole pass failed; three tries with backoff, then fail loudly
           git diff --cached --quiet || { git commit -q -m "ciwatch: ledger"; for i in 1 2 3; do git push -q origin HEAD:refs/heads/ciwatch-evidence --force && break; [ "$i" = 3 ] && exit 1; sleep $((i*10)); done; }
           git reset -q --hard origin/main
-          python3 -m foundation ciwatch --run --apply > /dev/null
-          git checkout -q -- ops/ciwatch.jsonl
+          # CIWATCH-ONE-SCAN-1: the pass used to be run a second time here to write the item files again. They are new, untracked files, and the
+          # reset above leaves untracked files in place, so the second pass only spent the API quota again (208 to 242 calls went between a ciwatch start and the next reading, 2026-12-02).
           python3 scripts/land_data.py "ciwatch: file failing-workflow items (CIWATCH-1)" docs/issues  # CIWATCH-4: items land through the main writer; a pull request opened with the built-in token never got its checks and stayed open
       - name: Repair a red deploy gate with the smallest revert (REDMAIN-1, no model involved)
         env:

@@ -70,5 +70,14 @@ class CiWatch(unittest.TestCase):
         self.assertEqual(ciwatch.probe("o/r", "ci", REPO, fake([r(3, "ci", "cancelled"), r(1, "ci", "success")], "")), 0)
 
 
+class OneScan(unittest.TestCase):
+    def test_ciwatch_one_scan_1_the_workflow_runs_the_pass_once(self):
+        """Each pass reads 12 repositories and the log of every failing workflow; running it twice in one run spent the hourly API quota twice."""
+        from pathlib import Path
+        w = (Path(__file__).resolve().parents[2] / ".github/workflows/ciwatch.yml").read_text(encoding="utf-8")
+        runs = [l for l in w.splitlines() if "foundation ciwatch --run" in l and not l.lstrip().startswith("#")]
+        self.assertEqual(len(runs), 1, runs)
+
+
 if __name__ == "__main__":
     unittest.main()
