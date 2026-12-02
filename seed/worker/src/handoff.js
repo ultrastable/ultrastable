@@ -71,6 +71,12 @@ import { envelope } from './cloudevents.js';
 export const handoffEvent = (id, state, detail, tenant = handoffTenant) => envelope({ area: 'handoff', event: state, source: '/tenants/' + (tenant || 'ultrastable') + '/loops/handoff', subject: String(id), data: { state, detail: detail ? String(detail).slice(0, 300) : null } });
 import { tenantOf } from './tenant.js';  // Q-TENANT-row-isolation: a handoff block can name any item id; only this runtime's own items (tenant_id NULL or its slug) are advanced or closed
 let handoffTenant = '';
+// EXEC-FEEDBACK-1: the jobs whose newest run on a head failed; the `checks` gate and the lane job repeat what the others say and are left out.
+export function failedChecks(runs) {
+  const last = new Map();
+  for (const c of [...(Array.isArray(runs) ? runs : [])].sort((x, y) => String(x.started_at || '').localeCompare(String(y.started_at || '')) || (x.id || 0) - (y.id || 0))) last.set(c.name, c);
+  return [...last.values()].filter(c => c.status === 'completed' && ['failure', 'timed_out'].includes(c.conclusion) && !['checks', 'lane'].includes(c.name)).map(c => String(c.name)).sort().slice(0, 6);
+}
 async function event(db, id, state, detail) {
   await db.prepare("UPDATE handoffs SET state = ?, detail = ?, updated_at = datetime('now') WHERE id = ?").bind(state, detail || null, id).run();
   await db.prepare('INSERT INTO handoff_events (handoff_id, state, detail) VALUES (?, ?, ?)').bind(id, state, detail || null).run();
@@ -148,7 +154,13 @@ export async function runHandoffs({ db, token, repos = [], fetch: f = fetch, dep
         const d = await gh(f, token, 'GET', `/repos/${h.repo}/pulls/${h.pr}`);
         if (!d.ok) { out.errors.push(`${h.id} ${d.status}`); continue; }
         if (d.json.merged) { await db.prepare('UPDATE handoffs SET merge_sha = ? WHERE id = ?').bind(d.json.merge_commit_sha, h.id).run(); await event(db, h.id, 'merged', 'merged as ' + String(d.json.merge_commit_sha).slice(0, 7)); out.merged.push(h.id); h.state = 'merged'; h.merge_sha = d.json.merge_commit_sha; }
-        else if (d.json.state === 'closed') { await event(db, h.id, 'closed_unmerged', 'PR closed without merge'); continue; }
+        else if (d.json.state === 'closed') {
+          // EXEC-FEEDBACK-1 (2026-12-01): a closed executor PR sent its item back with "previous PR closed" and nothing else, so the next attempt
+          // had no word on what went wrong. The jobs that failed on the closed head are kept in the detail; the executor's next prompt carries them.
+          const cr = d.json.head && d.json.head.sha ? await gh(f, token, 'GET', `/repos/${h.repo}/commits/${d.json.head.sha}/check-runs?per_page=100`) : { ok: false };
+          const bad = cr.ok ? failedChecks(cr.json && cr.json.check_runs) : [];
+          await event(db, h.id, 'closed_unmerged', 'PR closed without merge' + (bad.length ? '; failed checks: ' + bad.join(', ') : '')); continue;
+        }
         else if (d.json.mergeable_state === 'dirty' && h.state !== 'conflict') { await event(db, h.id, 'conflict', 'conflicts with the base branch; the sweeper files the open-loop item and the executor re-does the change'); await say(f, token, h.repo, h.pr, 'this PR conflicts with the base branch. The server owns it: the sweeper files the open-loop item and the executor rebuilds the change; no agent needs to come back.'); continue; }
         else continue;
       }
