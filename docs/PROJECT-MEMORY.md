@@ -10,6 +10,7 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-02
 
+- 2026-12-02: Executor PRs leave the run's telemetry ledgers out (#3336)
 - 2026-12-02: Executor model calls draw from a small daily AI reserve (#3331)
 - 2026-12-02: Executor says when a model edits a file that does not exist (#3318)
 - 2026-12-02: Tenants correct their own address; failing components file their own items (#3306)
