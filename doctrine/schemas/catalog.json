@@ -1155,6 +1155,14 @@
       "url": "step-repertoire.schema.json"
     },
     {
+      "name": "stewardship.json",
+      "description": "Contract for doctrine/stewardship.json",
+      "fileMatch": [
+        "doctrine/stewardship.json"
+      ],
+      "url": "stewardship.schema.json"
+    },
+    {
       "name": "strays.json",
       "description": "Contract for doctrine/strays.json",
       "fileMatch": [

@@ -14,7 +14,7 @@ One pass (doctrine/growth.json, doctrine/knobs.json, doctrine/clocks.json):
    queue items the executor takes (growth first when the mix is below target), so growth and repair are filed by the same loop, with owners, metrics and probes.
 """
 from __future__ import annotations
-import json, re, subprocess, sys
+import json, re, subprocess, sys, os, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -328,7 +328,23 @@ def run(root=REPO, apply=False, now=None, use_live=True, env=None, vals=None, st
     from . import clock, clockwork
     now = _now(now)
     cfgc = clock.load(root)
+    t0 = time.monotonic()
+    budget = float((env or os.environ).get("PM_BUDGET_S", "300"))
+    def stage(name, fn, fallback):
+        """PM-BUDGET-1: every stage prints its time, and an optional stage starting past the budget is deferred, so the pass finishes inside
+        its job's timeout. Before this, product-manager.yml was cancelled at 8 minutes on every run with no line saying which stage hung."""
+        if time.monotonic() - t0 > budget:
+            print(f"pm: {name} deferred, budget {budget:.0f} s spent", file=sys.stderr, flush=True)
+            return fallback({"deferred": f"pass budget of {budget:.0f} s spent"})
+        s0 = time.monotonic()
+        try:
+            return fn()
+        except Exception as e:  # an unmeasured loop is a finding, never a crash of the pass
+            return fallback({"error": type(e).__name__ + ": " + str(e)[:160]})
+        finally:
+            print(f"pm: {name} {time.monotonic() - s0:.1f} s", file=sys.stderr, flush=True)
     vals = measure(root, use_live, env) if vals is None else vals
+    print(f"pm: measure {time.monotonic() - t0:.1f} s", file=sys.stderr, flush=True)
     tgt = targets(root, vals, now)
     ex = sync_experiments(root, vals, now)
     ex = review_experiments(ex, vals, now, guards_ok=True)
@@ -338,16 +354,11 @@ def run(root=REPO, apply=False, now=None, use_live=True, env=None, vals=None, st
     repair_filed = file_repairs(root, stage_rows, cfgc["escalation"], write=apply)
     # INSIGHT-1: the per-page analytics loop (trends, findings, growth items, settled outcomes, self-tuned threshold) runs inside the pass.
     from . import insight
-    try:
-        ins = insight.run(root, apply=apply, now=now, use_live=use_live, env=env)
-    except Exception as e:  # an unmeasured loop is a finding, never a crash of the pass
-        ins = {"measured": False, "why": type(e).__name__ + ": " + str(e)[:160], "filed": []}
+    ins = stage("insight", lambda: insight.run(root, apply=apply, now=now, use_live=use_live, env=env),
+                lambda w: {"measured": False, "why": w.get("error") or w["deferred"], "filed": []})
     # UIUX-1: the UI/UX manager (audit status, path funnels, A/B verdicts, front-end fix items) runs in the same daily pass.
     from . import uiux
-    try:
-        ui = uiux.tick(root, apply=apply)
-    except Exception as e:  # an unmeasured loop is a finding, never a crash of the pass
-        ui = {"status": {"unmeasured": [type(e).__name__ + ": " + str(e)[:160]]}, "filed": []}
+    ui = stage("uiux", lambda: uiux.tick(root, apply=apply), lambda w: {"status": {"unmeasured": [w.get("error") or w["deferred"]]}, "filed": []})
     # CODE-ONLY-ORDER: a decision recorded without a code consumer becomes a work item in the same pass.
     from . import standingorder
     try:
@@ -356,10 +367,7 @@ def run(root=REPO, apply=False, now=None, use_live=True, env=None, vals=None, st
         order_filed = [f"error: {type(e).__name__}"]
     # BLINDSPOT-1: the blind-spot clocks (domain expiry, backup and restore drill, closed ledger, overdue sweeps) run in the same daily pass.
     from . import blindspots
-    try:
-        bs = blindspots.tick(root, apply=apply, live=use_live, env=env)
-    except Exception as e:  # an unmeasured loop is a finding, never a crash of the pass
-        bs = {"error": type(e).__name__ + ": " + str(e)[:160], "filed": []}
+    bs = stage("blindspots", lambda: blindspots.tick(root, apply=apply, live=use_live, env=env), lambda w: {**w, "filed": []})
     rep = {"generated": _iso(now), "blindspots": bs, "targets": tgt, "experiments": ex, "knobs": {"values": {k["id"]: knob_value(root, k) for k in _read(root, KNOBS, {"knobs": []})["knobs"]}, "last": tuned},
            "filed": {"growth": growth_filed, "repair": repair_filed, "insight": ins.get("filed", []), "uiux": ui.get("filed", []), "order": order_filed}, "insight": ins, "uiux": {"filed": ui.get("filed", []), "blocking": ui["status"].get("findings_blocking"), "happy_path_pass_share": ui["status"].get("happy_path_pass_share"), "unmeasured": ui["status"].get("unmeasured", [])}, "stages": [{"id": s["id"], "status": s["status"], "missed": s["missed"]} for s in stage_rows]}
     rep["weekly"] = weekly(root, vals, ex, now, write=apply)

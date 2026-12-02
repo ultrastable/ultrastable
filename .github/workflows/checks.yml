@@ -171,6 +171,7 @@ jobs:
           python3 -m foundation livelinks --check  # LIVE-LINKS-1: the README names where the platform and every system run
           python3 -m foundation coverage --check  # COVERAGE-1: every component kind has a live probe, a daily run and a workflow
           python3 -m foundation outcomewatch --check  # OUTCOMEWATCH-1: the managers judge live tenant outcomes; the ranker, workflow and registry exist
+          python3 -m foundation stewardship --check  # STEWARDSHIP-1: every component has a monitoring and an improving manager
           python3 -m foundation selfcompliance --check  # SELF-COMPLIANCE-1: every component is audited by its own check and the figure is written
           python3 -m foundation managers --check  # MANAGERS-1: every role is a loop with code, a clock, a probe and a settler; every loop has a manager; the seed carries every manager
           python3 -m foundation rulerefs --check  # RULE-REFS-1: every path, command, test, workflow and route the rule files name resolves

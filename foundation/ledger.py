@@ -80,6 +80,32 @@ def bound(text: str, limit: int | None = None) -> str:
     return text[cut + 1:] if cut >= 0 else ""
 
 
+SEGMENT_LIMIT = 40 * 1024 * 1024  # LEDGER-SEGMENT-1: GitHub refuses any blob over 100 MB
+
+
+def split_ledger(text: str, limit: int = SEGMENT_LIMIT) -> tuple[str, str]:
+    """LEDGER-SEGMENT-1: a ledger over `limit` bytes keeps its newest lines (about half the limit) and hands back the older ones to be written as
+    a sealed segment beside it. Nothing is dropped. Before this, ops/contracts.jsonl reached 104.8 MB on loop-evidence, every push of the
+    branch was refused, and fleet.yml failed on every run (2026-12-01)."""
+    if len(text.encode("utf-8")) <= limit:
+        return "", text
+    lines, keep, size = text.splitlines(keepends=True), [], 0
+    for line in reversed(lines):
+        n = len(line.encode("utf-8"))
+        if size + n > limit // 2 and keep:
+            break
+        keep.append(line); size += n
+    keep.reverse()
+    return "".join(lines[:len(lines) - len(keep)]), "".join(keep)
+
+
+def segment_name(rel: str, taken: set[str]) -> str:
+    stem, n = rel[:-len(".jsonl")], 1
+    while f"{stem}.part{n}.jsonl" in taken:
+        n += 1
+    return f"{stem}.part{n}.jsonl"
+
+
 def publish(root, paths: list[str], message: str, branch: str = "loop-evidence", remote: str = "origin", tries: int = 4) -> dict:
     """EVIDENCE-APPEND-1: write `paths` onto `branch` as one commit whose parent is the branch tip, built with a scratch index so the working copy
     and HEAD are untouched, and pushed without force. A rejected push (another host appended first) refetches and rebuilds on the new tip.
@@ -108,6 +134,15 @@ def publish(root, paths: list[str], message: str, branch: str = "loop-evidence",
                 text = merged_text(old, p.read_text(encoding="utf-8"), rel)
                 if tip and text == old:
                     continue
+                if rel.endswith(".jsonl"):
+                    sealed, text = split_ledger(text)
+                    if sealed:
+                        taken = set(_git(root, "ls-files", "--cached", env=env).stdout.decode().splitlines())
+                        seg = segment_name(rel, taken)
+                        sb = _git(root, "hash-object", "-w", "--stdin", data=sealed.encode("utf-8")).stdout.decode().strip()
+                        r = _git(root, "update-index", "--add", "--cacheinfo", f"100644,{sb},{seg}", env=env)
+                        if r.returncode:
+                            return {"ok": False, "step": "update-index", "detail": r.stderr.decode()[-300:]}
                 blob = _git(root, "hash-object", "-w", "--stdin", data=text.encode("utf-8")).stdout.decode().strip()
                 r = _git(root, "update-index", "--add", "--cacheinfo", f"100644,{blob},{rel}", env=env)
                 if r.returncode:

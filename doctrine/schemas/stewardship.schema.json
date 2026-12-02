@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ultrastable.io/schemas/doctrine/stewardship.schema.json",
+  "title": "stewardship (doctrine/stewardship.json)",
+  "description": "Contract for doctrine/stewardship.json. Generated as a floor by `python3 -m foundation configschema --gen`; tighten it by hand, it is never overwritten.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "type": "string"
+    },
+    "kinds": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "object"
+        },
+        "worker": {
+          "type": "object"
+        },
+        "front-end": {
+          "type": "object"
+        },
+        "workflow": {
+          "type": "object"
+        },
+        "storage": {
+          "type": "object"
+        },
+        "kernel": {
+          "type": "object"
+        }
+      }
+    },
+    "exempt": {
+      "type": "object",
+      "properties": {}
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "_doc",
+    "exempt",
+    "kinds"
+  ]
+}

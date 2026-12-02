@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-six-failing-workflows-had-stale-paths-or-environment-depende",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "Six failing workflows had stale paths or environment-dependent tests",
+  "body": "funding-maintenance read business/funding (moved to instances/ultrastable/funding); index wrote the retired IP register; spinoff's test_ideas assumed no OIDC route, true locally and false in CI; claims probed blindspot.ultrastable.app after the spinoff was retired (410); branchsweep tried to delete branches in archived repos (20 of 22 delete 403s). Each is fixed at the cause.",
+  "probe": "grep:scripts/funding_verify.py::instances",
+  "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+ },
+ "kind": "lesson",
+ "title": "Six failing workflows had stale paths or environment-dependent tests",
+ "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+}

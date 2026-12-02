@@ -1137,3 +1137,6 @@ Rowan: "Ashby's website is a wealth of useful information to incorporate in Ultr
 
 ## 2026-11-27: round 2 lands as ten bounded slices (Session: session_0156nqDroaiS542i2iu8RdAL)
 Slice 1 carries the requirement-id forms and reuse report in `scripts/spec_ids.py`, the protected-path reason check in `scripts/protected_paths.py` and the self-host record parser in `workers/tools/selfhost_check.py` and `review_gate.py`, with their tests; the duplicate-definition check of `spec_ids --check` stays strict. Protected paths of a split landing travel in one slice, the first. Generated files are left to main's regeneration (PR-NO-GENERATED-1).
+
+## 2026-12-01: every component has managers (STEWARDSHIP-1)
+Rowan: "All ultra-stable apps must be fully autonomous and fully self-improving. They all must have managers capable of monitoring and improving the entire system and every component, everything." `foundation/stewardship.py` reads every component from code (live repos, their Workers and front ends in `doctrine/fleet-map.json`, every workflow, platform D1/KV stores, the seed kernel) and fails `checks` when one has no kind in `doctrine/stewardship.json`. Each kind names a monitoring and an improving manager from `seed/autonomy/managers.json`, so seeded systems carry them, each with a registered loop. First run: 96 components, none unmanaged.
