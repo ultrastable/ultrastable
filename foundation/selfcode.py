@@ -107,6 +107,21 @@ def _swallowed(src: str) -> list[str]:
     return out
 
 
+def _tests_text(root) -> str:
+    """Every platform test file as one string, read once per sense pass."""
+    return "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in sorted((Path(root) / "tests/foundation").glob("*.py")))
+
+
+def _untested(src: str, tests: str) -> list[str]:
+    """UNTESTED-FN-1: public top-level functions of a foundation module that no platform test names. Writing their test is a small, single-file change
+    that adds checking strength and cannot change behaviour, so the executor always has substantive work when its queue is otherwise empty."""
+    out = []
+    for n in ast.parse(src).body:
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and not n.name.startswith("_") and n.name != "main" and not re.search(rf"\b{re.escape(n.name)}\b", tests):
+            out.append(f"line {n.lineno}: {n.name}() has no test that calls it")
+    return out
+
+
 def _todos(src: str) -> list[str]:
     """Markers in real comment tokens only: a pattern or a string that mentions the marker is not a finding."""
     import io, tokenize
@@ -118,12 +133,15 @@ def _todos(src: str) -> list[str]:
 
 
 def sense_files(root=REPO) -> list[dict]:
-    root, found = Path(root), []
+    root, found, tests = Path(root), [], None
     for p in _py_files(root):
         try:
             src = p.read_text(encoding="utf-8")
             per = {"unused_import": _unused_imports(src) if p.name != "__init__.py" else [], "bare_except": _swallowed(src),
                    "todo": _todos(src)}
+            if p.parent.name == "foundation" and p.parent.parent == root and p.name not in ("__init__.py", "__main__.py"):
+                tests = _tests_text(root) if tests is None else tests
+                per["untested_function"] = _untested(src, tests)
         except (SyntaxError, UnicodeDecodeError) as e:
             found.append({"kind": "failing_test", "key": _rel(p, root), "count": 1, "detail": [f"{_rel(p, root)} does not parse: {e}"]}); continue
         for kind, details in per.items():
@@ -293,6 +311,7 @@ def item_for(f: dict) -> dict:
     ask = {"unused_import": "Remove the unused imports in the file; change nothing else.", "bare_except": "Make each swallowed error visible: catch the narrowest exception and log or re-raise it. Keep behaviour for the expected case and add a test.",
            "todo": "Resolve each TODO/FIXME in the file with code and a test, or delete it when it is already done.", "failing_test": "Make the failing tests pass by fixing the code (never by weakening or skipping a test).",
            "ci_failure": "Find why the latest main run of this workflow fails and fix the code or script it runs (workflow files themselves are out of scope).",
+           "untested_function": "Add tests for the listed functions in tests/foundation/test_<module>.py (create the file when it does not exist): import the module, call each function with small real inputs and assert what it returns. Change no code under foundation/; a test that only names a function without asserting its result is rejected.",
            "unknown": "This is a recorded gap in what the system knows. Add the smallest code, probe or data that answers it and records the answer."}[f["kind"]]
     body = (f"**Owner:** code-agent\n**Trigger:** signal {f['kind']} fires for {where}\n**Done check:** cmd:python3 -m foundation selfcode --probe {f['kind']} {where}\n**Status:** open\n\n"
             f"SELFCODE-1 signal `{f['kind']}` on `{where}` ({f['count']} finding(s)).\n\n{ask}\n\nFindings:\n" + "\n".join(f"- {d}" for d in f["detail"]) +
