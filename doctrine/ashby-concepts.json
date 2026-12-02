@@ -474,10 +474,11 @@
       "id": "markov-chain",
       "url": "https://ashby.info/journal/index/index.html#markov",
       "pages": [4539, 4700, 4904],
-      "summary": "A process with transition probabilities runs to its absorbing states, and ultrastability holds for such machines too. Not built: the kernel keeps no record of item status transitions, so absorbing states that are not on the allowed list and the expected ticks to closure cannot be read.",
-      "mechanisms": [],
-      "status": "gap",
-      "item": "Q-ASHBY-markov",
+      "summary": "A process with transition probabilities runs to its absorbing states, and ultrastability holds for such machines too. Built in foundation/regulator/absorbing.py: item status histories become transition counts, the absorbing states not on the allowed list are named as stuck, and the expected ticks to closure are read from them.",
+      "mechanisms": [
+        "foundation/regulator/absorbing.py::def absorbing"
+      ],
+      "status": "implemented",
       "keywords": ["absorbing", "stochastic"]
     },
     {
@@ -503,10 +504,11 @@
       "id": "gating",
       "url": "https://ashby.info/journal/index/index.html#gating",
       "pages": [6165],
-      "summary": "Adaptations to situations that recur need separate channels, so that adapting to one does not overwrite the adaptation to another. Not built: a knob holds one value whatever the situation.",
-      "mechanisms": [],
-      "status": "gap",
-      "item": "Q-ASHBY-gating",
+      "summary": "Adaptations to situations that recur need separate channels, so that adapting to one does not overwrite the adaptation to another. Built in foundation/regulator/gating.py: a knob holds one value per situation, so adapting to one leaves the others alone.",
+      "mechanisms": [
+        "foundation/regulator/gating.py::class Gated"
+      ],
+      "status": "implemented",
       "keywords": ["ancillary"]
     }
   ],
