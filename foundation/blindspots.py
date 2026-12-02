@@ -215,10 +215,15 @@ def tick(root=REPO, apply=False, live=True, env=None, today=None) -> dict:
                 out["domains"] = {"ok": r["ok"], "soonest": r["soonest"], "filed": r["filed"]}
             except Exception as e:  # recorded; the stale record turns the probe into a gap by itself
                 out["domains"] = {"error": f"{type(e).__name__}: {e}"[:160]}
+        # DRILL-NOT-INLINE-1 (2026-12-02): this pass ran the whole backup drill whenever the record was stale. The drill exports every D1 database
+        # of the account and restores each; it took 2 min on 2026-11-20 and outgrew the weekly workflow's 15 min by 2026-11-30, while this pass
+        # has 8. So every pass started a drill that was cancelled before it wrote a record, the record stayed stale, and the next pass read every
+        # database again: on 2026-12-02 one such drill counted every table of ultrastable-org at about 7,700 rows a call and, with the daily
+        # snapshot, held the tick's rows-read budget in breach for hours. The drill runs only in backup-drill.yml; this pass reads whether it is
+        # due, and a stale record still turns the backup-restore probe into a gap by itself.
         from . import backup
         try:
-            r = backup.run(root, apply, env=env, today=today)
-            out["backup"] = {k: r[k] for k in ("skipped", "ok", "restore_ok", "stored_ok", "errors") if k in r}
+            out["backup"] = {"due": backup.due(root, today), "runs_in": "backup-drill.yml"}
         except Exception as e:
             out["backup"] = {"error": f"{type(e).__name__}: {e}"[:160]}
     res = scan(root, live, today)

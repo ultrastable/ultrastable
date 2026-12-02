@@ -139,3 +139,24 @@ class Blindspots(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DrillNotInline(unittest.TestCase):
+    def test_drill_not_inline_1_the_daily_pass_never_runs_the_backup_drill(self):
+        """DRILL-NOT-INLINE-1: the 8-minute pass started a drill that outgrew 15 minutes, was cancelled before it wrote a record, and so read
+        every database again on the next pass."""
+        from pathlib import Path
+        from unittest import mock
+        from foundation import backup, blindspots
+        root = _repo.scratch()
+        for p in ["doctrine/blindspots.json", "doctrine/backup.json"]:
+            (root / p).parent.mkdir(parents=True, exist_ok=True)
+            (root / p).write_text((Path(__file__).resolve().parents[2] / p).read_text(encoding="utf-8"), encoding="utf-8")
+        ran = []
+        with mock.patch.object(backup, "run", side_effect=lambda *a, **k: ran.append(1) or {"ok": True}), \
+             mock.patch.object(blindspots, "domains", return_value={"ok": True, "soonest": None, "filed": []}), \
+             mock.patch.object(blindspots, "scan", side_effect=RuntimeError("stop after the live stage")):
+            with self.assertRaises(RuntimeError):
+                blindspots.tick(root, apply=False, live=True)
+        self.assertEqual(ran, [])
+
