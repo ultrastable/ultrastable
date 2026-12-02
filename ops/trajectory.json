@@ -167,7 +167,7 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31789,
+   "recent7": 31067,
    "series": [
     0,
     0,
@@ -198,17 +198,17 @@
     0,
     0,
     0,
-    31789
+    31067
    ],
-   "share_recent": 0.073,
-   "share_trend": 0.073,
-   "slope": 205.0903,
-   "total": 31789
+   "share_recent": 0.071,
+   "share_trend": 0.071,
+   "slope": 200.4323,
+   "total": 31067
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 30490,
+   "recent7": 30508,
    "series": [
     0,
     0,
@@ -239,12 +239,12 @@
     0,
     0,
     0,
-    30490
+    30508
    ],
    "share_recent": 0.07,
    "share_trend": 0.07,
-   "slope": 196.7097,
-   "total": 30490
+   "slope": 196.8258,
+   "total": 30508
   },
   {
    "area": "doctrine/schemas",
@@ -323,8 +323,8 @@
     0,
     17697
    ],
-   "share_recent": 0.04,
-   "share_trend": 0.04,
+   "share_recent": 0.041,
+   "share_trend": 0.041,
    "slope": 114.1742,
    "total": 17697
   },
@@ -782,7 +782,7 @@
   {
    "area": "research",
    "quiet_days": 0,
-   "recent7": 2956,
+   "recent7": 2948,
    "series": [
     0,
     0,
@@ -813,12 +813,12 @@
     0,
     0,
     0,
-    2956
+    2948
    ],
    "share_recent": 0.007,
    "share_trend": 0.007,
-   "slope": 19.071,
-   "total": 2956
+   "slope": 19.0194,
+   "total": 2948
   },
   {
    "area": "seed/tests",
@@ -905,7 +905,7 @@
   {
    "area": "docs",
    "quiet_days": 0,
-   "recent7": 2221,
+   "recent7": 2225,
    "series": [
     0,
     0,
@@ -936,12 +936,12 @@
     0,
     0,
     0,
-    2221
+    2225
    ],
    "share_recent": 0.005,
    "share_trend": 0.005,
-   "slope": 14.329,
-   "total": 2221
+   "slope": 14.3548,
+   "total": 2225
   },
   {
    "area": "agents",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-12-02T19:20:03Z",
+ "at": "2026-12-02T19:32:33Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1105,10 +1105,10 @@
    0,
    0,
    0,
-   31
+   32
   ],
   "closed": 1631,
-  "opened": 1662
+  "opened": 1663
  },
  "loops": [
   {
@@ -1760,7 +1760,7 @@
   {
    "loop": "provenance",
    "quiet_days": 0,
-   "rows": 709,
+   "rows": 710,
    "series": [
     0,
     0,
@@ -1791,9 +1791,9 @@
     9,
     37,
     74,
-    75
+    76
    ],
-   "slope": 3.008
+   "slope": 3.0145
   },
   {
    "loop": "resilience",
@@ -1950,7 +1950,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1225,
+   "rows": 1226,
    "series": [
     0,
     0,
@@ -1981,9 +1981,9 @@
     97,
     64,
     87,
-    93
+    94
    ],
-   "slope": 5.137
+   "slope": 5.1435
   },
   {
    "loop": "ultrastability",
