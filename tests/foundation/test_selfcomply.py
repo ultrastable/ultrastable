@@ -1,16 +1,17 @@
 # SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 # Copyright (c) Ultrastable
 """SELF-COMPLY-1: every active app answers the /pilot questions in its own manifest."""
-import json, shutil, tempfile, unittest
+import json, shutil, unittest
 from pathlib import Path
 
+import _repo  # noqa: E402
 from foundation import selfcomply
 
 REPO = Path(__file__).resolve().parents[2]
 
 
 def _tree(manifest: dict, state="own-repo", questions=None) -> Path:
-    t = Path(tempfile.mkdtemp())
+    t = _repo.scratch()
     (t / "doctrine").mkdir()
     for f in ("self-compliance.json", "pilot-offer.json"):
         shutil.copy(REPO / "doctrine" / f, t / "doctrine" / f)
@@ -65,7 +66,7 @@ class SelfComply(unittest.TestCase):
         self.assertTrue(row["gaps"] and "no manifest" in row["gaps"][0])
 
     def _tenant(self, manifest):
-        t = Path(tempfile.mkdtemp())
+        t = _repo.scratch()
         (t / "vendor/ultrastable").mkdir(parents=True)
         for f in ("self-compliance.json", "pilot-offer.json"):
             shutil.copy(REPO / "doctrine" / f, t / "vendor/ultrastable" / f)
