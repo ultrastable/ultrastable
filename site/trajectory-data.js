@@ -125,7 +125,7 @@ export default {
   {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 32180,
+   "recent7": 32209,
    "series": [
     0,
     0,
@@ -156,11 +156,11 @@ export default {
     0,
     0,
     0,
-    32180
+    32209
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "total": 32180
+   "total": 32209
   },
   {
    "area": "site",
@@ -323,7 +323,7 @@ export default {
    "total": 17697
   }
  ],
- "at": "2026-12-02T00:32:05Z",
+ "at": "2026-12-02T00:32:32Z",
  "days": 30,
  "findings": [
   {

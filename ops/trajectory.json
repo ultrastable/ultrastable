@@ -126,7 +126,7 @@
   {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 32180,
+   "recent7": 32209,
    "series": [
     0,
     0,
@@ -157,12 +157,12 @@
     0,
     0,
     0,
-    32180
+    32209
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "slope": 207.6129,
-   "total": 32180
+   "slope": 207.8,
+   "total": 32209
   },
   {
    "area": "site",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-12-02T00:32:05Z",
+ "at": "2026-12-02T00:32:32Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1760,7 +1760,7 @@
   {
    "loop": "provenance",
    "quiet_days": 0,
-   "rows": 608,
+   "rows": 609,
    "series": [
     0,
     0,
@@ -1791,9 +1791,9 @@
     9,
     37,
     38,
-    10
+    11
    ],
-   "slope": 2.3724
+   "slope": 2.3789
   },
   {
    "loop": "resilience",
