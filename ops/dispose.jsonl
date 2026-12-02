@@ -2358,3 +2358,4 @@
 {"age_days": 2.3, "at": "2026-12-01T23:43:22Z", "disposition": "shelved", "evidence": "open 56.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TEMPORAL-d133993544", "rule": "ttl", "status_before": "open"}
 {"age_days": 4.3, "at": "2026-12-01T23:43:22Z", "disposition": "shelved", "evidence": "open 103.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TEMPORAL-d35e8a7e44", "rule": "ttl", "status_before": "open"}
 {"age_days": 1.2, "at": "2026-12-01T23:43:22Z", "disposition": "shelved", "evidence": "open 28.6 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TEMPORAL-e127ef84b4-r1", "rule": "ttl", "status_before": "open"}
+{"age_days": 10.4, "at": "2026-12-02T00:03:50Z", "disposition": "shelved", "evidence": "open 250.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "PORT-BRANCH-claude-branch-root-cause-1", "rule": "ttl", "status_before": "open"}
