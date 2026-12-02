@@ -92,7 +92,7 @@ def file_items(root, rows) -> list[str]:
                 f"**Done check:** cmd:python3 -m foundation selfcompliance --probe {r['id']}\n**Status:** open\n\n"
                 f"SELF-COMPLIANCE-1: {r['detail'][:400]}\nMake the component pass the check it names, in the repository where the defect lives; never weaken the check.\n\n"
                 f"size: M\n\n**Closing probe:** cmd:python3 -m foundation selfcompliance --probe {r['id']}\n\n"
-                f"**Prediction:** compliant_of_audited rises by 1 within 48 h (ops/compliance.json)\n\n"
+                f"**Prediction:** component_failures <= 0 within 48 h (read from ops/compliance.json by `python3 -m foundation selfcompliance --probe ID`)\n\n"
                 f"**Out of scope:** loosening, skipping or excusing the check, or removing the component from doctrine/compliance-audit.json.")
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps({"id": iid, "title": f"{iid}: {r['id']} fails its compliance check"[:240], "body": body,
