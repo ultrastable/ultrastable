@@ -501,7 +501,10 @@ def sourced_numbers(p, study=None) -> set:
 def unsourced(p, study=None) -> list[str]:
     ok = sourced_numbers(p, study)
     text = " ".join(" ".join(v) for v in (p.get("sections") or {}).values()) + " " + p.get("abstract", "")
-    text += " " + _essay_text(p) + " " + " ".join(p.get("dek", "").split()) + " " + " ".join(" ".join(v) for v in (p.get("posts") or {}).values())
+    # POSTS-TEXT-1 (2026-12-02): a post is one string, and " ".join(post) spelt it out a character at a time, so "2026" read as the numbers 2, 0, 2
+    # and 6. That passed while some measurement happened to equal 6; the scout pass of 03:05 refreshed the measurements, chen-stratton-2026 was held
+    # back for an unsourced "6", and research --check failed on main and on every pull request.
+    text += " " + _essay_text(p) + " " + " ".join(p.get("dek", "").split()) + " " + " ".join(v if isinstance(v, str) else " ".join(v) for v in (p.get("posts") or {}).values())
     text = re.sub(r"\[\d+\]", "", text)  # citation markers are not claims
     text = re.sub(r"https?://\S+|`[^`]*`|[A-Z][A-Z0-9-]*-\d+", "", text)  # links, code paths and rule ids are not claims
     out = []

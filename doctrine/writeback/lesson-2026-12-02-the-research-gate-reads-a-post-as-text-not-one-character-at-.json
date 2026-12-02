@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-12-02-the-research-gate-reads-a-post-as-text-not-one-character-at-",
+    "kind": "lesson",
+    "date": "2026-12-02",
+    "title": "The research gate reads a post as text, not one character at a time",
+    "body": "POSTS-TEXT-1: the research gate joined each post's characters, so 2026 read as 2, 0, 2, 6 and real numbers in posts were never checked; when a measurement stopped equalling 6 the gate held chen-stratton-2026 back and research --check failed on main and every pull request from 03:05 on 2026-12-02. Posts are read as strings and the paper is regenerated; the new test ran and fails without the change and passes with it. Live: n/a.",
+    "probe": "grep:foundation/research.py::POSTS-TEXT-1"
+  },
+  "kind": "lesson",
+  "title": "The research gate reads a post as text, not one character at a time",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}

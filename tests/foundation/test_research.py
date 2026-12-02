@@ -262,3 +262,16 @@ class Voice(unittest.TestCase):
         skel = ["Every loop must declare a closing probe and a server owner before the second loop may step a parameter again."]
         papers = [{"slug": f"p{i}", "abstract": "", "sections": {"summary": skel, "problem": [f"unique text number {i} " * 3]}} for i in range(4)]
         self.assertTrue(R.sameness(papers))
+
+
+class PostsText(unittest.TestCase):
+    def test_posts_text_1_a_post_is_read_as_one_string_not_one_character_at_a_time(self):
+        """POSTS-TEXT-1: " ".join(post) spelt "2026" as 2, 0, 2, 6, so a real number in a post was never checked and the stray 6 held a paper back."""
+        from unittest import mock
+        from foundation import research as R
+        p = {"slug": "s", "abstract": "", "sections": {}, "dek": "", "posts": {"linkedin": "A 2026 study found 40297 steps."}}
+        with mock.patch.object(R, "sourced_numbers", return_value={"2026"}):
+            self.assertEqual(R.unsourced(p), ["40297"])                       # the real number is caught; 2026 is sourced and not split
+        with mock.patch.object(R, "sourced_numbers", return_value={"2026", "40297"}):
+            self.assertEqual(R.unsourced(p), [])
+
