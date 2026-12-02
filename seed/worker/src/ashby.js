@@ -204,3 +204,31 @@ export function gateRecall(situation, previous, knobs, stored) {
   const mine = new Map((stored || []).filter(r => r.situation === situation).map(r => [r.knob_id, Number(r.value)]));
   return (knobs || []).filter(k => mine.has(k.id) && mine.get(k.id) !== Number(k.value)).map(k => ({ id: k.id, from: Number(k.value), to: mine.get(k.id) }));
 }
+
+// A state that items leave on average can still hold one item for good. The chain's holding times say how long a stay normally lasts: for each
+// state, the stays that ended in a move to another state give the quantile q (at least floor_ms). An item whose current stay is longer than that,
+// in a state that is not an allowed end, is stuck; in a state no item ever left, any stay is. timed: { item: [[state, t_ms], ...] } oldest first.
+export function dwellStuck(timed, allowed = [], now = Date.now(), { q = 0.9, floor_ms = 86400e3 } = {}) {
+  const ok = new Set(allowed), stays = new Map(), current = new Map();
+  for (const [id, rows] of Object.entries(timed || {})) {
+    if (!rows || !rows.length) continue;
+    let s = rows[0][0], since = rows[0][1];
+    for (let i = 1; i < rows.length; i++) {
+      if (rows[i][0] === s) continue;
+      const d = rows[i][1] - since; if (Number.isFinite(d) && d >= 0) (stays.get(s) || stays.set(s, []).get(s)).push(d);
+      s = rows[i][0]; since = rows[i][1];
+    }
+    current.set(id, [s, since]);
+  }
+  const limit = {};
+  for (const [s] of current.values()) if (!ok.has(s) && !(s in limit)) {
+    const d = (stays.get(s) || []).slice().sort((a, b) => a - b);
+    limit[s] = d.length ? Math.max(floor_ms, d[Math.min(d.length - 1, Math.floor(q * d.length))]) : null;  // null: never left, so absorbing
+  }
+  const stuck_items = {};
+  for (const [id, [s, since]] of current) {
+    if (ok.has(s)) continue;
+    if (limit[s] === null || now - since > limit[s]) (stuck_items[s] ||= []).push(id);
+  }
+  return { limit_ms: limit, stuck_items };
+}

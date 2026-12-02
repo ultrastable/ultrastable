@@ -474,8 +474,8 @@
       "id": "markov-chain",
       "url": "https://ashby.info/journal/index/index.html#markov",
       "pages": [4539, 4700, 4904],
-      "summary": "A process with transition probabilities runs to its absorbing states, and ultrastability holds for such machines too. Live in the tick: seed/worker/src/chain.js reads every item's outcome history from D1 as a chain, chainOf() names the states items enter and never leave, and an open item resting in one that is not verified or superseded is stuck. The count is the builtin metric items_stuck_absorbing, held at 0 by the core goal core.close.stuck, so the goal loop files and closes its own item. The Python twin is foundation/regulator/absorbing.py.",
-      "mechanisms": ["foundation/regulator/absorbing.py::def absorbing", "seed/worker/src/ashby.js::export function chainOf", "seed/worker/src/chain.js::export async function itemChain"],
+      "summary": "A process with transition probabilities runs to its absorbing states, and ultrastability holds for such machines too. Live in the tick: seed/worker/src/chain.js reads every item's outcome history from D1 as a chain, chainOf() names the states items enter and never leave, and dwellStuck() reads the holding times: an open item resting in a state that is not verified or superseded, longer than the chain's own 90th-percentile stay there (at least a day) or in a state no item ever left, is stuck. The count is the builtin metric items_stuck_absorbing, held at 0 by the core goal core.close.stuck, so the goal loop files and closes its own item. The Python twin is foundation/regulator/absorbing.py.",
+      "mechanisms": ["foundation/regulator/absorbing.py::def absorbing", "seed/worker/src/ashby.js::export function chainOf", "seed/worker/src/ashby.js::export function dwellStuck", "seed/worker/src/chain.js::export async function itemChain"],
       "status": "implemented",
       "keywords": ["absorbing", "stochastic"]
     },
