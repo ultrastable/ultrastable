@@ -7986,6 +7986,22 @@
    "body": "loopowner adopted pull requests 3216 and 3220 as ci-failed at 01:34 UTC on 2026-12-02 while their real jobs had just started. On 3216 the only failure was the lane's own run, which stopped on a spent API quota; on 3220 it was worker-gate, which says no to every workflow path by design. failed_checks now leaves both names out; a failing job still counts. Session: session_0156nqDtPh6QACwoBYcjAain",
    "probe": "grep:foundation/loopowner.py::NOT-A-VERDICT-1",
    "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-the-backup-drill-skips-the-boot-proof-s-scratch-databases",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The backup drill skips the boot proof's scratch databases",
+   "body": "DRILL-SCRATCH-1: 11 scratch boot-proof databases held 117 of the account's 222 MB, and exporting them put the weekly backup drill past its 15 minutes, so no drill has recorded since 2026-11-20. The drill now names them and never exports them; the new test ran and fails without the change and passes with it. Live: database sizes measured with the D1 list API on 2026-12-02.",
+   "probe": "grep:foundation/backup.py::DRILL-SCRATCH-1"
+  },
+  {
+   "id": "lesson-2026-12-02-the-knowledge-graph-pass-reads-the-graph-once-instead-of-fou",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The knowledge-graph pass reads the graph once instead of four times",
+   "body": "KG-ONE-READ-1: the knowledge-graph pass read all 26,195 nodes twice and all 5,401 edges four times, about 85,000 rows in the minute it ran, which tipped the org database over its 120,000-row hourly budget every six hours. It now reads each once and analyses its own writes in memory; the new test ran and fails without the change and passes with it, and shows the in-memory graph analyses the same as a fresh read. Live: measured with d1AnalyticsAdaptiveGroups on ultrastable-org.",
+   "probe": "grep:seed/worker/src/datagraph.js::KG-ONE-READ-1"
   }
  ]
 }

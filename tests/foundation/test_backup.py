@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 # Copyright (c) Ultrastable
 # BLINDSPOT-1 need backup-restore: export, restore into a scratch database, compare, store, read back.
-import datetime as dt, gzip, json, shutil, sqlite3, unittest
+import re, datetime as dt, gzip, json, shutil, sqlite3, unittest
 from pathlib import Path
 import _repo  # noqa: E402
 from foundation import backup
@@ -132,6 +132,24 @@ class Backup(unittest.TestCase):
         self.run_with(a)
         keys = sorted(k for k in a.r2 if k.startswith("backups/d1/org/"))
         self.assertEqual(len(keys), 8); self.assertEqual(keys[-1], "backups/d1/org/2026-11-20.sql.gz")
+
+    def test_drill_scratch_1_the_boot_proofs_scratch_databases_are_named_not_exported(self):
+        """DRILL-SCRATCH-1: 11 scratch boot-proof databases held 117 of 222 MB and put the weekly drill past its 15 minutes."""
+        acct = FakeAccount(); real = acct.api; exported = []
+        def api(method, path, body=None, raw=False):
+            if path.startswith("d1/database?"):
+                return {"result": [{"name": "org", "uuid": "db1"}, {"name": "ultrastable-seed-bootproof-11252324", "uuid": "scratch1"}]}
+            if path.startswith("d1/database/scratch1"):
+                exported.append(path); raise AssertionError("a scratch database was read")
+            return real(method, path, body, raw)
+        acct.api = api
+        r = self.run_with(acct)
+        self.assertEqual(exported, [])
+        self.assertEqual(r["excluded_databases"], ["ultrastable-seed-bootproof-11252324"])
+        self.assertEqual([d["name"] for d in r["databases"]], ["org"])
+        self.assertTrue(r["ok"], r.get("errors"))
+        self.assertIsNone(re.fullmatch(backup.load(REPO)["exclude_databases"], "ultrastable-org"))       # a real database is never matched
+        self.assertIsNone(re.fullmatch(backup.load(REPO)["exclude_databases"], "ultrastable-seed-second-tenant"))
 
     def test_drill_is_pinned_to_the_ultrastable_account(self):
         seen = []
