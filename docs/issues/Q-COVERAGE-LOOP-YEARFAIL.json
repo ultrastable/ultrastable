@@ -1,0 +1,13 @@
+{
+  "id": "Q-COVERAGE-LOOP-YEARFAIL",
+  "title": "Q-COVERAGE-LOOP-YEARFAIL: loop yearfail unprobed",
+  "body": "**Owner:** operations\n**Trigger:** coverage pass: loop yearfail is unprobed: the loop names no workflow and is not run by the tick, so no live reading proves it\n**Done check:** cmd:python3 -m foundation coverage --probe loop yearfail\n**Closing probe:** cmd:python3 -m foundation coverage --probe loop yearfail\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** removing the component from the inventory or loosening its probe; other components\n**Status:** open\n\nCOVERAGE-1: Build a live outcome probe for this component in foundation/coverage.py (Reader) so it is read every run; a component nothing watches is a failure. The item closes only when the probe reads the component healthy live.\n\nsize: M",
+  "labels": [
+    "role:operations",
+    "agent-ready",
+    "coverage",
+    "ignition"
+  ],
+  "milestone": "Now",
+  "workstream": "Coverage"
+}
