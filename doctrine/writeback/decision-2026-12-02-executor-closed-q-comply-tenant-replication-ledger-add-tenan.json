@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "decision-2026-12-02-executor-closed-q-comply-tenant-replication-ledger-add-tenan",
+  "kind": "decision",
+  "date": "2026-12-02",
+  "title": "Executor closed Q-COMPLY-tenant-replication-ledger: Add tenant-replication-ledger to compliance-audit.json",
+  "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: doctrine/compliance-audit.json.",
+  "probe": "file:doctrine/compliance-audit.json"
+ },
+ "kind": "decision",
+ "title": "Executor closed Q-COMPLY-tenant-replication-ledger: Add tenant-replication-ledger to compliance-audit.json",
+ "session": ""
+}
