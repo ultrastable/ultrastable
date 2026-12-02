@@ -160,3 +160,47 @@ export function protocol(rows) {
   const repeated = [...by.values()].filter(e => e.n >= 2), hidden = repeated.filter(e => e.nexts.size > 1).map(e => ({ state: e.state, input: e.input, nexts: [...e.nexts.values()] }));
   return { observations: (rows || []).length, repeated: repeated.length, determinate_share: repeated.length ? r3(1 - hidden.length / repeated.length) : null, hidden };
 }
+
+// ---- 8. the Markov chain: states work cannot leave ---------------------------------------------------------------------------------------------
+// A process that moves between states with fixed transition probabilities runs, in time, into its absorbing states, and ultrastability holds for
+// such machines as well (J.4539, J.4700, J.4904). Read the outcome history of every item as one chain: count the transitions, name the states
+// items enter and never leave, and call an absorbing state that is not an allowed end "stuck". The expected number of steps to an allowed end is
+// read from the same counts. histories: { item: [state, ...] } oldest first. A repeated state counts as staying.
+export function chainOf(histories, allowed = []) {
+  const t = new Map(), ok = new Set(allowed), last = new Map();
+  for (const [id, states] of Object.entries(histories || {})) {
+    if (!states || !states.length) continue;
+    last.set(id, states[states.length - 1]);
+    for (let i = 1; i < states.length; i++) { const a = states[i - 1], b = states[i]; const m = t.get(a) || new Map(); m.set(b, (m.get(b) || 0) + 1); t.set(a, m); }
+  }
+  const ends = new Set(last.values());
+  const absorbing = [...ends].filter(s => [...((t.get(s) || new Map()).keys())].every(b => b === s)).sort();
+  const stuck = absorbing.filter(s => !ok.has(s));
+  const stuck_items = {}; for (const [id, s] of last) if (stuck.includes(s)) (stuck_items[s] ||= []).push(id);
+  // States that can reach an allowed end along observed transitions; the others never close.
+  const reach = new Set(ok); let grew = true;
+  while (grew) { grew = false; for (const [a, m] of t) if (!reach.has(a) && [...m.keys()].some(b => reach.has(b))) { reach.add(a); grew = true; } }
+  // Expected steps to an allowed end for the items that get there, by value iteration over the observed probabilities: self-loops are excluded
+  // (they only delay the same move) and so are moves into states that never close, which would otherwise count a trap as zero steps.
+  const e = new Map(), states = new Set([...t.keys(), ...[...t.values()].flatMap(m => [...m.keys()])]);
+  for (let sweep = 0; sweep < 500; sweep++) for (const s of states) {
+    if (ok.has(s) || !reach.has(s) || !t.has(s)) continue;
+    const m = t.get(s), out = [...m].filter(([b]) => b !== s && reach.has(b)), n = out.reduce((x, [, c]) => x + c, 0);
+    if (!n) continue;
+    e.set(s, 1 + out.reduce((x, [b, c]) => x + (c / n) * (ok.has(b) ? 0 : (e.get(b) ?? 0)), 0));
+  }
+  const expected = {}; for (const s of [...states].sort()) if (!ok.has(s)) expected[s] = reach.has(s) && e.has(s) ? r3(e.get(s)) : null;
+  const transitions = {}; for (const [a, m] of t) transitions[a] = Object.fromEntries(m);
+  return { transitions, absorbing, stuck, stuck_items, expected };
+}
+
+// ---- 9. gating: one channel per recurring situation ----------------------------------------------------------------------------------------
+// An adaptation to one recurring situation must not overwrite the adaptation to another; each situation gets its own channel and the switch
+// between them is set by the situation, not learned again (J.6165). knobs: [{ id, value }] now; stored: [{ knob_id, situation, value }] learned.
+// When the situation is not the one last stored, every knob with a value learned for the new situation goes back to it; a knob never adapted in
+// that situation keeps its current value. Returns [{ id, from, to }] for the knobs that change.
+export function gateRecall(situation, previous, knobs, stored) {
+  if (!situation || situation === previous) return [];
+  const mine = new Map((stored || []).filter(r => r.situation === situation).map(r => [r.knob_id, Number(r.value)]));
+  return (knobs || []).filter(k => mine.has(k.id) && mine.get(k.id) !== Number(k.value)).map(k => ({ id: k.id, from: Number(k.value), to: mine.get(k.id) }));
+}
