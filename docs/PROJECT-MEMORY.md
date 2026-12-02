@@ -10,6 +10,8 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-02
 
+- 2026-12-02: Tenants correct their own address; failing components file their own items (#3306)
+- 2026-12-02: seed: the item chain reads holding times, so an item resting past its normal stay is stuck (ASHBY-CHAIN-DWELL-1) (#3305)
 - 2026-12-02: Executor skips issues that belong to another repository (#3304)
 - 2026-12-02: seed: Markov chain and gating run in the tick (ASHBY-MARKOV-LIVE-1, ASHBY-GATING-LIVE-1) (#3290)
 - 2026-12-02: Split research intake out of research.py (RESEARCH-SPLIT-1) (#3272)
