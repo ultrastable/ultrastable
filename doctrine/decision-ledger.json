@@ -8082,6 +8082,24 @@
    "body": "/pilot said a tenant is installed in your account and quoted a monthly fee; /how and /product say there is no packaged installer and pilots are free. The offer data now says setup is by hand and pilots are free while the market is tested. The reply-to-applicant step is egress and is recorded as a gate.",
    "probe": "grep:doctrine/pilot-offer.json::no packaged installer yet",
    "session": "session_0156nqDrwe9s23ZA5EweFs4S"
+  },
+  {
+   "id": "lesson-2026-12-02-markov-absorbing-states-and-gating-are-built-as-pure-functio",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Markov absorbing states and gating are built as pure functions the concept map binds",
+   "body": "A concept the map listed as a gap closes when its mechanism exists and its test passes; absorbing.py reads stuck states from item status histories and gating.py keeps one value per situation.",
+   "probe": "grep:foundation/regulator/gating.py::class Gated",
+   "session": "session_0156nqDv2LkwoVhTQKXeix15"
+  },
+  {
+   "id": "lesson-2026-12-02-coverage-listed-only-the-first-100-workflows-62-loops-unmeas",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Coverage listed only the first 100 workflows: 62 loops unmeasured",
+   "body": "live_workflows read actions/workflows?per_page=100 once; the repository has 144, so every loop owning a later workflow read 'a workflow of this loop was not read'. Now pages up to 10 (COVERAGE-PAGE-1).",
+   "probe": "grep:foundation/coverage.py::COVERAGE-PAGE-1",
+   "session": "session_0156nqDu7SKthEf8aNpfXBmz"
   }
  ]
 }

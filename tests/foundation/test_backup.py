@@ -203,5 +203,26 @@ class Backup(unittest.TestCase):
         self.assertIn("unmeasured", backup.run(self.tmp, env={})["skipped"])
 
 
+    def test_download_drop_is_retried_drill_retry_1(self):
+        calls = []
+        def api(method, path, body=None, raw=False):
+            return {"result": {"status": "complete", "result": {"signed_url": "u"}}}
+        def flaky(url):
+            calls.append(url)
+            if len(calls) < 3:
+                raise OSError("SSL: UNEXPECTED_EOF_WHILE_READING")
+            return b"sql"
+        self.assertEqual(backup.export_sql(api, "id", ["t"], flaky, lambda s: None), b"sql")
+        self.assertEqual(len(calls), 3)
+
+    def test_download_that_keeps_failing_still_raises_drill_retry_1(self):
+        def api(method, path, body=None, raw=False):
+            return {"result": {"status": "complete", "result": {"signed_url": "u"}}}
+        def dead(url):
+            raise OSError("reset")
+        with self.assertRaises(OSError):
+            backup.export_sql(api, "id", ["t"], dead, lambda s: None)
+
+
 if __name__ == "__main__":
     unittest.main()
