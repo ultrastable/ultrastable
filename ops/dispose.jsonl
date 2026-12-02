@@ -2427,3 +2427,4 @@
 {"age_days": 6.5, "at": "2026-12-02T03:26:28Z", "disposition": "shelved", "evidence": "open 155.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 6.5, "at": "2026-12-02T03:26:28Z", "disposition": "shelved", "evidence": "open 156.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
 {"age_days": 6.4, "at": "2026-12-02T03:26:28Z", "disposition": "shelved", "evidence": "open 154.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SYNC-DRIFT-practical-solutions", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.3, "at": "2026-12-02T03:35:38Z", "disposition": "shelved", "evidence": "open 6.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-practical-solutions-plans", "rule": "ttl", "status_before": "open"}
