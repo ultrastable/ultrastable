@@ -675,6 +675,39 @@
    "reason": "All lane runs share one workflow-level concurrency group that keeps one waiting run. The checks run of every draft fails its gate on purpose and so starts a lane run by workflow_run whose only job is skipped by its condition; that run still enters the group and cancels the waiting pull_request run that would have done the pass. Measured 2026-11-30: of the lane runs between 04:07 and 04:14, six were cancelled and three skipped and none ran; after 07:08 no pass ran until one was dispatched at 08:37, while #2950 sat green from 07:17.",
    "default": "The workflow is unchanged. A pass still runs on every successful checks run, on the daily schedule at 05:11 UTC and when dispatched; scripts/lane.sh starts checks on a ready head with no run, and the tick Worker's lane merges green pull requests every 40 minutes.",
    "probe": "grep:scripts/lane.sh::READY-NO-RUN-1"
+  },
+  {
+   "id": "pilot-reply-to-applicant",
+   "surfaces": [
+    {
+     "s": "site/worker.js pilotApplication and the hourly tick (pilotTally)",
+     "result": "built: applications need a contact, are stored, counted each hour and published as counts at /api/pilot/status",
+     "class": "construct"
+    },
+    {
+     "s": "existing credentials: the site Worker's declared bindings (site/wrangler.toml)",
+     "result": "declares D1, KV and no send_email binding, so the site Worker cannot send mail today",
+     "class": "existing-credentials"
+    },
+    {
+     "s": "prior working configuration",
+     "class": "prior-working-config",
+     "na": "the site Worker has never sent mail; there is no earlier mail setup to restore"
+    },
+    {
+     "s": "sibling Workers",
+     "class": "sibling-workers",
+     "result": "the dashboard Worker carries a send_email binding (seed/worker/src/handoff.js keeps it on deploy), but only for the owner's own sign-in mail; using it to write to an applicant would send the owner's identity to a stranger"
+    },
+    {
+     "s": "alternate channel: the applicant's own contact is the only route, and it is what a message would use",
+     "class": "alternate-channel",
+     "na": "every route to the applicant is a message in the owner's name; none is reversible once sent"
+    }
+   ],
+   "reason": "a reply to an applicant is egress under the boundary axiom: it publishes in the owner's name to a person outside the system",
+   "default": "the applicant's answer stays stored and counted; the pilot page says the team replies to the contact given, and /api/pilot/status shows how many fitting applications wait",
+   "probe": "grep:site/worker.js::pilotTally"
   }
  ]
 }

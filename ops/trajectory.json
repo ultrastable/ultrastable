@@ -42,6 +42,47 @@
    "total": 113520
   },
   {
+   "area": "doctrine",
+   "quiet_days": 0,
+   "recent7": 48356,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    48356
+   ],
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "slope": 311.9742,
+   "total": 48356
+  },
+  {
    "area": "foundation",
    "quiet_days": 0,
    "recent7": 48307,
@@ -81,47 +122,6 @@
    "share_trend": 0.111,
    "slope": 311.6581,
    "total": 48307
-  },
-  {
-   "area": "doctrine",
-   "quiet_days": 0,
-   "recent7": 48297,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    48297
-   ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
-   "slope": 311.5935,
-   "total": 48297
   },
   {
    "area": "seed/worker",
@@ -167,7 +167,7 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31091,
+   "recent7": 31062,
    "series": [
     0,
     0,
@@ -198,17 +198,17 @@
     0,
     0,
     0,
-    31091
+    31062
    ],
    "share_recent": 0.071,
    "share_trend": 0.071,
-   "slope": 200.5871,
-   "total": 31091
+   "slope": 200.4,
+   "total": 31062
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 30231,
+   "recent7": 30244,
    "series": [
     0,
     0,
@@ -239,12 +239,12 @@
     0,
     0,
     0,
-    30231
+    30244
    ],
    "share_recent": 0.07,
    "share_trend": 0.07,
-   "slope": 195.0387,
-   "total": 30231
+   "slope": 195.1226,
+   "total": 30244
   },
   {
    "area": "doctrine/schemas",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-12-02T04:20:13Z",
+ "at": "2026-12-02T04:26:05Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1494,7 +1494,7 @@
   {
    "loop": "deploys",
    "quiet_days": 0,
-   "rows": 1998,
+   "rows": 2010,
    "series": [
     0,
     0,
@@ -1525,9 +1525,9 @@
     35,
     105,
     48,
-    59
+    71
    ],
-   "slope": 5.1306
+   "slope": 5.208
   },
   {
    "loop": "executor-log",
@@ -1760,7 +1760,7 @@
   {
    "loop": "provenance",
    "quiet_days": 0,
-   "rows": 623,
+   "rows": 687,
    "series": [
     0,
     0,
@@ -1790,10 +1790,10 @@
     17,
     9,
     37,
-    38,
-    25
+    74,
+    53
    ],
-   "slope": 2.4692
+   "slope": 2.8661
   },
   {
    "loop": "resilience",
@@ -1950,7 +1950,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1166,
+   "rows": 1167,
    "series": [
     0,
     0,
@@ -1981,9 +1981,9 @@
     97,
     64,
     87,
-    34
+    35
    ],
-   "slope": 4.7564
+   "slope": 4.7628
   },
   {
    "loop": "ultrastability",
