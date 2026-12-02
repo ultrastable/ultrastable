@@ -8134,6 +8134,32 @@
    "title": "SCOUT-GATE-1: scout runs research --check before its skip-ci commit",
    "body": "A scout pass commits to main with [skip ci], so a red research check reached main on 2026-12-02. The scout step now runs research --check before committing.",
    "probe": "grep:.github/workflows/scout.yml::SCOUT-GATE-1"
+  },
+  {
+   "id": "lesson-2026-12-02-drill-retry-api-1-retry-a-dropped-cloudflare-api-call-in-the",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "DRILL-RETRY-API-1: retry a dropped Cloudflare API call in the drill",
+   "body": "The SSL EOF that fails the drill also hits the D1 API call, not only the download. make_api retries transport errors three times; HTTP errors raise at once.",
+   "probe": "grep:foundation/backup.py::DRILL-RETRY-API-1"
+  },
+  {
+   "id": "lesson-2026-12-02-executor-cap-is-a-throttle-dead-transports-and-empty-reasoni",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Executor cap is a throttle; dead transports and empty reasoning replies do not spend it",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. 2026-12-02: the site AI route answered 502 to every rung, 90 failed attempts filled the 48/day cap and halted the executor after the fix deployed. CAP-THROTTLE-1: attempts where no model answered do not count, and past the cap one attempt an hour still runs. LADDER-EMPTY-1: a reasoning model with empty content (finish_reason=length) passes to the next rung in the same attempt.",
+   "probe": "grep:foundation/clock.py::CAP-THROTTLE-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-site-claims-can-be-probed-against-the-deployed-json-not-only",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Site claims can be probed against the deployed JSON, not only grep",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. LIVE-PROBE-1: doctrine/claims.json live entries take json assertions (path, op, value) that claims --live checks against the deployed endpoint in the daily claims workflow. First four: pulse not stalled, managers with a recorded run, merges by the unattended executor >= 1, claim drift == 0. The merges probe is meant to fail while no loop-originated PR has merged in the window.",
+   "probe": "grep:foundation/claims.py::LIVE-PROBE-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
   }
  ]
 }
