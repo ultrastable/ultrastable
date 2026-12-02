@@ -8011,6 +8011,24 @@
    "body": "The dashboard printed k = 105.204 from ops/criticality.jsonl (93 verified deploys over a cost of 0.884). Six figures tripped the site's own NUMFMT-1 test, so the fast job went red on every pull request from 02:19 UTC on 2026-12-02. The same record says self_deploys 0 and 79 deploys from an outside session, which the headline left out. scripts/build_dashboard.py now prints k with three figures and both counts, and the note says what the denominator holds. Session: session_0156nqDtPh6QACwoBYcjAain",
    "probe": "grep:scripts/build_dashboard.py::CRIT-HEADLINE-1",
    "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-ciwatch-ran-its-whole-pass-twice-in-every-run",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "ciwatch ran its whole pass twice in every run",
+   "body": "The quota meter (QUOTA-METER-2) showed 208 to 242 API calls going between a ciwatch start and the next reading on 2026-12-02 (02:05 to 02:12, 01:55 to 01:59, 02:15 to 02:18 UTC). The workflow ran the pass, pushed the ledger, reset to main and ran the pass again only to write the item files a second time. Those files are untracked and a hard reset leaves untracked files alone, so the second pass was all cost. It is gone. Prediction: the drop after a ciwatch start is at most 140 calls within 2 h of the merge. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:.github/workflows/ciwatch.yml::CIWATCH-ONE-SCAN-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-each-foundation-command-prints-the-api-quota-left-when-it-en",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Each foundation command prints the API quota left when it ends",
+   "body": "QUOTA-METER-2 showed the executor workflow starting at 1438 calls and the next reading at 1117 three minutes later (01:52 to 01:55 UTC, 2026-12-02), but an executor run is nine commands and nothing said which one spent them. foundation/__main__.py now prints QUOTA-METER-3 to stderr after every command on an Actions runner, except in the checks workflow where the test jobs start hundreds of commands. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:foundation/__main__.py::QUOTA-METER-3",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
   }
  ]
 }

@@ -20,7 +20,7 @@ The system's descriptions of what to do are its work items. An observer, human o
 Both are read from the ledgers; neither is allowed to vouch for itself.
 
 1. Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.564 (limit >= 0.5, n = 55). Holds.
-2. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.69 (limit >= 0.9, n = None). Not yet; open item Q-RES-foerster-1974-O2.
+2. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.885 (limit >= 0.9, n = None). Not yet; open item Q-RES-foerster-1974-O2.
 
 ## Self-measurement has an edge
 
