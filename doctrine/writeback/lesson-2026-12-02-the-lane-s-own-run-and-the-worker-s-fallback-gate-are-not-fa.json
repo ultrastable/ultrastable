@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-02-the-lane-s-own-run-and-the-worker-s-fallback-gate-are-not-fa",
+  "kind": "lesson",
+  "date": "2026-12-02",
+  "title": "The lane's own run and the Worker's fallback gate are not failed checks",
+  "body": "loopowner adopted pull requests 3216 and 3220 as ci-failed at 01:34 UTC on 2026-12-02 while their real jobs had just started. On 3216 the only failure was the lane's own run, which stopped on a spent API quota; on 3220 it was worker-gate, which says no to every workflow path by design. failed_checks now leaves both names out; a failing job still counts. Session: session_0156nqDtPh6QACwoBYcjAain",
+  "probe": "grep:foundation/loopowner.py::NOT-A-VERDICT-1",
+  "session": "session_0156nqDtPh6QACwoBYcjAain"
+ },
+ "kind": "lesson",
+ "title": "The lane's own run and the Worker's fallback gate are not failed checks",
+ "session": "session_0156nqDtPh6QACwoBYcjAain"
+}
