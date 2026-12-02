@@ -160,3 +160,18 @@ test('verify line: the closing probe URL wins, else the target health, else none
   assert.equal(verifyFor('ultrastable-site, ultrastable-tick', 'grep a file'), 'GET https://ultrastable.io/health expect "ok"');
   assert.equal(verifyFor('ultrastable-dashboard', ''), '');
 });
+
+test('NATIVE-MODULE-1: the shape of #3144 (CommonJS, a test that writes the register, a test alone) is refused', async () => {
+  const { moduleGuard } = await import('../src/nativeexec.js');
+  const isNew = () => true;
+  const t = 'seed/worker/test/std14_support.test.js';
+  assert.throws(() => moduleGuard([{ path: t, content: "const fs = require('fs');\n" }], isNew), /ES modules/);
+  assert.throws(() => moduleGuard([{ path: 'seed/worker/src/x.js', content: 'module.exports = {};\n' }], () => false), /ES modules/);
+  assert.throws(() => moduleGuard([{ path: t, content: "import { writeFileSync } from 'node:fs';\nwriteFileSync('seed/standards/standards.json', '{}');\n" }, { path: 'seed/worker/src/x.js', content: 'export const a = 1;\n' }], isNew), /writes files from a test/);
+  assert.throws(() => moduleGuard([{ path: t, content: "import test from 'node:test';\n" }], isNew, 'STD-14 moves to supported'), /test-only/);
+  // what stays allowed: a test the item names, a test beside the code it tests, a test that writes under a temporary directory, a method call named require
+  moduleGuard([{ path: t, content: "import test from 'node:test';\n" }], isNew, 'Done check: file:' + t);
+  moduleGuard([{ path: t, content: "import test from 'node:test';\n" }, { path: 'seed/worker/src/x.js', content: 'export const a = 1;\n' }], p => p === t);
+  moduleGuard([{ path: t, content: "import { writeFileSync, mkdtempSync } from 'node:fs';\nwriteFileSync(mkdtempSync('x') + '/a', '');\n" }, { path: 'seed/worker/src/x.js', content: 'export const a = 1;\n' }], isNew);
+  moduleGuard([{ path: 'seed/worker/src/x.js', content: "export const a = policy.require('x');\n" }], () => false);
+});
