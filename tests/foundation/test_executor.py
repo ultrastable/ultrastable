@@ -37,6 +37,8 @@ class Executor(unittest.TestCase):
                 executor.apply_edits([{"path": ".github/workflows/x.yml", "content": "x"}], d)
             with self.assertRaises(ValueError):
                 executor.apply_edits([], d)
+            with self.assertRaisesRegex(ValueError, "no such file"):  # EDIT-NOPATH-1
+                executor.apply_edits([{"path": "ISSUE-DATA-942e5aafb7f9", "edits": [{"find": "a", "replace": "b"}]}], d)
 
     def test_no_model_credential_is_recorded_not_hidden(self):
         import os, unittest.mock as m
