@@ -79,6 +79,22 @@ class Ladder(unittest.TestCase):
         self.assertEqual(seen, [live[1]])  # attempt 1 escalates among the live rungs; the cheapest live rung was not skipped
         L.DOWN.clear()
 
+    def test_a_reasoning_rung_with_no_answer_passes_to_the_next(self):  # LADDER-EMPTY-1
+        seen = []
+        def send(a, p, e):
+            seen.append(a["id"])
+            if len(seen) == 1:
+                raise ValueError("empty model content (finish_reason=length); the model spent its tokens on reasoning")
+            return '{"files": []}', {}
+        out, meta = L.call("p", 0, root=self.d, env=CF, send=send)
+        self.assertEqual(out, {"files": []})
+        self.assertEqual(len(seen), 2)
+        self.assertEqual(meta["adapter"], seen[1])
+        def wrong(a, p, e):
+            raise ValueError("not JSON")
+        with self.assertRaises(ValueError):  # a wrong answer still spends the attempt
+            L.call("p", 0, root=self.d, env=CF, send=wrong)
+
     def test_reviewer_on_a_dead_route_passes_to_the_next_family(self):
         GH = {**CF, "GITHUB_TOKEN": "g"}
         used = []
