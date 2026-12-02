@@ -107,6 +107,16 @@ class Rails(unittest.TestCase):
         for k in kinds:
             self.assertTrue(selfcode.is_own(selfcode.item_for({"kind": k, "key": "foundation/x.py", "count": 1, "detail": []})["id"]), k)
 
+    def test_silent_catch_in_deployed_js_found(self):
+        d = tree({"site/a.js": "try { x(); } catch (e) {}\ntry { y(); } catch (e) { console.error('y', e); }\n", "site/b-data.js": "try{}catch{}\n", "seed/worker/src/c.js": "try { z() } catch {}\n"})
+        by = {(f["kind"], f["key"]): f for f in selfcode.sense_files(d)}
+        self.assertEqual(by[("silent_catch", "site/a.js")]["count"], 1)
+        self.assertIn(("silent_catch", "seed/worker/src/c.js"), by)
+        self.assertNotIn(("silent_catch", "site/b-data.js"), by, "generated data files are not sensed")
+        self.assertFalse(selfcode.probe("silent_catch", "site/a.js", d))
+        (d / "site/a.js").write_text("try { x(); } catch (e) { console.error('x', e); }\n")
+        self.assertTrue(selfcode.probe("silent_catch", "site/a.js", d))
+
     def test_kill_switch(self):
         d = tree({})
         c = json.loads((d / "doctrine/selfcode.json").read_text()); c["enabled"] = False
