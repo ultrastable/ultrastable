@@ -8195,6 +8195,24 @@
    "body": "After #3290 deployed, core.close.stuck read 0 at 06:00 UTC. A query on the production D1 showed why: every state open items end in, parked and failed, had been left by some other item, so the pooled chain had no absorbing state, while 235 open items rested in parked and 31 in failed. The chain now also uses holding times: an item whose stay outlasts the 90th-percentile completed stay in that state, at least a day, is stuck. The same computation in SQL on production gave about 231 stuck (207 parked past 57.7 h, 24 failed past 24 h). The knob core.doer.recheck only reaches items waiting on a probe, and none of the 231 are: they are needs-external 138, needs-research 80, needs-code 44, loop-breaker 4. So the goal will read off target and its knob will not move it; the goal loop files its own item at the bound. seed/worker test/run.mjs: 1178 pass.",
    "probe": "grep:seed/worker/src/ashby.js::export function dwellStuck",
    "session": "session_0156nqDsD3rf97bBozkQVuW7"
+  },
+  {
+   "id": "lesson-2026-12-02-a-failing-component-files-its-own-item",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A failing component files its own item",
+   "body": "SELF-COMPLIANCE-1: selfcompliance --apply files Q-COMPLY-<id> per failing component with its own probe as the done check, so a tenant that cannot be repaired from Actions is still tracked and closes on its own check passing.",
+   "probe": "grep:foundation/selfcompliance.py::def file_items",
+   "session": "session_0156nqDsSqLEFR5nmA7Zv7Rs"
+  },
+  {
+   "id": "lesson-2026-12-02-a-tenant-corrects-its-own-address-from-the-vendored-registry",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A tenant corrects its own address from the vendored registry",
+   "body": "SELF-COMPLIANCE-1: no Actions credential can write to an existing tenant repository (403 for github-actions[bot], tenant-sync ledger 2026-12-02). The route that works is the tenant's own daily vendor-sync: the core vendors tenant-repos.json and topology.json, tenantstd reconcile_identity corrects identity.public_url before render. Simulated on unlearn: README, manifest and live block all pass.",
+   "probe": "grep:foundation/tenantstd.py::reconcile_identity",
+   "session": "session_0156nqDsSqLEFR5nmA7Zv7Rs"
   }
  ]
 }
