@@ -1,0 +1,14 @@
+{
+  "id": "Q-SELF-untested-function-foundation-closedloop-py",
+  "title": "Q-SELF-untested-function-foundation-closedloop-py: untested function in foundation/closedloop.py",
+  "body": "**Owner:** code-agent\n**Trigger:** signal untested_function fires for foundation/closedloop.py\n**Done check:** cmd:python3 -m foundation selfcode --probe untested_function foundation/closedloop.py\n**Status:** closed\n\nSELFCODE-1 signal `untested_function` on `foundation/closedloop.py` (5 finding(s)).\n\nAdd tests for the listed functions in tests/foundation/test_<module>.py (create the file when it does not exist): import the module, call each function with small real inputs and assert what it returns. Change no code under foundation/; a test that only names a function without asserting its result is rejected.\n\nFindings:\n- line 45: axiom_check() has no test that calls it\n- line 59: lint_check() has no test that calls it\n- line 69: consumers_check() has no test that calls it\n- line 118: controls_check() has no test that calls it\n- line 135: merge_policy_check() has no test that calls it\n\nScope: only foundation/, scripts/, tests/, products/, site/, seed/ and docs/issues/. A change that does not make the done check pass is reverted.\n\n**Evidence:** closed by the pull request that carries this change\n",
+  "labels": [
+    "role:code-agent",
+    "ws:self",
+    "p6",
+    "raises-deploys",
+    "raises-self"
+  ],
+  "milestone": "Now",
+  "workstream": "Self"
+}
