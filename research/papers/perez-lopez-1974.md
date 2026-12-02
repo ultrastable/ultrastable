@@ -27,7 +27,7 @@ His last claim is the odd one. An organization succeeds to the extent it knows b
 
 The measurable ones, with the ones that fail marked by open items.
 
-1. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.767 (limit >= 0.9, n = None). Not yet; open item Q-RES-perez-lopez-1974-P1.
+1. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.759 (limit >= 0.9, n = None). Not yet; open item Q-RES-perez-lopez-1974-P1.
 2. Share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl): 0.723 (limit >= 0.95, n = 47). Not yet; open item Q-RES-perez-lopez-1974-P2.
 3. Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py): 0.884 (limit >= 0.8, n = 216). Holds.
 4. Share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py): 0.8 (limit >= 0.9, n = 20). Not yet; open item Q-RES-perez-lopez-1974-P4.

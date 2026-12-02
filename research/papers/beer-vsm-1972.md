@@ -28,7 +28,7 @@ Beer's coordination and policy functions are not covered by this study. Nor is h
 All three checks come from the system's ledgers.
 
 1. Share of manager roles in doctrine/managers.json that name code, a clock, a closing probe and the code that settles what they file: 1.0 (limit >= 1.0, n = 18). Holds.
-2. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1190). Holds.
+2. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1192). Holds.
 3. Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending: 1.0 (limit >= 1.0, n = 7). Holds.
 
 ## Beer's model and ours

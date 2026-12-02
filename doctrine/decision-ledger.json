@@ -8029,6 +8029,15 @@
    "body": "QUOTA-METER-2 showed the executor workflow starting at 1438 calls and the next reading at 1117 three minutes later (01:52 to 01:55 UTC, 2026-12-02), but an executor run is nine commands and nothing said which one spent them. foundation/__main__.py now prints QUOTA-METER-3 to stderr after every command on an Actions runner, except in the checks workflow where the test jobs start hundreds of commands. Session: session_0156nqDtPh6QACwoBYcjAain",
    "probe": "grep:foundation/__main__.py::QUOTA-METER-3",
    "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-posts-whole-1-the-number-gate-read-a-post-one-character-at-a",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "POSTS-WHOLE-1: the number gate read a post one character at a time",
+   "body": "foundation/research.py unsourced joined each post string by character, so 2026 was checked as 2, 0, 2 and 6. The gate passed only while every digit happened to be a measured value; when no measure read 6 the chen-stratton paper was held back and tests-b and foundation went red on main and on every open pull request. A post is now read whole; the test is PostsWhole in tests/foundation/test_research.py and passes. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:foundation/research.py::POSTS-WHOLE-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
   }
  ]
 }

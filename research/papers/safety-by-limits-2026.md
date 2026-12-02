@@ -25,7 +25,7 @@ Any line that fails has an open item. Those are the ones to read first.
 
 1. Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds.
 2. Commits on main whose subject starts with Revert, per merged pull request in the window: 0.0 (limit <= 0.05, n = 381). Holds.
-3. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1190). Holds.
+3. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1192). Holds.
 4. Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-safety-by-limits-2026-S4.
 5. Share of closed pull requests closed without merging: 0.238 (limit <= 0.2, n = 500). Not yet; open item Q-RES-safety-by-limits-2026-S5.
 6. Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds.
