@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "decision-2026-12-02-executor-closed-q-self-silent-catch-site-controlplane-js-q-s",
+  "kind": "decision",
+  "date": "2026-12-02",
+  "title": "Executor closed Q-SELF-silent-catch-site-controlplane-js: Q-SELF-silent-catch-site-controlplane-js: log the error in 1 empty catch block(s)",
+  "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: site/controlplane.js.",
+  "probe": "file:site/controlplane.js"
+ },
+ "kind": "decision",
+ "title": "Executor closed Q-SELF-silent-catch-site-controlplane-js: Q-SELF-silent-catch-site-controlplane-js: log the error in 1 empty catch block(s)",
+ "session": ""
+}
