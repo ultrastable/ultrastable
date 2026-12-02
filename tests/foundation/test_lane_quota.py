@@ -55,3 +55,7 @@ class Quota(unittest.TestCase):
         for cmd in ("postmerge_dispatch.py", "lanewatch --check", "clock --heal"):
             step = next(s for s in steps if cmd in str(s.get("run", "")))
             self.assertIn("steps.pass.outputs.quota != 'low'", str(step.get("if", "")), cmd)
+    def test_a_pass_prints_what_it_started_and_ended_with(self):  # QUOTA-METER-1
+        r, _ = run("4000")
+        self.assertIn("QUOTA-METER-1: 4000 API calls left at the start of the pass", r.stdout)
+        self.assertIn("QUOTA-METER-1: pass ended with 4000 API calls left (started with 4000)", r.stdout)
