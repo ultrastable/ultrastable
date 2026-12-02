@@ -20,6 +20,7 @@ echo "lane: workflow credential: $wf_source"
 left=$(gh api rate_limit --jq .resources.core.remaining) || left=""  # an unreadable quota is unmeasured: the pass goes on and its own calls say why
 if [[ "$left" =~ ^[0-9]+$ ]] && [ "$left" -lt "${LANE_QUOTA_FLOOR:-60}" ]; then
   echo "::warning::lane: LANE-QUOTA-1: $left API calls left this hour (reset $(gh api rate_limit --jq '.resources.core.reset|todate' || echo unknown)); pass skipped, nothing merged or closed"
+  [ -z "${GITHUB_OUTPUT:-}" ] || echo "quota=low" >>"$GITHUB_OUTPUT"  # LANE-QUOTA-2: the workflow's later steps call the same API and stand down too
   exit 0
 fi
 # QUOTA-METER-1 (2026-12-01): the quota ran out every hour and nothing said which loop spent it. The pass prints what it started and ended with.

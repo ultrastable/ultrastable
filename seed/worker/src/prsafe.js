@@ -28,10 +28,11 @@ export async function inMain(call, repo, sha, base = 'main') {
   const c = await call('GET', `/repos/${repo}/compare/${base}...${sha}`);
   return Boolean(c.ok && c.json && c.json.ahead_by === 0);  // unreadable is not carried
 }
-// RED-CLOSE-1: true when the head's checks have all finished and one failed. Unreadable or still running is false.
+// RED-CLOSE-1: true when the head's checks have all finished and one failed. Still running is false; unreadable is null (RED-UNREAD-1).
 export async function redHead(call, repo, sha) {
   if (!sha) return false;
   const r = await call('GET', `/repos/${repo}/commits/${sha}/check-runs?per_page=100`);
+  if (!r.ok) return null;
   const last = new Map();  // the newest run of each name decides: a draft's `checks` run fails on purpose and stays listed beside the real one
   for (const c of [...((r.ok && r.json && r.json.check_runs) || [])].sort((x, y) => String(x.started_at || '').localeCompare(String(y.started_at || '')) || (x.id || 0) - (y.id || 0))) last.set(c.name, c);
   const runs = [...last.values()];
@@ -45,6 +46,8 @@ export async function safeClose(call, repo, n, why, sleep) {
   const v = verdict(d);
   if (v === 'closed') return { closed: false, reason: 'already closed' };
   const red = v !== 'conflict' && await redHead(call, repo, d.head && d.head.sha);
+  // RED-UNREAD-1 (2026-12-01): a check read that failed on a spent API quota was read as "not red" and ci-failed came off three red PRs. Unread changes nothing.
+  if (red === null) return { closed: false, reason: `checks unreadable: not closed (${why}); labels left as they are` };
   if (v !== 'conflict' && !red) {  // mergeable or unknown: a stale label or a not-yet-computed state is not a conflict
     for (const lab of ['conflict', 'ci-failed']) if ((d.labels || []).some(l => l.name === lab)) await call('DELETE', `/repos/${repo}/issues/${n}/labels/${lab}`);
     return { closed: false, reason: `${v}: not closed (${why})` };

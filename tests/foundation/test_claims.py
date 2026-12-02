@@ -98,6 +98,20 @@ class Claims(unittest.TestCase):
 
 
 
+class Kinds(unittest.TestCase):
+    """CLAIMS-KIND-1: the page says how many sentences are checked only by a file or text match, counted from the registry."""
+    def test_summary_counts_text_only_sentences_from_the_registry(self):
+        reg, d = claims.load(), claims.data()
+        want = sum(1 for c in reg["claims"] if all(q.split(":", 1)[0] in ("file", "grep") for q in c["probe"]))
+        self.assertEqual(d["summary"]["sentences"], len(reg["claims"]))
+        self.assertEqual(d["summary"]["text_only"], want)
+        self.assertLess(0, want)
+    def test_the_claims_page_prints_both_counts_and_what_a_text_match_shows(self):
+        page = (Path(claims.REPO) / "site/worker.js").read_text(encoding="utf-8")
+        self.assertIn("VERIFIED.summary.text_only", page)
+        self.assertIn("That shows the code is there, not that it ran.", page)
+
+
 class CitedBinder(unittest.TestCase):
     """COVERAGE-CITED-1: a statement is bound only to code it names, and every such binding is a probe that can fail."""
     def setUp(self):
