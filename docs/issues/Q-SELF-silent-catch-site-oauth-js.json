@@ -1,0 +1,14 @@
+{
+  "id": "Q-SELF-silent-catch-site-oauth-js",
+  "title": "Q-SELF-silent-catch-site-oauth-js: silent catch in site/oauth.js",
+  "body": "**Owner:** code-agent\n**Trigger:** signal silent_catch fires for site/oauth.js\n**Done check:** cmd:python3 -m foundation selfcode --probe silent_catch site/oauth.js\n**Status:** closed\n\nSELFCODE-1 signal `silent_catch` on `site/oauth.js` (1 finding(s)).\n\nEach listed catch block is empty, so a failure in deployed code leaves no trace. Change only those blocks: log the error with console.error and a few words of context, keeping the same return value or fallback. Copy FIND lines exactly; change nothing else in the file.\n\nFindings:\n- line 172: empty catch block hides the failure (log it with console.error and a short context, or narrow what it catches)\n\nScope: only foundation/, scripts/, tests/, products/, site/, seed/ and docs/issues/. A change that does not make the done check pass is reverted.\n\n**Evidence:** closed by the pull request that carries this change\n",
+  "labels": [
+    "role:code-agent",
+    "ws:self",
+    "p6",
+    "raises-deploys",
+    "raises-self"
+  ],
+  "milestone": "Now",
+  "workstream": "Self"
+}
