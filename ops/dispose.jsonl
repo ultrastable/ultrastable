@@ -2629,3 +2629,4 @@
 {"age_days": 10.3, "at": "2026-12-02T21:14:50Z", "disposition": "shelved", "evidence": "open 247.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-open-questions", "rule": "ttl", "status_before": "open"}
 {"age_days": 7.2, "at": "2026-12-02T21:14:50Z", "disposition": "shelved", "evidence": "open 173.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 7.2, "at": "2026-12-02T21:14:50Z", "disposition": "shelved", "evidence": "open 173.8 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
+{"age_days": 11.0, "at": "2026-12-02T22:02:56Z", "disposition": "shelved", "evidence": "open 264.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TRAJ-hotspot-site-worker-js", "rule": "ttl", "status_before": "open"}
