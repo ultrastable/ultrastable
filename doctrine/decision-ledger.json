@@ -8240,6 +8240,15 @@
    "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. After EXEC-RESERVE-1 the executor opened its first PR in five days (#3332, 11:30 UTC). Its commit included ops/route-health.jsonl written by the run's routehealth step; openstd rejected it as a new bespoke format, checks failed, the branch went stale and the lane closed it at 12:12. RUN-LEDGERS-OUT-1 keeps the run's ledgers out of git add; they reach loop-evidence through executor_evidence.sh.",
    "probe": "grep:foundation/executor.py::RUN-LEDGERS-OUT-1",
    "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-the-executor-idles-when-its-own-queue-is-empty-untested-func",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The executor idles when its own queue is empty; untested functions are a steady supply",
+   "body": "UNTESTED-FN-1, 2026-12-02. Every in-repo item was closed and the executor logged 'no open issue the executor may take' every 10 minutes. selfcode now senses public foundation functions no platform test names (313 across 117 modules) and files one module's tests as a Q-SELF item. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:foundation/selfcode.py::UNTESTED-FN-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
   }
  ]
 }
