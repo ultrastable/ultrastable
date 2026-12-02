@@ -7891,6 +7891,14 @@
    "body": "funding-maintenance read business/funding (moved to instances/ultrastable/funding); index wrote the retired IP register; spinoff's test_ideas assumed no OIDC route, true locally and false in CI; claims probed blindspot.ultrastable.app after the spinoff was retired (410); branchsweep tried to delete branches in archived repos (20 of 22 delete 403s). Each is fixed at the cause.",
    "probe": "grep:scripts/funding_verify.py::instances",
    "session": "session_0156nqDv4xXERkTZ1XraHdGe"
+  },
+  {
+   "id": "lesson-2026-12-01-a-test-that-makes-itself-true-closes-nothing",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "A test that makes itself true closes nothing",
+   "body": "NATIVE-MODULE-1: the executor's one merged change of the day, #3144, was a single new test. It called require() in a repository of ES modules, wrote the standards register from inside the test, and looked for an entry the register does not hold. The executor now turns that shape away before it opens a pull request: CommonJS in a JavaScript file, a test that writes outside a temporary directory, and a change made only of tests the item does not name. The prompt states the same three rules. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:seed/worker/src/nativeexec.js::NATIVE-MODULE-1"
   }
  ]
 }
