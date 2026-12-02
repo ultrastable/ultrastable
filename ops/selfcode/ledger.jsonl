@@ -44,3 +44,5 @@
 {"after": 0, "at": "2026-12-02T20:28:05Z", "id": "Q-SELF-untested-function-foundation-closedloop-py", "key": "foundation/closedloop.py", "kind": "untested_function", "pr": "https://github.com/ultrastable/ultrastable/pull/3367", "schema": "ultrastable-selfcode/1", "status": "kept"}
 {"at": "2026-12-02T20:42:53Z", "before": 0, "id": "Q-SELF-silent-catch-site-interview-js", "key": "Q-SELF-silent-catch-site-interview-js", "kind": "parked", "schema": "ultrastable-selfcode/1", "status": "failed"}
 {"at": "2026-12-02T20:43:15Z", "before": 2, "id": "Q-SELF-silent-catch-site-worker-js", "key": "site/worker.js", "kind": "silent_catch", "schema": "ultrastable-selfcode/1", "status": "filed"}
+{"at": "2026-12-02T21:14:15Z", "before": 0, "id": "Q-SELF-silent-catch-site-worker-js", "key": "Q-SELF-silent-catch-site-worker-js", "kind": "parked", "schema": "ultrastable-selfcode/1", "status": "failed"}
+{"at": "2026-12-02T21:14:35Z", "before": 1, "id": "Q-SELF-silent-catch-site-controlplane-js", "key": "site/controlplane.js", "kind": "silent_catch", "schema": "ultrastable-selfcode/1", "status": "filed"}
