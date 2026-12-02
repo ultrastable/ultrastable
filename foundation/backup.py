@@ -74,6 +74,17 @@ def _counts(api, db_id, tables) -> dict:
     return out
 
 
+def _retrying(fn, sleep, tries=3):
+    """DRILL-RETRY-1: a signed-URL download that drops mid-handshake (SSL EOF, reset) is tried again; on 2026-12-02 one such drop failed a 5-minute drill."""
+    for i in range(tries):
+        try:
+            return fn()
+        except OSError:
+            if i == tries - 1:
+                raise
+            sleep(2 * (i + 1))
+
+
 def export_sql(api, db_id, tables, download=_download, sleep=time.sleep, polls=90) -> bytes:
     body = {"output_format": "polling", "dump_options": {"tables": tables}}
     for _ in range(polls):
@@ -81,7 +92,7 @@ def export_sql(api, db_id, tables, download=_download, sleep=time.sleep, polls=9
         if r.get("status") == "error":
             raise OSError("export failed: " + str(r.get("error"))[:120])
         if r.get("status") == "complete":
-            return download(r["result"]["signed_url"])
+            return _retrying(lambda: download(r["result"]["signed_url"]), sleep)
         body = {"output_format": "polling", "current_bookmark": r["at_bookmark"]}
         sleep(2)
     raise OSError("export did not complete in time")
