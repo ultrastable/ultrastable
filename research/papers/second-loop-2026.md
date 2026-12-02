@@ -23,7 +23,7 @@ This one hurts a little. Each finding in each paper names a mechanism and a meas
 
 The lines that fail are the reason the paper exists.
 
-1. Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 73 (limit <= 0, n = None). Not yet; open item Q-RES-second-loop-2026-S1.
+1. Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 58 (limit <= 0, n = None). Not yet; open item Q-RES-second-loop-2026-S1.
 2. Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-second-loop-2026-S2.
 3. Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 1.0 (limit >= 0.9, n = None). Holds.
 4. Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.673 (limit >= 1.0, n = 55). Not yet; open item Q-RES-second-loop-2026-S4.

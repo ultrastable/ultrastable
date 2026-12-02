@@ -8258,6 +8258,24 @@
    "body": "PARK-RETRY-1, 2026-12-02. Parking after three failures stays. When the open queue is empty, a parked item whose last failure is over 6 h old is retried, starting on a different ladder rung, with the last failure in the prompt; nine straight failures retire it. Session: session_0156nqDuRp7b7awPx2U21uNr",
    "probe": "grep:foundation/queue.py::PARK-RETRY-1",
    "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-a-selfcode-kind-missing-from-is-own-starved-the-queue",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A selfcode kind missing from is_own starved the queue",
+   "body": "SELFCODE-OWN-1, 2026-12-02. is_own() listed selfcode kinds by hand and left out untested_function. Its parked item was never marked failed, so it took the one filing slot every run and the executor idled 18:18-18:34 UTC. The list now includes it, and a test checks every configured kind. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:tests/foundation/test_selfcode.py::test_every_kind_item_for_files_is_the_loops_own",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-the-executor-ai-reserve-was-too-small-to-finish-one-item",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The executor AI reserve was too small to finish one item",
+   "body": "RESERVE-SIZE-1, 2026-12-02. The 10,000-neuron executor reserve (EXEC-RESERVE-1) was spent after 43 calls, before one untested-function item finished; every later rung got 'crawl mode allows one model call an hour'. Raised to 50,000 (about 0.55 USD a day). Measured in ultrastable-ops budget_ledger: ai_reserve 10630 units, 43 calls. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:seed/worker/src/budget.js::RESERVE-SIZE-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
   }
  ]
 }
