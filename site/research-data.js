@@ -45,7 +45,7 @@ export default {
      ],
      "list": [
       "Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds.",
-      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40570). Holds.",
+      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40609). Holds.",
       "Share of essential variables whose second loop can change a parameter of the first loop: 0.737 (limit >= 0.5, n = 19). Holds.",
       "Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-ashby-1952-A4.",
       "Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds."
@@ -183,7 +183,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 40570,
+     "n": 40609,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
@@ -2336,7 +2336,7 @@ export default {
      ],
      "list": [
       "Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds.",
-      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40570). Holds.",
+      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40609). Holds.",
       "Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1192). Holds."
      ]
     },
@@ -2475,7 +2475,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 40570,
+     "n": 40609,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },

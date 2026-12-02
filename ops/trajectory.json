@@ -36,56 +36,15 @@
     0,
     113520
    ],
-   "share_recent": 0.261,
-   "share_trend": 0.261,
+   "share_recent": 0.26,
+   "share_trend": 0.26,
    "slope": 732.3871,
    "total": 113520
   },
   {
-   "area": "doctrine",
-   "quiet_days": 0,
-   "recent7": 48385,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    48385
-   ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
-   "slope": 312.1613,
-   "total": 48385
-  },
-  {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 48383,
+   "recent7": 48414,
    "series": [
     0,
     0,
@@ -116,12 +75,53 @@
     0,
     0,
     0,
-    48383
+    48414
    ],
    "share_recent": 0.111,
    "share_trend": 0.111,
-   "slope": 312.1484,
-   "total": 48383
+   "slope": 312.3484,
+   "total": 48414
+  },
+  {
+   "area": "doctrine",
+   "quiet_days": 0,
+   "recent7": 48395,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    48395
+   ],
+   "share_recent": 0.111,
+   "share_trend": 0.111,
+   "slope": 312.2258,
+   "total": 48395
   },
   {
    "area": "seed/worker",
@@ -167,7 +167,7 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31062,
+   "recent7": 31720,
    "series": [
     0,
     0,
@@ -198,17 +198,17 @@
     0,
     0,
     0,
-    31062
+    31720
    ],
-   "share_recent": 0.071,
-   "share_trend": 0.071,
-   "slope": 200.4,
-   "total": 31062
+   "share_recent": 0.073,
+   "share_trend": 0.073,
+   "slope": 204.6452,
+   "total": 31720
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 30287,
+   "recent7": 30324,
    "series": [
     0,
     0,
@@ -239,12 +239,12 @@
     0,
     0,
     0,
-    30287
+    30324
    ],
    "share_recent": 0.07,
    "share_trend": 0.07,
-   "slope": 195.4,
-   "total": 30287
+   "slope": 195.6387,
+   "total": 30324
   },
   {
    "area": "doctrine/schemas",
@@ -782,7 +782,7 @@
   {
    "area": "research",
    "quiet_days": 0,
-   "recent7": 2948,
+   "recent7": 2960,
    "series": [
     0,
     0,
@@ -813,12 +813,12 @@
     0,
     0,
     0,
-    2948
+    2960
    ],
    "share_recent": 0.007,
    "share_trend": 0.007,
-   "slope": 19.0194,
-   "total": 2948
+   "slope": 19.0968,
+   "total": 2960
   },
   {
    "area": "seed/tests",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-12-02T04:41:51Z",
+ "at": "2026-12-02T04:44:14Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1760,7 +1760,7 @@
   {
    "loop": "provenance",
    "quiet_days": 0,
-   "rows": 689,
+   "rows": 691,
    "series": [
     0,
     0,
@@ -1791,14 +1791,14 @@
     9,
     37,
     74,
-    55
+    57
    ],
-   "slope": 2.879
+   "slope": 2.8919
   },
   {
    "loop": "resilience",
    "quiet_days": 0,
-   "rows": 1116,
+   "rows": 1117,
    "series": [
     0,
     0,
@@ -1829,14 +1829,14 @@
     109,
     64,
     82,
-    18
+    19
    ],
-   "slope": 4.3333
+   "slope": 4.3397
   },
   {
    "loop": "saydo",
    "quiet_days": 0,
-   "rows": 969,
+   "rows": 970,
    "series": [
     0,
     0,
@@ -1867,9 +1867,9 @@
     94,
     49,
     67,
-    18
+    19
    ],
-   "slope": 3.8618
+   "slope": 3.8683
   },
   {
    "loop": "seed-launches",
@@ -1950,7 +1950,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1170,
+   "rows": 1172,
    "series": [
     0,
     0,
@@ -1981,14 +1981,14 @@
     97,
     64,
     87,
-    38
+    40
    ],
-   "slope": 4.7822
+   "slope": 4.7951
   },
   {
    "loop": "ultrastability",
    "quiet_days": 0,
-   "rows": 40570,
+   "rows": 40609,
    "series": [
     0,
     0,
@@ -2019,9 +2019,9 @@
     3713,
     1951,
     2613,
-    741
+    780
    ],
-   "slope": 156.1041
+   "slope": 156.3557
   },
   {
    "loop": "worker-merge-evidence",
@@ -2064,7 +2064,7 @@
   {
    "loop": "yearsim",
    "quiet_days": 0,
-   "rows": 970,
+   "rows": 971,
    "series": [
     0,
     0,
@@ -2095,9 +2095,9 @@
     94,
     49,
     67,
-    18
+    19
    ],
-   "slope": 3.8634
+   "slope": 3.8699
   }
  ],
  "observed": {
