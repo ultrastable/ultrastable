@@ -13,7 +13,7 @@ never a row. Tables in exclude_tables hold sealed credentials and are left out o
 missed or failed drill back into a gap. Tests: tests/foundation/test_backup.py.
 """
 from __future__ import annotations
-import base64, datetime as dt, gzip, hashlib, json, os, sqlite3, sys, time, urllib.error, urllib.parse, urllib.request
+import re, base64, datetime as dt, gzip, hashlib, json, os, sqlite3, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -223,6 +223,11 @@ def run(root=REPO, apply=False, force=False, env=None, api=None, download=_downl
         nss = api("GET", "storage/kv/namespaces?per_page=100")["result"]
     except (OSError, ValueError, KeyError) as e:
         nss = []; errors.append(f"list kv: {e}"[:160])
+    # DRILL-SCRATCH-1 (2026-12-02): the boot proof's scratch databases are rebuilt by the next proof; 11 of them held 117 of the account's 222 MB
+    # and put the drill past backup-drill.yml's 15 minutes, so no drill had recorded since 2026-11-20. They are named in the record, never exported.
+    pat = re.compile(cfg.get("exclude_databases") or r"(?!)")
+    out["excluded_databases"] = sorted(db["name"] for db in dbs if pat.fullmatch(db["name"]))
+    dbs = [db for db in dbs if not pat.fullmatch(db["name"])]
     out["databases"] = [drill_db(api, cfg, db, day, download, sleep) for db in dbs]
     out["kv"] = [drill_kv(api, cfg, ns, day) for ns in nss if ns["title"] not in cfg.get("exclude_kv", [])]
     out["errors"] = errors
