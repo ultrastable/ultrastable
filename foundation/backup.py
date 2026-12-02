@@ -150,20 +150,29 @@ def drill_db(api, cfg, db: dict, day: str, download=_download, sleep=time.sleep)
     return row
 
 
+KV_WORKERS = 16
+
+
 def drill_kv(api, cfg, ns: dict, day: str) -> dict:
     row = {"title": ns["title"], "id": ns["id"], "keys": 0, "saved": 0, "skipped_over_budget": 0}
     try:
+        # DRILL-KV-PARALLEL-1 (2026-12-02): the values were read one request at a time; with 2,445 keys (2,017 in ultrastable-uptime-state) that
+        # alone kept the drill past backup-drill.yml's 15 minutes. A page of keys is now read KV_WORKERS at a time and taken in key order, so the
+        # byte budget cuts at the same key as before. Single reads stay: the bulk read returns text or JSON only and would change a binary value.
+        from concurrent.futures import ThreadPoolExecutor
         lines, used, cursor = [], 0, ""
+        get = lambda k: api("GET", f"storage/kv/namespaces/{ns['id']}/values/{urllib.parse.quote(k['name'], safe='')}", raw=True)
         while True:
             r = api("GET", f"storage/kv/namespaces/{ns['id']}/keys?limit=1000" + (f"&cursor={cursor}" if cursor else ""))
-            for k in r.get("result") or []:
-                row["keys"] += 1
-                if used >= cfg["kv_max_bytes"]:
-                    row["skipped_over_budget"] += 1
-                    continue
-                v = api("GET", f"storage/kv/namespaces/{ns['id']}/values/{urllib.parse.quote(k['name'], safe='')}", raw=True)
-                used += len(v); row["saved"] += 1
-                lines.append(json.dumps({"key": k["name"], "expiration": k.get("expiration"), "metadata": k.get("metadata"), "value_b64": base64.b64encode(v).decode()}))
+            page = r.get("result") or []
+            with ThreadPoolExecutor(max_workers=int(cfg.get("kv_workers") or KV_WORKERS)) as pool:
+                for k, v in zip(page, pool.map(get, page)):
+                    row["keys"] += 1
+                    if used >= cfg["kv_max_bytes"]:
+                        row["skipped_over_budget"] += 1
+                        continue
+                    used += len(v); row["saved"] += 1
+                    lines.append(json.dumps({"key": k["name"], "expiration": k.get("expiration"), "metadata": k.get("metadata"), "value_b64": base64.b64encode(v).decode()}))
             cursor = (r.get("result_info") or {}).get("cursor") or ""
             if not cursor:
                 break
@@ -228,8 +237,14 @@ def run(root=REPO, apply=False, force=False, env=None, api=None, download=_downl
     pat = re.compile(cfg.get("exclude_databases") or r"(?!)")
     out["excluded_databases"] = sorted(db["name"] for db in dbs if pat.fullmatch(db["name"]))
     dbs = [db for db in dbs if not pat.fullmatch(db["name"])]
-    out["databases"] = [drill_db(api, cfg, db, day, download, sleep) for db in dbs]
-    out["kv"] = [drill_kv(api, cfg, ns, day) for ns in nss if ns["title"] not in cfg.get("exclude_kv", [])]
+    # DRILL-PROGRESS-1: the record printed only at the end, so a drill cancelled at its time limit left no trace of where it was. One line each.
+    t0 = time.monotonic()
+    def timed(kind, name, fn):
+        r = fn()
+        print(f"drill {kind} {name}: {'ok' if r.get('restored') else 'NOT restored'} in {time.monotonic() - t0:.0f}s", (r.get('error') or '')[:160], file=sys.stderr, flush=True)
+        return r
+    out["databases"] = [timed("d1", db["name"], lambda db=db: drill_db(api, cfg, db, day, download, sleep)) for db in dbs]
+    out["kv"] = [timed("kv", ns["title"], lambda ns=ns: drill_kv(api, cfg, ns, day)) for ns in nss if ns["title"] not in cfg.get("exclude_kv", [])]
     out["errors"] = errors
     out["restore_ok"] = bool(out["databases"]) and all(d["restored"] for d in out["databases"]) and all(k.get("restored") for k in out["kv"])
     out["stored_ok"] = bool(out["databases"]) and all((d.get("stored") or {"readback": d.get("note") == "no tables"})["readback"] for d in out["databases"]) and all((k.get("stored") or {}).get("readback") for k in out["kv"])
