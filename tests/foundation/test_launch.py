@@ -163,3 +163,20 @@ class NoSingleRoute(unittest.TestCase):
         (ev / "x.jsonl").write_text(json.dumps({"at": "2026-11-10T23:00:00Z", "host": "claude-session"}) + "\n")
         self.assertTrue(failover.decide(d, "github-actions", now, sync=False)["run"])        # 13h silent >= 12h: GitHub Actions takes over
         self.assertTrue(failover.decide(d, "unknown-host", now, sync=False)["run"])          # never silent on an unknown host
+
+
+class LoopBudget(unittest.TestCase):
+    """LOOP-BUDGET-1: a spent budget defers the remaining loops instead of letting the job time out."""
+    def test_zero_budget_defers_every_loop_after_the_tick(self):
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"LOOP_BUDGET_S": "0"}):
+            rec = launch.run_once(ROOT, skip_outreach=True, now="2026-01-01T00:00:00Z", liveness=False, sauce_apply=False)
+        later = [r for r in rec["loops"] if r["loop"] not in ("tick", "plussing")]
+        self.assertTrue(later and all(r.get("deferred") for r in later))
+
+    def test_deferred_loops_run_first_next_pass(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / launch.EVIDENCE
+            p.mkdir(parents=True)
+            (p / "2026-01-01.jsonl").write_text(json.dumps({"loops": [{"loop": "sauce", "deferred": True}, {"loop": "probes"}]}) + "\n")
+            self.assertEqual(launch._deferred_first(d), {"sauce"})
