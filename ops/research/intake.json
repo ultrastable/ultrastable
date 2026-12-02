@@ -394,6 +394,39 @@
   }
  ],
  "declined": {},
- "errors": [],
- "at": "2026-11-28T04:19:31Z"
+ "errors": [
+  {
+   "perspective": "cost",
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "perspective": "security",
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "perspective": "economics",
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "perspective": "oversight",
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "perspective": "quality",
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "perspective": "reliability",
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "perspective": "safety",
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "perspective": "systems",
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  }
+ ],
+ "at": "2026-12-02T03:05:12Z"
 }

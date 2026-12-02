@@ -4,53 +4,6 @@
  "max_per_domain": 3,
  "ideas": [
   {
-   "id": "what-works-policy",
-   "domain": "public benefit",
-   "reach": "global",
-   "text": "A living atlas of what works in public policy: programmes graded by their published trials, re-graded when new trials land",
-   "keywords": "policy government programme evidence trials what works social public research",
-   "loop": "new trials and reviews found weekly, each programme's grade revised, readers' questions turned into new entries",
-   "measure": "programmes whose evidence was checked in the last 30 days, target all",
-   "upkeep": "trials publish every week and programmes are renamed, scaled up or cut",
-   "budget": 10,
-   "depth": {
-    "corpus": "hundreds of programmes across housing, health, justice and education, each with its trials",
-    "method": "grades by study design, shown honestly, with where the evidence is thin",
-    "returns": "grades move as evidence lands, so a policy reader checks before each decision"
-   },
-   "empowers": "lets voters, staff and journalists hold programmes to what the evidence shows",
-   "data": [
-    {
-     "name": "OpenAlex scholarly index",
-     "probe": "https://api.openalex.org/works?search=randomized%20trial&per-page=1"
-    },
-    {
-     "name": "Campbell Collaboration systematic reviews",
-     "probe": "https://www.campbellcollaboration.org/"
-    }
-   ],
-   "added": "2026-11-22",
-   "thesis": "Many popular public programmes do not do what people believe, and the trials can say which ones do",
-   "hook": "Guess whether a famous programme worked, then see what its trials found",
-   "horizon": [
-    "Grade the best-known programmes that have published trials",
-    "Re-grade each programme when a new trial or review lands",
-    "Add policy areas as their trial evidence is collected"
-   ],
-   "change": [
-    "why-it-feels-true",
-    "graded-uncertainty",
-    "easy-attractive-social-timely",
-    "spaced-follow-up"
-   ],
-   "example": {
-    "name": "What Works",
-    "url": "https://what-works.ultrastable.app",
-    "probe": "https://what-works.ultrastable.app/health",
-    "repo": "ultrastable/what-works"
-   }
-  },
-  {
    "id": "replication-ledger",
    "domain": "research",
    "reach": "global",
@@ -731,6 +684,57 @@
      "easy-attractive-social-timely",
      "spaced-follow-up"
     ]
+   }
+  },
+  {
+   "id": "what-works-policy",
+   "why": "LIVE-EXAMPLE-1: example did not answer its probe",
+   "idea": {
+    "id": "what-works-policy",
+    "domain": "public benefit",
+    "reach": "global",
+    "text": "A living atlas of what works in public policy: programmes graded by their published trials, re-graded when new trials land",
+    "keywords": "policy government programme evidence trials what works social public research",
+    "loop": "new trials and reviews found weekly, each programme's grade revised, readers' questions turned into new entries",
+    "measure": "programmes whose evidence was checked in the last 30 days, target all",
+    "upkeep": "trials publish every week and programmes are renamed, scaled up or cut",
+    "budget": 10,
+    "depth": {
+     "corpus": "hundreds of programmes across housing, health, justice and education, each with its trials",
+     "method": "grades by study design, shown honestly, with where the evidence is thin",
+     "returns": "grades move as evidence lands, so a policy reader checks before each decision"
+    },
+    "empowers": "lets voters, staff and journalists hold programmes to what the evidence shows",
+    "data": [
+     {
+      "name": "OpenAlex scholarly index",
+      "probe": "https://api.openalex.org/works?search=randomized%20trial&per-page=1"
+     },
+     {
+      "name": "Campbell Collaboration systematic reviews",
+      "probe": "https://www.campbellcollaboration.org/"
+     }
+    ],
+    "added": "2026-11-22",
+    "thesis": "Many popular public programmes do not do what people believe, and the trials can say which ones do",
+    "hook": "Guess whether a famous programme worked, then see what its trials found",
+    "horizon": [
+     "Grade the best-known programmes that have published trials",
+     "Re-grade each programme when a new trial or review lands",
+     "Add policy areas as their trial evidence is collected"
+    ],
+    "change": [
+     "why-it-feels-true",
+     "graded-uncertainty",
+     "easy-attractive-social-timely",
+     "spaced-follow-up"
+    ],
+    "example": {
+     "name": "What Works",
+     "url": "https://what-works.ultrastable.app",
+     "probe": "https://what-works.ultrastable.app/health",
+     "repo": "ultrastable/what-works"
+    }
    }
   }
  ],
