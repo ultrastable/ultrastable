@@ -1,5 +1,5 @@
 {
- "at": "2026-11-30T19:06:55Z",
+ "at": "2026-12-02T02:19:45Z",
  "account_id": "81e3a4efb4eb66e613529b87682911bb",
  "rules": [
   {
@@ -7,7 +7,7 @@
    "kind": "auto",
    "status": "unmeasured",
    "detail": [
-    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for us-idea-df25e6aced, us-idea-efb6b23d9c"
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for us-idea-4bc6af0cea, us-idea-7f16de273d, us-idea-9fcb2077cc, us-idea-b7adf8fd63, us-idea-df25e6aced"
    ]
   },
   {
@@ -15,7 +15,7 @@
    "kind": "auto",
    "status": "unmeasured",
    "detail": [
-    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for us-idea-df25e6aced, us-idea-efb6b23d9c"
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for us-idea-4bc6af0cea, us-idea-7f16de273d, us-idea-9fcb2077cc, us-idea-b7adf8fd63, us-idea-df25e6aced"
    ]
   },
   {
