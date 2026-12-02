@@ -85,7 +85,7 @@
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 48183,
+   "recent7": 48192,
    "series": [
     0,
     0,
@@ -116,17 +116,17 @@
     0,
     0,
     0,
-    48183
+    48192
    ],
    "share_recent": 0.111,
    "share_trend": 0.111,
-   "slope": 310.8581,
-   "total": 48183
+   "slope": 310.9161,
+   "total": 48192
   },
   {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 32209,
+   "recent7": 32223,
    "series": [
     0,
     0,
@@ -157,12 +157,12 @@
     0,
     0,
     0,
-    32209
+    32223
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "slope": 207.8,
-   "total": 32209
+   "slope": 207.8903,
+   "total": 32223
   },
   {
    "area": "site",
@@ -905,7 +905,7 @@
   {
    "area": "docs",
    "quiet_days": 0,
-   "recent7": 2177,
+   "recent7": 2182,
    "series": [
     0,
     0,
@@ -936,12 +936,12 @@
     0,
     0,
     0,
-    2177
+    2182
    ],
    "share_recent": 0.005,
    "share_trend": 0.005,
-   "slope": 14.0452,
-   "total": 2177
+   "slope": 14.0774,
+   "total": 2182
   },
   {
    "area": "agents",
@@ -1026,7 +1026,7 @@
    "total": 1772
   }
  ],
- "at": "2026-12-02T00:32:32Z",
+ "at": "2026-12-02T00:34:35Z",
  "days": 30,
  "files": [],
  "findings": [
@@ -1107,8 +1107,8 @@
    0,
    36
   ],
-  "closed": 1588,
-  "opened": 1624
+  "closed": 1589,
+  "opened": 1625
  },
  "loops": [
   {
@@ -1494,7 +1494,7 @@
   {
    "loop": "deploys",
    "quiet_days": 0,
-   "rows": 1958,
+   "rows": 1970,
    "series": [
     0,
     0,
@@ -1525,9 +1525,9 @@
     35,
     105,
     48,
-    19
+    31
    ],
-   "slope": 4.8725
+   "slope": 4.9499
   },
   {
    "loop": "executor-log",
@@ -1760,7 +1760,7 @@
   {
    "loop": "provenance",
    "quiet_days": 0,
-   "rows": 609,
+   "rows": 610,
    "series": [
     0,
     0,
@@ -1791,9 +1791,9 @@
     9,
     37,
     38,
-    11
+    12
    ],
-   "slope": 2.3789
+   "slope": 2.3853
   },
   {
    "loop": "resilience",
@@ -1950,7 +1950,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1138,
+   "rows": 1140,
    "series": [
     0,
     0,
@@ -1981,9 +1981,9 @@
     97,
     64,
     87,
-    6
+    8
    ],
-   "slope": 4.5758
+   "slope": 4.5887
   },
   {
    "loop": "ultrastability",

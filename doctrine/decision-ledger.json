@@ -7943,6 +7943,14 @@
    "body": "EXEC-FEEDBACK-1: when an executor pull request was closed without merging, its item went back to the queue with the words 'previous PR closed' and the next attempt started blind. The handoff step now reads which jobs failed on the closed head and keeps their names, and the executor's next prompt for that item carries them. Session: session_0156nqDtPh6QACwoBYcjAain",
    "probe": "grep:seed/worker/src/handoff.js::EXEC-FEEDBACK-1",
    "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-the-per-repository-pending-count-reads-its-partial-index-ins",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The per-repository pending count reads its partial index instead of the whole repository",
+   "body": "LIVE-PENDING-INDEX-1: the per-repository pending count from LIVE-STAMP-REPO-1 let the planner take the repo index and walk every row of the repository, 401 rows a call live and 65,256 rows in its first hour. INDEXED BY live_changes_pending reads 5 for the same count; the query-plan test ran and fails without the change and passes with it. Live: measured on ultrastable-org with EXPLAIN QUERY PLAN and meta.rows_read.",
+   "probe": "grep:seed/worker/src/livechanges.js::LIVE-PENDING-INDEX-1"
   }
  ]
 }

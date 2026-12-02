@@ -1621,9 +1621,9 @@ export default {
       "The lines that fail are the reason the paper exists."
      ],
      "list": [
-      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 73 (limit <= 0, n = None). Not yet; open item Q-RES-second-loop-2026-S1.",
+      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 74 (limit <= 0, n = None). Not yet; open item Q-RES-second-loop-2026-S1.",
       "Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-second-loop-2026-S2.",
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.905 (limit >= 0.9, n = None). Holds.",
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.9 (limit >= 0.9, n = None). Holds.",
       "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.636 (limit >= 1.0, n = 55). Not yet; open item Q-RES-second-loop-2026-S4.",
       "Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds."
      ]
@@ -1719,7 +1719,7 @@ export default {
      },
      "prediction": "owner_interventions_7d <= 0 within 72 h",
      "metric_label": "owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl)",
-     "measured": 73,
+     "measured": 74,
      "status": "not-met",
      "n": null,
      "source": "ops/provenance.jsonl, last 7 days",
@@ -1771,7 +1771,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 72 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.905,
+     "measured": 0.9,
      "status": "met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
@@ -1903,13 +1903,13 @@ export default {
       "The measurable ones, with the ones that fail marked by open items."
      ],
      "list": [
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.905 (limit >= 0.9, n = None). Holds.",
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.9 (limit >= 0.9, n = None). Holds.",
       "Share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl): 0.723 (limit >= 0.95, n = 47). Not yet; open item Q-RES-perez-lopez-1974-P2.",
       "Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py): 0.884 (limit >= 0.8, n = 216). Holds.",
       "Share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py): 0.8 (limit >= 0.9, n = 20). Not yet; open item Q-RES-perez-lopez-1974-P4.",
       "How many of the three survival levels hold now: effective, attractive, consistent (foundation/freeadapt.py): 3 (limit >= 3, n = 3). Holds.",
       "Share of recorded lessons bound to a check, variable, detector or test (doctrine/lessons.json): 0.769 (limit >= 1.0, n = 1). Not yet; open item Q-RES-perez-lopez-1974-P6.",
-      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 73 (limit <= 0, n = None). Not yet; open item Q-RES-perez-lopez-1974-P7."
+      "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 74 (limit <= 0, n = None). Not yet; open item Q-RES-perez-lopez-1974-P7."
      ]
     },
     {
@@ -2024,7 +2024,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 336 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.905,
+     "measured": 0.9,
      "status": "met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
@@ -2220,7 +2220,7 @@ export default {
      },
      "prediction": "owner_interventions_7d <= 0 within 336 h",
      "metric_label": "owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl)",
-     "measured": 73,
+     "measured": 74,
      "status": "not-met",
      "n": null,
      "source": "ops/provenance.jsonl, last 7 days",
@@ -2958,7 +2958,7 @@ export default {
      "list": [
       "Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending: 1.0 (limit >= 1.0, n = 7). Holds.",
       "Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds.",
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.905 (limit >= 0.9, n = None). Holds."
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.9 (limit >= 0.9, n = None). Holds."
      ]
     },
     {
@@ -3117,7 +3117,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 336 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.905,
+     "measured": 0.9,
      "status": "met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
@@ -3656,7 +3656,7 @@ export default {
      ],
      "list": [
       "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.636 (limit >= 0.5, n = 55). Holds.",
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.905 (limit >= 0.9, n = None). Holds."
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.9 (limit >= 0.9, n = None). Holds."
      ]
     },
     {
@@ -3794,7 +3794,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 72 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.905,
+     "measured": 0.9,
      "status": "met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
