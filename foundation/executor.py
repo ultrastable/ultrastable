@@ -539,6 +539,15 @@ def port_call(issue: dict, root):
     return lambda _prompt: {"summary": f"{issue['number']}: adapter verify passed", "files": [{"path": f"ops/port-evidence/{runtime}-verify.json", "content": json.dumps(ev, indent=2) + chr(10)}]}
 
 
+def retry_rung(attempt: int, issue: dict, root) -> int:
+    """PARK-RETRY-1: the author rung for this attempt. A parked item's retry is shifted by its failure count and wraps, so each retry starts on a rung the last tries did not."""
+    k = int(issue.get("retry") or 0)
+    if not k:
+        return attempt
+    from . import agent_ladder
+    return (attempt + k) % max(1, len(agent_ladder.rungs(root)))
+
+
 def ladder_call(prompt: str, attempt: int, root):
     """One rung of the author ladder (#513, FREE-LLM-3). A transport failure is a RuntimeError, which run() counts as a failed attempt, so the next attempt uses the next rung."""
     from . import agent_ladder
@@ -682,7 +691,9 @@ def run(repo: str, apply: bool = False, issue_no=None, root=REPO, model_call=Non
             model_call = mechfix.call_for(issue, root)
             if model_call:
                 row["models"] = ["mechfix"]
-        base_prompt = lambda: build_prompt(issue, tree) + (repair["context"] if repair else "")
+        retry_note = (f"\n\nPARKED ITEM, TRY {issue['retry'] + 1}: earlier tries failed {issue['retry']} times. The last one failed with:\n{fence(issue.get('last_failure') or 'no detail')}\n"
+                      "Do not repeat that approach. Read the failure, pick a different and smaller change, and copy FIND lines exactly from CURRENT FILES.") if issue.get("retry") else ""  # PARK-RETRY-1
+        base_prompt = lambda: build_prompt(issue, tree) + (repair["context"] if repair else "") + retry_note
         prompt, failed, files, out = base_prompt(), [], [], {}
         for attempt in range(REPAIRS + 1):  # REPAIR-1: a failed check is fed back to the model; the change is only abandoned after the last try
             if attempt and time_left() < REPAIR_MIN_S:  # EXEC-WATCHDOG-2: end with the real reasons rather than be cut off by the watchdog mid-attempt
@@ -694,7 +705,7 @@ def run(repo: str, apply: bool = False, issue_no=None, root=REPO, model_call=Non
                 if model_call:
                     out, meta = model_call(prompt), {}
                 else:
-                    out, meta = ladder_call(prompt, attempt, lroot)
+                    out, meta = ladder_call(prompt, retry_rung(attempt, issue, lroot), lroot)  # PARK-RETRY-1: a retried item starts on another rung
                     row.setdefault("models", []).append(meta["model"])
                 if str(n).startswith(("Q-SELF-", "Q-INTAKE-")):  # SELFCODE-1 (every Q-SELF item, hand-filed ones too): the self-code loop writes only inside the allowlist of doctrine/selfcode.json, checked before anything is written
                     from . import selfcode

@@ -54,7 +54,7 @@ class Fix(unittest.TestCase):
 
     def test_executor_asks_mechfix_before_the_model_ladder(self):
         src = Path(executor.__file__).read_text(encoding="utf-8")
-        self.assertLess(src.index("mechfix.call_for(issue, root)\n            if model_call"), src.index("out, meta = ladder_call(prompt, attempt, lroot)"))
+        self.assertLess(src.index("mechfix.call_for(issue, root)\n            if model_call"), src.index("out, meta = ladder_call(prompt, retry_rung(attempt, issue, lroot), lroot)"))
 
     def test_every_current_finding_in_the_repository_is_fixable(self):
         from foundation import selfcode
