@@ -42,6 +42,13 @@ class T(unittest.TestCase):
         self.assertEqual(C._ts("2026-12-01 20:50:00".replace(" ", "T")).utcoffset(), timedelta(0))
         self.assertEqual((datetime(2026, 12, 1, 21, 0, tzinfo=timezone.utc) - C._ts("2026-12-01T20:50:00")).total_seconds(), 600)
 
+    def test_live_workflows_read_every_page(self):  # COVERAGE-PAGE-1
+        pages = {1: [{"path": f".github/workflows/w{i}.yml", "state": "active"} for i in range(100)], 2: [{"path": ".github/workflows/w100.yml", "state": "active"}]}
+        def ghf(path):
+            if "/contents/" in path: raise OSError("skip")
+            return {"workflows": pages.get(int(path.split("&page=")[1]), [])}
+        self.assertEqual(len(C.live_workflows("o/r", ghf)), 101)
+
     def test_interval(self):
         self.assertEqual(C.interval_hours("17 */6 * * *"), 6.0)
         self.assertEqual(C.interval_hours("17 6 * * *"), 24.0)

@@ -10,6 +10,7 @@
 import { ADAPTERS, parseJson } from './codeagent.js';
 import { createRouter } from './airouter.js';  // AI-ROUTER-1
 import { OWN_SQL, tenantOf } from './tenant.js';  // Q-TENANT-row-isolation: the doer works, settles and re-checks only its own tenant's items, claims and gate cards
+import { withKnobs } from './goals.js';  // ASHBY-MARKOV-LIVE-1: the recheck cap is a goal knob
 
 const run = (db, sql, ...a) => db.prepare(sql).bind(...a).run();
 const first = async (db, sql, ...a) => (await db.prepare(sql).bind(...a).first()) || null;
@@ -186,8 +187,17 @@ async function triage(db, ctx, item) {
 }
 
 // Re-verifies parked items whose done check the Worker can evaluate (TICKFAIL waiting on a step), so they close without a new dispatch.
+// ASHBY-MARKOV-LIVE-1: how many per tick is the knob core.doer.recheck (config doer.recheck_per_tick, default 20). Items past the cap wait a tick
+// unchecked; when they pile up the chain reads them as stuck (core.close.stuck) and the goal loop raises the cap, within its bounds.
+export const RECHECK_DEFAULT = 20;
+export async function recheckLimit(db, config) {
+  const c = await withKnobs(db, config || {}).catch(() => config || {});
+  const v = Math.round(Number(c && c.doer && c.doer.recheck_per_tick));
+  return Number.isFinite(v) && v > 0 ? Math.min(v, 200) : RECHECK_DEFAULT;
+}
 async function recheck(db, ctx) {
-  const rows = await all(db, `SELECT * FROM items WHERE status='blocked' AND blocker LIKE 'waiting on probe:%' AND ${OWN_SQL()} LIMIT 20`, tenantOf(ctx));
+  const lim = await recheckLimit(db, ctx.config);
+  const rows = await all(db, `SELECT * FROM items WHERE status='blocked' AND blocker LIKE 'waiting on probe:%' AND ${OWN_SQL()} LIMIT ${lim}`, tenantOf(ctx));
   for (const it of rows) await tickfail(db, ctx, it);
 }
 

@@ -57,7 +57,7 @@
    "runs (or will run) in your own account, so your data stays with you",
    "a use case that makes an interesting public demo, with your permission"
   ],
-  "you_get": "Ultrastable installed on one system of yours: objectives and probes set up with you, the managers originating and shipping measured improvements, a dashboard of your own system, and the audit trail.",
+  "you_get": "Ultrastable set up by hand on one system of yours (there is no packaged installer yet): objectives and probes set up with you, the managers originating and shipping measured improvements, a dashboard of your own system, and the audit trail.",
   "we_get": "monthly feedback and permission to cite measured results",
   "apply_fields": [
    "what the system is",
@@ -66,7 +66,7 @@
    "monthly budget you accept",
    "where it runs today"
   ],
-  "price": "set per pilot while the market is tested (hypotheses H1 and H2); no list price is published yet",
+  "price": "free while the market is tested (hypotheses H1 and H2); no list price is published yet",
   "intake_probe": "grep:site/worker.js::pilotApplication"
  },
  "layers": {

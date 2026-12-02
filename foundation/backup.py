@@ -41,17 +41,23 @@ def check(root=REPO) -> list[str]:
     return errs
 
 
-def make_api(token: str, acct: str):
+def make_api(token: str, acct: str, opener=urllib.request.urlopen, sleep=time.sleep):
     """api(method, path, body=None, raw=False): JSON result by default, bytes with raw=True. Errors carry the status and path, never the token."""
     def api(method, path, body=None, raw=False):
         data = body if isinstance(body, (bytes, type(None))) else json.dumps(body).encode()
         req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acct}/{path}", method=method, data=data,
                                      headers={"authorization": "Bearer " + token, "content-type": "application/octet-stream" if isinstance(body, bytes) else "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                b = r.read()
-        except urllib.error.HTTPError as e:
-            raise OSError(f"{method} {path.split('?')[0]}: HTTP {e.code}") from None
+        for i in range(3):  # DRILL-RETRY-API-1: an SSL EOF on the API call itself failed run 46811812458 after DRILL-RETRY-1 covered only the download
+            try:
+                with opener(req, timeout=120) as r:
+                    b = r.read()
+                break
+            except urllib.error.HTTPError as e:
+                raise OSError(f"{method} {path.split('?')[0]}: HTTP {e.code}") from None
+            except OSError:
+                if i == 2:
+                    raise
+                sleep(2 * (i + 1))
         return b if raw else json.loads(b)
     return api
 
@@ -74,6 +80,17 @@ def _counts(api, db_id, tables) -> dict:
     return out
 
 
+def _retrying(fn, sleep, tries=3):
+    """DRILL-RETRY-1: a signed-URL download that drops mid-handshake (SSL EOF, reset) is tried again; on 2026-12-02 one such drop failed a 5-minute drill."""
+    for i in range(tries):
+        try:
+            return fn()
+        except OSError:
+            if i == tries - 1:
+                raise
+            sleep(2 * (i + 1))
+
+
 def export_sql(api, db_id, tables, download=_download, sleep=time.sleep, polls=90) -> bytes:
     body = {"output_format": "polling", "dump_options": {"tables": tables}}
     for _ in range(polls):
@@ -81,7 +98,7 @@ def export_sql(api, db_id, tables, download=_download, sleep=time.sleep, polls=9
         if r.get("status") == "error":
             raise OSError("export failed: " + str(r.get("error"))[:120])
         if r.get("status") == "complete":
-            return download(r["result"]["signed_url"])
+            return _retrying(lambda: download(r["result"]["signed_url"]), sleep)
         body = {"output_format": "polling", "current_bookmark": r["at_bookmark"]}
         sleep(2)
     raise OSError("export did not complete in time")

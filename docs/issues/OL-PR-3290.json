@@ -1,0 +1,12 @@
+{
+  "id": "OL-PR-3290",
+  "title": "OL-PR-3290: land or supersede pull request #3290 (ci-failed)",
+  "body": "**Owner:** operations\n**Trigger:** lane pass: pull request #3290 is ci-failed\n**Done check:** cmd:python3 -m foundation loopowner --closed 3290\n**Status:** closed\n\nSERVER-OWNS-LOOPS-1: the server owns pull request #3290 (`ashby-markov-gating-live` at 1591cfc355, opened by rwnq8): seed: Markov chain and gating run in the tick (ASHBY-MARKOV-LIVE-1, ASHBY-GATING-LIVE-1). The session that opened it is not its closer and is never asked to act. A check failed on the head commit. Read the failing run, then land the same change so that every check passes: push a fix to the branch, or open a new pull request from main that carries the change and close this one as superseded. Failed checks: fast, foundation, tests-b. Files (13): README.md, doctrine/ashby-concepts.json, doctrine/writeback/lesson-2026-12-02-ashby-markov-live-1-and-ashby-gating-live-1-two-concepts-wer.json, platform/adapters/README.md, research/papers/powers-1973.md, seed/autonomy/goals.json, seed/worker/src/ashby.js, seed/worker/src/chain.js, seed/worker/src/goals.js, seed/worker/src/tick.js, seed/worker/test/ashby-markov-gating.test.js, site/claims-data.js, site/research-data.js.\n\n**Prediction:** open_prs <= 0 within 24 h\n**Out of scope:** changing what pull request #3290 does; land it as written or carry it onto main unchanged.\n\n**Closing probe:** `python3 -m foundation loopowner --closed 3290` exits 0 (pull request #3290 is merged or closed).\n\n**Evidence:** closing probe passed (2 consecutive passes after a recorded failure): pull request is merged\n",
+  "labels": [
+    "role:operations",
+    "open-loop",
+    "server-owned"
+  ],
+  "milestone": "Now",
+  "workstream": "Open loops"
+}

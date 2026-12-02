@@ -507,3 +507,5 @@
 {"at": "2026-11-30T19:18:11+00:00", "ask": "ledger:deploys:ultrastable-open-questions", "class": "prior-working-config", "route": "regress:deploy/deploy-workers.mjs", "ok": false, "detail": "0 suspect commits since cc4e8515de7b"}
 {"at": "2026-11-30T19:18:11+00:00", "ask": "ledger:deploys:ultrastable-spinoffs", "class": "prior-working-config", "route": "regress:deploy/deploy-workers.mjs", "ok": false, "detail": "0 suspect commits since cc4e8515de7b"}
 {"at": "2026-11-30T19:18:12+00:00", "ask": "ledger:deploys:ultrastable-base-rates", "class": "prior-working-config", "route": "regress:deploy/deploy-workers.mjs", "ok": false, "detail": "0 suspect commits since cc4e8515de7b"}
+{"at": "2026-12-02T04:23:00+00:00", "ask": "ledger:clocks:all", "class": "prior-working-config", "route": "regress:foundation/clock.py", "ok": true, "detail": "2 suspect commits since add800e814fc"}
+{"at": "2026-12-02T05:20:43+00:00", "ask": "ledger:clocks:all", "class": "prior-working-config", "route": "regress:foundation/clock.py", "ok": true, "detail": "3 suspect commits since add800e814fc"}
