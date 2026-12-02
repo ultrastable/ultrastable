@@ -5,14 +5,14 @@
 {"id": "outreach-disclosure", "at": "2026-11-20", "probe": "grep:scripts/outreach_intro.py::opt-out"}
 {"id": "name-clearance", "at": "2026-11-20", "probe": "fresh:ip/name-clearance.json::at::120::clear"}
 {"id": "dependency-licences", "at": "2026-11-20", "probe": "grep:doctrine/dependency-licences.json::\"verdict\": \"ok\""}
-{"id": "domain-renewal", "at": "2026-11-20", "probe": "fresh:ops/blindspots/domain-expiry.json::at::10::ok"}
+{"reopened": "domain-renewal", "at": "2026-12-02", "closed_at": "2026-11-20"}
 {"id": "ai-disclosure", "at": "2026-11-20", "probe": "grep:outreach/intro-profile.json::automated"}
 {"id": "cost-ceiling", "at": "2026-11-20", "probe": "file:doctrine/cost.json"}
 {"id": "privacy-covers-processing", "at": "2026-11-20", "probe": "grep:site/legalpages.js::(?s)Automated processing.*Voice.*Signing in and connected accounts"}
 {"id": "d1-free-tier-hard-stop", "at": "2026-11-20", "probe": "grep:seed/worker/src/freetier.js::d1_rows_read"}
 {"id": "ai-output-marking", "at": "2026-11-20", "probe": "grep:site/worker.js::const us = aiMark \\+ usClient"}
 {"id": "meta-signal-write-cap", "at": "2026-11-20", "probe": "grep:site/worker.js::META_PER_IP_HOUR \\|\\| Number\\(d \\|\\| 0\\) >= META_PER_DAY"}
-{"id": "backup-restore", "at": "2026-11-21", "probe": "fresh:ops/backup/last-restore.json::at::10::ok"}
+{"reopened": "backup-restore", "at": "2026-12-02", "closed_at": "2026-11-21"}
 {"id": "credential-expiry-watch", "at": "2026-11-21", "probe": "grep:.github/workflows/watchdog.yml::foundation credwatch --run --apply"}
 {"id": "unattended-runway", "at": "2026-11-21", "probe": "grep:.github/workflows/watchdog.yml::foundation runway --run --apply"}
 {"id": "red-main-self-repair", "at": "2026-11-21", "probe": "grep:.github/workflows/ciwatch.yml::foundation redmain --run --apply"}

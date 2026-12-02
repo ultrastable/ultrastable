@@ -16,3 +16,5 @@
 {"at": "2026-11-25T17:57:24.615232+00:00", "event": "filed", "id": "Q-IMPROVE-rel-me", "metric": "social_referrals_7d", "baseline": 0.0, "better": "up"}
 {"at": "2026-11-26T17:43:08.417992+00:00", "event": "filed", "id": "Q-IMPROVE-fe-font-display", "metric": "uiux:findings_total", "baseline": 0.0, "better": "down"}
 {"at": "2026-11-26T17:43:08.417992+00:00", "event": "filed", "id": "Q-IMPROVE-webmention", "metric": "external_referrals_7d", "baseline": 83.0, "better": "up"}
+{"at": "2026-12-02T04:25:12.742291+00:00", "event": "filed", "id": "Q-IMPROVE-fe-ab-cta", "metric": "external_referrals_7d", "baseline": 103.0, "better": "up"}
+{"at": "2026-12-02T04:25:12.742291+00:00", "event": "filed", "id": "Q-IMPROVE-embed", "metric": "external_referrals_7d", "baseline": 103.0, "better": "up"}
