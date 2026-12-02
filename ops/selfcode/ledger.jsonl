@@ -49,3 +49,5 @@
 {"at": "2026-12-02T21:52:58Z", "before": 0, "id": "Q-SELF-silent-catch-site-controlplane-js", "key": "Q-SELF-silent-catch-site-controlplane-js", "kind": "parked", "schema": "ultrastable-selfcode/1", "status": "failed"}
 {"at": "2026-12-02T21:53:15Z", "before": 1, "id": "Q-SELF-silent-catch-site-oauth-js", "key": "site/oauth.js", "kind": "silent_catch", "schema": "ultrastable-selfcode/1", "status": "filed"}
 {"at": "2026-12-02T22:13:45Z", "before": 2, "id": "Q-SELF-untested-function-foundation-failover-py", "key": "foundation/failover.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
+{"at": "2026-12-02T22:33:19Z", "before": 0, "id": "Q-SELF-untested-function-foundation-failover-py", "key": "Q-SELF-untested-function-foundation-failover-py", "kind": "parked", "schema": "ultrastable-selfcode/1", "status": "failed"}
+{"at": "2026-12-02T22:33:39Z", "before": 4, "id": "Q-SELF-untested-function-foundation-agentwork-py", "key": "foundation/agentwork.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
