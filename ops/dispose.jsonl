@@ -2598,3 +2598,4 @@
 {"age_days": 0.3, "at": "2026-12-02T13:43:15Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-COMPLY-tenant-open-questions", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-02T13:43:15Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-COMPLY-tenant-unlearn", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-02T13:43:15Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-COMPLY-tenant-what-works", "rule": "ttl", "status_before": "open"}
+{"age_days": 17.9, "at": "2026-12-02T14:33:50Z", "disposition": "shelved", "evidence": "open 430.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BLIND-domain-renewal", "rule": "ttl", "status_before": "open"}
