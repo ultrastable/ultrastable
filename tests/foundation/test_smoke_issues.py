@@ -9,13 +9,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class DoneCheckReadsLiveResult(unittest.TestCase):
     def setUp(self):
-        self.d = Path(tempfile.mkdtemp())
+        self.d = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, self.d, True)
         (self.d / "scripts").mkdir()
         shutil.copy(ROOT / "scripts/smoke_issues.py", self.d / "scripts/smoke_issues.py")
         (self.d / "ops").mkdir()
-
-    def tearDown(self):
-        shutil.rmtree(self.d)
 
     def passed(self, cid):
         return subprocess.run([sys.executable, "scripts/smoke_issues.py", "--passed", cid], cwd=self.d, capture_output=True).returncode == 0
