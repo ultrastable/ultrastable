@@ -45,7 +45,7 @@ export default {
      ],
      "list": [
       "Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds.",
-      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40297). Holds.",
+      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40414). Holds.",
       "Share of essential variables whose second loop can change a parameter of the first loop: 0.737 (limit >= 0.5, n = 19). Holds.",
       "Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-ashby-1952-A4.",
       "Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds."
@@ -183,7 +183,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 40297,
+     "n": 40414,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
@@ -332,6 +332,417 @@ export default {
     }
    ],
    "leads_route": "lexical-512-sol4w0",
+   "method": "Metrics come from the system's own files: ops/research/prs.json (closed pull requests read from GitHub), ops/deploys.jsonl, ops/criticality.jsonl, ops/ultrastability.jsonl, doctrine/ultrastability.json, the loop registry and git history. Reproduce with `python3 -m foundation research --report`; every finding not met has a Q-RES item whose closing probe is `python3 -m foundation research --probe STUDY:F`."
+  },
+  {
+   "essay": [
+    {
+     "h": "What did they find?",
+     "p": [
+      "After firms adopted AI agents, pull requests opened rose steeply while work resolved and deployed to production rose by much less. The wait for a reviewer got longer, active review took longer, and reviewers left more comments on each change. Interviewees also described outages traced to AI-written commits. [1]",
+      "The mechanism is easy to follow. If review capacity is fixed and volume grows, the queue grows."
+     ]
+    },
+    {
+     "h": "Does that make review the problem?",
+     "p": [
+      "It makes a person-shaped review the problem. The study treats review as the quality gate, and a gate that only humans can operate gets slower as input rises. A different gate would be one that can fail on its own: tests, a live read-back after every deploy, and an automatic revert when the read-back disagrees.",
+      "We are not claiming that removes the need for judgment. We are claiming the queue is a property of the design, and designs change."
+     ]
+    },
+    {
+     "h": "What gets given up?",
+     "p": [
+      "Several things the study's firms still rely on. A person who knows the code well enough to spot trouble by sight. A single senior approver, which the interviews show can be a single point of failure. Comfort that somebody read the diff. In their place the system keeps checks that run every time and a registry of every place one person could hold things up."
+     ]
+    },
+    {
+     "h": "Where do we stand on it?",
+     "p": [
+      "Ahead on some points and behind on others, and the records below separate them. The honest weak spot is authorship: most changes measured here were still started by code-agent sessions under the owner's account, not by the system's own loops, so our review numbers describe a process that was shaped from outside."
+     ]
+    },
+    {
+     "h": "Each finding against our own pull requests and deploys",
+     "p": [
+      "Their findings are about firms. Ours are about one system, so the comparison is of direction, not of size."
+     ],
+     "list": [
+      "Verified live deploys per merged pull request in the same window: 3.121 (limit >= 0.5, n = 381). Holds.",
+      "Median hours from a pull request opening to its merge: 0.23 (limit <= 1.0, n = 381). Holds.",
+      "Median hours to merge for pull requests the system's own workflows or App opened: 0.11 (limit <= 2.0, n = 36). Holds.",
+      "Commits on main whose subject starts with Revert, per merged pull request in the window: 0.0 (limit <= 0.05, n = 381). Holds.",
+      "Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1190). Holds.",
+      "Share of merged pull requests opened by the system itself: 0.094 (limit >= 0.5, n = 381). Not yet; open item Q-RES-chen-stratton-2026-F6.",
+      "Verified deploys the system originated and executed itself (latest criticality tick): 0 (limit >= 1, n = 93). Not yet; open item Q-RES-chen-stratton-2026-F7."
+     ]
+    },
+    {
+     "h": "Why these numbers prove less than they seem to",
+     "p": [],
+     "list": [
+      "Scale. One organization: 500 closed pull requests (381 merged) over 10.44 days, against a study of 655 firms over more than five years. Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were.",
+      "Who wrote the changes. 91% of merged pull requests in the window were opened by code agent sessions run under the owner's account, not by the system's own loops. The latest criticality tick puts the system in the driven regime with 0 self-originated deploys, so most of the work measured here was started from outside.",
+      "Review by construction. Ultrastable has no human review step, so a short open-to-merge time is partly a consequence of the design. The real test of the design is quality: the revert and deploy-verification findings, which can fail.",
+      "Revert share counts commits whose subject starts with Revert; a fix that undoes a change without that word is not counted, so the figure is a lower bound.",
+      "Source. Job market paper (working paper, not peer reviewed), version 2026-11-19 (first version 2026-01-07); its findings may change in later versions."
+     ]
+    },
+    {
+     "h": "Links",
+     "p": [],
+     "list": [
+      "Read the code that does this; it is source-available: https://github.com/ultrastable/ultrastable",
+      "Start a system of your own on the same foundation: https://ultrastable.io/start",
+      "Follow new papers by feed: https://ultrastable.io/research.atom"
+     ]
+    }
+   ],
+   "dek": "Chen and Stratton found that AI coding tools move the bottleneck to code review. Whether review has to be a person's queue is a design question.",
+   "posts": {
+    "short": "AI coding tools shift the bottleneck to review. Whether review has to be a person's queue is a design choice.",
+    "medium": "Chen and Stratton found that more AI-written code means longer waits for review. We went through their findings one by one and checked what a system with no approval queue does about each, using our own deploys and pull requests.",
+    "long": "A 2026 study of firms using AI coding agents found code output rising much faster than finished software, with review as the bottleneck.\n\nWe asked a narrower question: what if the gate were a check that can fail, a live read-back after deploy and an automatic revert, instead of a person? The paper goes through each of their findings and says where our own records agree and where they do not."
+   },
+   "study_id": "chen-stratton-2026",
+   "slug": "chen-stratton-2026",
+   "order": 2,
+   "title": "The review queue is a choice",
+   "sections": {
+    "summary": [
+     "Chen and Stratton studied firms adopting AI coding tools and found that code output rises far more than finished software, with code review absorbing the difference. We take their findings one at a time and ask what a system would need if a person were not the gate. Each answer is checked against this system's own pull requests and deploys, and the checks that fail are listed."
+    ]
+   },
+   "references": [
+    {
+     "key": "chen-stratton-2026",
+     "text": "Fiona Chen, James Stratton (2026-11-19 (first version 2026-01-07)). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Harvard University; job market paper (working paper, not peer reviewed).",
+     "url": null
+    },
+    {
+     "key": "ashby1952",
+     "text": "Ashby, W. R. (1952; corrected 1954). Design for a Brain: The Origin of Adaptive Behaviour. John Wiley & Sons, New York.",
+     "url": "https://archive.org/details/designforbrain00ashb"
+    },
+    {
+     "key": "ultrastable",
+     "text": "Ultrastable (2026). Source code, ledgers and loop registry of the Ultrastable system. Read for this paper at the date of generation.",
+     "url": "https://github.com/ultrastable/ultrastable"
+    }
+   ],
+   "derived": [
+    91,
+    0
+   ],
+   "study": {
+    "title": "Artificial Intelligence in the Firm: Bottlenecks in Software Production",
+    "authors": [
+     "Fiona Chen",
+     "James Stratton"
+    ],
+    "institution": "Harvard University",
+    "kind": "job market paper (working paper, not peer reviewed)",
+    "version": "2026-11-19 (first version 2026-01-07)",
+    "data": "445M work events (GitHub, Jira, Google Calendar) for 720,542 workers at 655 firms, January 2021 to August 2026, from an engineering analytics platform; staggered difference-in-differences on AI tool adoption timing",
+    "summary": "AI coding tools raise code output substantially but final software output only a little, with no detectable employment effect. Code review becomes the bottleneck: code waits longer for a reviewer, spends longer in review and draws more requested changes."
+   },
+   "abstract": "Chen and Stratton studied firms adopting AI coding tools and found that code output rises far more than finished software, with code review absorbing the difference. We take their findings one at a time and ask what a system would need if a person were not the gate. Each answer is checked against this system's own pull requests and deploys, and the checks that fail are listed.",
+   "window": {
+    "start": "2026-11-21T16:24:31Z",
+    "end": "2026-12-02T03:02:17Z",
+    "days": 10.44,
+    "prs": 500,
+    "merged": 381,
+    "regime": "driven",
+    "k_self": 0.0,
+    "as_of": "2026-12-02T03:05:10Z"
+   },
+   "findings": [
+    {
+     "id": "F1",
+     "concern": "More code is not more shipped work",
+     "claim": "After AI agent adoption, pull requests opened rise 35.7% while resolved issues (work deployed to production) rise only 13.7%; increases above 30.7% are ruled out.",
+     "where": "Introduction; conclusion",
+     "perspective": "economics",
+     "mechanisms": [
+      {
+       "rule": "CRITICALITY-1",
+       "path": "foundation/criticality.py",
+       "how": "the system's own score counts verified live deploys, never commits or lines"
+      },
+      {
+       "rule": "PROGRESS-1",
+       "path": "site/progress.js",
+       "how": "the public progress page lists merged and shipped work only; record-keeping merges are excluded"
+      }
+     ],
+     "metric": "verified_deploys_per_merged_pr",
+     "target": {
+      "op": ">=",
+      "value": 0.5
+     },
+     "prediction": "verified_deploys_per_merged_pr >= 0.5 within 168 h",
+     "metric_label": "verified live deploys per merged pull request in the same window",
+     "measured": 3.121,
+     "status": "met",
+     "n": 381,
+     "source": "ops/deploys.jsonl and the pull request snapshot",
+     "item": null
+    },
+    {
+     "id": "F2",
+     "concern": "Review becomes the bottleneck",
+     "claim": "After AI agent adoption, the time from a pull request's submission to its merge rises 56.1%: waiting for a reviewer rises 59.9% and time in active review 58.5%.",
+     "where": "Introduction; section on review",
+     "perspective": "economics",
+     "mechanisms": [
+      {
+       "rule": "AUTO-SHIP-CLEAN-1",
+       "path": "seed/worker/src/sweeper.js",
+       "how": "a server-side lane merges a green pull request without waiting for a person"
+      },
+      {
+       "rule": "HANDOFF-1",
+       "path": "seed/worker/src/handoff.js",
+       "how": "the tick Worker owns merge, deploy and live verification after a pull request opens"
+      },
+      {
+       "rule": "DRAIN-ZERO-1",
+       "path": "foundation/lanewatch.py",
+       "how": "a green pull request left open fails a check"
+      }
+     ],
+     "metric": "pr_merge_hours_median",
+     "target": {
+      "op": "<=",
+      "value": 1.0
+     },
+     "prediction": "pr_merge_hours_median <= 1 within 168 h",
+     "metric_label": "median hours from a pull request opening to its merge",
+     "measured": 0.23,
+     "status": "met",
+     "n": 381,
+     "source": "GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-02T03:05:10Z",
+     "item": null
+    },
+    {
+     "id": "F3",
+     "concern": "System-made changes wait longer than session-made ones",
+     "claim": "The study's model predicts that when review capacity is fixed, the waiting time grows with the volume of submitted code. A system that writes its own changes must not let its own pull requests queue behind human-driven ones.",
+     "where": "Model, propositions on backlog and wait time",
+     "perspective": "economics",
+     "mechanisms": [
+      {
+       "rule": "DRAIN-ALL-1",
+       "path": ".github/workflows/lane.yml",
+       "how": "the lane takes every open pull request until none is left"
+      },
+      {
+       "rule": "SELF-REFERENCE-1",
+       "path": "foundation/criticality.py",
+       "how": "work the system originates on itself is ranked first when the regime is driven"
+      }
+     ],
+     "metric": "pr_merge_hours_median_system",
+     "target": {
+      "op": "<=",
+      "value": 2.0
+     },
+     "prediction": "pr_merge_hours_median_system <= 2 within 336 h",
+     "metric_label": "median hours to merge for pull requests the system's own workflows or App opened",
+     "measured": 0.11,
+     "status": "met",
+     "n": 36,
+     "source": "GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-02T03:05:10Z",
+     "item": null
+    },
+    {
+     "id": "F4",
+     "concern": "Lower code quality raises review effort and risk",
+     "claim": "After agent adoption the share of changes receiving a review comment rises 13.1% and comments per change rise 38.6%; interviewees report outages caused by AI-generated commits.",
+     "where": "Introduction; interviews",
+     "perspective": "quality",
+     "mechanisms": [
+      {
+       "rule": "ELISION-1",
+       "path": "foundation/executor.py",
+       "how": "a model change that elides or stubs code is refused before it becomes a pull request"
+      },
+      {
+       "rule": "REDMAIN-1",
+       "path": "foundation/redmain.py",
+       "how": "a red main is repaired by reverting the smallest change that broke it"
+      },
+      {
+       "rule": "FAILURE-RESOLVE-1",
+       "path": "foundation/failure_audit.py",
+       "how": "every failure mode has a live detector and a queue item"
+      }
+     ],
+     "metric": "revert_share",
+     "target": {
+      "op": "<=",
+      "value": 0.05
+     },
+     "prediction": "revert_share <= 0.05 within 336 h",
+     "metric_label": "commits on main whose subject starts with Revert, per merged pull request in the window",
+     "measured": 0.0,
+     "status": "met",
+     "n": 381,
+     "source": "git log of main, subjects starting with Revert",
+     "item": null
+    },
+    {
+     "id": "F5",
+     "concern": "Unverified deploys reach production",
+     "claim": "Code must be reviewed and tested before it can be deployed; the study treats review as the quality gate that AI-written code strains.",
+     "where": "Introduction",
+     "perspective": "quality",
+     "mechanisms": [
+      {
+       "rule": "HANDOFF-1",
+       "path": "seed/worker/src/handoff.js",
+       "how": "every deploy runs a verify line against production and rolls back on failure"
+      },
+      {
+       "rule": "FRONT-BACKED-1",
+       "path": "site/live.js",
+       "how": "freshness of each live source is served and probed"
+      }
+     ],
+     "metric": "deploy_verified_share",
+     "target": {
+      "op": ">=",
+      "value": 0.95
+     },
+     "prediction": "deploy_verified_share >= 0.95 within 168 h",
+     "metric_label": "share of uploaded deploys proven live against their commit",
+     "measured": 0.999,
+     "status": "met",
+     "n": 1190,
+     "source": "ops/deploys.jsonl (same window)",
+     "item": null
+    },
+    {
+     "id": "F6",
+     "concern": "AI review tools leave humans in the loop",
+     "claim": "79.1% of firms adopted AI code review tools, but the overwhelming majority of reviews and comments are still written by people, so the bottleneck persists.",
+     "where": "Introduction",
+     "perspective": "oversight",
+     "mechanisms": [
+      {
+       "rule": "CLOSED-LOOP-1",
+       "path": "foundation/closedloop.py",
+       "how": "no step waits on a person reading, reviewing or approving"
+      },
+      {
+       "rule": "CRITICALITY-1",
+       "path": "foundation/criticality.py",
+       "how": "human touches are counted every tick and lower the score"
+      }
+     ],
+     "metric": "system_authored_share",
+     "target": {
+      "op": ">=",
+      "value": 0.5
+     },
+     "prediction": "system_authored_share >= 0.5 within 336 h",
+     "metric_label": "share of merged pull requests opened by the system itself",
+     "measured": 0.094,
+     "status": "not-met",
+     "n": 381,
+     "source": "GitHub REST pulls?state=closed, last 500 closed pull requests, fetched 2026-12-02T03:05:10Z",
+     "item": "Q-RES-chen-stratton-2026-F6"
+    },
+    {
+     "id": "F7",
+     "concern": "One approver is a single point of failure",
+     "claim": "Reviewers mostly review code they already know (82.8% versus 17.2% at random); an interviewee describes one senior engineer as the only approver, reviewing once a week.",
+     "where": "Introduction; interviews",
+     "perspective": "oversight",
+     "mechanisms": [
+      {
+       "rule": "GUIDING-DIRECTIVE section 12",
+       "path": "doctrine/registers.json",
+       "how": "every single point of failure, approvals included, is registered and remediated"
+      },
+      {
+       "rule": "NO-SINGLE-ROUTE",
+       "path": "foundation/failover.py",
+       "how": "every merge and deploy path has a second route needing no person's credential"
+      }
+     ],
+     "metric": "self_deploys",
+     "target": {
+      "op": ">=",
+      "value": 1
+     },
+     "prediction": "self_deploys >= 1 within 336 h",
+     "metric_label": "verified deploys the system originated and executed itself (latest criticality tick)",
+     "measured": 0,
+     "status": "not-met",
+     "n": 93,
+     "source": "ops/criticality.jsonl at 2026-12-02T02:19:48Z",
+     "item": "Q-RES-chen-stratton-2026-F7"
+    }
+   ],
+   "met": 5,
+   "total": 7,
+   "limits": [
+    "Scale. One organization: 500 closed pull requests (381 merged) over 10.44 days, against a study of 655 firms over more than five years. Our numbers describe this system; they are not a causal estimate and are not compared with the study's effect sizes as if they were.",
+    "Who wrote the changes. 91% of merged pull requests in the window were opened by code agent sessions run under the owner's account, not by the system's own loops. The latest criticality tick puts the system in the driven regime with 0 self-originated deploys, so most of the work measured here was started from outside.",
+    "Review by construction. Ultrastable has no human review step, so a short open-to-merge time is partly a consequence of the design. The real test of the design is quality: the revert and deploy-verification findings, which can fail.",
+    "Revert share counts commits whose subject starts with Revert; a fix that undoes a change without that word is not counted, so the figure is a lower bound.",
+    "Source. Job market paper (working paper, not peer reviewed), version 2026-11-19 (first version 2026-01-07); its findings may change in later versions."
+   ],
+   "leads": [
+    {
+     "finding": "F1",
+     "rule": "FLEET-CONTRACT-1",
+     "score": 0.133
+    },
+    {
+     "finding": "F1",
+     "rule": "MANAGERS-1",
+     "score": 0.118
+    },
+    {
+     "finding": "F3",
+     "rule": "WORDS-MATCH-CODE-1",
+     "score": 0.142
+    },
+    {
+     "finding": "F3",
+     "rule": "BOOT-ACCEPT-1",
+     "score": 0.137
+    },
+    {
+     "finding": "F4",
+     "rule": "CONNECT-1",
+     "score": 0.126
+    },
+    {
+     "finding": "F4",
+     "rule": "STANDARDS-1",
+     "score": 0.12
+    },
+    {
+     "finding": "F5",
+     "rule": "BLINDSPOT-RED-1",
+     "score": 0.168
+    },
+    {
+     "finding": "F5",
+     "rule": "AUTO-SHIP-CLEAN-1",
+     "score": 0.123
+    },
+    {
+     "finding": "F7",
+     "rule": "OUTREACH-INTRO-1",
+     "score": 0.139
+    }
+   ],
+   "leads_route": "lexical-512-1epv3qr",
    "method": "Metrics come from the system's own files: ops/research/prs.json (closed pull requests read from GitHub), ops/deploys.jsonl, ops/criticality.jsonl, ops/ultrastability.jsonl, doctrine/ultrastability.json, the loop registry and git history. Reproduce with `python3 -m foundation research --report`; every finding not met has a Q-RES item whose closing probe is `python3 -m foundation research --probe STUDY:F`."
   },
   {
@@ -1212,7 +1623,7 @@ export default {
      "list": [
       "Owner-driven thread sessions that changed the repository in the last 7 days (ops/provenance.jsonl): 74 (limit <= 0, n = None). Not yet; open item Q-RES-second-loop-2026-S1.",
       "Share of second-order steps that brought the variable back inside its limits and were kept: 0.012 (limit >= 0.25, n = 169). Not yet; open item Q-RES-second-loop-2026-S2.",
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.889 (limit >= 0.9, n = None). Not yet; open item Q-RES-second-loop-2026-S3.",
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.767 (limit >= 0.9, n = None). Not yet; open item Q-RES-second-loop-2026-S3.",
       "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.564 (limit >= 1.0, n = 55). Not yet; open item Q-RES-second-loop-2026-S4.",
       "Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds."
      ]
@@ -1360,7 +1771,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 72 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.889,
+     "measured": 0.767,
      "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
@@ -1492,7 +1903,7 @@ export default {
       "The measurable ones, with the ones that fail marked by open items."
      ],
      "list": [
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.889 (limit >= 0.9, n = None). Not yet; open item Q-RES-perez-lopez-1974-P1.",
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.767 (limit >= 0.9, n = None). Not yet; open item Q-RES-perez-lopez-1974-P1.",
       "Share of essential variables (platform and tenant) whose latest reading in the last 7 days has a value (ops/ultrastability.jsonl): 0.723 (limit >= 0.95, n = 47). Not yet; open item Q-RES-perez-lopez-1974-P2.",
       "Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py): 0.884 (limit >= 0.8, n = 216). Holds.",
       "Share of judged action classes whose recent actions mostly left the other essential variables inside their limits (foundation/freeadapt.py): 0.8 (limit >= 0.9, n = 20). Not yet; open item Q-RES-perez-lopez-1974-P4.",
@@ -1613,7 +2024,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 336 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.889,
+     "measured": 0.767,
      "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
@@ -1925,7 +2336,7 @@ export default {
      ],
      "list": [
       "Share of registered loops that declare a closing probe and a server-side owner: 1.0 (limit >= 1.0, n = 122). Holds.",
-      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40297). Holds.",
+      "Second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl): 176 (limit >= 1, n = 40414). Holds.",
       "Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1190). Holds."
      ]
     },
@@ -2064,7 +2475,7 @@ export default {
      "metric_label": "second-order steps the ultrastability loop took in the last 30 days (ops/ultrastability.jsonl)",
      "measured": 176,
      "status": "met",
-     "n": 40297,
+     "n": 40414,
      "source": "ops/ultrastability.jsonl",
      "item": null
     },
@@ -2547,7 +2958,7 @@ export default {
      "list": [
       "Share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending: 1.0 (limit >= 1.0, n = 7). Holds.",
       "Share of declared essential variables that have limits (doctrine/ultrastability.json): 1.0 (limit >= 1.0, n = 19). Holds.",
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.889 (limit >= 0.9, n = None). Not yet; open item Q-RES-conant-ashby-1970-R3."
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.767 (limit >= 0.9, n = None). Not yet; open item Q-RES-conant-ashby-1970-R3."
      ]
     },
     {
@@ -2706,7 +3117,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 336 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.889,
+     "measured": 0.767,
      "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
@@ -3245,7 +3656,7 @@ export default {
      ],
      "list": [
       "Share of every finding in every paper whose own measurement meets its target, excluding this metric (RESEARCH-LOOP-1): 0.564 (limit >= 0.5, n = 55). Holds.",
-      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.889 (limit >= 0.9, n = None). Not yet; open item Q-RES-foerster-1974-O2."
+      "Share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py): 0.767 (limit >= 0.9, n = None). Not yet; open item Q-RES-foerster-1974-O2."
      ]
     },
     {
@@ -3383,7 +3794,7 @@ export default {
      },
      "prediction": "spec_quality >= 0.9 within 72 h",
      "metric_label": "share of open work items with a done check, a prediction, an out-of-scope line and a live proof (foundation/specgate.py)",
-     "measured": 0.889,
+     "measured": 0.767,
      "status": "not-met",
      "n": null,
      "source": "foundation/specgate.py over docs/issues",
