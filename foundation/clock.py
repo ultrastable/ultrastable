@@ -118,11 +118,21 @@ def unmeasured(root=REPO) -> list[str]:
     return [f"{r.get('id')}: unmeasured ({r.get('why') or 'no reason given'})" for r in rows if not r.get("status") or r.get("status") == "unmeasured"]
 
 
-def gh_run_beats(workflow: str, root=REPO, events=None) -> list[float]:
+def gh_run_beats(workflow: str, root=REPO, events=None, run=None) -> list[float]:
+    """CLOCK-ONE-CALL-1 (2026-12-02): `gh run list --workflow NAME` first looks the workflow up and then lists its runs, and the heal pass asks
+    for 24 workflows: 102 API calls went in one `clock --heal` (4198 to 4096 left, executor run 46801968016). When the workflow's file is in
+    the repository its runs are one call by file name. A name with no file here keeps the old route."""
+    run = run or subprocess.run
     try:
-        r = subprocess.run(["gh", "run", "list", "--repo", GH, "--workflow", workflow, "--limit", "60", "--json", "createdAt,event"], capture_output=True, text=True, timeout=60, encoding="utf-8")
+        if (Path(root) / ".github/workflows" / f"{workflow}.yml").is_file():
+            r = run(["gh", "api", f"repos/{GH}/actions/workflows/{workflow}.yml/runs?per_page=60", "--jq", "[.workflow_runs[]|{createdAt:.created_at,event}]"],
+                    capture_output=True, text=True, timeout=60, encoding="utf-8")
+        else:
+            r = run(["gh", "run", "list", "--repo", GH, "--workflow", workflow, "--limit", "60", "--json", "createdAt,event"], capture_output=True, text=True, timeout=60, encoding="utf-8")
         rows = json.loads(r.stdout or "[]")
     except (OSError, subprocess.SubprocessError, ValueError):
+        return []
+    if not isinstance(rows, list):  # an error body (a spent quota) is a dict: no beats were read
         return []
     return [_ts(x["createdAt"]) for x in rows if not events or x["event"] in events]
 
