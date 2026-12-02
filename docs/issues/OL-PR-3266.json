@@ -1,0 +1,12 @@
+{
+  "id": "OL-PR-3266",
+  "title": "OL-PR-3266: land or supersede pull request #3266 (ci-failed)",
+  "body": "**Owner:** operations\n**Trigger:** lane pass: pull request #3266 is ci-failed\n**Done check:** cmd:python3 -m foundation loopowner --closed 3266\n**Status:** open\n\nSERVER-OWNS-LOOPS-1: the server owns pull request #3266 (`claude/project-thread-m4u832` at c14a27f37d, opened by rwnq8): Tenants correct their own address from the vendored registry. The session that opened it is not its closer and is never asked to act. A check failed on the head commit. Read the failing run, then land the same change so that every check passes: push a fix to the branch, or open a new pull request from main that carries the change and close this one as superseded. Failed checks: checks, tests-a, tests-b. Files (14): docs/issues/Q-COMPLY-tenant-base-rates.json, docs/issues/Q-COMPLY-tenant-did-it-work.json, docs/issues/Q-COMPLY-tenant-open-questions.json, docs/issues/Q-COMPLY-tenant-replication-ledger.json, docs/issues/Q-COMPLY-tenant-unlearn.json, docs/issues/Q-COMPLY-tenant-what-works.json, doctrine/tenant-repos.json, doctrine/tenant-standard.json, doctrine/writeback/lesson-2026-12-02-a-failing-component-files-its-own-item.json, doctrine/writeback/lesson-2026-12-02-a-tenant-corrects-its-own-address-from-the-vendored-registry.json, foundation/selfcompliance.py, foundation/tenantstd.py, tests/foundation/test_selfcompliance.py, tests/foundation/test_tenantstd.py.\n\n**Prediction:** open_prs <= 0 within 24 h\n**Out of scope:** changing what pull request #3266 does; land it as written or carry it onto main unchanged.\n\n**Closing probe:** `python3 -m foundation loopowner --closed 3266` exits 0 (pull request #3266 is merged or closed).",
+  "labels": [
+    "role:operations",
+    "open-loop",
+    "server-owned"
+  ],
+  "milestone": "Now",
+  "workstream": "Open loops"
+}
