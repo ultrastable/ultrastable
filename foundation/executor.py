@@ -462,10 +462,16 @@ def preexisting_failures(tests: list[tuple[str, str]], root=REPO) -> set[str]:
 REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "ultrastable/ultrastable")
 
 
+# RUN-LEDGERS-OUT-1 (2026-12-02): the run's own telemetry goes to loop-evidence (scripts/executor_evidence.sh), never into the PR. The first
+# executor PR in five days (#3332) carried ops/route-health.jsonl, which the open-standards gate rejects as a new bespoke format, so its
+# checks failed, it went stale against main and was closed.
+RUN_LEDGERS = [f":!{p}" for p in (LOG, "ops/route-health.jsonl", "ops/agent-cost.jsonl", "ops/agentwork.jsonl", "ops/selfcode/ledger.jsonl")]
+
+
 def publish_change(repo: str, root, branch: str, subject: str, body: str, remote: bool = False) -> dict:
     """Commit the working tree on `branch` and open it the executor's way: draft PR, marked ready, checks dispatched on the branch (a PR opened with the workflow token
     raises no pull_request event); the lane merges on green. Used by the product manager loop for the items it files."""
-    steps = [["git", "checkout", "-B", branch], ["git", "add", "-A", "--", ".", f":!{LOG}"],
+    steps = [["git", "checkout", "-B", branch], ["git", "add", "-A", "--", ".", *RUN_LEDGERS],
              ["git", "-c", "user.name=ultrastable-pm", "-c", "user.email=pm@users.noreply.github.com", "commit", "-m", subject], ["git", "push", "-u", "origin", branch]]
     for s in steps:
         code, o = sh(s, root)
@@ -755,7 +761,7 @@ def run(repo: str, apply: bool = False, issue_no=None, root=REPO, model_call=Non
                 gc, go = sh(g, root)
                 if gc:
                     raise RuntimeError("generator failed: " + " ".join(g) + ": " + go[-300:])
-        sh(["git", "add", "-A", "--", ".", f":!{LOG}"], root)
+        sh(["git", "add", "-A", "--", ".", *RUN_LEDGERS], root)
         sh(["git", "-c", "user.name=ultrastable-executor", "-c", "user.email=executor@users.noreply.github.com", "commit", "-m", f"{out.get('summary', issue['title'])} (#{n})", "-m", trailers(n, row)], root)
         code, o = sh(["git", "push", "-u", "origin", branch], root)
         if repair:  # the pull request already exists: the push is the repair. Never force a branch another actor opened; a rejected push is this run's failure.

@@ -40,6 +40,16 @@ class Executor(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "no such file"):  # EDIT-NOPATH-1
                 executor.apply_edits([{"path": "ISSUE-DATA-942e5aafb7f9", "edits": [{"find": "a", "replace": "b"}]}], d)
 
+    def test_run_ledgers_stay_out_of_the_pr(self):  # RUN-LEDGERS-OUT-1
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["git", "init", "-q", d], check=True)
+            for p in ("doctrine/x.json", "ops/route-health.jsonl", "ops/agent-cost.jsonl", executor.LOG):
+                (Path(d) / p).parent.mkdir(parents=True, exist_ok=True); (Path(d) / p).write_text("{}\n")
+            subprocess.run(["git", "-C", d, "add", "-A", "--", ".", *executor.RUN_LEDGERS], check=True)
+            staged = subprocess.run(["git", "-C", d, "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.split()
+            self.assertEqual(staged, ["doctrine/x.json"])
+
     def test_no_model_credential_is_recorded_not_hidden(self):
         import os, unittest.mock as m
         with tempfile.TemporaryDirectory() as d, m.patch.object(executor, "gh_json", return_value=[I(7)]), m.patch.dict(os.environ, {"EXECUTOR_SOURCE": "issues"}, clear=True):
