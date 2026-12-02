@@ -8186,6 +8186,15 @@
    "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. After CAP-THROTTLE-1 the models answered, and every attempt from 04:40 to 06:10 UTC went to Q-ISSUE-practical-solutions-* items whose done check closes an issue in another repository; the model invented file paths like ultrastable/practical-solutions#294. ISSUE-ELSEWHERE-1 keeps them out of queue.takeable; their repository's own executor lane works them.",
    "probe": "grep:foundation/queue.py::ISSUE-ELSEWHERE-1",
    "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-ashby-chain-dwell-1-a-pooled-chain-read-0-stuck-items-while-",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "ASHBY-CHAIN-DWELL-1 a pooled chain read 0 stuck items while 266 open items rested in parked or failed",
+   "body": "After #3290 deployed, core.close.stuck read 0 at 06:00 UTC. A query on the production D1 showed why: every state open items end in, parked and failed, had been left by some other item, so the pooled chain had no absorbing state, while 235 open items rested in parked and 31 in failed. The chain now also uses holding times: an item whose stay outlasts the 90th-percentile completed stay in that state, at least a day, is stuck. The same computation in SQL on production gave about 231 stuck (207 parked past 57.7 h, 24 failed past 24 h). The knob core.doer.recheck only reaches items waiting on a probe, and none of the 231 are: they are needs-external 138, needs-research 80, needs-code 44, loop-breaker 4. So the goal will read off target and its knob will not move it; the goal loop files its own item at the bound. seed/worker test/run.mjs: 1178 pass.",
+   "probe": "grep:seed/worker/src/ashby.js::export function dwellStuck",
+   "session": "session_0156nqDsD3rf97bBozkQVuW7"
   }
  ]
 }
