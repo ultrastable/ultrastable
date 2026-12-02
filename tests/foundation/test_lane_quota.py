@@ -59,3 +59,19 @@ class Quota(unittest.TestCase):
         r, _ = run("4000")
         self.assertIn("QUOTA-METER-1: 4000 API calls left at the start of the pass", r.stdout)
         self.assertIn("QUOTA-METER-1: pass ended with 4000 API calls left (started with 4000)", r.stdout)
+
+
+class SweepDaily(unittest.TestCase):
+    def test_sweep_daily_1_the_sweep_and_the_drift_probe_run_on_the_daily_clock_or_by_hand_only(self):
+        """A PR event starts a lane pass (LANE-DRAFT-1); it must not also list every branch and clean nine repositories."""
+        import re
+        root = Path(__file__).resolve().parents[2]
+        w = (root / ".github/workflows/lane.yml").read_text(encoding="utf-8")
+        for name in ("Completion sweep", "Drift probe"):
+            cond = re.search(r"- name: " + name + r"[^\n]*\n\s+if: ([^\n]+)", w).group(1)
+            self.assertIn("github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'", cond, name)
+            self.assertIn("steps.pass.outputs.quota != 'low'", cond, name)
+        sh = (root / "scripts/completion_sweep.sh").read_text(encoding="utf-8")
+        self.assertIn("branch list unreadable; nothing swept", sh)
+        self.assertNotIn("for b in $(gh api", sh)
+
