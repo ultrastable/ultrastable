@@ -10,6 +10,11 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-02
 
+- 2026-12-02: File empty catch blocks in deployed Worker code as executor items (SILENT-CATCH-1) (#3368)
+- 2026-12-02: ZERO-MINUTES-1: worker merged #3367
+- 2026-12-02: Add tests to tests/foundation/test_closedloop.py for all five untested functions in foundation/closedloop.py, verifying they execute and return lists. (#Q-SELF-untested-function-foundation-closedloop-py) (#3367)
+- 2026-12-02: ZERO-MINUTES-1: worker merged #3362
+- 2026-12-02: Added tests for file_text and is_reach_error with mocked dependencies. (#Q-SELF-untested-function-foundation-publicread-py) (#3362)
 - 2026-12-02: ZERO-MINUTES-1: worker merged #3361
 - 2026-12-02: Count untested_function items as selfcode's own so a parked one gives way (SELFCODE-OWN-1) (#3361)
 - 2026-12-02: Raise the executor AI reserve to 50,000 neurons a day (RESERVE-SIZE-1) (#3350)
