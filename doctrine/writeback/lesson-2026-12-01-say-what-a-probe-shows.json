@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "lesson-2026-12-01-say-what-a-probe-shows",
+  "kind": "lesson",
+  "date": "2026-12-01",
+  "title": "Say what a probe shows",
+  "body": "CLAIMS-KIND-1: the claims page read 'verified against code' for every sentence, and 402 of the 409 sentences are checked only by a file existing or a text match in the repository. That shows the code is there. It does not show the code ran. The page now prints both counts from the registry so a reader does not take a text match for a live observation. Session: session_0156nqDtPh6QACwoBYcjAain",
+  "probe": "grep:foundation/claims.py::CLAIMS-KIND-1"
+ },
+ "kind": "lesson",
+ "title": "Say what a probe shows",
+ "session": ""
+}

@@ -38,14 +38,14 @@ export default {
     0,
     113520
    ],
-   "share_recent": 0.262,
-   "share_trend": 0.262,
+   "share_recent": 0.261,
+   "share_trend": 0.261,
    "total": 113520
   },
   {
    "area": "doctrine",
    "quiet_days": 0,
-   "recent7": 47986,
+   "recent7": 48045,
    "series": [
     0,
     0,
@@ -76,16 +76,16 @@ export default {
     0,
     0,
     0,
-    47986
+    48045
    ],
    "share_recent": 0.111,
    "share_trend": 0.111,
-   "total": 47986
+   "total": 48045
   },
   {
    "area": "foundation",
    "quiet_days": 0,
-   "recent7": 47913,
+   "recent7": 47944,
    "series": [
     0,
     0,
@@ -116,16 +116,16 @@ export default {
     0,
     0,
     0,
-    47913
+    47944
    ],
-   "share_recent": 0.111,
-   "share_trend": 0.111,
-   "total": 47913
+   "share_recent": 0.11,
+   "share_trend": 0.11,
+   "total": 47944
   },
   {
    "area": "seed/worker",
    "quiet_days": 0,
-   "recent7": 32129,
+   "recent7": 32152,
    "series": [
     0,
     0,
@@ -156,16 +156,16 @@ export default {
     0,
     0,
     0,
-    32129
+    32152
    ],
    "share_recent": 0.074,
    "share_trend": 0.074,
-   "total": 32129
+   "total": 32152
   },
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31191,
+   "recent7": 31741,
    "series": [
     0,
     0,
@@ -196,16 +196,16 @@ export default {
     0,
     0,
     0,
-    31191
+    31741
    ],
-   "share_recent": 0.072,
-   "share_trend": 0.072,
-   "total": 31191
+   "share_recent": 0.073,
+   "share_trend": 0.073,
+   "total": 31741
   },
   {
    "area": "tests/foundation",
    "quiet_days": 0,
-   "recent7": 29685,
+   "recent7": 29775,
    "series": [
     0,
     0,
@@ -236,11 +236,11 @@ export default {
     0,
     0,
     0,
-    29685
+    29775
    ],
-   "share_recent": 0.068,
-   "share_trend": 0.068,
-   "total": 29685
+   "share_recent": 0.069,
+   "share_trend": 0.069,
+   "total": 29775
   },
   {
    "area": "doctrine/schemas",
@@ -323,7 +323,7 @@ export default {
    "total": 17693
   }
  ],
- "at": "2026-12-01T23:06:43Z",
+ "at": "2026-12-01T23:44:47Z",
  "days": 30,
  "findings": [
   {
@@ -363,10 +363,10 @@ export default {
    "why": "the told ledger had 6 rows, then none for 11 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "opened 1613, closed 1397",
+   "evidence": "opened 1621, closed 1475",
    "id": "issues",
    "kind": "drift",
-   "why": "issues are opening faster than they close: backlog grew by 216 over 30 days"
+   "why": "issues are opening faster than they close: backlog grew by 146 over 30 days"
   }
  ],
  "history_days": 1,
@@ -401,16 +401,16 @@ export default {
    0,
    0,
    0,
-   216
+   146
   ],
-  "closed": 1397,
-  "opened": 1613
+  "closed": 1475,
+  "opened": 1621
  },
  "loops": [
   {
    "loop": "ultrastability",
    "quiet_days": 0,
-   "rows": 39790,
+   "rows": 39829,
    "series": [
     0,
     0,
@@ -441,13 +441,13 @@ export default {
     5538,
     3713,
     1951,
-    2574
+    2613
    ]
   },
   {
    "loop": "deploys",
    "quiet_days": 0,
-   "rows": 1923,
+   "rows": 1939,
    "series": [
     0,
     0,
@@ -478,13 +478,13 @@ export default {
     42,
     35,
     105,
-    32
+    48
    ]
   },
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1127,
+   "rows": 1131,
    "series": [
     0,
     0,
@@ -515,13 +515,13 @@ export default {
     149,
     97,
     64,
-    82
+    86
    ]
   },
   {
    "loop": "resilience",
    "quiet_days": 0,
-   "rows": 1096,
+   "rows": 1098,
    "series": [
     0,
     0,
@@ -552,7 +552,7 @@ export default {
     157,
     109,
     64,
-    80
+    82
    ]
   },
   {
@@ -632,7 +632,7 @@ export default {
   {
    "loop": "yearsim",
    "quiet_days": 0,
-   "rows": 951,
+   "rows": 952,
    "series": [
     0,
     0,
@@ -663,13 +663,13 @@ export default {
     141,
     94,
     49,
-    66
+    67
    ]
   },
   {
    "loop": "saydo",
    "quiet_days": 0,
-   "rows": 950,
+   "rows": 951,
    "series": [
     0,
     0,
@@ -700,7 +700,7 @@ export default {
     141,
     94,
     49,
-    66
+    67
    ]
   }
  ],

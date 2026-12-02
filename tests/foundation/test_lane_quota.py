@@ -16,11 +16,13 @@ esac
 """
 
 
-def run(left):
+def run(left, out=None):
     with tempfile.TemporaryDirectory() as d:
         gh = Path(d) / "gh"; gh.write_text(FAKE); gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
         log = Path(d) / "log"; log.write_text("")
         env = {**os.environ, "PATH": d + os.pathsep + os.environ["PATH"], "GITHUB_REPOSITORY": "o/r", "GH_LOG": str(log), "GH_LEFT": left, "GH_TOKEN": "x"}
+        env.pop("GITHUB_OUTPUT", None)
+        if out: env["GITHUB_OUTPUT"] = out
         for k in ("LANE_PAT", "LANE_APP_ID", "LANE_APP_PRIVATE_KEY"): env.pop(k, None)
         r = subprocess.run(["bash", str(REPO / "scripts/lane.sh")], cwd=REPO, env=env, capture_output=True, text=True, timeout=60)
         return r, log.read_text()
@@ -38,3 +40,18 @@ class Quota(unittest.TestCase):
         self.assertIn("pr list", calls)
     def test_an_error_body_is_never_approved_as_a_run(self):
         self.assertIn('[[ "$rid" =~ ^[0-9]+$ ]] || continue', (REPO / "scripts/lane.sh").read_text())
+
+    def test_a_stood_down_pass_tells_the_later_steps_and_they_stand_down(self):
+        """LANE-QUOTA-2: the steps after the pass call the same API; each reads the pass's output."""
+        import yaml
+        with tempfile.NamedTemporaryFile("r", suffix=".out") as f:
+            run("3", f.name); low = f.read()
+        with tempfile.NamedTemporaryFile("r", suffix=".out") as f:
+            run("4000", f.name); ok = f.read()
+        self.assertIn("quota=low", low)
+        self.assertNotIn("quota=low", ok)
+        steps = yaml.safe_load((REPO / ".github/workflows/lane.yml").read_text())["jobs"]["lane"]["steps"]
+        self.assertEqual([s.get("id") for s in steps if s.get("run") == "bash scripts/lane.sh"], ["pass"])
+        for cmd in ("postmerge_dispatch.py", "lanewatch --check", "clock --heal"):
+            step = next(s for s in steps if cmd in str(s.get("run", "")))
+            self.assertIn("steps.pass.outputs.quota != 'low'", str(step.get("if", "")), cmd)
