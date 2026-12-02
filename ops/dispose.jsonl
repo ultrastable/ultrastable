@@ -2533,3 +2533,4 @@
 {"age_days": 9.8, "at": "2026-12-02T09:03:10Z", "disposition": "shelved", "evidence": "open 235.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-open-questions", "rule": "ttl", "status_before": "open"}
 {"age_days": 6.7, "at": "2026-12-02T09:03:10Z", "disposition": "shelved", "evidence": "open 161.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 6.7, "at": "2026-12-02T09:03:10Z", "disposition": "shelved", "evidence": "open 161.6 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.3, "at": "2026-12-02T09:13:36Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SCOUT-crewai-85046252", "rule": "ttl", "status_before": "open"}
