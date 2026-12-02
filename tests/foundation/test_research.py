@@ -180,6 +180,14 @@ class PostsWhole(unittest.TestCase):
         self.assertEqual(R.unsourced(p), ["41"])
 
 
+class ScoutGate(unittest.TestCase):
+    def test_scout_runs_research_check_before_its_skip_ci_commit(self):
+        """SCOUT-GATE-1: a [skip ci] bot commit must pass `research --check` first (2026-12-02 03:05 pass broke main)."""
+        w = (Path(__file__).resolve().parents[2] / ".github/workflows/scout.yml").read_text()
+        self.assertIn("python3 -m foundation research --check", w)
+        self.assertLess(w.index("python3 -m foundation research --check"), w.index("git commit -m \"scout:"))
+
+
 if __name__ == "__main__":
     unittest.main()
 
