@@ -10,6 +10,10 @@ This file is the single source of truth for project memory. Chat memory, tool me
 
 Last updated: 2026-12-02
 
+- 2026-12-02: seed: Markov chain and gating run in the tick (ASHBY-MARKOV-LIVE-1, ASHBY-GATING-LIVE-1) (#3290)
+- 2026-12-02: Split research intake out of research.py (RESEARCH-SPLIT-1) (#3272)
+- 2026-12-02: DRILL-RETRY-API-1: retry a dropped Cloudflare API call in the drill (#3291)
+- 2026-12-02: Executor cap throttles instead of halting; site claims probed live (#3271)
 - 2026-12-02: research: hold a paper whose finding names code that is not in the repo (#3265)
 - 2026-12-02: SCOUT-GATE-1: scout runs research --check before its skip-ci commit (#3262)
 - 2026-12-02: DRILL-RETRY-1: retry a dropped D1 export download (#3269)
