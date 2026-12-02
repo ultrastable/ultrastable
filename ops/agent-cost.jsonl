@@ -12152,3 +12152,5 @@
 {"at":"2026-12-02T09:18:24Z","role":"author","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.00242,"priced":true}
 {"at":"2026-12-02T09:18:34Z","role":"author","ok":true,"adapter":"workers-ai-qwen-coder","model":"@cf/qwen/qwen2.5-coder-32b-instruct","family":"qwen","usd":0.0,"priced":false}
 {"at":"2026-12-02T09:18:59Z","role":"author","ok":true,"adapter":"workers-ai-gpt-oss","model":"@cf/openai/gpt-oss-20b","family":"openai","usd":0.0,"priced":false}
+{"at":"2026-12-02T09:29:20Z","role":"author","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.00862,"priced":true}
+{"at":"2026-12-02T09:29:27Z","role":"author","ok":true,"adapter":"workers-ai-qwen-coder","model":"@cf/qwen/qwen2.5-coder-32b-instruct","family":"qwen","usd":0.0,"priced":false}
