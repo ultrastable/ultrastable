@@ -8,7 +8,7 @@
 Probe kinds: file:<path>, grep:<path>::<regex>, cmd:<command> (allow-listed prefixes only, 60 s, argv without a shell).
 """
 from __future__ import annotations
-import json, re, shlex, subprocess
+import json, re, shlex, subprocess, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -178,12 +178,18 @@ def run(root=REPO, apply=False) -> list[dict]:
 
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--run"]:
+        if "--apply" in argv:  # USEFUL-1: score new or changed items before the ranker reads them; a failure leaves them neutral
+            try:
+                from . import usefulness
+                print(json.dumps({"usefulness": usefulness.run(REPO, apply=True)}))
+            except Exception as e:  # noqa: BLE001
+                print(f"usefulness refresh failed: {type(e).__name__}: {e}", file=sys.stderr)
         rows = run(apply="--apply" in argv)
         print(json.dumps(rows, indent=1))
         if "--publish" in argv and "--apply" in argv:  # QUEUE-PERSIST-1: this pass's verdicts survive the runner, so streaks can reach a close
             from . import contracts, ledger
             from . import dispose
-            res = ledger.publish(REPO, [contracts.LEDGER, dispose.LEDGER, "ops/balance.jsonl"], "queue: closing-probe verdicts (QUEUE-PERSIST-1)")
+            res = ledger.publish(REPO, [contracts.LEDGER, dispose.LEDGER, "ops/balance.jsonl", "ops/usefulness.json"], "queue: closing-probe verdicts (QUEUE-PERSIST-1)")
             print(json.dumps({"publish": res}))
             return 0 if res.get("ok") else 1
         return 0

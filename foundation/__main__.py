@@ -288,6 +288,9 @@ def main(argv=None) -> int:
     if _av[:1] == ["failure_audit"]:
         from . import failure_audit
         return failure_audit.main(_av[1:])
+    if _av[:1] == ["usefulness"]:  # USEFUL-1
+        from . import usefulness
+        return usefulness.main(_av[1:])
     if _av[:1] == ["prioritize"]:
         from . import prioritize
         return prioritize.main(_av[1:])

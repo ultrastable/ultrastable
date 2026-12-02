@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-02-rank-queue-items-by-who-is-better-off-not-keyword-hits",
+  "kind": "lesson",
+  "date": "2026-12-02",
+  "title": "Rank queue items by who is better off, not keyword hits",
+  "body": "On 2026-12-02 the ranker's top five were tied at 104.35 with no goal matched: audit noise outranked work people see. USEFUL-1 multiplies each item's score by a usefulness factor (0.5-1.5) from a screen plus a Workers AI judge, cached by text hash in ops/usefulness.json. The first model tried, llama-3.1-8b-instruct-fp8, returned 410 (retired 2026-11-20); and an unanchored prompt gave every item a 4, so the prompt names five anchored levels and says most items are a 2.",
+  "probe": "grep:foundation/usefulness.py::USEFUL-1",
+  "session": "session_0156nqDuRdTNXaJ4YQRM1aqw"
+ },
+ "kind": "lesson",
+ "title": "Rank queue items by who is better off, not keyword hits",
+ "session": "session_0156nqDuRdTNXaJ4YQRM1aqw"
+}
