@@ -77,6 +77,20 @@ function withShare(a, share) {
   return s === 1 ? a : { ...a, share: s, ai_neurons_day: Math.floor(a.ai_neurons_day * s), variable_usd_month: +(a.variable_usd_month * s).toFixed(2) };
 }
 
+// SITE-BUDGET-1 (2026-12-02): the site and the console planned as a free account with a budget of 0, because budgetEnv passed no plan, no budget and
+// no account reading. The site's share came to 1,425 neurons a day, one code-writing call used it up, and the executor (whose model calls go through
+// the site's AI binding) was refused 1,825 times on 2026-12-01 while the account had used 3,722 of its 66,650 neurons. The plan and the budget now
+// arrive as worker variables (doctrine/topology.json), and a worker bound to the org database (ORG) sizes its allowance from the account reading the
+// tick records there, as the tick does. No reading, or one older than 2 h, leaves the fixed share in effect.
+export async function accountSpend(orgDb, now = Date.now()) {
+  if (!orgDb) return null;
+  try {
+    const r = await orgDb.prepare("SELECT value FROM org WHERE key='spend_state'").first();
+    const s = r && r.value ? JSON.parse(r.value) : null;
+    return s && now - Date.parse(s.at) <= 7200e3 ? s : null;
+  } catch (e) { console.error('budget spend read', e && e.message); return null; }
+}
+
 // For workers that call Workers AI only on some requests: returns env with AI replaced by a lazy governed handle. The governor reads the
 // ledger on the first model call of the request only, so requests that never call a model cost no D1 read.
 export function budgetEnv(env, share) {
@@ -85,7 +99,7 @@ export function budgetEnv(env, share) {
   const raw = env.AI;
   const AI = {
     async run(model, input, opts) {
-      if (!gov) gov = await governedAI(env.DB, raw, { env, share }).catch(e => { console.error('budget governor', e && e.message); return { ai: null, state: { why: 'governor unavailable' } }; });
+      if (!gov) gov = await accountSpend(env.ORG).then(spend => governedAI(env.DB, raw, { env, share, spend })).catch(e => { console.error('budget governor', e && e.message); return { ai: null, state: { why: 'governor unavailable' } }; });
       if (!gov.ai) throw new BudgetExhausted('AI budget: ' + ((gov.state && gov.state.why) || 'frozen'));
       return gov.ai.run(model, input, opts);
     },

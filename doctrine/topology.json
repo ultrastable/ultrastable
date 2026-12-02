@@ -203,7 +203,10 @@
           "CF_DEPLOY_TOKEN",
           "CF_ACCOUNT_ID"
         ],
-        "vars": {}
+        "vars": {
+          "CF_PLAN": "paid",
+          "BUDGET_USD_PER_MONTH": "30"
+        }
       },
       "crons": [
         "17 * * * *"
@@ -238,7 +241,9 @@
           "FLEET_TOKEN"
         ],
         "vars": {
-          "GITHUB_REPO": "ultrastable/ultrastable"
+          "GITHUB_REPO": "ultrastable/ultrastable",
+          "CF_PLAN": "paid",
+          "BUDGET_USD_PER_MONTH": "30"
         },
         "var_names": [
           "MAIL_FROM",

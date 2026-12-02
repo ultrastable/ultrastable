@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-02-site-budget-1-the-site-governed-the-executor-s-model-calls-a",
+  "kind": "lesson",
+  "date": "2026-12-02",
+  "title": "SITE-BUDGET-1: the site governed the executor's model calls as a free account with a budget of 0",
+  "body": "The executor's model calls go through the site Worker's AI binding. budgetEnv gave that governor no plan, no budget and no account reading, so the site's share was 1,425 neurons a day and one code-writing call used it. On 2026-12-01 the site ledger counted 1,825 calls turned away while the account had used 3,722 of 66,650 neurons. The change is in seed/worker/src/budget.js (accountSpend) and doctrine/topology.json (CF_PLAN, BUDGET_USD_PER_MONTH), held by foundation/topology.py budget_vars; tests pass, and the live probe is the site ledger's refused count after deploy. The canary row now carries the reply body's reason. Session: session_0156nqDtPh6QACwoBYcjAain",
+  "probe": "grep:seed/worker/src/budget.js::SITE-BUDGET-1",
+  "session": "session_0156nqDtPh6QACwoBYcjAain"
+ },
+ "kind": "lesson",
+ "title": "SITE-BUDGET-1: the site governed the executor's model calls as a free account with a budget of 0",
+ "session": "session_0156nqDtPh6QACwoBYcjAain"
+}
