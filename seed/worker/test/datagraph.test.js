@@ -111,3 +111,21 @@ test('a system can switch the step off only by config, and the index wires the s
   assert.ok(src.includes("b('knowledge-graph', () => datagraphStep("));
   for (const r of ['/api/graph', '/api/graph/insights', '/api/graph/node', '/api/graph/search', '/graph']) assert.ok(src.includes(`'${r}'`), r);
 });
+
+test('KG-ONE-READ-1: a pass reads kg_nodes and kg_edges once each and analyses exactly the graph it stored', async () => {
+  const { loadGraph } = await import('../src/datagraph.js');
+  const { analyze } = await import('../src/vendor/core/datagraph.js');
+  _reset(); const db = makeDb(); seedTenant(db);
+  await datagraphStep({ db, config: cfg, ensureItem, now: NOW });
+  db.raw.exec(`UPDATE findings SET title='Ego depletion (contested)' WHERE id='F-ego'; DELETE FROM studies WHERE id='S-whi'; DELETE FROM notes;`);
+  for (let i = 0; i < 12; i++) db.raw.exec(`INSERT INTO notes VALUES ('n2-${i}','Follow-up note about F-hrt and S-1996 for the ledger')`);
+  const reads = { kg_nodes: 0, kg_edges: 0 }; const prep = db.prepare.bind(db);
+  db.prepare = sql => { for (const t of Object.keys(reads)) if (new RegExp(`^\\s*SELECT[\\s\\S]*\\bFROM ${t}\\b`).test(sql)) reads[t]++; return prep(sql); };
+  const r = await datagraphStep({ db, config: cfg, ensureItem, now: NOW + 7200e3 });
+  assert.deepEqual(reads, { kg_nodes: 1, kg_edges: 1 }, 'the pass used to read the nodes twice and the edges four times');
+  db.prepare = prep;
+  // the graph analysed in memory is the graph a fresh read gives back (the proposals this pass wrote are the only edges it did not analyse)
+  const back = await loadGraph(db);
+  const fresh = analyze({ nodes: back.nodes, edges: back.edges.filter(e => !(e.status === 'proposed' && e.first_seen === new Date(NOW + 7200e3).toISOString())) });
+  for (const k of ['nodes', 'edges', 'components', 'orphans', 'density']) assert.deepEqual(r[k], fresh[k], k);
+});

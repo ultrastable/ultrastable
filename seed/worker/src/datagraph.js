@@ -68,14 +68,20 @@ export async function datagraphStep({ db, config = {}, ensureItem, now = Date.no
   const built = extract(tables, { at: nowIso, declared: cfg.declared || {}, maxRowsPerTable: per });
 
   // Diff against what is stored: write new or changed nodes, close vanished ones, same for edges. Proposed edges are left to settle().
-  const stored = new Map((await all(db, `SELECT id, hash, valid_to FROM kg_nodes`)).map(r => [r.id, r]));
+  // KG-ONE-READ-1 (2026-12-02): a pass read every node and edge here, read them all again in loadGraph after its writes, and scanned kg_edges twice
+  // more for history and known pairs: about 85,000 rows in the minute it ran (26,195 nodes, 5,401 edges), on top of an ordinary hour near the org
+  // database's 120,000-row budget. It now reads each table once, with every column the analysis needs, and applies its own writes in memory.
+  const stored = new Map((await all(db, `SELECT id, kind, label, props, hash, first_seen, valid_to FROM kg_nodes`)).map(r => [r.id, r]));
   const ek = e => `${e.src}|${e.rel}|${e.dst}`;
-  const storedE = new Map((await all(db, `SELECT src, rel, dst, status, valid_to FROM kg_edges`)).map(r => [ek(r), r]));
+  const storedE = new Map((await all(db, `SELECT src, rel, dst, status, confidence, source, why, first_seen, valid_to, outcome FROM kg_edges`)).map(r => [ek(r), r]));
+  const after = new Map([...stored].filter(([, o]) => o.valid_to == null).map(([id, o]) => [id, { id, kind: o.kind, label: o.label, props: o.props ? JSON.parse(o.props) : {}, hash: o.hash, first_seen: o.first_seen }]));
+  const afterE = new Map([...storedE].filter(([, o]) => o.valid_to == null).map(([k, o]) => [k, { src: o.src, rel: o.rel, dst: o.dst, status: o.status, confidence: o.confidence, source: o.source, why: o.why, first_seen: o.first_seen }]));
   const stmts = [], seenN = new Set(), seenE = new Set(), changes = { nodes_new: 0, nodes_changed: 0, nodes_closed: 0, edges_new: 0, edges_closed: 0 };
   for (const n of built.nodes) {
     seenN.add(n.id); const o = stored.get(n.id);
     if (o && o.hash === n.hash && o.valid_to == null) continue;
     if (!o) changes.nodes_new++; else changes.nodes_changed++;
+    after.set(n.id, { id: n.id, kind: n.kind, label: n.label, props: JSON.parse(JSON.stringify(n.props)), hash: n.hash, first_seen: o ? o.first_seen : nowIso });
     stmts.push(db.prepare(`INSERT INTO kg_nodes (id, kind, label, props, hash, source, first_seen, changed_at, valid_to) VALUES (?,?,?,?,?,?,?,?,NULL)
       ON CONFLICT(id) DO UPDATE SET kind=excluded.kind, label=excluded.label, props=excluded.props, hash=excluded.hash, source=excluded.source, changed_at=excluded.changed_at, valid_to=NULL`)
       .bind(n.id, n.kind, n.label, JSON.stringify(n.props), n.hash, n.source, nowIso, nowIso));
@@ -87,12 +93,13 @@ export async function datagraphStep({ db, config = {}, ensureItem, now = Date.no
   for (const [id, o] of stored) {
     if (o.valid_to != null || seenN.has(id) || unread.has(tableOf(id))) continue;
     if ((readCounts.get(tableOf(id)) || 0) >= per) continue;  // the table was cut at the row budget, so an unseen older row may still exist
-    changes.nodes_closed++; stmts.push(db.prepare(`UPDATE kg_nodes SET valid_to=? WHERE id=?`).bind(nowIso, id));
+    changes.nodes_closed++; after.delete(id); stmts.push(db.prepare(`UPDATE kg_nodes SET valid_to=? WHERE id=?`).bind(nowIso, id));
   }
   for (const e of built.edges) {
     const k = ek(e); seenE.add(k); const o = storedE.get(k);
     if (o && o.status === 'confirmed' && o.valid_to == null) continue;
     changes.edges_new++;
+    afterE.set(k, { src: e.src, rel: e.rel, dst: e.dst, status: 'confirmed', confidence: e.confidence, source: e.source, why: o ? o.why : null, first_seen: o ? o.first_seen : nowIso });
     stmts.push(db.prepare(`INSERT INTO kg_edges (src, rel, dst, status, confidence, source, why, first_seen, valid_to) VALUES (?,?,?,'confirmed',?,?,NULL,?,NULL)
       ON CONFLICT(src, rel, dst) DO UPDATE SET status='confirmed', confidence=excluded.confidence, source=excluded.source, valid_to=NULL`).bind(e.src, e.rel, e.dst, e.confidence, e.source, nowIso));
   }
@@ -100,20 +107,20 @@ export async function datagraphStep({ db, config = {}, ensureItem, now = Date.no
     if (o.status !== 'confirmed' || o.valid_to != null || seenE.has(k)) continue;
     const [src] = k.split('|');
     if (unread.has(tableOf(src)) || (!seenN.has(src) && stored.has(src) && stored.get(src).valid_to == null && (readCounts.get(tableOf(src)) || 0) >= per)) continue;
-    changes.edges_closed++; stmts.push(db.prepare(`UPDATE kg_edges SET valid_to=? WHERE src=? AND rel=? AND dst=?`).bind(nowIso, ...k.split('|')));
+    changes.edges_closed++; afterE.delete(k); stmts.push(db.prepare(`UPDATE kg_edges SET valid_to=? WHERE src=? AND rel=? AND dst=?`).bind(nowIso, ...k.split('|')));
   }
   await batched(db, stmts);
 
   // Analyse the current graph, settle earlier proposals, learn kind weights, propose new links.
-  const graph = await loadGraph(db);
+  const graph = { nodes: [...after.values()], edges: [...afterE.values()] };  // what loadGraph would read back now, without reading it
   const a = analyze(graph);
   const proposals = graph.edges.filter(e => e.status === 'proposed');
   const settled = settle(proposals, graph, { now });
   const ps = [];
   for (const s of settled) if (s.outcome !== 'open') ps.push(db.prepare(`UPDATE kg_edges SET status=?, outcome=?, valid_to=? WHERE src=? AND rel=? AND dst=? AND status='proposed'`).bind(s.outcome === 'kept' ? 'kept' : 'rejected', s.outcome, nowIso, s.src, s.rel, s.dst));
-  const history = (await all(db, `SELECT outcome FROM kg_edges WHERE outcome IN ('kept','dropped')`)).map(r => ({ kind: 'link', outcome: r.outcome }));
+  const history = [...storedE.values()].filter(r => r.outcome === 'kept' || r.outcome === 'dropped').map(r => ({ kind: 'link', outcome: r.outcome }));
   const cal = calibrate([...history, ...settled.filter(s => s.outcome !== 'open').map(s => ({ kind: 'link', outcome: s.outcome }))]);
-  const known = (await all(db, `SELECT src, dst FROM kg_edges WHERE status IN ('proposed','rejected','kept')`));
+  const known = [...storedE.entries()].map(([k, r]) => (afterE.has(k) ? afterE.get(k) : r)).filter(r => ['proposed', 'rejected', 'kept'].includes(r.status)).map(r => ({ src: r.src, dst: r.dst }));
   const cands = predict(graph, { known, candidates: DEFAULTS.candidates });
   for (const c of cands.slice(0, cfg.proposals_per_pass)) ps.push(db.prepare(`INSERT INTO kg_edges (src, rel, dst, status, confidence, source, why, first_seen) VALUES (?,?,?,'proposed',?,?,?,?) ON CONFLICT(src, rel, dst) DO NOTHING`)
     .bind(c.src, 'related', c.dst, Math.min(1, c.score / 3), 'adamic-adar', c.why, nowIso));
