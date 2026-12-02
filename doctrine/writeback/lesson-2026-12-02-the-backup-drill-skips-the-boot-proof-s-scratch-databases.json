@@ -1,0 +1,13 @@
+{
+  "row": {
+    "id": "lesson-2026-12-02-the-backup-drill-skips-the-boot-proof-s-scratch-databases",
+    "kind": "lesson",
+    "date": "2026-12-02",
+    "title": "The backup drill skips the boot proof's scratch databases",
+    "body": "DRILL-SCRATCH-1: 11 scratch boot-proof databases held 117 of the account's 222 MB, and exporting them put the weekly backup drill past its 15 minutes, so no drill has recorded since 2026-11-20. The drill now names them and never exports them; the new test ran and fails without the change and passes with it. Live: database sizes measured with the D1 list API on 2026-12-02.",
+    "probe": "grep:foundation/backup.py::DRILL-SCRATCH-1"
+  },
+  "kind": "lesson",
+  "title": "The backup drill skips the boot proof's scratch databases",
+  "session": "session_0156nqDt8HPEQpBcY6V9wbm7"
+}
