@@ -165,7 +165,7 @@ export default {
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 31757,
+   "recent7": 31789,
    "series": [
     0,
     0,
@@ -196,11 +196,11 @@ export default {
     0,
     0,
     0,
-    31757
+    31789
    ],
    "share_recent": 0.073,
    "share_trend": 0.073,
-   "total": 31757
+   "total": 31789
   },
   {
    "area": "tests/foundation",
@@ -323,7 +323,7 @@ export default {
    "total": 17697
   }
  ],
- "at": "2026-12-02T19:17:30Z",
+ "at": "2026-12-02T19:20:03Z",
  "days": 30,
  "findings": [
   {
@@ -401,9 +401,9 @@ export default {
    0,
    0,
    0,
-   32
+   31
   ],
-  "closed": 1630,
+  "closed": 1631,
   "opened": 1662
  },
  "loops": [
@@ -447,7 +447,7 @@ export default {
   {
    "loop": "deploys",
    "quiet_days": 0,
-   "rows": 2056,
+   "rows": 2068,
    "series": [
     0,
     0,
@@ -478,13 +478,13 @@ export default {
     35,
     105,
     48,
-    117
+    129
    ]
   },
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1224,
+   "rows": 1225,
    "series": [
     0,
     0,
@@ -515,7 +515,7 @@ export default {
     97,
     64,
     87,
-    92
+    93
    ]
   },
   {
