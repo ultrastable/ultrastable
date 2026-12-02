@@ -8082,6 +8082,15 @@
    "body": "/pilot said a tenant is installed in your account and quoted a monthly fee; /how and /product say there is no packaged installer and pilots are free. The offer data now says setup is by hand and pilots are free while the market is tested. The reply-to-applicant step is egress and is recorded as a gate.",
    "probe": "grep:doctrine/pilot-offer.json::no packaged installer yet",
    "session": "session_0156nqDrwe9s23ZA5EweFs4S"
+  },
+  {
+   "id": "lesson-2026-12-02-markov-absorbing-states-and-gating-are-built-as-pure-functio",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Markov absorbing states and gating are built as pure functions the concept map binds",
+   "body": "A concept the map listed as a gap closes when its mechanism exists and its test passes; absorbing.py reads stuck states from item status histories and gating.py keeps one value per situation.",
+   "probe": "grep:foundation/regulator/gating.py::class Gated",
+   "session": "session_0156nqDv2LkwoVhTQKXeix15"
   }
  ]
 }
