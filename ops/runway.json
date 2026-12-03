@@ -16,21 +16,17 @@
   },
   "failures": {
    "days": null,
-   "why": "1 open, oldest 0 days",
-   "open": 1
+   "why": "3 open, oldest 0 days",
+   "open": 3
   }
  },
  "failure_first_seen": {
-  "Q-CIFAIL-practical-solutions-context": "2026-12-03"
+  "Q-CIFAIL-practical-solutions-context": "2026-12-03",
+  "Q-CIFAIL-practical-solutions-cycle": "2026-12-03",
+  "Q-CIFAIL-practical-solutions-synth": "2026-12-03"
  },
  "seed_verify": {
   "ultrastable": [
-   {
-    "at": "2026-12-02T11:09:03Z",
-    "url": "https://ultrastable.io/health",
-    "status": 200,
-    "ok": true
-   },
    {
     "at": "2026-12-02T11:17:00Z",
     "url": "https://ultrastable.io/health",
@@ -201,6 +197,12 @@
    },
    {
     "at": "2026-12-03T04:17:43Z",
+    "url": "https://ultrastable.io/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-03T05:13:59Z",
     "url": "https://ultrastable.io/health",
     "status": 200,
     "ok": true
@@ -208,12 +210,6 @@
   ],
   "unlearn": [
    {
-    "at": "2026-12-02T11:09:03Z",
-    "url": "https://unlearn.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-02T11:17:00Z",
     "url": "https://unlearn.ultrastable.app/health",
     "status": 200,
@@ -383,6 +379,12 @@
    },
    {
     "at": "2026-12-03T04:17:43Z",
+    "url": "https://unlearn.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-03T05:13:59Z",
     "url": "https://unlearn.ultrastable.app/health",
     "status": 200,
     "ok": true
@@ -572,13 +574,6 @@
   ],
   "what-works": [
    {
-    "at": "2026-12-02T11:09:03Z",
-    "url": "https://what-works.ultrastable.app/health",
-    "status": null,
-    "ok": false,
-    "error": "HTTP Error 503: Service Unavailable"
-   },
-   {
     "at": "2026-12-02T11:17:00Z",
     "url": "https://what-works.ultrastable.app/health",
     "status": null,
@@ -776,6 +771,13 @@
    },
    {
     "at": "2026-12-03T04:17:43Z",
+    "url": "https://what-works.ultrastable.app/health",
+    "status": null,
+    "ok": false,
+    "error": "HTTP Error 503: Service Unavailable"
+   },
+   {
+    "at": "2026-12-03T05:13:59Z",
     "url": "https://what-works.ultrastable.app/health",
     "status": null,
     "ok": false,
@@ -784,12 +786,6 @@
   ],
   "replication-ledger": [
    {
-    "at": "2026-12-02T11:09:03Z",
-    "url": "https://replication-ledger.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-02T11:17:00Z",
     "url": "https://replication-ledger.ultrastable.app/health",
     "status": 200,
@@ -959,6 +955,12 @@
    },
    {
     "at": "2026-12-03T04:17:43Z",
+    "url": "https://replication-ledger.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-03T05:13:59Z",
     "url": "https://replication-ledger.ultrastable.app/health",
     "status": 200,
     "ok": true
@@ -966,12 +968,6 @@
   ],
   "base-rates": [
    {
-    "at": "2026-12-02T11:09:03Z",
-    "url": "https://base-rates.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-02T11:17:00Z",
     "url": "https://base-rates.ultrastable.app/health",
     "status": 200,
@@ -1141,6 +1137,12 @@
    },
    {
     "at": "2026-12-03T04:17:43Z",
+    "url": "https://base-rates.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-03T05:13:59Z",
     "url": "https://base-rates.ultrastable.app/health",
     "status": 200,
     "ok": true
@@ -1148,12 +1150,6 @@
   ],
   "open-questions": [
    {
-    "at": "2026-12-02T11:09:03Z",
-    "url": "https://open-questions.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-02T11:17:00Z",
     "url": "https://open-questions.ultrastable.app/health",
     "status": 200,
@@ -1323,6 +1319,12 @@
    },
    {
     "at": "2026-12-03T04:17:43Z",
+    "url": "https://open-questions.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-03T05:13:59Z",
     "url": "https://open-questions.ultrastable.app/health",
     "status": 200,
     "ok": true
