@@ -2682,3 +2682,4 @@
 {"age_days": 7.4, "at": "2026-12-03T01:03:33Z", "disposition": "shelved", "evidence": "open 177.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 7.4, "at": "2026-12-03T01:03:33Z", "disposition": "shelved", "evidence": "open 177.6 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-03T02:13:41Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-3367", "rule": "ttl", "status_before": "open"}
+{"age_days": 10.6, "at": "2026-12-03T04:13:40Z", "disposition": "shelved", "evidence": "open 253.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TRAJ-neglected-loop-contracts", "rule": "ttl", "status_before": "open"}
