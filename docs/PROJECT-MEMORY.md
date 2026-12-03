@@ -8,8 +8,12 @@
 
 This file is the single source of truth for project memory. Chat memory, tool memory and platform memory stores are read-only pointers to this file and are never edited as a record. Every session starts by reading this file and ends by updating it. Nothing is done until it is deployed end to end; every open item is an issue or an owner card with a default in effect and a closing probe.
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
+- 2026-12-02: Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.js (SILENT-CATCH-MECH-1, computed, no model call) (#Q-SELF-silent-catch-site-oauth-js) (#3376)
+- 2026-12-02: ZERO-MINUTES-1: worker merged #3375
+- 2026-12-02: Log error with context in empty catch block in site/controlplane.js (#Q-SELF-silent-catch-site-controlplane-js) (#3375)
+- 2026-12-02: Fix empty catch blocks mechanically instead of by model (SILENT-CATCH-MECH-1) (#3374)
 - 2026-12-02: File empty catch blocks in deployed Worker code as executor items (SILENT-CATCH-1) (#3368)
 - 2026-12-02: ZERO-MINUTES-1: worker merged #3367
 - 2026-12-02: Add tests to tests/foundation/test_closedloop.py for all five untested functions in foundation/closedloop.py, verifying they execute and return lists. (#Q-SELF-untested-function-foundation-closedloop-py) (#3367)
