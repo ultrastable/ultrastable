@@ -7,14 +7,17 @@ write-back.
   python3 -m foundation writeback outputs DIR... [--ignore GLOB]           files in session output folders that are missing from the repository
 """
 from __future__ import annotations
-import datetime as dt, fnmatch, hashlib, json, re, subprocess
+import datetime as dt, os, fnmatch, hashlib, json, re, subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 LEDGER = "doctrine/decision-ledger.json"
 SHARDS = "doctrine/writeback"  # WRITEBACK-SHARD-1: one file per row, so two PRs never edit the same file (the ledger and provenance are folded on main by regen)
 LEDGER_DOC = "CLOSED-LOOP-1 write-back: every lesson and decision as a row with a closing probe (file:<path> or grep:<path>::<regex>) that `python3 -m foundation orphans --check` executes on every PR and loop pass. Written by `python3 -m foundation writeback record --kind lesson|decision --probe SPEC`."
-WB_PREFIXES = (LEDGER, SHARDS + "/", "doctrine/closed-loop", "doctrine/orphans", "docs/lessons/", "docs/decisions/", "docs/handoff/", "docs/PROJECT-MEMORY.md", "doctrine/glossary.json", "instances/ultrastable/loop-registry.json", "docs/issues/OL-", "ops/spinoff/")
+WB_PREFIXES = (LEDGER, SHARDS + "/", "doctrine/closed-loop", "doctrine/orphans", "docs/lessons/", "docs/decisions/", "docs/handoff/", "docs/PROJECT-MEMORY.md", "doctrine/glossary.json", "instances/ultrastable/loop-registry.json", "docs/issues/OL-", "ops/spinoff/",
+               # WB-SWEEP-1: the branch sweep's own records are its write-back (each PORT item has owner, trigger and probe; the ledger holds every
+               # disposition with its reason); without them every sweep PR failed this check (#702, 2026-11-19)
+               "docs/issues/PORT-BRANCH-", "ops/branchsweep-ledger.jsonl")
 DOC_ONLY = re.compile(r"^(docs/|doctrine/|GLOSSARY\.md$|.*\.md$)")
 
 
@@ -41,7 +44,9 @@ def fold(root=REPO) -> dict:
     for f in shards:
         s = json.loads(f.read_text(encoding="utf-8"))
         r = s["row"]
-        if r["id"] not in have:
+        if s.get("replace") and r["id"] in have:  # a decision that was superseded (its code moved into the core) restates its own row with the new probe
+            doc["rows"] = [r if x["id"] == r["id"] else x for x in doc["rows"]]
+        elif r["id"] not in have:
             doc["rows"].append(r)
             _prov(root, s.get("kind", r["kind"]), s.get("title", r["title"]), s.get("session", ""), f"{LEDGER} ({r['id']})")
     led.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -54,6 +59,33 @@ def _slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60] or "note"
 
 
+PROBE_FILE = re.compile(r"^file:[^\s:][^:]*$")
+PROBE_GREP = re.compile(r"^grep:([^\s:][^:]*)::(.+)$")
+
+
+def validate_probe(root, probe: str, allow_cmd: bool = False) -> str:
+    """PROBE-FORMAT-1 (main went red twice on 2026-11-21 from `grep:path:text` and a one-colon probe): a closing probe is exactly file:<path> or
+    grep:<path>::<regex>, the path exists and the regex compiles. Returns the problem, or an empty string. Run by `record` and by `check` on every PR."""
+    root = Path(root)
+    probe = str(probe or "")
+    if allow_cmd and probe.startswith("cmd:"):
+        return ""
+    m = PROBE_GREP.match(probe)
+    if m:
+        path, rx = m.group(1), m.group(2)
+        try:
+            re.compile(rx)
+        except re.error as e:
+            return f"probe {probe!r}: regex does not compile ({e})"
+    elif PROBE_FILE.match(probe):
+        path = probe[5:]
+    else:
+        return f"probe {probe!r}: malformed; use file:<path> or grep:<path>::<regex> (two colons before the regex)"
+    if not (root / path).exists():
+        return f"probe {probe!r}: {path} does not exist"
+    return ""
+
+
 def _prov(root, kind: str, title: str, session: str, ref: str) -> str:
     """PROVENANCE-1: a write-back is a decision/lesson row; origin is the agent session that wrote it."""
     from . import provenance
@@ -61,9 +93,17 @@ def _prov(root, kind: str, title: str, session: str, ref: str) -> str:
     return ref
 
 
+def _env_session() -> str:
+    """WRITEBACK-SESSION-1: a cloud session names itself in CLAUDE_CODE_REMOTE_SESSION_ID (cse_<id>); its commits carry
+    Claude-Session: .../session_<id>. Filling it here means `writeback check` cannot fail for a forgotten --session (PR 3105)."""
+    sid = os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID", "")
+    return "session_" + sid[4:] if sid.startswith("cse_") else ""
+
+
 def record(root, kind: str, title: str, body: str, *, session: str = "", owner: str = "", trigger: str = "", probe: str = "", term: str = "", source: str = "doctrine/glossary.json", today: str | None = None) -> str:
     from . import kernel, glossary
     root, day = Path(root), today or dt.date.today().isoformat()
+    session = session or _env_session()
     if not title.strip() or not body.strip():
         raise ValueError("a write-back needs a title and a body")
     if kind in ("lesson", "decision"):
@@ -74,6 +114,9 @@ def record(root, kind: str, title: str, body: str, *, session: str = "", owner: 
         # never a Markdown page written for a reader.
         if probe.split(":", 1)[0] not in ("file", "grep"):
             raise ValueError("a lesson or decision needs --probe file:<path> or grep:<path>::<regex>: the code or policy that carries it (CLOSED-LOOP-1)")
+        bad_probe = validate_probe(root, probe)
+        if bad_probe:
+            raise ValueError(bad_probe + " (PROBE-FORMAT-1)")
         rid = f"{kind}-{day}-{_slug(title)}"
         row = {"id": rid, "kind": kind, "date": day, "title": title.strip(), "body": body.strip(), "probe": probe, **({"session": session} if session else {})}
         # WRITEBACK-SHARD-1 (root cause of every PR conflicting): the ledger and provenance are single shared files that each PR appended to, so any two PRs
@@ -110,9 +153,38 @@ def _git(root, *a) -> str:
     return r.stdout
 
 
+def probe_problems(root) -> list[str]:
+    """PROBE-FORMAT-1: every write-back file and ledger row carries a well-formed probe that points at something that exists."""
+    root, out = Path(root), []
+    rows = []
+    for f in sorted((root / "doctrine/writeback").glob("*.json")):
+        try:
+            rows.append((f.name, json.loads(f.read_text(encoding="utf-8")).get("row") or {}))
+        except ValueError as e:
+            out.append(f"{f.name}: not valid JSON ({e})")
+    led = root / "doctrine/decision-ledger.json"
+    if led.is_file():
+        d = json.loads(led.read_text(encoding="utf-8"))
+        shard_ids = {r.get("id") for _, r in rows}  # a pending shard that replaces a row supersedes its folded copy
+        rows += [("decision-ledger:" + str(r.get("id")), r) for r in (d.get("rows") if isinstance(d, dict) else d) or [] if isinstance(r, dict) and r.get("id") not in shard_ids]
+    for name, r in rows:
+        if r.get("kind") in ("lesson", "decision") and r.get("probe") is not None:
+            e = validate_probe(root, r["probe"], allow_cmd=True)
+            if e:
+                out.append(f"{name}: {e}")
+    return out
+
+
+def dependabot_only(authors: str) -> bool:
+    """True when every commit author name in the log output is dependabot."""
+    names = [a.strip().lower() for a in authors.splitlines() if a.strip()]
+    return bool(names) and all(n.startswith("dependabot") for n in names)
+
+
 def check(root=REPO, base="origin/main", head="HEAD") -> list[str]:
     from . import doctrine
     root, bad = Path(root), []
+    bad.extend(probe_problems(root))
     try:
         mb = _git(root, "merge-base", base, head).strip()
     except RuntimeError as e:
@@ -120,6 +192,9 @@ def check(root=REPO, base="origin/main", head="HEAD") -> list[str]:
     commits = [c for c in _git(root, "log", "--no-merges", "--format=%H", f"{mb}..{head}").split() if c]
     if not commits:
         return []
+    # DEPENDABOT-WB-1: a dependency bump written by dependabot has no session to learn from; it is exempt (PR 1829 failed this check on 2026-11-21).
+    if dependabot_only(_git(root, "log", "--no-merges", "--format=%an", f"{mb}..{head}")):
+        return bad
     files = [f for f in _git(root, "diff", "--name-only", mb, head).splitlines() if f]
     code = [f for f in files if not DOC_ONLY.match(f) and not f.startswith("tests/")]
     if code and not any(f.startswith(WB_PREFIXES) for f in files):

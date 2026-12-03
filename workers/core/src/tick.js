@@ -24,6 +24,17 @@ async function run(db, sql, ...args) {
 }
 function iso(d) { return d.toISOString().replace('T', ' ').slice(0, 19); }
 
+// US-03-R23 and US-00-R07: the numbers the tick reads from its configuration, with the defaults the specification names. A configuration that
+// omits one used to fail reap_claims every hour (an invalid cutoff date) and to switch the work-in-progress cap off (a comparison with
+// undefined is never true); a limit that is not configured now has a value, and a configured value always wins.
+export const DEFAULTS = Object.freeze({ claim_ttl_minutes: 120, max_wip_per_role: 3, plus_share: 0.2, max_unworked_releases: 3, execute_max_items: 20 });
+/** The configuration the steps read: the defaults, then every value the caller set (a value set to undefined does not override). The caller's object is not changed. */
+export function withDefaults(config) {
+  const out = { ...DEFAULTS };
+  for (const [k, v] of Object.entries(config || {})) if (v !== undefined) out[k] = v;
+  return out;
+}
+
 // Built-in metrics a prediction can name. Each returns a number.
 export const METRICS = {
   tick_runs_completed_1h: (db, now) => first(db,
@@ -241,13 +252,34 @@ export const STEPS = {
       // Matching only the role name left every instance-addressed item ready and undispatched for ever (found live 2026-11-13).
       // When a code executor is running (ctx.config.executor_takes_targeted), an item that names its target file is the
       // executor's: a role claim on it would hide it from the executor and then be released unworked (CRIT-3).
-      const item = await first(db, `SELECT id FROM items WHERE status='ready' AND (owner_role=? OR owner_role=?)
+      // US-08-R03: an item whose trigger item is not done (with its disposition) is not dispatched, even when something made it ready: the dispatcher is the last line,
+      // reconcile and core/claims the first. A list of triggers and a gate trigger are judged below with the judge the host passes (`triggerJudge`).
+      let item = null;
+      for (let pick = 0; pick < 3 && !item; pick++) {
+        const cand = await first(db, `SELECT id FROM items WHERE status='ready' AND (owner_role=? OR owner_role=?)
           AND (project IS NULL OR project = ? OR ? IS NULL)${ctx.config.executor_takes_targeted ? ` AND done_check NOT LIKE '%target:%'` : ''}
+          AND (trigger_on IS NULL OR trigger_on LIKE '%,%' OR trigger_on LIKE 'gate:%' OR trigger_on IN (SELECT id FROM items WHERE status='done' AND disposition IS NOT NULL AND disposition <> ''))
           AND id NOT IN (SELECT item_id FROM claims) ORDER BY (owner_role=?) DESC, priority, created_at LIMIT 1`,
-        role.role, role.id, role.project, role.project, role.id);
+          role.role, role.id, role.project, role.project, role.id);
+        if (!cand) break;
+        // US-08-R03: a list or gate trigger is judged by the rule the host passes as `triggerJudge` (the composition root passes core/claims
+        // triggerState, so dispatch and the claims step read one rule); with no judge it is not known to be done, so it is not dispatched.
+        const spec = (await first(db, `SELECT trigger_on FROM items WHERE id=?`, cand.id))?.trigger_on;
+        if (!spec || !/,|^\s*gate:/i.test(spec)) { item = cand; break; }
+        const t = typeof ctx.triggerJudge === 'function'
+          ? await Promise.resolve().then(() => ctx.triggerJudge(spec)).catch(e => ({ done: false, waiting_on: [spec], reasons: { [spec]: `the judge failed: ${e.message}` } }))
+          : { done: false, waiting_on: [spec], reasons: { [spec]: 'no trigger judge was supplied' } };
+        if (t && t.done) { item = cand; break; }
+        await run(db, `UPDATE items SET status='open', updated_at=? WHERE id=? AND status='ready'`, ctx.nowIso, cand.id);
+        await run(db, `INSERT INTO outcomes (item_id, surface, action_class, result, evidence) VALUES (?, 'work_tracker', 'trigger_guard', 'failed', ?)`,
+          cand.id, `not dispatched, back to open: trigger not done (${(t.waiting_on || []).map(w => `${w}: ${(t.reasons || {})[w]}`).join('; ')})`.slice(0, 500));
+      }
       await run(db, `UPDATE roles SET last_tick_at=? WHERE id=?`, ctx.nowIso, role.id);
       if (!item) continue;
-      await run(db, `INSERT INTO claims (item_id, agent, claimed_at, heartbeat_at) VALUES (?, ?, ?, ?)`, item.id, role.id, ctx.nowIso, ctx.nowIso);
+      // US-14-R11: claims.item_id is the primary key. On a store with more than one writer a dispatcher that loses the race gets no row, and then neither changes the item nor writes a
+      // dispatch row for a claim it does not hold; the next tick picks again. (A store that translates INSERT OR IGNORE, as the Postgres shim does, behaves the same.)
+      const taken = await run(db, `INSERT OR IGNORE INTO claims (item_id, agent, claimed_at, heartbeat_at) VALUES (?, ?, ?, ?)`, item.id, role.id, ctx.nowIso, ctx.nowIso);
+      if (taken.meta?.changes === 0) continue;
       await run(db, `UPDATE items SET status='claimed', updated_at=? WHERE id=?`, ctx.nowIso, item.id);
       await run(db, `INSERT INTO dispatches (tick_id, role_id, item_id, model) VALUES (?, ?, ?, ?)`, ctx.tickId, role.id, item.id, role.model);
       n++;
@@ -301,19 +333,23 @@ export const STEP_ORDER = ['reconcile', 'reap_claims', 'probe_gates', 'score_pre
 
 // extraSteps: optional [{ name, run(db, ctx) }] appended after the eight L1 steps (extension point for higher layers).
 // metrics: optional { name: async (db, nowMs, predictionRow) => number }, consulted before the built-ins when a due prediction is scored.
-export async function runTick(db, { config, env = {}, now = Date.now(), extraSteps = [], metrics = {} } = {}) {
+export async function runTick(db, { config, env = {}, now = Date.now(), extraSteps = [], metrics = {}, triggerJudge = null } = {}) {
   const steps = [...STEP_ORDER.map(name => ({ name, run: STEPS[name] })), ...extraSteps];
   const startedIso = iso(new Date(now));
   const ins = await run(db, `INSERT INTO tick_runs (started_at, steps_total) VALUES (?, ?)`, startedIso, steps.length);
   const tickId = ins.meta.last_row_id;
-  const ctx = { config, env, now, nowIso: startedIso, tickId, notes: [], errors: [], dispatched: 0, openGates: 0, metrics };
+  // stepLog (US-03-R11): what each step that has run reported, taken from the step itself (its notes, or its error), for a layer above to store as evidence.
+  const ctx = { config: withDefaults(config), env, now, nowIso: startedIso, tickId, notes: [], errors: [], dispatched: 0, openGates: 0, metrics, stepLog: [], triggerJudge };
   let completed = 0;
   for (const { name, run: stepRun } of steps) {
+    const mark = ctx.notes.length;
     try {
       await stepRun(db, ctx);
       completed++;
+      ctx.stepLog.push({ name, ok: 1, evidence: ctx.notes.slice(mark).join('; ') || 'completed; the step recorded no note' });
     } catch (e) {
       ctx.errors.push(`${name}: ${e.message}`);
+      ctx.stepLog.push({ name, ok: 0, evidence: String(e && e.message) });
       try {
         await ensureItem(db, {
           id: `TICKFAIL-${name}-${startedIso.slice(0, 13).replace(' ', 'T')}`,
@@ -332,7 +368,7 @@ export async function runTick(db, { config, env = {}, now = Date.now(), extraSte
   ].join('\n');
   await run(db, `UPDATE tick_runs SET finished_at=?, steps_completed=?, report=?, errors=? WHERE id=?`,
     iso(new Date(now)), completed, report, ctx.errors.length ? JSON.stringify(ctx.errors) : null, tickId);
-  return { tickId, completed, total: steps.length, report, errors: ctx.errors };
+  return { tickId, completed, total: steps.length, report, errors: ctx.errors, steps: ctx.stepLog };
 }
 
 export { TERMINAL };

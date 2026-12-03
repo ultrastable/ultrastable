@@ -6,6 +6,42 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 class LoopOwner(unittest.TestCase):
+
+    def test_a_gate_from_an_older_run_is_not_ci_failed(self):
+        """STALE-GATE-1: the draft run's failed gate with the ready run's jobs still running is no verdict; a gate after its jobs is."""
+        stale = {"number": 1, "statusCheckRollup": [{"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-11-30T03:51:10Z"},
+                                                    {"name": "fast", "status": "IN_PROGRESS", "startedAt": "2026-11-30T03:52:50Z"}]}
+        self.assertEqual(loopowner.failed_checks(stale), [])
+        self.assertEqual(loopowner.state(stale), "lane")
+        real = {"number": 1, "statusCheckRollup": [{"name": "fast", "conclusion": "FAILURE", "startedAt": "2026-11-30T03:52:50Z"},
+                                                   {"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-11-30T03:58:00Z"}]}
+        self.assertEqual(loopowner.failed_checks(real), ["checks", "fast"])
+        draft = {"number": 1, "statusCheckRollup": [{"name": "fast", "conclusion": "SKIPPED", "startedAt": "2026-11-30T04:03:10Z"},
+                                                    {"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-11-30T04:03:12Z"}]}
+        self.assertEqual(loopowner.failed_checks(draft), [])    # every job skipped: the gate checked nothing, whatever the start order
+        self.assertEqual(loopowner.state(real), "ci-failed")
+
+    def test_gate_run_id_1_a_draft_runs_gate_that_starts_after_the_ready_runs_jobs_is_no_verdict(self):
+        """GATE-RUN-ID-1: #3141 at 22:12, the draft run's gate (run 46756779501) started after the ready run's jobs (run 46757017049) had."""
+        u = lambda r: f"https://github.com/o/r/actions/runs/{r}/job/1"
+        roll = [{"name": "fast", "conclusion": "SKIPPED", "startedAt": "2026-12-01T22:09:59Z", "detailsUrl": u(46756779501)},
+                {"name": "rest", "status": "IN_PROGRESS", "startedAt": "2026-12-01T22:12:27Z", "detailsUrl": u(46757017049)},
+                {"name": "checks", "conclusion": "FAILURE", "startedAt": "2026-12-01T22:12:37Z", "detailsUrl": u(46756779501)}]
+        self.assertEqual(loopowner.failed_checks({"statusCheckRollup": roll}), [])
+        self.assertEqual(loopowner.state({"number": 1, "statusCheckRollup": roll}), "lane")
+        roll[0]["conclusion"] = "FAILURE"                                # a job of the gate's own run failed: the gate is a verdict
+        self.assertEqual(loopowner.failed_checks({"statusCheckRollup": roll}), ["checks", "fast"])
+
+    def test_not_a_verdict_1_the_lanes_own_run_and_the_workers_fallback_gate_are_not_failed_checks(self):
+        """#3216 at 01:34 (lane run failed on a spent API quota) and #3220 (worker-gate denies workflow paths) were adopted as ci-failed."""
+        roll = [{"name": "rest", "status": "IN_PROGRESS", "startedAt": "2026-12-02T01:34:14Z"},
+                {"name": "lane", "conclusion": "FAILURE", "startedAt": "2026-12-02T00:49:39Z"},
+                {"context": "worker-gate", "state": "FAILURE"}]
+        self.assertEqual(loopowner.failed_checks({"statusCheckRollup": roll}), [])
+        self.assertEqual(loopowner.state({"number": 1, "statusCheckRollup": roll}), "lane")
+        roll[0] = {"name": "rest", "conclusion": "FAILURE", "startedAt": "2026-12-02T01:34:14Z"}  # a real job failing still counts
+        self.assertEqual(loopowner.failed_checks({"statusCheckRollup": roll}), ["rest"])
+
     def test_repo_is_clean(self):
         self.assertEqual(loopowner.check(REPO), [])
 
@@ -73,6 +109,17 @@ class NoHandBackAndAdoption(unittest.TestCase):
             again = loopowner.adopt(prs, t, apply=True, d=d, gh=gh)
             self.assertEqual(len(calls), n, "a second pass neither comments nor labels again")
             self.assertFalse(any(r.get("filed") for r in again))
+
+    def test_a_racing_lane_run_does_not_comment_twice(self):  # LANE-DEDUPE-1: PR 826 got the same comment five times
+        d = loopowner.load(REPO)
+        calls = []
+        def gh(root, *a, **k):
+            calls.append(a)
+            return (0, "1\n") if a[:2] == ("pr", "view") else (0, "")
+        with tempfile.TemporaryDirectory() as t:
+            rows = loopowner.adopt([pr(2, statusCheckRollup=[{"name": "checks", "conclusion": "FAILURE"}])], t, apply=True, d=d, gh=gh)
+            self.assertEqual(rows[0]["commented"], "already")
+            self.assertFalse(any(c[:2] == ("pr", "comment") for c in calls))
 
     def test_closing_probe(self):
         self.assertEqual(loopowner.closed(5, REPO, gh=lambda *a, **k: (0, "MERGED\n")), (True, "MERGED"))

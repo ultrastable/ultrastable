@@ -68,6 +68,61 @@
         "social",
         "WEB-"
       ]
+    },
+    {
+      "id": "repair-deploys",
+      "weight": 50,
+      "why": "ULTRASTABILITY-1 knob for deploy_health: the second loop raises it when verified deploys fall out of bounds, so the executor takes deploy repairs first",
+      "match": [
+        "Q-ULTRA-deploy_health",
+        "raises-deploys",
+        "DEPLOY-",
+        "deploy path"
+      ]
+    },
+    {
+      "id": "repair-claims",
+      "weight": 50,
+      "why": "ULTRASTABILITY-1 knob for claims_drift: raised when a claim stops matching the code (say-do), so the executor takes the fix first",
+      "match": [
+        "Q-ULTRA-claims_drift",
+        "Q-CLAIM",
+        "Q-SAYDO",
+        "claims drift"
+      ]
+    },
+    {
+      "id": "repair-ui",
+      "weight": 50,
+      "why": "ULTRASTABILITY-1 knob for ui_findings and happy_paths: raised when the front end drifts",
+      "match": [
+        "Q-ULTRA-ui_findings",
+        "Q-ULTRA-happy_paths",
+        "Q-UIUX"
+      ]
+    },
+    {
+      "id": "unattended-year",
+      "weight": 70,
+      "why": "ULTRASTABILITY-1 knob for unattended_horizon: raised when the year simulation projects less than a year unattended",
+      "match": [
+        "Q-ULTRA-unattended_horizon",
+        "Q-YEAR",
+        "Q-RUNWAY",
+        "Q-CRED"
+      ]
+    },
+    {
+      "id": "self-shipping",
+      "weight": 70,
+      "why": "ULTRASTABILITY-1 knob for self_shipping: raised when the server is not originating and shipping its own deploys",
+      "match": [
+        "Q-ULTRA-self_shipping",
+        "Q-SELF",
+        "Q-EXEC",
+        "EXEC-",
+        "raises-self"
+      ]
     }
   ],
   "owner_held_pattern": "ROWAN|identity-bound|IDENTITY-BOUND",
@@ -103,7 +158,8 @@
   "goal_match_fields": "id+title",
   "secondary_share": 0.25,
   "pareto_bonus": 10,
-  "constraints": [
+  "usefulness": {"_doc": "USEFUL-1 (Rowan, 2026-12-02: 'Score items on whether they're actually useful'). Multiplier on an item's score from what its done check proves: behaviour = it runs a command or test, text = it finds text in a file, document = it looks only at a document. Pins are not scaled. Tuned from settled outcomes; never edited to clear a breach.", "behaviour": 1.0, "text": 0.75, "document": 0.5},
+ "constraints": [
     {
       "goal": "run-on-cloudflare",
       "active": true,
@@ -121,6 +177,18 @@
       "signal": "k_below_floor",
       "multiplier": 1.5,
       "why": "k under floor: items that raise verified deploys come first"
+    },
+    {
+      "goal": "practical-solutions-on-platform",
+      "signal": "outcome_stalled",
+      "multiplier": 2.0,
+      "why": "OUTCOMEWATCH-1: a tenant outcome metric is stalled or regressing on the live feed, so work that moves it comes first"
+    },
+    {
+      "goal": "growth",
+      "signal": "outcome_stalled",
+      "multiplier": 2.0,
+      "why": "OUTCOMEWATCH-1: a tenant outcome metric is stalled or regressing on the live feed, so work that moves it comes first"
     }
   ]
 }

@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/doctrine.schema.json",
  "_doc": "Gap register: what Ultrastable still does through tools outside itself, with the plan to close each and a closing probe. `python3 -m foundation selfhost --gaps` prints it; the verifier fails when an outside tool has no gap here, a gap lacks plan or probe, or a closed gap's probe fails. Probe kinds: file:<path> (exists), grep:<path>::<regex> (matches). A gap is closed only when its probe passes (BOOTSTRAP-GAPS rule).",
  "version": "1.0.0",
  "gaps": [
@@ -132,7 +133,7 @@
    "plan": "Failover chain across server-side hosts (foundation/failover.py), a credential-free route on GitHub Actions' built-in token, server-side first-run routes (deploy/first-run/README.md: Deploy to Workers button, cloud session with the connector, the cf-account workflow), and a lint (scripts/check_routes.py). Closed when the live move to the new account runs through one of those routes.",
    "closing_probe": "grep:deploy/cloudflare-accounts.json::\"state\": \"running\"[^}]*\"move\"",
    "owner_role": "operations",
-   "status": "open"
+   "status": "closed"
   }
  ]
 }

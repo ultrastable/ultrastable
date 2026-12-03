@@ -1,0 +1,12 @@
+{
+  "id": "OL-PR-3152",
+  "title": "OL-PR-3152: land or supersede pull request #3152 (ci-failed)",
+  "body": "**Owner:** operations\n**Trigger:** lane pass: pull request #3152 is ci-failed\n**Done check:** cmd:python3 -m foundation loopowner --closed 3152\n**Status:** closed\n\nSERVER-OWNS-LOOPS-1: the server owns pull request #3152 (`claude/lane-quota-steps` at a4eb7e1354, opened by rwnq8): Stand the lane's follow-up steps down when the quota is spent. The session that opened it is not its closer and is never asked to act. A check failed on the head commit. Read the failing run, then land the same change so that every check passes: push a fix to the branch, or open a new pull request from main that carries the change and close this one as superseded. Failed checks: lane, worker-gate. Files (4): .github/workflows/lane.yml, doctrine/writeback/lesson-2026-12-01-a-guard-on-one-step-covers-the-steps-after-it.json, scripts/lane.sh, tests/foundation/test_lane_quota.py.\n\n**Prediction:** open_prs <= 0 within 24 h\n**Out of scope:** changing what pull request #3152 does; land it as written or carry it onto main unchanged.\n\n**Closing probe:** `python3 -m foundation loopowner --closed 3152` exits 0 (pull request #3152 is merged or closed).\n\n**Evidence:** closing probe passed (2 consecutive passes after a recorded failure): pull request is merged\n",
+  "labels": [
+    "role:operations",
+    "open-loop",
+    "server-owned"
+  ],
+  "milestone": "Now",
+  "workstream": "Open loops"
+}

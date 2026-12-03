@@ -17,8 +17,9 @@ def sandbox():
     shutil.copy(REPO / "doctrine/blindspots.json", d / "doctrine/blindspots.json")
     (d / "spinoffs").mkdir()
     (d / "ops").mkdir()
-    shutil.copy(REPO / "ops/free-tier.json", d / "ops/free-tier.json")
+    shutil.copy(REPO / "tests/foundation/fixtures/free-tier-2026-11-17.json", d / "ops/free-tier.json")  # fixed snapshot: the loop rewrites the live one daily
     ic = json.loads((REPO / "doctrine/spinoff-ideas.json").read_text())
+    ic.pop("depth", None)  # launch mechanics only; DEPTH-1 refusal of these shallow candidates is tested in test_ideas.py
     ic["bank"] = []  # these tests are about the blind-spot candidates; the idea bank has its own tests in test_ideas.py
     (d / "doctrine/spinoff-ideas.json").write_text(json.dumps(ic))
     return d
@@ -70,6 +71,33 @@ class Spinoff(unittest.TestCase):
         self.assertEqual(rows[0]["status"], 202)
         bad = spinoff.promote(d, False, t, post=lambda b: (_ for _ in ()).throw(OSError("down")))
         self.assertEqual(bad[0]["status"], 0)
+
+    def test_directed_request_launches_a_curated_list_in_one_call(self):
+        d, t = sandbox(), dt.datetime(2026, 11, 29, 12, 0, tzinfo=dt.timezone.utc)
+        shutil.copy(REPO / "doctrine/spinoff-ideas.json", d / "doctrine/spinoff-ideas.json")  # the sandbox strips the depth bar; this test is about it
+        spec = {"slug": "big-questions", "name": "Big Questions", "tagline": "Questions for curious kids.", "items": [{"q": "Which came first?", "a": "The egg.", "detail": "Eggs predate chickens."}]}
+        shallow = spinoff.request(d, spec, True, t)  # DEPTH-1 binds a directed launch: no depth fields, no launch
+        self.assertIn("DEPTH-1", shallow["errors"][-1]); self.assertFalse(spinoff.registry(d))
+        txt = "a long enough statement for the depth bar, written for this test only"
+        cm = json.loads((REPO / "doctrine/change-methods.json").read_text())["methods"]
+        spec.update({k: txt for k in ("thesis", "corpus", "loop", "returns", "hook", "public_good")})
+        spec["horizon"] = ["phase one", "phase two", "phase three"]
+        spec["change"] = [next(m for m, v in cm.items() if v["stage"] == st) for st in ("notice", "update", "act")]
+        dry = spinoff.request(d, spec, False, t)
+        self.assertEqual(dry["url"], "https://big-questions.ultrastable.app")
+        self.assertFalse(spinoff.registry(d))
+        r = spinoff.request(d, spec, True, t)
+        self.assertTrue(r["applied"])
+        bundle = json.loads((d / "spinoffs/registry.json").read_text())
+        self.assertEqual(bundle["apps"]["big-questions"]["items"][0]["a"], "The egg.")
+        self.assertEqual(spinoff.check(d), [])
+        again = spinoff.request(d, spec, True, t)
+        self.assertIn("already exists", again["errors"][0])
+        bad = spinoff.request(d, {**spec, "slug": "www", "name": "", "items": []}, True, t)
+        self.assertTrue(any("reserved" in e for e in bad["errors"]) and any("items" in e for e in bad["errors"]))
+        seen = []
+        rows = spinoff.register_directory(d, True, t, post=lambda u: seen.append(u) or 202)
+        self.assertEqual(seen, ["https://big-questions.ultrastable.app/"]); self.assertEqual(rows[0]["status"], 202)
 
     def test_promote(self):
         d, t = sandbox(), dt.datetime(2026, 11, 17, tzinfo=dt.timezone.utc)

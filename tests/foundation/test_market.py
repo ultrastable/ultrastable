@@ -29,7 +29,7 @@ class Market(unittest.TestCase):
         d = market.load(REPO); have = {i["id"]: i for i in queue.items(REPO)}
         for g in d["gaps"]:
             it = have[market.GAP_ID(g)]
-            self.assertEqual(it["probe"], g["closing_probe"]); self.assertIn(it["status"], ("open", "closed"))
+            self.assertTrue(market.same_probe(it["probe"], g["closing_probe"]), it["probe"]); self.assertIn(it["status"], ("open", "closed"))
 
     def test_every_competitor_claim_has_a_source_and_a_date(self):
         d = market.load(REPO); self.assertRegex(d["checked"], r"^\d{4}-\d{2}-\d{2}$")
@@ -44,9 +44,13 @@ class Market(unittest.TestCase):
         (t / market.PATH).write_text(json.dumps(d)); self.assertTrue(any("claim without code" in b for b in market.check(t)))
 
     def test_gap_without_queue_item_fails(self):
-        t = _copy(); (t / "docs/issues/Q-GAP-own-domain.json").unlink()
-        self.assertTrue(any("own-domain" in b for b in market.check(t)))
-        self.assertEqual(market.sync(t), ["Q-GAP-own-domain"]); self.assertEqual(market.check(t), [])
+        t = _copy(); (t / "docs/issues/Q-GAP-second-installation.json").unlink()
+        self.assertTrue(any("second-installation" in b for b in market.check(t)))
+        self.assertEqual(market.sync(t), ["Q-GAP-second-installation"]); self.assertEqual(market.check(t), [])
+        from foundation import specgate
+        body = json.loads((t / "docs/issues/Q-GAP-second-installation.json").read_text())["body"]
+        self.assertEqual(specgate.missing(body), [])  # SPEC-GATE-1: a synced gap item passes the gate
+        self.assertIn(f"market_open_gaps <= {market.open_gaps(t) - 1} within 720 h", body)
 
     def test_a_gap_that_closes_needs_no_manual_edit(self):
         t = _copy(); (t / "foundation/adopt.py").write_text("# adopt\n")
@@ -60,6 +64,8 @@ class Market(unittest.TestCase):
         t = _copy(); d = market.load(t)
         for o in d["objections"]:
             if o["id"] == "just-a-code-agent": o["concede"] = "Coding agents are strong."
+        for f in d["features"]:  # the cited feature is built today; the rule is tested on the same objection citing it while unbuilt
+            if f["id"] == "executor-pr": f["status"] = "pinned"
         (t / market.PATH).write_text(json.dumps(d)); self.assertTrue(any("without conceding" in b for b in market.check(t)))
 
 

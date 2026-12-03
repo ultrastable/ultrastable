@@ -23,6 +23,28 @@ export async function checkState(env, state, now = Date.now()) {
   return tenant;
 }
 
+// APP-REUSE-1 (owner, 2026-11-20: "I'm sick of creating new GitHub apps ... keep track of what you've already done"): a connect link never registers a second app.
+// Before 2026-11-20 every visit to /connect/github or /connect/github-admin posted a fresh manifest, so six apps were registered for two roles. Now the stored
+// app is the registry: connected -> a done screen and nothing else; registered but not installed -> the stored app's own install page; a new app only when no
+// app is stored or the stored one can no longer mint (status failed).
+export async function reuseApp(env, tenant, provider, title, now) {
+  const row = await store.get(env.DB, tenant, provider);
+  if (!row) return null;
+  const meta = JSON.parse(row.meta || '{}');
+  if (!meta.app_id || !meta.slug) return null;
+  if (row.status === 'failed' && !meta.installation_id) return null;  // an app that was never installed has nothing to protect; an installed one is never replaced (NO-NEW-APP-1)
+  if (meta.installation_id && row.status === 'failed') {  // NO-NEW-APP-1: a failing installed app is repaired by re-minting, never by registering another app
+    await store.event(env.DB, tenant, provider, 'reused', 'installed app ' + meta.slug + ' is failing; kept, the tick re-mints; no new app');
+    return doneScreen(title, 'Connected. The system is re-checking the connection by itself; nothing more is needed.');
+  }
+  if (meta.installation_id) {  // installed: the admin app rests at 'pending' between uses, which is still connected
+    await store.event(env.DB, tenant, provider, 'reused', 'already connected as ' + meta.slug + '; no new app');
+    return doneScreen(title, 'Already connected. Nothing more is needed.');
+  }
+  await store.event(env.DB, tenant, provider, 'reused', 'install page of ' + meta.slug + '; no new app');
+  return Response.redirect(`https://github.com/apps/${meta.slug}/installations/new?state=${encodeURIComponent(await makeState(env, tenant, now))}`, 302);
+}
+
 // GitHub App names are global, so every visit gets its own prefilled name (never a form field for the person): <name>-<6 random hex>, capped at GitHub's 34 characters.
 export const uniqueName = (name, rnd = () => crypto.randomUUID().replace(/-/g, '').slice(0, 6)) => `${String(name || 'ultrastable').slice(0, 27)}-${rnd()}`;
 
@@ -39,6 +61,12 @@ async function route(request, env, opts = {}) {
   const { tenant = 'default', name = 'ultrastable', fetch: f = fetch, now = Date.now() } = opts;
   const url = new URL(request.url), origin = url.origin;
   if (/^\/(connect|auth|\.well-known\/oauth-client)\//.test(url.pathname) || url.pathname === '/connect') await store.ensureSchema(env.DB);  // the Worker brings up its own credential tables before any route touches them
+  // OWNER-LINKS-4: a provider connect page is the owner's alone. The site Worker presents the shared internal key once its sign-in gate passed; a request without it (a direct hit that skipped the gate) is sent to sign in.
+  if (env.INTERNAL_DEPLOY_KEY && /^\/connect\/(?!github(-admin)?$)[a-z0-9-]+(\/(start|disconnect))?$/.test(url.pathname) && !/\/callback$/.test(url.pathname)) {
+    const key = request.headers.get('x-internal-key') || '', want = String(env.INTERNAL_DEPLOY_KEY);
+    let diff = key.length ^ want.length; for (let i = 0; i < Math.min(key.length, want.length); i++) diff |= key.charCodeAt(i) ^ want.charCodeAt(i);
+    if (diff !== 0) return Response.redirect(new URL('/auth/signin?next=' + encodeURIComponent(url.pathname + url.search), url.origin), 302);
+  }
   if (url.pathname === '/connect') { const r = await probe(env.DB, now); if (!r.github_connected) return Response.redirect(new URL('/connect/github', url), 302); }  // REACH-1: once GitHub is linked /connect is the index of every channel (social.js)
   if (url.pathname === '/auth/health') { const r = await probe(env.DB, now); return Response.json(r, { status: r.ok ? 200 : 503 }); }
   if (url.pathname === '/connect/repos') {  // REPO-ACCESS-1: the one click that widens the installation; GitHub sends the owner back to /auth/github/installed, which re-probes
@@ -47,6 +75,8 @@ async function route(request, env, opts = {}) {
     return Response.redirect(a.settings_url || new URL('/connect/github', url).toString(), 302);
   }
   if (url.pathname === '/connect/github') {
+    const reused = await reuseApp(env, tenant, 'github-app', 'GitHub is connected', now);
+    if (reused) return reused;
     const state = await makeState(env, tenant, now);
     return consentScreen({
       provider: 'GitHub', title: 'Connect GitHub', button: 'Authorize on GitHub',
@@ -56,6 +86,8 @@ async function route(request, env, opts = {}) {
     });
   }
   if (url.pathname === '/connect/github-admin') {  // REPOS-1 + CONNECT-LINK-1: one click registers a second, administration-only app so retired repositories can be archived server-side
+    const reusedAdmin = await reuseApp(env, tenant, 'github-admin', 'Repository settings are allowed', now);
+    if (reusedAdmin) return reusedAdmin;
     const state = await makeState(env, tenant, now), org = opts.repos && opts.repos[0] ? opts.repos[0].split('/')[0] : '';
     return consentScreen({
       provider: 'GitHub', title: 'Allow repository archiving', button: 'Authorize on GitHub',

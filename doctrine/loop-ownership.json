@@ -5,7 +5,9 @@
   "server_owners": [
     "ultrastable-tick",
     "github-actions",
-    "cloud-routine"
+    "cloud-routine",
+    "ultrastable-unlearn",
+    "ultrastable-what-works"
   ],
   "server_path_classes": [
     "free",

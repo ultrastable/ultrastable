@@ -1,0 +1,11 @@
+{
+  "id": "Q-CIFAIL-mergeaudit-3117",
+  "title": "Q-CIFAIL-mergeaudit-3117: PR #3117 merged without a green checks run",
+  "body": "**Owner:** staff\n**Trigger:** every lane pass\n**Done check:** cmd:python3 -m foundation mergeaudit --probe 3117\n**Closing probe:** cmd:python3 -m foundation mergeaudit --probe 3117\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** skipping, disabling or weakening the failing workflow or its tests; other workflows\n**Status:** closed\n\nMERGE-AUDIT-1: PR #3117 (research: remove the formulaic voice, add a lint that keeps it out) merged at 2026-12-01T23:04:39Z with its `checks` run at `failure` on head ad203fd. Some merge path skipped the green gate.\n\nFix what that run caught on main (run the failed step from .github/workflows/checks.yml locally), then confirm a later merged PR passed `checks`. Do not weaken a check.\n\n**Evidence:** closing probe passed (2 consecutive passes after a recorded failure): green since\n",
+  "labels": [
+    "role:staff",
+    "ci-failure"
+  ],
+  "milestone": "Now",
+  "workstream": "Reliability"
+}

@@ -141,6 +141,14 @@
     "37 6 * * 1"
    ]
   },
+  "backup-drill.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "37 5 * * 1"
+   ]
+  },
   "branchsweep.yml": {
    "events": [
     "workflow_dispatch"
@@ -179,12 +187,29 @@
     "41 6 * * *"
    ]
   },
+  "cleanroom.yml": {
+   "events": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "47 6 * * *"
+   ]
+  },
   "cost-guard.yml": {
    "events": [
     "workflow_dispatch"
    ],
    "crons": [
     "17 6 * * *"
+   ]
+  },
+  "coverage.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "47 6 * * *"
    ]
   },
   "demo-video.yml": {
@@ -249,6 +274,14 @@
     "41 5 * * *"
    ]
   },
+  "findable.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "41 7 * * *"
+   ]
+  },
   "first-run.yml": {
    "events": [
     "push",
@@ -291,6 +324,14 @@
     "17 6 * * 1"
    ]
   },
+  "intent-yield.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "29 7 * * *"
+   ]
+  },
   "issueloop.yml": {
    "events": [
     "workflow_dispatch"
@@ -310,11 +351,20 @@
   },
   "lane.yml": {
    "events": [
+    "pull_request",
     "workflow_dispatch",
     "workflow_run"
    ],
    "crons": [
     "11 5 * * *"
+   ]
+  },
+  "ledger-openalex.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "41 5 * * *"
    ]
   },
   "loop.yml": {
@@ -332,6 +382,14 @@
    ],
    "crons": []
   },
+  "openstd.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "41 5 * * *"
+   ]
+  },
   "org-manage.yml": {
    "events": [
     "workflow_dispatch"
@@ -348,10 +406,19 @@
   },
   "org-settings.yml": {
    "events": [
+    "push",
     "workflow_dispatch"
    ],
    "crons": [
-    "17 5 * * 1"
+    "17 5 * * *"
+   ]
+  },
+  "outcome-watch.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "17 6 * * *"
    ]
   },
   "outreach.yml": {
@@ -361,6 +428,20 @@
    "crons": [
     "23 6 * * 1"
    ]
+  },
+  "owner-links-audit.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "41 6 * * *"
+   ]
+  },
+  "pages-enable.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": []
   },
   "platform-core.yml": {
    "events": [
@@ -400,12 +481,29 @@
     "23 6 * * 2"
    ]
   },
+  "seed-launch.yml": {
+   "events": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "23 7 * * *"
+   ]
+  },
   "sessions.yml": {
    "events": [
     "workflow_dispatch"
    ],
    "crons": [
     "23 6 * * *"
+   ]
+  },
+  "smoke-live.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "17 6 * * *"
    ]
   },
   "social-post.yml": {
@@ -422,6 +520,40 @@
    ],
    "crons": [
     "41 6 * * *"
+   ]
+  },
+  "supply-chain.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "41 5 * * 3"
+   ]
+  },
+  "template-publish.yml": {
+   "events": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "37 4 * * *"
+   ]
+  },
+  "temporal.yml": {
+   "events": [
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "17 6 * * *"
+   ]
+  },
+  "tenant-repos.yml": {
+   "events": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "23 5 * * *"
    ]
   },
   "tenant-sync.yml": {
@@ -473,6 +605,17 @@
     "workflow_dispatch"
    ],
    "crons": []
+  },
+  "worklog.yml": {
+   "events": [
+    "issues",
+    "repository_dispatch",
+    "workflow_dispatch",
+    "workflow_run"
+   ],
+   "crons": [
+    "41 7 * * *"
+   ]
   }
  }
 }

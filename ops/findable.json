@@ -1,0 +1,93 @@
+{
+ "base-rates": {
+  "feeds": [
+   "https://base-rates.ultrastable.app/feed.json"
+  ],
+  "gaps": [
+   "Open Graph title",
+   "schema.org JSON-LD",
+   "robots.txt names no sitemap",
+   "no sitemap.xml with urls",
+   "no llms.txt"
+  ],
+  "pinged": {
+   "https://base-rates.ultrastable.app/feed.json": 204
+  },
+  "url": "https://base-rates.ultrastable.app/"
+ },
+ "open-questions": {
+  "feeds": [
+   "https://open-questions.ultrastable.app/feed.json"
+  ],
+  "gaps": [
+   "Open Graph title",
+   "schema.org JSON-LD",
+   "robots.txt names no sitemap",
+   "no sitemap.xml with urls",
+   "no llms.txt"
+  ],
+  "pinged": {
+   "https://open-questions.ultrastable.app/feed.json": 204
+  },
+  "url": "https://open-questions.ultrastable.app/"
+ },
+ "practical-solutions": {
+  "feeds": [
+   "https://ultrastable.org/feed.xml"
+  ],
+  "gaps": [],
+  "pinged": {
+   "https://ultrastable.org/feed.xml": 204
+  },
+  "url": "https://ultrastable.org/"
+ },
+ "replication-ledger": {
+  "feeds": [],
+  "gaps": [
+   "schema.org JSON-LD",
+   "feed link",
+   "robots.txt names no sitemap",
+   "no sitemap.xml with urls",
+   "no llms.txt"
+  ],
+  "pinged": {},
+  "url": "https://replication-ledger.ultrastable.app/"
+ },
+ "ultrastable": {
+  "feeds": [],
+  "gaps": [
+   "feed link",
+   "robots.txt blocks every crawler"
+  ],
+  "pinged": {},
+  "url": "https://ultrastable.io/"
+ },
+ "unlearn": {
+  "feeds": [
+   "https://unlearn.ultrastable.app/feed.xml",
+   "https://unlearn.ultrastable.app/feed.json"
+  ],
+  "gaps": [
+   "Open Graph title",
+   "schema.org JSON-LD",
+   "no llms.txt"
+  ],
+  "pinged": {
+   "https://unlearn.ultrastable.app/feed.json": 204,
+   "https://unlearn.ultrastable.app/feed.xml": 204
+  },
+  "url": "https://unlearn.ultrastable.app/"
+ },
+ "what-works": {
+  "feeds": [
+   "https://what-works.ultrastable.app/feed.json"
+  ],
+  "gaps": [
+   "no llms.txt"
+  ],
+  "pinged": {
+   "https://what-works.ultrastable.app/feed.json": 204
+  },
+  "url": "https://what-works.ultrastable.app/"
+ }
+}

@@ -129,19 +129,47 @@ def _loop_liveness(root) -> dict:
             "not_alive": down, "unknown": [r["id"] for r in rep["probes"] if r["verdict"] == "unknown"], "items_filed": filed}
 
 
+def _deferred_first(root) -> set:
+    """Loops the last pass deferred for LOOP-BUDGET-1, read from its evidence; they run first this pass."""
+    try:
+        days = sorted((Path(root) / EVIDENCE).glob("*.jsonl"))
+        rec = json.loads(days[-1].read_text(encoding="utf-8").strip().splitlines()[-1]) if days else {}
+    except (OSError, ValueError, IndexError):
+        return set()
+    return {r.get("loop") for r in rec.get("loops", []) if r.get("deferred")}
+
+
 def run_once(root=REPO, skip_outreach=False, now=None, liveness=True, sauce_apply=True) -> dict:
     root = Path(root)
     scratch = root / ".selfhost" / "launch.db"
-    results = [_loop_tick(root, scratch)]
-    if results[0]["ok"]:
-        results.append(_loop_plussing(scratch))
-    results += [_loop_probes(root), _loop_funding(root, skip_outreach), _loop_closed(root)] + ([_loop_liveness(root)] if liveness else [])
-    from . import sauce  # QNFO-PORT-1: contracts, meta-ticket fold, family throughput, metric loop, ignition gaps, criticality tick
-    results.append(sauce.loop(root, apply=sauce_apply))
-    results.append(_loop_lifecycle(root))
-    results.append(_loop_components(root))
-    from . import transparency
-    results.append(transparency.loop(root))
+    # LOOP-BUDGET-1 (2026-12-02): loop.yml's 6-minute job was cancelled on every takeover since 2026-11-27, so no pass wrote evidence.
+    # Each loop is timed; once LOOP_BUDGET_S (default 240) is spent the rest are recorded as deferred, the evidence is written and
+    # the next pass runs them first.
+    import time
+    budget, t0 = float(os.environ.get("LOOP_BUDGET_S", "240")), time.monotonic()
+    tick = _loop_tick(root, scratch)
+    results = [tick] + ([_loop_plussing(scratch)] if tick["ok"] else [])
+
+    def _sauce():
+        from . import sauce  # QNFO-PORT-1: contracts, meta-ticket fold, family throughput, metric loop, ignition gaps, criticality tick
+        return sauce.loop(root, apply=sauce_apply)
+
+    def _transparency():
+        from . import transparency
+        return transparency.loop(root)
+    steps = [("probes", lambda: _loop_probes(root)), ("funding-outreach", lambda: _loop_funding(root, skip_outreach)), ("orphan-artifacts", lambda: _loop_closed(root))]
+    steps += [("liveness", lambda: _loop_liveness(root))] if liveness else []
+    steps += [("sauce", _sauce), ("lifecycle", lambda: _loop_lifecycle(root)), ("components", lambda: _loop_components(root)), ("transparency", _transparency)]
+    last = _deferred_first(root)
+    steps.sort(key=lambda s: s[0] not in last)
+    for name, fn in steps:
+        if time.monotonic() - t0 > budget:
+            results.append({"loop": name, "ok": True, "deferred": True, "detail": f"LOOP-BUDGET-1: {budget:.0f}s spent; runs first next pass"})
+            continue
+        s0 = time.monotonic()
+        r = fn()
+        r["seconds"] = round(time.monotonic() - s0, 1)
+        results.append(r)
     ok = [r["loop"] for r in results if r["ok"]]
     bad = [r["loop"] for r in results if not r["ok"]]
     t = next((r for r in results if r["loop"] == "tick"), {})
@@ -149,7 +177,7 @@ def run_once(root=REPO, skip_outreach=False, now=None, liveness=True, sauce_appl
            "report": [f"Happened: ran {len(results)} loops ({', '.join(ok) or 'none'} ok{'; failed: ' + ', '.join(bad) if bad else ''}); tick {t.get('steps', 'n/a')} on the {t.get('path', 'n/a')} path.",
                       "Decided: failures become backlog items with a probe, not silence; contact stays dry-run until the gate says live.",
                       "Next: the next scheduled pass on every enabled host (instances/ultrastable/loops.json).",
-                      f"Open: {len([r for r in results if r['loop'] == 'probes' for _ in r['gaps_open']])} gap(s) in the register, {len(bad)} failing loop(s)."]}
+                      f"Open: {len([r for r in results if r['loop'] == 'probes' for _ in r.get('gaps_open', [])])} gap(s) in the register, {len(bad)} failing loop(s)."]}
     return rec
 
 
@@ -177,9 +205,9 @@ def commit(paths, root=REPO, push=False) -> dict:
     code, out = _run(["git", "-c", "user.name=ultrastable-loop", "-c", "user.email=loop@ultrastable.invalid", "commit", "-m", "Loop evidence: tick pass", "--", *paths], root)
     if code:
         return {"ok": False, "step": "commit", "detail": out}
-    if push:
-        code, out = _run(["git", "push", "origin", "HEAD:refs/heads/loop-evidence", "--force-with-lease"], root, timeout=120)
-        return {"ok": code == 0, "step": "push", "detail": out[-300:]}
+    if push:  # EVIDENCE-APPEND-1: append onto the branch tip, never force-push main plus one pass over it
+        from . import ledger
+        return ledger.publish(root, list(paths), "Loop evidence: tick pass")
     return {"ok": True, "detail": "committed"}
 
 

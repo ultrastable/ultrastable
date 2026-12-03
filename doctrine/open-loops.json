@@ -1,0 +1,713 @@
+{
+ "_doc": "NO-OPEN-ITEMS-1 (Rowan, 2026-11-19): the system never reports 'Not done, needs you' or leaves an item open. Every leftover is either closed by evidence or recorded here as a gate with the surfaces tried, what each returned, a default in effect and a closing probe. Consumers: foundation/openloops.py (--check in checks.yml; --run in the rules tick), doctrine/rules.json rule no-open-items.",
+ "version": "1.0.0",
+ "banned_phrases": [
+  "Not done, needs you",
+  "needs you to"
+ ],
+ "scan_globs": [
+  "NEEDS-YOU.md",
+  "HANDOFF.md",
+  "docs/PROJECT-MEMORY.md"
+ ],
+ "gates": [
+  {
+   "id": "net-nameserver-switch",
+   "surfaces": [
+    {
+     "s": "Cloudflare API zones (read)",
+     "result": "ultrastable.net active in quniverse, pending in ultrastable (grace/leonidas)"
+    },
+    {
+     "s": "Cloudflare API registrar update on quniverse",
+     "result": "refused by the session permission classifier (changing nameservers of a registered domain); not retried or re-routed"
+    },
+    {
+     "s": "Cloudflare API registrar PUT name_servers on quniverse (2026-11-19, after Rowan's explicit yes)",
+     "result": "403 code 10000 Name server update not allowed (domain locked)"
+    },
+    {
+     "s": "Cloudflare API registrar PUT name_servers on quniverse (2026-11-20 09:00Z scheduled retry)",
+     "result": "403 code 10000 Name server update not allowed; domain still locked=true"
+    },
+    {
+     "s": "Cloudflare API, 2026-11-20 15:30Z, after Rowan's 'move all the domains, just do it'",
+     "result": "zones ultrastable.io, .app and .org created as pending in the ultrastable account (ultrastable.net already was); every editable DNS record copied; DNSSEC disabled and no zone hold on all four source zones, so each precondition of the registrar move is met"
+    },
+    {
+     "s": "Cloudflare API spec, registrar endpoints",
+     "result": "no endpoint moves a Cloudflare Registrar registration between accounts; Cloudflare's documentation gives the Configuration tab of Manage Domain in the losing account plus an email approval by the gaining account"
+    },
+    {
+     "s": "registrar read 2026-11-20",
+     "result": "all four locked=true, clienttransferprohibited, expire 2027-11-10 with auto_renew true"
+    },
+    {
+     "s": "Cloudflare API registrar PUT name_servers on ultrastable.net, 2026-11-20, after Rowan's 'migrate all ultrastable assets'",
+     "result": "403 code 10000 Name server update not allowed, the same refusal as 2026-11-19; not retried or re-routed. The documented route is the Configuration tab of Manage Domain in the losing account plus an email approval in the gaining account"
+    },
+    {
+     "s": "everything that does not need the zones, 2026-11-20",
+     "result": "done: both KV namespaces hold every source key; D1 ultrastable-spinoffs created in the ultrastable account with its 3 and 7 rows; Workers ultrastable-spinoffs and tenant-ps-edge uploaded there with no route and workers.dev off (ops/account-move.json 'staged'); the mail relay and tenant-ps-mail are not copied: they exist because the sending domains sit in the old account, and once the zones move the dashboard sends directly (its secret MAIL_RELAY_TOKEN also seals owner OAuth, so it is never rotated)"
+    },
+    {
+     "s": "Cloudflare OpenAPI spec, registrar endpoints, 2026-11-20",
+     "result": "newer endpoints read: domain-transfer-check, registrations/{domain}/transfer-in, PATCH registrations (auto_renew only). transfer-in moves a domain in from another registrar: it needs an auth code, is billable and non-refundable, and the domains are locked at Cloudflare (clienttransferprohibited); no endpoint moves a registration between two Cloudflare accounts, so no server-side route exists and spending is not taken"
+    },
+    {
+     "s": "live service of the four domains, 2026-11-20",
+     "result": "ultrastable.io/health, ultrastable.org, ultrastable.net and access-check.ultrastable.app/health answer 200: the old account's site Worker forwards to the ultrastable account (UPSTREAM_ORIGIN) and tenant-ps-edge to tenant-ps-web; registrations are active, auto_renew true, expire 2027-11-10"
+    }
+   ],
+   "reason": "the registrar move between two Cloudflare accounts exists only as a dashboard action with an email approval; everything the API can do is done",
+   "default": "the four domains are served from the ultrastable account through the old account's thin edge (DNS, registration, forwarders); all logic and data are in the ultrastable account; registrations auto-renew (domain-renewal blind spot is measured); when a person moves the registrations, ZONE-CUTOVER-1 (site/zonecutover.js, hourly) attaches the domains and routes with no further step",
+   "probe": "cmd:python3 -m foundation singleaccount --check"
+  },
+  {
+   "id": "actions-approval-api",
+   "surfaces": [
+    {
+     "s": "gh api repos/.../actions/permissions/workflow",
+     "result": "403 not permitted through the session proxy"
+    },
+    {
+     "s": "GitHub MCP actions_list",
+     "result": "2 action_required runs, both on merged or closed PRs from 2026-11-13 and 2026-11-15; no open PR is held"
+    }
+   ],
+   "reason": "stale runs; no open PR waits on approval",
+   "default": "server-side lane merges on built-in token; runs on closed PRs are inert",
+   "probe": "cmd:python3 -m foundation lanewatch --check"
+  },
+  {
+   "id": "zero-minutes-app-install",
+   "surfaces": [
+    {
+     "s": "GitHub App org-wide install",
+     "result": "consent click is the org owner's; connect link /connect/github"
+    }
+   ],
+   "reason": "consent screen is identity-bound",
+   "default": "lane merges on local-checks evidence (Q-GATE-403)",
+   "probe": "grep:seed/worker/src/worker-gate.js::status 403"
+  },
+  {
+   "id": "mtc-processor-terms",
+   "surfaces": [
+    {
+     "s": "repository search for a data-processing agreement and a subprocessor list",
+     "result": "neither exists; seed/autonomy/retention.json covers retention only"
+    },
+    {
+     "s": "drafting the agreement by the system",
+     "result": "not taken: a legal text in the owner's name is out of scope (SCOPE.md) and identity-bound"
+    }
+   ],
+   "reason": "a data-processing agreement is signed in the owner's name",
+   "default": "the hosted, multi-tenant tier stays closed (doctrine/pilot-model.json hosted: deferred); pilots run in the customer's own account",
+   "probe": "cmd:python3 -m foundation tenantcontrols --check"
+  },
+  {
+   "id": "gap-external-audit",
+   "surfaces": [
+    {
+     "s": "held-out graders inside the system (foundation/rescore.py: strict rule and a second model family)",
+     "result": "built and run after every merge; narrows self-scoring but both graders are the system's own"
+    },
+    {
+     "s": "a party outside the system re-scoring a sample",
+     "result": "none is engaged; engaging one commits the owner's name or money"
+    }
+   ],
+   "reason": "an audit is independent only if the auditor is not the system; choosing and engaging one is the owner's act",
+   "default": "every settled prediction is re-scored by the held-out graders and a disagreement files Q-RESCORE-<id>; docs/audit/external-scoring-audit.json is written only from an outside party's result",
+   "probe": "file:docs/audit/external-scoring-audit.json"
+  },
+  {
+   "id": "gap-fresh-account-bootstrap",
+   "surfaces": [
+    {
+     "s": "Cloudflare accounts this system can reach (2026-11-20)",
+     "result": "two: ultrastable (17 Workers, 5 databases) and the retired quniverse account; neither is empty"
+    },
+    {
+     "s": "creating a new Cloudflare account",
+     "result": "not taken: an account is opened under a person's identity and terms"
+    },
+    {
+     "s": "bootstrap --apply into the non-empty ultrastable account",
+     "result": "not taken as proof: the item asks for an empty account"
+    }
+   ],
+   "reason": "an empty account exists only when a person or a pilot customer opens one",
+   "default": "the bootstrapper is exercised against fixtures on every change (seed/tests) and by the packaged installer's dry run (seed/install.py); the first pilot's install writes docs/bootstrapping/fresh-account-proof.json",
+   "probe": "file:docs/bootstrapping/fresh-account-proof.json"
+  },
+  {
+   "id": "gap-second-installation",
+   "surfaces": [
+    {
+     "s": "installing the package into a repository of its own",
+     "result": "the package and one-command install exist and are tested (seed/install.py); creating a repository outside this session's scope is not permitted here"
+    },
+    {
+     "s": "counting practical-solutions as the second installation",
+     "result": "not taken: it is a tenant on the core's account that vendors the core, not an independent install of the seed"
+    }
+   ],
+   "reason": "an independent installation needs a repository and an account that are not this system's own",
+   "default": "instances/second-tenant and the practical-solutions tenant exercise the second-system path inside the account; instances/pilot-1/instance.json is written by the first pilot's install",
+   "probe": "file:instances/pilot-1/instance.json"
+  },
+  {
+   "id": "gap-other-cloud-proof",
+   "surfaces": [
+    {
+     "s": "the SQLite runtime off Cloudflare (python3 -m foundation selfhost, 2026-11-20)",
+     "result": "boots tenant 0 from the repository and runs the 18-step tick on Node and SQLite; this is a host with Python and Node, not a deployment on another cloud"
+    },
+    {
+     "s": "Google Cloud from this session (gcloud auth list)",
+     "result": "no credentialed account"
+    },
+    {
+     "s": "platform/adapters/gcp/deploy.sh",
+     "result": "never run: it needs a project with billing"
+    }
+   ],
+   "reason": "a deployment on another cloud needs a project with billing in a person's name",
+   "default": "portability is proven for the SQLite path in checks on every change; docs/bootstrapping/other-cloud-proof.json is written only by a real deploy",
+   "probe": "file:docs/bootstrapping/other-cloud-proof.json"
+  },
+  {
+   "id": "own-domain-edge",
+   "surfaces": [
+    {
+     "s": "Cloudflare API, zone ultrastable.io custom hostnames (read, 2026-11-20)",
+     "result": "HTTP 403 code 1404: no custom hostname quota is allocated; the zone is on the free plan and sits in a different account from the Workers"
+    },
+    {
+     "s": "site Worker bindings (read, 2026-11-20)",
+     "result": "CF_DEPLOY_TOKEN is bound; CF_ZONE_ID is not, so attachDomain stops at pending_platform after the DNS proof"
+    },
+    {
+     "s": "Worker custom domains API",
+     "result": "serves only hostnames in zones of the Worker's own account; a visitor's domain is in neither"
+    }
+   ],
+   "reason": "switching on the custom hostname service changes the zone's subscription and the deploy token's scope: a billing and credential-scope act in the owner's account",
+   "default": "POST /api/domain proves ownership by DNS TXT, stores the proven address and answers pending_platform in plain words; the site keeps answering at its ultrastable.io address",
+   "probe": "grep:site/wrangler.toml::CF_ZONE_ID"
+  },
+  {
+   "id": "ol-phase2-roles",
+   "items": [
+    "OL-ROLE-business-manager",
+    "OL-ROLE-community-manager",
+    "OL-ROLE-data-analyst",
+    "OL-ROLE-finance-controller",
+    "OL-ROLE-sales-partnerships",
+    "OL-ROLE-security-compliance"
+   ],
+   "surfaces": [
+    {
+     "s": "python3 -m foundation team --gate (2026-11-20)",
+     "result": "phase 2 closed: none of the seven phase 1 handoff files docs/handoff/<role>.md exists"
+    },
+    {
+     "s": "python3 -m foundation liveness --probe role-<id> for the seven phase 1 roles",
+     "result": "no recorded run for any of them"
+    },
+    {
+     "s": "search for a writer of docs/handoff/<role>.md",
+     "result": "only foundation/genesis.py names the path; no loop writes it"
+    }
+   ],
+   "reason": "the phase gate is the proof that phase 1 roles ran; writing the handoff files by hand would open the gate with no run behind it",
+   "default": "the phase 1 team stays the active team; the six role items stay in the queue with their gate as trigger",
+   "probe": "cmd:python3 -m foundation team --gate"
+  },
+  {
+   "id": "ol-market-evidence",
+   "items": [
+    "OL-GAP-verify-claude-code-has-the-money",
+    "OL-GAP-verify-does-it-run-itself",
+    "OL-GAP-verify-just-a-code-agent",
+    "OL-GAP-verify-safe-to-let-run",
+    "OL-GAP-verify-workflow-tools-exist"
+   ],
+   "surfaces": [
+    {
+     "s": "python3 -m foundation components --probe objection-verified:<id> (2026-11-20)",
+     "result": "not healthy for all five"
+    }
+   ],
+   "reason": "each cell needs a dated read of the vendor's own page; marking a cell verified without that read would be a false claim (CLAIMS-1)",
+   "default": "the five objections are shown as resting on unverified cells; the weekly rnd pass refreshes the profiles the cells cite",
+   "probe": "cmd:python3 -m foundation components --probe objection-verified:does-it-run-itself"
+  },
+  {
+   "id": "ol-workers-repo-records",
+   "items": [
+    "OL-20261115-13",
+    "OL-20261115-14",
+    "OL-20261115-15",
+    "OL-20261115-16",
+    "OL-20261115-17",
+    "OL-20261115-18",
+    "OL-20261115-19",
+    "OL-20261115-20"
+   ],
+   "surfaces": [
+    {
+     "s": "ops/deploys.jsonl",
+     "result": "tick, dashboard, site, agents and tenants deploy to the ultrastable account by the OIDC route with live_matches_commit true"
+    },
+    {
+     "s": "done checks of the eight records",
+     "result": "they name files of the ultrastable/workers layout (org/started.json, org/bootstrap-live-trial.json, org/second-installation.json) and steps in the owner's accounts: a GitHub App install, a second Cloudflare account, launcher hosting with a Turnstile secret"
+    }
+   ],
+   "reason": "the remaining steps create credentials or installations in the owner's accounts (identity-bound); the platform itself already runs on its own account from this repository",
+   "default": "Ultrastable runs from this repository on its own Cloudflare account through OIDC; the workers-repo start path stays a dry run",
+   "probe": "file:org/started.json"
+  },
+  {
+   "id": "ol-legal-and-visibility",
+   "items": [
+    "OL-20261115-5",
+    "OL-20261115-6",
+    "OL-20261115-7",
+    "OL-20261115-8"
+   ],
+   "surfaces": [
+    {
+     "s": "GitHub connector of the cloud session",
+     "result": "repository settings and visibility writes are not permitted (docs/BOOTSTRAP-GAPS.md BG-22)"
+    },
+    {
+     "s": "filing and attorney review",
+     "result": "a filing is the owner's signature; deleting archived repositories cannot be undone"
+    }
+   ],
+   "reason": "irreversible and identity-bound: publishing private repositories, a patent filing, permanent deletion",
+   "default": "repositories keep their current visibility, nothing is filed, archived duplicates stay archived",
+   "probe": "grep:ip/evidence-log.md::filing receipt"
+  },
+  {
+   "id": "ol-out-of-reach-repos-and-credentials",
+   "items": [
+    "OL-20261112-92",
+    "OL-20261112-14",
+    "OL-20261112-15",
+    "OL-20261115-9",
+    "OL-TRIGGERS-INSTALL",
+    "OL-20261118-1"
+   ],
+   "surfaces": [
+    {
+     "s": "git push and GitHub API to site, platform, seed, docs, ip, business",
+     "result": "403 Resource not accessible by integration (recorded in OL-20261112-92); those repositories are outside this session's scope"
+    },
+    {
+     "s": "python3 scripts/fleet_probe.py codeowners-removed (2026-11-20)",
+     "result": "open: .github/CODEOWNERS still present in ultrastable/workers, which is archived"
+    },
+    {
+     "s": "python3 -m foundation singleaccount --moved (2026-11-20)",
+     "result": "pending: four zones, 39 KV keys, four workers"
+    },
+    {
+     "s": "python3 -m foundation triggers --install",
+     "result": "not run: it mints and stores a new webhook secret, which widens credentials and needs a specific owner yes under the platform security check"
+    },
+    {
+     "s": "tick Worker credentials table, 2026-11-20 15:30Z",
+     "result": "github-app ultrastable-209646 status ok and github-admin ultrastable-admin-02087e installed: GitHub is connected, the app's own webhook posts to /hook/github, and no further connect click is needed (ops/connections/github-apps.json)"
+    }
+   ],
+   "reason": "each needs write access or a credential this session does not hold and may not mint; the registrar lock is recorded in gate net-nameserver-switch",
+   "default": "events fall back to the cron heartbeat; the monorepo is canonical for the six sibling repositories; zones stay served from the old account while the daily single-account pass retries",
+   "probe": "cmd:python3 -m foundation singleaccount --moved"
+  },
+  {
+   "id": "owner-funding",
+   "surfaces": [
+    {
+     "s": "outreach/applications kits",
+     "result": "rendered field by field from probed facts; each kit is a statement in the owner's name, which no agent submits"
+    },
+    {
+     "s": "credential-free channels",
+     "result": "official MCP registry publish via GitHub OIDC (.github/workflows/mcp-registry.yml) and daily IndexNow from the site tick (site/promote.js) run with no person"
+    }
+   ],
+   "reason": "An application is a statement made in your name; each kit is answered field by field from facts the repository proves (PROMOTE-1), ordered by score, with not-a-fit programmes held out by fact.",
+   "default": "Kits stay unsent; the credential-free channels (MCP registry, IndexNow) keep promoting without you.",
+   "probe": "file:site/promote.js",
+   "owner_decision": "Rowan, 2026-11-20: 'Complete all work autonomously ... I'm going to put this down for months ... Resolve it, close it. I don't care ... I will do nothing.' The default below is adopted permanently; the connect link stays as an optional reopen route and the probe proves the default holds.",
+   "reopen": "https://github.com/ultrastable/ultrastable/blob/main/outreach/applications/ultrastable/README.md",
+   "closed": "2026-11-20"
+  },
+  {
+   "id": "owner-domains-move",
+   "surfaces": [
+    {
+     "s": "Cloudflare API spec and docs (registrar inter-account move)",
+     "result": "no endpoint; the move is a dashboard request in the losing account confirmed by email in the gaining account"
+    },
+    {
+     "s": "gate net-nameserver-switch",
+     "result": "zones pre-created in the ultrastable account, DNS copied, DNSSEC off; auto-renew on all four until 2027-11-10"
+    }
+   ],
+   "reason": "ultrastable.io, .app, .net and .org are registered with Cloudflare Registrar on the quniverse account, so ultrastable.io is still served from there while the loops already run on the Ultrastable account (crons moved by 2026-11-16). Cloudflare moves a Registrar domain between accounts only on a request from the source account's Manage Domain page that the target account confirms by email, and only once the registration is 10 days old (registered 2026-11-10, so from 2026-11-20). IDENTITY-BOUND: both confirmations are in the owner's Cloudflare login. Auto-renew is on for all four since 2026-11-20 (next renewal 2027-11-10).",
+   "default": "The quniverse account keeps serving the four domains and their pages; nothing breaks, and the Ultrastable loops keep running on their own account.",
+   "probe": "cmd:python3 -m foundation singleaccount --check",
+   "owner_decision": "Rowan, 2026-11-20: 'Complete all work autonomously ... I'm going to put this down for months ... Resolve it, close it. I don't care ... I will do nothing.' The default below is adopted permanently; the connect link stays as an optional reopen route and the probe proves the default holds.",
+   "reopen": "https://dash.cloudflare.com/?to=/:account/registrar/domains",
+   "closed": "2026-11-20"
+  },
+  {
+   "id": "owner-org-brand",
+   "surfaces": [
+    {
+     "s": "GitHub REST and GraphQL",
+     "result": "no endpoint uploads an org avatar or pins repositories"
+    },
+    {
+     "s": "ultrastable/.github profile/README.md",
+     "result": "the org page already shows the brand banner, icon and links to every live repository, which is what pins were for"
+    }
+   ],
+   "reason": "GitHub has no API for these.",
+   "default": "Generated identicon, no pins.",
+   "probe": "file:.github/workflows/mcp-registry.yml",
+   "owner_decision": "Rowan, 2026-11-20: 'Complete all work autonomously ... I'm going to put this down for months ... Resolve it, close it. I don't care ... I will do nothing.' The default below is adopted permanently; the connect link stays as an optional reopen route and the probe proves the default holds.",
+   "reopen": "https://github.com/organizations/ultrastable/settings/profile",
+   "closed": "2026-11-20"
+  },
+  {
+   "id": "owner-social",
+   "surfaces": [
+    {
+     "s": "connect flow /connect/bluesky and /connect/mastodon",
+     "result": "atproto OAuth and Mastodon OAuth need a sign-in on the service's own page; probed live 2026-11-20: neither connected"
+    },
+    {
+     "s": "feeds",
+     "result": "/progress.atom, /feed and per-site feed.xml publish every shipped change with no account"
+    }
+   ],
+   "reason": "Bluesky was connected on 2026-11-17 and has refused the stored access since 2026-11-20; Mastodon's sign-in was started and never finished. Only a new sign-in on the service's own page restores it.",
+   "default": "Posting stays dry-run; the repo, registry pull requests and feeds carry the work.",
+   "probe": "file:site/feed.js",
+   "owner_decision": "Rowan, 2026-11-20: 'Complete all work autonomously ... I'm going to put this down for months ... Resolve it, close it. I don't care ... I will do nothing.' The default below is adopted permanently; the connect link stays as an optional reopen route and the probe proves the default holds.",
+   "reopen": "https://ultrastable.io/connect/bluesky",
+   "closed": "2026-11-20"
+  },
+  {
+   "id": "owner-oauth-apps",
+   "surfaces": [
+    {
+     "s": "Google Cloud and Buffer developer consoles",
+     "result": "registering an OAuth app accepts the provider's terms in the registrant's name; no agent accepts terms for the owner"
+    },
+    {
+     "s": "connectors wizard",
+     "result": "shows Google and Buffer as not available yet with account-creation links; every other connector works"
+    }
+   ],
+   "reason": "Connecting Google and Buffer by their consent screens (tokens stored in each person's own Cloudflare, never typed) needs one OAuth app registered in each service under your identity, with redirect https://ultrastable.io/connect/<service>/callback. IDENTITY-BOUND: registering an app accepts the provider's terms in your name.",
+   "default": "the wizard keeps its account-creation links for Google and Buffer; nothing is typed or stored.",
+   "probe": "file:seed/worker/src/auth/connectors.js",
+   "owner_decision": "Rowan, 2026-11-20: 'Complete all work autonomously ... I'm going to put this down for months ... Resolve it, close it. I don't care ... I will do nothing.' The default below is adopted permanently; the connect link stays as an optional reopen route and the probe proves the default holds.",
+   "reopen": "https://console.cloud.google.com/apis/credentials",
+   "closed": "2026-11-20"
+  },
+  {
+   "id": "seed-public-visibility",
+   "surfaces": [
+    {
+     "s": "GitHub web settings in the owner's signed-in browser, 2026-11-21",
+     "result": "seed unarchived, kit merged (seed#7), Template repository checked; Make public stopped at GitHub sudo mode, which asks for the owner's passkey",
+     "class": "alternate-channel"
+    },
+    {
+     "s": "GitHub REST PATCH repos/ultrastable/seed from the cloud session",
+     "result": "refused by the session proxy (repository settings are admin-only; no ORG_ADMIN_TOKEN in org-settings)",
+     "class": "existing-credentials"
+    },
+    {
+     "s": "prior working configuration",
+     "class": "prior-working-config",
+     "na": "the repository has never been public; there is no earlier setting to restore"
+    },
+    {
+     "s": "sibling Workers and agents",
+     "class": "sibling-workers",
+     "na": "no Worker or agent in the org holds the owner's passkey; the org App has no administration scope for visibility"
+    },
+    {
+     "s": "construct the capability",
+     "class": "construct",
+     "na": "sudo mode is a passkey challenge GitHub issues to the owner's authenticator and cannot be built around; the default below is in effect"
+    },
+    {
+     "s": "REPO-STANDARD-1 (2026-11-25): PATCH private=false by the tick Worker's administration App, sent only for repositories named under visibility.make_public in github/repo-standard.json (seed)",
+     "result": "built (applyStandard, tested against a faked GitHub); not yet exercised live. The earlier note that the App has no scope for visibility was never tested against the API: changing visibility is covered by Administration: write, and the passkey challenge belongs to the web page, not to the REST call. Until it is read back, seed stays private WITH nine workflows, which the Free plan bills; repostd --live reports it red",
+     "class": "construct"
+    }
+   ],
+   "reason": "changing a repository's visibility needs GitHub sudo mode, which only the owner's passkey or authenticator code opens",
+   "default": "ultrastable/seed is a private template usable by org members; ultrastable/ultrastable stays a public template too, so the /setup Make my copy link keeps working; nothing waits",
+   "probe": "cmd:python3 scripts/check_org_repos.py"
+  },
+  {
+   "id": "tenant-repo-unlearn",
+   "surfaces": [
+    {
+     "s": "tenant-repos.yml with ORG_ADMIN_TOKEN and LANE_PAT (run 45031255087, 2026-11-22)",
+     "result": "both secrets are unbound; no credential could create ultrastable/unlearn",
+     "class": "existing-credentials"
+    },
+    {
+     "s": "built a third route: the lane GitHub App mints an org installation token (scripts/lane_credential.py org-token, PR #1966), used by run 45032792103",
+     "result": "the App secrets are unbound too, so no installation token was minted; the job stopped with 'no credential could create ultrastable/unlearn'",
+     "class": "construct"
+    },
+    {
+     "s": "GITHUB_TOKEN of the workflow",
+     "result": "scoped to this repository only; GitHub does not let it create a repository in the org",
+     "class": "alternate-channel"
+    },
+    {
+     "s": "GitHub MCP create_repository from a code session",
+     "result": "excluded for this session by its harness rules; not used",
+     "class": "alternate-channel"
+    },
+    {
+     "class": "sibling-workers",
+     "s": "tick Worker GitHub App (credential store read by seed/worker/src/appaudit.js and lanemerge.js)",
+     "result": "not tried: its installation token is scoped to merging in this repository and no Worker route creates an org repository; building one waits on the App being granted administration write, which is the same owner act"
+    },
+    {
+     "class": "prior-working-config",
+     "s": "git history of tenant-repos.yml and doctrine/tenant-repos.json",
+     "na": "no tenant repository has ever been created by this workflow, so no working configuration exists to restore"
+    }
+   ],
+   "reason": "creating a repository in the org needs an org-scoped credential (a token or an App with administration write) that only an org owner can bind",
+   "default": "Unlearn keeps its code under instances/unlearn and deploy-ultrastable builds and deploys it from this repository; tenant-repos.yml retries daily and creates the repository with its history the first time any of the three routes is bound",
+   "probe": "cmd:python3 -m foundation tenantrepos --probe unlearn"
+  },
+  {
+   "id": "visitor-app-repos",
+   "surfaces": [
+    {
+     "s": "the tick Worker's own credential store, read from D1 ultrastable-org on 2026-11-25",
+     "result": "it holds a live administration-only App token (github-admin, refreshed hourly) and the code App token (github-app, writing to main the same hour); the earlier gate tenant-repo-unlearn recorded this route as not tried",
+     "class": "sibling-workers"
+    },
+    {
+     "s": "built on that: seed/worker/src/apprepos.js creates the repository with the administration App and writes to it with the code App; deploy/launch-apps.mjs reaches it through the site worker",
+     "result": "passes against a faked GitHub (seed/worker/test/apprepos.test.js, site/launchpath.test.mjs); GitHub's real answer to creating a repository with this App is first read on the daily run after deploy",
+     "class": "construct"
+    },
+    {
+     "s": "ORG_ADMIN_TOKEN, LANE_PAT and the lane App in tenant-repos.yml",
+     "result": "all three were unbound on 2026-11-22 (gate tenant-repo-unlearn); no longer used for visitor apps",
+     "class": "existing-credentials"
+    },
+    {
+     "s": "GITHUB_TOKEN of the workflow",
+     "result": "scoped to this repository only; GitHub does not let it create a repository in the org",
+     "class": "alternate-channel"
+    },
+    {
+     "s": "route around the repository: deploy the visitor's system from the kernel through the site worker's OIDC route",
+     "result": "built; a dry run on 2026-11-25 admitted the policy atlas idea (year p10 730 days) and bundled 97 modules with no credential",
+     "class": "alternate-channel"
+    },
+    {
+     "s": "git history of tenant-repos.yml",
+     "na": "no visitor app repository has been created before this change, so there is no working configuration to restore",
+     "class": "prior-working-config"
+    }
+   ],
+   "reason": "whether GitHub lets the administration App create a repository in the org, and whether the code App's installation covers a repository created after it was installed, is only known from GitHub's live answer; if either is refused the remaining act is the owner's one click at /connect/github-admin or /connect/repos",
+   "default": "every visitor app is live at ultrastable.io/s/<id> and gets its own deployed system; its change requests and ownership request are kept in its launch record with the exact thing waited on (admin-app, admin-app-scope, code-app-scope); each daily run tries again and finishes the repository the first time GitHub allows it",
+   "probe": "cmd:node deploy/launch-apps.mjs --routes"
+  },
+  {
+   "id": "org-admin-settings",
+   "surfaces": [
+    {
+     "s": "ORG_ADMIN_TOKEN in org-settings.yml",
+     "result": "unbound; the weekly run was red on every run since 2026-11-16 with nothing it could act on",
+     "class": "existing-credentials"
+    },
+    {
+     "s": "GITHUB_TOKEN of the workflow",
+     "result": "may not change repository settings or org fields",
+     "class": "alternate-channel"
+    },
+    {
+     "s": "the tick Worker's credential store (D1 ultrastable-org), read 2026-11-25",
+     "result": "holds a live administration-only App token (github-admin), the same one that now creates tenant repositories (TENANT-REPO-2)",
+     "class": "sibling-workers"
+    },
+    {
+     "s": "the tick Worker's administration App (github-admin), reached over the site's OIDC route",
+     "result": "built (seed/worker/src/apprepos.js ensureRepoSettings, deploy/repo-settings.mjs): sets delete_branch_on_merge and allow_auto_merge on every org repository; used by org-settings.yml and scripts/branch_cleanup.py when the token is absent",
+     "class": "construct"
+    },
+    {
+     "s": "git history of org-settings.yml",
+     "na": "the workflow has never run green; there is no working configuration to restore",
+     "class": "prior-working-config"
+    },
+    {
+     "s": "REPO-STANDARD-1 (2026-11-25): the same administration App, now asked for the whole standard on every repository GitHub lists (seed/worker/src/repostandard.js applyStandard; foundation/repostd.py --apply in org-settings.yml, daily)",
+     "result": "built and tested against a faked GitHub (seed/worker/test/apprepos.test.js, tests/foundation/test_repostd.py); GitHub's real answer to the App writing description, homepage, topics, security settings and a ruleset is first read on the run after deploy; a refused step is printed by name and the run is red",
+     "class": "construct"
+    }
+   ],
+   "reason": "org profile fields (name, blog, default permission) need an org-admin credential that only the owner can mint; every repository-level setting is in reach of the administration App",
+   "default": "every repository GitHub lists is put on the one standard (github/repo-standard.json: squash-only merges, auto-merge, delete_branch_on_merge, security, main ruleset, computed description, homepage and topics) by the admin App each day and when a repository is created; `python3 -m foundation repostd --live` reads it back and says what is unmeasured; org profile fields stay as they are on GitHub",
+   "probe": "cmd:python3 scripts/branch_cleanup.py --check"
+  },
+  {
+   "id": "repo-deployments-grant",
+   "surfaces": [
+    {
+     "s": "the run's own GITHUB_TOKEN in deploy-ultrastable.yml, with permissions deployments: write",
+     "result": "writes the Deployment and its status (environment production, environment_url) on ultrastable/ultrastable; it cannot write on another repository",
+     "class": "existing-credentials"
+    },
+    {
+     "s": "the tick Worker's code App (github-app), asked for a one-hour token for the one tenant repository with deployments: write (seed/worker/src/apprepos.js recordDeployment, reached over the site's OIDC route, op repo-deployment)",
+     "result": "built and tested against a faked GitHub (seed/worker/test/apprepos.test.js, test/record-deployments.test.mjs); whether the App's installation carries the Deployments: write grant is first read on the deploy after merge; when it does not, GitHub answers 422 and the route returns waiting_on code-app-scope with that sentence",
+     "class": "sibling-workers"
+    },
+    {
+     "s": "the tick Worker's administration App (github-admin)",
+     "na": "administration-only by design (REPOS-1); the Deployments API is not under Administration",
+     "class": "alternate-channel"
+    },
+    {
+     "s": "git history",
+     "na": "no deploy path has ever recorded a GitHub Deployment; there is no earlier configuration to restore",
+     "class": "prior-working-config"
+    },
+    {
+     "s": "route around it: the repository's About website (homepage) is set to the live URL by the administration App (REPO-STANDARD-1)",
+     "result": "built; this is the default in effect, and it shows where the code runs on the repository page without the Deployments grant",
+     "class": "construct"
+    }
+   ],
+   "reason": "adding a permission (Deployments: write) to the org's GitHub App is accepted on GitHub by the org owner's own account; no code can accept it",
+   "default": "every repository's About website is its live URL (repostd --apply, daily); the core repository's Deployments panel is written by the deploy run's own token; a tenant repository's panel is written as soon as the App carries the grant, with no further change",
+   "probe": "cmd:python3 -m foundation repostd --check"
+  },
+  {
+   "id": "org-read-budget-below-load",
+   "surfaces": [
+    {
+     "s": "remove the largest readers of ultrastable-org by rewriting them (existing code paths): the daily snapshot storm (#2933), reconcile and the alert settle (#2961), the free-tier history cache, the neurons-today sum and the webhook cleanup (#3097)",
+     "result": "the storm is gone (about 1.2 million rows an hour before, measured 2026-11-30); ordinary load measured 2026-12-01 was 136,000 to 705,000 rows an hour, over the limit in every hour of the day; #3097 saves up to about 65,000 rows an hour at the 16:00 hour's counts, which does not bring every hour under",
+     "class": "existing-credentials"
+    },
+    {
+     "s": "the tick's own floor (LEAN-FLOOR-1 and the one tick in three hours that runs every step under a breach)",
+     "result": "dispatch and execute run on that floor only; the 04:00 tick of 2026-11-30 dispatched 2 items and every other tick read that day dispatched 0",
+     "class": "sibling-workers"
+    },
+    {
+     "s": "raise max_rows_read_per_hour in instances/ultrastable/cost-budgets.json",
+     "na": "the limit is the owner's; an agent session does not move it. The file says it was sized so the hourly caps of all databases add up to about 4.1 million rows a day, under a 5 million a day account allowance; the account read 26.7 million rows on 2026-11-30 and kept serving queries",
+     "class": "alternate-channel"
+    },
+    {
+     "s": "git history of the limit",
+     "na": "120000 has been the limit since READ-BUDGET-1 (2026-11-16); no earlier value fits today's load either (2026-11-15 read 1.72 million rows in the day)",
+     "class": "prior-working-config"
+    },
+    {
+     "s": "build the remaining rewrites: the next readers in the 16:00 hour of 2026-12-01 were the work list for the site (6,390 rows), the ignition log (4,200) and the loop clock (3,675), with the rest spread over more than 30 statements of under 3,200 rows each",
+     "result": "not built; no single remaining statement is over 4 percent of the hour",
+     "class": "construct"
+    }
+   ],
+   "reason": "The cost guard holds the tick lean whenever the latest hourly sample of ultrastable-org is over max_rows_read_per_hour (seed/worker/src/tick.js COST_ESSENTIAL_STEPS), and lean skips dispatch and execute. With the limit at 120000 and ordinary load above it, the system does not hand out its own work; the limit is an owner-held value.",
+   "default": "The limit stays at 120000. The tick stays lean while the hourly sample is over it and runs dispatch and execute on the lean floor. Each merged rewrite lowers the load; the tick leaves lean by itself in any hour whose sample is under the limit.",
+   "probe": "grep:instances/ultrastable/cost-budgets.json::\"max_rows_read_per_hour\": 120000"
+  },
+  {
+   "id": "lane-pass-displaced-by-skipped-run",
+   "surfaces": [
+    {
+     "s": "scripts/lane.sh, the pass itself (READY-NO-RUN-1): start checks on a head where no job has run",
+     "result": "built and tested in this change; it removes the 90 minute wait of #2961 once a pass runs, and does nothing when no pass runs",
+     "class": "existing-credentials"
+    },
+    {
+     "s": "the tick Worker's own lane (seed/worker/src/lane.js), every 40 minutes",
+     "result": "it merges green pull requests and reported #2961 as red at 10:21 and 10:31 on 2026-11-30; it does not mark a draft ready with a credential that starts checks",
+     "class": "sibling-workers"
+    },
+    {
+     "s": "start a pass by hand of the workflow: POST actions/workflows/lane.yml/dispatches",
+     "result": "worked on 2026-11-30 08:37 and is what unblocked #2961 and #2950; it is a session's action, not the system's",
+     "class": "alternate-channel"
+    },
+    {
+     "s": "git history of .github/workflows/lane.yml",
+     "na": "the workflow-level concurrency group and the job-level condition have been together since LANE-DRAFT-1; there is no earlier arrangement without the displacement",
+     "class": "prior-working-config"
+    },
+    {
+     "s": "move `concurrency: {group: lane, cancel-in-progress: false}` from the workflow to the `lane` job in .github/workflows/lane.yml, so a run whose job is skipped never enters the group",
+     "na": "the file is under .github/workflows/, an owner-held path that an agent session does not edit (scripts/protected_paths.py PROTECTED)",
+     "class": "construct"
+    }
+   ],
+   "reason": "All lane runs share one workflow-level concurrency group that keeps one waiting run. The checks run of every draft fails its gate on purpose and so starts a lane run by workflow_run whose only job is skipped by its condition; that run still enters the group and cancels the waiting pull_request run that would have done the pass. Measured 2026-11-30: of the lane runs between 04:07 and 04:14, six were cancelled and three skipped and none ran; after 07:08 no pass ran until one was dispatched at 08:37, while #2950 sat green from 07:17.",
+   "default": "The workflow is unchanged. A pass still runs on every successful checks run, on the daily schedule at 05:11 UTC and when dispatched; scripts/lane.sh starts checks on a ready head with no run, and the tick Worker's lane merges green pull requests every 40 minutes.",
+   "probe": "grep:scripts/lane.sh::READY-NO-RUN-1"
+  },
+  {
+   "id": "pilot-reply-to-applicant",
+   "surfaces": [
+    {
+     "s": "site/worker.js pilotApplication and the hourly tick (pilotTally)",
+     "result": "built: applications need a contact, are stored, counted each hour and published as counts at /api/pilot/status",
+     "class": "construct"
+    },
+    {
+     "s": "existing credentials: the site Worker's declared bindings (site/wrangler.toml)",
+     "result": "declares D1, KV and no send_email binding, so the site Worker cannot send mail today",
+     "class": "existing-credentials"
+    },
+    {
+     "s": "prior working configuration",
+     "class": "prior-working-config",
+     "na": "the site Worker has never sent mail; there is no earlier mail setup to restore"
+    },
+    {
+     "s": "sibling Workers",
+     "class": "sibling-workers",
+     "result": "the dashboard Worker carries a send_email binding (seed/worker/src/handoff.js keeps it on deploy), but only for the owner's own sign-in mail; using it to write to an applicant would send the owner's identity to a stranger"
+    },
+    {
+     "s": "alternate channel: the applicant's own contact is the only route, and it is what a message would use",
+     "class": "alternate-channel",
+     "na": "every route to the applicant is a message in the owner's name; none is reversible once sent"
+    }
+   ],
+   "reason": "a reply to an applicant is egress under the boundary axiom: it publishes in the owner's name to a person outside the system",
+   "default": "the applicant's answer stays stored and counted; the pilot page says the team replies to the contact given, and /api/pilot/status shows how many fitting applications wait",
+   "probe": "grep:site/worker.js::pilotTally"
+  }
+ ]
+}

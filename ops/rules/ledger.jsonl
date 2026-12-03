@@ -3,3 +3,18 @@
 {"at": "2026-11-18T13:00:09Z", "changed": {"closed-loops/closedloop": "violated", "closed-loops/item-fields": "violated"}}
 {"at": "2026-11-18T13:00:29Z", "changed": {"closed-loops/closedloop": "ok", "closed-loops/item-fields": "ok"}}
 {"at": "2026-11-19T02:08:39Z", "changed": {"front-end-matches-back-end/spinoff-live": "unmeasured", "no-qnfo-on-pages/qnfo-live": "unmeasured", "license-notice/license-fleet": "unmeasured", "every-decision-measured/decisions-scored": "unmeasured", "single-account/singleaccount": "ok", "every-goal-has-knob/goalscheck": "ok"}}
+{"at": "2026-11-19T14:24:09Z", "changed": {"no-open-items/openloops": "ok"}}
+{"at": "2026-11-20T13:51:00Z", "changed": {"no-merge-over-red/mergeaudit": "violated"}}
+{"at": "2026-11-20T19:52:53Z", "changed": {"no-merge-over-red/mergeaudit": "ok", "no-open-items/modelwatch": "ok", "no-open-items/unattended": "ok", "held-out-rescoring/rescored": "ok", "own-database/owndb-live": "unmeasured", "hosted-tier-closed-until-proven/tenantcontrols": "ok", "visible-progress/progress": "ok", "visible-progress/progress-apps": "ok", "visible-progress/progress-live": "ok"}}
+{"at": "2026-11-21T16:48:07Z", "changed": {"no-merge-over-red/mergeaudit": "violated"}}
+{"at": "2026-11-22T09:12:13Z", "changed": {"no-merge-over-red/mergeaudit": "ok"}}
+{"at": "2026-11-25T14:23:16Z", "changed": {"front-end-matches-back-end/claims": "violated"}}
+{"at": "2026-11-25T20:31:33Z", "changed": {"front-end-matches-back-end/claims": "ok", "no-merge-over-red/mergeaudit": "violated"}}
+{"at": "2026-11-26T03:54:05Z", "changed": {"no-merge-over-red/mergeaudit": "ok"}}
+{"at": "2026-11-26T22:43:49Z", "changed": {"no-merge-over-red/mergeaudit": "violated"}}
+{"at": "2026-11-27T04:57:20Z", "changed": {"front-end-matches-back-end/claims": "violated", "front-end-matches-back-end/claimcode": "violated"}}
+{"at": "2026-11-27T10:57:35Z", "changed": {"front-end-matches-back-end/claims": "ok", "front-end-matches-back-end/claimcode": "ok", "no-merge-over-red/mergeaudit": "ok"}}
+{"at": "2026-11-30T10:59:59Z", "changed": {"front-end-matches-back-end/claims": "violated"}}
+{"at": "2026-12-01T12:09:13Z", "changed": {"front-end-matches-back-end/claims": "ok"}}
+{"at": "2026-12-02T00:32:16Z", "changed": {"no-merge-over-red/mergeaudit": "violated"}}
+{"at": "2026-12-02T07:37:39Z", "changed": {"no-merge-over-red/mergeaudit": "ok"}}

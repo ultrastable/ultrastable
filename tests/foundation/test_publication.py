@@ -68,3 +68,11 @@ class FixHeaders(unittest.TestCase):
         subprocess.run(["git", "-C", str(d), "add", "-A"], check=True)
         self.assertEqual(publication.fix_headers(d), ["foundation/new.py"])
         self.assertTrue((d / "foundation/new.py").read_text().startswith("# SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0"))
+        # SPDX-REPLACE-1: an older identifier is replaced, never stacked under the new one
+        (d / "foundation/old.py").write_text("# SPDX-License-Identifier: LicenseRef-Ultrastable\n# what it does\nx = 1\n")
+        subprocess.run(["git", "-C", str(d), "add", "-A"], check=True)
+        self.assertEqual(publication.fix_headers(d), ["foundation/old.py"])
+        t = (d / "foundation/old.py").read_text()
+        self.assertEqual(t.count("SPDX-License-Identifier"), 1)
+        self.assertTrue(t.startswith("# SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0\n# Copyright (c) Ultrastable\n# what it does\n"))
+        self.assertEqual(publication.fix_headers(d), [])                     # a second run changes nothing

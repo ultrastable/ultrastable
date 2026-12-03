@@ -17,6 +17,9 @@ def temp_root():
     (r / "doctrine").mkdir()
     for f in ("growth.json", "knobs.json", "clocks.json"):
         shutil.copy2(REPO / "doctrine" / f, r / "doctrine" / f)
+    # The product manager tunes this knob on main; the tests pin their own starting value so a live change cannot fail them.
+    c = json.loads((r / "doctrine/clocks.json").read_text()); c["chain"]["max_runs_per_day"] = 4
+    (r / "doctrine/clocks.json").write_text(json.dumps(c))
     (r / "docs/issues").mkdir(parents=True)
     return r
 
@@ -61,6 +64,26 @@ class Filing(unittest.TestCase):
         rep = pm.run(r, apply=True, now=START + 9 * DAY, use_live=False, vals=vals, stage_rows=[])
         self.assertEqual(rep["experiments"][0]["verdict"], "replace")
         self.assertEqual(rep["filed"]["growth"], ["Q-GROW-AGENT-DOCS"])
+
+    def test_weekly_report_once_a_week_with_deltas_and_three_untried_experiments(self):
+        r = temp_root()
+        item(r, "Q-GROW-MARKDOWN-PAGES", status="closed")
+        pm.run(r, apply=True, now=START + 1 * DAY, use_live=False, vals={**OK, "agent_hits_7d": 817}, stage_rows=[])
+        w1 = json.loads((r / "ops/growth/weekly.json").read_text())
+        self.assertEqual(len(w1["next_experiments"]), 3)
+        self.assertNotIn("Q-GROW-MARKDOWN-PAGES", [n["item"] for n in w1["next_experiments"]], "a running experiment is not proposed again")
+        self.assertRegex(w1["next_experiments"][0]["prediction"], r"^\w+ >= \d+ within 168 h$")
+        again = pm.run(r, apply=True, now=START + 1 * DAY + 3600, use_live=False, vals={**OK, "agent_hits_7d": 900}, stage_rows=[])
+        self.assertEqual(again["weekly"]["generated"], w1["generated"], "one report per week")
+        rep = pm.run(r, apply=True, now=START + 9 * DAY, use_live=False, vals={**OK, "agent_hits_7d": 820, "pageviews_7d": 1760}, stage_rows=[])
+        w2 = rep["weekly"]
+        self.assertEqual(w2["previous_week"], w1["week"])
+        self.assertEqual(next(m for m in w2["metrics"] if m["id"] == "pageviews_7d")["delta_pct"], 10.0)
+        self.assertEqual([(v["item"], v["verdict"]) for v in w2["verdicts"]], [("Q-GROW-MARKDOWN-PAGES", "replace")])
+        self.assertNotIn("Q-GROW-MARKDOWN-PAGES", [n["item"] for n in w2["next_experiments"]], "a replaced experiment is replaced, not repeated")
+        r2 = temp_root()
+        un = pm.run(r2, apply=True, now=START + DAY, use_live=False, vals={"growth_share": 0.45, "takeable": 0}, stage_rows=[])
+        self.assertTrue(un["weekly"]["unmeasured"]); self.assertFalse((r2 / "ops/growth/weekly.json").exists())
 
     def test_kept_experiment(self):
         ex = [{"item": "X", "metric": "agent_hits_7d", "baseline": 800, "predicted_pct": 15, "started": "2026-11-12T00:00:00Z", "check_after_days": 7, "verdict": None}]
@@ -160,7 +183,7 @@ class Clockwork(unittest.TestCase):
         self.assertEqual(st["heartbeat"]["missed"], 0)
 
     def test_heal_steps_carry_the_cloudflare_token(self):
-        for f in ("product-manager.yml", "executor.yml"):
+        for f in ("product-manager.yml", "executor.yml", "lane.yml"):
             t = (REPO / ".github/workflows" / f).read_text(encoding="utf-8")
             i = t.index("run: python3 -m foundation clock --heal --apply")
             self.assertIn("CLOUDFLARE_API_TOKEN", t[i:i + 400], f)
@@ -192,7 +215,31 @@ class Clockwork(unittest.TestCase):
         pmw = (REPO / ".github/workflows/product-manager.yml").read_text(encoding="utf-8")
         self.assertIn("foundation pm --run --apply --pr", pmw)
         self.assertIn("foundation clock --heal --apply", pmw)
+        lane = (REPO / ".github/workflows/lane.yml").read_text(encoding="utf-8")  # Q-CLOCK-LANE-HOOK: a stale stage is caught within one merge cycle
+        i = lane.index("foundation clock --heal --apply")
+        self.assertIn("timeout-minutes", lane[lane.rindex("- name:", 0, i):i])
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GrowthStarve(unittest.TestCase):
+    def test_unmeasured_metrics_file_growth_when_share_below_target(self):
+        import time
+        from foundation import pm
+        vals = {"pageviews_7d": None, "visitors_7d": None, "agent_hits_7d": None, "pilot_page_views_7d": None}
+        tgt = pm.targets(pm.REPO, vals, time.time())
+        # SELFTEST-1: read no live queue. Against main's docs/issues this went red exactly when the product manager had already filed the
+        # items, so every product-manager PR (2080, 2087) failed CI and was superseded, and the loop that refills the queue never landed.
+        from unittest import mock
+        with mock.patch.object(pm, "_items", return_value=[]), mock.patch.object(pm, "_item_exists", return_value=False):
+            self.assertEqual(pm.file_growth(pm.REPO, tgt, [], write=False), [])
+            self.assertTrue(pm.file_growth(pm.REPO, tgt, [], write=False, growth_share=0.0))
+
+
+class PassBudget(unittest.TestCase):
+    def test_optional_stages_are_deferred_once_the_budget_is_spent(self):
+        from foundation import pm
+        rep = pm.run(use_live=False, env={"PM_BUDGET_S": "0"})
+        self.assertIn("budget", json.dumps(rep.get("blindspots")))

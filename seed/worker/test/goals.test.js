@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeDb } from './d1shim.js';
-import { pullFeeds, goalsStep, seedGoals, registerTenant, reportReadings, knobValues, withKnobs, readGoals, validate, trend } from '../src/goals.js';
+import { pullFeeds, goalsStep, seedGoals, registerTenant, reportReadings, knobValues, withKnobs, readGoals, validate, trend, knobSnapshot, restoreSnapshot } from '../src/goals.js';
 import { METRICS } from '../src/tick.js';
 
 const H = 3600e3, t0 = Date.parse('2026-11-18T00:00:00Z');
@@ -101,4 +101,28 @@ test('the hourly control pass still runs when the tick is lean (a cost breach mu
   const r = await runTick(db, { config: { org_slug: 't', policy: {}, goals: cfg, cost_budgets: [{ target: 'x', max_rows_read_per_hour: 0 }] }, now: hour });
   assert.ok(r);
   assert.equal((await db.prepare('SELECT COUNT(*) n FROM goals').first()).n, 1);
+});
+
+test('PEREZ-LOPEZ-1: while an essential goal is off target, no other goal moves a knob', async () => {
+  const db = makeDb(); let ev = 0;
+  const c = { control: { essential: ['core.ev'] }, goals: [
+    { id: 'core.t', level: 'target', statement: 'x high', source: 'builtin', spec: 'x', op: '>=', target: 0.5 },
+    { id: 'core.ev', level: 'target', statement: 'ev zero', source: 'builtin', spec: 'ev', op: '<=', target: 0 }],
+    knobs: [{ id: 'core.k', goal_id: 'core.t', what: 'k', value: 4, min: 1, max: 6, step: 1, effect: -1, cooldown_h: 24, review_h: 24 }] };
+  const b = { x: async () => 0.2, ev: async () => ev };
+  ev = 3; const r = await goalsStep(db, { now: t0 }, c, { builtins: b });
+  assert.equal(r.adjusted.length, 0); assert.deepEqual(r.held, [{ goal: 'core.t', essential_off: ['core.ev'] }]);
+  ev = 0; const r2 = await goalsStep(db, { now: t0 + H }, c, { builtins: b });
+  assert.deepEqual(r2.adjusted.map(a => a.knob), ['core.k']);
+});
+test('ASHBY step 3: every knob move records a snapshot of all knobs, and restoring it undoes the step', async () => {
+  const db = makeDb(); val = 0.2;
+  await step(db, t0);
+  const row = await db.prepare("SELECT data FROM audit_log WHERE kind='goal.knob'").first();
+  const snap = JSON.parse(row.data).snapshot;
+  assert.deepEqual(snap, { 'core.k': 4 });
+  assert.deepEqual(await knobSnapshot(db), { 'core.k': 3 });
+  assert.deepEqual(await restoreSnapshot(db, snap, { now: t0 + H }), ['core.k']);
+  assert.equal((await knobValues(db, 'core'))['core.k'].value, 4);
+  assert.deepEqual(await restoreSnapshot(db, snap, { now: t0 + 2 * H }), []);  // idempotent
 });

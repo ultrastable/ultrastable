@@ -1,0 +1,93 @@
+{
+  "schema": "research-study/1",
+  "authors": [
+    "Ultrastable R&D"
+  ],
+  "institution": "Ultrastable",
+  "kind": "own R&D question set, read against the published work on graph retrieval and link prediction and regenerated from this system's own graph",
+  "seeded_by": "owner, 2026-11-25 (KGRAPH-1)",
+  "data": "The core knowledge graph this system rebuilds every day from its own work items, studies and rules (ops/kgraph), and the leads it files and settles (ops/kgraph/leads.jsonl)",
+  "id": "knowledge-graph-2026",
+  "order": 5,
+  "version": "2026-11-25",
+  "title": "Can a system find connections in its own records that nobody asked it to find?",
+  "paper_title": "A graph nobody asked for",
+  "paper_frame": "Most graph work assumes a person asks a question and the graph helps answer it. We test the other use: a system that builds the graph from everything it writes down, looks for pairs that read alike but are not linked, files each one as work, and counts how many turn out to be real.",
+  "summary": "The common view is that a knowledge graph is a search aid: you build it, then someone queries it. Microsoft's GraphRAG work (Edge and others, 2024) showed graphs help most on questions about a whole corpus, by grouping entities into communities and summarising each one. LightRAG and HippoRAG pushed the same idea toward cheaper, incremental updates. Link prediction and Swanson's old literature-based discovery go further: the useful output is the missing edge. Ashby's ultrastable system needs exactly that kind of signal, a measure that tells the second loop when the first one is stuck. So we built the graph into every system Ultrastable runs. Each tick reads only rows past a cursor, pulls out ids, rule tags and file paths without a model, then has a small model name the entities and relations in those new rows, embeds them, and summarizes each community whose members changed. The spend throttle slows this down; it never switches it off. A pair that reads alike, has no edge and shares no neighbour becomes a lead. Two leads a day at most become work items. A lead counts as kept only when a later change links the pair for real.",
+  "misperception": {
+    "belief": "A knowledge graph is a search index: it only pays off when a person asks it something.",
+    "short": "A graph only helps when someone queries it.",
+    "counter": "A graph that is rebuilt from every record and mined for missing links produces its own work, and whether that work was worth doing can be counted."
+  },
+  "perspectives": [
+    "systems",
+    "cost",
+    "quality"
+  ],
+  "limits": [
+    "Extraction. Every tick Worker now asks a small Workers AI model to name the entities and relations in its new rows, a few records per call, and embeds them in one batched call. The repository half that builds the core graph in CI still extracts ids, tags, paths and terms only.",
+    "Communities. Communities come from label propagation, not the Leiden clustering GraphRAG uses, and only communities whose membership changed are summarized again. The model's summaries are proposals and are not checked against the records yet.",
+    "Cost. AI work is scaled by the account's spend level and capped at a share of the included daily allocation; the neuron counts are estimates per call, recorded per system per day, not a meter reading.",
+    "Yield is young. A lead needs days to be acted on, so the kept share starts near zero and only means something after a few weeks of filings.",
+    "Sources. Edge et al. 2024, From Local to Global: A Graph RAG Approach to Query-Focused Summarization (arXiv 2404.16130); Guo et al. 2024, LightRAG (arXiv 2410.05779); Gutierrez et al. 2024, HippoRAG (arXiv 2405.14831); Swanson 1986, Fish oil, Raynaud's syndrome, and undiscovered public knowledge; Ashby 1952, Design for a Brain."
+  ],
+  "findings": [
+    {
+      "id": "K1",
+      "concern": "The graph keeps itself current",
+      "claim": "Every system Ultrastable runs keeps a knowledge graph of its own data, built and refreshed by its own tick, with no setup.",
+      "where": "Graph build",
+      "perspective": "systems",
+      "mechanisms": [
+        {
+          "rule": "KGRAPH-1",
+          "path": "foundation/datagraph.py",
+          "how": "the daily build reads every work item, study and rule, and a probe fails when the graph is over 36 hours old"
+        },
+        {
+          "rule": "KGRAPH-1",
+          "path": "seed/worker/src/graphai.js",
+          "how": "each tick Worker reads only rows past its cursor and files KG-LAG when it falls behind"
+        }
+      ],
+      "metric": "kg_systems_share",
+      "target": {
+        "op": ">=",
+        "value": 1
+      },
+      "prediction": "kg_systems_share >= 1 within 336 h"
+    }
+  ],
+  "essay": {
+    "dek": "Knowledge graphs are usually built to be searched. A system that mines its own graph for missing links produces work no one requested.",
+    "abstract": "Knowledge graphs are normally treated as search aids that pay off when someone asks a question. Work on GraphRAG, link prediction and literature-based discovery points to a different use: the missing edge is the product. This short paper asks whether Ultrastable's own graph, rebuilt from every record each pass, finds connections that nobody asked for, and how that could be counted.",
+    "sections": [
+      {
+        "h": "Two uses of a graph",
+        "p": [
+          "In the usual picture someone builds a graph and someone else queries it. The graph earns its keep when a question comes in. Graph-based retrieval work showed that graphs help most with questions about a whole body of text, by grouping related entities and summarising each group, and later systems made that cheaper to update."
+        ]
+      },
+      {
+        "h": "The other use",
+        "p": [
+          "Link prediction and Swanson's old method of finding unconnected literatures turn the picture around. The valuable output is an edge that is missing: two records that should be connected and are not. Nobody has to ask. A graph that is rebuilt from everything the system knows can propose such links on its own."
+        ]
+      },
+      {
+        "h": "Why this suits a self-running system",
+        "p": [
+          "A system with no person watching needs a way to notice what it has not noticed. Rebuilding the graph on every tick, and reading only the rows past a cursor so the cost stays bounded, gives it one. Each tick can also raise an alert when the graph falls behind its own data. [2]"
+        ]
+      }
+    ],
+    "records_h": "Is the graph current?",
+    "records_intro": "One finding so far. Whether the links it proposes were worth following is the next thing to count.",
+    "limits_h": "What this does not show",
+    "posts": {
+      "short": "A knowledge graph is usually built to be searched. Ours is rebuilt from every record to find links nobody asked for.",
+      "medium": "Graph work has mostly treated the graph as a search aid. A different use is to mine it for the edge that is missing. We ask whether a system that rebuilds its graph every pass can find connections on its own.",
+      "long": "A knowledge graph is normally a thing you query. Link prediction treats the missing edge as the product.\n\nOur system rebuilds its graph from every work item, study and rule on each pass. This short paper asks whether that finds anything nobody requested, and how we would know."
+    }
+  }
+}

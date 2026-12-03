@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 // Copyright (c) 2026 Rowan Brad Quni-Gudzinas. Non-commercial use free; commercial use requires a license. See LICENSE.
-// Tests for core/runner (US-SPEC-11, with US-SPEC-02, 05, 08, 09, 15 s5.3). Fake vcs and fake router; no network.
+// Tests for core/runner (US-SPEC-10, with US-SPEC-02, 05, 08, 09, 15 s5.3). Fake vcs and fake router; no network.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as claims from '../claims/index.js';
 import { createRouter } from '../router/router.js';
 import { runTick } from '../src/tick.js';
-import { parseDoerOutput, normalizePath, isProtected, DEFAULT_PROTECTED, runnerExtraSteps } from './index.js';
+import { checkPatchFile, parseDoerOutput, normalizePath, isProtected, DEFAULT_PROTECTED, runnerExtraSteps } from './index.js';
 import { setup, until, runs, states, goodPatch, approve, reject } from './testkit.js';
 
 const row = (db, sql, ...a) => db.raw.prepare(sql).get(...a);
@@ -47,7 +47,7 @@ test('happy path: planned to a DRAFT pull request, with real check results, neve
   assert.equal(router.requests[0].rung, 'medium');
 });
 
-test('doer output on a protected path is refused: decision card, nothing pushed', async () => {
+test('US-07-R09: doer output on a protected path is refused: decision card, nothing pushed', async () => {
   for (const p of ['LICENSE', 'autonomy/policy.json', '.github/workflows/ci.yml', 'core/test/no-qnfo.test.js', 'SCOPE.md', 'self/IDEA.md', 'COMMERCIAL-TERMS.md']) {
     const { db, runner, vcs } = setup({ script: { doer: [goodPatch(p)] } });
     await until(runner, db, () => done(db));
@@ -59,7 +59,7 @@ test('doer output on a protected path is refused: decision card, nothing pushed'
   }
 });
 
-test('an item whose target is protected never reaches the doer; config can add protected paths but not remove them', async () => {
+test('US-07-R09: an item whose target is protected never reaches the doer; config can add protected paths but not remove them', async () => {
   const { db, runner, router } = setup({ files: { LICENSE: 'x' } });
   db.raw.prepare(`UPDATE items SET done_check = 'target: LICENSE'`).run();
   await runner.step();
@@ -170,7 +170,7 @@ test('invalid doer JSON is retried, then refused after the limit', async () => {
   assert.match(parseDoerOutput('{"summary":"s","files":[],"x":1}', { max_files: 5, max_file_bytes: 10 }).error, /unexpected keys/);
 });
 
-test('the reviewer is a different family than the doer (real router, fake fetch)', async () => {
+test('US-10-R10 the reviewer is a different family than the doer (real router, fake fetch)', async () => {
   const config = JSON.parse(readFileSync(new URL('../router/example-config.json', import.meta.url), 'utf8'));
   const env = { PROVIDER_A_API_KEY: 'sk-test-aaaa1111', PROVIDER_B_API_KEY: 'sk-test-bbbb2222' };
   const text = { doer: goodPatch(), reviewer: approve };
@@ -238,7 +238,7 @@ test('max work in progress, enabled flag and staff-only selection', async () => 
   assert.equal((await off.runner.startRun('US-SPEC-11-1')).ok, true); // an explicit start still works
 });
 
-test('an item already claimed by someone else is not taken; priority order is respected', async () => {
+test('US-07-R09 (no claim, no change): an item already claimed by someone else is not taken; priority order is respected', async () => {
   const { db, runner } = setup({ extraItems: ['US-SPEC-11-2'] });
   db.raw.prepare(`UPDATE items SET priority = 50 WHERE id = 'US-SPEC-11-1'`).run();
   await runner.step();
@@ -302,4 +302,17 @@ test('only a keyless small model configured: the item becomes a decision card, n
   assert.match(card.what, /stronger model is needed for code changes/);
   assert.equal(db.raw.prepare(`SELECT status FROM items WHERE id = 'US-SPEC-11-1'`).get().status, 'blocked');
   assert.equal(vcs.prs.length, 0); assert.equal(runs(db).length, 0);
+});
+
+test('a patch with an uninstalled import or unparsable JSON is invalid output, and a target too big to rewrite is refused before any model call', async () => {
+  assert.match(checkPatchFile({ path: 'a.js', content: "import f from 'node-fetch';" }), /node-fetch.*not installed/);
+  assert.equal(checkPatchFile({ path: 'a.js', content: "import f from 'node-fetch';" }, ['node-fetch']), null);
+  assert.equal(checkPatchFile({ path: 'a.js', content: "import x from './x.js'; import fs from 'node:fs';" }), null);
+  assert.match(checkPatchFile({ path: 'a.json', content: '{broken' }), /not valid JSON/);
+  const inv = setup({ script: { doer: [goodPatch('core/example/widget.js', "import f from 'node-fetch';\n")] }, config: { max_doer_retries: 1 } });
+  await until(inv.runner, inv.db, () => done(inv.db));
+  assert.equal(runs(inv.db)[0].reason, 'invalid_output'); assert.equal(inv.vcs.commits.length, 0);
+  const big = setup({ files: { 'core/example/widget.js': 'x'.repeat(20000) }, config: { doer: { max_tokens: 1000 } }, script: { doer: [goodPatch()], reviewer: [approve] } });
+  await until(big.runner, big.db, () => done(big.db));
+  assert.equal(runs(big.db)[0].reason, 'target_too_large'); assert.equal(big.vcs.commits.length, 0);
 });

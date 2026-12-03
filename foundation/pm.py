@@ -14,7 +14,7 @@ One pass (doctrine/growth.json, doctrine/knobs.json, doctrine/clocks.json):
    queue items the executor takes (growth first when the mix is below target), so growth and repair are filed by the same loop, with owners, metrics and probes.
 """
 from __future__ import annotations
-import json, re, subprocess, sys
+import json, re, subprocess, sys, os, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -22,6 +22,7 @@ from . import growth as G
 
 REPO = G.REPO
 KNOBS, EXPERIMENTS, KNOBLOG, REPORT = "doctrine/knobs.json", "ops/growth/experiments.json", "ops/growth/knob-log.jsonl", "ops/growth/pm-report.json"
+WEEKLY = "ops/growth/weekly.json"   # WEEKLY-REPORT-1: one report per ISO week, read by the transparency snapshot and shown on /live
 
 
 def _now(now=None) -> float:
@@ -208,16 +209,19 @@ def _write_item(root, iid, title, probe, body_text, labels, workstream, owner):
     p.write_text(json.dumps({"id": iid, "title": f"{iid}: {title}", "body": body, "labels": labels, "milestone": "Now", "workstream": workstream}, indent=2) + chr(10), encoding="utf-8")
 
 
-def file_growth(root, tgt: list[dict], experiments: list[dict], write=True) -> list[str]:
-    """For each metric behind its line, file the next idea from its bank that was not filed; a replaced experiment's metric also gets the next idea."""
+def file_growth(root, tgt: list[dict], experiments: list[dict], write=True, growth_share=None) -> list[str]:
+    """For each metric behind its line, file the next idea from its bank that was not filed; a replaced experiment's metric also gets the next idea.
+    GROWTH-STARVE-1 (2026-11-25): with no analytics reading every metric was None, `behind` was None, and the pass filed nothing for days while the
+    growth share sat at 0. An unmeasured metric now counts as behind whenever the growth share is under target, so the loop never goes quiet."""
     cfg, filed = G.load(root), []
+    starving = growth_share is not None and growth_share < cfg.get("target_growth_share", 0)
     replace = {e["metric"] for e in experiments if e.get("verdict") == "replace"}
     open_metrics = set()
     for it in _items(root):
         if cfg["label"] in it["json"].get("labels", []) and it["status"] == "open":
             open_metrics.update(_parse_item(it)["metrics"])
     for t in tgt:
-        if not (t["behind"] or t["id"] in replace) or t["id"] in open_metrics:
+        if not (t["behind"] or t["id"] in replace or (t["behind"] is None and starving)) or t["id"] in open_metrics:
             continue
         for idea in cfg["bank"].get(t["id"], []):
             iid = "Q-GROW-" + idea["id"]
@@ -253,6 +257,59 @@ def file_repairs(root, stage_rows: list[dict], ladder: list[dict], write=True) -
 
 # ---- the pass ----
 
+def week_id(now: float) -> str:
+    y, w, _ = datetime.fromtimestamp(now, timezone.utc).isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def weekly(root, vals: dict, experiments: list[dict], now: float, write=True) -> dict:
+    """WEEKLY-REPORT-1: once per ISO week, week-over-week change of every growth metric, the breaches, the verdict of each experiment
+    reviewed since the last report, and the next three experiments (metric, prediction, closing probe). An idea whose experiment was
+    replaced or is already running is never proposed again; an unmeasured week writes nothing, so the next measured pass still reports."""
+    cfg, prev = G.load(root), _read(root, WEEKLY, {})
+    wk = week_id(now)
+    if prev.get("week") == wk:
+        return prev
+    ids = [m["id"] for m in cfg["metrics"]]
+    if all(vals.get(i) is None for i in ids):
+        return {"week": wk, "unmeasured": True, "previous_week": prev.get("week")}
+    last = {m["id"]: m.get("value") for m in prev.get("metrics", [])}
+    metrics = []
+    for m in cfg["metrics"]:
+        v, b = vals.get(m["id"]), last.get(m["id"])
+        breach = None if v is None else (v < m["target"] if m["direction"] == ">=" else v > m["target"])
+        metrics.append({"id": m["id"], "value": v, "previous": b, "delta_pct": None if v is None or not b else round((v - b) / b * 100, 1), "target": m["target"], "breach": breach})
+    reported = {(v["item"], v["verdict"]) for v in prev.get("verdict_history", [])}
+    verdicts = [{"item": e["item"], "metric": e["metric"], "verdict": e["verdict"], "moved_pct": e.get("moved_pct")} for e in experiments if e.get("verdict") and (e["item"], e["verdict"]) not in reported]
+    tried = {e["item"] for e in experiments}
+    order = [m["id"] for m in metrics if m["breach"]] + [m["id"] for m in metrics if not m["breach"]]
+    nxt = []
+    for mid in order:
+        for idea in cfg["bank"].get(mid, []):
+            iid = "Q-GROW-" + idea["id"]
+            if iid in tried or any(n["item"] == iid for n in nxt):
+                continue
+            base, pct = vals.get(mid), idea.get("pct", 15)
+            nxt.append({"item": iid, "title": idea["title"], "metric": mid,
+                        "prediction": f"{mid} >= {int(base * (1 + pct / 100))} within 168 h" if base is not None else f"{mid} rises {pct} percent within 168 h of its first measured value",
+                        "closing_probe": idea["probe"]})
+            break
+    for mid in order:   # second sweep fills the three slots when fewer than three metrics have an untried idea
+        for idea in cfg["bank"].get(mid, []):
+            iid = "Q-GROW-" + idea["id"]
+            if len(nxt) < 3 and iid not in tried and not any(n["item"] == iid for n in nxt):
+                base, pct = vals.get(mid), idea.get("pct", 15)
+                nxt.append({"item": iid, "title": idea["title"], "metric": mid,
+                            "prediction": f"{mid} >= {int(base * (1 + pct / 100))} within 168 h" if base is not None else f"{mid} rises {pct} percent within 168 h of its first measured value",
+                            "closing_probe": idea["probe"]})
+    rep = {"week": wk, "generated": _iso(now), "previous_week": prev.get("week"), "metrics": metrics, "breaches": [m["id"] for m in metrics if m["breach"]],
+           "verdicts": verdicts, "next_experiments": nxt[:3],
+           "verdict_history": (prev.get("verdict_history", []) + [{"item": v["item"], "verdict": v["verdict"]} for v in verdicts])[-200:]}
+    if write:
+        _write(root, WEEKLY, rep)
+    return rep
+
+
 def measure(root, use_live=True, env=None) -> dict:
     from . import clockwork
     snap = G.snapshot(root, use_live=use_live, env=env)
@@ -271,34 +328,49 @@ def run(root=REPO, apply=False, now=None, use_live=True, env=None, vals=None, st
     from . import clock, clockwork
     now = _now(now)
     cfgc = clock.load(root)
+    t0 = time.monotonic()
+    budget = float((env or os.environ).get("PM_BUDGET_S", "300"))
+    def stage(name, fn, fallback):
+        """PM-BUDGET-1: every stage prints its time, and an optional stage starting past the budget is deferred, so the pass finishes inside
+        its job's timeout. Before this, product-manager.yml was cancelled at 8 minutes on every run with no line saying which stage hung."""
+        if time.monotonic() - t0 > budget:
+            print(f"pm: {name} deferred, budget {budget:.0f} s spent", file=sys.stderr, flush=True)
+            return fallback({"deferred": f"pass budget of {budget:.0f} s spent"})
+        s0 = time.monotonic()
+        try:
+            return fn()
+        except Exception as e:  # an unmeasured loop is a finding, never a crash of the pass
+            return fallback({"error": type(e).__name__ + ": " + str(e)[:160]})
+        finally:
+            print(f"pm: {name} {time.monotonic() - s0:.1f} s", file=sys.stderr, flush=True)
     vals = measure(root, use_live, env) if vals is None else vals
+    print(f"pm: measure {time.monotonic() - t0:.1f} s", file=sys.stderr, flush=True)
     tgt = targets(root, vals, now)
     ex = sync_experiments(root, vals, now)
     ex = review_experiments(ex, vals, now, guards_ok=True)
     tuned = tune(root, vals, now, write=apply)
     stage_rows = clockwork.stages(root, now) if stage_rows is None else stage_rows
-    growth_filed = file_growth(root, tgt, ex, write=apply)
+    growth_filed = file_growth(root, tgt, ex, write=apply, growth_share=vals.get("growth_share"))
     repair_filed = file_repairs(root, stage_rows, cfgc["escalation"], write=apply)
     # INSIGHT-1: the per-page analytics loop (trends, findings, growth items, settled outcomes, self-tuned threshold) runs inside the pass.
     from . import insight
-    try:
-        ins = insight.run(root, apply=apply, now=now, use_live=use_live, env=env)
-    except Exception as e:  # an unmeasured loop is a finding, never a crash of the pass
-        ins = {"measured": False, "why": type(e).__name__ + ": " + str(e)[:160], "filed": []}
+    ins = stage("insight", lambda: insight.run(root, apply=apply, now=now, use_live=use_live, env=env),
+                lambda w: {"measured": False, "why": w.get("error") or w["deferred"], "filed": []})
     # UIUX-1: the UI/UX manager (audit status, path funnels, A/B verdicts, front-end fix items) runs in the same daily pass.
     from . import uiux
-    try:
-        ui = uiux.tick(root, apply=apply)
-    except Exception as e:  # an unmeasured loop is a finding, never a crash of the pass
-        ui = {"status": {"unmeasured": [type(e).__name__ + ": " + str(e)[:160]]}, "filed": []}
+    ui = stage("uiux", lambda: uiux.tick(root, apply=apply), lambda w: {"status": {"unmeasured": [w.get("error") or w["deferred"]]}, "filed": []})
     # CODE-ONLY-ORDER: a decision recorded without a code consumer becomes a work item in the same pass.
     from . import standingorder
     try:
         order_filed = standingorder.file_items(root) if apply else []
     except Exception as e:  # never crash the pass; the CI check still fails the change
         order_filed = [f"error: {type(e).__name__}"]
-    rep = {"generated": _iso(now), "targets": tgt, "experiments": ex, "knobs": {"values": {k["id"]: knob_value(root, k) for k in _read(root, KNOBS, {"knobs": []})["knobs"]}, "last": tuned},
+    # BLINDSPOT-1: the blind-spot clocks (domain expiry, backup and restore drill, closed ledger, overdue sweeps) run in the same daily pass.
+    from . import blindspots
+    bs = stage("blindspots", lambda: blindspots.tick(root, apply=apply, live=use_live, env=env), lambda w: {**w, "filed": []})
+    rep = {"generated": _iso(now), "blindspots": bs, "targets": tgt, "experiments": ex, "knobs": {"values": {k["id"]: knob_value(root, k) for k in _read(root, KNOBS, {"knobs": []})["knobs"]}, "last": tuned},
            "filed": {"growth": growth_filed, "repair": repair_filed, "insight": ins.get("filed", []), "uiux": ui.get("filed", []), "order": order_filed}, "insight": ins, "uiux": {"filed": ui.get("filed", []), "blocking": ui["status"].get("findings_blocking"), "happy_path_pass_share": ui["status"].get("happy_path_pass_share"), "unmeasured": ui["status"].get("unmeasured", [])}, "stages": [{"id": s["id"], "status": s["status"], "missed": s["missed"]} for s in stage_rows]}
+    rep["weekly"] = weekly(root, vals, ex, now, write=apply)
     if apply and ex != _read(root, EXPERIMENTS, {"experiments": []}).get("experiments"):
         _write(root, EXPERIMENTS, {"experiments": ex})   # state that persists; the report itself is recomputed from live measurements, so a quiet day changes no file
     return rep

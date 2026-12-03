@@ -1,0 +1,6 @@
+{
+  "_doc": "COVERAGE-1: knobs for foundation/coverage.py. The component inventory is derived (fleet map, GitHub workflows, loop registry, manager roles), never listed here, so new components are enrolled without a change to this file.",
+  "version": "1.0.0",
+  "max_items_per_run": 30,
+  "min_window_hours": 36
+}

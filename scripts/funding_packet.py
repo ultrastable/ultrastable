@@ -2,14 +2,14 @@
 """Validate application packets against the funding registry and write a status tracker.
 
 Usage: funding_packet.py [--today YYYY-MM-DD] [--out STATUS.md]
-Each business/funding/applications/<name>/packet.json names a registry id. Findings: unknown registry id,
+Each instances/ultrastable/funding/applications/<name>/packet.json names a registry id. Findings: unknown registry id,
 banned term in an answer, missing field, stale verification, prerequisite not met. A packet with an
 applicant.json whose identity fields are all set and every prerequisite met is `ready`.
 Exit 0 when the check ran; findings are printed as JSON and never swallowed.
 """
 import argparse, datetime, json, pathlib, re, sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent / "business" / "funding"
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "instances" / "ultrastable" / "funding"
 REQUIRED = ["registry_id", "program", "status", "form_url", "verified_on", "prerequisites", "answers", "submit_steps", "default_in_effect", "closing_probe"]
 STATUSES = {"drafted", "ready", "submitted", "decided", "rejected"}
 
@@ -67,7 +67,7 @@ def main():
         state, unmet, f = evaluate(path, pk, reg_ids, today)
         findings += f
         rows.append(f"| {path.parent.name} | {pk.get('registry_id')} | {state} | {', '.join(unmet) or 'none'} | {pk.get('verified_on')} | {pk.get('closing_probe')} |")
-    ev = pathlib.Path(__file__).resolve().parent.parent / "business" / "investor" / "evidence.json"
+    ev = pathlib.Path(__file__).resolve().parent.parent / "instances" / "ultrastable" / "funding" / "evidence.json"
     if not ev.is_file():
         findings.append({"packet": "*", "kind": "no-evidence", "detail": "run python3 -m foundation components --evidence"})
     else:

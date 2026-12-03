@@ -20,22 +20,30 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with: {node-version: 22}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with: {node-version: 24}
       - name: Probe and guard
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node deploy/cost-probe.mjs
+      - name: Cloudflare account posture (CF-POSTURE-1)
+        if: ${{ !cancelled() }}  # the posture reading does not depend on the cost probe: one failing must not hide the other
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 -m foundation cfposture --probe --apply
       - name: Criticality tick (CRITICALITY-1)
         run: python3 -m foundation criticality --tick --apply
       - name: Ultrastability tick (ULTRASTABILITY-1)
         run: |
           python3 -m foundation ultrastability --tenants --apply
           python3 -m foundation ultrastability --tick --apply
+          python3 -m foundation ultrastability --data --apply  # ONE-YEAR-READY-1: page shows the readings this tick wrote
           python3 -m foundation selfmodel --apply
       - name: Record
         run: |
           git config user.name "ultrastable-bot"; git config user.email "bot@users.noreply.github.com"
-          git add ops/cost.jsonl ops/criticality.jsonl ops/ultrastability.jsonl site/self-data.js ops/tenants doctrine/clocks.json ops/provenance.jsonl docs/issues
+          python3 -m foundation balance --gate --apply  # FLOW-BALANCE-1: the one filing gate before any item lands
+          if [ -f ops/balance-held.jsonl ]; then git add ops/balance-held.jsonl; fi
+          git add ops/cost.jsonl ops/cf-posture.json ops/criticality.jsonl ops/ultrastability.jsonl site/ultrastability-data.js doctrine/ultrastability.json site/self-data.js ops/tenants doctrine/clocks.json ops/provenance.jsonl docs/issues
           git diff --cached --quiet || { git commit -m "cost-guard: daily reading"; python3 tools/push_main.py; }

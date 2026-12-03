@@ -18,6 +18,48 @@
         "state": "live",
         "what": "site analytics, dashboard state, the published transparency snapshot",
         "key": "ops"
+      },
+      {
+        "name": "ultrastable-unlearn",
+        "id": "ef788db7-0a0c-4c5d-921d-18a596a15945",
+        "state": "live",
+        "what": "Unlearn tenant: explorations, coach notes, move weights, beats (instances/unlearn); created 2026-11-21",
+        "key": "unlearn"
+      },
+      {
+        "name": "ultrastable-what-works",
+        "id": "c915e72c-5b9c-45aa-b86e-bbd9e5246755",
+        "state": "live",
+        "what": "What Works tenant: citation checks, leads, grades, grade changes, reader guesses, beats (instances/what-works); created 2026-11-25",
+        "key": "what-works"
+      },
+      {
+        "name": "ultrastable-spinoffs",
+        "id": "7daf8b68-8516-42a8-b7c4-68fd00d10e24",
+        "state": "live",
+        "what": "spinoff app events (spinoffs/schema.sql); the database in the ultrastable account, created 2026-11-20",
+        "key": "spinoffs"
+      },
+      {
+        "name": "ultrastable-replication-ledger",
+        "id": "c59cdeca-7f57-4edd-ac7e-256ab07fab57",
+        "state": "live",
+        "what": "Replication Ledger tenant: discovered findings, machine-read attempts, leads, retraction flags, Crossref checks, standing changes, beats (instances/replication-ledger); created 2026-11-25",
+        "key": "replication-ledger"
+      },
+      {
+        "name": "ultrastable-base-rates",
+        "id": "90a747d3-68ab-4930-9dad-cd7af8fe9385",
+        "state": "live",
+        "what": "base-rates tenant: beats (ultrastable/base-rates); created 2026-11-26",
+        "key": "base-rates"
+      },
+      {
+        "name": "ultrastable-open-questions",
+        "id": "7b50f33e-9493-4536-bcc2-c330dbabb6b6",
+        "state": "live",
+        "what": "open-questions tenant: beats (ultrastable/open-questions); created 2026-11-26",
+        "key": "open-questions"
       }
     ],
     "kv": [
@@ -45,13 +87,13 @@
     "r2": [
       {
         "name": "ultrastable-git",
-        "state": "planned",
-        "what": "bundles and backups of the repositories (ACCOUNT-SPLIT-2: R2 is not yet enabled on the ultrastable account; the copy in the retired account is kept)"
+        "state": "live",
+        "what": "bundles and backups of the repositories, and the weekly D1 and KV dumps under backups/ (foundation/backup.py); created 2026-11-19"
       },
       {
         "name": "ultrastable-audit",
-        "state": "planned",
-        "what": "AUDIT-CHAIN-1: sealed, hash-chained audit segments (R2 needs enabling on the account; until then the same segments go to the ops repository under ledger/)"
+        "state": "live",
+        "what": "AUDIT-CHAIN-1 sealed audit segments, and D1-SNAPSHOT-1 daily copies of ultrastable-org under backups/d1/ (seed/worker/src/d1snapshot.js); created 2026-11-22"
       }
     ],
     "queues": [
@@ -114,7 +156,8 @@
           "GITHUB_DISPATCH_TOKEN",
           "GITHUB_WEBHOOK_SECRET",
           "ANALYTICS_TOKEN",
-          "INTERNAL_DEPLOY_KEY"
+          "INTERNAL_DEPLOY_KEY",
+          "CF_ALERT_SECRET"
         ],
         "vars": {
           "ZERO_ACTIONS": "1"
@@ -128,7 +171,7 @@
       "id": "ultrastable-site",
       "state": "live",
       "role": "public site, read-only live record, agent surfaces (/mcp, discovery documents), control-plane API /api/v1 and /ops dashboard (reads ORG live)",
-      "main": "site/worker.js",
+      "main": "site/edge.js",
       "compatibility_date": "2026-11-12",
       "routes": [
         "ultrastable.io",
@@ -160,7 +203,10 @@
           "CF_DEPLOY_TOKEN",
           "CF_ACCOUNT_ID"
         ],
-        "vars": {}
+        "vars": {
+          "CF_PLAN": "paid",
+          "BUDGET_USD_PER_MONTH": "30"
+        }
       },
       "crons": [
         "17 * * * *"
@@ -195,7 +241,9 @@
           "FLEET_TOKEN"
         ],
         "vars": {
-          "GITHUB_REPO": "ultrastable/ultrastable"
+          "GITHUB_REPO": "ultrastable/ultrastable",
+          "CF_PLAN": "paid",
+          "BUDGET_USD_PER_MONTH": "30"
         },
         "var_names": [
           "MAIL_FROM",
@@ -248,6 +296,144 @@
           "TENANT_BUDGETS": "{\"selftest\":{\"day\":{\"requests\":2000,\"reads\":100000,\"writes\":2000}}}"
         }
       }
+    },
+    {
+      "id": "ultrastable-unlearn",
+      "pulse": "https://unlearn.ultrastable.app/pulse/watch",
+      "state": "live",
+      "role": "Unlearn tenant app (ultrastable/unlearn): coaching moves for the adult beside a curious child; hourly beat re-learns move weights, measures, opens the next phase when its gates hold, prunes by retention",
+      "main": "worker/index.js",
+      "source": {
+        "repo": "ultrastable/unlearn",
+        "ref": "main"
+      },
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "41 * * * *"
+      ],
+      "public": false,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-unlearn"
+        },
+        "ai": [
+          "AI"
+        ]
+      },
+      "routes": [
+        "unlearn.ultrastable.app"
+      ]
+    },
+    {
+      "id": "ultrastable-what-works",
+      "pulse": "https://what-works.ultrastable.app/pulse/watch",
+      "state": "live",
+      "role": "What Works tenant app (ultrastable/what-works): a living atlas of what works in public policy; hourly beat resolves citations, searches OpenAlex, Europe PMC and Crossref, reads new trials in under a verbatim-quote guard, re-grades every programme and logs each move",
+      "main": "worker/index.js",
+      "source": {
+        "repo": "ultrastable/what-works",
+        "ref": "main"
+      },
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "17 * * * *"
+      ],
+      "public": false,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-what-works"
+        },
+        "ai": [
+          "AI"
+        ]
+      },
+      "routes": [
+        "what-works.ultrastable.app"
+      ]
+    },
+    {
+      "id": "ultrastable-spinoffs",
+      "state": "live",
+      "role": "spinoff apps on *.ultrastable.app (SPINOFF-1): serves the registry bundle, answers 410 for retired apps; the zone route *.ultrastable.app/* names this script (a zone route, not a custom domain: it is not re-attached by the deployer, so the worker is listed as not public)",
+      "main": "spinoffs/worker.js",
+      "compatibility_date": "2026-11-04",
+      "public": false,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-spinoffs"
+        }
+      }
+    },
+    {
+      "id": "ultrastable-replication-ledger",
+      "pulse": "https://replication-ledger.ultrastable.app/pulse/watch",
+      "state": "live",
+      "role": "Replication Ledger tenant app (moving to ultrastable/replication-ledger): which landmark findings held up when replicated and which failed, across many fields; hourly beat searches OpenAlex for new replications of every finding and for landmark originals not yet held, files an attempt only under a verbatim-quote guard, checks citations at Crossref, recomputes standings and logs each move; reader pages with a guess-first reveal, /changes and /feed.json",
+      "main": "instances/replication-ledger/worker/index.js",
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "9 2 * * 1"
+      ],
+      "public": false,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-replication-ledger"
+        },
+        "ai": [
+          "AI"
+        ]
+      },
+      "routes": [
+        "replication-ledger.ultrastable.app"
+      ]
+    },
+    {
+      "id": "ultrastable-base-rates",
+      "pulse": "https://base-rates.ultrastable.app/health",
+      "state": "live",
+      "role": "Base Rates tenant app (ultrastable/base-rates): graded base rates from cited sources; hourly beat",
+      "main": "worker/index.js",
+      "source": {
+        "repo": "ultrastable/base-rates",
+        "ref": "main"
+      },
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "8 * * * *"
+      ],
+      "public": true,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-base-rates"
+        }
+      },
+      "routes": [
+        "base-rates.ultrastable.app"
+      ]
+    },
+    {
+      "id": "ultrastable-open-questions",
+      "pulse": "https://open-questions.ultrastable.app/health",
+      "state": "live",
+      "role": "Open Questions tenant app (ultrastable/open-questions): open research questions from cited sources; hourly beat",
+      "main": "worker/index.js",
+      "source": {
+        "repo": "ultrastable/open-questions",
+        "ref": "main"
+      },
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "9 2 * * 1"
+      ],
+      "public": true,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-open-questions"
+        }
+      },
+      "routes": [
+        "open-questions.ultrastable.app"
+      ]
     }
   ],
   "edit_path": [

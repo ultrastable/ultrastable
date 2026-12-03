@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# PREPUSH-1: the two checks that failed PR 3105 three times in CI, run before the push instead of after it.
+# Installed by the SessionStart hook in .claude/settings.json (git config core.hooksPath .githooks).
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+before=$(git status --porcelain)
+./scripts/regen_generated.sh >/dev/null 2>&1
+after=$(git status --porcelain)
+if [ "$before" != "$after" ]; then
+  echo "PREPUSH-1: regen_generated.sh changed files; commit them and push again:" >&2
+  diff <(echo "$before") <(echo "$after") | grep '^>' >&2
+  exit 1
+fi
+python3 -m foundation standingorder --check || { echo "PREPUSH-1: standingorder check failed" >&2; exit 1; }
+python3 -m foundation writeback check || { echo "PREPUSH-1: writeback check failed; run writeback record (it fills the session itself)" >&2; exit 1; }

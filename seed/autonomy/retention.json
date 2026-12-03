@@ -25,11 +25,20 @@
       "keep": "state",
       "reason": "AI-ROUTER-1: one row per kind and model, the routing memory"
     },
+    "airouter_retired": {
+      "keep": "state",
+      "reason": "AIROUTER-NO-RUN-1: one row per model the platform reported as deprecated; read with a 7 day window, at most one row per model"
+    },
     "social_posted": {
       "column": "at",
       "keep_days": 400,
       "reason": "REACH-1: one row per post and channel; the publisher reads this week, the reach loop reads a year",
       "archive": true
+    },
+    "human_inbox": {
+      "column": "at",
+      "keep_days": 90,
+      "reason": "SOCIAL-MODULE-1: public replies and mentions with the author hashed; read while they are new, never needed after a quarter"
     },
     "_migrations": {
       "keep": "state",
@@ -237,6 +246,13 @@
       "reason": "GOALS-1: every knob change with its prediction and verdict; each is also a hash-chained audit row",
       "archive": true
     },
+    "goal_interference": {
+      "column": "at",
+      "unit": "ms",
+      "keep_days": 90,
+      "reason": "ASHBY-KERNEL-1: one row per variable a knob change upset, with its verdict; the goal loop reads 90 days of them and each veto and settlement is also a hash-chained audit row",
+      "archive": true
+    },
     "goals": {
       "keep": "state",
       "reason": "GOALS-1: one row per goal; retired goals stay so a goal's history is never lost"
@@ -244,6 +260,105 @@
     "goal_knobs": {
       "keep": "state",
       "reason": "GOALS-1: one row per knob with its current value; bounded by the tenant limit of 80"
+    },
+    "goal_knob_gates": {
+      "keep": "state",
+      "reason": "ASHBY-GATING-LIVE-1: one row per knob per situation (lean, normal) with the value learned there; bounded by twice the tenant knob limit of 80"
+    },
+    "orch_runs": {
+      "keep": "state",
+      "reason": "ORCHESTRATE-1: one row per planned run, at most two per work item; the record of what the orchestrator did with it"
+    },
+    "orch_steps": {
+      "keep": "state",
+      "reason": "ORCHESTRATE-1: at most six rows per run; a finished step holds the files the run's PR carries"
+    },
+    "stickiness_state": {
+      "keep": "state",
+      "reason": "STICKY-1: one row per system, rewritten every pass by the tick step stickiness"
+    },
+    "stickiness_series": {
+      "keep": "state",
+      "reason": "STICKY-1: one row per system per day; the step itself deletes rows older than 400 days"
+    },
+    "progress_cadence": {
+      "keep": "state",
+      "reason": "PROGRESS-1: one row per system, rewritten every pass by the tick step progress"
+    },
+    "trust_ledger_backup_0027": {
+      "keep": "state",
+      "reason": "OL-20261118-4: one-time copy of trust_ledger taken by migration 0027 before the key rebuild; one row per surface and action class, never written again"
+    },
+    "trust_ledger_v2": {
+      "keep": "state",
+      "reason": "OL-20261118-4: exists only inside migration 0027's batch and is renamed to trust_ledger before the batch ends"
+    },
+    "cf_alerts": {
+      "column": "at",
+      "keep_days": 30,
+      "reason": "CF-ALERTS-1: one row per Cloudflare alert; settling reads the last day per type, so 30 days is ample"
+    },
+    "kg_nodes": {
+      "keep": "state",
+      "reason": "DATAGRAPH-1: one row per record of the system's own data; bi-temporal (valid_to closes a row that left the data), bounded by max_rows_total per pass"
+    },
+    "kg_edges": {
+      "keep": "state",
+      "reason": "DATAGRAPH-1: one row per connection between records, bounded by the nodes; proposed leads are settled kept or rejected within 14 days"
+    },
+    "kg_insights": {
+      "keep": "state",
+      "reason": "DATAGRAPH-1: current insights only; each pass rewrites them and deletes the ones that no longer fire"
+    },
+    "kg_runs": {
+      "keep": "managed",
+      "reason": "DATAGRAPH-1: one row per graph pass, pruned to 400 days by seed/worker/src/datagraph.js"
+    },
+    "kg_vec": {
+      "keep": "state",
+      "reason": "KGRAPH-AI-1: one embedding per live graph node, rewritten when the node changes"
+    },
+    "kg_summaries": {
+      "keep": "state",
+      "reason": "KGRAPH-AI-1: one summary per community insight"
+    },
+    "kg_ai_cursor": {
+      "keep": "state",
+      "reason": "KGRAPH-AI-1: one cursor row"
+    },
+    "kg_cost": {
+      "keep": "managed",
+      "reason": "KGRAPH-AI-1: one row per day of graph AI cost"
+    },
+    "kg_sources": {
+      "keep": "managed",
+      "reason": "Tenant engine seed/worker/src/knowledge.js (DATAGRAPH-1 built rows): one hash per source record; retired rows pruned after retain_days by runKg"
+    },
+    "kg_state": {
+      "keep": "state",
+      "reason": "Tenant engine seed/worker/src/knowledge.js: a handful of keys per tenant (last analysis, kind weights)"
+    },
+    "directory_registration": {
+      "keep": "state",
+      "reason": "DISCOVER-1 / BOOT-4: one row (id 1), the directory's last answer to this system's registration"
+    },
+    "loop_switches": {
+      "keep": "state",
+      "reason": "KILL-SWITCH-1: one row per loop that is switched off now; a row past its `until` no longer counts"
+    },
+    "switch_drills": {
+      "column": "at",
+      "keep_days": 400
+    },
+    "plans": {
+      "column": "created_at",
+      "unit": "ms",
+      "keep_days": 90,
+      "reason": "PLAN-1: one row per goal plan; the gate reads the last plan of a goal and the next plan mutates its approach from the earlier attempts, so 90 days of attempts is ample"
+    },
+    "plan_tasks": {
+      "keep": "managed",
+      "reason": "PLAN-1: edges from a plan to its items; the items carry their own retention and the rows are only read while their plan is live"
     }
   }
 }

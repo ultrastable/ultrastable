@@ -36,6 +36,13 @@ class PolicyTests(unittest.TestCase):
         for s, a, act in bs.gated_actions(POLICY):
             self.assertFalse(act.get("reversible_path"))
 
+    def test_us_06_r12_the_validator_refuses_an_execute_ceiling_on_money_legal_outreach_and_secrets(self):
+        for surface in ("money", "legal", "outreach", "secrets"):
+            p = json.loads(json.dumps(POLICY))
+            p["surfaces"][surface]["max_permission"] = "execute"
+            problems = bs.validate_policy(p)
+            self.assertIn(f"{surface}: ceiling must be below execute", problems)
+
     def test_bad_policy_is_caught(self):
         p = json.loads(json.dumps(POLICY))
         p["surfaces"]["money"]["start_rung"] = "autonomous"
@@ -93,6 +100,7 @@ class BootTests(Hermetic):
             self.assertTrue(any(i["id"] == "KIT-7" for i in items))  # analytics are standard issue
 
     def test_idempotent(self):
+        """US-01-R05: running the seed twice changes nothing."""
         with tempfile.TemporaryDirectory() as d:
             self.boot(Path(d)); a = (Path(d) / "org/backlog.json").read_text()
             bs.main(["--root", d, "--dry-run"]); b = (Path(d) / "org/backlog.json").read_text()
@@ -158,12 +166,12 @@ class SurfaceTests(BootTests):
 
 
 class GhAdminOrgTests(unittest.TestCase):
-    """BG-13: a local gh login with admin:org counts as the org-admin credential."""
+    """BG-13: a gh sign-in with admin:org counts as the org-admin credential on a server-side host only (OL-20261112-93)."""
 
-    def _run(self, rc, out):
+    def _run(self, rc, out, env=None):
         from unittest import mock
         r = mock.Mock(returncode=rc, stdout=out, stderr="")
-        with mock.patch.object(bs.shutil, "which", return_value="gh"),              mock.patch.object(bs.subprocess, "run", return_value=r):
+        with mock.patch.dict(bs.os.environ, {"GITHUB_ACTIONS": "true"} if env is None else env, clear=True), mock.patch.object(bs.shutil, "which", return_value="gh"),              mock.patch.object(bs.subprocess, "run", return_value=r):
             return bs.Boot._gh_admin_org()
 
     def test_admin_org_scope(self):
@@ -174,3 +182,7 @@ class GhAdminOrgTests(unittest.TestCase):
 
     def test_not_logged_in(self):
         self.assertFalse(self._run(1, "not logged in"))
+
+    def test_a_sign_in_on_a_host_that_is_not_server_side_is_not_a_route(self):
+        self.assertFalse(self._run(0, "Token scopes: 'admin:org', 'repo'", env={}))
+        self.assertTrue(self._run(0, "Token scopes: 'admin:org', 'repo'", env={"CLAUDE_CODE_REMOTE": "true"}))

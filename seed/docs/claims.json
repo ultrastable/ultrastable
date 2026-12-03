@@ -20,7 +20,7 @@
    "surface": "README.md"
   },
   {
-   "claim": "seed-py-tests: 39",
+   "claim": "seed-py-tests: 188",
    "detail": "",
    "how": "generated from code: {\"n\": {\"py_tests\": [\"tests\"]}}",
    "id": "seed-py-tests",
@@ -74,6 +74,8 @@
  "summary": {
   "drift": 0,
   "pass": 6,
+  "sentences": 2,
+  "text_only": 1,
   "total": 6
  }
 }

@@ -4,6 +4,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import bundle from "../registry.js";
 import { handle, cleanDomain, runChecks } from "../worker.js";
+import { readFileSync } from "node:fs";
+
+// DEPTH-1 retired every shallow app from the live bundle; the serving mechanics are still tested against those apps as fixtures.
+const fixture = JSON.parse(readFileSync(new URL("./fixture-apps.json", import.meta.url), "utf8"));
+Object.assign(bundle.apps, fixture.apps);
+Object.assign(bundle.boards, fixture.boards);
+bundle.retired.splice(0, bundle.retired.length, "retired-fixture");
 
 const fakeFetch = async (url, o = {}) => {
   const u = String(url);
@@ -69,4 +76,17 @@ test("CHILD-LINK-1: every live spinoff answers the child health contract for its
     assert.equal(j.ok, true); assert.equal(j.child, slug); assert.equal(j.parent, "ultrastable"); assert.equal(j.level, 1);
   }
   assert.equal((await handle(new Request("https://nope.ultrastable.app/health"), {})).status, 404, "an unknown child has no health");
+});
+
+test("curated-list serves items, manifest, metrics and escapes markup (DIRECTED-LAUNCH-1)", async () => {
+  const base = "https://curated-fixture.ultrastable.app";
+  const page = await (await handle(new Request(base + "/"), {})).text();
+  assert.match(page, /Curated Fixture/); assert.doesNotMatch(page, /<b>x<\/b>/); assert.match(page, /&lt;b&gt;x&lt;\/b&gt;/);
+  const items = await (await handle(new Request(base + "/api/items"), {})).json();
+  assert.equal(items.items.length, 2);
+  const m = await (await handle(new Request(base + "/.well-known/ultrastable.json"), {})).json();
+  assert.equal(m.url, base + "/"); assert.equal(m.discoverable, true);
+  assert.equal((await (await handle(new Request(base + "/api/metrics"), {})).json()).items, 2);
+  assert.equal((await handle(new Request(base + "/nope"), {})).status, 404);
+  assert.equal((await handle(new Request(base + "/health"), {})).status, 200);
 });

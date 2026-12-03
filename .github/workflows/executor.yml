@@ -24,17 +24,19 @@ permissions:
   pull-requests: write
   issues: write
   actions: write
-  models: read  # FREE-LLM-1: GitHub Models over the built-in token, the first and free rung of the code-agent ladder
+  id-token: write  # AI-OIDC-1: Workers AI through the site Worker's /__internal/cf route; the repo's Cloudflare secrets name the retired account
 jobs:
   # SPARK-QUEUE-1: the chain cap is decided outside the executor's concurrency group, so a capped spark never displaces a queued dispatch (measured 2026-11-17: capped workflow_run sparks cancelled manual and Worker dispatches)
   spark:
-    if: ${{ vars.HALT != '1' }}  # HALT-1
+    # SPARK-REAL-RUN-1, measured 2026-12-01 20:45 to 22:15 UTC: 83 sparks ran, each 21 s on a runner, and every one decided not to go. They follow
+    # every finished lane run, and 66 of 84 lane runs in that window were skipped or cancelled and had done nothing. A spark now follows only a run that succeeded.
+    if: ${{ vars.HALT != '1' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}  # HALT-1
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     outputs:
       go: ${{ steps.spark.outputs.go }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
       - name: Spark gate (EXEC-SPARK-1)
@@ -57,7 +59,7 @@ jobs:
       group: executor
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
           fetch-depth: 0
@@ -65,6 +67,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - run: pip install pyyaml
+      - name: Canary every coder route (ROUTE-CANARY-1); a failed rung sits out 6 h
+        if: needs.spark.outputs.go == 'true'
+        continue-on-error: true  # a dead route is recorded in ops/route-health.jsonl and demoted, never a stop
+        run: python3 -m foundation routehealth --run --apply
       - name: Gate and feed the agent (budget caps, kill switch, Q-UNK work)
         id: work
         if: needs.spark.outputs.go == 'true'

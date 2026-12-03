@@ -80,7 +80,7 @@ def refresh_headroom(root=REPO, apply=False, now=None, fetch=None, token=None) -
     # CF_ANALYTICS_TOKEN first, then the deploy token the workflows already hold (never a new credential to mint).
     token = token if token is not None else (os.environ.get("CF_ANALYTICS_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN") or "")
     acct = os.environ.get("CF_ACCOUNT_ID", "81e3a4efb4eb66e613529b87682911bb")  # the ultrastable account; an id is not a secret
-    if not token:
+    if not token and not _route_ok():
         return {"refreshed": False, "why": "no CF_ANALYTICS_TOKEN bound; snapshot kept", "headroom": headroom(root, t)}
     day = t.replace(hour=0, minute=0, second=0, microsecond=0)
     q = ('{viewer{accounts(filter:{accountTag:"%s"}){d1:d1AnalyticsAdaptiveGroups(limit:1000,filter:{datetime_geq:"%s",datetime_leq:"%s"}){sum{rowsRead rowsWritten}} '
@@ -91,6 +91,8 @@ def refresh_headroom(root=REPO, apply=False, now=None, fetch=None, token=None) -
         return json.loads(urllib.request.urlopen(r, timeout=30).read())
     basis = "cloudflare-graphql"
     try:
+        if not token:
+            raise ValueError("no direct token; reading the tick's samples through the OIDC route")
         j = (fetch or _post)(q)
         if j.get("errors"):
             raise ValueError(json.dumps(j["errors"])[:150])
@@ -99,7 +101,8 @@ def refresh_headroom(root=REPO, apply=False, now=None, fetch=None, token=None) -
         used = {"d1_rows_read": sum(int(g["sum"]["rowsRead"]) for g in d1), "d1_rows_written": sum(int(g["sum"]["rowsWritten"]) for g in d1),
                 "workers_requests": sum(int(g["sum"]["requests"]) for g in w)}
     except Exception as e:  # recorded, never swallowed; the old snapshot stands
-        err = f"{type(e).__name__}: {e}".replace(token, "***")[:200]
+        err = f"{type(e).__name__}: {e}"
+        err = (err.replace(token, "***") if token else err)[:200]
         _append(root / "ops/spinoff/ledger.jsonl", {"event": "headroom-failed", "at": _iso(t), "error": err})
         used = _tick_samples(acct, token, t) if fetch is None else None  # the tick's own hourly free_tier_samples
         basis = "tick-free-tier-samples"
@@ -115,13 +118,34 @@ def refresh_headroom(root=REPO, apply=False, now=None, fetch=None, token=None) -
     return {"refreshed": True, "headroom": headroom(root, t)}
 
 
-def _tick_samples(acct, token, t):
+def _route_ok() -> bool:
+    from . import workerroute
+    return workerroute.available()
+
+
+def _route_call():
+    """FREE-TIER-ROUTE-1: the repository's Cloudflare secrets name the retired account (authz errors from 2026-11-20 left ops/free-tier.json at
+    2026-11-17), so the same select-only D1 read goes through the site Worker's OIDC route (foundation/workerroute.py), which needs no stored secret."""
+    from . import workerroute
+    api = workerroute.make_api()
+    return lambda path, body=None: api("POST" if body else "GET", "d1/database" + path, body)
+
+
+def _tick_samples(acct, token, t, call=None):
     """Fallback when the token lacks analytics scope: latest of today's samples the tick wrote to D1 (ultrastable-org). {} on any failure."""
+    if call is None and _route_ok():
+        call = _route_call()
+    if call is not None:
+        return _read_samples(call, t, token)
     def call(path, body=None):
         r = urllib.request.Request("https://api.cloudflare.com/client/v4/accounts/%s/d1/database%s" % (acct, path),
                                    data=json.dumps(body).encode() if body else None, method="POST" if body else "GET",
                                    headers={"authorization": "Bearer " + token, "content-type": "application/json"})
         return json.loads(urllib.request.urlopen(r, timeout=30).read())
+    return _read_samples(call, t, token)
+
+
+def _read_samples(call, t, token=""):
     try:
         dbs = call("?name=ultrastable-org")["result"]
         sql = ("SELECT resource, used_today u FROM free_tier_samples WHERE at>=? AND used_today IS NOT NULL ORDER BY at, id")
@@ -129,7 +153,7 @@ def _tick_samples(acct, token, t):
         latest = {r["resource"]: int(r["u"]) for r in rows}
         return {k: v for k, v in latest.items() if k in ("d1_rows_read", "d1_rows_written", "workers_requests")}
     except Exception as e:  # recorded, never swallowed
-        _append(Path(REPO) / "ops/spinoff/ledger.jsonl", {"event": "tick-samples-failed", "at": _iso(t), "error": str(e).replace(token, "***")[:150]})
+        _append(Path(REPO) / "ops/spinoff/ledger.jsonl", {"event": "tick-samples-failed", "at": _iso(t), "error": (str(e).replace(token, "***") if token else str(e))[:150]})
         return {}
 
 
@@ -195,6 +219,58 @@ def benefit(root, cfg: dict, i: dict):
     return round(b["scale"] * region * i["need"] * use_factor(root, i["id"], cfg), 2)
 
 
+def depth(cfg: dict, i: dict) -> dict:
+    """DEPTH-1: which of the depth fields (thesis, corpus, loop, returns, horizon) an idea carries, and whether it clears the bar.
+    A shallow archetype (a lookup, a board, a template) never clears it: a cheap thrill has nowhere to go."""
+    d = cfg.get("depth") or {}
+    if not d:
+        return {"met": [], "missing": [], "ok": True}
+    if isinstance(i.get("depth"), dict):  # IDEA-BANK-1 shape: one rule for front-door ideas and self-chosen apps
+        i = {**{d.get("aliases", {}).get(k, k): v for k, v in i["depth"].items()}, **{k: v for k, v in i.items() if k != "depth"}}
+    met = [f for f in ("thesis", "corpus", "loop", "returns", "hook", "public_good") if len(str(i.get(f) or "").strip()) >= d["min_text"]]
+    if isinstance(i.get("horizon"), list) and len([h for h in i["horizon"] if str(h).strip()]) >= d["min_horizon"]:
+        met.append("horizon")
+    lib = d.get("change_library")
+    if lib:
+        cm = json.loads((REPO / lib).read_text(encoding="utf-8"))
+        ch = [c for c in (i.get("change") or []) if c in cm["methods"]]
+        stages = {cm["methods"][c]["stage"] for c in ch}
+        if len(ch) >= cm["min_per_idea"] and {"notice", "update", "act"} <= stages and len(ch) == len(i.get("change") or []):
+            met.append("change")
+    missing = [f for f in d["fields"] if f not in met]
+    shallow = i.get("archetype") in d["shallow_archetypes"]
+    text = " ".join(str(i.get(k) or "") for k in ("name", "tagline", "thesis", "corpus", "public_good")).lower()
+    commerce = [w for w in d.get("commerce_words", []) if w in text]
+    return {"met": met, "missing": missing, "shallow_archetype": shallow, "commerce": commerce, "ok": not missing and not shallow and not commerce}
+
+
+def shallow_live(root=REPO) -> list[str]:
+    """Live (not retired) spinoff apps whose idea fails DEPTH-1."""
+    cfg, root = load(root), Path(root)
+    by = {i["id"]: i for i in ideas(root)}
+    out = []
+    for p in sorted((root / "instances/spinoffs").glob("*/app.json")):
+        a = json.loads(p.read_text(encoding="utf-8"))
+        if a.get("status") != "retired" and not depth(cfg, by.get(a.get("idea") or p.parent.name, a))["ok"]:
+            out.append(p.parent.name)
+    return out
+
+
+def retire_shallow(root=REPO, apply=False, now=None) -> list[str]:
+    """Retire every live app under the DEPTH-1 bar: app.json status retired with the reason, a queue row, and the registry regenerated."""
+    root, t, gone = Path(root), _iso(_now(now)), shallow_live(root)
+    if apply and gone:
+        for s in gone:
+            p = root / "instances/spinoffs" / s / "app.json"
+            a = json.loads(p.read_text(encoding="utf-8"))
+            a.update({"status": "retired", "retired": t, "retired_why": "DEPTH-1: a single lookup or board with no thesis, growing corpus, loop or reason to return"})
+            p.write_text(json.dumps(a, indent=1) + "\n", encoding="utf-8")
+            _append(root / load(root)["queue"], {"at": t, "event": "retire", "slug": s, "rule": "DEPTH-1"})
+        from . import spinoff
+        spinoff.rebuild_bundle(root, now)
+    return gone
+
+
 def ideas(root=REPO) -> list[dict]:
     """The bank plus every brainstormed idea in the queue ledger, deduplicated by id (the latest row wins)."""
     cfg, root = load(root), Path(root)
@@ -238,11 +314,12 @@ def rank(root=REPO, now=None) -> list[dict]:
         share = max([cost[k] / r["limit"] for k, r in head["resources"].items() if k in cost] or [0])
         ben = benefit(root, cfg, i)
         value = (ben * feas) if ben is not None else i.get("reach", 1) * i.get("impact", 1) * feas * (cfg["weights"]["showcase_bonus"] if i.get("showcase") else 1.0)
-        out.append({**i, "benefit": ben, "feasibility": feas, "implemented": bool(arch.get("implemented")), "cost": cost, "cost_share": round(share, 4),
+        dep = depth(cfg, i)
+        out.append({**i, "depth": dep, "benefit": ben, "feasibility": feas, "implemented": bool(arch.get("implemented")), "cost": cost, "cost_share": round(share, 4),
                     "score": round(value / (1 + cfg["weights"]["cost_penalty"] * share), 2)})
     out.sort(key=lambda x: (-x["score"], x["id"]))
     for i in out:
-        ok = all(i["cost"][k] <= left.get(k, 0) for k in RES) and i["score"] >= cfg["min_score"]
+        ok = all(i["cost"][k] <= left.get(k, 0) for k in RES) and i["score"] >= cfg["min_score"] and i["depth"]["ok"]
         i["fits"] = ok
         if ok:
             for k in RES:
@@ -264,6 +341,17 @@ def candidates(root=REPO, now=None) -> list[dict]:
         c["gate"] = spinoff.gate(c, scfg)
         out.append(c)
     return out
+
+
+def scope_probe(template: dict) -> str | None:
+    """The closing probe a scope item is filed with: the template's own probe on code or data. A probe that reads the queue's own
+    issue files (the old `grep:docs/issues/<id>.json::Status:** closed`) passes the moment the item is marked closed, so it proves
+    nothing; such a template, or one with no probe, is not filed (PROBE-REAL-1)."""
+    p = str(template.get("probe") or "").strip()
+    kind, _, rest = p.partition(":")
+    if kind not in ("file", "grep", "cmd") or not rest or rest.lstrip("./").startswith("docs/issues/"):
+        return None
+    return p
 
 
 # ---- brainstorm --------------------------------------------------------------------------------------------------------
@@ -298,11 +386,14 @@ def brainstorm(root=REPO, apply=False, now=None) -> dict:
         f = root / "docs/issues" / f"{iid}.json"
         if f.is_file() or any(s["cost"].get(k, 0) > head["left"].get(k, 0) for k in s["cost"]):
             continue
-        scope.append({"id": iid, "title": s["title"], "why": s["why"], "cost": s["cost"], "file": str(f.relative_to(root))})
+        probe = scope_probe(s)
+        if not probe:
+            continue  # a scope item with no probe on code, or one that only reads its own issue file, could only be closed by itself
+        scope.append({"id": iid, "title": s["title"], "why": s["why"], "cost": s["cost"], "file": str(f.relative_to(root)), "probe": probe})
         if apply:
-            body = (f"**Owner:** product-manager\n**Trigger:** executor tick, driver order\n**Done check:** grep:docs/issues/{iid}.json::Status:\\*\\* closed\n**Status:** open\n\n"
+            body = (f"**Owner:** product-manager\n**Trigger:** executor tick, driver order\n**Done check:** {probe}\n**Status:** open\n\n"
                     f"{s['title']}. {s['why']}. Planned cost per day: {json.dumps(s['cost'])} against headroom {json.dumps({k: head['left'].get(k) for k in s['cost']})} (SPINOFF-IDEAS-1).\n\n"
-                    f"size: S\n\n**Prediction:** ops/free-tier.json level != shed within 48 h\n\n**Closing probe:** grep:docs/issues/{iid}.json::Status:\\*\\* closed")
+                    f"size: S\n\n**Prediction:** ops/free-tier.json level != shed within 48 h\n\n**Closing probe:** {probe}")
             f.write_text(json.dumps({"id": iid, "title": f"{iid}: {s['title']}", "body": body, "labels": ["role:product-manager", "ws:growth", "raises-self"], "milestone": "Now", "workstream": "Growth"}, indent=1) + "\n", encoding="utf-8")
             _append(root / cfg["queue"], {"event": "scope", "at": _iso(t), "id": iid, "cost": s["cost"]})
     if apply:
@@ -347,7 +438,16 @@ def check(root=REPO) -> list[str]:
     if len(ids) != len(set(ids)):
         bad.append("duplicate idea ids")
     scfg = spinoff.load(root)
+    for s in shallow_live(root):
+        bad.append(f"{s}: live app under the depth bar; run `python3 -m foundation ideas --retire-shallow --apply` (DEPTH-1)")
     for i in ideas(root):
+        if i.get("kind") == "seed":  # DEPTH-1 seeds go through the seed pipeline (instances/<id>/), not a spinoff archetype
+            dep = depth(cfg, i)
+            if not dep["ok"]:
+                bad.append(f"{i['id']}: seed idea misses depth fields {dep['missing']} (DEPTH-1)")
+            if not (root / "instances" / i["id"] / "IDEA.md").is_file():
+                bad.append(f"{i['id']}: seed idea has no instances/{i['id']}/IDEA.md, so the seed pipeline never builds it (DEPTH-1)")
+            continue
         if i.get("archetype") not in scfg["archetypes"]:
             bad.append(f"{i['id']}: unknown archetype")
         g = spinoff.gate({"slug": i["id"], "archetype": i.get("archetype", ""), "why": i["tagline"], "domains": [], "need_ids": [], "collects": [], "input": scfg["archetypes"].get(i.get("archetype", ""), {}).get("input", "none")}, scfg)
@@ -382,6 +482,9 @@ def main(argv=None) -> int:
     if "--headroom" in a:
         r = refresh_headroom(apply=apply)
         print(json.dumps({k: r[k] for k in r if k != "headroom"} | {"level": r["headroom"]["level"], "stale": r["headroom"]["stale"]}))
+        return 0
+    if "--retire-shallow" in a:
+        print(json.dumps({"retired" if apply else "would_retire": retire_shallow(apply=apply)}))
         return 0
     if "--brainstorm" in a:
         print(json.dumps(brainstorm(apply=apply)))

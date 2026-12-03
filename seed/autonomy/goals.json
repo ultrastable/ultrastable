@@ -4,7 +4,13 @@
     "stale_days": 14,
     "achieve_after": 12,
     "max_adjust_per_run": 3,
-    "max_stretch_per_day": 2
+    "max_stretch_per_day": 2,
+    "essential": [
+      "core.close.drops",
+      "core.close.breaches",
+      "core.cost.peak",
+      "core.year.unattended"
+    ]
   },
   "goals": [
     {
@@ -55,6 +61,18 @@
       "target": 0
     },
     {
+      "id": "core.close.stuck",
+      "deadline": "2026-12-16",
+      "parent_id": "core.close",
+      "level": "target",
+      "statement": "Open items whose last outcome is a state items never leave: an absorbing state of the item chain that is not verified or superseded.",
+      "source": "builtin",
+      "spec": "items_stuck_absorbing",
+      "unit": "items",
+      "op": "<=",
+      "target": 0
+    },
+    {
       "id": "core.cost",
       "parent_id": "core.mission",
       "level": "objective",
@@ -101,6 +119,24 @@
       "unit": "tenants",
       "op": ">=",
       "target": 1
+    },
+    {
+      "id": "core.year",
+      "parent_id": "core.mission",
+      "level": "objective",
+      "statement": "Every system proves in code that it can run a year unattended: failure modes are simulated, found and fixed ahead of time (YEAR-SIM-1)."
+    },
+    {
+      "id": "core.year.unattended",
+      "deadline": "2026-12-31",
+      "parent_id": "core.year",
+      "level": "target",
+      "statement": "Simulated unattended horizon, 10th percentile, in days (scripts/yearsim.py).",
+      "source": "metric",
+      "spec": "unattended_horizon_p10",
+      "unit": "days",
+      "op": ">=",
+      "target": 365
     }
   ],
   "knobs": [
@@ -126,6 +162,31 @@
       "min": 1,
       "max": 8,
       "step": 1,
+      "effect": -1,
+      "cooldown_h": 24,
+      "review_h": 24
+    },
+    {
+      "id": "core.year.headroom",
+      "goal_id": "core.year.unattended",
+      "what": "Share of each free allowance held back as headroom for incident days (raising it softly throttles normal work so quota and cost faults stop sooner; a soft throttle, nothing halts). A system reads it from its knobs feed.",
+      "value": 0.2,
+      "min": 0.1,
+      "max": 0.5,
+      "step": 0.05,
+      "effect": 1,
+      "cooldown_h": 24,
+      "review_h": 24
+    },
+    {
+      "id": "core.doer.recheck",
+      "goal_id": "core.close.stuck",
+      "what": "Parked items waiting on a probe that the doer re-verifies each tick (higher clears items stuck past the cap sooner, at a few more reads per tick).",
+      "config_path": "doer.recheck_per_tick",
+      "value": 20,
+      "min": 10,
+      "max": 60,
+      "step": 10,
       "effect": -1,
       "cooldown_h": 24,
       "review_h": 24

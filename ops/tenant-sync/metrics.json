@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-02T03:15:02.184759+00:00",
+ "tenants": {
+  "practical-solutions": {
+   "status": "needs-pr",
+   "drift_files": 616,
+   "days_behind": 14.4,
+   "ok": false
+  }
+ },
+ "upstream_prs_30d": 0,
+ "upstream_candidates_30d": 0,
+ "upstream_ok": true
+}

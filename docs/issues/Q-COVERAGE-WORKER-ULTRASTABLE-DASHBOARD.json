@@ -1,0 +1,13 @@
+{
+  "id": "Q-COVERAGE-WORKER-ULTRASTABLE-DASHBOARD",
+  "title": "Q-COVERAGE-WORKER-ULTRASTABLE-DASHBOARD: worker ultrastable-dashboard unprobed",
+  "body": "**Owner:** operations\n**Trigger:** coverage pass: worker ultrastable-dashboard is unprobed: no live address or health URL for this worker\n**Done check:** cmd:python3 -m foundation coverage --probe worker ultrastable-dashboard\n**Closing probe:** cmd:python3 -m foundation coverage --probe worker ultrastable-dashboard\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** removing the component from the inventory or loosening its probe; other components\n**Status:** closed\n\nCOVERAGE-1: Build a live outcome probe for this component in foundation/coverage.py (Reader) so it is read every run; a component nothing watches is a failure. The item closes only when the probe reads the component healthy live.\n\nsize: M\n\n**Disposition:** superseded (FLOW-BALANCE-1, 2026-12-01T23:43:39Z)\n\n**Evidence:** batched into BATCH-Q-COVERAGE-20261201 with 11 siblings from family Q-COVERAGE. Its closing probe still runs on every pass and marks it fixed when it passes; it is never counted as a closure.\n",
+  "labels": [
+    "role:operations",
+    "agent-ready",
+    "coverage",
+    "ignition"
+  ],
+  "milestone": "Now",
+  "workstream": "Coverage"
+}

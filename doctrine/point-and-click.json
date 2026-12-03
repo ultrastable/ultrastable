@@ -10,21 +10,32 @@
     "site/**/*.html",
     "docs/BOOTSTRAP*.md",
     "foundation/data/needs-you.json",
-    "NEEDS-YOU.md"
+    "foundation/data/credential-routes.json",
+    "NEEDS-YOU.md",
+    "seed/README.md",
+    "seed/docs/*.md",
+    "seed/.github/ISSUE_TEMPLATE/*.yml",
+    "seed/bootstrap/*.json",
+    "seed/.github/workflows/bootstrap.yml",
+    "seed/.github/workflows/org-init.yml"
   ],
   "patterns": [
     "\\b(create|generate|mint|make) (a|an|your|the) [\\w -]{0,30}(token|secret|api key|password)\\b",
     "\\b(copy|paste|save|put|add|set) (it|the|your|this) [\\w -]{0,30}(token|secret|api key|env(ironment)? var\\w*)\\b",
     "\\bwrangler (secret put|login)\\b",
     "\\bgh secret set\\b",
-    "\\bexport [A-Z_]{4,}="
+    "\\bexport [A-Z_]{4,}=",
+    "\\bset the [\\w{}\\[\\]'\\\" -]{0,40}secret\\b",
+    "\\bmint (the |an? |your )?[\\w -]{0,30}token\\b",
+    "\\binstall node(\\.js)?\\b",
+    "\\brun with --apply once\\b",
+    "\\bstore (its |the |your )?[\\w -]{0,40}as secrets\\b"
   ],
   "baseline": [],
   "closing_probe": "python3 -m foundation pointclick --check",
   "connect_link": {
     "rule": "CONNECT-LINK-1 (Rowan, 2026-11-17): every owner action is one link to a web UI that runs OAuth/OIDC and its callbacks behind the scenes (like /connect/github). A card without `connect` and `connect_kind` fails the check. connect_kind is `connect-flow` (a page on ultrastable.io under /connect) or `provider-deep-link` (a deep link to a provider's own page, allowed only for the ids in `deep_link_baseline`, which only shrinks as flows replace them).",
     "deep_link_baseline": [
-      "actions-billing",
       "funding",
       "domains-move",
       "org-brand",

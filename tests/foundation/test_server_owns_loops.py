@@ -16,6 +16,14 @@ class ServerOwnsLoops(unittest.TestCase):
         self.assertIn("foundation conflicts --pr", lane)
         self.assertIn("gh pr merge", lane.replace('"$_GH_BIN" pr merge', "gh pr merge"))
 
+    def test_a_pull_request_run_does_not_try_to_write_main(self):
+        """PR-RUN-NO-MAIN-WRITE-1: the main writer refuses any ref but refs/heads/main, so the lane job of a pull_request run failed on its
+        adoption commit (#2932). The guard stands before the commit and the writer still requires main."""
+        lane = (REPO / "scripts/lane.sh").read_text(encoding="utf-8")
+        guard = lane.index('[ "$GITHUB_REF" != refs/heads/main ]')
+        self.assertLess(guard, lane.index('commit -q -m "lane: server-owned loops'))
+        self.assertIn("c.ref !== 'refs/heads/main'", (REPO / "seed/worker/src/maincommit.js").read_text(encoding="utf-8"))
+
     def test_lane_triggers_are_server_side_events(self):
         wf = (REPO / ".github/workflows/lane.yml").read_text(encoding="utf-8")
         self.assertIn("workflow_run", wf)

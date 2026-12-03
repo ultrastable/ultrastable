@@ -14,9 +14,9 @@ import argparse, datetime, json, os, pathlib, re, sys, urllib.request
 
 ROOT = pathlib.Path(os.environ.get("OUTREACH_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 OUT = ROOT / "outreach"
-REG = ROOT / "business" / "funding" / "registry.json"
-if not REG.exists():  # a seeded org keeps its registry at funding/registry.json
-    REG = ROOT / "funding" / "registry.json"
+REG = ROOT / "funding" / "registry.json"  # a seeded org keeps its registry at funding/registry.json
+if not REG.exists():  # an instance repo keeps it under instances/<slug>/funding/ (TEMPLATE-CODE-ONLY-1)
+    REG = next(iter(sorted(ROOT.glob("instances/*/funding/registry.json"))), REG)
 STATES = ["discovered", "packet-ready", "guard-failed", "queued", "awaiting-owner", "sent", "replied", "accepted", "rejected", "suppressed", "expired", "closed"]
 REPLY_KINDS = {"ack", "question", "accepted", "rejected", "opt-out", "bounce"}
 
@@ -338,7 +338,11 @@ def run(today, contact=True):
     cards = e.cards()
     e.write_status(cards)
     e.save()
-    return {"new": new, "queued": queued, "send": res, "followups_due": due, "cards": [c["id"] for c in cards], "mode": e.gate["mode"], "kill": e.gate["kill"]}
+    directories = None
+    if (OUT / "agent-directories.json").exists():  # AGENT-DIRECTORIES-1: packets for agent registries ride the same run and the same gate
+        import agent_directories
+        directories = agent_directories.build(ROOT)
+    return {"agent_directories": directories, "new": new, "queued": queued, "send": res, "followups_due": due, "cards": [c["id"] for c in cards], "mode": e.gate["mode"], "kill": e.gate["kill"]}
 
 
 def main(argv=None):

@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Budget kill switch
         env: {GH_TOKEN: "${{ github.token }}"}
         run: python3 scripts/actions_guard.py index
@@ -22,5 +22,5 @@ jobs:
       - name: Commit if changed
         run: |
           git config user.name "ultrastable-index"; git config user.email "actions@users.noreply.github.com"
-          git add docs/ISSUES-BY-AREA.md docs/ip/IP-REGISTER.md
+          git add docs/ISSUES-BY-AREA.md; [ -f docs/ip/IP-REGISTER.md ] && git add docs/ip/IP-REGISTER.md
           git diff --cached --quiet || { git commit -m "index: refresh issues-by-area and IP register from issues"; python3 tools/push_main.py; }

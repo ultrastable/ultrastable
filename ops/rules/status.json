@@ -1,5 +1,5 @@
 {
- "at": "2026-11-19T02:08:39Z",
+ "at": "2026-12-03T04:58:38Z",
  "probes": {
   "closed-loops/closedloop": {
    "status": "ok",
@@ -33,7 +33,7 @@
   },
   "front-end-matches-back-end/claims": {
    "status": "ok",
-   "detail": "claims: 28 verified of 28; 0 drift",
+   "detail": "claims: 436 verified of 436; 0 drift",
    "fixed": false,
    "item": null
   },
@@ -105,7 +105,7 @@
   },
   "license-notice/license-fleet": {
    "status": "unmeasured",
-   "detail": "seed: GitHub unreadable",
+   "detail": "ops: GitHub unreadable",
    "fixed": false,
    "item": null
   },
@@ -129,7 +129,7 @@
   },
   "clock-never-stops/clock": {
    "status": "ok",
-   "detail": "clock ok: tick-heartbeat, executor, transparency, deploy-site, scout, a11y, criticality-loop, claims, watchdog",
+   "detail": "clock ok: tick-heartbeat, executor, transparency, deploy-site, scout, a11y, criticality-loop, claims, watchdog, temporal, unlearn-beat, intent-yield, what-works",
    "fixed": false,
    "item": null
   },
@@ -147,7 +147,7 @@
   },
   "every-decision-measured/decisions-scored": {
    "status": "unmeasured",
-   "detail": "unmeasured: idea-loop: no decision logged yet; ai-router: https://ultrastable.io/api/decisions unreachable; plussing: no decision logged yet; free-tier-governor",
+   "detail": "unmeasured: ai-router: https://ultrastable.io/api/decisions unreachable; plussing: no decision logged yet; free-tier-governor: https://ultrastable.io/api/decisi",
    "fixed": false,
    "item": null
   },
@@ -160,6 +160,60 @@
   "every-goal-has-knob/goalscheck": {
    "status": "ok",
    "detail": "goalscheck ok",
+   "fixed": false,
+   "item": null
+  },
+  "no-open-items/openloops": {
+   "status": "ok",
+   "detail": "openloops ok",
+   "fixed": false,
+   "item": null
+  },
+  "no-open-items/modelwatch": {
+   "status": "ok",
+   "detail": "modelwatch ok",
+   "fixed": false,
+   "item": null
+  },
+  "no-open-items/unattended": {
+   "status": "ok",
+   "detail": "unattended ok",
+   "fixed": false,
+   "item": null
+  },
+  "held-out-rescoring/rescored": {
+   "status": "ok",
+   "detail": "rescore ok",
+   "fixed": false,
+   "item": null
+  },
+  "own-database/owndb-live": {
+   "status": "unmeasured",
+   "detail": "unmeasured: no CLOUDFLARE_API_TOKEN on this host",
+   "fixed": false,
+   "item": null
+  },
+  "hosted-tier-closed-until-proven/tenantcontrols": {
+   "status": "ok",
+   "detail": "tenantcontrols ok",
+   "fixed": false,
+   "item": null
+  },
+  "visible-progress/progress": {
+   "status": "ok",
+   "detail": "progress: check ok",
+   "fixed": false,
+   "item": null
+  },
+  "visible-progress/progress-apps": {
+   "status": "ok",
+   "detail": "progress: apps ok",
+   "fixed": false,
+   "item": null
+  },
+  "visible-progress/progress-live": {
+   "status": "ok",
+   "detail": "progress: live reading ok",
    "fixed": false,
    "item": null
   }
@@ -265,6 +319,41 @@
    "probes": 1,
    "gaps": [],
    "statement": "Every goal Ultrastable works toward has a measured variable, a target, a deadline and at least one knob the controller may turn; a goal with no knob is listed in a shrink-only baseline and filed as a backlog item (GOALS-1)."
+  },
+  "no-open-items": {
+   "status": "enforced",
+   "ci": 1,
+   "probes": 3,
+   "gaps": [],
+   "statement": "The system never reports 'needs you' or leaves an item open: every leftover is closed by evidence or recorded as a gate with surfaces tried, a default in effect and a closing probe (NO-OPEN-ITEMS-1)."
+  },
+  "held-out-rescoring": {
+   "status": "enforced",
+   "ci": 1,
+   "probes": 1,
+   "gaps": [],
+   "statement": "Every settled prediction is re-scored by graders that share no code with the scorer (a strict rule and a second model family); a disagreement files its own item (RESCORE-1)."
+  },
+  "own-database": {
+   "status": "unmeasured",
+   "ci": 1,
+   "probes": 1,
+   "gaps": [],
+   "statement": "The core's databases are its own: no core Worker binds a tenant's database or a database of the originating fleet, and the declared core databases exist in the core's account (OWN-DB-1)."
+  },
+  "hosted-tier-closed-until-proven": {
+   "status": "enforced",
+   "ci": 1,
+   "probes": 1,
+   "gaps": [],
+   "statement": "The multi-tenant hosted tier is not offered while any of its controls is unproven; each control's status is the result of its probes (TENANT-CONTROLS-1)."
+  },
+  "visible-progress": {
+   "status": "enforced",
+   "ci": 1,
+   "probes": 3,
+   "gaps": [],
+   "statement": "Every system shows noticeable, substantive progress at every visit for at least six months with no input: what shipped is published from merged changes, releases and launches only, and a system that falls behind its declared cadence has its producers started and a repair item filed (PROGRESS-1)."
   }
  }
 }

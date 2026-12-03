@@ -1,0 +1,12 @@
+{
+  "id": "OL-PR-3114",
+  "title": "OL-PR-3114: land or supersede pull request #3114 (needs-pat)",
+  "body": "**Owner:** operations\n**Trigger:** lane pass: pull request #3114 is needs-pat\n**Done check:** cmd:python3 -m foundation loopowner --closed 3114\n**Status:** closed\n\nSERVER-OWNS-LOOPS-1: the server owns pull request #3114 (`claude/project-thread-bln1ua` at de6bc190b5, opened by rwnq8): fix(stalls): bound evidence ledgers, fleet runs after a failure, prbound first-label cap, no update-branch over running checks. The session that opened it is not its closer and is never asked to act. The pull request changes .github/workflows/** and no workflow-capable credential is bound (foundation/data/needs-you.json, lane-credential). Land every file outside .github/workflows/ in a separate pull request now, so only the workflow change is left behind the credential. Files (21): .github/workflows/fleet.yml, doctrine/coverage.json, doctrine/writeback/lesson-2026-12-01-a-github-api-403-inside-collisions-prs-crashed-the-checks-of.json, doctrine/writeback/lesson-2026-12-01-claims-job-failed-daily-on-a-page-retired-on-purpose-410.json, doctrine/writeback/lesson-2026-12-01-coverage-read-the-tick-s-zoneless-timestamp-as-naive-59-loop.json, doctrine/writeback/lesson-2026-12-01-four-silent-stalls-fleet-dead-since-11-27-ledger-100mb-ci-fa.json, doctrine/writeback/lesson-2026-12-01-stall-audit-2026-12-01-fleet-prbound-coverage-claims-standar.json, foundation/claims.py, foundation/collisions.py, foundation/coverage.py, foundation/ledger.py, foundation/prbound.py, seed/scripts/claims.py, seed/worker/src/mergenow.js, seed/worker/test/mergenow.test.js, tests/foundation/test_claims.py, tests/foundation/test_collisions.py, tests/foundation/test_coverage.py, tests/foundation/test_ledger_bound.py, tests/foundation/test_prbound.py, tests/foundation/test_spec_33_lane.py.\n\n**Prediction:** open_prs <= 0 within 24 h\n**Out of scope:** changing what pull request #3114 does; land it as written or carry it onto main unchanged.\n\n**Closing probe:** `python3 -m foundation loopowner --closed 3114` exits 0 (pull request #3114 is merged or closed).\n\n**Evidence:** closing probe passed (2 consecutive passes after a recorded failure): pull request is merged\n",
+  "labels": [
+    "role:operations",
+    "open-loop",
+    "server-owned"
+  ],
+  "milestone": "Now",
+  "workstream": "Open loops"
+}

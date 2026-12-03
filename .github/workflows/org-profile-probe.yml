@@ -19,11 +19,6 @@ jobs:
       ORG: ${{ github.repository_owner }}
       GH_TOKEN: ${{ github.token }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Org page shows the profile
-        run: |
-          page=$(curl -fsSL "https://github.com/$ORG") && echo "$page" | grep -qi "runs itself" && echo "ok: profile live" && exit 0
-          echo "::error::https://github.com/$ORG does not show the profile"
-          title="org-profile-probe: public org page missing profile"
-          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq '.[0].number // empty')
-          [ -n "$n" ] || gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "Probe failed. Owner: org-init. Check .github is unarchived+public and profile/README.md exists. Closing probe: this workflow passes."
-          exit 1
+        run: bash scripts/org_profile_probe.sh

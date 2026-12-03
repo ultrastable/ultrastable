@@ -8,6 +8,7 @@ promotes or retires every app. Every decision is a provenance row and a ledger r
 
   python3 -m foundation spinoff --ideate            ranked candidates with scores and gate verdicts
   python3 -m foundation spinoff --launch [--apply]  launch the best candidate within the weekly cap (writes registry, bundle, ledgers)
+  python3 -m foundation spinoff --request FILE [--apply]  DIRECTED-LAUNCH-1: one JSON request makes <slug>.ultrastable.app live (no DNS, no per-app deploy)
   python3 -m foundation spinoff --metrics SLUG      the metric set and targets generated for an app
   python3 -m foundation spinoff --collect [--apply] pull each live app's aggregate metrics (public, no personal data) into the ledger
   python3 -m foundation spinoff --promote [--apply] submit each live app's host to IndexNow (credential-free promotion)
@@ -15,7 +16,7 @@ promotes or retires every app. Every decision is a provenance row and a ledger r
   python3 -m foundation spinoff --check             the doctrine, registry, bundle and safety gate agree
 """
 from __future__ import annotations
-import datetime as dt, hashlib, json, math, sys, urllib.request
+import datetime as dt, hashlib, json, math, re, sys, urllib.request
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -120,7 +121,7 @@ def gate(c: dict, cfg: dict) -> dict:
 def metric_set(app: dict, cfg: dict) -> dict:
     """Each app declares its own reach, impact and guard metrics and targets, generated from its archetype and its score."""
     a = cfg["archetypes"][app["archetype"]]
-    if app.get("fact") or app.get("live"):  # a status board or a live public-data app (SPINOFF-GOOD-1) has no visitors-with-a-gap; it is measured by the freshness of what it shows (and by requests, once the platform meters them)
+    if app.get("fact") or app.get("live") or app["archetype"] == "curated-list":  # a status board or a live public-data app (SPINOFF-GOOD-1) has no visitors-with-a-gap; it is measured by the freshness of what it shows (and by requests, once the platform meters them)
         return {"reach": ["board_age_hours"], "impact": [], "guard": ["error_share"], "targets": {"board_age_hours": 30}, "showcase": True,
                 "value": "a showcase board is kept while its facts stay fresh and its cost inside the headroom", "prediction": "board_age_hours <= 30 within 48 h", "input": a["input"]}
     reach_target = 10 ** max(1, app.get("reach", 3) - 3)  # reach 5 -> 100 uses a week as the first bar; the portfolio re-tunes it
@@ -141,7 +142,7 @@ def rebuild_bundle(root=REPO, now=None) -> dict:
     cfg, root = load(root), Path(root)
     from . import ideas
     apps = [a for a in registry(root) if a.get("status") in ("live", "iterating", "promoted")]
-    b = {"domain": cfg["domain"], "apps": {a["slug"]: {k: a[k] for k in ("slug", "name", "tagline", "archetype", "checks", "showcase", "live") if k in a} for a in apps},
+    b = {"domain": cfg["domain"], "apps": {a["slug"]: {k: a[k] for k in ("slug", "name", "tagline", "archetype", "checks", "showcase", "live", "items") if k in a} for a in apps},
          "retired": sorted(a["slug"] for a in registry(root) if a.get("status") == "retired"), "caps": cfg["budget"],
          "built_at": _iso(_now(now)), "boards": {a["slug"]: ideas.resolve_fact(root, a["fact"], now) for a in apps if a.get("fact")}}
     txt = json.dumps(b, indent=1, sort_keys=True)
@@ -165,7 +166,8 @@ def launch(root=REPO, apply=False, now=None) -> dict:
         return {"launched": None, "why": f"weekly launch cap {cfg['budget']['max_launches_per_week']} reached"}
     if len(day) >= day_cap:
         return {"launched": None, "why": f"daily launch cap {day_cap} reached (free-tier level sets it)"}
-    ranked = sorted(candidates(root) + ideas.candidates(root, t), key=lambda c: (-int(c["gate"]["ok"]), -c["score"], c["slug"]))
+    dcfg = ideas.load(root)  # DEPTH-1: a candidate with no thesis, corpus, loop, reason to return and horizon is a cheap thrill and never launches
+    ranked = sorted([c for c in candidates(root) + ideas.candidates(root, t) if ideas.depth(dcfg, c)["ok"]], key=lambda c: (-int(c["gate"]["ok"]), -c["score"], c["slug"]))
     for c in ranked:
         floor = 0 if c.get("idea") else cfg["score"]["min_score"]  # idea scores are already floored and headroom-checked by ideas.rank
         if not cfg["archetypes"][c["archetype"]]["implemented"] or c["score"] < floor or c["novelty"] == 0:
@@ -200,6 +202,61 @@ def launch(root=REPO, apply=False, now=None) -> dict:
     return {"launched": None, "why": "no candidate passed score, novelty, implementation and the safety gate", "ranked": [(c["slug"], c["score"], c["gate"]["ok"]) for c in ranked]}
 
 
+# ---- directed launch -----------------------------------------------------------------------------------------------------
+
+RESERVED = {"www", "api", "mail", "admin", "app", "dashboard", "directory", "static", "status", "docs", "blog", "ftp", "smtp", "imap", "ns1", "ns2"}
+
+
+def validate_request(root, spec: dict) -> list[str]:
+    """DIRECTED-LAUNCH-1: the only checks a directed launch needs; everything else is the owner's stated intent."""
+    cfg, root, bad = load(root), Path(root), []
+    slug = str(spec.get("slug", ""))
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,30}[a-z0-9]", slug):
+        bad.append("slug must be 3-32 chars of a-z, 0-9 and hyphen")
+    if slug in RESERVED:
+        bad.append(f"slug {slug} is reserved")
+    if any(a["slug"] == slug for a in registry(root)):
+        bad.append(f"slug {slug} already exists")
+    for k, n in (("name", 60), ("tagline", 160)):
+        if not str(spec.get(k, "")).strip() or len(str(spec[k])) > n:
+            bad.append(f"{k} is required and at most {n} characters")
+    items = spec.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 60:
+        bad.append("items must be a list of 1 to 60 entries")
+    else:
+        for i, it in enumerate(items):
+            if not isinstance(it, dict) or not all(isinstance(it.get(k), str) and it.get(k).strip() for k in ("q", "a")) or len(it["q"]) > 300 or len(it["a"]) > 300 or len(str(it.get("detail", ""))) > 2000:
+                bad.append(f"items[{i}] needs text q and a (300 chars each) and an optional detail (2000)")
+    live = [a for a in registry(root) if a.get("status") in ("live", "iterating", "promoted")]
+    if len(live) >= cfg["budget"]["max_live"]:
+        bad.append(f"live cap {cfg['budget']['max_live']} reached")
+    from . import ideas  # DEPTH-1 binds a directed launch too: the owner's stated intent does not lower the depth bar, so the request carries the depth fields
+    d = ideas.depth(ideas.load(root), {**{k: spec.get(k) for k in ("thesis", "corpus", "loop", "returns", "hook", "public_good", "horizon", "change", "name", "tagline")}, "archetype": "curated-list"})
+    if not d["ok"]:
+        bad.append(f"DEPTH-1: missing {', '.join(d['missing']) or 'none'}" + (f"; commerce words {d['commerce']}" if d["commerce"] else ""))
+    return bad
+
+
+# DECISION-METRIC: spinoff-launch
+def request(root=REPO, spec=None, apply=False, now=None) -> dict:
+    """DIRECTED-LAUNCH-1: the owner states what they want; one call launches it. No ranking, no daily cap (the owner chose it), same safety gate and live cap."""
+    cfg, root, t, spec = load(root), Path(root), _now(now), dict(spec or {})
+    bad = validate_request(root, spec)
+    if bad:
+        return {"launched": None, "errors": bad}
+    meta = {"slug": spec["slug"], "name": spec["name"].strip(), "tagline": spec["tagline"].strip(), "archetype": "curated-list", "status": "live", "launched": _iso(t),
+            "directed": True, "need_ids": [], "reach": 3, "impact": 3, "score": 0, "items": [{k: str(it[k]).strip() for k in ("q", "a", "detail") if it.get(k)} for it in spec["items"]], "showcase": True,
+            **{k: spec[k] for k in ("thesis", "corpus", "loop", "returns", "hook", "public_good", "horizon", "change")}}
+    meta["metrics"] = metric_set(meta, cfg)
+    if apply:
+        d = root / cfg["registry"] / meta["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "app.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        rebuild_bundle(root, t)
+        _append(root / cfg["ledger"], {"event": "launch", "at": _iso(t), "slug": meta["slug"], "directed": True, "prediction": meta["metrics"]["prediction"], "url": f"https://{meta['slug']}.{cfg['domain']}"})
+    return {"launched": {k: meta[k] for k in ("slug", "name", "archetype")}, "url": f"https://{meta['slug']}.{cfg['domain']}", "applied": apply}
+
+
 def promote(root=REPO, apply=False, now=None, post=None) -> list[dict]:
     """Credential-free promotion of every live app: submit its host to IndexNow (the key file is served by the app Worker). Outcomes feed the app's own referrer metric."""
     cfg, root, t = load(root), Path(root), _now(now)
@@ -217,6 +274,27 @@ def promote(root=REPO, apply=False, now=None, post=None) -> list[dict]:
             row = {"event": "promote", "at": _iso(t), "slug": a["slug"], "channel": "indexnow", "status": post(body)}
         except Exception as e:  # recorded, never swallowed
             row = {"event": "promote", "at": _iso(t), "slug": a["slug"], "channel": "indexnow", "status": 0, "error": f"{type(e).__name__}: {e}"[:200]}
+        rows.append(row)
+        if apply:
+            _append(root / cfg["ledger"], row)
+    return rows
+
+
+def register_directory(root=REPO, apply=False, now=None, post=None) -> list[dict]:
+    """DIRECTED-LAUNCH-1: every live app lists itself in the public directory (DISCOVER-1) without a per-app heartbeat; the directory reads each manifest."""
+    cfg, root, t = load(root), Path(root), _now(now)
+    def _post(url):
+        r = urllib.request.Request("https://ultrastable.io/api/directory/register", data=json.dumps({"url": url}).encode(), headers={"content-type": "application/json", "user-agent": "ultrastable-spinoff/1"}, method="POST")
+        return urllib.request.urlopen(r, timeout=20).status
+    post, rows = post or _post, []
+    for a in registry(root):
+        if a.get("status") == "retired" or a.get("archetype") != "curated-list":
+            continue
+        url = f"https://{a['slug']}.{cfg['domain']}/"
+        try:
+            row = {"event": "directory", "at": _iso(t), "slug": a["slug"], "status": post(url)}
+        except Exception as e:  # recorded, never swallowed
+            row = {"event": "directory", "at": _iso(t), "slug": a["slug"], "status": 0, "error": f"{type(e).__name__}: {e}"[:200]}
         rows.append(row)
         if apply:
             _append(root / cfg["ledger"], row)
@@ -350,6 +428,10 @@ def main(argv=None) -> int:
         rebuild_bundle()
         print("spinoff: bundle rebuilt")
         return 0
+    if "--request" in a:
+        r = request(spec=json.loads(Path(a[a.index("--request") + 1]).read_text(encoding="utf-8")), apply=apply)
+        print(json.dumps(r, indent=1))
+        return 1 if r.get("errors") else 0
     if "--launch" in a:
         print(json.dumps(launch(apply=apply), indent=1))
         return 0
@@ -359,7 +441,7 @@ def main(argv=None) -> int:
         print(json.dumps(metric_set(app, cfg), indent=1) if app else "no such app")
         return 0 if app else 1
     if "--promote" in a:
-        for r in promote(apply=apply):
+        for r in promote(apply=apply) + register_directory(apply=apply):
             print(json.dumps(r))
         return 0
     if "--collect" in a:

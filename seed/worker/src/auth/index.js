@@ -14,7 +14,7 @@ export const adapterFor = provider => ADAPTERS[provider.split(':')[0]];
 // (routes.js manifest) requests exactly these permissions and nothing else, and auth.test.js fails when the request and this list differ.
 // Widening it is a reviewed change to this constant, never a field added at the call site.
 export const SCOPE_ALLOWLIST = Object.freeze({
-  'github-app': Object.freeze({ contents: 'write', pull_requests: 'write', issues: 'write', actions: 'write', checks: 'read', workflows: 'write', metadata: 'read' }),
+  'github-app': Object.freeze({ contents: 'write', pull_requests: 'write', issues: 'write', actions: 'write', checks: 'read', statuses: 'write', workflows: 'write', metadata: 'read' }),  // statuses: the Worker gate posts the `worker-gate` commit status (Q-GATE-403)
   'github-admin': Object.freeze({ administration: 'write', metadata: 'read' }),  // REPOS-1: repository settings only (archive a retired repository); no code, no workflows
 });
 
@@ -49,6 +49,15 @@ export async function getToken(db, env, tenant, provider, opts = {}) {
   const now = opts.now || Date.now();
   const memo = memoOf(db), key = tenant + '|' + provider, hit = memo.get(key);
   if (hit && hit.expiresAt - now > MARGIN_MS) return { ok: true, token: hit.token, cached: true, memo: true };
+  // HOSTED-1: a hosted app holds no App key. Its host mints a one-hour token for the app's one repository (apprepos.js on the host); the app
+  // proves itself with the key its host bound at deploy. A refusal is returned as it is, never hidden behind an older token.
+  if (provider === 'github-app' && env.HOST_TOKEN_URL && env.HOST_APP_KEY && env.HOST_REPO) {
+    const r = await (opts.fetch || fetch)(env.HOST_TOKEN_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'ultrastable-hosted-app' }, body: JSON.stringify({ repo: env.HOST_REPO, key: env.HOST_APP_KEY }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.token) return { ok: false, error: 'host token HTTP ' + r.status + (j.error ? ' ' + j.error : '') };
+    memo.set(key, { token: j.token, expiresAt: Date.parse(j.expires_at) });
+    return { ok: true, token: j.token, cached: false, host: true };
+  }
   let m;
   try { m = await store.material(db, env, tenant, provider); }
   catch (e) {
@@ -65,19 +74,41 @@ export async function getToken(db, env, tenant, provider, opts = {}) {
     return r;
   }
   if (r.token && r.expiresAt) memo.set(key, { token: r.token, expiresAt: typeof r.expiresAt === 'number' ? r.expiresAt : Date.parse(r.expiresAt) });
-  await store.put(db, env, tenant, provider, { access: r.token || null, expiresAt: r.expiresAt || null, status: 'ok', error: null, ...(r.rotatedRefresh ? { secret: { ...m.secret, refresh_token: r.rotatedRefresh } } : {}) });
+  await store.put(db, env, tenant, provider, { access: r.token || null, expiresAt: r.expiresAt || null, status: 'ok', error: null, ...(r.rotatedRefresh || r.secretPatch ? { secret: { ...m.secret, ...(r.secretPatch || {}), ...(r.rotatedRefresh ? { refresh_token: r.rotatedRefresh } : {}) } } : {}) });
   await store.event(db, tenant, provider, m && m.access ? 'refreshed' : 'minted', r.expiresAt ? 'expires ' + new Date(r.expiresAt).toISOString() : 'no expiry');
   return { ok: true, token: r.token, cached: false };
+}
+
+export const DEAD_RETRY_MS = 6 * 3600 * 1000;
+export const isDead = r => r.status === 'failed' && /refresh HTTP 40[01]|consent has not completed/.test(r.last_error || '');
+
+// OWNER-ACTS-1: the acts that need a person's sign-in, read from live credential rows instead of a typed list. No secret leaves: provider, reason, link.
+export async function ownerActs(db) {
+  await store.ensureSchema(db);
+  const rows = (await db.prepare('SELECT tenant, provider, status, last_error, updated_at, meta FROM credentials').all()).results || [];
+  const metaOf = r => { try { return typeof r.meta === 'string' ? JSON.parse(r.meta) : (r.meta || {}); } catch { return {}; } };
+  const link = (p, r) => { const m = r ? metaOf(r) : {}; if (m.kind === 'mcp' && m.server) return '/connect/mcp?server=' + encodeURIComponent(m.server); if (p === 'oauth:mastodon' && m.instance && /^[a-z0-9.-]+$/i.test(m.instance)) return '/connect/mastodon/start?instance=' + encodeURIComponent(m.instance); return link0(p); };  // a remote MCP server is reconnected by its own address, a Mastodon account on the instance its row names (US-30-R06)
+  const link0 = p => p === 'oauth:mastodon' ? '/connect/mastodon/start?instance=mstdn.science' : '/connect/' + p.replace(/^oauth:/, '').replace(/^github-.*/, 'github');  // SOCIAL-MODULE-1: one link for Mastodon, the instance is part of it
+  const acts = rows.filter(isDead).map(r => ({ id: 'signin:' + r.provider, tenant: r.tenant, provider: r.provider, reason: r.last_error, since: r.updated_at, connect: link(r.provider, r) }));
+  return acts;
 }
 
 export async function refreshDue(db, env, opts = {}) {
   await store.ensureSchema(db);
   const now = opts.now || Date.now();
-  const rows = (await db.prepare('SELECT tenant, provider, expires_at, status FROM credentials').all()).results || [];
+  const rows = (await db.prepare('SELECT tenant, provider, expires_at, status, last_error, updated_at FROM credentials').all()).results || [];
   const out = [];
   for (const r of rows) {
+    if (r.provider === 'oauth:bluesky' || r.provider === 'oauth:mastodon') { out.push({ ...r, action: 'at-use' }); continue; }  // SOCIAL-TENANTS-1: the publisher refreshes these when it posts (Bluesky needs DPoP, which the generic grant lacks; Mastodon tokens do not expire). The generic grant failed every hour and overwrote the row's status.
+    // NO-EXPIRY-1 (2026-11-20): a connected token with no expiry (Mastodon) is not due. It was treated as due on every tick, the refresh found no refresh
+    // token, and the row was marked failed minutes after a good sign-in. A sign-in still under way (pending, oauth) is waiting on its callback, not on a refresh.
+    if (r.status === 'ok' && !r.expires_at && r.provider.startsWith('oauth:')) { out.push({ tenant: r.tenant, provider: r.provider, status: r.status, action: 'fresh' }); continue; }
+    if (r.status === 'pending' && r.provider.startsWith('oauth:')) { out.push({ tenant: r.tenant, provider: r.provider, status: r.status, action: 'awaiting-consent' }); continue; }
     const due = r.status !== 'ok' || !r.expires_at || Date.parse(r.expires_at) - now <= MARGIN_MS;
-    if (!due) { out.push({ ...r, action: 'fresh' }); continue; }
+    if (!due) { out.push({ tenant: r.tenant, provider: r.provider, expires_at: r.expires_at, status: r.status, action: 'fresh' }); continue; }
+    // DEAD-CONSENT-1 (2026-11-20): a refresh the provider refused (401/400) or a consent that never finished cannot heal by retrying; only a new sign-in does.
+    // Live rows showed 337 Bluesky and 374 Mastodon retries, one every tick. Such a row is retried every DEAD_RETRY_MS, and a new consent rewrites it at once.
+    if (isDead(r) && r.updated_at && now - Date.parse(r.updated_at) < DEAD_RETRY_MS) { out.push({ tenant: r.tenant, provider: r.provider, action: 'backoff', error: r.last_error }); continue; }
     const res = await getToken(db, env, r.tenant, r.provider, { ...opts, now });
     out.push({ tenant: r.tenant, provider: r.provider, action: res.ok ? 'renewed' : 'failed', error: res.error });
   }

@@ -1,0 +1,204 @@
+{
+ "at": "2026-12-02T03:14:57+00:00",
+ "audited": 17,
+ "compliant": 11,
+ "components": [
+  {
+   "detail": "",
+   "id": "claims",
+   "kind": "platform",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "id": "coherence",
+   "kind": "platform",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "id": "standing-order",
+   "kind": "platform",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "id": "closed-loops",
+   "kind": "platform",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "id": "crosswalk",
+   "kind": "platform",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "id": "boundary",
+   "kind": "platform",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "id": "agent-standards",
+   "kind": "platform",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "id": "docs",
+   "kind": "platform",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "id": "managers",
+   "kind": "platform",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "id": "platform-repos",
+   "kind": "platform",
+   "ok": true
+  },
+  {
+   "detail": "",
+   "id": "outcomes",
+   "kind": "platform",
+   "ok": true
+  },
+  {
+   "detail": "live: README.md Live URL is https://base-rates.ultrastable.org; the registry says base-rates runs at https://base-rates.ultrastable.app; live: README.md Live block is not the one the registries render; run python3 -m foundation tenantstd --scaffold on this repository; identity: ultrastable.json publ",
+   "id": "tenant-base-rates",
+   "kind": "tenant",
+   "ok": false
+  },
+  {
+   "detail": "router: worker/index.js does not contain `/api/outcomes`",
+   "id": "tenant-did-it-work",
+   "kind": "tenant",
+   "ok": false
+  },
+  {
+   "detail": "live: README.md Live URL is https://open-questions.ultrastable.org; the registry says open-questions runs at https://open-questions.ultrastable.app; live: README.md Live block is not the one the registries render; run python3 -m foundation tenantstd --scaffold on this repository; identity: ultrastab",
+   "id": "tenant-open-questions",
+   "kind": "tenant",
+   "ok": false
+  },
+  {
+   "detail": "live: README.md Live URL is https://replication-ledger.ultrastable.org; the registry says replication-ledger runs at https://replication-ledger.ultrastable.app; live: README.md Live block is not the one the registries render; run python3 -m foundation tenantstd --scaffold on this repository; identit",
+   "id": "tenant-replication-ledger",
+   "kind": "tenant",
+   "ok": false
+  },
+  {
+   "detail": "live: README.md Live URL is https://unlearn.ultrastable.org; the registry says unlearn runs at https://unlearn.ultrastable.app; live: README.md Live block is not the one the registries render; run python3 -m foundation tenantstd --scaffold on this repository; identity: ultrastable.json public_url is",
+   "id": "tenant-unlearn",
+   "kind": "tenant",
+   "ok": false
+  },
+  {
+   "detail": "live: README.md Live URL is https://what-works.ultrastable.org; the registry says what-works runs at https://what-works.ultrastable.app; live: README.md Live block is not the one the registries render; run python3 -m foundation tenantstd --scaffold on this repository; identity: ultrastable.json publ",
+   "id": "tenant-what-works",
+   "kind": "tenant",
+   "ok": false
+  }
+ ],
+ "repairs": [
+  {
+   "action": "push-failed",
+   "files": [
+    "identity in ultrastable.json",
+    "wrote .github/workflows/automerge.yml",
+    "live block in README.md",
+    "rendered README.md",
+    "rendered publiccode.yml",
+    "rendered CITATION.cff",
+    "rendered llms.txt",
+    "rendered codemeta.json",
+    "rendered .ultrastable/github.json",
+    "rendered catalog-info.yaml"
+   ],
+   "result": "tes.git denied to github-actions[bot].\nfatal: unable to access 'https://github.com/ultrastable/base-rates.git/': The requested URL returned error: 403",
+   "tenant": "base-rates"
+  },
+  {
+   "action": "push-failed",
+   "files": [
+    "vendored doctrine/tenant-standard.json -> vendor/ultrastable/tenant-standard.json",
+    "vendored foundation/tenantstd.py -> vendor/ultrastable/tools/tenantstd.py",
+    "wrote vendor/ultrastable/VENDORED_FROM"
+   ],
+   "result": "rk.git denied to github-actions[bot].\nfatal: unable to access 'https://github.com/ultrastable/did-it-work.git/': The requested URL returned error: 403",
+   "tenant": "did-it-work"
+  },
+  {
+   "action": "push-failed",
+   "files": [
+    "identity in ultrastable.json",
+    "live block in README.md",
+    "vendored doctrine/tenant-standard.json -> vendor/ultrastable/tenant-standard.json",
+    "wrote vendor/ultrastable/VENDORED_FROM",
+    "rendered README.md",
+    "rendered publiccode.yml",
+    "rendered CITATION.cff",
+    "rendered llms.txt",
+    "rendered codemeta.json",
+    "rendered .ultrastable/github.json",
+    "rendered catalog-info.yaml"
+   ],
+   "result": "git denied to github-actions[bot].\nfatal: unable to access 'https://github.com/ultrastable/open-questions.git/': The requested URL returned error: 403",
+   "tenant": "open-questions"
+  },
+  {
+   "action": "push-failed",
+   "files": [
+    "identity in ultrastable.json",
+    "live block in README.md",
+    "rendered README.md",
+    "rendered publiccode.yml",
+    "rendered CITATION.cff",
+    "rendered llms.txt",
+    "rendered codemeta.json",
+    "rendered .ultrastable/github.json",
+    "rendered catalog-info.yaml"
+   ],
+   "result": "denied to github-actions[bot].\nfatal: unable to access 'https://github.com/ultrastable/replication-ledger.git/': The requested URL returned error: 403",
+   "tenant": "replication-ledger"
+  },
+  {
+   "action": "push-failed",
+   "files": [
+    "identity in ultrastable.json",
+    "live block in README.md",
+    "rendered README.md",
+    "rendered publiccode.yml",
+    "rendered CITATION.cff",
+    "rendered llms.txt",
+    "rendered codemeta.json",
+    "rendered .ultrastable/github.json",
+    "rendered catalog-info.yaml"
+   ],
+   "result": "nlearn.git denied to github-actions[bot].\nfatal: unable to access 'https://github.com/ultrastable/unlearn.git/': The requested URL returned error: 403",
+   "tenant": "unlearn"
+  },
+  {
+   "action": "push-failed",
+   "files": [
+    "identity in ultrastable.json",
+    "live block in README.md",
+    "rendered README.md",
+    "rendered publiccode.yml",
+    "rendered CITATION.cff",
+    "rendered llms.txt",
+    "rendered codemeta.json",
+    "rendered .ultrastable/github.json",
+    "rendered catalog-info.yaml"
+   ],
+   "result": "rks.git denied to github-actions[bot].\nfatal: unable to access 'https://github.com/ultrastable/what-works.git/': The requested URL returned error: 403",
+   "tenant": "what-works"
+  }
+ ]
+}

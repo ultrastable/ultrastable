@@ -1,0 +1,125 @@
+{
+ "_doc": "SPEC-GATE-1 (Rowan, 2026-11-25): items an agent cannot misread. baseline is shrink-only: ids filed before the gate; a new open item must pass foundation/specgate.py. SPEC-FILERS-1 (2026-12-01): families gives each item family its out-of-scope boundary, read by specgate.lines() (the filers) and specgate.refresh() (open items filed earlier); item_open is 1 while the item's own done check fails. filer_baseline is shrink-only: item templates per source file that still lack a part.",
+ "id": "specgate",
+ "baseline": [
+  "OL-PR-2223",
+  "OL-PR-2225",
+  "OL-PR-2227",
+  "OL-PR-2228",
+  "Q-CIFAIL-mergeaudit-2222",
+  "Q-IMPROVE-fe-vitals-beacon",
+  "Q-IMPROVE-impact-page",
+  "Q-IMPROVE-plus-executor-verdicts",
+  "Q-IMPROVE-plus-seed-improve",
+  "Q-ISSUE-practical-solutions-223",
+  "Q-ISSUE-practical-solutions-224",
+  "Q-ISSUE-ultrastable-2106",
+  "Q-RES-knowledge-graph-2026-K1",
+  "Q-RLEDGER-BEAT",
+  "Q-RLEDGER-VERIFY",
+  "Q-SAYDO-rules-DATAGRAPH-1",
+  "Q-SEED-replication-ledger",
+  "Q-SMOKE-io-freshness",
+  "Q-SYNC-DRIFT-practical-solutions",
+  "Q-ULTRA-access-check-uptime-3",
+  "Q-ULTRA-air-quality-uptime-3",
+  "Q-ULTRA-blindspot-uptime-3",
+  "Q-ULTRA-country-snapshot-uptime-3",
+  "Q-ULTRA-free-tier-meter-uptime-3",
+  "Q-ULTRA-numbers-board-uptime-3",
+  "Q-ULTRA-portfolio-board-uptime-3"
+ ],
+ "families": {
+  "^Q-ISSUE-": {
+   "scope": "other issues in the repository; deleting or loosening the issue's own probe to make it pass"
+  },
+  "^Q-AUDIT-\\d+$": {
+   "hours": 72,
+   "scope": "re-auditing other pull requests; fixing a defect inside this item (a defect gets its own fix item)"
+  },
+  "^Q-AUDIT-": {
+   "hours": 168,
+   "scope": "silencing, loosening or deleting the detector; other failure modes"
+  },
+  "^Q-TEMPORAL-": {
+   "scope": "editing the series or the finding's threshold to hide the drift; other findings"
+  },
+  "^Q-RECUR-": {
+   "hours": 168,
+   "scope": "closing the events without removing their cause; other failure classes"
+  },
+  "^Q-RESCORE-": {
+   "hours": 168,
+   "scope": "changing the held-out grader so that it agrees; other decisions"
+  },
+  "^Q-CIFAIL-": {
+   "hours": 168,
+   "scope": "skipping, disabling or weakening the failing workflow or its tests; other workflows"
+  },
+  "^Q-COVERAGE-": {
+   "hours": 168,
+   "scope": "removing the component from the inventory or loosening its probe; other components"
+  }
+ },
+ "filer_baseline": {
+  "foundation/adopt.py": 1,
+  "foundation/agentwork.py": 1,
+  "foundation/ashbyarchive.py": 1,
+  "foundation/blindspots.py": 2,
+  "foundation/branchsweep.py": 1,
+  "foundation/cfposture.py": 1,
+  "foundation/claims.py": 2,
+  "foundation/cleanroom.py": 1,
+  "foundation/components.py": 1,
+  "foundation/credwatch.py": 1,
+  "foundation/criticality.py": 1,
+  "foundation/directive.py": 1,
+  "foundation/fleetcontract.py": 1,
+  "foundation/fleetmap.py": 1,
+  "foundation/freeadapt.py": 1,
+  "foundation/genesis.py": 1,
+  "foundation/ideas.py": 1,
+  "foundation/lifecycle.py": 2,
+  "foundation/liveness.py": 1,
+  "foundation/loopowner.py": 1,
+  "foundation/mergeaudit.py": 1,
+  "foundation/metasignal.py": 1,
+  "foundation/metricloop.py": 2,
+  "foundation/outcomewatch.py": 2,
+  "foundation/pm.py": 1,
+  "foundation/promote.py": 1,
+  "foundation/reach.py": 1,
+  "foundation/research_intake.py": 3,
+  "foundation/resilience.py": 1,
+  "foundation/rnd.py": 3,
+  "foundation/rootcause.py": 1,
+  "foundation/rules.py": 1,
+  "foundation/runway.py": 1,
+  "foundation/saydo.py": 1,
+  "foundation/seedlife.py": 1,
+  "foundation/selfcode.py": 2,
+  "foundation/standingorder.py": 1,
+  "foundation/supplychain.py": 1,
+  "foundation/team.py": 1,
+  "foundation/tenantcontrols.py": 1,
+  "foundation/tenantsync.py": 1,
+  "foundation/throughput.py": 1,
+  "foundation/trajectory.py": 1,
+  "foundation/uiux.py": 1,
+  "foundation/ultrastability.py": 3,
+  "foundation/unknowns.py": 2,
+  "foundation/worklog.py": 1,
+  "foundation/writeback.py": 1,
+  "foundation/yearfail.py": 1,
+  "foundation/yearsim.py": 1,
+  "scripts/funding_file_issues.py": 1,
+  "scripts/needs_code_bridge.py": 1,
+  "scripts/smoke_issues.py": 1,
+  "seed/scripts/balance.py": 2,
+  "seed/scripts/claims.py": 2,
+  "seed/scripts/improve.py": 1,
+  "seed/scripts/staticcontent.py": 1,
+  "seed/worker/src/nativeexec.js": 1,
+  "seed/worker/src/orchestrate.js": 1
+ }
+}

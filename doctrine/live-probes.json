@@ -1,0 +1,13 @@
+{
+  "_doc": "LIVE-PROBE-1: site claims checked against the deployed JSON by claims --live (daily claims workflow), not by a string in the repository. Each probe names the claim it backs.",
+  "probes": [
+    {"id": "live-pulse-shipping", "claim": "contract:pulse", "url": "https://ultrastable.io/pulse.json", "contains": ["SUBSTANCE-1"],
+     "json": [{"path": "state", "op": "!=", "value": "stalled"}]},
+    {"id": "live-managers-running", "claim": "contract:summary (managers that measure, decide, ship)", "url": "https://ultrastable.io/api/live", "contains": ["scoreboard"],
+     "json": [{"path": "scoreboard.managers_and_loops", "op": ">=", "value": 1}, {"path": "scoreboard.loops_with_evidence", "op": ">=", "value": 1}]},
+    {"id": "live-merges-by-loops", "claim": "autonomy: merged work with no session driving it", "url": "https://ultrastable.io/api/live", "contains": ["scoreboard"],
+     "json": [{"path": "scoreboard.prs_merged_unattended", "op": ">=", "value": 1}]},
+    {"id": "live-claims-drift", "claim": "contract:claims", "url": "https://ultrastable.io/api/claims", "contains": ["summary"],
+     "json": [{"path": "summary.drift", "op": "==", "value": 0}]}
+  ]
+}

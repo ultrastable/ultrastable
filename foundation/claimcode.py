@@ -18,6 +18,9 @@ REPO = Path(__file__).resolve().parents[1]
 PATH = "doctrine/claim-code.json"
 
 
+_LAYOUT = re.compile(r"""\b(?:max-|min-)?(?:width|height)\s*[:=]\s*\\?["']?\d+(?:\.\d+)?%""")
+
+
 def _pol(root): return json.loads((Path(root) / PATH).read_text("utf-8"))
 def _key(rel, line): return rel + "::" + hashlib.sha1(re.sub(r"\s+", " ", line).strip().encode()).hexdigest()[:12]
 
@@ -30,13 +33,13 @@ def scan(root=REPO, extra_globs=()) -> list[tuple[str, int, str, str]]:
     out = []
     for g in list(pol["scan_globs"]) + list(extra_globs):
         for f in sorted(root.glob(g)):
-            rel = str(f.relative_to(root))
+            rel = f.relative_to(root).as_posix()
             if not f.is_file() or rel in ignored or any(re.search(x, rel) for x in pol["skip"]):
                 continue
             for n, line in enumerate(f.read_text("utf-8", errors="replace").splitlines(), 1):
                 if len(line) < pol["min_len"] or not re.search(r"[A-Za-z]{3,} [A-Za-z]{2,} [A-Za-z]{2,}", line) or re.match(r"\s*(//|\*|#)", line):
                     continue
-                if any(p.search(line) for p in pats):
+                if any(p.search(_LAYOUT.sub("", line)) for p in pats):   # `width="100%"` is layout, not a stated number
                     out.append((rel, n, line.strip(), _key(rel, line)))
     return out
 
@@ -48,7 +51,9 @@ def _claims1_bound(root) -> list[str]:
         reg = json.loads(p.read_text("utf-8")) if p.is_file() else {"claims": []}
     except ValueError:
         return []
-    return [c["text"] for c in reg["claims"]] + ["<!-- claim:"]
+    texts = [c["text"] for c in reg["claims"]]
+    # the served registry (site/claims-data.js) repeats each claim as a JSON string, where a quotation mark inside the sentence is escaped
+    return texts + [e for e in (json.dumps(t)[1:-1] for t in texts) if e not in texts] + ["<!-- claim:"]
 
 
 def check(root=REPO) -> list[str]:
@@ -84,6 +89,8 @@ def main(argv):
             if key in base: print(f"{rel}:{n}: {line[:140]}")
         return 0
     errs = check(root)
+    from . import liveclaims  # LIVE-CLAIMS-1: copy promises nothing that is not live; runs wherever claimcode --check runs
+    errs += liveclaims.scan(root)
     for e in errs: print("FAIL", e)
     print("claimcode ok" if not errs else f"claimcode: {len(errs)} problems")
     return 1 if errs else 0

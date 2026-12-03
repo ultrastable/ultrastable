@@ -1,0 +1,10 @@
+{"day": "2026-11-21", "open": 10, "settled": 0, "hotspot": 7, "neglect": 2, "stale_entry": 0, "stopped_loop": 0, "repeated_failure": 1}
+{"day": "2026-11-22", "open": 11, "settled": 7, "hotspot": 7, "neglect": 1, "stale_entry": 0, "stopped_loop": 1, "repeated_failure": 2}
+{"day": "2026-11-23", "open": 19, "settled": 8, "hotspot": 8, "neglect": 1, "stale_entry": 0, "stopped_loop": 8, "repeated_failure": 2}
+{"day": "2026-11-24", "open": 20, "settled": 10, "hotspot": 7, "neglect": 3, "stale_entry": 0, "stopped_loop": 8, "repeated_failure": 2}
+{"day": "2026-11-26", "open": 15, "settled": 21, "hotspot": 7, "neglect": 5, "stale_entry": 0, "stopped_loop": 1, "repeated_failure": 2}
+{"day": "2026-11-27", "open": 16, "settled": 23, "hotspot": 9, "neglect": 4, "stale_entry": 0, "stopped_loop": 1, "repeated_failure": 2}
+{"day": "2026-11-28", "open": 21, "settled": 28, "hotspot": 10, "neglect": 1, "stale_entry": 0, "stopped_loop": 8, "repeated_failure": 2}
+{"day": "2026-11-29", "open": 22, "settled": 31, "hotspot": 9, "neglect": 1, "stale_entry": 0, "stopped_loop": 10, "repeated_failure": 2}
+{"day": "2026-11-30", "open": 20, "settled": 35, "hotspot": 7, "neglect": 2, "stale_entry": 0, "stopped_loop": 9, "repeated_failure": 2}
+{"day": "2026-12-02", "open": 12, "settled": 47, "hotspot": 6, "neglect": 4, "stale_entry": 0, "stopped_loop": 1, "repeated_failure": 1}

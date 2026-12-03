@@ -66,6 +66,11 @@
    "id": "loopback",
    "pattern": "\\blocalhost\\b",
    "why": "an address that only means something on the computer it is typed on"
+  },
+  {
+   "id": "signed-in-cli",
+   "pattern": "signed-in cli[^.\\n]{0,40}(owner|person)'s (machine|computer)|machine's existing sign-in|local gh login",
+   "why": "a CLI sign-in found on a person's computer is not a credential route; the ladder accepts it only on a server-side host"
   }
  ],
  "excused_by": "server-side[- ]only",
@@ -90,10 +95,6 @@
   {
    "path": "__pycache__",
    "reason": "bytecode caches, never committed"
-  },
-  {
-   "path": "ip",
-   "reason": "archived patent drafts kept verbatim as a record; nothing runs from them"
   },
   {
    "path": "repo-backups",
@@ -130,12 +131,12 @@
    "reason": "an in-memory adapter that exists as a test fixture; its comment describes in-process test runs, not a host"
   },
   {
-   "path": "demos/public/cases.json",
-   "reason": "published case studies of what was tried on 2026-11-10; they narrate dated history and define no host or route"
-  },
-  {
    "path": "docs/bootstrapping/bootstrap-log.md",
    "reason": "a dated incident log; its rows record failed attempts to reach a person's computer, which is the lesson the rule keeps"
+  },
+  {
+   "path": "site/directory*",
+   "reason": "the directory refuses loopback and private names in a URL someone registers (SSRF guard, DISCOVER-1); it never connects to a person's computer"
   }
  ]
 }

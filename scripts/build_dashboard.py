@@ -49,8 +49,16 @@ def build(root=ROOT) -> dict:
         sha, asof_at = "", ""
     cl = [json.loads(x) for x in (root / "ops/criticality.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()] if (root / "ops/criticality.jsonl").is_file() else []
     last = cl[-1] if cl else None
-    crit_head = f"k = {last['k']} ({last['gate']})" if last else "no tick recorded yet"
-    crit_rows = [[c, "met" if ok else "not met"] for c, ok in last["clauses"].items()] if last else []
+    # CRIT-HEADLINE-1 (2026-12-02): the panel printed k = 105.204, six figures from a cost of 0.884, which failed the site's own precision test
+    # (NUMFMT-1) on every pull request. It also read as "the system sustains itself" while the same record says 0 of its 93 verified deploys came
+    # from its own loops and 79 were driven by an outside session. k is shown to three figures with those two counts beside it.
+    crit_head, crit_rows = "no tick recorded yet", []
+    if last:
+        own, outside = last.get("self_deploys"), (last.get("origins") or {}).get("outside")
+        crit_head = f"k = {last['k']:.3g} ({last['gate']})"
+        if own is not None and outside is not None:
+            crit_head += f"; {own} of {last['verified_deploys']} verified deploys came from the system's own loops, {outside} from an outside session"
+        crit_rows = [[c, "met" if ok else "not met"] for c, ok in last["clauses"].items()]
     live = j(root, "instances/ultrastable/live-runtime.json")
     tenant0 = {
         "level": 0, "panels": [
@@ -75,7 +83,7 @@ def build(root=ROOT) -> dict:
              "note": "Every open item carries an owner, a trigger and a done check the system runs."},
             {"id": "criticality", "title": "Criticality", "source": "ops/criticality.jsonl",
              "headline": crit_head, "rows": crit_rows,
-             "note": "Ship. Verify. Spend less than it earns. Feed the next loop. k = verified deploys / (cost + human touches); below 1 the queue is limited to deploys and cost."},
+             "note": "Ship. Verify. Spend less than it earns. Feed the next loop. k = verified deploys / (cost + items held for the owner); below 1 the queue is limited to deploys and cost. A deploy an outside session drove is counted beside k, not inside it."},
             {"id": "trust", "title": "Earned autonomy", "source": "instances/ultrastable/trust-ledger.json",
              "headline": f"{len(rows)} trust rows", "rows": [[k, v] for k, v in sorted(rungs.items())],
              "note": "Autonomy widens per surface and action from graded predictions, never by itself."},
@@ -85,7 +93,16 @@ def build(root=ROOT) -> dict:
                       "says": "Read from the deployed runtimes' own /health when this page loads: the last tick each reports, and whether the child reports to its parent."},
     }
     # TENANT-1: one view that takes a tenant id; tenant 0 is Ultrastable on itself. Only registered tenants render; others are 404.
-    return {"asof": sha, "asof_at": asof_at, "pilot": j(root, "doctrine/pilot-model.json"), "tenants": {"ultrastable": tenant0}}
+    # MERGE-NOW-1: "asof" is the last commit that changed a source this dashboard reads, not HEAD. HEAD moved on every commit, so the generated file
+    # changed on every merge and every open PR conflicted on it within minutes.
+    srcs = sorted({p["source"] for p in tenant0["panels"]} | {"ops/criticality.jsonl", "docs/issues", "instances/ultrastable/trust-ledger.json"})
+    try:
+        last = subprocess.run(["git", "log", "-1", "--format=%h %cI", "--", *srcs], cwd=root, capture_output=True, text=True).stdout.split()
+        if len(last) == 2:
+            sha, asof_at = last
+    except OSError:
+        pass
+    return {"asof": sha, "asof_at": asof_at, "pilot": j(root, "doctrine/pilot-model.json"), "pilot_offer": j(root, "doctrine/pilot-offer.json"), "tenants": {"ultrastable": tenant0}}
 
 
 def render(d) -> str:
@@ -120,5 +137,11 @@ if __name__ == "__main__":
         b = check()
         print("dashboard ok" if not b else "\n".join(b))
         sys.exit(1 if b else 0)
-    (ROOT / OUT).write_text(render(build()), encoding="utf-8", newline="\n")
-    print(f"wrote {OUT}")
+    new = render(build())
+    cur = ROOT / OUT
+    strip = lambda t: "\n".join(l for l in t.replace("\r\n", "\n").splitlines() if '"asof"' not in l and '"asof_at"' not in l)
+    if cur.is_file() and strip(cur.read_text(encoding="utf-8")) == strip(new):
+        print(f"{OUT} unchanged apart from its commit stamp; not rewritten (SUBSTANCE-1: no hash-only churn)")
+    else:
+        cur.write_text(new, encoding="utf-8", newline="\n")
+        print(f"wrote {OUT}")

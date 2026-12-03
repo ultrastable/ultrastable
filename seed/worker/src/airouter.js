@@ -10,11 +10,13 @@
 //  5. it learns: each call is recorded (cost, neurons, pass/fail, reason) and the stats reorder the next routing, demote a failing model for a kind,
 //     and let a model that keeps passing skip the dearer rungs. Ports: db, now, ai (env.AI-shaped), models[]; paid models bring their own run().
 // The router never reads a secret: a paid model is a function the tenant binds (it holds its own key). Hard cap is enforced before the call.
+export const RETIRE_MS = 7 * 864e5;
 export const DEFAULTS = { monthly_usd_cap: 0, neurons_day_cap: 8000, cache_ttl_ms: 6 * 3600e3, min_calls_to_judge: 8, free_give_up: 0.2 };
 export const DDL = [
   'CREATE TABLE IF NOT EXISTS airouter_cache (key TEXT PRIMARY KEY, kind TEXT NOT NULL, text TEXT NOT NULL, model TEXT NOT NULL, at INTEGER NOT NULL, hits INTEGER NOT NULL DEFAULT 0)',
   'CREATE TABLE IF NOT EXISTS airouter_calls (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, kind TEXT NOT NULL, model TEXT NOT NULL, tier TEXT NOT NULL, neurons REAL NOT NULL DEFAULT 0, usd REAL NOT NULL DEFAULT 0, ok INTEGER NOT NULL, reason TEXT)',
   'CREATE INDEX IF NOT EXISTS airouter_calls_at ON airouter_calls (at)',
+  'CREATE TABLE IF NOT EXISTS airouter_retired (model TEXT PRIMARY KEY, at INTEGER NOT NULL, reason TEXT)',
   'CREATE INDEX IF NOT EXISTS airouter_cache_at ON airouter_cache (at)',
   'CREATE TABLE IF NOT EXISTS airouter_stats (kind TEXT NOT NULL, model TEXT NOT NULL, calls INTEGER NOT NULL DEFAULT 0, passes INTEGER NOT NULL DEFAULT 0, usd REAL NOT NULL DEFAULT 0, PRIMARY KEY (kind, model))',
 ];
@@ -25,11 +27,13 @@ const enc = new TextEncoder();
 export async function cacheKey(kind, prompt) { const b = await crypto.subtle.digest('SHA-256', enc.encode(kind + '\n' + prompt)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 
 const choice = o => o?.choices?.[0]?.message?.content ?? o?.choices?.[0]?.text;
-export function textOf(out) { const r = out && (out.response ?? out.result ?? choice(out)); return (r && typeof r === 'object' ? JSON.stringify(r) : String(r ?? '')).trim(); }
+// AIROUTER-EMPTY-1: a reasoning model (glm-4.7-flash) can answer with response "" and the text in choices; '??' stopped at the empty string,
+// so 21 good-cost replies in three days were scored 'empty reply'. Take the first non-empty field instead.
+export function textOf(out) { for (const r of [out?.response, out?.result, choice(out), out?.choices?.[0]?.message?.reasoning_content]) { if (r == null) continue; const t = (typeof r === 'object' ? JSON.stringify(r) : String(r)).trim(); if (t) return t; } return ''; }
 // Deterministic reply check (same signals as the tick's REPLY-GATE-1): returns a reason or null.
 export function replyProblem(res, text) {
   const t = String(text || '').trim();
-  if (!t) return 'empty reply';
+  if (!t) return 'empty reply' + (res && typeof res === 'object' && Object.keys(res).length ? ' (keys: ' + Object.keys(res).join(',').slice(0, 80) + (res.choices && res.choices[0] ? '; finish: ' + res.choices[0].finish_reason + '; msg: ' + Object.keys(res.choices[0].message || {}).join(',') : '') + ')' : '');  // AIROUTER-EMPTY-2: say what shape came back, so the next empty reply is diagnosed from the log
   if (((res && res.choices && res.choices[0] && res.choices[0].finish_reason) || (res && res.finish_reason)) === 'length') return 'cut off at max_tokens';
   const lines = t.split('\n').map(l => l.trim()).filter(Boolean);
   if (lines.length >= 10 && new Set(lines).size / lines.length < 0.3) return 'repeated lines';
@@ -54,9 +58,37 @@ export function createRouter({ db, ai, models, now = () => Date.now(), config = 
   let prunedDay = null;  // once a day per isolate: cache rows past 7 days and call rows past 30 days (stats are one row per kind and model, kept)
   const prune = async () => { const d = day(now()); if (prunedDay === d) return; prunedDay = d; await db.prepare('DELETE FROM airouter_cache WHERE at<?1').bind(now() - 7 * 864e5).run(); await db.prepare('DELETE FROM airouter_calls WHERE at<?1').bind(now() - 30 * 864e5).run(); };
   const spent = async () => { const r = await db.prepare('SELECT COALESCE(SUM(usd),0) u FROM airouter_calls WHERE at>=?1').bind(Date.parse(month(now()) + '-01T00:00:00Z')).first(); return Number(r && r.u) || 0; };
-  const neuronsToday = async () => { const r = await db.prepare("SELECT COALESCE(SUM(neurons),0) n FROM airouter_calls WHERE at>=?1 AND tier='free'").bind(Date.parse(day(now()) + 'T00:00:00Z')).first(); return Number(r && r.n) || 0; };
+  // READ-BUDGET-12 (measured 2026-12-01, 16:00 hour): this sum re-read every free call of the day on each ask: 932 rows a call and 28,886 rows
+  // in the hour, the joint largest reader of the org database, and it grows with every call until midnight. Where the database has the org
+  // key-value table (the tick's own), the day's total is kept there with the id of the last call counted, the way roi.js keeps roi_cache, so an
+  // ask reads that row and only the calls logged since. Any writer of airouter_calls is counted and a lost update only moves the mark back.
+  // A database with no org table, or a row that does not parse, gets the full sum as before.
+  const sumDay = async d => { const r = await db.prepare("SELECT COALESCE(SUM(neurons),0) n FROM airouter_calls WHERE at>=?1 AND tier='free'").bind(Date.parse(d + 'T00:00:00Z')).first(); return Number(r && r.n) || 0; };
+  const neuronsToday = async () => {
+    const d = day(now());
+    let c = null;
+    try { c = JSON.parse(((await db.prepare("SELECT value FROM org WHERE key = 'airouter_neurons_day'").first()) || {}).value || 'null'); }
+    catch { return sumDay(d); }  // no org table here: nothing to keep the total in
+    const kept = c && c.day === d && Number.isFinite(Number(c.neurons)) && Number.isSafeInteger(Number(c.last_id)) ? c : null;
+    const r = kept
+      ? await db.prepare("SELECT COALESCE(SUM(CASE WHEN tier='free' THEN neurons ELSE 0 END),0) n, COALESCE(MAX(id),?1) m FROM airouter_calls WHERE id>?1").bind(Number(kept.last_id)).first()
+      : await db.prepare("SELECT COALESCE(SUM(CASE WHEN tier='free' THEN neurons ELSE 0 END),0) n, COALESCE(MAX(id),0) m FROM airouter_calls WHERE at>=?1").bind(Date.parse(d + 'T00:00:00Z')).first();
+    const total = (kept ? Number(kept.neurons) : 0) + (Number(r && r.n) || 0), mark = Number(r && r.m) || 0;
+    if (!kept || mark !== Number(kept.last_id)) {
+      try { await db.prepare("INSERT INTO org (key, value) VALUES ('airouter_neurons_day', ?1) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify({ day: d, neurons: total, last_id: mark })).run(); }
+      catch (e) { /* allow-silent: a total that is not kept only costs the next ask the full sum */ console.error('airouter: day total not kept:', e && e.message); }
+    }
+    return total;
+  };
   const stats = async kind => { const r = await db.prepare('SELECT model, calls, passes FROM airouter_stats WHERE kind=?1').bind(kind).all(); return Object.fromEntries((r.results || []).map(x => [x.model, x])); };
   const rate = s => s && s.calls >= cfg.min_calls_to_judge ? s.passes / s.calls : null;
+
+  // AIROUTER-NO-RUN-1 (measured 2026-11-20): 35 calls to a model the platform deprecated that day and 14 refusals by the spend governor were charged
+  // 1,561 estimated neurons although no model ran, which used a fifth of the day's free allowance and stopped the code agent early. A call that was
+  // refused before any model ran costs nothing; a model the platform says is gone is retired for RETIRE_MS and probed again after that.
+  const neverRan = reason => /^error: (\d+: .*was deprecated|AI budget:|Too many subrequests)/.test(String(reason || ''));
+  const isGone = reason => /^error: (5028:|\d+: .*was deprecated)/.test(String(reason || ''));
+  const retired = async () => { const r = await db.prepare('SELECT model FROM airouter_retired WHERE at>=?1').bind(now() - RETIRE_MS).all(); return new Set((r.results || []).map(x => x.model)); };
 
   async function record(kind, m, neurons, usd, ok, reason) {
     await db.prepare('INSERT INTO airouter_calls (at,kind,model,tier,neurons,usd,ok,reason) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)').bind(now(), kind, m.model, m.tier, neurons, usd, ok ? 1 : 0, reason || null).run();
@@ -67,7 +99,9 @@ export function createRouter({ db, ai, models, now = () => Date.now(), config = 
   // paid models follow, cheapest first. Paid ones are only reached after the free ones fail this call.
   async function plan(kind) {
     const st = await stats(kind), free = [], paid = [], dropped = [];
+    const gone = await retired();
     for (const m of models) {
+      if (gone.has(m.model)) continue;
       const r = rate(st[m.model]);
       if (m.tier === 'paid') paid.push({ m, r }); else if (r === null || r >= cfg.free_give_up) free.push({ m, r: r ?? 0.5 }); else dropped.push({ m, r });
     }
@@ -101,7 +135,9 @@ export function createRouter({ db, ai, models, now = () => Date.now(), config = 
         let res, text, reason = null;
         try { res = m.run ? await m.run(input) : await ai.run(m.model, input); text = textOf(res); reason = replyProblem(res, text); if (!reason && verify) { const v = await verify(text); if (v !== true && v != null) reason = typeof v === 'string' ? v : 'verify failed'; } }
         catch (e) { reason = 'error: ' + String(e && e.message).slice(0, 100); if (e && e.name === 'BudgetExhausted') stop = true; }  // the tenant's own governor said stop: no further model is tried
-        const neurons = m.tier === 'paid' ? 0 : neuronsOf(m, res, text, prompt), usd = usdOf(m, res, text, prompt);
+        const noRun = !res && neverRan(reason);
+        const neurons = m.tier === 'paid' || noRun ? 0 : neuronsOf(m, res, text, prompt), usd = noRun ? 0 : usdOf(m, res, text, prompt);
+        if (isGone(reason)) await db.prepare('INSERT INTO airouter_retired (model,at,reason) VALUES (?1,?2,?3) ON CONFLICT(model) DO UPDATE SET at=excluded.at, reason=excluded.reason').bind(m.model, now(), reason.slice(0, 200)).run();
         neuronsUsed += neurons; if (capSpent !== null) capSpent += usd;
         await record(kind, m, neurons, usd, !reason, reason);
         if (reason && onFail) { try { onFail(m, reason); } catch (e) { tried.push('hook: ' + String(e && e.message).slice(0, 60)); } }  // a hook never breaks routing; its error is in the exhausted message

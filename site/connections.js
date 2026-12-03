@@ -4,7 +4,7 @@
 // /connect/<provider>[/start|/disconnect] is the same owner-only consent flow, now reachable from ultrastable.io: the provider's callback carries its own signed state, so only /callback skips the session.
 import { currentSubject } from "./passkeys.js";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const HOSTS = h => h === "ultrastable.io" || h === "www.ultrastable.io" || h.endsWith(".workers.dev") || h === "localhost"; // server-side only: SSRF guard, loopback is rejected, never a host
+const HOSTS = h => h === "ultrastable.io" || h === "www.ultrastable.io" || h.endsWith(".workers.dev") || h === "localhost"; // server-side only: the hosts this route answers on; localhost is the Worker runtime's own test origin and the system hosts nothing there
 const CSS = ":root{color-scheme:light dark}body{font:16px system-ui;max-width:42rem;margin:2.5rem auto;padding:0 1rem}.card{border:1px solid #8886;border-radius:.6rem;padding:.8rem 1rem;margin:.6rem 0}.mut{opacity:.7}button,.btn{font:inherit;padding:.5rem .9rem;border-radius:.4rem;border:1px solid #888;background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-block;margin:.2rem .2rem .2rem 0}input{font:inherit;padding:.5rem;width:70%}";
 const page = (body, status) => new Response("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Connections</title><style>" + CSS + "</style></head><body>" + body + "</body></html>", { status: status || 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
 
@@ -31,17 +31,22 @@ export function renderConnections(status, agents) {
 const tickJson = async (env, path) => {
   try { const r = await env.TICK.fetch(new Request("https://ultrastable.io" + path)); return r.ok ? await r.json() : { linked: [], available: [] }; } catch (e) { return { linked: [], available: [] }; }
 };
+// OWNER-LINKS-4: the tick Worker serves /connect/<provider> only to requests that passed this Worker's owner sign-in. This Worker proves it with the shared internal key (a client-sent copy is overwritten), so a direct hit that skipped the gate gets the sign-in page from the tick.
+export function gatedForward(request, u, env) {
+  const h = new Headers(request.headers); h.delete("x-internal-key"); if (env.INTERNAL_DEPLOY_KEY) h.set("x-internal-key", env.INTERNAL_DEPLOY_KEY);
+  return new Request("https://ultrastable.io" + u.pathname + u.search, { method: request.method, headers: h, body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body, redirect: "manual" });
+}
 const sameOrigin = (request, u) => { const o = request.headers.get("origin"); return !o || o === u.origin; };
 
 export async function connectionsRoute(request, env, { subject = currentSubject, now = Date.now() } = {}) {
   const u = new URL(request.url), p = u.pathname.replace(/\/$/, "");
-  const wk = p === "/.well-known/oauth-client/bluesky.json"; /* REACH-1: atproto client metadata, public */
+  const wk = p === "/.well-known/oauth-client/bluesky.json" || p === "/.well-known/oauth-client/bluesky-c.json" || p === "/.well-known/oauth-client/bluesky-jwks.json"; /* REACH-1: atproto client metadata, public */
   const mine = wk || p === "/connections" || p.startsWith("/connections/") || p === "/connect" || p.startsWith("/connect/");
   if (!mine || !HOSTS(u.hostname)) return null;
   const isCallback = wk || /^\/connect\/[a-z0-9-]+\/callback$/.test(p);
   if (!isCallback) {
     const s = await subject(request, env);
-    if (!s) return Response.redirect(new URL("/auth/signin?next=" + encodeURIComponent("/connections"), u).toString(), 302);
+    if (!s) return Response.redirect(/* SIGNIN-NEXT-1 */ new URL("/auth/signin?next=" + encodeURIComponent(p === "/connections" ? "/connections" : u.pathname + u.search), u).toString(), 302);
   }
   if (p === "/connections" && request.method === "GET") return page(renderConnections(await tickJson(env, "/auth/connectors"), await listAgents(env, now).catch(() => [])));
   if (request.method === "POST" && p.startsWith("/connections/")) {
@@ -57,6 +62,6 @@ export async function connectionsRoute(request, env, { subject = currentSubject,
     }
     return page("<h1>Not found</h1>", 404);
   }
-  if (wk || p === "/connect" || p.startsWith("/connect/")) return env.TICK ? env.TICK.fetch(new Request("https://ultrastable.io" + u.pathname + u.search, request))  /* REACH-1: the consent flow builds redirect_uri and client_id from the request origin; behind the gateway that is a workers.dev host, so it always sees the canonical one */ : page("<h1>Connections are not available on this deployment</h1>", 503);  // the consent flow itself lives in the tick Worker
+  if (wk || p === "/connect" || p.startsWith("/connect/")) return env.TICK ? env.TICK.fetch(gatedForward(request, u, env))  /* REACH-1: the consent flow builds redirect_uri and client_id from the request origin; behind the gateway that is a workers.dev host, so it sees the canonical one */ : page("<h1>Connections are not available on this deployment</h1>", 503);  // the consent flow itself lives in the tick Worker
   return null;
 }

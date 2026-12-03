@@ -10,6 +10,7 @@
 import { ADAPTERS, parseJson } from './codeagent.js';
 import { createRouter } from './airouter.js';  // AI-ROUTER-1
 import { OWN_SQL, tenantOf } from './tenant.js';  // Q-TENANT-row-isolation: the doer works, settles and re-checks only its own tenant's items, claims and gate cards
+import { withKnobs } from './goals.js';  // ASHBY-MARKOV-LIVE-1: the recheck cap is a goal knob
 
 const run = (db, sql, ...a) => db.prepare(sql).bind(...a).run();
 const first = async (db, sql, ...a) => (await db.prepare(sql).bind(...a).first()) || null;
@@ -18,7 +19,9 @@ const all = async (db, sql, ...a) => (await db.prepare(sql).bind(...a).all()).re
 export const DOER = 'doer-v1';
 // MODEL-TRUTH-1: what a dispatch row says ran when a rule settled the item with no model call.
 export const RULES_MODEL = 'rules (no model)';
-export const MAX_ITEMS = 8, MAX_AI = 3;
+// THROUGHPUT-1 (2026-11-21): 16 items and 5 model calls per 10-minute tick fit Workers Paid (CPU and subrequest limits per invocation);
+// the neuron allowance in budget.js still freezes or leans the AI calls, and HALT still stops the tick.
+export const MAX_ITEMS = 16, MAX_AI = 5;
 
 // Identity-bound work (IC-GATE-001): filing, signing, applying, entity and IP decisions, anything only the owner can review or submit.
 export const OWNER_ONLY = /\bowner card\b|\bOC-\d|submission confirmation|confirmation emails?|submit(ted)? applications?|\bapplication\b.*\b(program|startups?)\b|form (an )?entity|\bassign ip\b|choose owning entity|attorney|filing receipt|\bfiling\b|reviewed by rowan|deck reviewed|approve operator outreach|first conversations logged|jurisdiction|install claude app|trademark registration/i;
@@ -163,7 +166,8 @@ async function successor(db, ctx, item, ensureItem) {
   const a = await ask(ctx, `${lead}\nAnswer with one JSON object only: {"title": string (max 120 chars), "owner_role": one of ${JSON.stringify(roles)}, "done_check": string, "closing_probe": string}`);
   if (!a) return settle(db, ctx, item, 'waiting', 'no model available this tick');
   const j = a.json || {};
-  if (!j.title || !j.done_check || !roles.includes(j.owner_role)) return settle(db, ctx, item, 'parked', `model ${a.adapter} answered without a valid item: ${JSON.stringify(j).slice(0, 200)}`, { blocker: 'successor not filed: model answer invalid; retried when unblocked' });
+  // US-04-R16: a successor is closed only by an item with a role that exists, a done check and a closing probe; an ORIGIN item keeps its own rule.
+  if (!j.title || !j.done_check || !roles.includes(j.owner_role) || (!origin && !String(j.closing_probe || '').trim())) return settle(db, ctx, item, 'parked', `model ${a.adapter} answered without a valid item: ${JSON.stringify(j).slice(0, 200)}`, { blocker: 'successor not filed: model answer invalid; retried when unblocked' });
   const id = (origin ? `FILED-${item.id}` : `PLUS-${base}`).slice(0, 80);
   await ensureItem(db, { id, kind: 'plus', owner_role: j.owner_role, priority: 30, title: String(j.title).slice(0, 200), done_check: String(j.done_check).slice(0, 300), closing_probe: String(j.closing_probe || '').slice(0, 300) || null });
   return settle(db, ctx, item, 'done', `filed ${id} (${j.owner_role}): ${String(j.title).slice(0, 120)} [${a.adapter}]`);
@@ -183,8 +187,17 @@ async function triage(db, ctx, item) {
 }
 
 // Re-verifies parked items whose done check the Worker can evaluate (TICKFAIL waiting on a step), so they close without a new dispatch.
+// ASHBY-MARKOV-LIVE-1: how many per tick is the knob core.doer.recheck (config doer.recheck_per_tick, default 20). Items past the cap wait a tick
+// unchecked; when they pile up the chain reads them as stuck (core.close.stuck) and the goal loop raises the cap, within its bounds.
+export const RECHECK_DEFAULT = 20;
+export async function recheckLimit(db, config) {
+  const c = await withKnobs(db, config || {}).catch(() => config || {});
+  const v = Math.round(Number(c && c.doer && c.doer.recheck_per_tick));
+  return Number.isFinite(v) && v > 0 ? Math.min(v, 200) : RECHECK_DEFAULT;
+}
 async function recheck(db, ctx) {
-  const rows = await all(db, `SELECT * FROM items WHERE status='blocked' AND blocker LIKE 'waiting on probe:%' AND ${OWN_SQL()} LIMIT 20`, tenantOf(ctx));
+  const lim = await recheckLimit(db, ctx.config);
+  const rows = await all(db, `SELECT * FROM items WHERE status='blocked' AND blocker LIKE 'waiting on probe:%' AND ${OWN_SQL()} LIMIT ${lim}`, tenantOf(ctx));
   for (const it of rows) await tickfail(db, ctx, it);
 }
 

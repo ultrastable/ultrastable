@@ -1,0 +1,14 @@
+{
+  "id": "Q-RECUR-c706da2f45",
+  "title": "Q-RECUR-c706da2f45: other recurred 2x: temporal drift eline of a day x hotspot file site saydo data js stood",
+  "body": "**Owner:** executor\n**Trigger:** the failure miner files it after every merge and daily\n**Done check:** cmd:python3 -m foundation failmine --probe c706da2f45\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** closing the events without removing their cause; other failure classes\n**Status:** closed\n\nRecurring failure, class `other`, seen 2 times (open 2, last 2026-11-28T14:46:08Z).\nSignature: temporal drift eline of a day x hotspot file site saydo data js stood\nEvents: audit-temporal-drift-2026-11-27T15:49:00Z, audit-temporal-drift-2026-11-28T14:46:08Z\nRoot cause (5 whys): unclassified: register a class in foundation/failmine.py ROOT_CAUSES\nOwning mechanism: foundation/failmine.py\nSeen twice: the last fix did not hold. Change the approach, do not repeat the fix.\n\n**Closing probe:** cmd:python3 -m foundation failmine --probe c706da2f45\n\n\n**Vacuous:** 2026-12-01T23:40:10Z vacuous: the probe was never recorded failing on this item, so its pass cannot show the defect is gone; rewrite the probe so it fails while the defect exists\n\n**Disposition:** shelved (ttl, 2026-12-01T23:43:22Z, DISPOSE-1)\n\n**Evidence:** open 29.9 hours (limit 6 hours) and no loop closed it (SLA-8H-1). Its closing probe still runs on every fleet pass and records `fixed` when it passes; the executor retries it when its open queue is empty (every 30 days at most).\n",
+  "labels": [
+    "audit",
+    "mutate",
+    "agent-ready",
+    "p1",
+    "raises-self"
+  ],
+  "milestone": "Now",
+  "workstream": "Failure modes"
+}

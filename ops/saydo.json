@@ -1,0 +1,1221 @@
+{
+ "at": "2026-12-03T04:19:50Z",
+ "gaps": 6,
+ "match_share": 0.989,
+ "sources": {
+  "changes": [
+   {
+    "did": [
+     "site/oauth.js"
+    ],
+    "id": "03a93b09bd0a",
+    "ok": true,
+    "said": "Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.js (SILENT-CATCH-MECH-1, comput"
+   },
+   {
+    "did": [
+     "site/controlplane.js"
+    ],
+    "id": "f940943da075",
+    "ok": true,
+    "said": "Log error with context in empty catch block in site/controlplane.js (#Q-SELF-silent-catch-site-controlplane-js) (#3375)"
+   },
+   {
+    "did": [
+     "tests/foundation/test_closedloop.py",
+     "tests/foundation/test_publicread.py"
+    ],
+    "id": "d450e82ec05a",
+    "ok": true,
+    "said": "Add tests to tests/foundation/test_closedloop.py for all five untested functions in foundation/closedloop.py, verifying "
+   },
+   {
+    "did": [
+     "tests/foundation/test_publicread.py"
+    ],
+    "id": "bc5a66faa199",
+    "ok": true,
+    "said": "Added tests for file_text and is_reach_error with mocked dependencies. (#Q-SELF-untested-function-foundation-publicread-"
+   },
+   {
+    "did": [
+     "actions-budget.json"
+    ],
+    "id": "54d6e57e7d0c",
+    "ok": true,
+    "said": "Implement active hard-limit regulation in free-tier meter config to automatically divert spend on breach and ensure the "
+   },
+   {
+    "did": [
+     "site/lite.js",
+     "tests/site-lite-webmention.test.js"
+    ],
+    "id": "8d56a9a5d45a",
+    "ok": true,
+    "said": "Fix async handler, mount route, test wire, update handoff. (#Q-LITE-webmention-wire) (#2589)"
+   },
+   {
+    "did": [
+     "site/lite.js"
+    ],
+    "id": "8481e6057fe6",
+    "ok": true,
+    "said": "Implement inbound webmention receiver in lite.js to record external referrals as reach (#Q-IMPROVE-webmention) (#2566)"
+   },
+   {
+    "did": [
+     "foundation/mergeaudit.py",
+     "tests/test_mergeaudit.py",
+     "tests/test_sweeper.js"
+    ],
+    "id": "96e38e8c0ab1",
+    "ok": true,
+    "said": "Fix the root cause of recurring gate-skipped failures by changing the merge audit to read the full checks run status ins"
+   },
+   {
+    "did": [
+     "seed/worker/src/sweeper.js",
+     "tests/test_sweeper.js"
+    ],
+    "id": "611a809fdc5a",
+    "ok": true,
+    "said": "Raise hard error in GH helper on bad status to prevent silent failures and stuck loops (#Q-RECUR-5f8b2445f4) (#1851)"
+   },
+   {
+    "did": [
+     "scripts/check_readmes.py",
+     "scripts/resolve_generated.py",
+     "seed/scripts/check_readmes.py",
+     "seed/worker/src/redmain.js",
+     "seed/worker/test/redmain.test.js"
+    ],
+    "id": "a085f5107c39",
+    "ok": true,
+    "said": "Modify resolve_generated.py to handle concurrent writes to generated files by using a locking mechanism. (#Q-RECUR-0f615"
+   },
+   {
+    "did": [
+     "foundation/probes/mergeaudit.py"
+    ],
+    "id": "1380548609e6",
+    "ok": true,
+    "said": "Implement mergeaudit probe script to verify PR merging commits pass checks and enforce consistent merge gates. (#Q-CIFAI"
+   },
+   {
+    "did": [
+     "agents/spinoff_sweep.py"
+    ],
+    "id": "490ddca85a1f",
+    "ok": true,
+    "said": "Add functionality to agents/spinoff_sweep.py to detect and delete idle us-idea-* Workers when their associated idea is c"
+   },
+   {
+    "did": [
+     "agents/spinoff_sweep.py",
+     "brand/repos/workers/templates.js"
+    ],
+    "id": "712104d29f16",
+    "ok": true,
+    "said": "Add `agents/spinoff_sweep.py` to implement automated deletion of idle idea preview Workers using a rule implemented as a"
+   },
+   {
+    "did": [
+     "brand/repos/workers/templates.js",
+     "tests/foundation/test_deprot.py",
+     "tests/foundation/test_yearfail.py"
+    ],
+    "id": "7f67aedd41ab",
+    "ok": true,
+    "said": "Implement the TemplateGenerator archetype to unblock queued writers. (#Q-SPIN-SCOPE-IMPLEMENT-TEMPLATE-GENERATOR) (#1739"
+   },
+   {
+    "did": [
+     "agents/scoreboard.py",
+     "scripts/smoke_probe.py"
+    ],
+    "id": "d02d20a4dbe3",
+    "ok": true,
+    "said": "Q-SELF-unused-import-scripts-smoke-probe-py: remove unused import json from scripts/smoke_probe.py (MECH-FIX-1, computed"
+   },
+   {
+    "did": [],
+    "id": "c94a91abbb26",
+    "ok": false,
+    "said": "Port EDIT blocks and file context to the Worker executor (#Q-PATCH-EDIT-WORKER) (#836)"
+   },
+   {
+    "did": [
+     "scripts/smoke_issues.py"
+    ],
+    "id": "a1adf87224ae",
+    "ok": true,
+    "said": "Q-SELF-unused-import-scripts-smoke-issues-py: remove unused import os, subprocess from scripts/smoke_issues.py (MECH-FIX"
+   },
+   {
+    "did": [
+     "foundation/clockwork.py"
+    ],
+    "id": "cd2e26a9658a",
+    "ok": true,
+    "said": "Q-SELF-unused-import-foundation-clockwork-py: remove unused import Path from foundation/clockwork.py (MECH-FIX-1, comput"
+   },
+   {
+    "did": [
+     "foundation/doctrine.py"
+    ],
+    "id": "970134c47d88",
+    "ok": true,
+    "said": "Q-SELF-unused-import-foundation-doctrine-py: remove unused import fnmatch from foundation/doctrine.py (MECH-FIX-1, compu"
+   }
+  ],
+  "claims": [
+   {
+    "drift": 0,
+    "id": "claims-total",
+    "ok": true,
+    "total": 436
+   }
+  ],
+  "loops": [
+   {
+    "detail": "2 of 164 second-order steps kept in 14 days",
+    "id": "second-loop-kept",
+    "judged": 164,
+    "kept": 2,
+    "ok": true
+   }
+  ],
+  "rules": [
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "AGENT-ENTRY-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "TEMPLATE-CODE-ONLY-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "VISION-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "DRAIN-ZERO-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": [
+     "python3 -m foundation lanewatch --check:     GH_TOKEN: ${{ github.token }}"
+    ]
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "INTERVIEW-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "SESSION-CLOSE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "COMPLETE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "AUTO-SHIP-CLEAN-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "DRAIN-ALL-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "SELF-RESOLVE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "PR-NEVER-LOSE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "STRANGE-LOOP-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "CLOCKWORK-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [
+     "_shared/flow-registry.js"
+    ],
+    "failing": [],
+    "id": "FLOW-DIRECTIVE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "GROWTH-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "INSIGHT-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "TEMPORAL-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "INTENT-YIELD-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "CONSOLE-AGENT-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "SCOUT-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "RND-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "AUTO-IMPROVE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "FAILURE-RESOLVE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "CRITICALITY-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "SELF-REFERENCE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "IGNORANCE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "SERVER-OWNS-LOOPS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "CODE-AGENT-SOP-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "POINT-AND-CLICK-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "CONNECT-LINK-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "META-SIGNAL-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "DESIGN-LANGUAGE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "HALT-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "PROVENANCE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "USER-BACKEND-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "CLAIMS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "WORDS-MATCH-CODE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "UIUX-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "TENANT-SYNC-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "TENANT-REPO-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "TENANT-SANDBOX-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "ADMIT-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 2,
+    "external": [],
+    "failing": [],
+    "id": "FULLSTACK-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "AUDIT-CHAIN-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "FRONT-BACKED-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "REPO-STANDARD-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "MANAGERS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "FLEET-MAP-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "CLONE-PATH-1",
+    "missing": [
+     "org/owner-status.json"
+    ],
+    "ok": false,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "RULE-REFS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 2,
+    "external": [],
+    "failing": [],
+    "id": "STANDARDS-FIRST-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "TENANT-STANDARD-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "LIVE-LINKS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "FLEET-CONTRACT-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "DECISIONS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "GOALS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [
+     "tools/connections.mjs"
+    ],
+    "failing": [],
+    "id": "CONNECT-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "DATAGRAPH-1",
+    "missing": [
+     "vendor/ultrastable/datagraph.js"
+    ],
+    "ok": false,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "RESEARCH-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "THOUGHT-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "SOCIAL-MODULE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "FLOW-BALANCE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 3,
+    "external": [],
+    "failing": [],
+    "id": "YEAR-SIM-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "STICKY-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "DISCOVER-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "LAUNCH-PATH-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "BREADTH-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "IMPROVE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "SYNC-BOTH-WAYS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "REDTEAM-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "REPO-SHAPE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "COLLISION-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "BLINDSPOT-RED-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "COLDSTART-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "WORK-NOT-PULSE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "OPEN-STANDARDS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "BOOT-ACCEPT-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "SYSTEM-SPEC-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "CLEANROOM-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "ORCHESTRATE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "WORK-RECORD-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "PHASED-WORK-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "ASHBY-KERNEL-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "DOC-CONSUMED-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "CLOSED-LOOP-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "NO-FABRICATION-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "SPEC-GATE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 2,
+    "external": [],
+    "failing": [],
+    "id": "STANDARDS-1",
+    "missing": [
+     "worker/linked.js",
+     "ops/supply-chain.json"
+    ],
+    "ok": false,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "OUTREACH-INTRO-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "PROMOTE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "TENANT-PROMO-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "BLINDSPOT-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "UNKNOWNS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [
+     "docs/DECISIONS.json",
+     "docs/INGEST-LOG.json",
+     "scripts/check_decisions.py",
+     "docs/SURFACES.json",
+     "scripts/audit_surfaces.py"
+    ],
+    "failing": [],
+    "id": "INFO-USEFUL-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "CLOSED-LOOP-AXIOM",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "BOUNDARY-AXIOM",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "AGENT-CONSUMPTION",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 2,
+    "external": [],
+    "failing": [],
+    "id": "TERMS-CROSSWALK",
+    "missing": [],
+    "ok": true,
+    "unmeasured": [
+     "python3 -m foundation lanewatch --check:     GH_TOKEN: ${{ github.token }}"
+    ]
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "CODE-ONLY-ORDER",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "SUBSTANCE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "PROGRESS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "RUNWAY-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [
+     "python3 -m foundation dispose --check: an open item is 254.8 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+    ],
+    "id": "DISPOSE-1",
+    "missing": [],
+    "ok": false,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "NO-OPEN-ITEMS-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "UNATTENDED-365",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "SEED-LIFECYCLE-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 0,
+    "external": [],
+    "failing": [],
+    "id": "SEED-AUTONOMY-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   },
+   {
+    "checks": 1,
+    "external": [],
+    "failing": [],
+    "id": "PATHFINDER-1",
+    "missing": [],
+    "ok": true,
+    "unmeasured": []
+   }
+  ],
+  "year": [
+   {
+    "detail": "simulated horizon p10 730 days against 365",
+    "id": "unattended-year",
+    "ok": true
+   },
+   {
+    "detail": "0.786 substantive server-originated changes a day (target 1)",
+    "id": "ships-daily",
+    "ok": false
+   }
+  ]
+ },
+ "summary": {
+  "changes": {
+   "gaps": 1,
+   "total": 19
+  },
+  "claims": {
+   "gaps": 0,
+   "total": 436
+  },
+  "loops": {
+   "gaps": 0,
+   "total": 1
+  },
+  "rules": {
+   "gaps": 4,
+   "total": 108
+  },
+  "year": {
+   "gaps": 1,
+   "total": 2
+  }
+ },
+ "total": 566
+}

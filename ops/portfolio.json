@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-01T18:13:15Z",
+ "stalled_any": false,
+ "tenants": {
+  "ps": {
+   "failing": 0,
+   "failing_share": 0.0,
+   "metrics": 4,
+   "moving": 0
+  }
+ }
+}

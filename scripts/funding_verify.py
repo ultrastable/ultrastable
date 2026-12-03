@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Check business/funding/registry.json for stale, expiring, passed or unreachable entries.
+"""Check instances/ultrastable/funding/registry.json for stale, expiring, passed or unreachable entries.
 
 Usage: funding_verify.py [--fetch] [--today YYYY-MM-DD] [--out report.json]
 Exit code is 0 when the check ran; findings are in the report. Failures to fetch are findings, never swallowed.
 """
 import argparse, datetime, json, pathlib, sys, urllib.request, urllib.error
 
-REG = pathlib.Path(__file__).resolve().parent.parent / "business" / "funding" / "registry.json"
+REG = pathlib.Path(__file__).resolve().parent.parent / "instances" / "ultrastable" / "funding" / "registry.json"
 
 
 def check(reg, today, fetch):

@@ -72,6 +72,18 @@ class Check(unittest.TestCase):
         d = self.branch({"tool.py": "print(1)\n", "docs/lessons/x.md": "Session: session_0abc\n"})
         self.assertEqual(writeback.check(d, "main", "HEAD"), [])
 
+    def test_branch_sweep_records_are_its_writeback(self):
+        """WB-SWEEP-1: a sweep pass writes its disposition ledger and PORT items; those are the write-back, so its PR is not refused."""
+        d = self.branch({"site/dashboard-data.js": "x\n", "ops/branchsweep-ledger.jsonl": "{}\nSession: session_0abc\n"})
+        self.assertFalse(any("no write-back" in p for p in writeback.check(d, "main", "HEAD")))
+
+    def test_bot_only_dependency_bump_needs_no_writeback(self):
+        """DEP-LOOP-1: Dependabot PRs carry no session knowledge; they must not be refused for a missing write-back."""
+        d = tiny_repo()
+        git(d, "checkout", "-q", "-b", "dep"); (d / "wf.yml").write_text("uses: x@v5\n")
+        git(d, "add", "."); git(d, "-c", "user.email=49699333+dependabot[bot]@users.noreply.github.com", "-c", "user.name=dependabot[bot]", "commit", "-q", "-m", "Bump x")
+        self.assertEqual(writeback.check(d, "main", "HEAD"), [])
+
     def test_docs_only_change_needs_no_writeback(self):
         d = self.branch({"notes.md": "x\n"})
         self.assertTrue(all("session" in p for p in writeback.check(d, "main", "HEAD")))
@@ -99,3 +111,39 @@ class Check(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProbeFormat(unittest.TestCase):
+    """PROBE-FORMAT-1: a malformed closing probe never reaches main."""
+    def test_formats(self):
+        from foundation import writeback as w
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent.parent
+        self.assertEqual(w.validate_probe(root, "file:foundation/writeback.py"), "")
+        self.assertEqual(w.validate_probe(root, "grep:foundation/writeback.py::def record"), "")
+        for bad in ("grep:foundation/writeback.py:def record", "file:no/such/file.py", "grep:foundation/writeback.py::(", "prose", ""):
+            self.assertNotEqual(w.validate_probe(root, bad), "", bad)
+
+    def test_repo_probes_are_well_formed(self):
+        from foundation import writeback as w
+        from pathlib import Path
+        self.assertEqual(w.probe_problems(Path(__file__).resolve().parent.parent.parent), [])
+
+
+class DependabotExempt(unittest.TestCase):
+    """DEPENDABOT-WB-1: bot bumps need no write-back; a mixed range still does."""
+    def test_authors(self):
+        self.assertTrue(writeback.dependabot_only("dependabot[bot]\ndependabot[bot]\n"))
+        self.assertFalse(writeback.dependabot_only("dependabot[bot]\nRowan\n"))
+        self.assertFalse(writeback.dependabot_only(""))
+
+
+class EnvSession(unittest.TestCase):
+    def test_cloud_session_id_becomes_trailer_form(self):
+        import os
+        from unittest import mock
+        from foundation import writeback
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_REMOTE_SESSION_ID": "cse_ABC123"}):
+            self.assertEqual(writeback._env_session(), "session_ABC123")
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_REMOTE_SESSION_ID": ""}):
+            self.assertEqual(writeback._env_session(), "")

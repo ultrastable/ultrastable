@@ -1,6 +1,7 @@
 """Executor: driver-order pick, path guard, edits, no-credential recording."""
-import json, sys, tempfile, unittest
+import json, os, sys, tempfile, unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -37,6 +38,18 @@ class Executor(unittest.TestCase):
                 executor.apply_edits([{"path": ".github/workflows/x.yml", "content": "x"}], d)
             with self.assertRaises(ValueError):
                 executor.apply_edits([], d)
+            with self.assertRaisesRegex(ValueError, "no such file"):  # EDIT-NOPATH-1
+                executor.apply_edits([{"path": "ISSUE-DATA-942e5aafb7f9", "edits": [{"find": "a", "replace": "b"}]}], d)
+
+    def test_run_ledgers_stay_out_of_the_pr(self):  # RUN-LEDGERS-OUT-1
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["git", "init", "-q", d], check=True)
+            for p in ("doctrine/x.json", "ops/route-health.jsonl", "ops/agent-cost.jsonl", executor.LOG):
+                (Path(d) / p).parent.mkdir(parents=True, exist_ok=True); (Path(d) / p).write_text("{}\n")
+            subprocess.run(["git", "-C", d, "add", "-A", "--", ".", *executor.RUN_LEDGERS], check=True)
+            staged = subprocess.run(["git", "-C", d, "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.split()
+            self.assertEqual(staged, ["doctrine/x.json"])
 
     def test_no_model_credential_is_recorded_not_hidden(self):
         import os, unittest.mock as m
@@ -55,6 +68,14 @@ class Executor(unittest.TestCase):
     def test_needs_you_page_is_current_and_link_only(self):
         from foundation import needsyou
         self.assertEqual(needsyou.check(), [])
+
+
+class ParkRetry(unittest.TestCase):
+    def test_retry_starts_on_another_rung_and_wraps(self):
+        with mock.patch("foundation.agent_ladder.rungs", return_value=[{}, {}, {}]):
+            self.assertEqual(executor.retry_rung(0, {}, "."), 0)
+            self.assertEqual(executor.retry_rung(0, {"retry": 4}, "."), 1)
+            self.assertEqual(executor.retry_rung(2, {"retry": 3}, "."), 2)
 
 
 class Baseline(unittest.TestCase):
@@ -106,7 +127,15 @@ class QueueMode(unittest.TestCase):
                 executor.log(d, {"issue": "Q-2", "result": "failed"})
             self.assertEqual([i["number"] for i in queue.takeable(d)], ["Q-1"])
             queue.close(d, "Q-1", "closed by the pull request that carries this change")
-            self.assertEqual(queue.takeable(d), [])
+            with mock.patch.object(queue, "_age_s", return_value=60):
+                self.assertEqual(queue.takeable(d), [], "a parked item is not retried inside the gap")
+            with mock.patch.object(queue, "_age_s", return_value=7 * 3600):
+                retry = queue.takeable(d)  # PARK-RETRY-1: with the open queue empty the parked item comes back, told why it failed
+            self.assertEqual([(i["number"], i["retry"]) for i in retry], [("Q-2", 3)])
+            for _ in range(6):
+                executor.log(d, {"issue": "Q-2", "result": "failed", "detail": "FIND not found"})
+            with mock.patch.object(queue, "_age_s", return_value=7 * 3600):
+                self.assertEqual(queue.takeable(d), [], "nine straight failures retire the item")
             self.assertNotIn("Q-1: closed without evidence", "".join(queue.check(d)))
 
 
@@ -186,6 +215,12 @@ class RepairLoop(unittest.TestCase):
         self.assertFalse(q.protected_probe("file:foundation/x.py"))
         self.assertFalse(q.protected_probe(""))
 
+    def test_issues_of_another_repository_are_not_takeable_here(self):  # ISSUE-ELSEWHERE-1
+        from foundation import queue as q
+        self.assertTrue(q.other_repo_issue("cmd:python3 -m foundation issueloop --closed ultrastable/practical-solutions#294"))
+        self.assertFalse(q.other_repo_issue("cmd:python3 -m foundation issueloop --closed ultrastable/ultrastable#12"))
+        self.assertFalse(q.other_repo_issue("grep:foundation/x.py::y"))
+
 
 class PortItems(unittest.TestCase):
     """PORT-EXEC-1: a PORT-<runtime> item closes on its adapter verify command; the evidence file is the change."""
@@ -221,7 +256,35 @@ class Effect(unittest.TestCase):
         self.assertIn("no code consumer", executor.consumer_gap(["doctrine/never-read-anywhere-xyz.json"], ROOT))
         self.assertIn("no code consumer", executor.consumer_gap(["docs/issues/Q-X.json", "ops/x.jsonl"], ROOT))
         self.assertIsNone(executor.consumer_gap(["foundation/executor.py"], ROOT))
+
+    def test_elision_marker_or_a_gutted_file_is_refused(self):
+        import subprocess
+        r = scratch()
+        subprocess.run(["git", "init", "-q"], cwd=r, check=True)
+        (r / "a.js").write_text("\n".join(f"export const v{i} = {i};" for i in range(60)) + "\n")
+        (r / "b.py").write_text("x = 1\n")
+        subprocess.run(["git", "add", "-A"], cwd=r, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-qm", "x"], cwd=r, check=True)
+        self.assertIsNone(executor.elision_gap(["a.js", "b.py"], r))
+        (r / "b.py").write_text("# ... existing code ...\nx = 2\n")
+        self.assertIn("elision marker", executor.elision_gap(["b.py"], r))
+        (r / "a.js").write_text("export const v0 = 0;\n")
+        self.assertIn("shrink", executor.elision_gap(["a.js"], r))
         self.assertIsNone(executor.consumer_gap(["doctrine/code-agents.json"], ROOT))  # read by foundation/agents.py
+
+    def test_a_config_that_loses_its_keys_is_refused(self):  # SCHEMA-KEEP-1: 54d6e57e7 replaced actions-budget.json with an unrelated document
+        import subprocess
+        r = scratch()
+        subprocess.run(["git", "init", "-q"], cwd=r, check=True)
+        (r / "c.json").write_text('{"_doc": "d", "essential": [], "monthly_free_minutes": 2000}')
+        subprocess.run(["git", "add", "-A"], cwd=r, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-qm", "x"], cwd=r, check=True)
+        self.assertIsNone(executor.contract_gap(["c.json"], r))
+        (r / "c.json").write_text('{"_doc": "d2", "essential": [], "monthly_free_minutes": 2000, "extra": 1}')
+        self.assertIsNone(executor.contract_gap(["c.json"], r), "adding a key is fine")
+        (r / "c.json").write_text('{"id": "free-tier-meter:spend", "budget": {}}')
+        self.assertIn("essential", executor.contract_gap(["c.json"], r)); self.assertIn("SCHEMA-KEEP-1", executor.contract_gap(["c.json"], r))
+        self.assertIsNone(executor.contract_gap(["new.json"], r), "a new file has nothing to keep")
 
 
 class ForeignCifail(unittest.TestCase):
@@ -232,3 +295,164 @@ class ForeignCifail(unittest.TestCase):
         self.assertTrue(executor.foreign_cifail(other, "ultrastable/ultrastable"))
         self.assertFalse(executor.foreign_cifail(own, "ultrastable/ultrastable"))
         self.assertFalse(executor.foreign_cifail({"number": 5, "title": "something is failing in a/b"}, "ultrastable/ultrastable"))
+
+
+class WatchdogTests(unittest.TestCase):
+    def test_hung_run_records_a_stall_row_and_exits_clean(self):
+        import io, contextlib, time
+        from unittest import mock
+        from foundation import executor
+        rows = []
+        with mock.patch.dict(os.environ, {"EXECUTOR_WATCHDOG_S": "1"}), \
+             mock.patch.object(executor, "run", side_effect=lambda *a, **k: time.sleep(5)), \
+             mock.patch.object(executor, "log", side_effect=lambda root, row: rows.append(row)), \
+             contextlib.redirect_stdout(io.StringIO()):
+            rc = executor.main(["--apply"])
+        self.assertEqual(rc, 0)
+        self.assertEqual(rows[0]["result"], "stalled")
+
+
+class StallIsNotSwallowed(unittest.TestCase):
+    """EXEC-WATCHDOG-2: measured 2026-11-19, every run recorded `failed: _Stall:` because run()'s `except Exception` caught the watchdog's signal."""
+
+    def test_stall_inside_run_records_the_item_as_stalled(self):
+        import io, contextlib, time
+        from unittest import mock
+        rows = []
+        def fake_run(*a, **k):
+            executor.LAST_ROW.update(issue="Q-9", title="t", models=["m"])
+            try:
+                time.sleep(5)
+            except Exception as e:  # the swallow path run() has; a BaseException passes through it
+                return {"result": "failed", "detail": f"{type(e).__name__}: {e}"}
+            return {"result": "failed", "detail": "slept"}
+        self.assertTrue(issubclass(executor.Stall, BaseException) and not issubclass(executor.Stall, Exception))
+        if not hasattr(__import__("signal"), "SIGALRM"):
+            self.skipTest("no SIGALRM on this platform")
+        with mock.patch.dict(os.environ, {"EXECUTOR_WATCHDOG_S": "1"}), mock.patch.object(executor, "run", side_effect=fake_run), \
+             mock.patch.object(executor, "log", side_effect=lambda root, row: rows.append(row)), contextlib.redirect_stdout(io.StringIO()):
+            rc = executor.main(["--apply"])
+        self.assertEqual(rc, 0)
+        self.assertEqual((rows[0]["result"], rows[0]["issue"], rows[0]["models"]), ("stalled", "Q-9", ["m"]))
+
+    def test_no_new_attempt_starts_without_time_for_it(self):
+        import subprocess, time
+        from unittest import mock
+        d = scratch()
+        (d / "docs/issues").mkdir(parents=True)
+        body = "\n".join(["**Owner:** executor", "**Trigger:** tick", "**Done check:** file:x", "**Status:** open", "", "work"])
+        (d / "docs/issues/Q-1.json").write_text(json.dumps({"id": "Q-1", "title": "one", "body": body, "labels": ["p1"]}))
+        for c in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "i"]):
+            subprocess.run(["git", *c], cwd=d, check=True, capture_output=True)
+        calls = []
+        def model(prompt):
+            calls.append(prompt); return {"files": [{"path": ".github/workflows/x.yml", "content": "x"}]}  # deny list: an unusable reply
+        with mock.patch.object(executor, "DEADLINE", [time.monotonic() + 5]), mock.patch.dict(os.environ, {"EXECUTOR_SOURCE": "queue"}):
+            row = executor.run("o/r", apply=True, issue_no="Q-1", root=d, model_call=model, checks=[])
+        self.assertEqual(len(calls), 1)
+        self.assertIn("out_of_time", row)
+        self.assertEqual(row["result"], "failed")
+        self.assertIn("checks failed after 1 attempts", row["detail"])
+
+
+class TargetedChecks(unittest.TestCase):
+    """CHECKS-TARGETED-1: the pre-PR checks are the tests related to the change, not the whole suite that cannot finish inside the watchdog."""
+
+    def test_related_tests_follow_imports_and_names(self):
+        rel = executor.related_tests(["foundation/agent_ladder.py", "docs/notes.md"])
+        self.assertIn("test_agent_ladder.py", rel)
+        self.assertIn("test_executor.py", rel)  # imports foundation.agent_ladder by name
+        self.assertEqual(executor.related_tests(["docs/notes.md"]), [])
+        self.assertEqual(executor.related_tests(["tests/foundation/test_clock.py"]), ["test_clock.py"])
+
+    def test_checks_compile_changed_python_and_run_related_modules_only(self):
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"EXECUTOR_CHECKS": ""}):
+            cs = executor.checks_for(["foundation/clock.py"])
+        self.assertEqual(cs[0], executor.CHECKS[0])
+        self.assertIn(["python3", "-m", "py_compile", "foundation/clock.py"], cs)
+        self.assertIn(["python3", "-m", "unittest", "discover", "-s", "tests/foundation", "-p", "test_clock.py"], cs)
+        self.assertNotIn(executor.CHECKS[1], cs)
+        with mock.patch.dict(os.environ, {"EXECUTOR_CHECKS": "full"}):
+            self.assertEqual(executor.checks_for(["foundation/clock.py"]), executor.CHECKS)
+
+
+class PrRepair(unittest.TestCase):
+    """PR-REPAIR-1 (OL-20261113-2): an OL-PR-<n> item is repaired on the pull request's own branch; only after two failed repairs is the change redone from main and the pull request superseded."""
+
+    def _world(self):
+        import subprocess
+        from _repo import git
+        origin, d = scratch(), scratch()
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(origin)], check=True, capture_output=True)
+        git(d, "init", "-q", "-b", "main"); git(d, "remote", "add", "origin", str(origin))
+        (d / "docs/issues").mkdir(parents=True)
+        body = "\n".join(["**Owner:** operations", "**Trigger:** lane pass", "**Done check:** cmd:python3 -m foundation loopowner --closed 9", "**Status:** open", "", "land or supersede pull request #9"])
+        (d / "docs/issues/OL-PR-9.json").write_text(json.dumps({"id": "OL-PR-9", "title": "OL-PR-9: land or supersede pull request #9 (ci-failed)", "body": body, "labels": ["p1"]}))
+        (d / "a.txt").write_text("a\n"); git(d, "add", "-A"); git(d, "commit", "-qm", "base"); git(d, "push", "-q", "origin", "main")
+        git(d, "checkout", "-q", "-b", "agent/feature"); (d / "b.txt").write_text("broken\n"); git(d, "add", "-A"); git(d, "commit", "-qm", "feature"); git(d, "push", "-q", "origin", "agent/feature")
+        git(d, "checkout", "-q", "main"); (d / "c.txt").write_text("newer main\n"); git(d, "add", "-A"); git(d, "commit", "-qm", "main moves"); git(d, "push", "-q", "origin", "main")
+        return origin, d
+
+    def _run(self, d, model):
+        from unittest import mock
+        real, gh = executor.sh, []
+        def sh(argv, root=executor.REPO, timeout=600):
+            if argv[0] == "gh":
+                gh.append(argv[1:4])
+                return 0, "https://github.com/o/r/pull/77" if argv[1:3] == ["pr", "create"] else "tests/foundation/test_b.py FAILING test_b: AssertionError: broken"
+            if argv[0] == "python3":
+                return 0, ""  # write-back and the generated-file resolver are not under test here
+            return real(argv, root, timeout)
+        def gh_json(args, root=None):
+            return {"state": "OPEN", "headRefName": "agent/feature", "isCrossRepository": False, "title": "feature", "files": [{"path": "b.txt"}]} if args[:2] == ["pr", "view"] else [{"databaseId": 5, "name": "checks"}]
+        with mock.patch.object(executor, "sh", sh), mock.patch.object(executor, "gh_json", gh_json), mock.patch.dict(os.environ, {"EXECUTOR_SOURCE": "queue"}):
+            return executor.run("o/r", apply=True, issue_no="OL-PR-9", root=d, model_call=model, checks=[]), gh
+
+    def test_the_pull_request_branch_is_repaired_in_place_with_the_failed_log_in_the_prompt(self):
+        from _repo import git
+        origin, d = self._world()
+        prompts = []
+        def model(prompt):
+            prompts.append(prompt); return {"summary": "fix b", "files": [{"path": "b.txt", "content": "fixed\n"}]}
+        row, gh = self._run(d, model)
+        self.assertEqual((row["result"], row["mode"], row["repairs_pr"]), ("pr-repaired", "pr-repair", 9), row)
+        self.assertIn("REPAIRING PULL REQUEST #9", prompts[0]); self.assertIn("FAILING test_b", prompts[0]); self.assertIn("b.txt", prompts[0])
+        self.assertEqual(git(origin, "show", "agent/feature:b.txt"), "fixed\n", "the fix is pushed to the pull request's own branch")
+        self.assertEqual(git(origin, "show", "agent/feature:c.txt"), "newer main\n", "main was merged into the branch")
+        self.assertIn("feature", git(origin, "log", "--format=%s", "agent/feature"), "the pull request's own commits are kept, not replaced")
+        self.assertNotIn(["pr", "create", "-R"], gh, "no second pull request is opened")
+        self.assertIn(["workflow", "run", "checks.yml"], gh, "checks are started on the repaired branch so the lane can merge it")
+        self.assertIn("**Status:** closed", json.loads(git(origin, "show", "agent/feature:docs/issues/OL-PR-9.json"))["body"])
+
+    def test_after_two_failed_repairs_the_change_is_redone_from_main_and_the_pull_request_superseded(self):
+        from _repo import git
+        origin, d = self._world()
+        for _ in range(2):
+            executor.log(d, {"issue": "OL-PR-9", "result": "failed", "mode": "pr-repair"})
+        self.assertEqual(executor.pr_repair_failures("OL-PR-9", d), 2)
+        prompts = []
+        def model(prompt):
+            prompts.append(prompt); return {"summary": "redo", "files": [{"path": "b.py", "content": "def b():\n    return 2\n"}]}  # SUBSTANCE-1: a code change, not a record
+        row, gh = self._run(d, model)
+        self.assertEqual((row["result"], row.get("superseded_pr")), ("pr-opened", 9), row)
+        self.assertNotIn("REPAIRING PULL REQUEST", prompts[0])
+        self.assertEqual(git(origin, "show", "agent/feature:b.txt"), "broken\n", "the old branch is left as it was")
+        self.assertIn(["pr", "close", "9"], gh, "the old pull request is closed as superseded, naming its replacement")
+
+    def test_a_change_with_no_executable_effect_opens_no_pull_request(self):  # SUBSTANCE-1
+        origin, d = self._world()
+        for _ in range(2):
+            executor.log(d, {"issue": "OL-PR-9", "result": "failed", "mode": "pr-repair"})
+        row, gh = self._run(d, lambda prompt: {"summary": "touch", "files": [{"path": "notes.txt", "content": "x\n"}]})
+        self.assertEqual(row["result"], "failed", row)
+        self.assertIn("rejected-trivial", row["detail"])
+        self.assertNotIn(["pr", "create", "-R"], gh)
+
+    def test_a_closed_or_forked_pull_request_is_not_repaired(self):
+        from unittest import mock
+        _, d = self._world()
+        for pr in ({"state": "MERGED", "headRefName": "agent/feature"}, {"state": "OPEN", "headRefName": "agent/feature", "isCrossRepository": True}, {"state": "OPEN", "headRefName": "main"}):
+            with mock.patch.object(executor, "gh_json", return_value=pr):
+                self.assertIsNone(executor.pr_repair({"number": "OL-PR-9"}, "o/r", d))
+        self.assertIsNone(executor.pr_repair({"number": "Q-1"}, "o/r", d))

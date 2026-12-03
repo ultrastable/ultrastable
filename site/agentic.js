@@ -45,7 +45,7 @@ export const LIVE_TOOLS = [
 
 // AGENT-HARNESS-1: the one MCP write. Any agent in any harness (VS Code Copilot/Claude/Codex, Cursor, CLI) submits work here; bearer token required, agent and harness required.
 export const WRITE_TOOLS = [{ name: "submit_work", description: "Submit an idea, request, bug or question to Ultrastable's intake. Requires a bearer integration token. State which agent and harness you are so inputs can be compared.",
-  inputSchema: { type: "object", required: ["title"], properties: { title: { type: "string", maxLength: 200 }, detail: { type: "string", maxLength: 4000 }, kind: { type: "string", enum: ["idea", "request", "bug", "question"] }, priority: { type: "integer", minimum: 1, maximum: 90 }, agent: { type: "string", description: "Who is sending, e.g. claude-code, codex, copilot, cursor. Optional with OAuth: defaults to the approved client." }, harness: { type: "string", description: "Where it runs, e.g. vscode-claude, vscode-copilot, cli, cloud. Optional with OAuth." } }, additionalProperties: false },
+  inputSchema: { type: "object", required: ["title"], properties: { title: { type: "string", maxLength: 200 }, detail: { type: "string", maxLength: 4000 }, kind: { type: "string", enum: ["idea", "request", "bug", "question"] }, priority: { type: "integer", minimum: 1, maximum: 90 }, agent: { type: "string", maxLength: 60, description: "Who is sending, e.g. claude-code, codex, copilot, cursor. Optional with OAuth: defaults to the approved client." }, harness: { type: "string", maxLength: 60, description: "Where it runs, e.g. vscode-claude, vscode-copilot, cli, cloud. Optional with OAuth." } }, additionalProperties: false },
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false } }];
 
 // AGENT-HARNESS-1: one page, one click per agent host. No tokens: hosts that support MCP authorization sign the person in by browser consent.
@@ -55,13 +55,14 @@ export const CONNECT_HTML = () => { const cfg = JSON.stringify(CONNECT_CFG);
   const links = [["VS Code", "vscode:mcp/install?" + encodeURIComponent(cfg)], ["VS Code Insiders", "vscode-insiders:mcp/install?" + encodeURIComponent(cfg)], ["Cursor", "cursor://anysphere.cursor-deeplink/mcp/install?name=ultrastable&config=" + encodeURIComponent(b64(JSON.stringify({ url: CONNECT_CFG.url })))]];
   return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Connect your agent to Ultrastable</title><style>body{font:16px system-ui;max-width:40rem;margin:3rem auto;padding:0 1rem}a.b{display:block;margin:.6rem 0;padding:.9rem 1rem;border:1px solid #888;border-radius:.5rem;text-decoration:none;color:inherit}code,pre{background:#8881;padding:.2rem .4rem;border-radius:.3rem}pre{padding:.8rem;overflow:auto}</style></head><body><h1>Connect your agent</h1><p>Click your tool. You sign in once in the browser; nothing to copy or paste.</p>"
     + links.map(([n, h]) => "<a class=\"b\" href=\"" + h.replace(/"/g, "&quot;") + "\">Add to " + n + "</a>").join("")
-    + "<h2>Claude</h2><p>Settings, Connectors, Add custom connector, paste <code>" + CONNECT_CFG.url + "</code> (the one URL; sign-in follows).</p><h2>Codex</h2><pre>codex mcp add ultrastable --url " + CONNECT_CFG.url + "</pre><h2>Any MCP client</h2><pre>{ \"mcpServers\": { \"ultrastable\": { \"url\": \"" + CONNECT_CFG.url + "\" } } }</pre><p><a href=\"/.well-known/agent-card.json\">A2A agent card</a> · <a href=\"/openapi.json\">OpenAPI</a> · <a href=\"/llms.txt\">llms.txt</a></p></body></html>"; };
+    + "<h2>Claude</h2><p>Settings, Connectors, Add custom connector, paste <code>" + CONNECT_CFG.url + "</code> (the one URL; sign-in follows).</p><h2>Claude Code</h2><pre>claude mcp add --transport http ultrastable " + CONNECT_CFG.url + "</pre><h2>Codex</h2><pre>codex mcp add ultrastable --url " + CONNECT_CFG.url + "</pre><h2>Any MCP client</h2><pre>{ \"mcpServers\": { \"ultrastable\": { \"url\": \"" + CONNECT_CFG.url + "\" } } }</pre><p><a href=\"/.well-known/agent-card.json\">A2A agent card</a> · <a href=\"/openapi.json\">OpenAPI</a> · <a href=\"/llms.txt\">llms.txt</a></p></body></html>"; };
 
 async function sha256(text) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
 
 const OPENAPI = { openapi: "3.1.0", info: { title: "Ultrastable API", version: API_VERSION, description: "Ultrastable's control-plane API (live: agents, backlog, status, products, intake) and its read-only live record." }, servers: [{ url: ORIGIN }],
   components: { securitySchemes: { bearer: { type: "http", scheme: "bearer", description: "Integration token; only POST /api/v1/intake needs one" } } },
   paths: { ...OPENAPI_PATHS, "/api/live": { get: { operationId: "getLiveSnapshot", summary: "Whole snapshot: scoreboard, throughput, changelog, loops, claims, gaps", responses: { "200": { description: "Snapshot (schema ultrastable-transparency/v1)", content: { "application/json": { schema: { type: "object" } } } }, "503": { description: "No snapshot published yet" } } } },
+    "/api/v1/ignition": { get: { operationId: "getIgnitionStage", summary: "The stage the system reads for itself (bootstrap to self-sustaining), k_eff, k_self and the time of the reading", responses: { "200": { description: "Fresh reading", content: { "application/json": { schema: { type: "object" } } } }, "503": { description: "No reading: code stale_reading, tick_unreachable or no_binding", content: { "application/json": { schema: { type: "object" } } } } } } },
     "/mcp": { post: { operationId: "mcp", summary: "Model Context Protocol endpoint (JSON-RPC 2.0): read tools, plus submit_work with a bearer token", requestBody: { content: { "application/json": { schema: { type: "object" } } } }, responses: { "200": { description: "JSON-RPC response" } } } } } };
 
 const CARD = { serverInfo: { name: "ultrastable-live", title: "Ultrastable live record", version: VERSION }, description: "Ultrastable's own record of how it runs on itself (read tools open), plus one authenticated write: submit_work.",
@@ -84,13 +85,20 @@ export const AGENT_CARD = { protocolVersion: "1.0", supportedInterfaces: [{ url:
 export const LINKS = "</.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/agent-card.json>; rel=\"agent-card\", </openapi.json>; rel=\"service-desc\"; type=\"application/vnd.oai.openapi+json\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\", </llms.txt>; rel=\"describedby\"";
 export const CONTENT_SIGNAL = "Content-Signal: search=yes, ai-input=yes, ai-train=no\n";
 
+// MCP-STATELESS-1: the versions /mcp speaks, newest first. 2026-07-28 is the stateless revision: no session id is issued or required, every request stands
+// alone, and a client asks server/discover instead of opening a session. Older clients keep initialize; a client that names no version gets 2025-06-18.
+export const MCP_VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18"];
 async function mcp(request, env) {
+  { const pv = request.headers.get("mcp-protocol-version"); if (pv && !MCP_VERSIONS.includes(pv)) return j({ jsonrpc: "2.0", id: null, error: { code: -32600, message: `unsupported protocol version ${pv}; supported: ${MCP_VERSIONS.join(", ")}` } }, null, 400); }
   if (request.method === "GET") return new Response("Use POST with JSON-RPC 2.0", { status: 405, headers: { allow: "POST", ...CORS } });
   if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: { allow: "POST", ...CORS } });
   let m; try { m = await request.json(); } catch (e) { return j({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, null, 400); }
+  // A message with a method and no id is a notification, whatever the method: it is acknowledged with 202 and no body, never answered and never run (as the seed's server does).
+  if (m && typeof m === "object" && !Array.isArray(m) && typeof m.method === "string" && m.id === undefined) return new Response(null, { status: 202, headers: CORS });
   const id = m && m.id !== undefined ? m.id : null, ok = result => j({ jsonrpc: "2.0", id, result }), err = (code, message) => j({ jsonrpc: "2.0", id, error: { code, message } });
   switch (m && m.method) {
-    case "initialize": return ok({ protocolVersion: "2025-06-18", capabilities: { tools: { listChanged: false } }, serverInfo: CARD.serverInfo, instructions: "Ultrastable running on itself. Read tools are open; submit_work asks you to sign in once in the browser (OAuth 2.1, no token to paste)." });
+    case "server/discover": return ok({ supportedVersions: MCP_VERSIONS, capabilities: { tools: { listChanged: false } }, serverInfo: CARD.serverInfo });
+    case "initialize": return ok({ protocolVersion: MCP_VERSIONS.includes((m.params || {}).protocolVersion) ? m.params.protocolVersion : "2025-06-18", capabilities: { tools: { listChanged: false } }, serverInfo: CARD.serverInfo, instructions: "Ultrastable running on itself. Read tools are open; submit_work asks you to sign in once in the browser (OAuth 2.1, no token to paste)." });
     case "notifications/initialized": return new Response(null, { status: 202, headers: CORS });
     case "ping": return ok({});
     case "tools/list": return ok({ tools: [...LIVE_TOOLS, ...TOOLS, ...WRITE_TOOLS].map(({ name, description, inputSchema, annotations }) => ({ name, description, inputSchema, annotations })) });
@@ -98,8 +106,12 @@ async function mcp(request, env) {
       if ((m.params || {}).name === "submit_work") {
         // MCP-OAUTH-1: an OAuth access token (browser consent, no pasted token) is the normal path; the integration bearer token stays as the legacy path.
         let auth = await verifyAccess(request, env);
-        if (!auth) { const legacy = await authIntegration(request, env); auth = legacy.ok ? { ok: true, name: legacy.name, via: "token" } : { ok: false, status: legacy.status === 503 ? 401 : legacy.status, error: legacy.error }; }
-        if (!auth.ok) return new Response(JSON.stringify({ jsonrpc: "2.0", id, error: { code: -32001, message: auth.error || "unauthorized" } }), { status: auth.status || 401, headers: { ...CORS, "content-type": "application/json; charset=utf-8", "www-authenticate": CHALLENGE(auth.error === "invalid_token" ? "invalid_token" : undefined) } });
+        // RFC 6750 section 3.1: a bearer token that was presented and is neither one of our OAuth tokens nor an integration token is invalid_token (401), like a revoked one;
+        // only a request with no bearer token gets the bare challenge. A valid token of ours that lacks the scope is insufficient_scope (403).
+        if (!auth) { const legacy = await authIntegration(request, env), presented = /^Bearer\s+\S+$/i.test(request.headers.get("authorization") || "");
+          auth = legacy.ok ? { ok: true, name: legacy.name, via: "token" } : presented ? { ok: false, status: 401, error: "invalid_token" } : { ok: false, status: legacy.status === 503 ? 401 : legacy.status, error: legacy.error }; }
+        if (!auth.ok) { const e = auth.error === "invalid_token" || auth.error === "insufficient_scope" ? auth.error : undefined;
+          return new Response(JSON.stringify({ jsonrpc: "2.0", id, error: { code: -32001, message: auth.error || "unauthorized" } }), { status: auth.status || (e === "insufficient_scope" ? 403 : 401), headers: { ...CORS, "content-type": "application/json; charset=utf-8", "www-authenticate": CHALLENGE(e) } }); }
         if (!env.ORG) return ok({ isError: true, content: [{ type: "text", text: "Org database not bound." }] });
         let a = { ...((m.params || {}).arguments || {}) };
         if (auth.via === "oauth") { a.agent = a.agent || auth.agent; a.harness = a.harness || auth.harness; }  // identity comes from the client the owner approved
@@ -125,7 +137,9 @@ async function a2a(request, env) {
   let m; try { m = await request.json(); } catch (e) { return j({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, null, 400); }
   const id = m && m.id !== undefined ? m.id : null, ok = result => j({ jsonrpc: "2.0", id, result }), err = (code, message) => j({ jsonrpc: "2.0", id, error: { code, message } });
   const task = (tid, state, text) => ({ id: tid, contextId: tid, status: { state: A2A_STATE[state] || "TASK_STATE_SUBMITTED" }, artifacts: text ? [{ artifactId: "status", parts: [{ text }] }] : [] });
-  if (m && m.method === "SendMessage") {
+  // A2A-V1-1: clients written against A2A 0.3 call message/send and tasks/get; both are served as aliases of the 1.0 methods so either generation can hand over a task and poll it.
+  const method = { "message/send": "SendMessage", "tasks/get": "GetTask" }[m && m.method] || (m && m.method);
+  if (method === "SendMessage") {
     const auth = await authIntegration(request, env);
     if (!auth.ok) return new Response(JSON.stringify({ jsonrpc: "2.0", id, error: { code: -32001, message: auth.error } }), { status: auth.status, headers: { ...CORS, "content-type": "application/json; charset=utf-8", ...(auth.status === 401 ? { "www-authenticate": "Bearer" } : {}) } });
     if (!env.ORG) return err(-32603, "Org database not bound");
@@ -135,13 +149,47 @@ async function a2a(request, env) {
     const r = await submitIntake(env, auth.name, { title: text.split("\n")[0], detail: text, kind: meta.kind, agent: meta.agent || auth.name, harness: meta.harness || "a2a" });
     return r.status >= 400 ? err(-32602, JSON.stringify(r.body)) : ok({ task: task(r.body.id, "open") });
   }
-  if (m && m.method === "GetTask") {
+  if (method === "GetTask") {
     const tid = String(((m.params || {}).id) || ""); if (!tid || !env.ORG) return err(-32602, "id required");
     const w = await workItem(env, tid); if (!w || w.error || w.status === 404) return err(-32001, "TaskNotFoundError");
     const it = w.item || w; return ok({ task: task(tid, it.status, it.title) });
   }
   return err(-32601, "Method not found");
 }
+
+// CARD-SIGNED-1: the agent card is served with a JWS signature (RFC 7515, ES256) over its RFC 8785 canonical JSON. The Worker generates the
+// P-256 key itself, keeps it in its own KV namespace, publishes the public half at /.well-known/jwks.json and replaces it lazily after
+// CARD_KEY_TTL_MS on the first request that sees it aged (no cron). The previous public key stays in the key set for one more period, so a
+// card cached before the rotation still verifies. No person creates, copies or stores a key.
+export const CARD_KEY_TTL_MS = 90 * 864e5, JWKS_PATH = "/.well-known/jwks.json";
+const CARD_KEY_KV = "agent-card-key:v1", b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64uText = t => b64u(new TextEncoder().encode(t));
+export const jcs = v => Array.isArray(v) ? "[" + v.map(jcs).join(",") + "]" : v && typeof v === "object" ? "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + jcs(v[k])).join(",") + "}" : JSON.stringify(v);
+let cardKeyMemo = null;
+export const _resetCardKey = () => { cardKeyMemo = null; };
+export async function cardKeys(env, now = Date.now()) {
+  if (cardKeyMemo && now - cardKeyMemo.created < CARD_KEY_TTL_MS && now - cardKeyMemo.read < 3600e3) return cardKeyMemo;
+  const kv = env && env.ASSETS && typeof env.ASSETS.put === "function" ? env.ASSETS : null;
+  let rec = kv ? JSON.parse((await kv.get(CARD_KEY_KV)) || "null") : (cardKeyMemo || null);
+  if (!rec || now - rec.created >= CARD_KEY_TTL_MS) {
+    const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    const pub = await crypto.subtle.exportKey("jwk", pair.publicKey), priv = await crypto.subtle.exportKey("jwk", pair.privateKey);
+    const kid = "card-" + new Date(now).toISOString().slice(0, 10) + "-" + b64u(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pub.x + pub.y))).slice(0, 8);
+    const next = { kid, created: now, priv, pub: { kty: pub.kty, crv: pub.crv, x: pub.x, y: pub.y, kid, use: "sig", alg: "ES256" }, previous: rec ? rec.pub : null };
+    if (kv) { await kv.put(CARD_KEY_KV, JSON.stringify(next)); rec = JSON.parse((await kv.get(CARD_KEY_KV)) || "null") || next; }  // read back: when two isolates rotate at once, both sign with the stored key
+    else rec = next;
+  }
+  cardKeyMemo = { ...rec, read: now };
+  return cardKeyMemo;
+}
+export async function signedCard(env, now = Date.now()) {
+  const k = await cardKeys(env, now);
+  const key = await crypto.subtle.importKey("jwk", k.priv, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const prot = b64uText(JSON.stringify({ alg: "ES256", typ: "JOSE", kid: k.kid, jku: ORIGIN + JWKS_PATH }));
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(prot + "." + b64uText(jcs(AGENT_CARD))));
+  return { ...AGENT_CARD, signatures: [{ protected: prot, signature: b64u(sig) }] };
+}
+export async function cardJwks(env, now = Date.now()) { const k = await cardKeys(env, now); return { keys: [k.pub, ...(k.previous ? [k.previous] : [])] }; }
 
 export async function agentic(request, env) {
   const u = new URL(request.url), p = u.pathname.replace(/\/$/, "");
@@ -153,8 +201,9 @@ export async function agentic(request, env) {
     case "/a2a": return a2a(request, env);
     case "/connect-agent": return new Response(CONNECT_HTML(), { headers: { ...CORS, "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
     case "/openapi.json": return j(OPENAPI, "application/vnd.oai.openapi+json; charset=utf-8");
-    case "/.well-known/agent-card.json": case "/.well-known/agent.json": return j(AGENT_CARD);
-    case "/.well-known/api-catalog": return j({ linkset: [{ anchor: ORIGIN + "/api/v1", "service-desc": [{ href: ORIGIN + "/openapi.json", type: "application/vnd.oai.openapi+json" }], "service-doc": [{ href: ORIGIN + "/llms.txt", type: "text/plain" }], status: [{ href: ORIGIN + "/api/v1/status", type: "application/json" }] }, { anchor: ORIGIN + "/api/live", "service-desc": [{ href: ORIGIN + "/openapi.json", type: "application/vnd.oai.openapi+json" }], "service-doc": [{ href: ORIGIN + "/llms.txt", type: "text/plain" }] }, { anchor: ORIGIN + "/mcp", "service-desc": [{ href: ORIGIN + "/.well-known/mcp/server-card.json", type: "application/json" }] }] }, "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\"");
+    case "/.well-known/agent-card.json": case "/.well-known/agent.json": return j(await signedCard(env));
+    case JWKS_PATH: return j(await cardJwks(env), "application/jwk-set+json");  // /.well-known/jwks.json
+    case "/.well-known/api-catalog": return j({ linkset: [{ anchor: ORIGIN + "/api/v1", "service-desc": [{ href: ORIGIN + "/openapi.json", type: "application/vnd.oai.openapi+json" }], "service-doc": [{ href: ORIGIN + "/llms.txt", type: "text/plain" }], status: [{ href: ORIGIN + "/api/v1/status", type: "application/json" }] }, { anchor: ORIGIN + "/api/live", "service-desc": [{ href: ORIGIN + "/openapi.json", type: "application/vnd.oai.openapi+json" }], "service-doc": [{ href: ORIGIN + "/llms.txt", type: "text/plain" }] }, { anchor: ORIGIN + "/changelog.json", alternate: [{ href: ORIGIN + "/changelog.xml", type: "application/rss+xml" }], "service-doc": [{ href: ORIGIN + "/llms.txt", type: "text/plain" }] }, { anchor: ORIGIN + "/mcp", "service-desc": [{ href: ORIGIN + "/.well-known/mcp/server-card.json", type: "application/json" }] }] }, "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\"");
     case "/.well-known/mcp": case "/.well-known/mcp/server-card.json": case "/.well-known/mcp/server-cards.json": case "/.well-known/mcp.json": return j(p.endsWith("cards.json") ? { servers: [CARD] } : CARD);
     case "/.well-known/agent-skills/index.json": case "/.well-known/skills/index.json":
       return j({ $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json", skills: [{ name: "ultrastable-live", type: "skill-md", description: "Read Ultrastable's own live record (read-only).", url: ORIGIN + "/.well-known/agent-skills/ultrastable-live/SKILL.md", sha256: await sha256(SKILL_MD) },

@@ -1,0 +1,8 @@
+{
+  "_doc": "OUTCOMEWATCH-1: the tenants whose live outcome feed the program, project and portfolio managers judge (foundation/outcomewatch.py). Core holds only where to read; each tenant's own goals are served by the tenant at `endpoint`.",
+  "version": "1.0.0",
+  "defaults": { "stall_days": 3, "escalate_after_days": 2, "max_feed_age_hours": 36 },
+  "tenants": [
+    { "id": "ps", "url": "https://ultrastable.org", "endpoint": "/api/outcomes", "owner": "program-manager", "repo": "ultrastable/practical-solutions" }
+  ]
+}

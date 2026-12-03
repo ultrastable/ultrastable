@@ -1,0 +1,12 @@
+{
+  "id": "OL-PR-3122",
+  "title": "OL-PR-3122: land or supersede pull request #3122 (conflict)",
+  "body": "**Owner:** operations\n**Trigger:** lane pass: pull request #3122 is conflict\n**Done check:** cmd:python3 -m foundation loopowner --closed 3122\n**Status:** closed\n\nSERVER-OWNS-LOOPS-1: the server owns pull request #3122 (`claude/project-thread-78xoy9-regulators` at 5aa5e64b40, opened by rwnq8): ultrastability: anticipation, habituation, gating and item-state chain. The session that opened it is not its closer and is never asked to act. The branch conflicts with main. Merge main into the branch and resolve it, or redo the change from main in a new pull request and close this one as superseded. Failed checks: checks, fast, foundation, lane, tests-a, tests-b. Files (6): doctrine/ashby-concepts.json, doctrine/writeback/decision-2026-12-01-four-ashby-concepts-now-in-the-slow-loop.json, foundation/ashbymap.py, foundation/regulators.py, foundation/ultrastability.py, tests/foundation/test_ultrastability.py.\n\n**Prediction:** open_prs <= 0 within 24 h\n**Out of scope:** changing what pull request #3122 does; land it as written or carry it onto main unchanged.\n\n**Closing probe:** `python3 -m foundation loopowner --closed 3122` exits 0 (pull request #3122 is merged or closed).\n\n**Evidence:** closing probe passed (2 consecutive passes after a recorded failure): pull request is closed\n",
+  "labels": [
+    "role:operations",
+    "open-loop",
+    "server-owned"
+  ],
+  "milestone": "Now",
+  "workstream": "Open loops"
+}

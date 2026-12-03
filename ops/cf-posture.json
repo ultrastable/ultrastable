@@ -1,0 +1,54 @@
+{
+ "at": "2026-12-02T02:19:45Z",
+ "account_id": "81e3a4efb4eb66e613529b87682911bb",
+ "rules": [
+  {
+   "id": "worker-logs-on",
+   "kind": "auto",
+   "status": "unmeasured",
+   "detail": [
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for us-idea-4bc6af0cea, us-idea-7f16de273d, us-idea-9fcb2077cc, us-idea-b7adf8fd63, us-idea-df25e6aced"
+   ]
+  },
+  {
+   "id": "no-idle-preview-workers",
+   "kind": "auto",
+   "status": "unmeasured",
+   "detail": [
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for us-idea-4bc6af0cea, us-idea-7f16de273d, us-idea-9fcb2077cc, us-idea-b7adf8fd63, us-idea-df25e6aced"
+   ]
+  },
+  {
+   "id": "alerts-reach-code",
+   "kind": "auto",
+   "status": "unmeasured",
+   "detail": [
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/alerting/v3/policies: HTTP 403"
+   ]
+  },
+  {
+   "id": "tokens-outlive-horizon",
+   "kind": "auto",
+   "status": "unmeasured",
+   "detail": [
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/tokens: HTTP 403"
+   ]
+  },
+  {
+   "id": "zones-active",
+   "kind": "auto",
+   "status": "unmeasured",
+   "detail": [
+    "the token lists no zone for this account"
+   ]
+  },
+  {
+   "id": "second-member",
+   "kind": "gate",
+   "status": "unmeasured",
+   "detail": [
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/members: HTTP 403"
+   ]
+  }
+ ]
+}

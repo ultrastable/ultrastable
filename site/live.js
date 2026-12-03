@@ -3,6 +3,7 @@
 // Changing anything stays behind the owner's e-mailed code (dashboard worker, /owner).
 const JSON_H = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60", "access-control-allow-origin": "*", "x-content-type-options": "nosniff" };
 
+import { recency, recencyHeaders } from "../seed/worker/src/recency.js"; // RECENCY-1: live pages state the time of their latest reading
 export async function load(env) {
   if (!env || !env.DB) return null;
   try {
@@ -19,11 +20,38 @@ export async function load(env) {
 
 // LIVE-FRESH-1: the daily snapshot is only the base. Merged changes come live from the tick Worker (refreshed every pass) and are merged in by PR number;
 // `freshness` states the age of each source against its cadence so a stale page says so and the probe (/api/freshness) can fail.
-export const CADENCE_S = { snapshot: 26 * 3600, changes: 30 * 60 };
+export const CADENCE_S = { snapshot: 26 * 3600, changes: 30 * 60, pages: 26 * 3600 };
 const ageS = (iso, now) => { const t = Date.parse(String(iso || "").replace(" ", "T") + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(iso || "")) ? "" : "Z")); return isNaN(t) ? null : Math.max(0, Math.round((now - t) / 1000)); };
+// Q-CRIT-PUBLIC-STAGE: the stage the tick Worker reads for itself (ignition) and its heartbeat (pulse), fetched through the TICK service binding at
+// request time and stamped with the time of the reading. A reading older than two tick intervals is stale: a stopped tick cannot show its last stage.
+export const TICK_INTERVAL_S = 600;
+export async function ignitionReading(env, now = Date.now()) {
+  if (!env || !env.TICK) return { ok: false, code: "no_binding", message: "The stage reading is not available on this deployment." };
+  let j = null;
+  try { const r = await env.TICK.fetch(new Request("https://tick.internal/live")); if (r.ok) j = await r.json(); } catch (e) { console.error("ignition", e && e.message); }
+  if (!j) return { ok: false, code: "tick_unreachable", message: "The tick Worker did not answer." };
+  const ig = j.ignition || null, at = ig && ig.at || null, age = ageS(at, now);
+  const body = { read_at: new Date(now).toISOString(), reading_at: at, age_s: age, max_age_s: 2 * TICK_INTERVAL_S, stage: ig ? ig.stage : null, since: ig ? ig.since : null,
+    bootstrapped: ig ? Boolean(ig.bootstrapped) : null, blocking: ig && ig.blocking || null, k_eff: j.k_eff ?? null, k_self: j.k_self ?? null, self_regime: j.self_regime ?? null,
+    open_ignition_gaps: j.open_ignition_gaps ?? null, self_sustaining: Boolean(j.self_sustaining), pulse_at: j.pulse && j.pulse.at || null, log: ig && ig.log || [] };
+  if (age == null || age > body.max_age_s) return { ...body, ok: false, code: "stale_reading", message: "The newest tick is older than two intervals, so no stage is shown." , stage: null };
+  return { ...body, ok: true };
+}
+export async function ignitionResponse(env, now = Date.now()) {
+  const b = await ignitionReading(env, now);
+  return new Response(JSON.stringify(b), { status: b.ok ? 200 : 503, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" } });
+}
+
+async function liveChanges(env) {
+  try { if (env && env.TICK) { const r = await env.TICK.fetch(new Request("https://tick.internal/api/live/changes")); if (r.ok) return await r.json(); } } catch (e) { console.error("live changes", e && e.message); }
+  return null;
+}
+// RECENCY-1: a page that reads the snapshot shows the snapshot's time, not the time the page was built.
+export function readingRecency(generated, now = Date.now()) {
+  return recency({ updatedAt: generated, maxAgeS: CADENCE_S.snapshot, schedule: "Republished by the transparency loop at least every 26 hours", source: "transparency snapshot", now });
+}
 export async function overlay(d, env, generated, now = Date.now(), bundleAt = null) {
-  let live = null;
-  try { if (env && env.TICK) { const r = await env.TICK.fetch(new Request("https://tick.internal/api/live/changes")); if (r.ok) live = await r.json(); } } catch (e) { live = null; }
+  const live = await liveChanges(env);
   const f = { snapshot: { at: generated, age_s: ageS(generated, now), cadence_s: CADENCE_S.snapshot }, changes: { at: live && live.refreshed_at || null, age_s: live ? ageS(live.refreshed_at, now) : null, cadence_s: CADENCE_S.changes } };
   if (live && live.changes && live.changes.length) {
     const th = d.throughput = d.throughput || {}, by = new Map();
@@ -35,11 +63,15 @@ export async function overlay(d, env, generated, now = Date.now(), bundleAt = nu
   }
   // PAGES-FRESH-1: every page served from a bundled generated file (roadmap, claims, self, ultrastability, spinoffs, dashboard preview, feed) is only as new as the
   // deploy that carried it. The bundle states the commit time it was built at; a merged change newer than that by more than an hour has not reached those pages.
-  const newest = live && live.changes && live.changes.length ? Math.max(...live.changes.map(c => Date.parse(c.merged_at)).filter(t => !isNaN(t))) : null;
+  // SUBSTANCE-1: only a merge that altered behaviour obliges a redeploy; trivial and record-keeping merges no longer redeploy the Workers, and regenerated
+  // data reaches the bundle at most once per doctrine/substance.json deploy.max_age_hours (20 h), so the bundle may lag by up to a day (cadence 26 h).
+  const counted = live && live.changes ? live.changes.filter(c => c.substance !== "trivial" && c.substance !== "record") : [];
+  const newest = counted.length ? Math.max(...counted.map(c => Date.parse(c.merged_at)).filter(t => !isNaN(t))) : null;
   const bt = Date.parse(bundleAt || "");
-  f.pages = { at: bundleAt || null, behind_s: newest != null && !isNaN(bt) ? Math.max(0, Math.round((newest - bt) / 1000)) : null, cadence_s: 3600 };
+  f.pages = { at: bundleAt || null, behind_s: newest != null && !isNaN(bt) ? Math.max(0, Math.round((newest - bt) / 1000)) : null, cadence_s: CADENCE_S.pages };
   for (const k of ["snapshot", "changes"]) f[k].stale = f[k].age_s == null || f[k].age_s > f[k].cadence_s;
   f.pages.stale = isNaN(bt) || (f.pages.behind_s != null && f.pages.behind_s > f.pages.cadence_s);
+  d.ignition = await ignitionReading(env, now);
   d.freshness = { ...f, ok: !f.snapshot.stale && !f.changes.stale && !f.pages.stale, checked_at: new Date(now).toISOString() };
   return d;
 }
@@ -56,6 +88,8 @@ fetch('/api/live').then(r=>r.json()).then(d=>{
  const fr=d.freshness||{};$('#asof').textContent='Snapshot '+d.generated+' from commit '+d.commit+'. Merged changes refreshed '+((fr.changes||{}).at||'never')+'. '+d.access+'.'+(fr.ok===false?' STALE: '+['snapshot','changes'].filter(k=>(fr[k]||{}).stale).join(', ')+' older than its cadence; the freshness probe in the transparency workflow fails and files the repair.':'');
  const sb=sec('Scoreboard','Every number is computed from the repository and the live checks, not typed in.');
  table(sb,['Measure','Value'],[['Loops and managers in the registry',s.managers_and_loops],['...of which have a recorded run',s.loops_with_evidence+' (the rest are a gap and are listed below)'],['Components live',JSON.stringify(s.components)],['Wired connections',s.edges_wired+' of '+s.edges_total],['User stories passing',s.stories_passing+' of '+s.stories_total],['Open gaps',s.open_gaps],['Open pull requests',s.open_prs]]);
+ const ig=d.ignition||{},is=sec('Stage','The stage the system reads for itself, from bootstrap to self-sustaining, fetched from the tick Worker when this page loads. A reading older than two tick intervals is not shown.');
+ table(is,['Measure','Value'],ig.ok?[['Stage',ig.stage],['Since',ig.since],['Reading taken',ig.reading_at+' ('+ig.age_s+' s ago)'],['Blocked at',ig.blocking?(ig.blocking.stage||'')+': '+(ig.blocking.why||''):'nothing'],['k_eff',ig.k_eff],['k_self',ig.k_self==null?'not measured':ig.k_self],['Regime',ig.self_regime==null?'not measured':ig.self_regime],['Open ignition gaps',ig.open_ignition_gaps]]:[['Stage','not shown: '+(ig.message||'no reading')],['Last reading',ig.reading_at||'none']]);
  const th=d.throughput||{},mg0=th.merged||{},oo=mg0.by_origin||{};
  const tp=sec('How much code ships','Merged pull requests, by who opened them. Unattended means the server-side executor picked the work from the backlog without a session driving it.');
  table(tp,['Origin','Merged PRs','Lines added','Lines removed'],Object.keys(oo).map(k=>[k,oo[k].prs,oo[k].lines_added,oo[k].lines_removed]));
@@ -81,6 +115,10 @@ fetch('/api/live').then(r=>r.json()).then(d=>{
  table(pg,['Knob','Value'],Object.entries(((pmr.knobs||{}).values)||{}));
  table(pg,['Knob change','Old','New','Why','Reviewed'],(pmr.knob_log||[]).map(k=>[k.knob+' ('+k.at.slice(0,10)+')',k.old,k.new,k.why,k.reviewed||'pending']));
  table(pg,['Filed by the loop'],[].concat(((pmr.filed||{}).growth||[]).map(x=>['growth: '+x]),((pmr.filed||{}).repair||[]).map(x=>['repair: '+x])).concat([['(none this pass)']].slice(0,((pmr.filed||{}).growth||[]).length+((pmr.filed||{}).repair||[]).length?0:1)));
+ const wkr=pmr.weekly||{};if(wkr.metrics){const ws=sec('Growth this week ('+wkr.week+')','Written once a week by the product manager loop: each growth metric against the week before, and the next three experiments with the prediction each must meet to be kept.');
+ table(ws,['Metric','This week','Last week','Change','Target'],wkr.metrics.map(m=>[m.id,m.value==null?'not measured':m.value,m.previous==null?'':m.previous,m.delta_pct==null?'':m.delta_pct+'%',m.target]));
+ table(ws,['Reviewed experiment','Metric','Verdict'],(wkr.verdicts||[]).map(v=>[v.item,v.metric,v.verdict]));
+ table(ws,['Next experiment','Prediction','Closing probe'],(wkr.next_experiments||[]).map(n=>[n.item,n.prediction,n.closing_probe]));}
  const ck=sec('Clocks','Every loop is a clock. Status is measured from its recorded beats, never declared: ticking, late, stopped, or idle when there is no work. A stopped or inaccurate clock is a defect.');
  table(ck,['Clock','Status','Last beat (s ago)','Beats in 24 h (expected)','Median jitter (s)','What it does'],(d.clocks||[]).map(c=>[c.id,c.status+(c.why?' ('+c.why+')':''),c.last_beat_age_s,c.beats_24h==null?'':c.beats_24h+' ('+c.expected_24h+')',c.median_jitter_s,c.what]));
  const tp2=d.topology||{},pt=tp2.parts||{};
@@ -106,6 +144,28 @@ fetch('/api/live').then(r=>r.json()).then(d=>{
  sec('The feedback loop').appendChild(el('p',null,d.feedback_loop));
 }).catch(()=>{$('#live').textContent='The snapshot could not be loaded.'});`;
 
+// CHANGELOG-FEED-1: /changelog.xml (RSS 2.0) and /changelog.json, built from the same snapshot and live overlay as /live: merged changes by
+// day with size and origin. Titles, numbers and links only; no repository contents.
+const xesc = t => String(t == null ? "" : t).replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]));
+export function changelogFeed(d, origin) {
+  const days = ((d.throughput || {}).changelog || []).map(g => ({ date: g.date, merged: g.changes.length, lines_added: g.changes.reduce((a, c) => a + (c.plus || 0), 0), lines_removed: g.changes.reduce((a, c) => a + (c.minus || 0), 0),
+    by_origin: g.changes.reduce((a, c) => { const k = c.by || "unknown"; a[k] = (a[k] || 0) + 1; return a; }, {}),
+    changes: g.changes.map(c => ({ number: c.n, title: c.title, origin: c.by || null, url: c.url || null, lines_added: c.plus == null ? null : c.plus, lines_removed: c.minus == null ? null : c.minus })) }));
+  const json = { title: "Ultrastable changelog", home: origin + "/live", feed: origin + "/changelog.xml", freshness: d.freshness || null, days };
+  const items = days.flatMap(g => g.changes.map(c => "<item><title>" + xesc(c.title) + "</title><link>" + xesc(c.url || origin + "/live") + "</link><guid isPermaLink=\"false\">ultrastable-change-" + xesc(c.number) + "</guid><pubDate>" + new Date(g.date + "T12:00:00Z").toUTCString() + "</pubDate><category>" + xesc(c.origin || "unknown") + "</category><description>" + xesc("Merged change " + c.number + (c.lines_added == null ? "" : ": " + c.lines_added + " lines added, " + c.lines_removed + " removed") + ". Origin: " + (c.origin || "unknown") + ".") + "</description></item>"));
+  const xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Ultrastable changelog</title><link>" + origin + "/live</link><description>Merged code changes to Ultrastable, by day, size and origin.</description>" + (days[0] ? "<lastBuildDate>" + new Date(days[0].date + "T12:00:00Z").toUTCString() + "</lastBuildDate>" : "") + items.slice(0, 100).join("") + "</channel></rss>";
+  return { json, xml };
+}
+
+const hesc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+export function serverView(d, generated) {
+  const days = ((d && d.throughput && d.throughput.changelog) || []).slice(0, 3), n = days.reduce((a, g) => a + g.changes.length, 0);
+  const asof = "Snapshot taken " + hesc(generated || "at an unknown time") + ". " + n + " merged changes in the last " + days.length + " days shown below.";
+  const first = days.length ? "<section class=\"card\"><h2>Latest merged changes</h2>" + days.map(g => "<h3>" + hesc(g.date) + " (" + g.changes.length + ")</h3><ul>"
+    + g.changes.slice(0, 15).map(c => "<li>" + (c.url ? "<a href=\"" + hesc(c.url) + "\">#" + hesc(c.n) + "</a> " : "#" + hesc(c.n) + " ") + hesc(c.title) + "</li>").join("") + "</ul>").join("") + "</section>" : "";
+  return { asof, first };
+}
+
 export async function liveResponse(u, request, env, shell, HTML, bundleAt = null) {
   if (request.method !== "GET" && request.method !== "HEAD") return new Response(JSON.stringify({ error: "read-only" }), { status: 405, headers: { ...JSON_H, allow: "GET, HEAD" } });
   if (u.pathname === "/api/freshness") {
@@ -113,11 +173,24 @@ export async function liveResponse(u, request, env, shell, HTML, bundleAt = null
     const d = r ? await overlay({}, env, r.generated, Date.now(), bundleAt) : { freshness: { ok: false, snapshot: { stale: true, at: null }, changes: { stale: true } } };
     return new Response(JSON.stringify(d.freshness), { status: d.freshness.ok ? 200 : 503, headers: { ...JSON_H, "cache-control": "no-store" } });
   }
+  if (u.pathname === "/changelog.xml" || u.pathname === "/changelog.json") {
+    const r = await load(env);
+    if (!r) return new Response(JSON.stringify({ error: "No snapshot published yet." }), { status: 503, headers: JSON_H });
+    const f = changelogFeed(await overlay(JSON.parse(r.body), env, r.generated, Date.now(), bundleAt), u.origin);
+    return u.pathname.endsWith(".xml") ? new Response(f.xml, { headers: { ...JSON_H, "content-type": "application/rss+xml; charset=utf-8" } }) : new Response(JSON.stringify(f.json), { headers: JSON_H });
+  }
   if (u.pathname === "/api/live") {
     const r = await load(env);
     if (!r) return new Response(JSON.stringify({ error: "No snapshot published yet." }), { status: 503, headers: JSON_H });
-    return new Response(JSON.stringify(await overlay(JSON.parse(r.body), env, r.generated, Date.now(), bundleAt)), { headers: JSON_H });
+    { const rc = readingRecency(r.generated); return new Response(JSON.stringify({ recency: rc, ...(await overlay(JSON.parse(r.body), env, r.generated, Date.now(), bundleAt)) }), { headers: { ...JSON_H, ...recencyHeaders(rc) } }); }
   }
-  const body = "<div class=\"head\"><h1>Ultrastable running on Ultrastable</h1><p>Everything here is read-only and open to everyone. It is the same record the managers and agents work from.</p><p class=\"meta\" id=\"asof\">Loading...</p></div><div id=\"live\"></div><script>" + JS + "</script>";
-  return new Response(shell({ path: "/live", title: "Live: Ultrastable running on Ultrastable", description: "Read-only view of the managers, loops, claim checks and code changes behind Ultrastable." }, body), { headers: HTML });
+  // REDTEAM-1: the page used to say only "Loading..." until its script ran, so crawlers, AI readers and no-JS visitors saw no figures.
+  // The server now renders the snapshot time and the latest merged changes; the script replaces them with the full view.
+  let asof = "The live record could not be read just now.", first = "", rc = readingRecency(null);
+  try {
+    const r = await load(env);
+    if (r) { rc = readingRecency(r.generated); const d = await overlay(JSON.parse(r.body), env, r.generated, Date.now(), bundleAt); ({ asof, first } = serverView(d, r.generated)); }
+  } catch (e) { console.error("live ssr", e && e.message); }
+  const body = "<div class=\"head\"><h1>Ultrastable running on Ultrastable</h1><p>Everything here is read-only and open to everyone. It is the same record the managers and agents work from.</p><p class=\"meta\" id=\"asof\">" + asof + "</p><p class=\"meta\">Subscribe to merged changes: <a href=\"/changelog.xml\">RSS</a> or <a href=\"/changelog.json\">JSON</a>.</p></div><div id=\"live\">" + first + "</div><script>" + JS + "</script>";
+  return new Response(shell({ path: "/live", title: "Live: Ultrastable running on Ultrastable", description: "Read-only view of the managers, loops, claim checks and code changes behind Ultrastable.", recency: rc }, body), { headers: { ...HTML, ...recencyHeaders(rc) } });
 }

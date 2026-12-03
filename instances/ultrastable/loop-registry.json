@@ -343,7 +343,7 @@
    ],
    "closing_probe": "file:agents/roles/funding-manager.md",
    "writeback": [
-    "business/funding/registry.json",
+    "instances/ultrastable/funding/registry.json",
     "outreach/STATUS.md"
    ],
    "system_path": [
@@ -788,6 +788,7 @@
    "workflows": [
     "org-manage.yml",
     "org-settings.yml",
+    "pages-enable.yml",
     "org-profile-probe.yml"
    ],
    "credentials": [
@@ -821,7 +822,7 @@
    ],
    "closing_probe": "file:scripts/funding_verify.py",
    "writeback": [
-    "business/funding/registry.json",
+    "instances/ultrastable/funding/registry.json",
     "docs/issues"
    ],
    "system_path": [
@@ -1665,7 +1666,7 @@
    "kind": "tick",
    "summary": "One queue, one merge lane and one drift loop across every org repository; residual items of finished threads are probed until they pass.",
    "trigger": "daily schedule, tick Worker dispatch, manual dispatch",
-   "owner": "system",
+   "owner": "program-manager",
    "closes_by": "system",
    "sla": "1d",
    "done": "queue probes run, open PRs merged on green, drift reported as issues",
@@ -2220,7 +2221,7 @@
    "owner": "operations",
    "closes_by": "system",
    "sla": "1d",
-   "done": "every detector in doctrine/detectors.json has a ledger line from the last day and every failing one has an open AUDIT issue",
+   "done": "every failure mode in doctrine/registers.json has a live detector, every detector has a ledger line from the last day, and every failing one has an open Q-AUDIT item on main that the executor takes and the detector itself closes",
    "paths": [
     {
      "id": "github",
@@ -2233,9 +2234,10 @@
      "class": "session"
     }
    ],
-   "closing_probe": "grep:foundation/failure_audit.py::def run_detector",
+   "closing_probe": "grep:foundation/failure_audit.py::def coverage",
    "writeback": [
-    "docs/issues"
+    "docs/issues",
+    "ops/failure-audit-state.json"
    ],
    "system_path": [
     "foundation/failure_audit.py",
@@ -2584,7 +2586,7 @@
    "kind": "probe",
    "summary": "Reads D1 rows read and Workers AI neurons daily, compares with budgets in doctrine/cost.json, files a queue item per breach.",
    "trigger": "daily schedule (.github/workflows/cost-guard.yml)",
-   "owner": "operations",
+   "owner": "infrastructure-manager",
    "closes_by": "system",
    "sla": "1d",
    "done": "the closing probe passes and the result is recorded at the write-back target",
@@ -2624,7 +2626,7 @@
    "kind": "probe",
    "summary": "Every merge deploys the tick and dashboard Workers and verifies the live code equals the commit (DEPLOY-ALL-1); the count of verified deploys in ops/deploys.jsonl is the criticality measure. DEPLOY-OIDC-1: deploy-ultrastable.yml deploys the ultrastable account through the ultrastable-site OIDC endpoint (no stored Cloudflare secret).",
    "trigger": "automatic: merge to main touching worker code",
-   "owner": "operations",
+   "owner": "infrastructure-manager",
    "closes_by": "system",
    "sla": "1d",
    "done": "the closing probe passes and the result is recorded at the write-back target",
@@ -3042,7 +3044,7 @@
    "kind": "governance",
    "summary": "k_eff is acted on, not only measured: after three subcritical beats the tick Worker's dispatch lever moves to raise-only, the move carries the prediction 'k_eff > k within 24 h', a miss reverts it and files CRIT-LEVER, a stall files CRIT-STALL; one criticality_history row per tick is the loop's clock.",
    "trigger": "every tick (cron */10 on the tick Worker)",
-   "owner": "operations",
+   "owner": "program-manager",
    "closes_by": "system",
    "sla": "10m",
    "done": "criticality_history has a row within 2 beat intervals and every action past its due time is graded (/live criticality_loop.beating true)",
@@ -3078,7 +3080,7 @@
   {
    "id": "ultrastability-loop",
    "kind": "governance",
-   "summary": "Ashby's second loop: every tick reads each essential variable against its bounds; one out of bounds for two ticks takes one discrete step (a parameter change within limits, or a restructure item), kept only if the variable returns, otherwise undone and the next step taken; an exhausted ladder files a redesign item.",
+   "summary": "Ashby's second loop: every tick reads each essential variable against its bounds; one out of bounds for two ticks takes one discrete step (a parameter change within limits, or a restructure item), kept only if the variable returns, otherwise undone and the next step taken; once the ladder is spent it keeps drawing untried parameter values until one holds (ASHBY-SEARCH-1), and files a redesign item only when the range is spent.",
    "trigger": "daily cost-guard workflow and the criticality tick",
    "owner": "operations",
    "closes_by": "system",
@@ -3117,7 +3119,7 @@
   {
    "id": "branch-sweep",
    "kind": "governance",
-   "summary": "No remote branch carries work main lacks. Every branch gets one recorded disposition (merged, superseded, ported as a PORT-BRANCH item, rejected on purpose, or state): generated-file conflicts resolve by rule, a merge that breaks the gate is undone, merged branches are pruned. Closes the blind spot of the session reaper, which only watched agent/ and claude/ branches.",
+   "summary": "No remote branch carries work main lacks. Every branch gets one recorded disposition (merged, superseded, ported as a PORT-BRANCH item, rejected on purpose, or state): generated-file conflicts resolve by rule, a merge that breaks the gate is undone, merged branches are pruned, and a ported branch is moved to refs/archive/ so it leaves the branch list while its PORT-BRANCH item stays open (BRANCH-SWEEP-3). Closes the blind spot of the session reaper, which only watched agent/ and claude/ branches.",
    "trigger": "daily workflow and every lane run",
    "owner": "operations",
    "closes_by": "system",
@@ -3229,7 +3231,7 @@
    "kind": "governance",
    "summary": "Every public repository keeps LICENSE (canonical blob), NOTICE, COMMERCIAL-TERMS.md, CITATION.cff, SECURITY.md, no case-colliding paths, the SPDX header on new source (shrink-only baseline) and no personal email or local path. Cross-repo copies are drift-checked by fleet. Procedure of the pre-publication audit is data in doctrine/publication.json.",
    "trigger": "every PR (checks.yml) and the daily fleet drift run",
-   "owner": "operations",
+   "owner": "legal-ip-manager",
    "closes_by": "system",
    "sla": "1d",
    "done": "python3 -m foundation publication --check exits 0 and fleet reports no drift for license-text and publication-files",
@@ -3605,6 +3607,83 @@
    "server_owner": "github-actions"
   },
   {
+   "id": "tenant-repos",
+   "kind": "governance",
+   "summary": "Every tenant app lives in its own repository (TENANT-REPO-1): a tenant registered as moving gets its repository created from its folder's history with vendored core files, and every moved tenant's worker is rebuilt from its repository's main whenever that main moves past the last deployed commit.",
+   "trigger": "daily workflow, every push to doctrine/tenant-repos.json, and dispatch",
+   "owner": "operations",
+   "closes_by": "system",
+   "sla": "1d",
+   "done": "tenantrepos --check passes, every tenant repository exists, and tenantrepos --behind prints nothing after the dispatched deploy records its source_sha",
+   "paths": [
+    {
+     "id": "github",
+     "how": ".github/workflows/tenant-repos.yml creates the repository (ORG_ADMIN_TOKEN, then LANE_PAT) and dispatches deploy-ultrastable for workers behind",
+     "class": "free"
+    },
+    {
+     "id": "core-deploy",
+     "how": "any deploy-ultrastable run builds a source.repo worker from its tenant repository's main (seed/worker/src/handoff.js makeDeployer)",
+     "class": "degraded"
+    }
+   ],
+   "closing_probe": "grep:foundation/tenantrepos.py::def check",
+   "writeback": [
+    "ops/deploys.jsonl"
+   ],
+   "system_path": [
+    "foundation/tenantrepos.py",
+    "doctrine/tenant-repos.json",
+    ".github/workflows/tenant-repos.yml",
+    "seed/worker/src/handoff.js",
+    "tests/foundation/test_tenantrepos.py"
+   ],
+   "workflows": [
+    "tenant-repos.yml"
+   ],
+   "area": "managers",
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "fleet-map",
+   "kind": "governance",
+   "summary": "One map of every repository of the org (FLEET-MAP-1): each copy names its source and its sync, the template repository is published from seed/ without overwriting work done there, and every copy is read against its source daily; a copy that differs or cannot be read is an item, never assumed equal.",
+   "trigger": "every push to seed/ on main, daily workflow, and dispatch",
+   "owner": "operations",
+   "closes_by": "system",
+   "sla": "1d",
+   "done": "fleetmap --check passes and fleetmap --drift reads every copy equal to its source",
+   "paths": [
+    {
+     "id": "github",
+     "how": ".github/workflows/template-publish.yml publishes seed/ with a one-hour token from the tick Worker over OIDC; tenant-sync.yml runs fleetmap --drift --apply",
+     "class": "free"
+    },
+    {
+     "id": "mirror-pull",
+     "how": "each copy's own workflow pulls on its built-in token (kit-sync.yml in the template, platform-sync.yml in a seeded system, vendor-sync.yml in a tenant)",
+     "class": "degraded"
+    }
+   ],
+   "closing_probe": "grep:foundation/fleetmap.py::def drift",
+   "writeback": [
+    "ops/fleet-map.json"
+   ],
+   "system_path": [
+    "foundation/fleetmap.py",
+    "doctrine/fleet-map.json",
+    ".github/workflows/template-publish.yml",
+    "deploy/template-token.mjs",
+    "seed/worker/src/apprepos.js",
+    "tests/foundation/test_fleetmap.py"
+   ],
+   "workflows": [
+    "template-publish.yml"
+   ],
+   "area": "managers",
+   "server_owner": "github-actions"
+  },
+  {
    "id": "regen-generated",
    "kind": "governance",
    "summary": "Generated data (claims, dashboard, self-model, ultrastability, core contract, trigger register, plugin self-description) is regenerated by a bot after every merge to main, so pull requests stop racing each other to refresh it. PR checks still fail on real drift.",
@@ -3713,6 +3792,729 @@
     "host-sync.yml"
    ],
    "area": "managers",
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "smoke-live",
+   "kind": "probe",
+   "summary": "Check every public claim against the deployed sites and file a repair item per failure.",
+   "trigger": "automatic: daily schedule",
+   "owner": "operations",
+   "closes_by": "system",
+   "sla": "7d",
+   "done": "the closing probe passes and the result is recorded at the write-back target",
+   "paths": [
+    {
+     "id": "github-actions",
+     "how": "the scheduled workflow on GitHub Actions",
+     "class": "external"
+    },
+    {
+     "id": "launch-host",
+     "how": "the same script from any cloud launch host",
+     "class": "degraded"
+    }
+   ],
+   "closing_probe": "file:scripts/smoke_live.py",
+   "writeback": [
+    "docs/issues",
+    "docs/handoff"
+   ],
+   "system_path": [
+    "scripts/smoke_live.py",
+    "scripts/smoke_issues.py",
+    "scripts/land_data.py",
+    "scripts/owner_links_audit.mjs"
+   ],
+   "workflows": [
+    "smoke-live.yml",
+    "owner-links-audit.yml"
+   ],
+   "staged_default": "a failing check writes docs/issues/Q-SMOKE-<check>.json and the run goes red until production matches the claim",
+   "identity_bound": "none",
+   "default_in_effect": "a failing check writes docs/issues/Q-SMOKE-<check>.json and the run goes red until production matches the claim",
+   "server_owner": "github-actions",
+   "area": "managers"
+  },
+  {
+   "id": "backup-drill",
+   "kind": "probe",
+   "summary": "Export every D1 database and KV namespace of the Ultrastable account weekly and prove a restore.",
+   "trigger": "automatic: weekly schedule",
+   "owner": "infrastructure-manager",
+   "closes_by": "system",
+   "sla": "7d",
+   "done": "the closing probe passes and the result is recorded at the write-back target",
+   "paths": [
+    {
+     "id": "github-actions",
+     "how": "the scheduled workflow on GitHub Actions",
+     "class": "external"
+    },
+    {
+     "id": "launch-host",
+     "how": "the same script from any cloud launch host",
+     "class": "degraded"
+    }
+   ],
+   "closing_probe": "file:foundation/backup.py",
+   "writeback": [
+    "ops/backup/last-restore.json",
+    "docs/handoff"
+   ],
+   "system_path": [
+    "foundation/backup.py",
+    "scripts/land_data.py"
+   ],
+   "workflows": [
+    "backup-drill.yml"
+   ],
+   "staged_default": "a failed drill is recorded with its errors in ops/backup/last-restore.json and the smoke test fails backup-drill",
+   "identity_bound": "none",
+   "default_in_effect": "a failed drill is recorded with its errors in ops/backup/last-restore.json and the smoke test fails backup-drill",
+   "server_owner": "github-actions",
+   "area": "managers"
+  },
+  {
+   "id": "research",
+   "kind": "governance",
+   "summary": "RESEARCH-1: Ultrastable's own R&D department: outside studies are ingested as findings mapped to mechanisms and metrics, each finding is measured from the system's ledgers, a finding not met files a Q-RES item whose closing probe is the measurement, experiments settle and reopen, and the white papers at /research are regenerated from the measurements.",
+   "trigger": "weekly (scout.yml), after every merge for the papers (regen-generated.yml), and on demand",
+   "owner": "research-publisher",
+   "closes_by": "system",
+   "sla": "7d",
+   "done": "python3 -m foundation research --check reports ok",
+   "paths": [
+    {
+     "id": "ci",
+     "how": "python3 -m foundation research --run --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation research --run --apply from a cloud-hosted agent session",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/research.py::def experiments",
+   "writeback": [
+    "ops/research/log.jsonl",
+    "ops/research/experiments.jsonl",
+    "ops/research/outcomes.jsonl",
+    "research/papers",
+    "site/research-data.js",
+    "docs/issues"
+   ],
+   "system_path": [
+    "doctrine/research.json",
+    "foundation/research.py",
+    "research/studies"
+   ],
+   "area": "governance",
+   "workflows": [
+    "scout.yml"
+   ],
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "thought",
+   "kind": "governance",
+   "summary": "THOUGHT-1: thought leadership as a closed loop. Every white paper the research loop writes becomes posts for Bluesky, Mastodon and LinkedIn that state a common belief about AI limits, what this system's own records show (numbers read from the paper) and the hook: Ultrastable runs on Ultrastable, and Practical Solutions is one system it runs. Posts land in social/calendar.json; the tick Worker's publisher and the social-post workflow drain them within social/gate.json; referrals to /research come back through the reach loop's 'paper' arm.",
+   "trigger": "daily (social-post.yml), one piece per cadence_days; a changed measured result goes first",
+   "owner": "marketing-manager",
+   "closes_by": "system",
+   "sla": "3d",
+   "done": "python3 -m foundation thought --check reports ok",
+   "paths": [
+    {
+     "id": "ci",
+     "how": "python3 -m foundation thought --run --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation thought --run --apply from a cloud-hosted agent session",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/thought.py::def guard",
+   "writeback": [
+    "social/calendar.json",
+    "ops/thought/log.jsonl"
+   ],
+   "system_path": [
+    "doctrine/thought.json",
+    "foundation/thought.py",
+    "seed/worker/src/social.js",
+    "site/research.js"
+   ],
+   "area": "governance",
+   "workflows": [
+    "social-post.yml"
+   ],
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "openstd",
+   "kind": "governance",
+   "summary": "OPEN-STANDARDS-1: formats follow registered open standards. The loop drains the shrink-only baseline a batch a day (JSON Schema on config), records CloudEvents for each run, and cuts a SemVer release with a Keep a Changelog file from Conventional Commits.",
+   "trigger": "daily workflow and on demand",
+   "owner": "operations",
+   "closes_by": "system",
+   "sla": "1d",
+   "done": "doctrine/open-standards-baseline.json shrinks or stays empty, ops/openstd/events.jsonl has an event from the last 2 days, and CHANGELOG.md names the current VERSION",
+   "paths": [
+    {
+     "id": "github",
+     "how": ".github/workflows/openstd.yml runs python3 -m foundation openstd --drain 25 and semrel --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "the same commands from a cloud-hosted agent session",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/openstd.py::def drain",
+   "writeback": [
+    "doctrine",
+    "ops/openstd",
+    "CHANGELOG.md",
+    "VERSION"
+   ],
+   "system_path": [
+    "foundation/openstd.py",
+    "foundation/semrel.py",
+    "doctrine/open-standards.json",
+    "tests/foundation/test_openstd.py",
+    ".github/workflows/openstd.yml"
+   ],
+   "workflows": [
+    "openstd.yml"
+   ],
+   "area": "governance",
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "temporal",
+   "kind": "governance",
+   "summary": "TEMPORAL-1: time and iteration are part of the system. The loop reads the history of this repository and of each tenant into daily series per component, loop and entry, finds hotspots, neglect, stale entries, stopped loops and repeated failures from the trends, and files each into the queue that fixes it, the failure-mode audit, the pathfinder and the executor's attention weights.",
+   "trigger": "daily workflow and on demand",
+   "owner": "operations",
+   "closes_by": "system",
+   "sla": "1d",
+   "done": "ops/temporal/findings.json is under 2 days old, every open act finding has a Q-TEMPORAL item the executor takes, and /trends shows the same series",
+   "paths": [
+    {
+     "id": "github",
+     "how": ".github/workflows/temporal.yml runs python3 -m foundation temporal --run --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation temporal --run --apply from a cloud-hosted agent session",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/temporal.py::def diagnose",
+   "writeback": [
+    "ops/temporal",
+    "site/temporal-data.js",
+    "dashboard/temporal-data.js",
+    "docs/issues"
+   ],
+   "system_path": [
+    "foundation/temporal.py",
+    "doctrine/temporal.json",
+    "site/temporal.js",
+    "tests/foundation/test_temporal.py",
+    ".github/workflows/temporal.yml"
+   ],
+   "workflows": [
+    "temporal.yml"
+   ],
+   "area": "managers",
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "yearfail",
+   "kind": "governance",
+   "summary": "YEARFAIL-1: twelve simulated months of zero input run against a scratch copy weekly; each injected failure must be detected by the system's own detectors and the fix verified; a failing month files Q-YEARFAIL-<area>.",
+   "trigger": "on demand (python3 -m foundation yearfail --apply) until the weekly workflow lands (Q-YEARFAIL-workflow)",
+   "owner": "operations",
+   "closes_by": "system",
+   "sla": "30d",
+   "done": "python3 -m foundation yearfail --check reports ok and ops/yearfail.json is under 8 days old",
+   "paths": [
+    {
+     "id": "ci",
+     "how": "python3 -m foundation yearfail --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation yearfail --apply from a cloud-hosted agent session",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/yearfail.py::def run",
+   "writeback": [
+    "ops/yearfail.json",
+    "site/yearfail-data.js",
+    "docs/issues"
+   ],
+   "system_path": [
+    "doctrine/yearfail.json",
+    "foundation/yearfail.py",
+    "site/yearfail.js"
+   ],
+   "area": "governance",
+   "workflows": [],
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "unlearn-beat",
+   "kind": "tick",
+   "summary": "Unlearn tenant loop: the encyclopedia's evidence step resolves cited sources to DOIs (Crossref, title and year must match) and watches Europe PMC for new reviews per entry, surfacing them; the lab step labels each new review with a quote that must be in its abstract, re-grades entries from those labels, drafts candidate beliefs for /lab from new myth reviews, and runs wording trials decided by readers' shift answers; reader guesses and shift answers are measured. The coaching tool's curiosity, move, 7 and 14 day follow-up and weight re-learning run in the same beat, and its next phase opens when its gates hold (instances/unlearn/phases.json).",
+   "trigger": "cron 41 * * * * on ultrastable-unlearn; a page visit runs the beat when the cron has been silent for 2 hours",
+   "owner": "product-manager",
+   "closes_by": "system",
+   "sla": "2h",
+   "done": "GET /health on ultrastable-unlearn answers clock ticking and the unlearn-beat clock in doctrine/clocks.json is not late",
+   "paths": [
+    {
+     "id": "cron",
+     "how": "worker/index.js scheduled() in ultrastable/unlearn, on the Cloudflare cron",
+     "class": "free"
+    },
+    {
+     "id": "visit",
+     "how": "catchUp() in worker/index.js of ultrastable/unlearn runs the beat on the next visit when the cron is silent",
+     "class": "degraded"
+    }
+   ],
+   "closing_probe": "grep:doctrine/topology.json::ultrastable/unlearn",
+   "writeback": [
+    "instances/unlearn/runway.json"
+   ],
+   "system_path": [
+    "doctrine/tenant-repos.json",
+    "doctrine/topology.json",
+    "instances/unlearn/lifecycle.json"
+   ],
+   "area": "tenants",
+   "workflows": [
+    "deploy-ultrastable.yml"
+   ],
+   "server_owner": "ultrastable-unlearn"
+  },
+  {
+   "id": "intent-yield",
+   "kind": "governance",
+   "summary": "INTENT-YIELD-1: for a given unit of human input, what is the best unit of output. Each owner directive is one intent; its own probe passing, unrestated, after 30 days is one kept outcome. Restatements are charged to the original, a directive that is not holding becomes a Q-YIELD item closed by its own probe, and /yield publishes the verdicts. No counts, no person scored.",
+   "trigger": "daily workflow and on demand",
+   "owner": "operations",
+   "closes_by": "system",
+   "sla": "1d",
+   "done": "ops/intent-yield/state.json is under 50 hours old with no error, every broken directive has a Q-YIELD item, and /yield shows the same verdicts",
+   "paths": [
+    {
+     "id": "github",
+     "how": ".github/workflows/intent-yield.yml runs python3 -m foundation intentyield --run --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation intentyield --run --apply from a cloud-hosted agent session",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/intentyield.py::def probe",
+   "writeback": [
+    "ops/intent-yield",
+    "site/intent-yield-data.js",
+    "docs/issues"
+   ],
+   "system_path": [
+    "foundation/intentyield.py",
+    "doctrine/intent-yield.json",
+    "site/intentyield.js",
+    "tests/foundation/test_intentyield.py",
+    ".github/workflows/intent-yield.yml"
+   ],
+   "workflows": [
+    "intent-yield.yml"
+   ],
+   "area": "managers",
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "seed-launch",
+   "kind": "governance",
+   "summary": "SEED-LAUNCH-1: every seed is built, deployed, year-gated and probed live by the system. A fresh seed from seed/ and every repository made from the seed template are launched on Ultrastable's own Cloudflare account; the year-unattended gate and a live /health probe are required.",
+   "trigger": "weekly workflow and on demand",
+   "owner": "operations",
+   "closes_by": "system",
+   "sla": "8d",
+   "done": "the latest e2e row in ops/seed-launches.jsonl passed and is under 8 days old, and no seeded repository's latest launch failed",
+   "paths": [
+    {
+     "id": "github",
+     "how": ".github/workflows/seed-launch.yml runs python3 -m foundation seedlaunch --e2e --fleet",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation seedlaunch --e2e --fleet from a cloud-hosted agent session with the Cloudflare binding",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/seedlaunch.py::def check",
+   "writeback": [
+    "ops/seed-launches.jsonl"
+   ],
+   "system_path": [
+    "foundation/seedlaunch.py",
+    "seed/bootstrap/bootstrap.py",
+    "tests/foundation/test_seedlaunch.py",
+    ".github/workflows/seed-launch.yml"
+   ],
+   "workflows": [
+    "seed-launch.yml"
+   ],
+   "area": "managers",
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "improve",
+   "kind": "plussing",
+   "summary": "IMPROVE-1: files reach, impact and plus work every pass, escalates stalled manager tiers, settles each change on its metric.",
+   "trigger": "daily product-manager workflow",
+   "owner": "product-manager",
+   "closes_by": "system",
+   "sla": "1d",
+   "done": "ops/improve/status.json is younger than a day and every filed item carries a prediction and probe",
+   "paths": [
+    {
+     "id": "primary",
+     "how": "python3 -m foundation improve --run --apply in .github/workflows/product-manager.yml",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "the same command run by a cloud-hosted agent session from the repository",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "file:foundation/improve.py",
+   "writeback": [
+    "ops/improve/ledger.jsonl",
+    "ops/improve/status.json"
+   ],
+   "system_path": [
+    "foundation/improve.py",
+    "doctrine/improve.json",
+    "tests/foundation/test_improve.py"
+   ],
+   "server_owner": "ultrastable-tick"
+  },
+  {
+   "id": "findable",
+   "kind": "manager",
+   "summary": "FINDABLE-1: every fleet property is read daily for search and AI discoverability by open standards (robots, sitemap, llms.txt, meta description, canonical, Open Graph, schema.org JSON-LD, feed); gaps become one Q-FIND item per property and each feed is pinged to the open WebSub hub.",
+   "trigger": "daily workflow and on demand",
+   "owner": "product-manager",
+   "closes_by": "system",
+   "sla": "1d",
+   "done": "ops/findable.json is under 2 days old and every property with gaps has an open Q-FIND item; a property with none has its item closed",
+   "paths": [
+    {
+     "id": "github",
+     "how": ".github/workflows/findable.yml runs python3 -m foundation findable --apply --ping",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation findable --apply --ping from a cloud-hosted agent session",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/findable.py::def home_gaps",
+   "writeback": [
+    "ops/findable.json",
+    "docs/issues"
+   ],
+   "system_path": [
+    "foundation/findable.py",
+    "tests/foundation/test_findable.py",
+    ".github/workflows/findable.yml"
+   ],
+   "workflows": [
+    "findable.yml"
+   ],
+   "area": "managers",
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "replication-ledger-openalex",
+   "kind": "tick",
+   "summary": "LEDGER-KEYLESS-1: OpenAlex refuses the Replication Ledger Worker (Cloudflare egress, no API key). A GitHub runner asks OpenAlex the beat's own questions for every finding and its discovery searches, lands the answers as instances/replication-ledger/worker/data/openalex.json, and redeploys the Worker, whose beat reads them as a route through the same verbatim-quote guard; in between, the beat's keyless routes (Europe PMC, Crossref, Semantic Scholar) answer.",
+   "trigger": "daily workflow ledger-openalex.yml and on demand",
+   "owner": "product-manager",
+   "closes_by": "system",
+   "sla": "1d",
+   "done": "GET https://replication-ledger.ultrastable.app/health shows openalex_mirror.generated_at equal to the generated_at of data/openalex.json on main, and findings above 0",
+   "paths": [
+    {
+     "id": "github",
+     "how": ".github/workflows/ledger-openalex.yml runs node instances/replication-ledger/worker/openalex-mirror.mjs and lands the file with scripts/land_data.py",
+     "class": "free"
+    },
+    {
+     "id": "keyless",
+     "how": "the Worker's hourly beat reads Europe PMC, Crossref and Semantic Scholar with no key (instances/replication-ledger/worker/keyless.js) when OpenAlex refuses and the mirror holds no candidates",
+     "class": "degraded"
+    }
+   ],
+   "closing_probe": "grep:instances/replication-ledger/worker/keyless.test.mjs::the OpenAlex mirror a runner landed answers first",
+   "writeback": [
+    "instances/replication-ledger/worker/data/openalex.json"
+   ],
+   "system_path": [
+    "instances/replication-ledger/worker/openalex-mirror.mjs",
+    "instances/replication-ledger/worker/mirror.js",
+    "instances/replication-ledger/worker/keyless.js",
+    "instances/replication-ledger/worker/keyless.test.mjs",
+    ".github/workflows/ledger-openalex.yml"
+   ],
+   "workflows": [
+    "ledger-openalex.yml"
+   ],
+   "area": "tenants",
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "managers",
+   "kind": "governance",
+   "summary": "MANAGERS-1: every manager role is a running loop that owns code. One register (seed/autonomy/managers.json) says which managers a system runs; the tick hires every switched-on manager that has no runtime row, the check fails a role with no loop, code, clock or probe, and the live reading names managers that are missing or stopped.",
+   "trigger": "every change (checks.yml), every tick (reconcile step hires missing managers), every failure-audit pass (detector managers-live)",
+   "owner": "org-designer",
+   "closes_by": "system",
+   "sla": "1d",
+   "done": "python3 -m foundation managers --check passes and python3 -m foundation managers --live reads every switched-on manager as hired and ticking",
+   "paths": [
+    {
+     "id": "runtime",
+     "how": "seed/worker/src/managers.js hireStep inside the tick's reconcile step on the runtime scheduler",
+     "class": "free"
+    },
+    {
+     "id": "github",
+     "how": ".github/workflows/checks.yml runs python3 -m foundation managers --check; failure-audit.yml runs the detector managers-live",
+     "class": "free"
+    }
+   ],
+   "closing_probe": "grep:foundation/managers.py::def check",
+   "writeback": [
+    "docs/issues",
+    "doctrine/managers.json"
+   ],
+   "system_path": [
+    "foundation/managers.py",
+    "doctrine/managers.json",
+    "seed/autonomy/managers.json",
+    "seed/worker/src/managers.js",
+    "tests/foundation/test_managers.py",
+    ".github/workflows/checks.yml"
+   ],
+   "area": "managers",
+   "server_owner": "ultrastable-tick"
+  },
+  {
+   "id": "supply-chain",
+   "kind": "governance",
+   "summary": "STANDARDS-1: OpenSSF Scorecard and the SPDX SBOM from GitHub's dependency graph are read weekly; each check under the floor and each package outside the licence policy becomes a Q-STD-SC-* item closed by the next reading. The reading itself is written to ops/supply-chain.json by the first run.",
+   "trigger": "weekly (supply-chain.yml) and on demand",
+   "owner": "staff",
+   "closes_by": "system",
+   "sla": "7d",
+   "done": "python3 -m foundation supplychain --check reports ok",
+   "paths": [
+    {
+     "id": "ci",
+     "how": "supply-chain.yml: scorecard-action, dependency-graph SBOM, python3 -m foundation supplychain --ingest scorecard.json sbom.json --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation supplychain --ingest SC SBOM --apply from a cloud-hosted agent session with the two documents",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/supplychain.py::def probe",
+   "writeback": [
+    "docs/issues"
+   ],
+   "system_path": [
+    "doctrine/scorecard.json",
+    "foundation/supplychain.py"
+   ],
+   "area": "governance",
+   "workflows": [
+    "supply-chain.yml"
+   ],
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "cleanroom",
+   "kind": "governance",
+   "summary": "CLEANROOM-1 and COHERENCE-1: a sandbox system is built from nothing but seed/ and an idea, boots, runs a simulated day and tears itself down; every capability that does not come up with zero human steps becomes a Q-CLEANROOM item. The same run checks that the agent files in the satellite repositories match their generator.",
+   "trigger": "daily workflow, every push to main that touches seed/, and on demand",
+   "owner": "operations",
+   "closes_by": "system",
+   "sla": "1d",
+   "done": "ops/cleanroom/latest.json is under 50 hours old and passed, every finding has a Q-CLEANROOM item, and coherence --check --remote reports no drift",
+   "paths": [
+    {
+     "id": "github",
+     "how": ".github/workflows/cleanroom.yml runs python3 -m foundation cleanroom --run --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation cleanroom --run --apply from a cloud-hosted agent session",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/cleanroom.py::def run",
+   "writeback": [
+    "ops/cleanroom",
+    "docs/issues"
+   ],
+   "system_path": [
+    "foundation/cleanroom.py",
+    "foundation/coherence.py",
+    "doctrine/cleanroom.json",
+    "doctrine/coherence.json",
+    "platform/selfhost/day.mjs",
+    "tests/foundation/test_cleanroom.py",
+    ".github/workflows/cleanroom.yml"
+   ],
+   "workflows": [
+    "cleanroom.yml"
+   ],
+   "area": "managers",
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "worklog",
+   "kind": "governance",
+   "summary": "WORK-RECORD-1: every request and session task is a work issue; records silent past stale_hours go back to the server lane with their next step.",
+   "trigger": "ultrastable-tick dispatch, lane runs, work-issue edits, daily backstop",
+   "owner": "operations",
+   "closes_by": "system",
+   "sla": "1h",
+   "done": "worklog reap finds no active record with a heartbeat older than stale_hours",
+   "paths": [
+    {
+     "id": "ci",
+     "how": "python3 -m foundation worklog reap --apply in worklog.yml",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation worklog reap --apply from a cloud-hosted agent session",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/worklog.py::def reap",
+   "writeback": [
+    "doctrine/worklog.json"
+   ],
+   "system_path": [
+    "foundation/worklog.py",
+    ".github/workflows/worklog.yml"
+   ],
+   "area": "governance",
+   "server_owner": "ultrastable-tick",
+   "workflows": [
+    "worklog.yml"
+   ]
+  },
+  {
+   "id": "outcome-watch",
+   "kind": "governance",
+   "summary": "The program, project and portfolio managers judge each tenant's OUTCOMES on its live feed: a metric that does not move over its stall window is a failure whatever the loops report; a stalled outcome files an item, an item whose delivery does not advance is escalated inside the system, and the portfolio allocation shifts ranker effort to the stalled tenants.",
+   "trigger": "daily (outcome-watch.yml)",
+   "owner": "program-manager",
+   "closes_by": "system",
+   "sla": "1 d",
+   "done": "ops/outcomes.jsonl has a reading from the last 12 hours for every tenant metric and every stalled metric has an open item or an escalation row",
+   "paths": [
+    {
+     "id": "primary",
+     "how": "outcome-watch.yml runs python3 -m foundation outcomewatch --run --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation outcomewatch --run --apply from an agent session with the repository",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/outcomewatch.py::def judge",
+   "writeback": [
+    "ops/outcomes.jsonl",
+    "ops/portfolio.json",
+    "docs/issues"
+   ],
+   "system_path": [
+    "foundation/outcomewatch.py",
+    "doctrine/outcomes.json",
+    "foundation/prioritize.py",
+    ".github/workflows/outcome-watch.yml"
+   ],
+   "workflows": [
+    "outcome-watch.yml"
+   ],
+   "server_owner": "github-actions"
+  },
+  {
+   "id": "coverage",
+   "kind": "governance",
+   "summary": "Every app and component (repositories, workflows, sites, workers, tenant feeds, loops, manager roles) is derived from the fleet map, GitHub, the loop registry and the manager roles, and read by one live probe per kind; a failing or unprobed component files a fix item that closes only on a healthy live reading, and the coverage figure (monitored of total) is recorded each run.",
+   "trigger": "daily (coverage.yml)",
+   "owner": "portfolio-manager",
+   "closes_by": "system",
+   "sla": "1 d",
+   "done": "ops/coverage.json is from the last 36 hours and every failing or unprobed component has an item or a recorded cap",
+   "paths": [
+    {
+     "id": "primary",
+     "how": "coverage.yml runs python3 -m foundation coverage --run --apply",
+     "class": "free"
+    },
+    {
+     "id": "session",
+     "how": "python3 -m foundation coverage --run --apply from an agent session with the repository and GH_TOKEN",
+     "class": "session"
+    }
+   ],
+   "closing_probe": "grep:foundation/coverage.py::def run",
+   "writeback": [
+    "ops/coverage.json",
+    "ops/coverage.jsonl",
+    "docs/issues"
+   ],
+   "system_path": [
+    "foundation/coverage.py",
+    "doctrine/coverage.json",
+    "foundation/outcomewatch.py",
+    ".github/workflows/coverage.yml"
+   ],
+   "workflows": [
+    "coverage.yml"
+   ],
    "server_owner": "github-actions"
   }
  ],

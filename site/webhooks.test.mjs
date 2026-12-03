@@ -119,4 +119,20 @@ assert.equal((await call("POST", "/hooks/github", null, gh("d2", "star", { actio
 const bad = gh("d3", "issues", { action: "opened" }); bad.headers["x-hub-signature-256"] = "sha256=00";
 assert.equal((await call("POST", "/hooks/github", null, bad)).status, 401);
 assert.equal((await call("POST", "/api/v1/hooks", { provider: "github" }, { auth: "Bearer other" })).status, 403);
+// READ-BUDGET-12: the cleanup removes only events past the cutoff that have no delivery left, and finds them by index, not by reading both tables.
+{
+  const { readFileSync } = await import("node:fs");
+  db.exec(readFileSync(new URL("../seed/worker/migrations/0035_read_indexes_7.sql", import.meta.url), "utf8"));
+  const t = new Date("2027-03-01T00:00:00Z"), ago = d => new Date(t.getTime() - d * 86400e3).toISOString();
+  const ev = (id, at) => db.prepare("INSERT INTO webhook_events (id, type, subject, data, created_at) VALUES (?, 't', 's', '{}', ?)").run(id, at);
+  ev("rb12-old-free", ago(40)); ev("rb12-old-held", ago(40)); ev("rb12-new-free", ago(1));
+  const cols = db.prepare("SELECT name FROM pragma_table_info('webhook_deliveries') WHERE \"notnull\"=1 AND dflt_value IS NULL AND pk=0 AND name NOT IN ('event_id')").all().map(c => c.name);
+  db.prepare(`INSERT INTO webhook_deliveries (${["id", "event_id", "status", ...cols.filter(c => c !== "status")].join(",")}) VALUES (${["'rb12-d'", "'rb12-old-held'", "'pending'", ...cols.filter(c => c !== "status").map(() => "'x'")].join(",")})`).run();
+  await W.tickWebhooks(ENV, t, async () => new Response("ok"));
+  const left = db.prepare("SELECT id FROM webhook_events WHERE id LIKE 'rb12-%' ORDER BY id").all().map(r => r.id);
+  assert.deepEqual(left, ["rb12-new-free", "rb12-old-held"], "an old event with a delivery and a recent event both stay");
+  const plan = db.prepare("EXPLAIN QUERY PLAN DELETE FROM webhook_events WHERE created_at < ? AND NOT EXISTS (SELECT 1 FROM webhook_deliveries d WHERE d.event_id = webhook_events.id)").all().map(r => r.detail).join(" | ");
+  assert.match(plan, /webhook_events USING .*webhook_events_created/, plan);
+  assert.match(plan, /SEARCH d USING .*webhook_deliveries_event/, plan);
+}
 console.log("webhooks ok");

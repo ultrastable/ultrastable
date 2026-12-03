@@ -80,6 +80,14 @@
    "audience": 4,
    "cost_per_use": 2,
    "what": "SPINOFF-GOOD-1: one lookup against a public source for a public domain, a country code or a place name, answered live and stored nowhere"
+  },
+  "curated-list": {
+   "implemented": true,
+   "input": "none",
+   "collects": [],
+   "audience": 4,
+   "cost_per_use": 1,
+   "what": "DIRECTED-LAUNCH-1: a read-only list of curated items (a question and a short answer with an explanation) supplied in one request and served from the bundle; no database, no input, no personal data"
   }
  },
  "score": {
@@ -320,7 +328,7 @@
   }
  },
  "lineage": {
-  "qnfo-idea-hub": "mined from QNFO/qnfo-workers idea-hub (public): kept IDEA-DIVERSITY-CAP-1 (no topic over half of accepts), the feasibility and risk gates beside the score, IDEA-NOVELTY-1 (screen against what already exists), REENTRY (a shipped output's own open questions become new signals) and REACH-IDEATION-1 (live checks of one's own public surfaces file fix items; done here as Q-BLINDSPOT-SELF-*). Superseded: scored papers; now deployed apps scored on verified outcomes.",
+  "qnfo-idea-hub": "mined from an earlier public idea hub: kept IDEA-DIVERSITY-CAP-1 (no topic over half of accepts), the feasibility and risk gates beside the score, IDEA-NOVELTY-1 (screen against what already exists), REENTRY (a shipped output's own open questions become new signals) and REACH-IDEATION-1 (live checks of one's own public surfaces file fix items; done here as Q-BLINDSPOT-SELF-*). Superseded: scored papers; now deployed apps scored on verified outcomes.",
   "reentry_todo": "feed each live app's most-failed check ids back as candidate needs (needs per-check failure counts in /api/metrics)"
  }
 }

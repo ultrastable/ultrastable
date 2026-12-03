@@ -1,7 +1,7 @@
 """SESSION-CLOSE-1 and STRANGE-LOOP-1 as code (owner, 2026-11-12): the system closes its own loops and resolves its own threads and sessions,
 there is never a zombie idle session, and every loop gets better each time it closes.
 
-A session is any unit of agent work that holds state outside main: an `agent/*` or `claude/*` branch, with or without an open pull request.
+A session is any unit of agent work that holds state outside main: an `agent/*`, `claude/*` or `ccr-*` branch, with or without an open pull request.
 A zombie is a session with no activity for longer than `idle_ttl_hours` (doctrine/sessions.json). Every zombie leaves the active set with a
 recorded disposition, never silently (GUIDING-DIRECTIVE section 6):
 
@@ -30,7 +30,7 @@ POLICY = "doctrine/sessions.json"
 LEDGER = "ops/session-ledger.jsonl"
 REGISTRY = "instances/ultrastable/loop-registry.json"
 LOOP_ID = "branch-reaper"
-PREFIXES = ("agent/", "claude/")
+PREFIXES = ("agent/", "claude/", "ccr-")  # cloud sessions name their branch ccr-<id>-<rand>; without this prefix the reaper never saw them
 
 
 def policy(root=REPO) -> dict:

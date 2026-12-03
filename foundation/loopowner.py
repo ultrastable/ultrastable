@@ -48,6 +48,7 @@ import fnmatch, os, subprocess
 PATH = "doctrine/loop-ownership.json"
 ISSUES = "docs/issues"
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".selfhost"}
+NOT_VERDICT = ("lane", "worker-gate")  # NOT-A-VERDICT-1: results that say nothing about the code on the head
 FAILED = {"FAILURE", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE", "ERROR"}
 PR_FIELDS = "number,title,isDraft,mergeable,labels,headRefName,headRefOid,author,statusCheckRollup,files"
 
@@ -141,6 +142,34 @@ def data_check(d: dict) -> list[str]:
 
 # --- adoption: the server takes every pull request the lane cannot merge ---
 
+def failed_checks(pr: dict) -> list:
+    """Pure: the names of the checks that failed on this head. STALE-GATE-1 (2026-11-30, #2942): `checks` is the gate that runs after the
+    parallel jobs, so a `checks` result that started before the newest job run is an older run's gate (the draft run's fails without
+    checking anything) and is no verdict; counting it handed pull requests to the server as ci-failed while their real jobs still ran."""
+    roll = pr.get("statusCheckRollup") or []
+    jobs = [c for c in roll if c.get("name") not in ("checks", "lane")]
+    job = max([c.get("startedAt") or "" for c in jobs], default="")
+    # A gate whose jobs were all skipped checked nothing (the draft run): whether a skipped job happened to start before or after it is chance.
+    ran = any((c.get("conclusion") or c.get("state") or c.get("status") or "").upper() != "SKIPPED" for c in jobs)
+    # GATE-RUN-ID-1 (2026-12-01, #3141): the draft run's gate waits on jobs that skip at once and can start after the ready run's jobs have
+    # started, so start order alone called it a verdict and the server adopted #3141 while its real jobs ran. The run id in each check's URL
+    # names the workflow run it belongs to: a gate is a verdict only when a job of its own run did not skip.
+    ran_in = {_run(c) for c in jobs if (c.get("conclusion") or c.get("state") or c.get("status") or "").upper() != "SKIPPED"}
+    # NOT-A-VERDICT-1 (2026-12-02, #3216 and #3220): the lane's own run on a pull request failed because the API quota was spent, and the
+    # Worker's fallback gate says no to every workflow path by design. Neither checked the code, yet each handed a pull request to the server
+    # as ci-failed while its real jobs were still running.
+    return sorted({c.get("name") or c.get("context") or "?" for c in roll if (c.get("conclusion") or c.get("state") or "").upper() in FAILED
+                   and (c.get("name") or c.get("context")) not in NOT_VERDICT
+                   and not (c.get("name") == "checks" and jobs and ((c.get("startedAt") or "") < job or not ran
+                                                                     or (_run(c) and _run(c) not in ran_in)))})
+
+
+def _run(check: dict) -> str:
+    """The workflow run a check belongs to, from its details URL (`.../actions/runs/<id>/job/<id>`); empty when the URL names none."""
+    m = re.search(r"/actions/runs/(\d+)", check.get("detailsUrl") or check.get("details_url") or "")
+    return m.group(1) if m else ""
+
+
 def state(pr: dict) -> str:
     """Pure: where one open pull request stands. `lane` means the merge lane already drives it (green or still running)."""
     labels = {l["name"] if isinstance(l, dict) else l for l in pr.get("labels") or []}
@@ -148,7 +177,7 @@ def state(pr: dict) -> str:
         return "held"
     if pr.get("mergeable") == "CONFLICTING":
         return "conflict"
-    if any((c.get("conclusion") or c.get("state") or "").upper() in FAILED for c in pr.get("statusCheckRollup") or []):
+    if failed_checks(pr):
         return "ci-failed"
     if "needs-pat" in labels:
         return "needs-pat"
@@ -158,7 +187,7 @@ def state(pr: dict) -> str:
 def item(pr: dict, st: str, d: dict) -> dict:
     """The queue item that makes the server the owner of one pull request. Its closing probe is this module, so the queue closes it by itself."""
     a, n = d["adopt"], pr["number"]
-    failed = sorted({c.get("name") or c.get("context") or "?" for c in pr.get("statusCheckRollup") or [] if (c.get("conclusion") or c.get("state") or "").upper() in FAILED})
+    failed = failed_checks(pr)
     paths = [f["path"] if isinstance(f, dict) else f for f in pr.get("files") or []]
     who = (pr.get("author") or {}).get("login", "unknown")
     body = (f"**Owner:** {a['owner']}\n**Trigger:** lane pass: pull request #{n} is {st}\n**Done check:** cmd:python3 -m foundation loopowner --closed {n}\n**Status:** open\n\n"
@@ -166,7 +195,8 @@ def item(pr: dict, st: str, d: dict) -> dict:
             f"The session that opened it is not its closer and is never asked to act. {a['states'][st]}"
             + (f" Failed checks: {', '.join(failed)}." if failed else "")
             + (f" Files ({len(paths)}): {', '.join(paths[:40])}{' ...' if len(paths) > 40 else ''}." if paths else "")
-            + f" Closing probe: pull request #{n} is merged or closed.")
+            + f"\n\n**Prediction:** open_prs <= 0 within 24 h\n**Out of scope:** changing what pull request #{n} does; land it as written or carry it onto main unchanged."
+            + f"\n\n**Closing probe:** `python3 -m foundation loopowner --closed {n}` exits 0 (pull request #{n} is merged or closed).")  # SPEC-GATE-1
     return {"id": f"{a['item_prefix']}{n}", "title": f"{a['item_prefix']}{n}: land or supersede pull request #{n} ({st})", "body": body,
             "labels": ["role:" + a["owner"], "open-loop", "server-owned"], "milestone": "Now", "workstream": "Open loops"}
 
@@ -200,6 +230,13 @@ def adopt(prs: list[dict], root=REPO, apply=False, d: dict | None = None, gh=_gh
                     gh(root, "label", "create", d["adopt"]["label"], "--color", "0e8a16", "--description", "A server-side owner holds this loop")
                     rc, out = gh(root, "pr", "edit", str(pr["number"]), "--add-label", d["adopt"]["label"])
                 row["labelled"] = rc == 0
+                # LANE-DEDUPE-1 (measured on PR 826, 2026-11-20: the same comment five times in four minutes): lane runs overlap before the item file
+                # reaches main, so the file check alone races. The PR's own comments are the second, race-free record.
+                vc, vout = gh(root, "pr", "view", str(pr["number"]), "--json", "comments", "--jq", f'[.comments[].body | select(contains("queue item `{it["id"]}`"))] | length')
+                if vc == 0 and vout.strip() not in ("", "0"):
+                    row["commented"] = "already"
+                    rows.append(row)
+                    continue
                 rc, out = gh(root, "pr", "comment", str(pr["number"]), "--body",
                              f"{d['marker']}: this pull request is {st} and the server owns it now: queue item `{it['id']}` (owner {d['adopt']['owner']}, "
                              f"closing probe: merged or closed). The executor lands or supersedes it; nothing is asked of the session that opened it.")
@@ -209,7 +246,12 @@ def adopt(prs: list[dict], root=REPO, apply=False, d: dict | None = None, gh=_gh
 
 
 def closed(n: int, root=REPO, gh=_gh) -> tuple[bool, str]:
-    rc, out = gh(root, "pr", "view", str(n), "--json", "state", "--jq", ".state")
+    # PR-PROBE-REST-1 (2026-11-21): `gh pr view` needs GraphQL, which cloud agent sessions refuse (HTTP 403), so 108 OL-PR items whose pull
+    # request had long merged or closed stayed open. The REST route works on every host; GraphQL stays as the second route.
+    repo = os.environ.get("GITHUB_REPOSITORY", "ultrastable/ultrastable")
+    rc, out = gh(root, "api", f"repos/{repo}/pulls/{n}", "--jq", 'if .merged then "MERGED" else (.state | ascii_upcase) end')
+    if rc:
+        rc, out = gh(root, "pr", "view", str(n), "--json", "state", "--jq", ".state")
     st = out.strip()
     return (rc == 0 and st in ("MERGED", "CLOSED")), (st or "unknown")[:120]
 
@@ -228,6 +270,12 @@ def main(argv):
             print(json.dumps(r))
         owned = [r for r in rows if r["state"] != "lane"]
         print(f"loopowner: open={len(rows)} lane={len(rows) - len(owned)} server-owned={len(owned)} filed-now={sum(1 for r in owned if r.get('filed'))} unowned=0")
+        if "--apply" in argv:  # SPEC-FILERS-1: every lane pass, open items filed before their filer was repaired gain the spec parts; the lane commits docs/issues
+            try:
+                from . import specgate
+                print(f"loopowner: specgate refreshed {len(specgate.refresh(REPO, apply=True))} open item(s)")
+            except Exception as e:  # a refresh that fails must not stop the adoption
+                print(f"loopowner: specgate refresh failed: {e}", file=sys.stderr)
         return 0
     if argv[:1] == ["--scan"]:
         bad = scan(REPO)

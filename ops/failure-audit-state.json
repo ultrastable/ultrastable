@@ -1,0 +1,470 @@
+{
+ "actions-stuck": {
+  "status": "fail",
+  "signature": "d10b36aa74a5",
+  "streak": 1,
+  "since": "2026-12-02T00:37:21Z"
+ },
+ "app-big-questions-health": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "app-good-news-health": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "audit-loop": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "blocker-unproven": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "boot-accept": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "bootproof": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "canon-late": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "classes-complete": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "clock-measured": {
+  "status": "fail",
+  "signature": "4f323525c5e7",
+  "streak": 2,
+  "since": "2026-11-26T16:03:02Z"
+ },
+ "code-agent-ladder": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "constitution": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "content-drift": {
+  "status": "fail",
+  "signature": "4a84e9d8c072",
+  "streak": 2,
+  "since": "2026-11-26T16:03:01Z"
+ },
+ "cost-runaway": {
+  "status": "fail",
+  "signature": "1f6cf3780ffc",
+  "streak": 1,
+  "since": "2026-11-26T16:03:00Z"
+ },
+ "credential-expiry": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "d1-growth": {
+  "status": "fail",
+  "signature": "1f6cf3780ffc",
+  "streak": 1,
+  "since": "2026-11-26T16:03:00Z"
+ },
+ "dependency-watch": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "dg-accounts": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "dg-baseline-roll": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "dg-built-live": {
+  "status": "fail",
+  "signature": "dbaecb2a2059",
+  "streak": 2,
+  "since": "2026-11-25T21:07:45Z"
+ },
+ "dg-crons": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "dg-empty-commits": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "dg-handoff-lint": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "dg-lane-closed": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "dg-triggers": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "dg-visibility": {
+  "status": "fail",
+  "signature": "61fcc094423d",
+  "streak": 1,
+  "since": "2026-12-02T00:37:24Z"
+ },
+ "discovered-20bcba4f37": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "durable-facts": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "fleet-contract": {
+  "status": "fail",
+  "signature": "0481690a9e35",
+  "streak": 2,
+  "since": "2026-11-28T14:51:53Z"
+ },
+ "foreign-ci-item": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "foundation-tests": {
+  "status": "fail",
+  "signature": "f77d1bb58da8",
+  "streak": 4,
+  "since": "2026-11-21T13:41:13Z"
+ },
+ "green-guard": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "intent-yield-fresh": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "lane-rebase": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "ledger-stale": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "live-verify": {
+  "status": "fail",
+  "signature": "3a77af090a37",
+  "streak": 6,
+  "since": "2026-11-25T21:07:16Z"
+ },
+ "managers-live": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "merge-bypass": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "model-routes": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "module-overlap": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "owner-handback": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "pathfinder-exhaustion": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "pr-age-bound": {
+  "status": "fail",
+  "signature": "dba930259975",
+  "streak": 1,
+  "since": "2026-11-27T15:54:05Z"
+ },
+ "pr-lost": {
+  "status": "fail",
+  "signature": "e6273d02c9ac",
+  "streak": 1,
+  "since": "2026-12-02T00:39:17Z"
+ },
+ "regen-push": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "replication-ledger-citations": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "repo-conform": {
+  "status": "fail",
+  "signature": "4b76ac2509d1",
+  "streak": 1,
+  "since": "2026-11-27T15:54:21Z"
+ },
+ "retry-spin": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "root-cause": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "runtime-tenant0": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "saydo-wellformed": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "seed-autonomous": {
+  "status": "fail",
+  "signature": "9ed7ff169b97",
+  "streak": 1,
+  "since": "2026-11-24T16:27:15Z"
+ },
+ "seed-launch": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "seed-live": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "seed-tests": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "seedadmit-probe": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "selfhost-tick": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "selftest-data": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "selftest-workflows": {
+  "status": "fail",
+  "signature": "e6711c841890",
+  "streak": 1,
+  "since": "2026-11-25T21:07:12Z"
+ },
+ "silent-drop": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "site-claims": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "site-health": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "sla-breach": {
+  "status": "fail",
+  "signature": "128aadfe8f77",
+  "streak": 1,
+  "since": "2026-11-21T18:56:59Z"
+ },
+ "standards-live": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "standards-register": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "static-content": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "stewardship-live": {
+  "status": "fail",
+  "signature": "05c968152559",
+  "streak": 1,
+  "since": "2026-12-02T00:39:23Z"
+ },
+ "temporal-drift": {
+  "status": "fail",
+  "signature": "aef61505208e",
+  "streak": 1,
+  "since": "2026-11-21T13:41:18Z"
+ },
+ "tenant-flow": {
+  "status": "fail",
+  "signature": "7fb9691d01f0",
+  "streak": 1,
+  "since": "2026-11-28T14:52:22Z"
+ },
+ "tenant-health": {
+  "status": "fail",
+  "signature": "d10b36aa74a5",
+  "streak": 3,
+  "since": "2026-11-28T14:46:32Z"
+ },
+ "vision": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "waiting-on-person": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "worker-bundle": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "yearsim-ai-quota": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "yearsim-dependency-break": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "yearsim-merge-conflict": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "yearsim-model-retirement": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ },
+ "yearsim-scheduler-silent": {
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
+ }
+}

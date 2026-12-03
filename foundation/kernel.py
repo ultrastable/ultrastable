@@ -33,8 +33,51 @@ def _sig_strings(md: str) -> dict[str, str]:
     return out
 
 
+def check_lock(root=REPO) -> list[str]:
+    """kernel.lock pins the running kernel text by sha256 (Kernel 9.0.0 header: drift fails)."""
+    import hashlib
+    root = Path(root)
+    lp = root / "doctrine/kernel.lock"
+    if not lp.exists():
+        return ["doctrine/kernel.lock missing"]
+    lock = json.loads(lp.read_text(encoding="utf-8"))
+    f = root / lock["file"]
+    if not f.exists():
+        return [f"kernel.lock names {lock['file']}, which is missing"]
+    got = hashlib.sha256(f.read_bytes()).hexdigest()
+    if got != lock["sha256"]:
+        return [f"kernel text {lock['file']} drifted from kernel.lock (sha256 {got[:12]} != {lock['sha256'][:12]})"]
+    if lock.get("max_bytes") and f.stat().st_size > lock["max_bytes"]:
+        return [f"kernel text {lock['file']} is {f.stat().st_size} bytes, over its {lock['max_bytes']}-byte context budget"]
+    if f"KERNEL {lock['version']}" not in f.read_text(encoding="utf-8"):
+        return [f"kernel.lock version {lock['version']} is not the version in {lock['file']}"]
+    return []
+
+
+def pinned_signatures(root=REPO) -> list[str]:
+    """Quoted signatures in the pinned kernel's RECOGNITIONS section (9.2.0 section 5)."""
+    root = Path(root)
+    lock = json.loads((root / "doctrine/kernel.lock").read_text(encoding="utf-8"))
+    md = (root / lock["file"]).read_text(encoding="utf-8")
+    m = re.search(r"^## \d+\. RECOGNITIONS.*?(?=^## )", md, re.M | re.S)
+    out = []
+    for ln in (m.group(0).splitlines() if m else []):
+        if "Signature:" in ln:
+            head = re.split(r"\b(Meaning|Redirect):", ln.split("Signature:", 1)[1])[0]
+            out += ["Is it done?" if q == "?" else q for q in re.findall(r'"([^"]+)"', head)]
+    return out
+
+
+def check_recognitions(root=REPO) -> list[str]:
+    """Section 5 says the recognitions run as a transcript lint: every quoted signature must be caught by it."""
+    k = load(root)
+    return [f"recognition lint misses the pinned kernel signature {s!r}" for s in pinned_signatures(root) if not lint(s + "\n", k)]
+
+
 def check(root=REPO) -> list[str]:
     root, bad = Path(root), []
+    bad += check_lock(root)
+    bad += check_recognitions(root)
     k = load(root)
     md = (root / k["text"]).read_text(encoding="utf-8")
     for c in k["commitments"]:

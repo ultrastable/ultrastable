@@ -7,7 +7,7 @@
 // Every state change is a row in D1 `handoff_events` and one comment on the PR, so the record lives server-side, not in a chat.
 const API = 'https://api.github.com';
 const MAX_ATTEMPTS = 3;
-const CAPACITY = /Too many subrequests/i;
+const CAPACITY = /Too many subrequests|subrequest budget/i;  // HANDOFF-SUBREQ-3: the platform's limit and the worker's own meter (subreq.js) are both this tick's capacity, never the change
 const VERIFY_TRIES = 3;  // VERIFY-RETRY-1: a fresh deploy takes a moment to reach the edge; one early 404 must not roll production back
 
 // One GitHub wrapper for the tick (lane.js), counted against the tick's shared budget (GITHUB-BUDGET-1). `ghb` is bound per run with that budget.
@@ -67,13 +67,22 @@ export async function runProbe(spec, f = fetch) {
 }
 
 import { record } from './auditchain.js';
+import { envelope } from './cloudevents.js';
+export const handoffEvent = (id, state, detail, tenant = handoffTenant) => envelope({ area: 'handoff', event: state, source: '/tenants/' + (tenant || 'ultrastable') + '/loops/handoff', subject: String(id), data: { state, detail: detail ? String(detail).slice(0, 300) : null } });
 import { tenantOf } from './tenant.js';  // Q-TENANT-row-isolation: a handoff block can name any item id; only this runtime's own items (tenant_id NULL or its slug) are advanced or closed
 let handoffTenant = '';
+// EXEC-FEEDBACK-1: the jobs whose newest run on a head failed; the `checks` gate and the lane job repeat what the others say and are left out.
+export function failedChecks(runs) {
+  const last = new Map();
+  for (const c of [...(Array.isArray(runs) ? runs : [])].sort((x, y) => String(x.started_at || '').localeCompare(String(y.started_at || '')) || (x.id || 0) - (y.id || 0))) last.set(c.name, c);
+  return [...last.values()].filter(c => c.status === 'completed' && ['failure', 'timed_out'].includes(c.conclusion) && !['checks', 'lane'].includes(c.name)).map(c => String(c.name)).sort().slice(0, 6);
+}
 async function event(db, id, state, detail) {
   await db.prepare("UPDATE handoffs SET state = ?, detail = ?, updated_at = datetime('now') WHERE id = ?").bind(state, detail || null, id).run();
   await db.prepare('INSERT INTO handoff_events (handoff_id, state, detail) VALUES (?, ?, ?)').bind(id, state, detail || null).run();
   // AUDIT-CHAIN-1: every merge, deploy, probe and rollback also lands in the tamper-evident trail (a failure here is logged, never hidden)
-  await record(db, { kind: 'handoff:' + state, actor: 'handoff', ref: String(id), summary: String(detail || state).slice(0, 300), data: { state } }).catch(e => console.error('audit record', e && e.message));
+  // STANDARDS-FIRST-1: the event between loops is a CloudEvents 1.0 envelope (io.ultrastable.handoff.<state>); rows written before it hold { state } and stay readable (unwrap)
+  await record(db, { kind: 'handoff:' + state, actor: 'handoff', ref: String(id), summary: String(detail || state).slice(0, 300), data: handoffEvent(id, state, detail) }).catch(e => console.error('audit record', e && e.message));
 }
 async function say(f, token, repo, pr, text) { await gh(f, token, 'POST', `/repos/${repo}/issues/${pr}/comments`, { body: 'Ultrastable (server side, HANDOFF-1): ' + text }); }
 async function setItem(db, item, status, blocker) {
@@ -145,7 +154,13 @@ export async function runHandoffs({ db, token, repos = [], fetch: f = fetch, dep
         const d = await gh(f, token, 'GET', `/repos/${h.repo}/pulls/${h.pr}`);
         if (!d.ok) { out.errors.push(`${h.id} ${d.status}`); continue; }
         if (d.json.merged) { await db.prepare('UPDATE handoffs SET merge_sha = ? WHERE id = ?').bind(d.json.merge_commit_sha, h.id).run(); await event(db, h.id, 'merged', 'merged as ' + String(d.json.merge_commit_sha).slice(0, 7)); out.merged.push(h.id); h.state = 'merged'; h.merge_sha = d.json.merge_commit_sha; }
-        else if (d.json.state === 'closed') { await event(db, h.id, 'closed_unmerged', 'PR closed without merge'); continue; }
+        else if (d.json.state === 'closed') {
+          // EXEC-FEEDBACK-1 (2026-12-01): a closed executor PR sent its item back with "previous PR closed" and nothing else, so the next attempt
+          // had no word on what went wrong. The jobs that failed on the closed head are kept in the detail; the executor's next prompt carries them.
+          const cr = d.json.head && d.json.head.sha ? await gh(f, token, 'GET', `/repos/${h.repo}/commits/${d.json.head.sha}/check-runs?per_page=100`) : { ok: false };
+          const bad = cr.ok ? failedChecks(cr.json && cr.json.check_runs) : [];
+          await event(db, h.id, 'closed_unmerged', 'PR closed without merge' + (bad.length ? '; failed checks: ' + bad.join(', ') : '')); continue;
+        }
         else if (d.json.mergeable_state === 'dirty' && h.state !== 'conflict') { await event(db, h.id, 'conflict', 'conflicts with the base branch; the sweeper files the open-loop item and the executor re-does the change'); await say(f, token, h.repo, h.pr, 'this PR conflicts with the base branch. The server owns it: the sweeper files the open-loop item and the executor rebuilds the change; no agent needs to come back.'); continue; }
         else continue;
       }
@@ -201,7 +216,7 @@ export async function runHandoffs({ db, token, repos = [], fetch: f = fetch, dep
   }
   }
   async function unblockCapacity() {
-    const stuck = (await db.prepare("SELECT * FROM handoffs WHERE state = 'blocked' AND detail LIKE '%Too many subrequests%' ORDER BY updated_at DESC LIMIT 3").all()).results || [];
+    const stuck = (await db.prepare("SELECT * FROM handoffs WHERE state = 'blocked' AND (detail LIKE '%Too many subrequests%' OR detail LIKE '%subrequest budget%') ORDER BY updated_at DESC LIMIT 3").all()).results || [];
     for (const h of stuck) {
       try {
         const targets = String(h.deploy || '').split(',').map(s => s.trim()).filter(Boolean); let carried = targets.length > 0, by = null;
@@ -235,6 +250,13 @@ async function raw(f, token, repo, sha, path) {
   const r = await f(`${API}/repos/${repo}/contents/${path}?ref=${sha}`, { headers: { authorization: 'Bearer ' + token, accept: 'application/vnd.github.raw', 'user-agent': 'ultrastable-handoff' } });
   if (!r.ok) throw new Error(`read ${path}@${String(sha).slice(0, 7)}: ${r.status}`);
   return r.text();
+}
+// The commit a branch of another repository points to now (a tenant repository's main), so a deploy reads one consistent tree and records it.
+async function headSha(f, token, repo, ref) {
+  const r = await f(`${API}/repos/${repo}/commits/${encodeURIComponent(ref)}`, { headers: { authorization: 'Bearer ' + token, accept: 'application/vnd.github.sha', 'user-agent': 'ultrastable-handoff' } });
+  if (!r.ok) throw new Error(`read ${repo}@${ref}: ${r.status}`);
+  const t = (await r.text()).trim(); if (!/^[0-9a-f]{40}$/.test(t)) throw new Error(`read ${repo}@${ref}: no commit sha`);
+  return t;
 }
 const norm = (p) => { const out = []; for (const s of p.split('/')) { if (s === '..') out.pop(); else if (s && s !== '.') out.push(s); } return out.join('/'); };
 // HANDOFF-SUBREQ-1: a deploy read every module of the tick Worker one request at a time (about 60 files), which alone passes the Free plan's 50
@@ -284,6 +306,7 @@ export function topologyBindings(topo, id) {
   const b = w.bindings || {}, st = (kind, n) => ((topo.stores || {})[kind] || []).find(s => s.name === n), live = (kind, n) => (st(kind, n) || {}).state === 'live', out = [];
   for (const [bn, t] of Object.entries(b.d1 || {})) if (live('d1', t)) out.push({ type: 'd1', name: bn, id: st('d1', t).id });
   for (const [bn, t] of Object.entries(b.kv || {})) if (live('kv', t) && st('kv', t).id) out.push({ type: 'kv_namespace', name: bn, namespace_id: st('kv', t).id });
+  for (const [bn, t] of Object.entries(b.r2 || {})) if (live('r2', t)) out.push({ type: 'r2_bucket', name: bn, bucket_name: t });  // AUDIT on the tick: without it the audit chain's R2 sink and the daily D1 copy have no bucket
   for (const bn of b.ai || []) out.push({ type: 'ai', name: bn });
   for (const [bn, t] of Object.entries(b.services || {})) if (((topo.workers || []).find(x => x.id === t) || {}).state === 'live') out.push({ type: 'service', name: bn, service: t });
   for (const bn of b.send_email || []) out.push({ type: 'send_email', name: bn });  // the dashboard's sign-in mail; dropping it on deploy broke sign-in
@@ -316,7 +339,7 @@ export async function tickConfigSource(read) {
   const j = async (p) => JSON.parse(await read(p));
   const pol = await j('seed/autonomy/policy.json'), fm = await j('seed/autonomy/failure-modes.json'), ifm = await j('instances/ultrastable/failure-modes.json');
   fm.modes = [...fm.modes, ...ifm.modes];
-  const cfg = { org_slug: 'ultrastable', claim_ttl_minutes: 120, max_wip_per_role: 3, plus_share: 0.2, policy: { trust: pol.trust, ladder: pol.ladder, surfaces: pol.surfaces }, criticality: await j('seed/autonomy/criticality.json'), failure_modes: fm, migrations: await Promise.all((await j('seed/worker/migrations/index.json')).map(async f => ({ file: f, sql: await read('seed/worker/migrations/' + f) }))), unknowns: await j('doctrine/unknowns.json').catch(() => null), cost_budgets: (await j('instances/ultrastable/cost-budgets.json')).budgets, budget: await j('instances/ultrastable/instance.json').then(m => m.budget || {}, () => ({})), retention: await j('seed/autonomy/retention.json').catch(() => null), halt: await j('ops/halt.json').catch(() => null), pace: await j('seed/autonomy/pace.json').catch(() => null), goals: await j('seed/autonomy/goals.json').catch(() => null), seed_metrics: await j('instances/ultrastable/objectives.json').then(o => o.metrics || [], () => []) };  // HALT-1  // RETENTION-1  // SPEND-GOVERNOR-1: no manifest means budget 0, the free-tier default
+  const cfg = { org_slug: 'ultrastable', claim_ttl_minutes: 120, max_wip_per_role: 3, plus_share: 0.2, policy: { trust: pol.trust, ladder: pol.ladder, surfaces: pol.surfaces }, criticality: await j('seed/autonomy/criticality.json'), failure_modes: fm, migrations: await Promise.all((await j('seed/worker/migrations/index.json')).map(async f => ({ file: f, sql: await read('seed/worker/migrations/' + f) }))), unknowns: await j('doctrine/unknowns.json').catch(() => null), cost_budgets: (await j('instances/ultrastable/cost-budgets.json')).budgets, budget: await j('instances/ultrastable/instance.json').then(m => m.budget || {}, () => ({})), retention: await j('seed/autonomy/retention.json').catch(() => null), halt: await j('ops/halt.json').catch(() => null), pace: await j('seed/autonomy/pace.json').catch(() => null), goals: await j('seed/autonomy/goals.json').catch(() => null), seed_metrics: await j('instances/ultrastable/objectives.json').then(o => o.metrics || [], () => []), progress: await j('instances/ultrastable/progress.json').catch(() => null), managers: await j('seed/autonomy/managers.json').catch(() => null) };  // MANAGERS-1  // HALT-1  // RETENTION-1  // SPEND-GOVERNOR-1: no manifest means budget 0, the free-tier default
   return '// Generated on the server path (HANDOFF-1) from seed/autonomy at the deploy commit. Do not edit.\nexport default ' + JSON.stringify(cfg) + ';\n';
 }
 // generated: optional overrides for build-time paths not in git, mapped to their source text.
@@ -326,7 +349,10 @@ export function makeDeployer({ token, fetch: f = fetch, site, key, oidc, generat
       const topo = JSON.parse(await raw(f, token, repo, sha, 'doctrine/topology.json'));
       const tb = topologyBindings(topo, id); if (!tb) return { ok: false, detail: `${id} is not in doctrine/topology.json` };
       if (tb.worker.state !== 'live') return { ok: false, detail: `${id} is ${tb.worker.state}, not live` };
-      const br = batchedReader(p => raw(f, token, repo, sha, p), ps => rawMany(f, token, repo, sha, ps)), read = br.read;
+      // TENANT-REPO-1: a tenant worker is built from its own repository (topology `source`), at the commit its main branch points to now
+      const src = tb.worker.source && tb.worker.source.repo ? tb.worker.source : null;
+      const fromRepo = src ? src.repo : repo, fromSha = src ? await headSha(f, token, src.repo, src.ref || 'main') : sha;
+      const br = batchedReader(p => raw(f, token, fromRepo, fromSha, p), ps => rawMany(f, token, fromRepo, fromSha, ps)), read = br.read;
       if (String(tb.worker.main).startsWith('seed/worker/')) {  // the tick Worker: its generated config.js reads these files (and every migration), so they come in two requests, not about thirty
         await br.prefetch([tb.worker.main, 'seed/autonomy/policy.json', 'seed/autonomy/failure-modes.json', 'instances/ultrastable/failure-modes.json', 'seed/autonomy/criticality.json', 'doctrine/unknowns.json', 'instances/ultrastable/cost-budgets.json', 'instances/ultrastable/instance.json', 'instances/ultrastable/objectives.json', 'ops/halt.json', 'seed/autonomy/retention.json', 'seed/worker/migrations/index.json']);
         const idx = await read('seed/worker/migrations/index.json').then(JSON.parse, () => []);
@@ -338,9 +364,10 @@ export function makeDeployer({ token, fetch: f = fetch, site, key, oidc, generat
       const gen = { 'seed/worker/src/config.js': () => tickConfigSource(read), ...Object.fromEntries(Object.entries(generated).map(([k, v]) => [k, () => v])) };
       const modules = await collectModules(p => (p in gen ? Promise.resolve(gen[p]()) : read(p)), tb.worker.main, ps => br.prefetch(ps.filter(p => !(p in gen))));
       const r = await site.fetch('https://internal/__internal/deploy', { method: 'POST', headers: { ...(oidc ? { authorization: 'Bearer ' + oidc } : { 'x-internal-key': key }), 'content-type': 'application/json' },
-        body: JSON.stringify({ name: id, modules: modules.map(({ name, src, type }) => ({ name, src, type })), main: modules[0].name, compatibility_date: tb.worker.compatibility_date || topo.compatibility_date, bindings: tb.bindings, crons: tb.worker.crons || null, tag: String(sha).slice(0, 12) }) });
+        body: JSON.stringify({ name: id, modules: modules.map(({ name, src, type }) => ({ name, src, type })), main: modules[0].name, compatibility_date: tb.worker.compatibility_date || topo.compatibility_date, bindings: tb.bindings, crons: tb.worker.crons || null, workers_dev: !tb.worker.public, domains: (src || String(tb.worker.main).startsWith('instances/')) ? (tb.worker.routes || []) : [], tag: String(sha).slice(0, 12) }) });
       const j = await r.json().catch(() => ({}));
-      return r.ok && j.ok ? { ok: true, version: j.version || '', detail: 'uploaded' } : { ok: false, detail: j.error || ('site deploy ' + r.status) };
+      const extra = src ? { source_repo: fromRepo, source_sha: fromSha } : {};
+      return r.ok && j.ok ? { ok: true, version: j.version || '', detail: j.warnings && j.warnings.length ? 'uploaded; ' + j.warnings.join('; ') : 'uploaded', ...extra } : { ok: false, detail: j.error || ('site deploy ' + r.status), ...extra };
     } catch (e) { return { ok: false, detail: String(e && e.message || e) }; }
   };
 }

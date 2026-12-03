@@ -4,6 +4,7 @@
 // who writes code can skip ahead at any time. With no JavaScript it is a plain pill form that posts to /api/idea (the server-side questions run).
 // Consumers: site/worker.js (renders askBar + CSS into / , /start and /setup; /api/suggest, /api/idea?json, /s/<id>/status feed it);
 // tests in site/site.test.mjs.
+import IB from "./idea-bank-data.js";
 export const CSS = [
   ".us-iv [hidden]{display:none!important}",
   ".us-iv{max-width:720px;margin:18px 0 8px}",
@@ -62,6 +63,8 @@ export const JS = String.raw`(function () {
     { id: 'depth', q: 'Quick and simple first, or thorough and polished?', o: [['A', 'Quick first', 'a quick, simple first version'], ['B', 'Thorough', 'a thorough, polished version']], k: { A: /\b(quick|simple|fast|prototype|rough)\b/, B: /\b(polish|thorough|complete|professional|full)\b/ } }
   ];
   var S = { text: '', ans: {}, phase: 'idea', cur: null, id: null, busy: false, seed: Math.floor(Math.random() * 1e9), shown: [], pool: [] };
+  // CLONE-PATH-1: a system started from the template arrives here by one link with its idea already written (?idea=...); nobody types it twice.
+  try { var pre = new URLSearchParams(location.search).get('idea'); if (pre && inp && !inp.value) inp.value = pre.slice(0, 1500); } catch (e) { console.error('idea prefill', e); }
   var YES = /^(yes|yeah|yep|yup|sure|ok|okay|correct|right|true|definitely|please|of course)\b/, NO = /^(no|nope|nah|not|never|don'?t)\b/;
   function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
   function scroll() { try { form.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { } }
@@ -80,12 +83,13 @@ export const JS = String.raw`(function () {
   }
 
   // ---- suggestions: rotate by themselves, and re-rank as the person types ----
-  var FALL = ['A booking page for my small business', 'A sign-up list for our next event', 'A reminder that tells me when bills are due', 'A portfolio that shows my work', 'A recipe collection I can search', 'A website for my club or community group'];
+  var FALL = ${JSON.stringify(IB.FALLBACK)};
+  var EX = ${JSON.stringify(Object.fromEntries(IB.BANK.map(function (b) { return [b[0], b[4]]; })))};
   function recent() { try { return JSON.parse(localStorage.getItem('us.recent') || '[]'); } catch (e) { return []; } }
   function remember(t) { try { var r = recent().filter(function (x) { return x !== t; }); r.unshift(t); localStorage.setItem('us.recent', JSON.stringify(r.slice(0, 5))); } catch (e) { } }
   function fetchSug(q, cb) {
     var url = '/api/suggest?n=4&seed=' + (S.seed++) + '&q=' + encodeURIComponent(q.slice(0, 200)) + '&seen=' + encodeURIComponent(S.shown.slice(-8).join('|'));
-    fetch(url).then(function (r) { return r.json(); }).then(function (d) { cb(Array.isArray(d.s) && d.s.length ? d.s : null); }).catch(function () { cb(null); });
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) { S.ex = d.ex || S.ex || {}; cb(Array.isArray(d.s) && d.s.length ? d.s : null); }).catch(function () { cb(null); });
   }
   function drawSug(list) {
     if (S.phase !== 'idea') { sug.hidden = true; return; }
@@ -93,7 +97,7 @@ export const JS = String.raw`(function () {
     setTimeout(function () {
       sug.textContent = ''; var r = recent()[0];
       if (r && !inp.value) { var c = el('button', 'us-chip pick', 'Pick up: ' + (r.length > 44 ? r.slice(0, 44) + '…' : r)); c.type = 'button'; c.onclick = function () { begin(r); }; sug.appendChild(c); }
-      list.forEach(function (t) { if (S.shown.indexOf(t) < 0) S.shown.push(t); var c = el('button', 'us-chip', t); c.type = 'button'; c.onclick = function () { begin(t); }; sug.appendChild(c); });
+      list.forEach(function (t) { if (S.shown.indexOf(t) < 0) S.shown.push(t); var c = el('button', 'us-chip', t); c.type = 'button'; c.onclick = function () { begin(t); }; sug.appendChild(c); var x = (S.ex || EX)[t]; if (x) { var a = el('a', 'us-live', 'See it running'); a.href = x; a.rel = 'noopener'; sug.appendChild(a); } });
       S.pool = list; sug.classList.remove('fade');
     }, 200);
   }
@@ -175,7 +179,7 @@ export const JS = String.raw`(function () {
   function poll(id, li, n) {
     return fetch('/s/' + id + '/status', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (d) {
       if (d.state === 'ready') { mark(li, true, 'Your site is written'); return audited(id, 0); }
-      if (d.state === 'failed' || n > 8) { mark(li, false, 'The site could not be written this time'); return fail(); }
+      if (d.state === 'failed' || n > 8) { mark(li, false, 'The site could not be written this time. Your idea is saved and it is tried again by itself'); var keep = el('p'), a = el('a', null, 'Keep this page: it updates when your site is ready'); a.href = '/s/' + id + '/make'; keep.appendChild(a); say('bot', keep); return fail(); }
       return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return poll(id, li, n + 1); });
     }).catch(function () { mark(li, false, 'Lost the connection'); fail(); });
   }
@@ -193,7 +197,28 @@ export const JS = String.raw`(function () {
     var vague = /basic html|css styling|structure is provided|javascript functions are defined/i; if (a && a.met && a.met.filter(function (x) { return !vague.test(x); }).length) m.appendChild(el('p', null, 'Working now: ' + a.met.filter(function (x) { return !vague.test(x); }).slice(0, 3).join('; ') + '.'));
     if (a && a.gaps && a.gaps.length) m.appendChild(el('p', null, (a.fixed && a.fixed.length ? 'I tried to fix these and could not confirm it: ' : 'Not yet: ') + a.gaps.slice(0, 2).map(function (g) { return g.what; }).join('; ') + '.'));
     say('bot', m); S.busy = false; S.phase = 'live'; inp.placeholder = 'Tell me what to change…';
-    chipRow([{ label: 'Open my site', cls: 'pick', href: '/s/' + id, blank: true }, { label: 'What I checked', href: '/s/' + id + '/review', blank: true }, { label: 'Start another', cls: 'quiet', fn: function () { location.reload(); } }]);
+    chipRow([{ label: 'Open my site', cls: 'pick', href: '/s/' + id, blank: true }, { label: 'What I checked', href: '/s/' + id + '/review', blank: true }, { label: 'Set up the organization', fn: function () { setupOrg(id); } }, { label: 'Start another', cls: 'quiet', fn: function () { location.reload(); } }]);
+  }
+  // ---- setup-org (ORG-THREAD-1): the organization around the site is set up here in the thread; each answer is saved on the server (/api/org) ----
+  function orgPost(id, stepId, ans) { var fd = new FormData(); fd.set('id', id); if (stepId) { fd.set('step', stepId); fd.set('answer', ans); } return post('/api/org', fd); }
+  function setupOrg(id) {
+    if (S.busy) return; S.busy = true; say('me', 'Set up the organization');
+    var wrap = el('div'); wrap.setAttribute('data-flow', 'setup-org'); wrap.appendChild(el('p', null, 'Setting up the organization that keeps this running.')); steps = el('ul', 'us-steps'); wrap.appendChild(steps); say('bot', wrap);
+    var s1 = step('Reading your idea');
+    orgPost(id).then(function (d) {
+      mark(s1, true, 'Objective: ' + d.plan.objective);
+      mark(step('Choosing what to measure'), true, 'Measures: ' + d.plan.measures.length + ' set from the first minute');
+      mark(step('Choosing who works on it'), true, 'Roles: ' + d.plan.roles.map(function (r) { return r.id.replace('-', ' '); }).join(', '));
+      S.busy = false; orgStep(id, d);
+    }).catch(function (e) { mark(s1, false, 'That did not work: ' + (e.message || 'please try again')); S.busy = false; });
+  }
+  function orgStep(id, d) {
+    if (!d.next) { say('bot', d.state === 'set_up' ? 'The organization is set up. It now runs and improves by itself.' : 'Saved. The steps you skipped are kept here; tap Set up the organization to pick them up.'); return; }
+    var n = d.next, m = el('div'); m.appendChild(el('p', null, 'Step ' + (d.done + 1) + ' of ' + d.total + (n.optional ? ' (optional)' : '') + ': ' + n.ask)); m.appendChild(el('p', null, n.why)); say('bot', m);
+    var go = function (ans, shown) { say('me', shown); orgPost(id, n.id, ans).then(function (x) { orgStep(id, x); }).catch(function () { say('bot', 'I could not save that. Tap Set up the organization to carry on.'); }); };
+    var items = []; if (n.url) items.push({ label: n.label || 'Open it', href: n.url, blank: true });
+    var yes = n.url && !n.have ? 'Done' : 'Yes'; items.push({ label: yes, cls: 'pick', fn: function () { go('done', yes); } }); items.push({ label: 'Not now', cls: 'quiet', fn: function () { go('skipped', 'Not now'); } });
+    chipRow(items);
   }
   function fail() { S.busy = false; S.phase = 'planned'; chipRow([{ label: 'Try again', cls: 'pick', fn: run }]); }
   function change(t) {

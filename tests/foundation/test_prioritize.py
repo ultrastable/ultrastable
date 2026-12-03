@@ -49,10 +49,28 @@ class Rank(unittest.TestCase):
 
     def test_live_config_and_repo_rank(self):
         rows = P.rank()
-        self.assertTrue(rows and all("score" in r for r in rows))
+        self.assertTrue(all("score" in r for r in rows))  # an empty queue is the drain target (DRAIN-ZERO-1), not a failure; scoring itself is covered above
         pins = P.load()["pins"]["ids"]
-        top = [r["id"] for r in rows if not r["held"]][:len(pins)]
-        self.assertTrue(set(top) <= set(pins) or set(pins) & set(top), "pinned critical-path items lead the queue")
+        live = [r["id"] for r in rows if not r["held"]]
+        open_pins = [p for p in pins if p in live]  # a pinned item that closed (or was shelved) is no longer in the queue to lead it
+        top = live[:len(open_pins)]
+        self.assertTrue(not open_pins or set(open_pins) & set(top), "pinned critical-path items lead the queue")
+
+class Usefulness(unittest.TestCase):
+    CONF2 = dict(CONF, usefulness={"behaviour": 1.0, "text": 0.75, "document": 0.5})
+
+    def test_an_item_that_proves_behaviour_outranks_one_that_proves_a_document(self):
+        a = item("A", "CORE a", "**Owner:** staff\n**Done check:** cmd:python3 -m foundation x --check\n")
+        b = item("B", "CORE b", "**Owner:** staff\n**Done check:** grep:docs/notes.md::text\n")
+        rows = P.score_items([b, a], self.CONF2, now=0)
+        self.assertEqual([r["id"] for r in rows], ["A", "B"])
+        self.assertEqual([r["use"] for r in rows], [1.0, 0.5])
+
+    def test_no_readable_check_is_not_zero(self):
+        self.assertEqual(P.usefulness("no check here", self.CONF2), 1.0)
+
+    def test_the_live_config_sets_the_weights(self):
+        self.assertEqual(set(P.load()["usefulness"]) - {"_doc"}, {"behaviour", "text", "document"})
 
 
 if __name__ == "__main__":

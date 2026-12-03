@@ -1,11 +1,16 @@
 name: lane
-# budget: ~1 min per checks completion
+# budget: ~1.5 min per checks completion (lane pass about 1 min, heal pass about 20 s, capped at 4 min)
 # trigger: merge lane after checks succeed; no cron
 # free-alternative: Cloudflare cron worker or enable-auto-merge on each PR
+# LANE-WORKER-MERGE-1 probe: a workflow-file change merges through the tick Worker app with no stored credential.
 # One job: review and merge every PR with no human. Events: checks completing, plus one daily fallback sweep.
 # NEEDS-PAT-1 (server-side only): PRs that change .github/workflows/** are merged here too, on green, when a workflow-capable credential
 # is bound: secret LANE_PAT, or a GitHub App (secrets LANE_APP_ID and LANE_APP_PRIVATE_KEY). With neither, they stay open and labeled needs-pat.
 on:
+  # LANE-DRAFT-1: a draft PR's `checks` run fails on purpose, so the workflow_run trigger below (success only) never fires for it and it waited for the daily sweep (about 23 h).
+  # A PR event starts the pass at once: it marks the draft ready and the lane takes it from there.
+  pull_request:
+    types: [opened, reopened, ready_for_review]
   workflow_run:
     workflows: [checks]
     types: [completed]
@@ -28,11 +33,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
           fetch-depth: 0
       - name: Run the lane
+        id: pass
         env:
           GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
           LANE_PAT: ${{ secrets.LANE_PAT }}
@@ -42,21 +48,37 @@ jobs:
           LANE_APP_PRIVATE_KEY: ${{ secrets.LANE_APP_PRIVATE_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: bash scripts/lane.sh
-      - name: No green PR stays open (LANE-WATCH-1)
+      - name: Every push workflow a merge touched runs (POSTMERGE-DISPATCH-1; GITHUB_TOKEN merges fire no push events)
+        # LANE-QUOTA-2 (2026-12-01): the pass stood down on a spent quota at 23:02 UTC and this step then failed the run on the same HTTP 403.
+        # A pass that stood down merged nothing, so the steps that follow up on a pass stand down with it.
+        if: ${{ !cancelled() && steps.pass.outputs.quota != 'low' }}
         env:
           GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
-        run: python3 -m foundation lanewatch --check
+        run: python3 scripts/postmerge_dispatch.py --apply
+      - name: No green PR stays open (LANE-WATCH-1)
+        if: ${{ steps.pass.outputs.quota != 'low' }}
+        env:
+          GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
+        run: python3 -m foundation lanewatch --check --remediate
       - name: Completion sweep (daily sweep and manual only; COMPLETE-1)
-        if: github.event_name != 'workflow_run'
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && steps.pass.outputs.quota != 'low' }}  # SWEEP-DAILY-1: the pull_request trigger (LANE-DRAFT-1) made this run on every PR event; it is the daily sweep
         env:
           GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
         run: bash scripts/completion_sweep.sh
-      - uses: actions/setup-node@v7
-        with: {node-version: 22}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with: {node-version: 24}
       - name: Drift probe (daily sweep and manual only)
-        if: github.event_name != 'workflow_run'
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && steps.pass.outputs.quota != 'low' }}  # SWEEP-DAILY-1: the pull_request trigger (LANE-DRAFT-1) made this run on every PR event; it is the daily sweep
         env:
           GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: bash scripts/drift_probe.sh
+      - name: Heal the clocks after every lane pass (Q-CLOCK-LANE-HOOK; catch-up, settlement, escalation)
+        if: ${{ !cancelled() && steps.pass.outputs.quota != 'low' }}
+        timeout-minutes: 4
+        run: python3 -m foundation clock --heal --apply
+        env:
+          GH_TOKEN: ${{ secrets.LANE_PAT || secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

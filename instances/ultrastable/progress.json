@@ -1,0 +1,160 @@
+{
+ "_doc": "PROGRESS-1 (Rowan, 2026-11-20): every system Ultrastable runs must show noticeable, substantive progress at every visit (daily, weekly, monthly) for at least six months with no input. This file lists the systems the release cadence monitor judges. Read by deploy/deploy-workers.mjs and seed/worker/src/handoff.js into config.progress; consumed by seed/worker/src/progress.js (tick step progress) and served at /api/progress and /progress. expect_hours is the longest gap between two substantive merged changes the system declares; past it the tick dispatches the heal workflows (at most once per cooldown_hours), past stall times it the tick files STALL-<id>. A new tenant with its own repository is one row here; spun-off apps on ultrastable.app ship from the core repository and appear on /progress from spinoffs/registry.json. STICKY-1 (Rowan, 2026-11-22): a system row may carry `stickiness` ({ content_feed (JSON Feed 1.1 URL), domains, expect_days, min_depth, reveal }); the tick step stickiness judges its content freshness, breadth, depth and diversity (/api/stickiness) and a system without the block is reported undeclared.",
+ "marker": "PROGRESS-1",
+ "expect_hours": 24,
+ "stall": 2,
+ "cooldown_hours": 6,
+ "systems": [
+  {
+   "id": "ultrastable",
+   "name": "Ultrastable",
+   "repo": "ultrastable/ultrastable",
+   "url": "https://ultrastable.io",
+   "feed": "https://ultrastable.io/feed.xml",
+   "expect_hours": 24,
+   "heal": [
+    "executor.yml",
+    "product-manager.yml"
+   ],
+   "stickiness": {
+    "content_feed": "https://ultrastable.io/feed.json",
+    "domains": [
+     "platform"
+    ],
+    "expect_days": 2,
+    "min_depth": 0,
+    "reveal": "",
+    "analytics_host": "ultrastable.io"
+   }
+  },
+  {
+   "id": "practical-solutions",
+   "name": "Practical Solutions",
+   "repo": "ultrastable/practical-solutions",
+   "url": "https://tenant-ps-web.ultrastable.workers.dev",
+   "feed": "https://tenant-ps-web.ultrastable.workers.dev/releases.atom",
+   "releases": "https://tenant-ps-web.ultrastable.workers.dev/releases.json",
+   "expect_hours": 36,
+   "heal": [
+    "agent.yml",
+    "discover.yml"
+   ],
+   "stickiness": {
+    "content_feed": "https://tenant-ps-web.ultrastable.workers.dev/content.json",
+    "domains": [],
+    "expect_days": 2,
+    "min_depth": 3,
+    "reveal": "Runs on Ultrastable."
+   }
+  },
+  {
+   "id": "unlearn",
+   "name": "Unlearn",
+   "repo": "ultrastable/unlearn",
+   "url": "https://unlearn.ultrastable.app/",
+   "feed": "https://unlearn.ultrastable.app/feed.xml",
+   "expect_hours": 168,
+   "heal": [
+    "vendor-sync.yml",
+    "ci.yml"
+   ],
+   "stickiness": {
+    "content_feed": "https://unlearn.ultrastable.app/feed.json",
+    "domains": [
+     "crime",
+     "children",
+     "mind",
+     "health",
+     "money",
+     "society",
+     "retold",
+     "habits",
+     "feelings",
+     "learning",
+     "people",
+     "body"
+    ],
+    "expect_days": 2,
+    "min_depth": 2,
+    "reveal": "Runs on Ultrastable."
+   }
+  },
+  {
+   "id": "what-works",
+   "name": "What Works",
+   "repo": "ultrastable/what-works",
+   "url": "https://what-works.ultrastable.app/",
+   "feed": "https://what-works.ultrastable.app/feed.json",
+   "expect_hours": 168,
+   "heal": [
+    "ci.yml"
+   ],
+   "stickiness": {
+    "content_feed": "https://what-works.ultrastable.app/feed.json",
+    "domains": [],
+    "expect_days": 7,
+    "min_depth": 0,
+    "reveal": "What Works runs on Ultrastable."
+   }
+  },
+  {
+   "id": "replication-ledger",
+   "name": "Replication Ledger",
+   "repo": "ultrastable/ultrastable",
+   "url": "https://replication-ledger.ultrastable.app/",
+   "feed": "https://replication-ledger.ultrastable.app/feed.json",
+   "expect_hours": 168,
+   "heal": [
+    "deploy-ultrastable.yml"
+   ],
+   "stickiness": {
+    "content_feed": "https://replication-ledger.ultrastable.app/feed.json",
+    "domains": [],
+    "expect_days": 7,
+    "min_depth": 0,
+    "reveal": "The Replication Ledger runs on Ultrastable."
+   }
+  },
+  {
+   "id": "open-questions",
+   "name": "Open Questions",
+   "repo": "ultrastable/open-questions",
+   "url": "https://open-questions.ultrastable.app/",
+   "feed": "https://open-questions.ultrastable.app/feed.json",
+   "expect_hours": 168,
+   "heal": [
+    "ci.yml"
+   ],
+   "stickiness": {
+    "content_feed": "https://open-questions.ultrastable.app/feed.json",
+    "domains": [],
+    "expect_days": 7,
+    "min_depth": 0,
+    "reveal": "Open Questions runs on Ultrastable."
+   }
+  },
+  {
+   "id": "base-rates",
+   "name": "Base Rates",
+   "repo": "ultrastable/base-rates",
+   "url": "https://base-rates.ultrastable.app/",
+   "feed": "https://base-rates.ultrastable.app/feed.json",
+   "expect_hours": 168,
+   "heal": [
+    "ci.yml"
+   ],
+   "stickiness": {
+    "content_feed": "https://base-rates.ultrastable.app/feed.json",
+    "domains": [],
+    "expect_days": 7,
+    "min_depth": 0,
+    "reveal": "Base Rates runs on Ultrastable."
+   }
+  }
+ ],
+ "apps": {
+  "registry": "instances/spinoffs",
+  "expect_days": 21,
+  "what": "the spinoff loop launches new apps on ultrastable.app; when the newest launch is older than expect_days the rule probe progress-apps fails, runs the idea brainstorm once and files Q-RULE-visible-progress-progress-apps for the executor"
+ }
+}

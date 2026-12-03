@@ -10,6 +10,9 @@ SETTINGS = json.loads((ROOT / ".claude/settings.json").read_text())
 
 def copy_seed(dst: Path):
     shutil.copytree(ROOT, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", "org", "node_modules", "__pycache__", "config.js", "wrangler.jsonc"))
+    # The tests boot a fixed example, never the system's own IDEA.md: in a real system that file holds its owner's idea, and the kernel's tests
+    # must still pass there (they run before every boot in .github/workflows/bootstrap.yml).
+    shutil.copy(ROOT / "tests/fixtures/IDEA.example.md", dst / "IDEA.md")
 
 
 class PolicyTests(unittest.TestCase):
@@ -79,9 +82,24 @@ class BootTests(unittest.TestCase):
             for f in ("charter.md", "roles.json", "backlog.json", "gate-cards.json", "seed.sql", "boot-log.json"):
                 self.assertTrue((org / f).exists(), f)
             cards = json.loads((org / "gate-cards.json").read_text())
-            self.assertTrue(any("CLOUDFLARE_API_TOKEN" in c["what"] for c in cards))
+            self.assertTrue(any(c["id"] == "GATE-RUNTIME" and c["connect"].startswith("https://") for c in cards))  # one card, one link; no key is named for a person to make
+            self.assertFalse([c["what"] for c in cards if "TOKEN" in c["what"] or "secret" in c["what"].lower()])
             for c in cards:
                 self.assertTrue(c["closing_probe"] and c["default_in_effect"])
+
+    def test_hosted_system_asks_its_owner_for_no_secret_and_no_budget_approval(self):
+        # HOSTED-1: a system started from the host's front door by a person with no code agent
+        with tempfile.TemporaryDirectory() as d:
+            copy_seed(Path(d))
+            idea = Path(d) / "IDEA.md"
+            idea.write_text(idea.read_text().replace("slug: example-co", "slug: example-co\nhosted_by: ultrastable", 1))
+            for k in ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "ANTHROPIC_API_KEY", "GITHUB_TOKEN"):
+                os.environ.pop(k, None)
+            self.assertEqual(bs.main(["--root", d, "--dry-run"]), 0)
+            cards = json.loads((Path(d) / "org/gate-cards.json").read_text())
+            self.assertFalse([c["what"] for c in cards if "GATE-SECRET" in c.get("id", "") or "Set the " in c["what"] or "Approve spending" in c["what"]])
+            log = json.loads((Path(d) / "org/boot-log.json").read_text())
+            self.assertIn("hosted by ultrastable", next(s["detail"] for s in log["stages"] if s["stage"] == "detect"))
 
     def test_outcomes_become_projects_with_managers(self):
         with tempfile.TemporaryDirectory() as d:
@@ -90,7 +108,8 @@ class BootTests(unittest.TestCase):
             self.assertEqual(len([r for r in roles if r["role"] == "project-manager"]), 3)
             items = json.loads((Path(d) / "org/backlog.json").read_text())
             self.assertTrue(all(i["done_check"] for i in items))
-            self.assertTrue(any(i["id"] == "KIT-6" for i in items))  # "nothing public" constraint
+            self.assertTrue(any(i["id"] == "KIT-9" and i["priority"] == 5 for i in items))  # "nothing public" constraint (KIT-6 is the clock proof here)
+            self.assertEqual(len({i["id"] for i in items}), len(items), "every backlog id once (US-10-R34)")
             self.assertTrue(any(i["id"] == "KIT-7" for i in items))  # analytics are standard issue
 
     def test_idempotent(self):
@@ -130,6 +149,20 @@ class BootTests(unittest.TestCase):
             self.assertTrue(any(i["id"] == "BOOT-PROVISION" for i in items))
             self.assertIn("BOOT-PROVISION", (Path(d) / "org/seed.sql").read_text())
             self.assertTrue((Path(d) / "org/boot-log.json").exists())
+
+
+    def test_year_gate_refuses_a_fault_with_no_exercised_drill(self):
+        # SEED-AUTONOMY-1: a declared recovery nothing ran is not a pass, whatever the simulated horizon says
+        with tempfile.TemporaryDirectory() as d:
+            copy_seed(Path(d))
+            y = Path(d) / "autonomy" / "yearsim.json"
+            c = json.loads(y.read_text())
+            c["faults"] = [{"id": "undrilled", "what": "w", "rate_per_year": 1, "duration_days": [1, 1], "basis": "assumed: test"}]
+            y.write_text(json.dumps(c))
+            b = bs.Boot(Path(d), Path(d) / "org", apply=False)
+            status, detail = b.year_gate()
+            self.assertEqual(status, "blocked")
+            self.assertIn("undrilled", detail)
 
 
 if __name__ == "__main__":
@@ -179,12 +212,12 @@ class FundingTests(BootTests):
 
 
 class GhAdminOrgTests(unittest.TestCase):
-    """BG-13: a local gh login with admin:org counts as the org-admin credential."""
+    """BG-13: a gh sign-in with admin:org counts as the org-admin credential on a server-side host only (OL-20261112-93)."""
 
-    def _run(self, rc, out):
+    def _run(self, rc, out, env=None):
         from unittest import mock
         r = mock.Mock(returncode=rc, stdout=out, stderr="")
-        with mock.patch.object(bs.shutil, "which", return_value="gh"),              mock.patch.object(bs.subprocess, "run", return_value=r):
+        with mock.patch.dict(bs.os.environ, {"GITHUB_ACTIONS": "true"} if env is None else env, clear=True), mock.patch.object(bs.shutil, "which", return_value="gh"),              mock.patch.object(bs.subprocess, "run", return_value=r):
             return bs.Boot._gh_admin_org()
 
     def test_admin_org_scope(self):
@@ -195,3 +228,30 @@ class GhAdminOrgTests(unittest.TestCase):
 
     def test_not_logged_in(self):
         self.assertFalse(self._run(1, "not logged in"))
+
+    def test_a_sign_in_on_a_host_that_is_not_server_side_is_not_a_route(self):
+        self.assertFalse(self._run(0, "Token scopes: 'admin:org', 'repo'", env={}))
+        self.assertTrue(self._run(0, "Token scopes: 'admin:org', 'repo'", env={"CLAUDE_CODE_REMOTE": "true"}))
+
+
+class KitTestsAreSelfContained(unittest.TestCase):
+    """SEED-SELFCONTAINED-1: the published template failed its own Worker suite because two tests read platform files (deploy/, site/) and were
+    not on the monorepo-only register. A kit test that reaches above the kit is registered there, guarded by existsSync, or tolerant of ENOENT."""
+
+    def test_every_test_that_reads_above_the_kit_is_registered_or_guarded(self):
+        import json as _json, re as _re
+        t = ROOT / "worker" / "test"
+        only = _json.loads((t / "monorepo-only.json").read_text(encoding="utf-8"))
+        title = _re.compile(r"test\(\s*'([^']*)'")
+        loose = []
+        for f in sorted(t.glob("*.test.js")):
+            s = f.read_text(encoding="utf-8")
+            if "../../../" not in s or f.name in only["files"] or "existsSync(" in s or "'ENOENT'" in s:
+                continue
+            for block in _re.split(r"(?m)^(?=test\()", s):
+                if "../../../" not in block:
+                    continue
+                m = title.match(block)
+                if not m or not any(x in m.group(1) for x in only["tests"]):
+                    loose.append(f"{f.name}: {m.group(1)[:70] if m else 'an import above the tests'}")
+        self.assertEqual(loose, [])

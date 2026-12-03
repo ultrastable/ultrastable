@@ -1,0 +1,120 @@
+{
+ "rule": "FLEET-MAP-1",
+ "at": "2026-12-02T03:15:08Z",
+ "repos": {
+  "ultrastable/ultrastable": {
+   "status": "not-a-copy",
+   "how": null,
+   "differ": 0,
+   "missing": 0,
+   "extra": 0,
+   "notes": []
+  },
+  "ultrastable/seed": {
+   "status": "equal",
+   "how": "github",
+   "differ": 0,
+   "missing": 0,
+   "extra": 0,
+   "notes": []
+  },
+  "ultrastable/second-tenant": {
+   "status": "drifted",
+   "how": "github",
+   "differ": 135,
+   "missing": 162,
+   "extra": 0,
+   "notes": [
+    "ultrastable.lock.json is missing: the kernel sync treats every changed file as a local edit and updates nothing"
+   ]
+  },
+  "ultrastable/ops": {
+   "status": "unmeasured",
+   "how": "unreadable",
+   "differ": 0,
+   "missing": 0,
+   "extra": 0,
+   "notes": [
+    "the repository could not be read: no clone beside this checkout and no public tree (private, missing or refused)"
+   ]
+  },
+  "ultrastable/.github": {
+   "status": "equal",
+   "how": "github",
+   "differ": 0,
+   "missing": 0,
+   "extra": 0,
+   "notes": []
+  },
+  "ultrastable/practical-solutions": {
+   "status": "drifted",
+   "how": "github",
+   "differ": 0,
+   "missing": 0,
+   "extra": 0,
+   "notes": [
+    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
+   ]
+  },
+  "ultrastable/unlearn": {
+   "status": "drifted",
+   "how": "github",
+   "differ": 1,
+   "missing": 0,
+   "extra": 0,
+   "notes": [
+    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
+   ]
+  },
+  "ultrastable/what-works": {
+   "status": "drifted",
+   "how": "github",
+   "differ": 1,
+   "missing": 0,
+   "extra": 0,
+   "notes": [
+    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
+   ]
+  },
+  "ultrastable/replication-ledger": {
+   "status": "drifted",
+   "how": "github",
+   "differ": 1,
+   "missing": 0,
+   "extra": 0,
+   "notes": [
+    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
+   ]
+  },
+  "ultrastable/base-rates": {
+   "status": "drifted",
+   "how": "github",
+   "differ": 1,
+   "missing": 0,
+   "extra": 0,
+   "notes": [
+    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
+   ]
+  },
+  "ultrastable/did-it-work": {
+   "status": "drifted",
+   "how": "github",
+   "differ": 1,
+   "missing": 0,
+   "extra": 0,
+   "notes": [
+    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
+   ]
+  },
+  "ultrastable/open-questions": {
+   "status": "drifted",
+   "how": "github",
+   "differ": 1,
+   "missing": 0,
+   "extra": 0,
+   "notes": [
+    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
+   ]
+  }
+ }
+}

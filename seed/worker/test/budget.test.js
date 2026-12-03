@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { budgetConfig, allowance, estimateNeurons, governedAI, budgetView, decide, BudgetExhausted, PRICES, _resetForTests } from '../src/budget.js';
 
 function mkdb() {
@@ -46,15 +46,16 @@ test('neurons are estimated from reported usage, or from the text when none is r
   assert.ok(estimateNeurons('m', null, 'x'.repeat(4000)) > 0);
 });
 
-test('modes: normal, lean above 90% of the day, frozen at the cap and when the month is spent', () => {
+test('modes: normal, lean above 90% of the day, crawl (never frozen) at the cap and when the month is spent', () => {
   const a = { ai_neurons_day: 1000, variable_usd_month: 10 };
   assert.equal(decide(a, { ai_neurons_today: 100, ai_usd_month_to_date: 0 }).mode, 'normal');
   assert.equal(decide(a, { ai_neurons_today: 950, ai_usd_month_to_date: 0 }).mode, 'lean');
-  assert.equal(decide(a, { ai_neurons_today: 1000, ai_usd_month_to_date: 0 }).mode, 'frozen');
-  assert.equal(decide(a, { ai_neurons_today: 0, ai_usd_month_to_date: 10 }).mode, 'frozen');
+  assert.equal(decide(a, { ai_neurons_today: 1000, ai_usd_month_to_date: 0 }).mode, 'crawl');
+  assert.equal(decide(a, { ai_neurons_today: 0, ai_usd_month_to_date: 10 }).mode, 'crawl');
+  assert.equal(decide(a, { ai_neurons_today: 1000, ai_usd_month_to_date: 0 }).hourly, true);
 });
 
-test('every call is metered in the ledger, and the day cap is a hard stop (BudgetExhausted), not a downgrade', async () => {
+test('US-09-R05 US-09-R18: every call is metered in the ledger; past the day cap calls are refused within the tick and then trickle one an hour (SPEND-SOFT-1)', async () => {
   const { raw, db } = mkdb(); const ai = fakeAI();
   const g = await governedAI(db, ai, { config: { budget: { usd_per_month: 0 } }, now: NOW });
   assert.equal(g.state.mode, 'normal');
@@ -64,10 +65,15 @@ test('every call is metered in the ledger, and the day cap is a hard stop (Budge
   for (let i = 0; i < fit + 5; i++) { try { await g.ai.run('m', {}); } catch (e) { refused = e; break; } }
   assert.ok(refused instanceof BudgetExhausted, 'refused once the allowance is used');
   assert.ok(ai.calls.length <= fit, 'never more calls than the allowance holds');
-  const row = raw.prepare("SELECT units, calls, refused FROM budget_ledger WHERE day='2026-11-16'").get();
+  const row = raw.prepare("SELECT units, calls, refused FROM budget_ledger WHERE day='2026-11-16' AND kind='ai_neurons'").get();
   assert.equal(row.calls, ai.calls.length); assert.ok(row.units >= g.state.allowance.ai_neurons_day); assert.equal(row.refused, 1);
   const next = await governedAI(db, ai, { config: { budget: { usd_per_month: 0 } }, now: NOW });
-  assert.equal(next.ai, null, 'the next tick gets no model at all'); assert.equal(next.state.mode, 'frozen');
+  assert.equal(next.state.mode, 'crawl', 'never frozen: the system keeps one model call an hour');
+  await next.ai.run('m', {}); await assert.rejects(() => next.ai.run('m', {}), BudgetExhausted);
+  const sameHour = await governedAI(db, ai, { config: { budget: { usd_per_month: 0 } }, now: NOW + 1000 });
+  await assert.rejects(() => sameHour.ai.run('m', {}), BudgetExhausted, 'CRAWL-SHARED-1: the hour\'s one call is shared by every surface');
+  const nextHour = await governedAI(db, ai, { config: { budget: { usd_per_month: 0 } }, now: (Math.floor(NOW / 36e5) + 1) * 36e5 + 6e5 * 3 });
+  if (nextHour.state.mode === 'crawl') { await nextHour.ai.run('m', {}); await assert.rejects(() => nextHour.ai.run('m', {}), BudgetExhausted); }
   const tomorrow = await governedAI(db, ai, { config: { budget: { usd_per_month: 0 } }, now: NOW + 864e5 });
   assert.equal(tomorrow.state.mode, 'normal', 'a new day starts a new allowance');
 });
@@ -116,7 +122,7 @@ test('REPLY-GATE-1: empty, truncated and repeated replies are rejected before us
   assert.equal(replyProblem({}, '{"action":"done","evidence":"tests pass"}'), null);
 });
 
-test('ORIGINATE-CAP-1: the system files at most ORIGINATE_MAX_PER_DAY items of its own a day', async () => {
+test('US-09-R22 ORIGINATE-CAP-1: the system files at most ORIGINATE_MAX_PER_DAY items of its own a day', async () => {
   const { raw, db } = mkdb();
   raw.exec("CREATE TABLE items (id TEXT PRIMARY KEY, title TEXT, kind TEXT, owner_role TEXT, done_check TEXT, closing_probe TEXT, priority INTEGER, status TEXT, surface TEXT, action_class TEXT)");
   const { ensureItem } = await import('../src/tick.js');
@@ -128,7 +134,7 @@ test('ORIGINATE-CAP-1: the system files at most ORIGINATE_MAX_PER_DAY items of i
   assert.equal(await ensureItem(db, mk(9), { cap: 3, now: NOW + 864e5 }), true, 'a new day has a new allowance');
 });
 
-test('lazy governed env: a request with no model call reads nothing; a frozen budget refuses the call', async () => {
+test('lazy governed env: a request with no model call reads nothing; a spent budget crawls (at most one call an hour)', async () => {
   const { budgetEnv } = await import('../src/budget.js');
   const { raw, db } = mkdb(); const ai = fakeAI();
   const env = budgetEnv({ DB: db, AI: ai }, 0.2);
@@ -137,10 +143,28 @@ test('lazy governed env: a request with no model call reads nothing; a frozen bu
   assert.equal(ai.calls.length, 1);
   raw.prepare("UPDATE budget_ledger SET units = 1e9 WHERE kind='ai_neurons'").run();
   const env2 = budgetEnv({ DB: db, AI: ai }, 0.2);
-  await assert.rejects(() => env2.AI.run('m', {}), BudgetExhausted);
+  await assert.rejects(async () => { await env2.AI.run('m', {}).catch(e => { throw e; }); await env2.AI.run('m', {}); }, BudgetExhausted, 'crawl: at most the hour\'s one call, then refused');
 });
 
-test('every Workers AI call site in the workers goes through the governor', () => {
+test('SITE-BUDGET-1: a worker told the plan and bound to the org database sizes its allowance from the account reading', async () => {
+  const { budgetEnv, accountSpend } = await import('../src/budget.js');
+  const spendRow = (at, neurons) => ({ prepare: () => ({ first: async () => ({ value: JSON.stringify({ at: new Date(at).toISOString(), measured: true, level: 'full', knobs: { ai: 'any' }, used: { ai_neurons: neurons } }) }) }) });
+  // measured on 2026-12-02: the site ledger held 2,126 neurons, the account had used 3,722, and every executor call was refused
+  const { raw, db } = mkdb(); const ai = fakeAI();
+  await budgetEnv({ DB: db, AI: ai }, 0.15).AI.run('m', {});
+  raw.prepare("UPDATE budget_ledger SET units = 2126 WHERE kind='ai_neurons'").run();
+  const bare = budgetEnv({ DB: db, AI: ai }, 0.15);
+  await assert.rejects(async () => { await bare.AI.run('m', {}); await bare.AI.run('m', {}); }, BudgetExhausted, 'no plan and no reading: a free account with a budget of 0');
+  const told = budgetEnv({ DB: db, AI: ai, ORG: spendRow(Date.now(), 3722), CF_PLAN: 'paid', BUDGET_USD_PER_MONTH: '30' }, 0.15);
+  const before = ai.calls.length;
+  for (let i = 0; i < 5; i++) await told.AI.run('m', {});
+  assert.equal(ai.calls.length, before + 5, 'five calls in one request, as one executor run makes');
+  assert.equal(await accountSpend(spendRow(Date.now() - 3 * 3600e3, 1)), null, 'a reading older than 2 h is not used');
+  assert.equal(await accountSpend({ prepare() { throw new Error('no such table: org'); } }), null, 'an unreadable org database leaves the fixed share in effect');
+  assert.equal(await accountSpend(undefined), null);
+});
+
+test('every Workers AI call site in the workers goes through the governor', { skip: !existsSync(new URL('../../../site/worker.js', import.meta.url)) && 'platform-only: a generated system has no site or dashboard worker (SEED-ADMIT-1)' }, () => {
   const read = (p) => readFileSync(new URL('../../../' + p, import.meta.url), 'utf8');
   assert.match(read('site/worker.js'), /env = budgetEnv\(env, SHARES\.site\)/);
   assert.match(read('dashboard/worker.js'), /async fetch\(req, env\) \{ env = budgetEnv\(env, SHARES\.dashboard\)/);
@@ -165,7 +189,7 @@ test('D1-LIMIT-503: /health and /api/budget answer 503 with a code when D1 refus
   } finally { if (made) rmSync(cfg); }
 });
 
-test('HALT-1: the worker variable wins over the committed file, and a halted tick runs nothing but its beat', async () => {
+test('US-09-R16 HALT-1: the worker variable wins over the committed file, and a halted tick runs nothing but its beat', async () => {
   const { halted } = await import('../src/budget.js');
   assert.equal(halted({ halt: { halted: true } }, {}), true);
   assert.equal(halted({ halt: { halted: true } }, { HALT: '0' }), false, 'HALT=0 resumes without a deploy');
@@ -197,4 +221,64 @@ test('BUDGET-TUNE-1: a day that used 52% of the free neurons refuses nothing, an
   assert.ok(tick > PRICES.ai_free_neurons_day * 0.6, 'the tick share covers 60% of the free neurons');
   assert.equal(decide(a, { ai_neurons_today: PRICES.ai_free_neurons_day * 0.52, ai_usd_month_to_date: 0 }).mode, 'normal');
   assert.equal(allowance(budgetConfig({ budget: { plan: 'paid' } }, {}), NOW).ai_neurons_day, Math.floor(PRICES.ai_free_neurons_day * 0.8));
+});
+
+import { accountAllowance, applySpend } from '../src/budget.js';
+test('AI-GOV-ACCOUNT-1: with an account-wide reading the tick may use what the rest of the account left, not a fixed 70% share', () => {
+  const full = { ai_neurons_day: 9500, variable_usd_month: 0 }, shared = { ...full, share: 0.7, ai_neurons_day: 6650 };
+  assert.equal(accountAllowance(full, shared, 5000, NaN).ai_neurons_day, 6650, 'no reading: the fixed share');
+  assert.equal(accountAllowance(full, shared, 5000, 5200).ai_neurons_day, 9300, 'others used 200: the tick gets 9300, past the old 6650 freeze at 52%');
+  assert.equal(accountAllowance(full, shared, 0, 9600).ai_neurons_day, 0);
+});
+test('SPEND-SOFT-1: throttle and crawl hold model calls to the free allocation; crawl is lean', async () => {
+  const a = { ai_neurons_day: 50000, variable_usd_month: 20 };
+  assert.equal(applySpend(a, { level: 'ease', knobs: { ai: 'cheap-first' } }).a.ai_neurons_day, 50000);
+  assert.equal(applySpend(a, { level: 'throttle', knobs: { ai: 'free-allocation' } }).a.ai_neurons_day, 9500);
+  assert.equal(applySpend(a, { level: 'crawl', knobs: { ai: 'free-allocation-lean' } }).lean, true);
+  const { db } = mkdb(); const ai = fakeAI();
+  const g = await governedAI(db, ai, { config: { budget: { usd_per_month: 30, plan: 'paid' } }, now: NOW, spend: { level: 'crawl', measured: true, used: {}, knobs: { ai: 'free-allocation-lean' } } });
+  assert.equal(g.state.mode, 'lean'); await g.ai.run('m', {}); await assert.rejects(() => g.ai.run('m', {}), BudgetExhausted);
+});
+
+import { measuredUsage } from '../src/budget.js';
+test('AI-GOV-MEASURED-1: an own estimate above the measured account total is capped at it, so the tick is not put in crawl on a wrong number', async () => {
+  const u = { ai_neurons_today: 70967, ai_usd_month_to_date: 0.67 };
+  assert.deepEqual(measuredUsage(u, NaN), u, 'no reading: the estimate stands');
+  assert.deepEqual(measuredUsage(u, 80000), u, 'an estimate under the account total stands');
+  const m = measuredUsage(u, 46550);
+  assert.equal(m.ai_neurons_today, 46550); assert.equal(m.estimated_neurons_today, 70967);
+  // the live case of 2026-12-01: paid plan, 30 USD a month, 66,651 neurons a day, account measured at 46,550
+  const a = { ai_neurons_day: 66651, variable_usd_month: 25 };
+  assert.equal(decide(a, u).mode, 'crawl', 'on the estimate: crawl');
+  assert.equal(decide(accountAllowance(a, a, m.ai_neurons_today, 46550), m).mode, 'normal', 'on the measured total: normal');
+  // and the governor itself, end to end, with a ledger that over-counts
+  const { raw, db } = mkdb(); const ai = fakeAI();
+  const g0 = await governedAI(db, ai, { config: { budget: { usd_per_month: 30, plan: 'paid' } }, now: NOW });
+  const day = g0.state.allowance.ai_neurons_day;
+  await db.prepare("INSERT INTO budget_ledger (day, kind, units, calls, refused) VALUES (?1,'ai_neurons',?2,1,0) ON CONFLICT(day, kind) DO UPDATE SET units=excluded.units").bind(new Date(NOW).toISOString().slice(0, 10), day + 1000).run();
+  const spend = { level: 'full', measured: true, used: { ai_neurons: Math.floor(day * 0.5) }, knobs: { ai: 'any' } };
+  assert.equal((await governedAI(db, ai, { config: { budget: { usd_per_month: 30, plan: 'paid' } }, now: NOW })).state.mode, 'crawl', 'no reading: the over-count decides');
+  const g = await governedAI(db, ai, { config: { budget: { usd_per_month: 30, plan: 'paid' } }, now: NOW, spend });
+  assert.equal(g.state.mode, 'normal'); await g.ai.run('m', {});
+  assert.equal((await budgetView(db, { config: { budget: { usd_per_month: 30, plan: 'paid' } }, now: NOW, spend })).mode, 'normal', 'the view agrees with the governor');
+});
+
+test('EXEC-RESERVE-1: in crawl the executor still runs from its own daily reserve, then crawls like everyone else', async () => {
+  const { db, raw } = mkdb(), ai = fakeAI();
+  const cfg = { budget: { usd_per_month: 0, executor_reserve_neurons: 3000 } };
+  const NOW = Date.parse('2026-12-02T11:10:00Z');
+  const g = await governedAI(db, ai, { config: cfg, now: NOW });
+  for (let i = 0; i < 200; i++) { try { await g.ai.run('m', {}); } catch { break; } }  // spend the day's allowance
+  const c = await governedAI(db, ai, { config: cfg, now: NOW });
+  assert.equal(c.state.mode, 'crawl');
+  await c.ai.run('m', {});  // the hour's shared call
+  await assert.rejects(() => c.ai.run('m', {}), BudgetExhausted);
+  const before = ai.calls.length;
+  await c.ai.runReserved('m', {}); await c.ai.runReserved('m', {});  // the reserve answers past crawl
+  assert.equal(ai.calls.length, before + 2);
+  let refused = null;
+  for (let i = 0; i < 50; i++) { try { await c.ai.runReserved('m', {}); } catch (e) { refused = e; break; } }
+  assert.ok(refused instanceof BudgetExhausted, 'a used reserve falls back to crawl');
+  const r = raw.prepare("SELECT units, calls FROM budget_ledger WHERE day='2026-12-02' AND kind='ai_reserve'").get();
+  assert.ok(r.units >= 3000 && r.calls >= 2);
 });

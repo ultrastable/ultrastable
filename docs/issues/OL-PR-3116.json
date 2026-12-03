@@ -1,0 +1,12 @@
+{
+  "id": "OL-PR-3116",
+  "title": "OL-PR-3116: land or supersede pull request #3116 (conflict)",
+  "body": "**Owner:** operations\n**Trigger:** lane pass: pull request #3116 is conflict\n**Done check:** cmd:python3 -m foundation loopowner --closed 3116\n**Status:** closed\n\nSERVER-OWNS-LOOPS-1: the server owns pull request #3116 (`claude/project-thread-78xoy9` at 7eed50f449, opened by rwnq8): research: each paper written for its study, held to the code. The session that opened it is not its closer and is never asked to act. The branch conflicts with main. Merge main into the branch and resolve it, or redo the change from main in a new pull request and close this one as superseded. Files (17): doctrine/writeback/lesson-2026-12-01-papers-are-written-per-study-and-held-to-the-code.json, foundation/research.py, research/studies/ashby-1952.json, research/studies/ashby-1956.json, research/studies/ashby-journal.json, research/studies/beer-vsm-1972.json, research/studies/chen-stratton-2026.json, research/studies/conant-ashby-1970.json, research/studies/foerster-1974.json, research/studies/knowledge-graph-2026.json, research/studies/open-loops-2026.json, research/studies/perez-lopez-1974.json, research/studies/powers-1973.json, research/studies/safety-by-limits-2026.json, research/studies/second-loop-2026.json, site/research.js, tests/foundation/test_research.py.\n\n**Prediction:** open_prs <= 0 within 24 h\n**Out of scope:** changing what pull request #3116 does; land it as written or carry it onto main unchanged.\n\n**Closing probe:** `python3 -m foundation loopowner --closed 3116` exits 0 (pull request #3116 is merged or closed).\n\n**Evidence:** closing probe passed (2 consecutive passes after a recorded failure): pull request is closed\n",
+  "labels": [
+    "role:operations",
+    "open-loop",
+    "server-owned"
+  ],
+  "milestone": "Now",
+  "workstream": "Open loops"
+}

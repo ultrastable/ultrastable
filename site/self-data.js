@@ -42,7 +42,7 @@ export default {
    },
    {
     "id": "sandbox-instances",
-    "rebuild": "python3 -m foundation scaffold",
+    "rebuild": "python3 -m foundation new-system --manifest instances/<slug>/instance.json --out <dir> --apply",
     "what": "instances created from instances/<slug>/instance.json in a sandbox account or container"
    },
    {
@@ -112,6 +112,138 @@ export default {
     "id": "watchdog",
     "source": "workflow",
     "what": "RESILIENCE-1: the GitHub watchdog that probes every clock and restarts the stopped ones; the tick Worker dispatches it again when it is older than 12 hours"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "temporal",
+    "source": "workflow",
+    "what": "the daily trend read: series per component, loop and entry, and what they show"
+   },
+   {
+    "expected_interval_s": 3600,
+    "id": "unlearn-beat",
+    "source": "d1",
+    "what": "Unlearn tenant beat (cron 41 * * * * on ultrastable-unlearn; a visit catches up a silent cron): check a batch of encyclopedia entries against Crossref and Europe PMC, re-learn coaching move weights, measure, open the next phase, prune"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "intent-yield",
+    "source": "workflow",
+    "what": "the daily intent yield: every owner directive's own probe, restatements charged to the original, /yield"
+   },
+   {
+    "expected_interval_s": 3600,
+    "id": "what-works-beat",
+    "source": "d1",
+    "what": "What Works tenant beat (cron 17 * * * * on ultrastable-what-works; a visit catches up a silent cron): check a batch of programmes against Crossref, OpenAlex and Europe PMC (a refusing index rested for an hour, one beat at a time), read new trials in, re-grade and log every move"
+   },
+   {
+    "expected_interval_s": 3600,
+    "id": "replication-ledger-beat",
+    "source": "d1",
+    "what": "Replication Ledger tenant beat (cron 23 * * * * on ultrastable-replication-ledger; a visit sparks one when the last is over two hours old): search OpenAlex for new replications and new landmark findings, file attempts under a verbatim-quote guard, check Crossref, recompute standings and log every move"
+   },
+   {
+    "expected_interval_s": 604800,
+    "id": "funding-maintenance",
+    "source": "workflow",
+    "what": "the weekly re-verification of funding registry rows at their primary sources"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "cost-guard",
+    "source": "workflow",
+    "what": "the daily cost reading against budgets (D1 rows read, Workers AI neurons) and the criticality log"
+   },
+   {
+    "expected_interval_s": 604800,
+    "id": "backup-drill",
+    "source": "workflow",
+    "what": "the weekly export and restore drill of every D1 database and KV namespace"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "social-post",
+    "source": "workflow",
+    "what": "the daily publish of gate-cleared posts and the thought-leadership pass"
+   },
+   {
+    "expected_interval_s": 604800,
+    "id": "demo-video",
+    "source": "workflow",
+    "what": "the weekly rebuild of the demo video from the storyboard (pushes to the storyboard also start it; only scheduled and dispatched runs are beats)"
+   },
+   {
+    "expected_interval_s": 604800,
+    "id": "outreach",
+    "source": "workflow",
+    "what": "the weekly outreach pass: programmes, packets, guard, queue and the intro lane"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "spinoff",
+    "source": "workflow",
+    "what": "the daily spinoff pass over the idea queue and the free-tier headroom"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "product-manager",
+    "source": "workflow",
+    "what": "the daily product manager pass: growth mix, insight findings, improvement items"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "fleet",
+    "source": "workflow",
+    "what": "the daily fleet queue pass across every repository: dispositions, balance, drift (the tick Worker may also dispatch it; every run is a beat)"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "issues",
+    "source": "workflow",
+    "what": "the daily issue sweep: triage and SLA (issue events also start the workflow; only scheduled and dispatched runs are beats)"
+   },
+   {
+    "expected_interval_s": 604800,
+    "id": "retriage",
+    "source": "workflow",
+    "what": "the weekly re-triage of open issues"
+   },
+   {
+    "expected_interval_s": 604800,
+    "id": "uiux",
+    "source": "workflow",
+    "what": "UIUX-1: the weekly browser audit of every user page and path"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "cleanroom",
+    "source": "workflow",
+    "what": "the daily clean-room bootstrap: a sandbox system from the seed alone, a simulated day, teardown, and the satellite agent-file coherence check"
+   },
+   {
+    "expected_interval_s": 604800,
+    "id": "open-questions-beat",
+    "source": "d1",
+    "what": "Open Questions tenant beat (cron 9 2 * * 1 on ultrastable-open-questions)"
+   },
+   {
+    "expected_interval_s": 3600,
+    "id": "base-rates-beat",
+    "source": "d1",
+    "what": "Base Rates tenant beat (cron 8 * * * * on ultrastable-base-rates)"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "outcome-watch",
+    "source": "workflow",
+    "what": "every day the managers read each tenant's live outcome feed, judge stalls, file and escalate fix items, allocate"
+   },
+   {
+    "expected_interval_s": 86400,
+    "id": "coverage",
+    "source": "workflow",
+    "what": "every day every app and component is read by its live probe, the coverage figure recorded and fix items filed"
    }
   ],
   "watchdog_escalation": [
@@ -184,6 +316,15 @@ export default {
      ],
      "steps": [
       {
+       "delta": 20,
+       "file": "doctrine/priorities.json",
+       "kind": "param",
+       "max": 150,
+       "min": 30,
+       "path": "goals.#repair-deploys.weight",
+       "what": "shift executor capacity to deploy repairs (raise the repair-deploys weight)"
+      },
+      {
        "kind": "item",
        "labels": [
         "p0",
@@ -207,6 +348,15 @@ export default {
       "claims-conformance"
      ],
      "steps": [
+      {
+       "delta": 20,
+       "file": "doctrine/priorities.json",
+       "kind": "param",
+       "max": 150,
+       "min": 30,
+       "path": "goals.#repair-claims.weight",
+       "what": "shift executor capacity to say-do fixes (raise the repair-claims weight)"
+      },
       {
        "kind": "item",
        "labels": [
@@ -300,6 +450,15 @@ export default {
      ],
      "steps": [
       {
+       "delta": 20,
+       "file": "doctrine/priorities.json",
+       "kind": "param",
+       "max": 150,
+       "min": 30,
+       "path": "goals.#repair-ui.weight",
+       "what": "shift executor capacity to front-end fixes (raise the repair-ui weight)"
+      },
+      {
        "kind": "item",
        "labels": [
         "p1",
@@ -323,6 +482,15 @@ export default {
      ],
      "steps": [
       {
+       "delta": 20,
+       "file": "doctrine/priorities.json",
+       "kind": "param",
+       "max": 150,
+       "min": 30,
+       "path": "goals.#repair-ui.weight",
+       "what": "shift executor capacity to broken user paths (raise the repair-ui weight)"
+      },
+      {
        "kind": "item",
        "labels": [
         "p0",
@@ -334,6 +502,277 @@ export default {
      ],
      "unit": "of paths",
      "why": "A path in doctrine/stakeholders.json that no longer clicks through is a user who cannot get from entry to the next step; every audience path must walk, and the UI/UX loop runs each as a browser flow."
+    },
+    {
+     "id": "unattended_horizon",
+     "max": null,
+     "min": 365,
+     "name": "Unattended horizon",
+     "reading": "yearsim.horizon_p10",
+     "regulators": [
+      "watchdog",
+      "executor"
+     ],
+     "steps": [
+      {
+       "delta": 20,
+       "file": "doctrine/priorities.json",
+       "kind": "param",
+       "max": 150,
+       "min": 30,
+       "path": "goals.#unattended-year.weight",
+       "what": "shift executor capacity to whatever ends the simulated year (raise the unattended-year weight)"
+      },
+      {
+       "kind": "item",
+       "labels": [
+        "p0",
+        "agent-ready"
+       ],
+       "what": "restructure: build the recovery mechanism for the fault class that ends the simulated year first",
+       "workstream": "Ultrastability"
+      }
+     ],
+     "unit": "days (10th percentile of simulated years)",
+     "why": "A year with no person is the design target (UNATTENDED-365). foundation/yearsim.py injects a year of faults into the real recovery code; when the 10th percentile of simulated years ends before 365 days, something the system needs is not repairing itself."
+    },
+    {
+     "id": "self_shipping",
+     "max": null,
+     "min": 1.0,
+     "name": "Self-originated releases",
+     "reading": "yearsim.self_rate",
+     "regulators": [
+      "executor",
+      "merge-lane",
+      "deploy-workers"
+     ],
+     "steps": [
+      {
+       "delta": 1,
+       "file": "doctrine/clocks.json",
+       "kind": "param",
+       "max": 8,
+       "min": 1,
+       "path": "chain.max_runs_per_day",
+       "what": "wake the executor more often"
+      },
+      {
+       "delta": 20,
+       "file": "doctrine/priorities.json",
+       "kind": "param",
+       "max": 150,
+       "min": 30,
+       "path": "goals.#self-shipping.weight",
+       "what": "shift executor capacity to its own repair (raise the self-shipping weight)"
+      },
+      {
+       "kind": "item",
+       "labels": [
+        "p0",
+        "agent-ready",
+        "raises-self"
+       ],
+       "what": "restructure: find why the executor's items fail and change its route (model rung, patch format, item size)",
+       "workstream": "Ultrastability"
+      }
+     ],
+     "unit": "substantive server-originated changes a day (14-day mean, at least 10 changed code lines each)",
+     "why": "Rowan's biggest goal: the server itself originates and ships substantive changes daily (SELF-REFERENCE-1). Counted from git by foundation/yearsim.py self_commits: executor or own-agent commits on main with at least 10 changed lines of code outside ledgers and generated data. A one-line import removal is upkeep, not a release (NO-TRIVIAL-COMMITS)."
+    },
+    {
+     "id": "owner_interventions",
+     "max": 0,
+     "min": 0,
+     "name": "Owner interventions",
+     "reading": "owner.interventions_7d",
+     "regulators": [
+      "executor",
+      "watchdog"
+     ],
+     "steps": [
+      {
+       "kind": "item",
+       "labels": [
+        "p0",
+        "agent-ready",
+        "raises-self"
+       ],
+       "what": "absorb: turn each recent owner intervention into a variable, bound, detector or rule here, so the same message is not needed again",
+       "workstream": "Ultrastability"
+      },
+      {
+       "kind": "item",
+       "labels": [
+        "p0",
+        "agent-ready",
+        "raises-self"
+       ],
+       "what": "restructure: the intervention kinds that keep recurring get their own essential variable with a ladder",
+       "workstream": "Ultrastability"
+      }
+     ],
+     "unit": "owner-driven thread sessions in 7 days",
+     "why": "Every time Rowan has to notice a problem and redirect the system in chat, he is acting as the second loop. Ultrastable means the system does that itself. Counted from provenance: distinct thread sessions that changed the repository."
+    },
+    {
+     "id": "second_loop_keep_rate",
+     "max": null,
+     "min": 0.25,
+     "name": "Second-loop steps that worked",
+     "reading": "ultra.keep_rate",
+     "regulators": [
+      "watchdog"
+     ],
+     "steps": [
+      {
+       "delta": 1,
+       "file": "doctrine/ultrastability.json",
+       "kind": "param",
+       "max": 8,
+       "min": 2,
+       "path": "settle_ticks",
+       "what": "give a parameter step more ticks before judging it"
+      },
+      {
+       "delta": 1,
+       "file": "doctrine/ultrastability.json",
+       "kind": "param",
+       "max": 6,
+       "min": 2,
+       "path": "patience_ticks",
+       "what": "act only on variables that stay out longer (fewer steps on noise)"
+      },
+      {
+       "kind": "item",
+       "labels": [
+        "p0",
+        "agent-ready",
+        "raises-self"
+       ],
+       "what": "restructure: find the ladders whose steps keep being undone and replace those steps",
+       "workstream": "Ultrastability"
+      }
+     ],
+     "unit": "share of the last 30 verdicts kept",
+     "why": "A slow loop whose changes are all undone is moving, not learning; that was the state before SECOND-LOOP-2."
+    },
+    {
+     "id": "spec_quality",
+     "max": null,
+     "min": 0.9,
+     "name": "Work items an agent cannot misread",
+     "reading": "spec.quality",
+     "regulators": [
+      "executor"
+     ],
+     "steps": [
+      {
+       "kind": "item",
+       "labels": [
+        "p0",
+        "agent-ready",
+        "raises-self"
+       ],
+       "what": "rewrite the open items that miss a part so they pass specgate, from their own source code",
+       "workstream": "Ultrastability"
+      },
+      {
+       "kind": "item",
+       "labels": [
+        "p0",
+        "agent-ready",
+        "raises-self"
+       ],
+       "what": "restructure: make the filer of each failing item write all four parts (fix the writer, not the item)",
+       "workstream": "Ultrastability"
+      }
+     ],
+     "unit": "share of open items with done check, prediction, out-of-scope line and live proof",
+     "why": "unlearn.dev lesson: a vague item gets a plausible wrong fix. An item passes foundation/specgate.py only with all four parts."
+    },
+    {
+     "id": "research_in_code",
+     "max": null,
+     "min": 1.0,
+     "name": "Research findings true in code",
+     "reading": "research.met_share",
+     "regulators": [
+      "executor"
+     ],
+     "steps": [
+      {
+       "kind": "item",
+       "labels": [
+        "p0",
+        "agent-ready",
+        "raises-self"
+       ],
+       "what": "build: for each finding that is not met, change the mechanism it names until its metric meets the target (research files Q-RES items; take them first)",
+       "workstream": "Ultrastability"
+      },
+      {
+       "kind": "item",
+       "labels": [
+        "p0",
+        "agent-ready",
+        "raises-self"
+       ],
+       "what": "restructure: a finding still not met after its items closed gets a new mechanism, a new ladder here, or its paper states the gap with the number",
+       "workstream": "Ultrastability"
+      }
+     ],
+     "unit": "share of findings in every paper whose own measurement meets its target",
+     "why": "RESEARCH-LOOP-1 (Rowan, 2026-11-25): 'make sure your code reflects your own R&D ... that's an open loop too'. Every finding names its mechanism paths and the metric that tests it; research --check fails a missing path, and this variable fails a finding the system does not live up to."
+    },
+    {
+     "id": "lessons_enforced",
+     "max": null,
+     "min": 1.0,
+     "name": "Lessons enforced in code",
+     "reading": "lessons.enforced_share",
+     "regulators": [
+      "executor"
+     ],
+     "steps": [
+      {
+       "kind": "item",
+       "labels": [
+        "p0",
+        "agent-ready",
+        "raises-self"
+       ],
+       "what": "build: take the Q-LESSON items and bind each lesson to a check, variable, detector or test",
+       "workstream": "Ultrastability"
+      }
+     ],
+     "unit": "share of lessons in doctrine/lessons.json bound to a check, variable, detector or test",
+     "why": "LESSONS-1 (Rowan, 2026-11-25): a lesson that lives in chat is learned again the hard way. Each one is bound to code, or carried by an open item until it is."
+    },
+    {
+     "id": "survival_levels",
+     "max": null,
+     "min": 3,
+     "name": "Survival levels held",
+     "reading": "freeadapt.levels",
+     "regulators": [
+      "executor",
+      "criticality-loop"
+     ],
+     "steps": [
+      {
+       "kind": "item",
+       "labels": [
+        "p0",
+        "agent-ready",
+        "raises-self"
+       ],
+       "what": "build: run `python3 -m foundation freeadapt --levels`, take the level that fails (k under its floor, the executor's attempts mostly discarded, or that share falling) and change the loop that feeds it until the reading holds 3",
+       "workstream": "Ultrastability"
+      }
+     ],
+     "unit": "levels of three (effective, attractive, consistent) that hold now",
+     "why": "FREELY-ADAPTIVE-1 (P\u00e9rez L\u00f3pez, Organizational Theory: A Cybernetic Approach, IESE WP 5, 1974): an organization survives only if it is effective, attractive and consistent at once; one level alone buys time until it needs more to motivate its members than it obtains. Read by foundation/freeadapt.py."
     }
    ],
    "what": "Ultrastable running on itself (tenant 0)"
@@ -352,6 +791,15 @@ export default {
       "liveness"
      ],
      "steps": [
+      {
+       "delta": -2,
+       "file": "doctrine/spinoff.json",
+       "kind": "param",
+       "max": 12,
+       "min": 4,
+       "path": "budget.max_live",
+       "what": "run fewer live apps, so each one gets more of the free-tier capacity"
+      },
       {
        "kind": "spinoff",
        "verb": "iterate",
@@ -377,6 +825,15 @@ export default {
      ],
      "steps": [
       {
+       "delta": -4000,
+       "file": "doctrine/spinoff.json",
+       "kind": "param",
+       "max": 20000,
+       "min": 4000,
+       "path": "budget.max_requests_per_app_per_day",
+       "what": "lower the per-app daily request cap (a soft throttle)"
+      },
+      {
        "kind": "spinoff",
        "verb": "iterate",
        "what": "iterate: cut the spend source"
@@ -401,6 +858,15 @@ export default {
      ],
      "steps": [
       {
+       "delta": -1,
+       "file": "doctrine/spinoff.json",
+       "kind": "param",
+       "max": 3,
+       "min": 1,
+       "path": "budget.max_launches_per_day",
+       "what": "launch fewer new apps a day, leaving capacity for upkeep"
+      },
+      {
        "kind": "spinoff",
        "verb": "iterate",
        "what": "iterate: regenerate the statements from code"
@@ -412,14 +878,23 @@ export default {
     {
      "id": "value",
      "max": null,
-     "min": null,
+     "min": 1.0,
      "name": "The tenant's own declared value metric",
-     "reading": "tenant.declared_metric",
+     "reading": "tenant.declared_metric_vs_target",
      "regulators": [
       "spinoff",
       "predict-verify"
      ],
      "steps": [
+      {
+       "delta": 1,
+       "file": "doctrine/spinoff.json",
+       "kind": "param",
+       "max": 12,
+       "min": 6,
+       "path": "score.min_score",
+       "what": "launch only higher-scoring ideas"
+      },
       {
        "kind": "spinoff",
        "verb": "iterate",
@@ -432,7 +907,7 @@ export default {
       }
      ],
      "unit": "per its objective",
-     "why": "A system with no measure that can be wrong cannot be improved."
+     "why": "A system with no measure that can be wrong cannot be improved. Read as the tenant's declared metric divided by its own declared target (ops/tenants/<slug>.json declared_metric, declared_target); 1.0 is on target."
     }
    ],
    "what": "Every system built on Ultrastable declares the same four variables at bootstrap; the platform loop runs them for tenant 0 only"
@@ -446,7 +921,9 @@ export default {
    "cost-guard",
    "criticality-loop",
    "deploy-workers",
+   "executor",
    "liveness",
+   "merge-lane",
    "predict-verify",
    "resilience",
    "site-deploy",
@@ -462,6 +939,8 @@ export default {
   "actions-budget",
   "agent-executor",
   "agent-interop",
+  "backup-drill",
+  "base-rates-beat",
   "blindspots",
   "branch-reaper",
   "branch-sweep",
@@ -469,11 +948,13 @@ export default {
   "ciwatch",
   "claims",
   "claims-conformance",
+  "cleanroom",
   "code-agents",
   "components",
   "containment-boundary",
   "core-instance-sync",
   "cost-guard",
+  "coverage",
   "criticality-loop",
   "dashboard-snapshot",
   "demo-video",
@@ -486,8 +967,12 @@ export default {
   "executor",
   "executor-session",
   "failure-audit",
+  "findable",
   "first-run",
+  "fleet",
   "fleet-lane",
+  "fleet-map",
+  "funding-maintenance",
   "funding-outreach",
   "funding-verify",
   "gap-register",
@@ -496,26 +981,35 @@ export default {
   "host-sync",
   "hosts",
   "ignition-ladder",
+  "improve",
   "index-refresh",
   "insight-loop",
+  "intent-yield",
   "issue-loop",
   "issue-triage",
+  "issues",
   "launch",
   "lifecycle",
   "liveness",
   "loop-proof",
   "loop-registry",
+  "managers",
   "market-gaps",
   "memory-fresh",
   "merge-lane",
   "open-loop-sweeper",
+  "open-questions-beat",
+  "openstd",
   "org-profile",
   "orphan-artifacts",
+  "outcome-watch",
+  "outreach",
   "outreach-send",
   "planning-roadmap",
   "platform-core-tests",
   "plussing",
   "predict-verify",
+  "product-manager",
   "product-manager-pass",
   "promote",
   "provenance-loop",
@@ -524,6 +1018,9 @@ export default {
   "qnfo-sauce",
   "recognition-lint",
   "regen-generated",
+  "replication-ledger-beat",
+  "replication-ledger-openalex",
+  "research",
   "resilience",
   "retriage",
   "role-customer-success",
@@ -546,29 +1043,46 @@ export default {
   "role-uiux-manager",
   "running-system",
   "scout",
+  "seed-launch",
   "server-side-only",
   "session-reaper",
   "site-deploy",
+  "smoke-live",
   "social-post",
   "spinoff",
   "strange-loop-hygiene",
+  "supply-chain",
+  "temporal",
+  "tenant-repos",
   "tenant-sync",
   "terms-crosswalk",
+  "thought",
   "tick-heartbeat",
   "transparency",
   "triggers",
   "trust-ledger",
+  "uiux",
   "uiux-loop",
   "ultrastability-loop",
   "ultrastable-agents",
+  "ultrastable-base-rates",
   "ultrastable-dashboard",
+  "ultrastable-open-questions",
+  "ultrastable-replication-ledger",
   "ultrastable-site",
+  "ultrastable-spinoffs",
   "ultrastable-tenants",
   "ultrastable-tick",
+  "ultrastable-unlearn",
+  "ultrastable-what-works",
   "unknowns",
+  "unlearn-beat",
   "watchdog",
+  "what-works-beat",
   "workers-tests",
-  "write-back"
+  "worklog",
+  "write-back",
+  "yearfail"
  ],
  "inheritance": {
   "carriers": [
@@ -820,6 +1334,7 @@ export default {
     "workflows": [
      "org-manage",
      "org-settings",
+     "pages-enable",
      "org-profile-probe"
     ]
    },
@@ -1117,7 +1632,7 @@ export default {
     "closing_probe": "file:foundation/fleet.py",
     "id": "fleet-lane",
     "kind": "tick",
-    "owner": "system",
+    "owner": "program-manager",
     "server_owner": "github-actions",
     "sla": "1d",
     "summary": "One queue, one merge lane and one drift loop across every org repository; residual items of finished threads are probed until they pass.",
@@ -1294,7 +1809,7 @@ export default {
     "workflows": []
    },
    {
-    "closing_probe": "grep:foundation/failure_audit.py::def run_detector",
+    "closing_probe": "grep:foundation/failure_audit.py::def coverage",
     "id": "failure-audit",
     "kind": "governance",
     "owner": "operations",
@@ -1423,7 +1938,7 @@ export default {
     "closing_probe": "file:doctrine/cost.json",
     "id": "cost-guard",
     "kind": "probe",
-    "owner": "operations",
+    "owner": "infrastructure-manager",
     "server_owner": "github-actions",
     "sla": "1d",
     "summary": "Reads D1 rows read and Workers AI neurons daily, compares with budgets in doctrine/cost.json, files a queue item per breach.",
@@ -1436,7 +1951,7 @@ export default {
     "closing_probe": "file:ops/deploys.jsonl",
     "id": "deploy-workers",
     "kind": "probe",
-    "owner": "operations",
+    "owner": "infrastructure-manager",
     "server_owner": "github-actions",
     "sla": "1d",
     "summary": "Every merge deploys the tick and dashboard Workers and verifies the live code equals the commit (DEPLOY-ALL-1); the count of verified deploys in ops/deploys.jsonl is the criticality measure. DEPLOY-OIDC-1: deploy-ultrastable.yml deploys the ultrastable account through the ultrastable-site OIDC endpoint (no stored Cloudflare secret).",
@@ -1567,7 +2082,7 @@ export default {
     "closing_probe": "grep:seed/worker/src/critloop.js::export async function controlStep",
     "id": "criticality-loop",
     "kind": "governance",
-    "owner": "operations",
+    "owner": "program-manager",
     "server_owner": "ultrastable-tick",
     "sla": "10m",
     "summary": "k_eff is acted on, not only measured: after three subcritical beats the tick Worker's dispatch lever moves to raise-only, the move carries the prediction 'k_eff > k within 24 h', a miss reverts it and files CRIT-LEVER, a stall files CRIT-STALL; one criticality_history row per tick is the loop's clock.",
@@ -1583,7 +2098,7 @@ export default {
     "owner": "operations",
     "server_owner": "ultrastable-tick",
     "sla": "24h",
-    "summary": "Ashby's second loop: every tick reads each essential variable against its bounds; one out of bounds for two ticks takes one discrete step (a parameter change within limits, or a restructure item), kept only if the variable returns, otherwise undone and the next step taken; an exhausted ladder files a redesign item.",
+    "summary": "Ashby's second loop: every tick reads each essential variable against its bounds; one out of bounds for two ticks takes one discrete step (a parameter change within limits, or a restructure item), kept only if the variable returns, otherwise undone and the next step taken; once the ladder is spent it keeps drawing untried parameter values until one holds (ASHBY-SEARCH-1), and files a redesign item only when the range is spent.",
     "trigger": "daily cost-guard workflow and the criticality tick",
     "workflows": []
    },
@@ -1594,7 +2109,7 @@ export default {
     "owner": "operations",
     "server_owner": "github-actions",
     "sla": "1d",
-    "summary": "No remote branch carries work main lacks. Every branch gets one recorded disposition (merged, superseded, ported as a PORT-BRANCH item, rejected on purpose, or state): generated-file conflicts resolve by rule, a merge that breaks the gate is undone, merged branches are pruned. Closes the blind spot of the session reaper, which only watched agent/ and claude/ branches.",
+    "summary": "No remote branch carries work main lacks. Every branch gets one recorded disposition (merged, superseded, ported as a PORT-BRANCH item, rejected on purpose, or state): generated-file conflicts resolve by rule, a merge that breaks the gate is undone, merged branches are pruned, and a ported branch is moved to refs/archive/ so it leaves the branch list while its PORT-BRANCH item stays open (BRANCH-SWEEP-3). Closes the blind spot of the session reaper, which only watched agent/ and claude/ branches.",
     "trigger": "daily workflow and every lane run",
     "workflows": [
      "branchsweep"
@@ -1626,7 +2141,7 @@ export default {
     "closing_probe": "grep:foundation/publication.py::def check",
     "id": "publication-guard",
     "kind": "governance",
-    "owner": "operations",
+    "owner": "legal-ip-manager",
     "server_owner": "github-actions",
     "sla": "1d",
     "summary": "Every public repository keeps LICENSE (canonical blob), NOTICE, COMMERCIAL-TERMS.md, CITATION.cff, SECURITY.md, no case-colliding paths, the SPDX header on new source (shrink-only baseline) and no personal email or local path. Cross-repo copies are drift-checked by fleet. Procedure of the pre-publication audit is data in doctrine/publication.json.",
@@ -1753,6 +2268,32 @@ export default {
     ]
    },
    {
+    "closing_probe": "grep:foundation/tenantrepos.py::def check",
+    "id": "tenant-repos",
+    "kind": "governance",
+    "owner": "operations",
+    "server_owner": "github-actions",
+    "sla": "1d",
+    "summary": "Every tenant app lives in its own repository (TENANT-REPO-1): a tenant registered as moving gets its repository created from its folder's history with vendored core files, and every moved tenant's worker is rebuilt from its repository's main whenever that main moves past the last deployed commit.",
+    "trigger": "daily workflow, every push to doctrine/tenant-repos.json, and dispatch",
+    "workflows": [
+     "tenant-repos"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/fleetmap.py::def drift",
+    "id": "fleet-map",
+    "kind": "governance",
+    "owner": "operations",
+    "server_owner": "github-actions",
+    "sla": "1d",
+    "summary": "One map of every repository of the org (FLEET-MAP-1): each copy names its source and its sync, the template repository is published from seed/ without overwriting work done there, and every copy is read against its source daily; a copy that differs or cannot be read is an item, never assumed equal.",
+    "trigger": "every push to seed/ on main, daily workflow, and dispatch",
+    "workflows": [
+     "template-publish"
+    ]
+   },
+   {
     "closing_probe": "grep:scripts/regen_generated.py::def run_all",
     "id": "regen-generated",
     "kind": "governance",
@@ -1788,6 +2329,248 @@ export default {
     "workflows": [
      "host-sync"
     ]
+   },
+   {
+    "closing_probe": "file:scripts/smoke_live.py",
+    "id": "smoke-live",
+    "kind": "probe",
+    "owner": "operations",
+    "server_owner": "github-actions",
+    "sla": "7d",
+    "summary": "Check every public claim against the deployed sites and file a repair item per failure.",
+    "trigger": "automatic: daily schedule",
+    "workflows": [
+     "smoke-live",
+     "owner-links-audit"
+    ]
+   },
+   {
+    "closing_probe": "file:foundation/backup.py",
+    "id": "backup-drill",
+    "kind": "probe",
+    "owner": "infrastructure-manager",
+    "server_owner": "github-actions",
+    "sla": "7d",
+    "summary": "Export every D1 database and KV namespace of the Ultrastable account weekly and prove a restore.",
+    "trigger": "automatic: weekly schedule",
+    "workflows": [
+     "backup-drill"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/research.py::def experiments",
+    "id": "research",
+    "kind": "governance",
+    "owner": "research-publisher",
+    "server_owner": "github-actions",
+    "sla": "7d",
+    "summary": "RESEARCH-1: Ultrastable's own R&D department: outside studies are ingested as findings mapped to mechanisms and metrics, each finding is measured from the system's ledgers, a finding not met files a Q-RES item whose closing probe is the measurement, experiments settle and reopen, and the white papers at /research are regenerated from the measurements.",
+    "trigger": "weekly (scout.yml), after every merge for the papers (regen-generated.yml), and on demand",
+    "workflows": [
+     "scout"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/thought.py::def guard",
+    "id": "thought",
+    "kind": "governance",
+    "owner": "marketing-manager",
+    "server_owner": "github-actions",
+    "sla": "3d",
+    "summary": "THOUGHT-1: thought leadership as a closed loop. Every white paper the research loop writes becomes posts for Bluesky, Mastodon and LinkedIn that state a common belief about AI limits, what this system's own records show (numbers read from the paper) and the hook: Ultrastable runs on Ultrastable, and Practical Solutions is one system it runs. Posts land in social/calendar.json; the tick Worker's publisher and the social-post workflow drain them within social/gate.json; referrals to /research come back through the reach loop's 'paper' arm.",
+    "trigger": "daily (social-post.yml), one piece per cadence_days; a changed measured result goes first",
+    "workflows": [
+     "social-post"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/openstd.py::def drain",
+    "id": "openstd",
+    "kind": "governance",
+    "owner": "operations",
+    "server_owner": "github-actions",
+    "sla": "1d",
+    "summary": "OPEN-STANDARDS-1: formats follow registered open standards. The loop drains the shrink-only baseline a batch a day (JSON Schema on config), records CloudEvents for each run, and cuts a SemVer release with a Keep a Changelog file from Conventional Commits.",
+    "trigger": "daily workflow and on demand",
+    "workflows": [
+     "openstd"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/temporal.py::def diagnose",
+    "id": "temporal",
+    "kind": "governance",
+    "owner": "operations",
+    "server_owner": "github-actions",
+    "sla": "1d",
+    "summary": "TEMPORAL-1: time and iteration are part of the system. The loop reads the history of this repository and of each tenant into daily series per component, loop and entry, finds hotspots, neglect, stale entries, stopped loops and repeated failures from the trends, and files each into the queue that fixes it, the failure-mode audit, the pathfinder and the executor's attention weights.",
+    "trigger": "daily workflow and on demand",
+    "workflows": [
+     "temporal"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/yearfail.py::def run",
+    "id": "yearfail",
+    "kind": "governance",
+    "owner": "operations",
+    "server_owner": "github-actions",
+    "sla": "30d",
+    "summary": "YEARFAIL-1: twelve simulated months of zero input run against a scratch copy weekly; each injected failure must be detected by the system's own detectors and the fix verified; a failing month files Q-YEARFAIL-<area>.",
+    "trigger": "on demand (python3 -m foundation yearfail --apply) until the weekly workflow lands (Q-YEARFAIL-workflow)",
+    "workflows": []
+   },
+   {
+    "closing_probe": "grep:doctrine/topology.json::ultrastable/unlearn",
+    "id": "unlearn-beat",
+    "kind": "tick",
+    "owner": "product-manager",
+    "server_owner": "ultrastable-unlearn",
+    "sla": "2h",
+    "summary": "Unlearn tenant loop: the encyclopedia's evidence step resolves cited sources to DOIs (Crossref, title and year must match) and watches Europe PMC for new reviews per entry, surfacing them; the lab step labels each new review with a quote that must be in its abstract, re-grades entries from those labels, drafts candidate beliefs for /lab from new myth reviews, and runs wording trials decided by readers' shift answers; reader guesses and shift answers are measured. The coaching tool's curiosity, move, 7 and 14 day follow-up and weight re-learning run in the same beat, and its next phase opens when its gates hold (instances/unlearn/phases.json).",
+    "trigger": "cron 41 * * * * on ultrastable-unlearn; a page visit runs the beat when the cron has been silent for 2 hours",
+    "workflows": [
+     "deploy-ultrastable"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/intentyield.py::def probe",
+    "id": "intent-yield",
+    "kind": "governance",
+    "owner": "operations",
+    "server_owner": "github-actions",
+    "sla": "1d",
+    "summary": "INTENT-YIELD-1: for a given unit of human input, what is the best unit of output. Each owner directive is one intent; its own probe passing, unrestated, after 30 days is one kept outcome. Restatements are charged to the original, a directive that is not holding becomes a Q-YIELD item closed by its own probe, and /yield publishes the verdicts. No counts, no person scored.",
+    "trigger": "daily workflow and on demand",
+    "workflows": [
+     "intent-yield"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/seedlaunch.py::def check",
+    "id": "seed-launch",
+    "kind": "governance",
+    "owner": "operations",
+    "server_owner": "github-actions",
+    "sla": "8d",
+    "summary": "SEED-LAUNCH-1: every seed is built, deployed, year-gated and probed live by the system. A fresh seed from seed/ and every repository made from the seed template are launched on Ultrastable's own Cloudflare account; the year-unattended gate and a live /health probe are required.",
+    "trigger": "weekly workflow and on demand",
+    "workflows": [
+     "seed-launch"
+    ]
+   },
+   {
+    "closing_probe": "file:foundation/improve.py",
+    "id": "improve",
+    "kind": "plussing",
+    "owner": "product-manager",
+    "server_owner": "ultrastable-tick",
+    "sla": "1d",
+    "summary": "IMPROVE-1: files reach, impact and plus work every pass, escalates stalled manager tiers, settles each change on its metric.",
+    "trigger": "daily product-manager workflow",
+    "workflows": []
+   },
+   {
+    "closing_probe": "grep:foundation/findable.py::def home_gaps",
+    "id": "findable",
+    "kind": "manager",
+    "owner": "product-manager",
+    "server_owner": "github-actions",
+    "sla": "1d",
+    "summary": "FINDABLE-1: every fleet property is read daily for search and AI discoverability by open standards (robots, sitemap, llms.txt, meta description, canonical, Open Graph, schema.org JSON-LD, feed); gaps become one Q-FIND item per property and each feed is pinged to the open WebSub hub.",
+    "trigger": "daily workflow and on demand",
+    "workflows": [
+     "findable"
+    ]
+   },
+   {
+    "closing_probe": "grep:instances/replication-ledger/worker/keyless.test.mjs::the OpenAlex mirror a runner landed answers first",
+    "id": "replication-ledger-openalex",
+    "kind": "tick",
+    "owner": "product-manager",
+    "server_owner": "github-actions",
+    "sla": "1d",
+    "summary": "LEDGER-KEYLESS-1: OpenAlex refuses the Replication Ledger Worker (Cloudflare egress, no API key). A GitHub runner asks OpenAlex the beat's own questions for every finding and its discovery searches, lands the answers as instances/replication-ledger/worker/data/openalex.json, and redeploys the Worker, whose beat reads them as a route through the same verbatim-quote guard; in between, the beat's keyless routes (Europe PMC, Crossref, Semantic Scholar) answer.",
+    "trigger": "daily workflow ledger-openalex.yml and on demand",
+    "workflows": [
+     "ledger-openalex"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/managers.py::def check",
+    "id": "managers",
+    "kind": "governance",
+    "owner": "org-designer",
+    "server_owner": "ultrastable-tick",
+    "sla": "1d",
+    "summary": "MANAGERS-1: every manager role is a running loop that owns code. One register (seed/autonomy/managers.json) says which managers a system runs; the tick hires every switched-on manager that has no runtime row, the check fails a role with no loop, code, clock or probe, and the live reading names managers that are missing or stopped.",
+    "trigger": "every change (checks.yml), every tick (reconcile step hires missing managers), every failure-audit pass (detector managers-live)",
+    "workflows": []
+   },
+   {
+    "closing_probe": "grep:foundation/supplychain.py::def probe",
+    "id": "supply-chain",
+    "kind": "governance",
+    "owner": "staff",
+    "server_owner": "github-actions",
+    "sla": "7d",
+    "summary": "STANDARDS-1: OpenSSF Scorecard and the SPDX SBOM from GitHub's dependency graph are read weekly; each check under the floor and each package outside the licence policy becomes a Q-STD-SC-* item closed by the next reading. The reading itself is written to ops/supply-chain.json by the first run.",
+    "trigger": "weekly (supply-chain.yml) and on demand",
+    "workflows": [
+     "supply-chain"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/cleanroom.py::def run",
+    "id": "cleanroom",
+    "kind": "governance",
+    "owner": "operations",
+    "server_owner": "github-actions",
+    "sla": "1d",
+    "summary": "CLEANROOM-1 and COHERENCE-1: a sandbox system is built from nothing but seed/ and an idea, boots, runs a simulated day and tears itself down; every capability that does not come up with zero human steps becomes a Q-CLEANROOM item. The same run checks that the agent files in the satellite repositories match their generator.",
+    "trigger": "daily workflow, every push to main that touches seed/, and on demand",
+    "workflows": [
+     "cleanroom"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/worklog.py::def reap",
+    "id": "worklog",
+    "kind": "governance",
+    "owner": "operations",
+    "server_owner": "ultrastable-tick",
+    "sla": "1h",
+    "summary": "WORK-RECORD-1: every request and session task is a work issue; records silent past stale_hours go back to the server lane with their next step.",
+    "trigger": "ultrastable-tick dispatch, lane runs, work-issue edits, daily backstop",
+    "workflows": [
+     "worklog"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/outcomewatch.py::def judge",
+    "id": "outcome-watch",
+    "kind": "governance",
+    "owner": "program-manager",
+    "server_owner": "github-actions",
+    "sla": "1 d",
+    "summary": "The program, project and portfolio managers judge each tenant's OUTCOMES on its live feed: a metric that does not move over its stall window is a failure whatever the loops report; a stalled outcome files an item, an item whose delivery does not advance is escalated inside the system, and the portfolio allocation shifts ranker effort to the stalled tenants.",
+    "trigger": "daily (outcome-watch.yml)",
+    "workflows": [
+     "outcome-watch"
+    ]
+   },
+   {
+    "closing_probe": "grep:foundation/coverage.py::def run",
+    "id": "coverage",
+    "kind": "governance",
+    "owner": "portfolio-manager",
+    "server_owner": "github-actions",
+    "sla": "1 d",
+    "summary": "Every app and component (repositories, workflows, sites, workers, tenant feeds, loops, manager roles) is derived from the fleet map, GitHub, the loop registry and the manager roles, and read by one live probe per kind; a failing or unprobed component files a fix item that closes only on a healthy live reading, and the coverage figure (monitored of total) is recorded each run.",
+    "trigger": "daily (coverage.yml)",
+    "workflows": [
+     "coverage"
+    ]
    }
   ],
   "workers": [
@@ -1810,6 +2593,30 @@ export default {
    {
     "id": "ultrastable-tenants",
     "state": "live"
+   },
+   {
+    "id": "ultrastable-unlearn",
+    "state": "live"
+   },
+   {
+    "id": "ultrastable-what-works",
+    "state": "live"
+   },
+   {
+    "id": "ultrastable-spinoffs",
+    "state": "live"
+   },
+   {
+    "id": "ultrastable-replication-ledger",
+    "state": "live"
+   },
+   {
+    "id": "ultrastable-base-rates",
+    "state": "live"
+   },
+   {
+    "id": "ultrastable-open-questions",
+    "state": "live"
    }
   ],
   "workflows": [
@@ -1823,6 +2630,12 @@ export default {
     "id": "actions-budget",
     "loops": [
      "actions-budget"
+    ]
+   },
+   {
+    "id": "backup-drill",
+    "loops": [
+     "backup-drill"
     ]
    },
    {
@@ -1857,9 +2670,21 @@ export default {
     ]
    },
    {
+    "id": "cleanroom",
+    "loops": [
+     "cleanroom"
+    ]
+   },
+   {
     "id": "cost-guard",
     "loops": [
      "cost-guard"
+    ]
+   },
+   {
+    "id": "coverage",
+    "loops": [
+     "coverage"
     ]
    },
    {
@@ -1889,7 +2714,8 @@ export default {
    {
     "id": "deploy-ultrastable",
     "loops": [
-     "deploy-workers"
+     "deploy-workers",
+     "unlearn-beat"
     ]
    },
    {
@@ -1911,6 +2737,12 @@ export default {
     "id": "failure-audit",
     "loops": [
      "failure-audit"
+    ]
+   },
+   {
+    "id": "findable",
+    "loops": [
+     "findable"
     ]
    },
    {
@@ -1944,6 +2776,12 @@ export default {
     ]
    },
    {
+    "id": "intent-yield",
+    "loops": [
+     "intent-yield"
+    ]
+   },
+   {
     "id": "issueloop",
     "loops": [
      "issue-loop"
@@ -1962,6 +2800,12 @@ export default {
     ]
    },
    {
+    "id": "ledger-openalex",
+    "loops": [
+     "replication-ledger-openalex"
+    ]
+   },
+   {
     "id": "loop",
     "loops": [
      "launch"
@@ -1971,6 +2815,12 @@ export default {
     "id": "mcp-registry",
     "loops": [
      "promote"
+    ]
+   },
+   {
+    "id": "openstd",
+    "loops": [
+     "openstd"
     ]
    },
    {
@@ -1992,9 +2842,27 @@ export default {
     ]
    },
    {
+    "id": "outcome-watch",
+    "loops": [
+     "outcome-watch"
+    ]
+   },
+   {
     "id": "outreach",
     "loops": [
      "funding-outreach"
+    ]
+   },
+   {
+    "id": "owner-links-audit",
+    "loops": [
+     "smoke-live"
+    ]
+   },
+   {
+    "id": "pages-enable",
+    "loops": [
+     "org-profile"
     ]
    },
    {
@@ -2027,7 +2895,14 @@ export default {
    {
     "id": "scout",
     "loops": [
-     "scout"
+     "scout",
+     "research"
+    ]
+   },
+   {
+    "id": "seed-launch",
+    "loops": [
+     "seed-launch"
     ]
    },
    {
@@ -2037,15 +2912,46 @@ export default {
     ]
    },
    {
+    "id": "smoke-live",
+    "loops": [
+     "smoke-live"
+    ]
+   },
+   {
     "id": "social-post",
     "loops": [
-     "social-post"
+     "social-post",
+     "thought"
     ]
    },
    {
     "id": "spinoff",
     "loops": [
      "spinoff"
+    ]
+   },
+   {
+    "id": "supply-chain",
+    "loops": [
+     "supply-chain"
+    ]
+   },
+   {
+    "id": "template-publish",
+    "loops": [
+     "fleet-map"
+    ]
+   },
+   {
+    "id": "temporal",
+    "loops": [
+     "temporal"
+    ]
+   },
+   {
+    "id": "tenant-repos",
+    "loops": [
+     "tenant-repos"
     ]
    },
    {
@@ -2083,123 +2989,297 @@ export default {
     "loops": [
      "workers-tests"
     ]
+   },
+   {
+    "id": "worklog",
+    "loops": [
+     "worklog"
+    ]
    }
   ]
  },
  "readings": {
+  "access-check:claims_drift": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": true,
+   "value": null
+  },
+  "access-check:spend": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 17.68
+  },
+  "access-check:uptime": {
+   "at": "2026-11-25T20:54:49Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.0
+  },
+  "access-check:value": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.0
+  },
+  "air-quality:claims_drift": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": true,
+   "value": null
+  },
+  "air-quality:spend": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 17.68
+  },
+  "air-quality:uptime": {
+   "at": "2026-11-25T20:54:49Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.0
+  },
+  "air-quality:value": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.0
+  },
   "blindspot:claims_drift": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "blindspot:spend": {
-   "at": "2026-11-19T01:41:16Z",
-   "in_bounds": false,
-   "unmeasured": true,
-   "value": null
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": true,
+   "unmeasured": false,
+   "value": 0.884
   },
   "blindspot:uptime": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-11-25T20:54:49Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 0.0
   },
   "blindspot:value": {
-   "at": "2026-11-19T01:41:16Z",
-   "in_bounds": false,
-   "unmeasured": true,
-   "value": null
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": true,
+   "unmeasured": false,
+   "value": 2.02
   },
   "claims_drift": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": true,
    "unmeasured": false,
    "value": 0
   },
+  "country-snapshot:claims_drift": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": true,
+   "value": null
+  },
+  "country-snapshot:spend": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 17.68
+  },
+  "country-snapshot:uptime": {
+   "at": "2026-11-25T20:54:49Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.0
+  },
+  "country-snapshot:value": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.0
+  },
   "deploy_health": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": true,
    "unmeasured": false,
    "value": 1.0
+  },
+  "free-tier-meter:claims_drift": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": true,
+   "value": null
+  },
+  "free-tier-meter:spend": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 17.68
+  },
+  "free-tier-meter:uptime": {
+   "at": "2026-11-25T20:54:49Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.0
+  },
+  "free-tier-meter:value": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": true,
+   "value": null
   },
   "happy_paths": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": true,
    "unmeasured": false,
    "value": 1.0
   },
+  "lessons_enforced": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.769
+  },
+  "loop-ledger:claims_drift": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": true,
+   "value": null
+  },
+  "loop-ledger:spend": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": true,
+   "value": null
+  },
+  "loop-ledger:uptime": {
+   "at": "2026-11-25T20:54:49Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.0
+  },
+  "loop-ledger:value": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": true,
+   "value": null
+  },
   "numbers-board:claims_drift": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "numbers-board:spend": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": false,
-   "unmeasured": true,
-   "value": null
+   "unmeasured": false,
+   "value": 17.68
   },
   "numbers-board:uptime": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-11-25T20:54:49Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 0.0
   },
   "numbers-board:value": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
+  "owner_interventions": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 52
+  },
   "portfolio-board:claims_drift": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
   },
   "portfolio-board:spend": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": false,
-   "unmeasured": true,
-   "value": null
+   "unmeasured": false,
+   "value": 17.68
   },
   "portfolio-board:uptime": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-11-25T20:54:49Z",
    "in_bounds": false,
    "unmeasured": false,
    "value": 0.0
   },
   "portfolio-board:value": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": false,
    "unmeasured": true,
    "value": null
+  },
+  "research_in_code": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.6
+  },
+  "second_loop_keep_rate": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.067
+  },
+  "self_shipping": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.786
+  },
+  "spec_quality": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 0.773
   },
   "spend": {
-   "at": "2026-11-19T01:41:16Z",
-   "in_bounds": false,
-   "unmeasured": true,
-   "value": null
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": true,
+   "unmeasured": false,
+   "value": 0.884
   },
   "stalled_clocks": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": false,
+   "unmeasured": false,
+   "value": 5
+  },
+  "survival_levels": {
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": true,
    "unmeasured": false,
-   "value": 0
+   "value": 3
   },
   "ui_findings": {
-   "at": "2026-11-19T01:41:16Z",
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": true,
    "unmeasured": false,
    "value": 0
   },
-  "value": {
-   "at": "2026-11-19T01:41:16Z",
+  "unattended_horizon": {
+   "at": "2026-12-02T21:10:03Z",
    "in_bounds": true,
    "unmeasured": false,
-   "value": 37.387
+   "value": 730
+  },
+  "value": {
+   "at": "2026-12-02T21:10:03Z",
+   "in_bounds": true,
+   "unmeasured": false,
+   "value": 184.389
   }
  },
  "self": {
@@ -2232,7 +3312,18 @@ export default {
   "ledger": "ops/ultrastability.jsonl",
   "parameters": [
    "doctrine/clocks.json:chain.max_runs_per_day",
-   "doctrine/resilience.json:stalled_after_intervals"
+   "doctrine/priorities.json:goals.#repair-claims.weight",
+   "doctrine/priorities.json:goals.#repair-deploys.weight",
+   "doctrine/priorities.json:goals.#repair-ui.weight",
+   "doctrine/priorities.json:goals.#self-shipping.weight",
+   "doctrine/priorities.json:goals.#unattended-year.weight",
+   "doctrine/resilience.json:stalled_after_intervals",
+   "doctrine/spinoff.json:budget.max_launches_per_day",
+   "doctrine/spinoff.json:budget.max_live",
+   "doctrine/spinoff.json:budget.max_requests_per_app_per_day",
+   "doctrine/spinoff.json:score.min_score",
+   "doctrine/ultrastability.json:patience_ticks",
+   "doctrine/ultrastability.json:settle_ticks"
   ],
   "patience_ticks": 2,
   "settle_ticks": 3,

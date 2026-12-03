@@ -5,17 +5,27 @@
 // recorded in the tick's errors and as a backlog item; the remaining steps still run.
 
 import { ensureLedger } from './budget.js';
+import { readSwitches, offReason, ACTION_STEPS } from './switches.js';  // KILL-SWITCH-1
 import { over_budget } from './costsample.js';
+import { beatStats24h } from './beatstats.js';  // READ-BUDGET-9
+import { readSpend, dueEvery } from './spend.js';  // SPEND-SOFT-1
+import { planOf } from './budget.js';  // PLAN-1
 import { freeTierLevel } from './freetier.js';  // FREE-TIER-1: the daily account-wide free-plan level gates the tick  // Q-LESSON-COST-SAMPLE-ACT: a D1 rows-read breach holds the tick lean  // ORIGINATE-CAP-1: the daily cap is counted in the budget ledger
 import { criticalityStep } from './criticality.js';
 import { pickForRole } from './critloop.js';
 import { selfAuditStep, loopBreak } from './selfaudit.js';
 import { unknownsStep } from './unknowns.js';
-import { goalsStep, seedGoals } from './goals.js';  // GOALS-1
+import { goalsStep, seedGoals, largestJoint } from './goals.js';  // GOALS-1
+import { itemChain } from './chain.js';  // ASHBY-MARKOV-LIVE-1
+import { varietyReading } from './regulation.js';  // ASHBY-KERNEL-1
+import { planStep } from './planner.js';  // PLAN-1
 import { migrateStep } from './migrate.js';
 import { executeStep, claimsReleasedUnworked24h } from './doer.js';
 import { pulseStep, tickCadenceMin } from './pulse.js';
 import { ignitionStep } from './ignition.js';
+import { secondGoalStep } from './secondloop.js';  // SECOND-LOOP-KERNEL-1
+import { ensureSchema as ensureCredentialSchema } from './auth/store.js';  // CONNECTOR-HEALTH-1
+import { hireStep, isOff } from './managers.js';  // MANAGERS-1: the register hires; an off manager is not dispatched
 import { OWN_SQL, tenantOf } from './tenant.js';  // Q-TENANT-row-isolation: a runtime acts only on rows with tenant_id NULL (own) or its own slug
 
 const TERMINAL = ['done', 'superseded', 'cancelled'];
@@ -38,22 +48,22 @@ function iso(d) { return d.toISOString().replace('T', ' ').slice(0, 19); }
 
 // Built-in metrics a prediction can name. Each returns a number.
 export const METRICS = {
+  items_stuck_absorbing: (db, now) => itemChain(db, now).then(r => r.n).catch(() => 0),  // ASHBY-MARKOV-LIVE-1: open items whose last outcome is a state items never leave (chain.js)
+  stalled_systems: db => first(db, `SELECT COUNT(*) AS n FROM progress_cadence WHERE state = 'stalled'`).then(r => r.n, () => 0),  // PROGRESS-1: systems that shipped nothing visible for two of their declared intervals; no table yet reads 0
   tick_runs_completed_1h: (db, now) => first(db,
     `SELECT COUNT(*) AS n FROM tick_runs WHERE finished_at >= ? AND steps_completed = steps_total`,
     iso(new Date(now - 3600e3))).then(r => r.n),
   // PACE-1: speed is measured, not asserted. beats_24h is how many loop runs the clock recorded; beats_productive_share_24h is the share of
   // them that finished ok and returned something (an empty result {}, [] or null is an idle run). Both read loop_beats; a Worker whose table does
   // not exist yet reports 0, never throws.
-  beats_24h: (db, now) => first(db, `SELECT COUNT(*) AS n FROM loop_beats WHERE started_at >= ?`, iso(new Date(now - 86400e3))).then(r => r.n).catch(() => 0),
-  beats_productive_share_24h: (db, now) => first(db,
-    `SELECT COUNT(*) AS n, SUM(CASE WHEN ok = 1 AND detail IS NOT NULL AND detail NOT IN ('null','{}','[]') AND detail NOT LIKE '{"paced"%' THEN 1 ELSE 0 END) AS p FROM loop_beats WHERE started_at >= ?`,
-    iso(new Date(now - 86400e3))).then(r => (r.n ? Math.round(1000 * (r.p || 0) / r.n) / 1000 : 0)).catch(() => 0),
+  // READ-BUDGET-9: the three loop_beats metrics share one cached reading (beatstats.js) instead of one 24 h scan each, every tick.
+  beats_24h: (db, now) => beatStats24h(db, now).then(r => r.n).catch(() => 0),
+  beats_productive_share_24h: (db, now) => beatStats24h(db, now).then(r => (r.n ? Math.round(1000 * r.productive / r.n) / 1000 : 0)).catch(() => 0),
   // PACE-2: cost per day against the free plan. The largest share of any free daily limit used today (freetier.js samples; 1 = the whole free day).
   // No fresh sample is 0 here and stays visible as its own breach in freetier.js, never as a healthy cost.
   free_tier_peak_share: (db, now) => freeTierLevel(db, now).then(l => Math.round(1000 * Math.max(0, ...Object.values((l && l.resources) || {}).map(r => Number(r.frac)).filter(Number.isFinite))) / 1000).catch(() => 0),
   // GOALS-1: the share of loops that closed (an ok run in at least 90% of their runs) in the last 24 h. A loop with no run is not counted: pulse.js reports the missing ones.
-  loops_closing_share_24h: (db, now) => first(db, `SELECT COUNT(*) AS n, SUM(CASE WHEN good >= 0.9 THEN 1 ELSE 0 END) AS c FROM (SELECT loop, 1.0 * SUM(CASE WHEN ok = 1 THEN 1 ELSE 0 END) / COUNT(*) AS good FROM loop_beats WHERE started_at >= ? AND finished_at IS NOT NULL GROUP BY loop)`,
-    iso(new Date(now - 86400e3))).then(r => (r.n ? Math.round(1000 * (r.c || 0) / r.n) / 1000 : 0)).catch(() => 0),
+  loops_closing_share_24h: (db, now) => beatStats24h(db, now).then(r => { const f = r.loops.filter(l => l.finished > 0); return f.length ? Math.round(1000 * f.filter(l => l.ok_runs / l.finished >= 0.9).length / f.length) / 1000 : 0; }).catch(() => 0),
   goal_tenants: (db) => first(db, `SELECT COUNT(DISTINCT tenant) AS n FROM goals WHERE tenant != 'core' AND status = 'active'`).then(r => r.n).catch(() => 0),
   items_done: (db, now, tenant) => first(db, `SELECT COUNT(*) AS n FROM items WHERE status='done' AND ${OWN_SQL()}`, tenantOf(tenant)).then(r => r.n),
   open_gate_cards: (db, now, tenant) => first(db, `SELECT COUNT(*) AS n FROM gate_cards WHERE status='open' AND ${OWN_SQL()}`, tenantOf(tenant)).then(r => r.n),
@@ -63,12 +73,30 @@ export const METRICS = {
   // An objective with no probe-backed target metric is not instrumented; the agents do not yet know how to tell whether they are winning.
   objectives_without_probe: (db) => first(db,
     `SELECT COUNT(*) AS n FROM objectives o WHERE o.tenant_id IS NULL AND NOT EXISTS (SELECT 1 FROM metrics m WHERE m.tenant_id IS NULL AND m.objective_id = o.id AND m.kind = 'target' AND m.source IN ('builtin','sql','http'))`).then(r => r.n),
+  // ADMIT-1 red team (2026-11-25): nothing watched D1 growth; a database that reaches its size limit refuses every write and the whole loop stops.
+  // The share of the free plan's per-database limit this database uses, from D1's own size_after (PRAGMA page_count on a SQLite shim). Unreadable is
+  // NaN, which the measure step counts as a breach, never as a healthy 0.
+  db_size_share: (db) => dbSizeBytes(db).then(b => (Number.isFinite(b) && b > 0 ? Math.round(1000 * b / DB_LIMIT_BYTES) / 1000 : NaN)),
   metrics_in_breach: (db) => first(db, `SELECT COUNT(*) AS n FROM metrics WHERE breached = 1 AND tenant_id IS NULL`).then(r => r.n),
   claims_released_unworked_24h: claimsReleasedUnworked24h,  // DOER-1 (workers#173): target 0
+  // ASHBY-KERNEL-1 (W. Ross Ashby's journal, law of requisite variety): the disturbance classes of the last 14 days that no response held (a fix
+  // item open past 72 h). NaN when the queue cannot be read, which the measure step counts as a breach, never as a healthy 0.
+  unregulated_disturbances_14d: (db, now, tenant) => varietyReading(db, now, tenant).then(v => v.uncovered_n, () => NaN),
+  // The largest set of step-functions that can only be judged together (declared links plus confirmed upsets); above 8 a whole adapts too slowly.
+  largest_joint_component: (db, now) => largestJoint(db, now).catch(() => NaN),
   silent_drops_7d: (db, now) => first(db,
     `SELECT COUNT(*) AS n FROM outcomes WHERE result='silent_drop' AND at >= ?`,
     iso(new Date(now - 7 * 86400e3))).then(r => r.n),
 };
+
+export const DB_LIMIT_BYTES = 500e6;  // D1 per-database limit on the Workers Free plan (10 GB on Paid); the smaller one, so the guard holds on either
+export async function dbSizeBytes(db) {
+  const r = await db.prepare('SELECT 1 AS n').all().catch(() => null);
+  const m = Number(r && r.meta && r.meta.size_after);
+  if (Number.isFinite(m) && m > 0) return m;
+  try { const c = await db.prepare('PRAGMA page_count').first(), z = await db.prepare('PRAGMA page_size').first(); return Number(c && c.page_count) * Number(z && z.page_size); }
+  catch (e) { return NaN; }  // allow-silent: no reading is NaN, a breach in measure, never a pass
+}
 
 export function reliability(successes, outcomes, trust) {
   const w = trust.prior_weight, b = trust.baseline;
@@ -138,8 +166,16 @@ export const LIVENESS = [
   ['M-no-drops', 'silent drops in the last 7 days', 'silent_drops_7d', '<=', 0, 0, 'portfolio-manager', 'An item left the active set with no disposition. Find it and give it one.'],
   ['M-pace', 'share of loop runs in 24 hours that returned work (idle runs are not progress)', 'beats_productive_share_24h', '>=', 0.05, 24, 'operations', 'Most loop runs return nothing. Lengthen the cadence of idle loops and shorten productive ones (core/pace plan).'],
   ['M-cost', 'largest share of a free daily limit used today (1 = the whole free day)', 'free_tier_peak_share', '<=', 0.8, 0, 'operations', 'A free daily limit is nearly spent. Lengthen idle loops (pace.json) and cut the heaviest reader before the plan sheds work.'],
+  ['M-storage', 'share of the per-database size limit this D1 uses (1 = full: every write refused)', 'db_size_share', '<=', 0.6, 0, 'operations', 'The database is past 60% of its size limit. Check retention (autonomy/retention.json), seal and prune the audit chain, and move bulk history to R2 before writes are refused.'],
   ['M-instrumented', 'objectives without a probe-backed target metric', 'objectives_without_probe', '<=', 0, 1, 'product-manager', 'Insert a target metric with a builtin, sql or http probe for the objective.'],
 ];
+
+// CONNECTOR-HEALTH-1: the consent page a reconnect card links to. Both GitHub credentials share one screen.
+export function reconnectLink(ctx, provider) {
+  const origin = String((ctx.env && ctx.env.PUBLIC_ORIGIN) || '').replace(/\/$/, '');
+  const name = String(provider).replace(/^oauth:/, '');  // credential rows carry the oauth: prefix; the consent routes do not
+  return `${origin}/connect/${name.startsWith('github') ? 'github' : name.startsWith('mcp:') ? 'mcp' : encodeURIComponent(name)}`;
+}
 
 export const STEPS = {
   // Every item that left the active set has a disposition; items whose trigger is done become ready.
@@ -151,9 +187,13 @@ export const STEPS = {
       await run(db, `UPDATE items SET status='open', updated_at=? WHERE id=?`, ctx.nowIso, d.id);
       await run(db, `INSERT INTO outcomes (item_id, surface, action_class, result, evidence) VALUES (?, 'work_tracker', 'create_update_close', 'silent_drop', 'reopened by reconcile: no disposition')`, d.id);
     }
+    // READ-BUDGET-11 (measured 2026-11-30, 04:00 hour): `trigger_on IN (SELECT id FROM items WHERE status='done')` read every done item on every
+    // call: 327 rows a call, 20,928 in the hour, the largest reader left after the snapshot storm. The same test by primary key reads one row
+    // per open item that has a trigger.
     const r = await run(db, `UPDATE items SET status='ready', updated_at=?
-      WHERE status='open' AND ${OWN_SQL()} AND (trigger_on IS NULL OR trigger_on IN (SELECT id FROM items WHERE status='done' AND ${OWN_SQL()}))`, ctx.nowIso, T, T);
+      WHERE status='open' AND ${OWN_SQL()} AND (trigger_on IS NULL OR EXISTS (SELECT 1 FROM items d WHERE d.id = items.trigger_on AND d.status='done' AND (d.tenant_id IS NULL OR d.tenant_id = ?)))`, ctx.nowIso, T, T);
     ctx.notes.push(`reconciled: ${drops.length} reopened, ${r.meta?.changes ?? 0} became ready`);
+    await hireStep(db, ctx);  // MANAGERS-1: every manager that is on in the register has a runtime row before dispatch
   },
 
   // Claims with no heartbeat for claim_ttl_minutes are released so work never stalls.
@@ -168,6 +208,33 @@ export const STEPS = {
     if (stale.length) ctx.notes.push(`released ${stale.length} stale claim(s)`);
   },
 
+  // CONNECTOR-HEALTH-1: every linked connector is read each tick (no new cron): last_ok, expires_at and the result of the refresh attempt
+  // refreshDue made just before this tick. A connector whose last two refresh attempts both failed raises one reconnect card whose button is
+  // its consent link; probe_gates closes the card when the connector is ok again. Default in effect: every other loop keeps running.
+  async connector_health(db, ctx) {
+    await ensureCredentialSchema(db);
+    const T = tenantOf(ctx), nowMs = Date.parse(ctx.nowIso), report = [];
+    for (const c of await all(db, `SELECT tenant, provider, status, expires_at, last_error FROM credentials ORDER BY provider LIMIT 50`)) {
+      const ev = await all(db, `SELECT event, at FROM credential_events WHERE tenant = ? AND provider = ? ORDER BY id DESC LIMIT 5`, c.tenant, c.provider);
+      const okEv = ev.find(e => e.event === 'refreshed' || e.event === 'minted');
+      let failures = 0; for (const e of ev) { if (e.event === 'failed') failures++; else break; }
+      const connector = { provider: c.provider, status: c.status, last_ok: okEv ? okEv.at : null, expires_at: c.expires_at || null, expires_in_h: c.expires_at ? Math.round((Date.parse(c.expires_at) - nowMs) / 36e5) : null, failures };
+      report.push(connector);
+      if (failures < 2) continue;
+      const id = `GATE-RECONNECT-${c.provider}`, link = reconnectLink(ctx, c.provider);
+      const g = await first(db, `SELECT status FROM gate_cards WHERE id = ? AND ${OWN_SQL()}`, id, T);
+      if (g && g.status === 'open') continue;
+      if (g) await run(db, `UPDATE gate_cards SET status='open', closed_at=NULL, prepared_by_fleet=? WHERE id = ? AND ${OWN_SQL()}`, link, id, T);
+      else await run(db, `INSERT INTO gate_cards (id, what, why_gated, default_in_effect, prepared_by_fleet, closing_probe, tenant_id) VALUES (?, ?, ?, ?, ?, ?, ?)`, id,
+        `Reconnect ${c.provider}: one click on the consent link`,
+        `Identity-bound: the last ${failures} silent refresh attempts failed (${String(c.last_error || 'no detail').slice(0, 120)}), and only the account holder can approve access again`,
+        'Loops that need this connector skip their step and say so; every other loop keeps running, and the refresh is tried again every tick',
+        link, `connector:${c.provider}`, null);
+      ctx.notes.push(`connector ${c.provider} failed ${failures} refreshes: reconnect card ${id} opened`);
+    }
+    ctx.connectors = report;
+  },
+
   // Gate cards close themselves when their probe shows the owner's step is done.
   async probe_gates(db, ctx) {
     const T = tenantOf(ctx);
@@ -178,6 +245,7 @@ export const STEPS = {
       let ok = false;
       if (kind === 'env') ok = Boolean(ctx.env && ctx.env[arg]);
       if (kind === 'owner_items') ok = !(await first(db, `SELECT 1 AS x FROM items WHERE status='blocked' AND blocker LIKE 'owner-only:%' AND ${OWN_SQL()} LIMIT 1`, T));
+      if (kind === 'connector') ok = Boolean(await first(db, `SELECT 1 AS x FROM credentials WHERE provider = ? AND status = 'ok'`, arg)) && !(await first(db, `SELECT 1 AS x FROM credentials WHERE provider = ? AND status <> 'ok'`, arg));  // CONNECTOR-HEALTH-1
       if (kind === 'item_done') ok = Boolean(await first(db, `SELECT 1 AS x FROM items WHERE id=? AND status='done' AND ${OWN_SQL()}`, arg, T));
       if (ok) {
         await run(db, `UPDATE gate_cards SET status='closed', closed_at=? WHERE id=? AND ${OWN_SQL()}`, ctx.nowIso, c.id, T);
@@ -275,20 +343,25 @@ export const STEPS = {
   // Trust per (surface, action_class) from recorded outcomes; a crossed threshold opens a ladder PR item.
   async accrue_trust(db, ctx) {
     const { trust, ladder } = ctx.config.policy;
+    // US-06-R07: severe outcomes are counted over a stated window, so one early hidden failure does not demote for ever. The window is
+    // ladder.demote_when.severe_window_days, else ladder.promote_when.no_hidden_failure_days (the policy's "no hidden failure for N days");
+    // a policy that states neither, or states 0, counts all time. The cut-off is bound from the tick's clock, in the same statement as the data.
+    const winDays = Number(ladder.demote_when?.severe_window_days ?? ladder.promote_when?.no_hidden_failure_days ?? 0);
+    const since = winDays > 0 ? new Date(ctx.now - winDays * 864e5).toISOString().slice(0, 19).replace('T', ' ') : '';
     const rows = await all(db, `SELECT surface, action_class,
         SUM(CASE WHEN result='verified' THEN 1 ELSE 0 END) AS ok,
-        SUM(CASE WHEN result IN ('hidden_failure','silent_drop') THEN 1 ELSE 0 END) AS severe,
+        SUM(CASE WHEN result IN ('hidden_failure','silent_drop') AND replace(substr(at, 1, 19), 'T', ' ') >= ? THEN 1 ELSE 0 END) AS severe,
         COUNT(*) AS n
-      FROM outcomes GROUP BY surface, action_class`);
+      FROM outcomes GROUP BY surface, action_class`, since);
     for (const r of rows) {
       const rel = reliability(r.ok, r.n, trust);
       const cur = await first(db, `SELECT rung FROM trust_ledger WHERE surface=? AND action_class=? AND ${OWN_SQL()}`, r.surface, r.action_class, tenantOf(ctx));
       const rung = cur ? cur.rung : ctx.config.policy.surfaces[r.surface]?.start_rung || 'observed';
       await run(db, `INSERT INTO trust_ledger (surface, action_class, rung, reliability, outcomes, updated_at)
           VALUES (?, ?, ?, ?, ?, ?)
-          ON CONFLICT(surface, action_class) DO UPDATE SET reliability=excluded.reliability, outcomes=excluded.outcomes, updated_at=excluded.updated_at
-          WHERE trust_ledger.tenant_id IS NULL OR trust_ledger.tenant_id = ?`,  // the primary key cannot carry the tenant (additive migration): a row of another tenant at this key is never overwritten
-        r.surface, r.action_class, rung, rel, r.n, ctx.nowIso, tenantOf(ctx));
+          ON CONFLICT(COALESCE(tenant_id, ''), surface, action_class) DO UPDATE SET reliability=excluded.reliability, outcomes=excluded.outcomes, updated_at=excluded.updated_at`,
+        // migration 0027: the key carries the tenant, so this own row (tenant_id NULL) never meets a row of another tenant at the same surface and action class; both accrue
+        r.surface, r.action_class, rung, rel, r.n, ctx.nowIso);
       const idx = ladder.rungs.indexOf(rung);
       const maxPerm = ctx.config.policy.surfaces[r.surface]?.max_permission || 'none';
       const ceilingIdx = ladder.rungs.indexOf(ladder.ceiling_by_max_permission[maxPerm] || 'observed');
@@ -297,8 +370,11 @@ export const STEPS = {
       const demote = idx > 0 && (rel < ladder.demote_when.reliability_below || r.severe > 0);
       if (promote || demote) {
         const to = ladder.rungs[promote ? idx + 1 : idx - 1];
+        // US-06-R05: a crossing that repeats after its earlier ladder item was closed opens a new, dated item (the undated id could never reopen).
+        const base = `LADDER-${r.surface}-${r.action_class}-${to}`;
+        const prior = await first(db, `SELECT status FROM items WHERE id = ?`, base);
         const made = await ensureItem(db, {
-          id: `LADDER-${r.surface}-${r.action_class}-${to}`,
+          id: prior && ['done', 'superseded', 'cancelled'].includes(prior.status) ? `${base}-${ctx.nowIso.slice(0, 10)}` : base,
           title: `${promote ? 'Promote' : 'Demote'} ${r.surface}/${r.action_class} from ${rung} to ${to} (reliability ${rel.toFixed(2)} over ${r.n})`,
           kind: 'ladder', owner_role: 'operations',
           done_check: 'PR to autonomy/policy.json merged after review by a different agent',
@@ -328,6 +404,14 @@ export const STEPS = {
     ctx.notes.push(`goals: ${r.read} read, ${r.met} met, ${r.off} off target${r.adjusted.length ? `, moved ${r.adjusted.map(a => `${a.knob} ${a.old}->${a.new}`).join(', ')}` : ''}${r.reviewed.length ? `, reviewed ${r.reviewed.length}` : ''}${r.stretch.length ? `, proposed ${r.stretch.join(', ')}` : ''}${r.retired.length ? `, retired ${r.retired.join(', ')}` : ''}`);
   },
 
+  // PLAN-1: turn the goal furthest out of bounds into a task tree (audit > implement > verify > fix > integrate > gate), advance live plans, turn
+  // knobs itself, and gate each plan on a fresh reading of its goal. "Better" means a measured goal moved toward its target.
+  async plan(db, ctx) {
+    if (!ctx.config.goals) { ctx.notes.push('plan: no goals configured'); return; }
+    const r = await planStep(db, ctx, ctx.config.planner, { builtins: METRICS, ensureItem });
+    ctx.notes.push(`plan: ${r.started ? 'started ' + r.started : 'none started'}${r.promoted.length ? `, ready ${r.promoted.length}` : ''}${(r.turned || []).length ? `, turned ${r.turned.join(', ')}` : ''}${r.fixes.length ? `, fix ${r.fixes.join(', ')}` : ''}${r.closed.length ? `, closed ${r.closed.map(c => c.plan + ' ' + c.verdict).join(', ')}` : ''}`);
+  },
+
   async unknowns(db, ctx) {
     if (!ctx.config.unknowns) { ctx.notes.push('unknowns: no doctrine configured'); return; }
     const r = await unknownsStep(db, ctx, ctx.config.unknowns, ensureItem);
@@ -340,6 +424,7 @@ export const STEPS = {
     let n = 0;
     for (const role of roles) {
       if (ctx.wake !== role.role && ctx.tickId % Math.max(1, role.tick_every) !== 0) continue;  // an event wakes its role out of turn
+      if (isOff(ctx.config.managers, role.role)) continue;  // MANAGERS-1: switched off by this system's register, with its reason
       const wip = await first(db, `SELECT COUNT(*) AS n FROM claims WHERE agent=? AND ${OWN_SQL()}`, role.id, tenantOf(ctx));
       if (wip.n >= ctx.config.max_wip_per_role) continue;
       const item = await pickForRole(db, role, ctx.config.criticality, (ctx.config.pace || {}).rank, tenantOf(ctx));  // CRITICALITY-LOOP-1: raising items first while k_eff is under k_min
@@ -408,6 +493,9 @@ export const STEPS = {
     if (r.breaches.length || r.advisory.length) ctx.notes.push(`cost-probe: ${r.breaches.length + r.advisory.length} breach item(s)`);
   },
 
+  // SECOND-LOOP-KERNEL-1: the second goal. An objective measured only by its own target files EV-COVERAGE; a breached guard under a healthy target is repaired first.
+  async second_goal(db, ctx) { await secondGoalStep(db, ctx, ensureItem); },
+
   // CRITICALITY-1: k_eff over the rolling window; a tick may not end idle or under k_min without originating the highest-value item at the head.
   async criticality(db, ctx) {
     if (!ctx.config.criticality) { ctx.notes.push('criticality: no thresholds configured'); return; }
@@ -421,7 +509,7 @@ export const STEPS = {
   async ignition(db, ctx) { await ignitionStep(db, ctx, ensureItem); },
 };
 
-export const STEP_ORDER = ['migrate', 'reconcile', 'reap_claims', 'probe_gates', 'score_predictions', 'measure', 'accrue_trust', 'selfaudit', 'unknowns', 'goals', 'dispatch', 'execute', 'check_plus_share', 'age_sla', 'cost_probe', 'pulse', 'criticality', 'ignition'];
+export const STEP_ORDER = ['migrate', 'reconcile', 'reap_claims', 'connector_health', 'probe_gates', 'score_predictions', 'measure', 'second_goal', 'accrue_trust', 'selfaudit', 'unknowns', 'goals', 'plan', 'dispatch', 'execute', 'check_plus_share', 'age_sla', 'cost_probe', 'pulse', 'criticality', 'ignition'];
 
 // Q-LESSON-COST-SAMPLE-ACT: while the latest hourly cost sample of any budgeted D1 database is over its max_rows_read_per_hour, the tick runs
 // only these steps. reconcile keeps every item's disposition honest (no silent drops), measure keeps the liveness metrics and the breach visible,
@@ -429,17 +517,64 @@ export const STEP_ORDER = ['migrate', 'reconcile', 'reap_claims', 'probe_gates',
 // other step either reads wide (probe_gates, score_predictions, accrue_trust, selfaudit, pulse, ignition, check_plus_share) or starts new work
 // that reads more (reap_claims feeds dispatch, dispatch, execute), so it waits for the hour to pass. A skipped step counts as completed: it is
 // a decision, not a failure, so the health probe and the ignition streak stay green.
-export const FREE_TIER_WIDE_STEPS = ['probe_gates', 'score_predictions', 'accrue_trust', 'selfaudit', 'pulse', 'ignition', 'check_plus_share', 'goals', 'age_sla', 'cost_probe'];  // FREE-TIER-1
+export const FREE_TIER_WIDE_STEPS = ['second_goal', 'probe_gates', 'score_predictions', 'accrue_trust', 'selfaudit', 'pulse', 'ignition', 'check_plus_share', 'goals', 'plan', 'age_sla', 'cost_probe'];  // FREE-TIER-1
 export const COST_ESSENTIAL_STEPS = ['migrate', 'reconcile', 'measure', 'criticality'];
+// SPEND-SOFT-1 (Rowan, 2026-11-21: "systems should never have hard stops"): no step is skipped for good. Under lean (a cost breach or the free
+// tier at shed) or spend crawl the other steps still run on the first tick of every few hours; under degrade or spend throttle the wide readers
+// run once an hour. Spend crawl keeps the queue moving every tick: reap_claims, dispatch and execute are the work itself, and their model calls
+// are already limited by the AI governor.
+export const SPEND_KEEP_STEPS = [...COST_ESSENTIAL_STEPS, 'reap_claims', 'dispatch', 'execute'];
+export const LEAN_EVERY_H = 3;
+// LEAN-FLOOR-1 (2026-11-26): a breach that lasts must not starve the queue. Lean deferred reap_claims, dispatch and execute to one tick in
+// three hours; with the rows-read sample over budget for days every tick reported "dispatched 0 item(s)" and no manager role was ever handed
+// work. The count of consecutive lean ticks that skipped the work steps is kept in org.lean_work_skips; once it passes LEAN_WORK_MAX_SKIPS the
+// next lean tick runs the three work steps (and only those on top of the essential ones), says so in its report and starts the count again.
+// At the 10-minute cron that is the work steps about once an hour, however long the breach lasts.
+export const LEAN_WORK_STEPS = ['reap_claims', 'dispatch', 'execute'];
+export const LEAN_WORK_MAX_SKIPS = 5;
+// WAKE-BUDGET-1 (2026-11-26): an event may wake at most one extra tick between two cron ticks, and none while the rows-read budget is breached.
+// Measured on the live org database: 20 to 34 ticks an hour against 6 cron slots (252 in the hour from 21:00 UTC on 2026-11-25), each a full
+// pass of reconcile, measure and criticality; that multiplier, not table size, took the sample to 10M rows/h. The item the event names is still
+// taken by the next cron tick. Returns { ok, why }.
+export const WAKE_MIN_GAP_MS = 5 * 60e3;
+export async function wakeAllowed(db, { config = {}, now = Date.now() } = {}) {
+  try {
+    const c = await over_budget(db, config.cost_budgets, now);
+    if (c.over) return { ok: false, why: 'cost-breach' };
+    const last = await first(db, `SELECT started_at FROM tick_runs ORDER BY id DESC LIMIT 1`);
+    const age = last && last.started_at ? now - Date.parse(String(last.started_at).replace(' ', 'T') + 'Z') : Infinity;
+    if (age < WAKE_MIN_GAP_MS) return { ok: false, why: `tick-${Math.max(0, Math.round(age / 1000))}s-ago` };
+    return { ok: true, why: null };
+  } catch (e) { return { ok: false, why: 'unread: ' + String(e && e.message).slice(0, 80) }; }  // a database that cannot be read is not woken harder; the cron tick still runs
+}
+// Pure: what a tick does with one step given the levels. 'run' or 'defer' (a deferred step counts as completed: a decision, not a failure).
+export function stepPlan(name, { lean = false, degrade = false, spend = null, now = Date.now(), leanFloor = false } = {}) {
+  const sl = spend && spend.level, k = (spend && spend.knobs) || {};
+  if (lean && !COST_ESSENTIAL_STEPS.includes(name)) return (dueEvery(LEAN_EVERY_H, now) || (leanFloor && LEAN_WORK_STEPS.includes(name))) ? 'run' : 'defer';  // LEAN-FLOOR-1
+  if (sl === 'crawl' && !SPEND_KEEP_STEPS.includes(name)) return dueEvery(k.extra_every_h || LEAN_EVERY_H, now) ? 'run' : 'defer';
+  if ((degrade || sl === 'throttle' || sl === 'crawl') && FREE_TIER_WIDE_STEPS.includes(name)) return dueEvery(Math.max(1, k.wide_every_h || 1), now) ? 'run' : 'defer';
+  return 'run';
+}
+
+export const isSchemaError = (e) => /no such table|no such column|has no column named/i.test(String(e && e.message));
 
 export async function runTick(db, { config, env = {}, now = Date.now(), wake = null, ai = null, budget = null } = {}) {
   const startedIso = iso(new Date(now));
+  const ctx = { db, wake, ai, budget, config, env, now, nowIso: startedIso, tickId: null, notes: [], errors: [], dispatched: 0, openGates: 0 };
+  // MIGRATE-FIRST-1: the schema comes before the heartbeat row. An empty database has no tick_runs table, so when this tick's config carries
+  // migrations (today the core tick's config, handoff.js tickConfigSource) the migrate step runs before the INSERT and the tick builds its own
+  // first schema. A seed's config carries none yet: its root package.json deploy script applies worker/migrations by binding right after
+  // `wrangler deploy` creates the database, and until then this INSERT fails and the next cron slot runs again. The step's outcome is kept and
+  // reported as the migrate step below, so it runs once per tick, counts once, and a failure is still recorded and filed like any other step's.
+  let premigrate = null;
+  try { await STEPS.migrate(db, ctx); } catch (e) { premigrate = e; }
   const ins = await run(db, `INSERT INTO tick_runs (started_at, steps_total) VALUES (?, ?)`, startedIso, STEP_ORDER.length);
-  const tickId = ins.meta.last_row_id;
-  const ctx = { db, wake, ai, budget, config, env, now, nowIso: startedIso, tickId, notes: [], errors: [], dispatched: 0, openGates: 0 };
+  const tickId = ctx.tickId = ins.meta.last_row_id;
   let completed = 0;
   try { ctx.costBreach = await over_budget(db, config && config.cost_budgets, now); } catch (e) { ctx.costBreach = null; ctx.notes.push(`cost check failed: ${String(e && e.message).slice(0, 120)}`); }
-  try { ctx.freeTier = await freeTierLevel(db, now); } catch (e) { ctx.freeTier = null; ctx.notes.push(`free-tier check failed: ${String(e && e.message).slice(0, 120)}`); }
+  try { ctx.freeTier = await freeTierLevel(db, now, planOf(config || {}, env || {})); } catch (e) { ctx.freeTier = null; ctx.notes.push(`free-tier check failed: ${String(e && e.message).slice(0, 120)}`); }
+  try { ctx.spend = await readSpend(db, now); } catch (e) { ctx.spend = null; ctx.notes.push(`spend check failed: ${String(e && e.message).slice(0, 120)}`); }
+  if (ctx.spend && ctx.spend.measured && ctx.spend.level !== 'full') ctx.notes.push(`spend ${ctx.spend.level}: about ${ctx.spend.usd_today} USD today, ${ctx.spend.projected_usd_day} projected of a ${ctx.spend.target_usd_day} USD soft target; ${ctx.spend.text}`);
   const lean = Boolean((ctx.costBreach && ctx.costBreach.over) || (ctx.freeTier && ctx.freeTier.level === 'shed'));
   const degrade = !lean && Boolean(ctx.freeTier && ctx.freeTier.level === 'degrade');  // degrade: only the wide readers wait; dispatch and execute keep the queue moving
   if (ctx.freeTier && ctx.freeTier.level !== 'ok') ctx.notes.push(`free tier ${ctx.freeTier.level}: ${Object.entries(ctx.freeTier.resources).filter(([, r]) => r.level === 'degrade' || r.level === 'shed').map(([k, r]) => `${k} ${Math.round(r.frac * 100)}% used, ${Math.round(r.projected_frac * 100)}% projected`).join(', ')}; skipped non-essential steps`);
@@ -448,7 +583,18 @@ export async function runTick(db, { config, env = {}, now = Date.now(), wake = n
     ctx.notes.push(`cost breach: ${b.map(x => `${x.target} read ${x.rows_read_1h} rows/h > ${x.max_rows_read_per_hour}`).join(', ')}; skipped non-essential steps (${STEP_ORDER.filter(n => !COST_ESSENTIAL_STEPS.includes(n)).join(', ')})`);
     try { await run(db, `INSERT INTO org (key, value) VALUES ('cost_breach', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value`, JSON.stringify({ at: startedIso, until: iso(new Date(now + 3600e3)), breaches: b })); } catch (e) { ctx.errors.push(`cost_breach record: ${String(e && e.message).slice(0, 120)}`); }
   }
+  // LEAN-FLOOR-1: one org row read by primary key; written back only when the count changes.
+  let leanSkips = 0, leanFloor = false, workRan = false;
+  try { leanSkips = Number(((await first(db, `SELECT value FROM org WHERE key = 'lean_work_skips'`)) || {}).value) || 0; } catch (e) { ctx.notes.push(`lean count unread: ${String(e && e.message).slice(0, 80)}`); }
+  if (lean && leanSkips >= LEAN_WORK_MAX_SKIPS && !dueEvery(LEAN_EVERY_H, now)) {
+    leanFloor = true;
+    ctx.notes.push(`lean floor: ${LEAN_WORK_STEPS.join(', ')} run this tick after ${leanSkips} lean tick(s) without them (LEAN-FLOOR-1, at most ${LEAN_WORK_MAX_SKIPS} in a row)`);
+  }
+  // KILL-SWITCH-1 (US-09-R01): a switched-off acting step waits; every measuring step still runs. An unreadable switch table stops nothing.
+  let switches = {};
+  try { switches = await readSwitches(db, { env, now }); } catch (e) { ctx.notes.push(`switches unread: ${String(e && e.message).slice(0, 120)}`); }
   for (const name of STEP_ORDER) {
+    if (ACTION_STEPS.includes(name)) { const off = offReason(switches, name); if (off) { ctx.notes.push(`${name} skipped: ${off}`); completed++; continue; } }
     if (name === 'goals' && (lean || degrade) && ctx.config && ctx.config.goals) {  // GOALS-1: a skipped step must never leave the goal tree empty (it was never seeded under degrade), and control still runs once an hour
       try {
         const have = await first(db, `SELECT COUNT(*) AS n FROM goals`).then(r => r.n).catch(() => 0);
@@ -456,9 +602,19 @@ export async function runTick(db, { config, env = {}, now = Date.now(), wake = n
       } catch (e) { ctx.errors.push(`goals seed: ${String(e && e.message).slice(0, 120)}`); }
       if (new Date(now).getUTCMinutes() < 10) { try { await STEPS[name](db, ctx); } catch (e) { ctx.errors.push(`goals: ${String(e && e.message).slice(0, 160)}`); } completed++; continue; }  // one tick in six, lean or degraded: the control step at a sixth of the reads, so a cost breach cannot freeze the knobs that answer it
     }
-    if ((lean && !COST_ESSENTIAL_STEPS.includes(name)) || (degrade && FREE_TIER_WIDE_STEPS.includes(name))) { completed++; continue; }
+    if (stepPlan(name, { lean, degrade, spend: ctx.spend, now, leanFloor }) === 'defer') { completed++; continue; }
+    if (name === 'dispatch') workRan = true;
     try {
-      await STEPS[name](db, ctx);
+      try {
+        if (name === 'migrate') { if (premigrate) throw premigrate; } else await STEPS[name](db, ctx);  // MIGRATE-FIRST-1: migrate already ran before the tick_runs row
+      } catch (e0) {
+        // SCHEMA-HEAL-1 (Q-RECUR-9ead069526, Q-RECUR-b680afd12d): measure and criticality threw on a table their migration never created and
+        // filed TICKFAIL every hour. A missing table or column is healed here: migrate runs again and the step is retried once in the same tick.
+        if (name === 'migrate' || !isSchemaError(e0)) throw e0;
+        await STEPS.migrate(db, ctx);
+        await STEPS[name](db, ctx);
+        ctx.notes.push(`${name}: healed missing schema by re-running migrate`);
+      }
       completed++;
     } catch (e) {
       ctx.errors.push(`${name}: ${e.message}`);
@@ -471,6 +627,8 @@ export async function runTick(db, { config, env = {}, now = Date.now(), wake = n
       } catch { /* the database itself is down; the error is still in tick_runs */ }
     }
   }
+  const nextSkips = lean && !workRan ? leanSkips + 1 : 0;
+  if (nextSkips !== leanSkips) { try { await run(db, `INSERT INTO org (key, value) VALUES ('lean_work_skips', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value`, String(nextSkips)); } catch (e) { ctx.errors.push(`lean count: ${String(e && e.message).slice(0, 120)}`); } }
   const open = await first(db, `SELECT COUNT(*) AS n FROM items WHERE status NOT IN ('done','superseded','cancelled') AND ${OWN_SQL()}`, tenantOf(ctx));
   const report = [
     `Happened: tick ${tickId} ran ${completed}/${STEP_ORDER.length} steps; ${ctx.notes.join('; ') || 'no changes'}.`,

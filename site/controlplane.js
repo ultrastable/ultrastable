@@ -96,7 +96,7 @@ async function statusRaw(env, now = Date.now()) {
 // the model shown is what the dispatch rows record as having run in the last 24 h. The code executor (worker-native) is listed as an
 // agent too: it is the only one that changes code, and its work is the items marked in-pr (CODE-QUEUE-1).
 const TICK_S = 600, LINED_UP = 3;
-export const CODE_AGENT = { id: "code-executor", role: "code-executor", ticks_every: 1, fallback_model: "Workers AI: @cf/zai-org/glm-5.3-flash, then @cf/meta/llama-3.3-70b-instruct-fp8-fast, then @cf/qwen/qwen2.5-coder-32b-instruct" };
+export const CODE_AGENT = { id: "code-executor", role: "code-executor", ticks_every: 1, fallback_model: "Workers AI: @cf/zai-org/glm-4.7-flash, then @cf/meta/llama-3.3-70b-instruct-fp8-fast, then @cf/qwen/qwen2.5-coder-32b-instruct" };
 const isoAfter = (s, sec) => { const t = ts(s); return t == null ? null : new Date(t + sec * 1000).toISOString().replace("T", " ").slice(0, 19); };
 const prOf = b => { const m = /^in-pr:\s*(\S+)(?:.*?model:\s*(\S+))?/.exec(b || ""); return m ? { url: m[1], model: m[2] || null } : null; };
 
@@ -241,6 +241,33 @@ export async function submitIntake(env, authName, b, now = Date.now()) {
   return { status: 201, body: { ok: true, id, status: "open", owner_role: "product-manager", url: ORIGIN + "/api/v1/work/" + id, attributed_to: { agent: agent || null, harness: harness || null } } };
 }
 
+// AGENT-SCOREBOARD-1: what each agent and harness sent through intake and what became of it. Attribution is the surface submitIntake wrote
+// (AGENT-HARNESS-1). accepted = the item moved on to ready, claimed, blocked or done; declined = cancelled or superseded; triage time is the
+// span from filing to the first move out of open. merged_prs counts handoffs by that agent that reached a merge. routing_weight is the
+// accepted share with a prior of one accepted in two, so a harness with two submissions cannot outrank one with fifty.
+const SURFACE_RE = /(?:^| )agent:(\S+)(?: harness:(\S+))?/;
+export async function agentScoreboard(env) {
+  const db = env.ORG;
+  const rows = await all(db, "SELECT surface, status, created_at, updated_at FROM items WHERE kind LIKE 'intake-%' AND surface LIKE '%agent:%' ORDER BY created_at DESC LIMIT 2000");
+  const hasHandoffs = (await all(db, "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'handoffs'")).length > 0;
+  const merged = hasHandoffs ? await all(db, "SELECT agent, count(*) AS n FROM handoffs WHERE merge_sha IS NOT NULL AND agent IS NOT NULL GROUP BY agent") : [];
+  const by = new Map();
+  for (const r of rows) {
+    const m = SURFACE_RE.exec(r.surface || ""); if (!m) continue;
+    const key = m[1] + "|" + (m[2] || "");
+    const e = by.get(key) || { agent: m[1], harness: m[2] || null, submitted: 0, accepted: 0, declined: 0, open: 0, triage_h: [] };
+    e.submitted++;
+    if (r.status === "open") e.open++;
+    else { if (r.status === "cancelled" || r.status === "superseded") e.declined++; else e.accepted++;
+      const h = (Date.parse(String(r.updated_at).replace(" ", "T") + "Z") - Date.parse(String(r.created_at).replace(" ", "T") + "Z")) / 36e5; if (Number.isFinite(h) && h >= 0) e.triage_h.push(h); }
+    by.set(key, e);
+  }
+  const agent_scoreboard = [...by.values()].map(e => { const t = e.triage_h.sort((a, b) => a - b); const { triage_h, ...rest } = e;
+    return { ...rest, median_triage_h: t.length ? Math.round(t[Math.floor((t.length - 1) / 2)] * 10) / 10 : null, merged_prs: (merged.find(x => x.agent === e.agent) || { n: 0 }).n, routing_weight: Math.round(((e.accepted + 1) / (e.accepted + e.declined + 2)) * 100) / 100 }; })
+    .sort((a, b) => b.routing_weight - a.routing_weight || b.submitted - a.submitted);
+  return { api_version: API_VERSION, window: "latest " + rows.length + " attributed intake items (cap 2000)", count: agent_scoreboard.length, agent_scoreboard };
+}
+
 export async function intake(request, env, now = Date.now()) {
   const auth = await authIntegration(request, env);
   if (!auth.ok) return json({ error: auth.error }, auth.status, auth.status === 401 ? { "www-authenticate": "Bearer" } : undefined);
@@ -291,6 +318,7 @@ export const OPENAPI_PATHS = {
   "/api/v1/activity": { get: { operationId: "getActivity", summary: "Recent dispatches and tick reports", responses: { "200": { description: "Activity" } } } },
   "/api/v1/products": { get: { operationId: "listProducts", summary: "Hosted products and services with their discovery documents", responses: { "200": { description: "Products" } } } },
   "/api/v1/companion/brief": { get: { operationId: "getCompanionBrief", summary: "Plain-language digest for a personal assistant: state, next up, what needs the owner", responses: { "200": { description: "Brief" } } } },
+  "/api/v1/agents/scoreboard": { get: { operationId: "getAgentScoreboard", summary: "Per agent and harness: intake items submitted, accepted, declined, median time to triage, merged pull requests and the routing weight that follows", responses: { "200": { description: "Scoreboard" } } } },
   "/api/v1/sop": { get: { operationId: "getSop", summary: "The code-agent standard operating procedure: take, build, verify, hand off, stop", responses: { "200": { description: "SOP" } } } },
   "/api/v1/handoffs": { get: { operationId: "listHandoffs", summary: "Work handed to the server and each state it moved through (open, merged, deployed, verified, rolled_back ...)", parameters: [{ name: "state", in: "query", schema: { type: "string" } }], responses: { "200": { description: "Handoffs" } } } },
   "/api/v1/handoff": { post: { operationId: "submitHandoff", summary: "Hand a PR to the server (bearer token); the server merges, deploys, probes and closes", security: [{ bearer: [] }], requestBody: { required: true, content: { "application/json": { schema: { type: "object", required: ["repo", "pr"], properties: { repo: { type: "string" }, pr: { type: "integer" }, item: { type: "string" }, agent: { type: "string" }, verify: { type: "string" }, deploy: { type: "string" } } } } } }, responses: { "201": { description: "Registered" }, "401": { description: "No token" }, "422": { description: "Invalid" } } } },
@@ -332,6 +360,7 @@ export async function controlPlane(request, env, ctx) {
   try {
     if (p === "/api/v1/status") return json(await status(env));
     if (p === "/api/v1/agents") return json(await agents(env));
+    if (p === "/api/v1/agents/scoreboard") return json(await agentScoreboard(env));
     if (p === "/api/v1/handoffs") return json(await handoffs(env, u.searchParams.get("state"), u.searchParams.get("limit")));
     if (p === "/api/v1/activity") return json(await activity(env, u.searchParams.get("limit")));
     if (p === "/api/v1/companion/brief") return json(await companionBrief(env));
@@ -371,7 +400,7 @@ async function draw(){try{
  card('c-ho','Handoffs','Work code agents handed to the server. The server merges, deploys, probes and closes; no agent comes back.').appendChild(table(['PR','Agent','Item','State','Last step','Updated'],(ho.handoffs||[]).map(h=>[{t:h.repo.split('/')[1]+'#'+h.pr,href:h.url},h.agent||'-',h.item||'-',{t:h.state,pill:h.state==='verified'?'good':/fail|rolled|conflict/.test(h.state)?'bad':'warn'},h.detail||'-',h.updated_at])));
  card('c-done','Recently done').appendChild(table(['Item','App','Title','Updated'],tf(done.items).map(i=>[it(i.id),i.tenant,i.title,i.updated_at])));
 }catch(e){$('#asof').textContent='Live data is unavailable right now. It refreshes by itself.'}}
-const sel=document.getElementById('tenant');if(sel){sel.value=TEN;sel.onchange=()=>{TEN=sel.value;try{localStorage.setItem('ten',TEN)}catch(e){}draw()}}
+const sel=document.getElementById('tenant');if(sel){sel.value=TEN;sel.onchange=()=>{TEN=sel.value;try{localStorage.setItem('ten',TEN)}catch (e) { console.error(e); }draw()}}
 draw();setInterval(draw,30000);`;
 const OPS_CSS = "<style>.pill{display:inline-block;padding:2px 8px;border-radius:99px;font:600 13px system-ui;border:1px solid var(--line)}.pill.good{color:var(--good);border-color:var(--good)}.pill.warn{color:var(--ac);border-color:var(--ac)}.pill.bad{color:var(--bad);border-color:var(--bad)}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}.kpi{background:var(--sf2);border-radius:6px;padding:10px}.kpi .n{font:700 24px system-ui}.kpi .l{color:var(--ink2);font-size:13px}.reasons{margin:8px 0;padding-left:20px;color:var(--bad)}.us-wrap{overflow-x:auto}</style>";
 

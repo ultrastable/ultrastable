@@ -105,6 +105,13 @@ def hold_minutes(reopens: int, c: dict) -> int:
     return h
 
 
+def filed_on_failure(it: dict) -> bool:
+    """LANE-FILED-FAIL-1: an OL-PR-<n> item exists only because the merge lane saw pull request n open and unable to merge, which is exactly what
+    its probe (`loopowner --closed n`) tests. When the PR closes before any queue pass ran, the item was otherwise marked vacuous and stayed open
+    for a day after its PR merged (10 such items on 2026-11-25)."""
+    return bool(re.match(r"^OL-PR-\d+$", str(it["id"]))) and "loopowner --closed" in str(it.get("probe", ""))
+
+
 def may_close(s: dict, now: datetime, c: dict) -> tuple[bool, str]:
     """No close without a recorded failure first (vacuous) and `passes_to_close` consecutive passes; a reopened item also needs the
     hold (RELAPSE-HOLD-1). The first element is True (close), False (hold) or "vacuous"."""
@@ -149,7 +156,7 @@ def _reopen(it: dict, why: str) -> None:
 
 def tick(root=REPO, apply=False, now=None, probe=None) -> dict:
     """One pass: every open item is verified; closed items are re-probed for relapse within the per-pass command budget."""
-    from . import queue
+    from . import queue, dispose
     root, now, c = Path(root), _now(now), cfg(root)
     probe = probe or (lambda spec: run_probe(root, spec))
     st, at = state(ledger.rows(root, LEDGER)), _iso(now)
@@ -159,7 +166,10 @@ def tick(root=REPO, apply=False, now=None, probe=None) -> dict:
     for it in [i for i in its if i["status"] == "open"] + closed:
         iid = str(it["id"])
         s = dict(st.get(iid) or FRESH)
+        if filed_on_failure(it):  # LANE-FILED-FAIL-1: the lane files OL-PR-<n> because it saw PR n stuck open; that filing is the recorded failure
+            s["seen_fail"] = True
         is_closed = it["status"] in CLOSED
+        disposed = bool(re.search(r"^\*\*Disposition:\*\*\s*(gate|shelved|superseded)\b", it["json"].get("body", ""), re.M))
         if is_closed and it["probe"].startswith("cmd:"):
             if cmd_budget <= 0:
                 continue
@@ -177,6 +187,14 @@ def tick(root=REPO, apply=False, now=None, probe=None) -> dict:
                 _mark_vacuous(it, f"{at} {why}; rewrite the probe so it fails while the defect exists")
             elif ok is True and apply:
                 _close(it, f"closing probe passed ({why}): {ev}")
+        elif is_closed and disposed and verdict in ("pass", "fail"):
+            # DISPOSE-1: an item closed by rule (gate, shelved) was never fixed, so a failing probe is its recorded state, not a relapse; a pass is the fix arriving.
+            if verdict == "pass":
+                row["action"], row["why"] = "fulfilled", "disposed item's closing probe passes: disposition becomes fixed"
+                if apply:
+                    dispose.mark_fixed(it, f"{at} closing probe passed after the item was disposed: {ev}")
+            else:
+                row["action"], row["why"] = "disposed", "closed by rule (DISPOSE-1); the probe still fails and is checked again next pass"
         elif is_closed and verdict == "fail":
             if s["seen_pass"]:
                 row["action"], row["why"] = "reopen", f"relapse: probe failed after it had passed (reopen {s['reopens'] + 1})"

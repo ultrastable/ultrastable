@@ -131,6 +131,13 @@ def fix_headers(root=REPO) -> list[str]:
         c = "#" if p.suffix in (".py", ".sh", ".toml", ".yml", ".yaml") else "//"
         t = p.read_text(encoding="utf-8")
         head = f"{c} SPDX-License-Identifier: {load(root)['spdx'].split(': ', 1)[-1]}\n{c} Copyright (c) Ultrastable\n"
+        # SPDX-REPLACE-1 (2026-12-01): a file that already names an older identifier (LicenseRef-Ultrastable) got the canonical header stacked on
+        # top of it, so every regeneration left two SPDX lines in four modules and their tests. The old line is replaced, not kept.
+        old = re.match(rf"((?:#!.*\n)?)({re.escape(c)} SPDX-License-Identifier: [^\n]*\n)", t)
+        if old:
+            t = old.group(1) + head + t[old.end():]
+            p.write_text(t, encoding="utf-8"); done.append(str(p.relative_to(root)))
+            continue
         if t.startswith("#!"):
             first, rest = t.split("\n", 1)
             t = first + "\n" + head + rest

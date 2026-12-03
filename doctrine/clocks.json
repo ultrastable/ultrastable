@@ -21,7 +21,11 @@
       ],
       "health_urls": [
         "https://ultrastable-tick.ultrastable.workers.dev/health"
-      ]
+      ],
+      "health": {
+        "url": "https://ultrastable-tick.ultrastable.workers.dev/health",
+        "at": "last_tick.started_at"
+      }
     },
     {
       "id": "executor",
@@ -56,7 +60,9 @@
       "source": "workflow",
       "workflow": "scout",
       "expected_interval_s": 604800,
-      "periodic": true
+      "periodic": true,
+      "beat": "success",
+      "stalled_after_intervals": 1.5
     },
     {
       "id": "a11y",
@@ -101,13 +107,275 @@
       "workflow": "watchdog",
       "expected_interval_s": 43200,
       "periodic": false
+    },
+    {
+      "id": "temporal",
+      "what": "the daily trend read: series per component, loop and entry, and what they show",
+      "source": "workflow",
+      "workflow": "temporal",
+      "expected_interval_s": 86400,
+      "periodic": true
+    },
+    {
+      "id": "unlearn-beat",
+      "what": "Unlearn tenant beat (cron 41 * * * * on ultrastable-unlearn; a visit catches up a silent cron): check a batch of encyclopedia entries against Crossref and Europe PMC, re-learn coaching move weights, measure, open the next phase, prune",
+      "source": "d1",
+      "d1_id": "ef788db7-0a0c-4c5d-921d-18a596a15945",
+      "table": "beats",
+      "column": "started_at",
+      "expected_interval_s": 3600,
+      "periodic": true,
+      "replicas": [
+        {
+          "account_id": "81e3a4efb4eb66e613529b87682911bb",
+          "d1_id": "ef788db7-0a0c-4c5d-921d-18a596a15945",
+          "why": "ultrastable account, the only copy"
+        }
+      ],
+      "health_urls": [
+        "https://ultrastable-unlearn.ultrastable.workers.dev/health",
+        "https://unlearn.ultrastable.app/health"
+      ],
+      "health": {
+        "url": "https://unlearn.ultrastable.app/health",
+        "age_min": "last_beat_minutes_ago"
+      }
+    },
+    {
+      "id": "intent-yield",
+      "what": "the daily intent yield: every owner directive's own probe, restatements charged to the original, /yield",
+      "source": "workflow",
+      "workflow": "intent-yield",
+      "expected_interval_s": 86400,
+      "periodic": true
+    },
+    {
+      "id": "what-works-beat",
+      "what": "What Works tenant beat (cron 17 * * * * on ultrastable-what-works; a visit catches up a silent cron): check a batch of programmes against Crossref, OpenAlex and Europe PMC (a refusing index rested for an hour, one beat at a time), read new trials in, re-grade and log every move",
+      "source": "d1",
+      "d1_id": "c915e72c-5b9c-45aa-b86e-bbd9e5246755",
+      "table": "beats",
+      "column": "started_at",
+      "expected_interval_s": 3600,
+      "periodic": true,
+      "replicas": [
+        {
+          "account_id": "81e3a4efb4eb66e613529b87682911bb",
+          "d1_id": "c915e72c-5b9c-45aa-b86e-bbd9e5246755",
+          "why": "ultrastable account, the only copy"
+        }
+      ],
+      "health_urls": [
+        "https://ultrastable-what-works.ultrastable.workers.dev/health",
+        "https://what-works.ultrastable.app/health"
+      ],
+      "health": {
+        "url": "https://what-works.ultrastable.app/health",
+        "age_min": "last_beat_minutes_ago"
+      }
+    },
+    {
+      "id": "replication-ledger-beat",
+      "what": "Replication Ledger tenant beat (cron 23 * * * * on ultrastable-replication-ledger; a visit sparks one when the last is over two hours old): search OpenAlex for new replications and new landmark findings, file attempts under a verbatim-quote guard, check Crossref, recompute standings and log every move",
+      "source": "d1",
+      "d1_id": "c59cdeca-7f57-4edd-ac7e-256ab07fab57",
+      "table": "beats",
+      "column": "started_at",
+      "expected_interval_s": 3600,
+      "periodic": true,
+      "replicas": [
+        {
+          "account_id": "81e3a4efb4eb66e613529b87682911bb",
+          "d1_id": "c59cdeca-7f57-4edd-ac7e-256ab07fab57",
+          "why": "ultrastable account, the only copy"
+        }
+      ],
+      "health_urls": [
+        "https://ultrastable-replication-ledger.ultrastable.workers.dev/health",
+        "https://replication-ledger.ultrastable.app/health"
+      ],
+      "health": {
+        "url": "https://replication-ledger.ultrastable.app/health",
+        "age_min": "last_beat_minutes_ago"
+      }
+    },
+    {
+      "id": "funding-maintenance",
+      "what": "the weekly re-verification of funding registry rows at their primary sources",
+      "source": "workflow",
+      "workflow": "funding-maintenance",
+      "expected_interval_s": 604800,
+      "periodic": true
+    },
+    {
+      "id": "cost-guard",
+      "what": "the daily cost reading against budgets (D1 rows read, Workers AI neurons) and the criticality log",
+      "source": "workflow",
+      "workflow": "cost-guard",
+      "expected_interval_s": 86400,
+      "periodic": true
+    },
+    {
+      "id": "backup-drill",
+      "what": "the weekly export and restore drill of every D1 database and KV namespace",
+      "source": "workflow",
+      "workflow": "backup-drill",
+      "expected_interval_s": 604800,
+      "periodic": true
+    },
+    {
+      "id": "social-post",
+      "what": "the daily publish of gate-cleared posts and the thought-leadership pass",
+      "source": "workflow",
+      "workflow": "social-post",
+      "expected_interval_s": 86400,
+      "periodic": true
+    },
+    {
+      "id": "demo-video",
+      "what": "the weekly rebuild of the demo video from the storyboard (pushes to the storyboard also start it; only scheduled and dispatched runs are beats)",
+      "source": "workflow",
+      "workflow": "demo-video",
+      "expected_interval_s": 604800,
+      "periodic": true,
+      "events": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "id": "outreach",
+      "what": "the weekly outreach pass: programmes, packets, guard, queue and the intro lane",
+      "source": "workflow",
+      "workflow": "outreach",
+      "expected_interval_s": 604800,
+      "periodic": true
+    },
+    {
+      "id": "spinoff",
+      "what": "the daily spinoff pass over the idea queue and the free-tier headroom",
+      "source": "workflow",
+      "workflow": "spinoff",
+      "expected_interval_s": 86400,
+      "periodic": true
+    },
+    {
+      "id": "product-manager",
+      "what": "the daily product manager pass: growth mix, insight findings, improvement items",
+      "source": "workflow",
+      "workflow": "product-manager",
+      "expected_interval_s": 86400,
+      "periodic": true
+    },
+    {
+      "id": "fleet",
+      "what": "the daily fleet queue pass across every repository: dispositions, balance, drift (the tick Worker may also dispatch it; every run is a beat)",
+      "source": "workflow",
+      "workflow": "fleet",
+      "expected_interval_s": 86400,
+      "periodic": false
+    },
+    {
+      "id": "issues",
+      "what": "the daily issue sweep: triage and SLA (issue events also start the workflow; only scheduled and dispatched runs are beats)",
+      "source": "workflow",
+      "workflow": "issues",
+      "expected_interval_s": 86400,
+      "periodic": true,
+      "events": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "id": "retriage",
+      "what": "the weekly re-triage of open issues",
+      "source": "workflow",
+      "workflow": "retriage",
+      "expected_interval_s": 604800,
+      "periodic": true
+    },
+    {
+      "id": "uiux",
+      "what": "UIUX-1: the weekly browser audit of every user page and path",
+      "source": "workflow",
+      "workflow": "uiux",
+      "expected_interval_s": 604800,
+      "periodic": true
+    },
+    {
+      "id": "cleanroom",
+      "what": "the daily clean-room bootstrap: a sandbox system from the seed alone, a simulated day, teardown, and the satellite agent-file coherence check",
+      "source": "workflow",
+      "workflow": "cleanroom",
+      "expected_interval_s": 86400,
+      "periodic": true
+    },
+    {
+      "id": "open-questions-beat",
+      "what": "Open Questions tenant beat (cron 9 2 * * 1 on ultrastable-open-questions)",
+      "source": "d1",
+      "d1_id": "7b50f33e-9493-4536-bcc2-c330dbabb6b6",
+      "table": "beats",
+      "column": "started_at",
+      "expected_interval_s": 604800,
+      "periodic": true,
+      "replicas": [
+        {
+          "account_id": "81e3a4efb4eb66e613529b87682911bb",
+          "d1_id": "7b50f33e-9493-4536-bcc2-c330dbabb6b6",
+          "why": "ultrastable account, the only copy"
+        }
+      ],
+      "health_urls": [
+        "https://ultrastable-open-questions.ultrastable.workers.dev/health",
+        "https://open-questions.ultrastable.app/health"
+      ]
+    },
+    {
+      "id": "base-rates-beat",
+      "what": "Base Rates tenant beat (cron 8 * * * * on ultrastable-base-rates)",
+      "source": "d1",
+      "d1_id": "90a747d3-68ab-4930-9dad-cd7af8fe9385",
+      "table": "beats",
+      "column": "started_at",
+      "expected_interval_s": 3600,
+      "periodic": true,
+      "replicas": [
+        {
+          "account_id": "81e3a4efb4eb66e613529b87682911bb",
+          "d1_id": "90a747d3-68ab-4930-9dad-cd7af8fe9385",
+          "why": "ultrastable account, the only copy"
+        }
+      ],
+      "health_urls": [
+        "https://ultrastable-base-rates.ultrastable.workers.dev/health",
+        "https://base-rates.ultrastable.app/health"
+      ]
+    },
+    {
+      "id": "outcome-watch",
+      "what": "every day the managers read each tenant's live outcome feed, judge stalls, file and escalate fix items, allocate",
+      "source": "workflow",
+      "workflow": "outcome-watch",
+      "expected_interval_s": 86400,
+      "periodic": true
+    },
+    {
+      "id": "coverage",
+      "what": "every day every app and component is read by its live probe, the coverage figure recorded and fix items filed",
+      "source": "workflow",
+      "workflow": "coverage",
+      "expected_interval_s": 86400,
+      "periodic": true
     }
   ],
   "chain": {
     "workflow": "executor",
     "max_runs_per_day": 4,
     "backoff_after_failures": 3,
-    "max_runs_per_day_public": 48
+    "max_runs_per_day_public": 48,
+    "max_wakes_per_hour": 8
   },
   "stages": [
     {

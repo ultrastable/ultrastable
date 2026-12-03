@@ -68,6 +68,11 @@
    "glob": "docs/ops/BOOTSTRAP-NOTES-branding.md",
    "consumer": "foundation/brandcheck.py",
    "reads": "address|contact"
+  },
+  {
+   "glob": "ops/compliance.json",
+   "consumer": "foundation/selfcompliance.py",
+   "reads": "ops/compliance.json"
   }
  ]
 }

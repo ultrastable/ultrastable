@@ -11,7 +11,7 @@ Public means read-only. Everything here is derived from records already in the r
 The snapshot is published to D1 table `transparency` (`--sql` writes the upsert); the loop hosts run it on every pass (instances/ultrastable/loops.json).
 """
 from __future__ import annotations
-import json, re, subprocess, sys
+import json, re, subprocess, sys, threading, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -130,6 +130,22 @@ def _gh_json(root, *args):
         return []
 
 
+def merged_rest(root, pages=3):
+    """Merged PRs over the REST list endpoint (no GraphQL). Lines are not in that endpoint, so they count as 0 here; the PR count and dates are exact."""
+    out = []
+    for page in range(1, pages + 1):
+        raw = _sh(root, "gh", "api", f"repos/{GH}/pulls?state=closed&sort=updated&direction=desc&per_page=100&page={page}", timeout=120)
+        try:
+            rows = json.loads(raw or "[]")
+        except ValueError:
+            rows = []
+        if not rows:
+            break
+        out += [{"number": r["number"], "title": r["title"], "headRefName": (r.get("head") or {}).get("ref", ""), "mergedAt": r["merged_at"], "createdAt": r["created_at"],
+                 "additions": 0, "deletions": 0, "body": r.get("body") or "", "url": r["html_url"]} for r in rows if r.get("merged_at")]
+    return out
+
+
 def throughput(root, use_gh=True):
     """How much code the system actually ships, and who ships it. Unattended = PRs opened by the server-side executor (body says 'Executor run');
     everything else on agent/* or claude/* branches is an interactive agent session."""
@@ -151,6 +167,10 @@ def throughput(root, use_gh=True):
     if not use_gh:
         return out
     prs = _gh_json(root, "pr", "list", "--repo", GH, "--state", "merged", "--limit", "300", "--json", "number,title,headRefName,mergedAt,createdAt,additions,deletions,body,url")
+    src = "graphql"
+    if not prs:  # LIVE-COUNT-1 (2026-11-25): the GraphQL list came back empty and /live showed 0 merged PRs while dozens merged; REST is the second route
+        prs, src = merged_rest(root), "rest"
+    out["merged_source"] = src
     origin = {"unattended executor": [0, 0, 0], "agent session": [0, 0, 0], "bot": [0, 0, 0], "other": [0, 0, 0]}
     day, hours = {}, []
     for p in prs:
@@ -187,41 +207,84 @@ def improvements(root):
     return (_j(root, "instances/ultrastable/improvements.json", {}) or {}).get("entries", [])[-20:]
 
 
-def snapshot(root=REPO, use_gh=True):
+# LIVE-DEADLINE-1 (measured 2026-11-30): the sources below ran one after another with no limit. By 2026-11-26 they summed to more than the
+# publishing job's five minutes, so every run was cancelled before it published and /live kept the stamp of 2026-11-26T15:51Z for four days
+# while the page said "older than its schedule". The sources are independent, so they now run side by side against one shared deadline. A
+# source that has not answered by then is published as unmeasured with that reason, and the snapshot still goes out: one slow source can make
+# one panel say "unmeasured", it can never again freeze the whole page.
+BUDGET_S = 150
+
+
+def gather(jobs, budget=BUDGET_S, clock=time.monotonic):
+    """jobs: {name: (fn, fallback)}; fallback(why) builds the value published when fn raised or did not finish inside the shared budget.
+    Returns ({name: value}, {name: why}) where the second holds only the sources that were not measured."""
+    done, late = {}, {}
+
+    def work(name, fn):
+        try:
+            done[name] = ("ok", fn())
+        except Exception as e:  # recorded in the snapshot, never swallowed
+            done[name] = ("error", str(e)[:160])
+
+    threads = {n: threading.Thread(target=work, args=(n, fn), daemon=True, name="transparency-" + n) for n, (fn, _) in jobs.items()}
+    end = clock() + budget
+    for t in threads.values():
+        t.start()
+    for t in threads.values():
+        t.join(max(0.0, end - clock()))
+    out = {}
+    for n, (_, fallback) in jobs.items():
+        kind, val = done.get(n) or ("late", f"no answer inside the {budget} s the whole snapshot has (LIVE-DEADLINE-1)")
+        if kind == "ok":
+            out[n] = val
+        else:
+            late[n] = val
+            out[n] = fallback(val)
+    return out, late
+
+
+def snapshot(root=REPO, use_gh=True, budget=BUDGET_S):
     root = Path(root)
-    mg, cl, gp, ch = managers(root), claims(root), gaps(root), changes(root, use_gh)
+    mg, gp, ch = managers(root), gaps(root), changes(root, use_gh)
     open_prs = [p for p in ch["pull_requests"] if p["state"] in ("open", "draft")]
     merged = [p for p in ch["pull_requests"] if p["state"] == "merged"]
-    th = throughput(root, use_gh)
-    try:
+
+    def _clockwork():
         from . import clockwork
-        prs_all = clockwork.executor_prs() if use_gh else []
-        stg = clockwork.stages(root, prs=prs_all) if use_gh else []
-        sett = clockwork.settlement(root, prs=prs_all) if use_gh else {}
-        sett = {"counts": sett.get("counts"), "names": list((sett.get("names") or {}).values())[-40:], "unsettled": sett.get("unsettled")}
-    except Exception as e:  # recorded, never swallowed
-        stg, sett = [{"id": "stages", "status": "unmeasured", "why": str(e)[:160]}], {}
-    try:
+        if not use_gh:
+            return [], {}
+        prs_all = clockwork.executor_prs()
+        sett = clockwork.settlement(root, prs=prs_all)
+        return clockwork.stages(root, prs=prs_all), {"counts": sett.get("counts"), "names": list((sett.get("names") or {}).values())[-40:], "unsettled": sett.get("unsettled")}
+
+    def _pm():
         from . import pm
-        pm_rep = pm.run(root, apply=False, use_live=use_gh) if use_gh else {}
-        pm_rep["knob_log"] = pm.knob_log(root)[-10:]
-    except Exception as e:  # recorded
-        pm_rep = {"error": str(e)[:160]}
-    try:
+        rep = pm.run(root, apply=False, use_live=use_gh) if use_gh else {}
+        rep["knob_log"] = pm.knob_log(root)[-10:]
+        return rep
+
+    def _growth():
         from . import growth
-        gr = growth.snapshot(root, use_live=use_gh)
-    except Exception as e:  # recorded, never swallowed
-        gr = {"error": str(e)[:200]}
-    try:
+        return growth.snapshot(root, use_live=use_gh)
+
+    def _clocks():
         from . import clock
-        clocks = clock.report(root) if use_gh else []
-    except Exception as e:  # recorded, never swallowed
-        clocks = [{"id": "clock-report", "status": "unmeasured", "why": str(e)[:160]}]
-    try:
+        return clock.report(root) if use_gh else []
+
+    def _topology():
         from . import topology
-        top = {**topology.summary(root), "drift": topology.drift(root) if use_gh else ["not measured"]}
-    except Exception as e:  # recorded, never swallowed
-        top = {"error": str(e)[:200]}
+        return {**topology.summary(root), "drift": topology.drift(root) if use_gh else ["not measured"]}
+
+    got, late = gather({
+        "claims": (lambda: claims(root), lambda why: {"error": why}),
+        "throughput": (lambda: throughput(root, use_gh), lambda why: {"queue": {}, "merged": {}, "changelog": [], "deploys": {}, "executor": {}, "error": why}),
+        "clockwork": (_clockwork, lambda why: ([{"id": "stages", "status": "unmeasured", "why": why}], {})),
+        "product_manager": (_pm, lambda why: {"error": why}),
+        "growth": (_growth, lambda why: {"error": why}),
+        "clocks": (_clocks, lambda why: [{"id": "clock-report", "status": "unmeasured", "why": why}]),
+        "topology": (_topology, lambda why: {"error": why}),
+    }, budget=budget)
+    cl, th, (stg, sett), pm_rep, gr, clocks, top = (got[k] for k in ("claims", "throughput", "clockwork", "product_manager", "growth", "clocks", "topology"))
     s = {
         "schema": "ultrastable-transparency/v1",
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -239,6 +302,8 @@ def snapshot(root=REPO, use_gh=True):
         "throughput": th, "stages": stg, "settlement": sett, "product_manager": pm_rep, "growth": gr, "clocks": clocks, "topology": top, "managers": mg, "claims": cl, "gaps": gp, "changes": ch, "loop_improvements": improvements(root),
         "feedback_loop": "claim (site/doctrine) -> probe (components, gap register, loops) -> gap item -> branch/draft PR by an agent -> merge on green checks -> deploy -> probe again; each row above links the step to its record.",
     }
+    for name, why in late.items():  # the run log names what the published page marks unmeasured
+        print(f"transparency: {name} unmeasured: {why}", file=sys.stderr)
     return scrub(s)
 
 
@@ -312,8 +377,25 @@ def loop(root=REPO) -> dict:
     return {"loop": "transparency", "ok": True, "bytes": out.stat().st_size, "loops_with_evidence": snap["scoreboard"]["loops_with_evidence"], **pub}
 
 
+def probe_merged(root=REPO, live=None, rest=None) -> int:
+    """LIVE-COUNT-1 probe: fails when /live shows 0 merged PRs while GitHub's REST list has merges in the last 7 days."""
+    import urllib.request
+    if live is None:
+        req = urllib.request.Request("https://ultrastable.io/api/live", headers={"user-agent": "ultrastable-transparency/1"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            live = json.loads(r.read())
+    shown = (((live.get("snapshot") or live).get("throughput") or {}).get("merged") or {}).get("total") or 0
+    cut = datetime.now(timezone.utc).timestamp() - 7 * 86400
+    rows = merged_rest(root, pages=1) if rest is None else rest
+    recent = sum(1 for p in rows if datetime.fromisoformat(p["mergedAt"].replace("Z", "+00:00")).timestamp() >= cut)
+    print(json.dumps({"live_total": shown, "github_merged_7d": recent}))
+    return 1 if recent and not shown else 0
+
+
 def main(argv) -> int:
     a = list(argv)
+    if "--probe-merged" in a:
+        return probe_merged()
     out = a[a.index("--out") + 1] if "--out" in a else None
     sq = a[a.index("--sql") + 1] if "--sql" in a else None
     snap = snapshot(REPO, use_gh="--no-gh" not in a)

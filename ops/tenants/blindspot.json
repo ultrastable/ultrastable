@@ -1,8 +1,9 @@
 {
- "at": "2026-11-19T01:41:16Z",
+ "at": "2026-12-02T02:19:49Z",
  "claims_drift": null,
- "declared_metric": null,
+ "declared_metric": 0.303,
+ "declared_target": 0.15,
  "slug": "blindspot",
- "spend_vs_budget": null,
+ "spend_vs_budget": 0.884,
  "uptime": 0.0
 }

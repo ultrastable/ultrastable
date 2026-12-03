@@ -1,0 +1,172 @@
+{
+ "schema": "research-study/1",
+ "authors": [
+  "Ultrastable R&D"
+ ],
+ "institution": "Ultrastable",
+ "kind": "own R&D question set, regenerated from this system's records",
+ "seeded_by": "owner, 2026-11-25 (SECOND-LOOP-2)",
+ "data": "The ultrastability ledger, the provenance ledger, the open work items and every other paper's findings",
+ "id": "second-loop-2026",
+ "order": 5,
+ "version": "2026-11-25",
+ "title": "Who is the second loop?",
+ "paper_title": "Counting the times a person had to step in",
+ "paper_frame": "Ashby's ultrastable system has two loops. The fast one fixes ordinary trouble. The slow one changes the system itself when the fast one can't. We asked who plays the slow loop here, and counted.",
+ "summary": "For two weeks the owner kept typing the same kind of message: the changelog is quiet, pull requests are stale, papers never got posted. Each one was a person doing the slow loop's job. This paper turns that into numbers: how often a person stepped in, whether the system's own slow-loop changes ever worked, whether its work items could be misread, and whether its own papers are true in its code.",
+ "misperception": {
+  "belief": "An AI system that runs itself only needs good monitoring; when something breaks, a probe catches it and a fix follows.",
+  "short": "Monitoring plus fixes is enough to run unattended.",
+  "counter": "Monitoring fixes instances. Staying viable for a year also needs a loop that changes the rules, thresholds and work specs when the same trouble keeps coming back, and that loop has to be judged on whether its changes work."
+ },
+ "perspectives": [
+  "systems",
+  "oversight",
+  "reliability"
+ ],
+ "findings": [
+  {
+   "id": "S1",
+   "concern": "A person acting as the slow loop",
+   "claim": "Every owner message that redirects the system is a slow-loop action done by hand. We count distinct owner-driven sessions that changed the repository in a week; the target is none.",
+   "where": "This system's own records (our statement)",
+   "perspective": "oversight",
+   "mechanisms": [
+    {
+     "rule": "SECOND-LOOP-2",
+     "path": "foundation/ultrastability.py",
+     "how": "owner_interventions reads the provenance ledger every tick as an essential variable with a ladder"
+    }
+   ],
+   "metric": "owner_interventions_7d",
+   "target": {
+    "op": "<=",
+    "value": 0
+   },
+   "prediction": "owner_interventions_7d <= 0 within 72 h"
+  },
+  {
+   "id": "S2",
+   "concern": "A slow loop that never learns",
+   "claim": "Before this change the slow loop had judged 91 of its own steps and reverted all 91. A loop that only moves is not adapting. Its keep rate is now an essential variable, and its first step on that variable is to change its own settle window.",
+   "where": "This system's own records (our statement)",
+   "perspective": "systems",
+   "mechanisms": [
+    {
+     "rule": "SECOND-LOOP-2",
+     "path": "foundation/ultrastability.py",
+     "how": "keep_rate reads the loop's own verdicts; the ladder edits settle_ticks and patience_ticks in doctrine/ultrastability.json"
+    }
+   ],
+   "metric": "second_loop_kept_share",
+   "target": {
+    "op": ">=",
+    "value": 0.25
+   },
+   "prediction": "second_loop_kept_share >= 0.25 within 72 h"
+  },
+  {
+   "id": "S3",
+   "concern": "Work an agent can misread",
+   "claim": "A vague item gets a plausible wrong fix. An item passes intake only with a machine-checkable done check, the metric it should move, an out-of-scope line and a live proof step.",
+   "where": "This system's own records (our statement)",
+   "perspective": "quality",
+   "mechanisms": [
+    {
+     "rule": "SPEC-GATE-1",
+     "path": "foundation/specgate.py",
+     "how": "fails any new open item missing one of the four parts; a shrink-only baseline holds the old ones"
+    }
+   ],
+   "metric": "spec_quality",
+   "target": {
+    "op": ">=",
+    "value": 0.9
+   },
+   "prediction": "spec_quality >= 0.9 within 72 h"
+  },
+  {
+   "id": "S4",
+   "concern": "Papers the code does not live up to",
+   "claim": "Each finding in each paper names its mechanism and the measurement that tests it. The share that meets its target is an essential variable, so a paper that drifts from the code pushes the slow loop to build, not to edit the paper.",
+   "where": "This system's own records (our statement)",
+   "perspective": "quality",
+   "mechanisms": [
+    {
+     "rule": "RESEARCH-LOOP-1",
+     "path": "foundation/research.py",
+     "how": "research_findings_met_share measures every finding of every paper"
+    },
+    {
+     "rule": "RESEARCH-LOOP-1",
+     "path": "doctrine/ultrastability.json",
+     "how": "research_in_code holds the share at 1.0 with a build ladder"
+    }
+   ],
+   "metric": "research_findings_met_share",
+   "target": {
+    "op": ">=",
+    "value": 1.0
+   },
+   "prediction": "research_findings_met_share >= 1.0 within 72 h"
+  },
+  {
+   "id": "S5",
+   "concern": "Limits on everything that matters",
+   "claim": "Every essential variable, including the four added here, has limits, so the slow loop can fire on each.",
+   "where": "This system's own records (our statement)",
+   "perspective": "systems",
+   "mechanisms": [
+    {
+     "rule": "ASHBY-1",
+     "path": "foundation/ultrastability.py",
+     "how": "the check fails a variable with no limits"
+    }
+   ],
+   "metric": "essential_bounded_share",
+   "target": {
+    "op": ">=",
+    "value": 1.0
+   },
+   "prediction": "essential_bounded_share >= 1.0 within 24 h"
+  }
+ ],
+ "essay": {
+  "dek": "For two weeks the same kinds of message kept arriving from the owner. Each one was a person doing the slow loop's job. We turned them into numbers.",
+  "abstract": "For two weeks the owner kept sending the same sort of message: the changelog is quiet, pull requests are stale, papers never got posted. Each was a person doing the slow loop's work by hand. This paper turns that into measurements: how often a person stepped in, whether the system's own slow-loop changes ever worked, whether its work items could be misread, and whether its papers are true in its code.",
+  "sections": [
+   {
+    "h": "What kept happening",
+    "p": [
+     "Monitoring catches an instance of trouble and a fix follows. That part worked. What did not work was what happens when the same trouble comes back: somebody has to notice the pattern and change a rule, a threshold or the way work is written down. For two weeks that somebody was the owner, and the evidence was in the messages."
+    ]
+   },
+   {
+    "h": "A second loop that kept losing",
+    "p": [
+     "The slow loop had a record of its own attempts. Before we looked, it had judged every one of its past steps and reverted all of them. A loop that only moves is not adapting. We made its keep rate one of the variables the system watches, so a loop that never learns pushes on itself. Its keep rate is still low, and we report it as it is. [2]"
+    ]
+   },
+   {
+    "h": "Work that can be misread",
+    "p": [
+     "A vague item gets a plausible wrong fix. Items now pass intake only with a done check a machine can run, the metric they should move, a line on what is out of scope and a live proof step. The share of open items that pass is itself measured, and as this is written it is low; many of the older ones fail on one of those four parts."
+    ]
+   },
+   {
+    "h": "Papers that drift from the code",
+    "p": [
+     "This one hurts a little. Each finding in each paper names a mechanism and a measurement. The share that meets its target is a watched variable, so a paper that claims more than the code delivers makes the slow loop act on the paper. That is the idea behind this whole research program."
+    ]
+   }
+  ],
+  "records_h": "The counts",
+  "records_intro": "The lines that fail are the reason the paper exists.",
+  "limits_h": "Why a count of interventions is rough",
+  "posts": {
+   "short": "For two weeks the owner kept typing the same message. Each one was a person doing the slow loop's job. We counted them.",
+   "medium": "Who is the second loop? We took two weeks of messages from the owner that all asked for the same kind of correction and turned them into four measurements, most of which we still fail.",
+   "long": "For two weeks the owner kept sending messages like: the changelog is quiet, pull requests are stale, papers never got posted. Each was a person doing the slow loop's job.\n\nThis paper counts how often that happened, whether the system's own slow-loop steps ever worked, and whether its work items and papers can be trusted. Most of the answers are still no."
+  }
+ }
+}

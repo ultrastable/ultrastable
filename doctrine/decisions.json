@@ -60,7 +60,8 @@
    "store": "repo",
    "files": [
     "foundation/executor.py",
-    "foundation/prioritize.py"
+    "foundation/prioritize.py",
+    "seed/scripts/improve.py"
    ],
    "metric": "item_closed",
    "metric_says": "1 when the picked item is closed (verified, merged or closed by its probe) inside one cycle",
@@ -146,6 +147,64 @@
     "kind": "item_closed"
    },
    "why": "Findings are ranked by score and filed within caps; the outcome that proves the pick was worth filing is that its item reached a closed state."
+  },
+  {
+   "id": "outreach-segment",
+   "name": "Outreach segment: which kind of organization the next introductions go to",
+   "store": "repo",
+   "files": [
+    "foundation/outreach.py"
+   ],
+   "metric": "segment_mean_reward",
+   "metric_says": "mean reply reward per contacted prospect in the chosen segment (accepted or meeting 1, question 0.6, acknowledgement 0.3, anything else 0)",
+   "op": ">",
+   "target": 0,
+   "window_h": 336,
+   "predict": "the segment's mean reward so far, or 0 for a segment never tried",
+   "measure": {
+    "kind": "outreach_segment_reward"
+   },
+   "why": "The per-run cap is spent on one segment first; the pick was right when prospects in that segment answer, which is what the learner maximizes."
+  },
+  {
+   "id": "issue-flow-balance",
+   "name": "Work-queue second loop: whether to consolidate, throttle filing and boost closures this pass",
+   "store": "repo",
+   "files": [
+    "seed/scripts/balance.py"
+   ],
+   "metric": "week_balance",
+   "metric_says": "closed minus net filed over the last 7 days, read on the pass after the decision",
+   "op": ">=",
+   "target": 0,
+   "window_h": 24,
+   "predict": ">= 0 (dedupe, batching and the executor boost bring weekly net inflow to or below closures)",
+   "measure": {
+    "kind": "jsonl_latest",
+    "path": "ops/balance.jsonl",
+    "match": "at",
+    "field": "week_balance"
+   },
+   "why": "FLOW-BALANCE-1: the only outcome that shows the corrective plan worked is that closures caught up with net inflow without closing anything to move the number."
+  },
+  {
+   "id": "orchestrator-plan",
+   "name": "Orchestrator: how a failed item is split into steps",
+   "store": "d1",
+   "files": [
+    "seed/worker/src/orchestrate.js",
+    "seed/worker/src/decisions.js"
+   ],
+   "metric": "run_integrated",
+   "metric_says": "1 when the planned run opened its pull request, 0 when it ended failed",
+   "op": ">=",
+   "target": 1,
+   "window_h": 6,
+   "predict": "the share of earlier planned runs that opened a pull request (0.5 until 4 runs are settled)",
+   "measure": {
+    "kind": "d1_settled"
+   },
+   "why": "ORCHESTRATE-1: a plan is only as good as the run it produces; scoring each accepted plan by whether its steps, review and fix rounds reached one pull request shows whether planning is working on the models the system can afford."
   }
  ],
  "discover": {
@@ -164,21 +223,33 @@
   "foundation/uiux.py": "decision-shaped function with no declared metric yet; owner staff, trigger executor tick, probe `python3 -m foundation decisions --check` (Q-DECISION-COVERAGE-1)",
   "seed/worker/src/budget.js": "decision-shaped function with no declared metric yet; owner staff, trigger executor tick, probe `python3 -m foundation decisions --check` (Q-DECISION-COVERAGE-1)",
   "seed/worker/src/cutover.js": "decision-shaped function with no declared metric yet; owner staff, trigger executor tick, probe `python3 -m foundation decisions --check` (Q-DECISION-COVERAGE-1)",
+  "seed/worker/src/planner.js": "decision-shaped function with no declared metric yet; the plan verdict (kept or missed) is already recorded in the plans table; owner staff, trigger executor tick, probe `python3 -m foundation decisions --check` (Q-DECISION-COVERAGE-1)",
   "seed/worker/src/pr-executor.js": "decision-shaped function with no declared metric yet; owner staff, trigger executor tick, probe `python3 -m foundation decisions --check` (Q-DECISION-COVERAGE-1)",
+  "seed/worker/src/secondloop.js": "decision-shaped function with no declared metric yet; selectStep chooses the next step and settle judges it kept or reverted against the essential variables, but no decision row is logged; owner staff, trigger executor tick, probe `python3 -m foundation decisions --check` (Q-DECISION-COVERAGE-1)",
   "seed/worker/src/unknowns.js": "decision-shaped function with no declared metric yet; owner staff, trigger executor tick, probe `python3 -m foundation decisions --check` (Q-DECISION-COVERAGE-1)"
  },
  "gap_item": "Q-DECISION-COVERAGE-1",
  "not_decisions": {
+  "foundation/reposhape.py": "plan batches a branch's changed files by class and path under a fixed size budget; the split is a deterministic computation with no alternatives to weigh",
+  "foundation/semrel.py": "plan and classify map Conventional Commit types to a SemVer bump by a fixed table, with no alternatives to weigh",
   "foundation/agents.py": "route_authors maps author names to roles from environment variables, a fixed lookup with no alternatives to weigh",
+  "foundation/repostd.py": "classify and desired compute a fixed standard: a branch's class from its pull requests and a repository's settings from one default block; nothing is weighed or chosen",
   "foundation/boundary.py": "decide looks a surface and action up in the boundary policy ledger, a deterministic rule with one allowed answer",
   "foundation/branchsweep.py": "plan_one derives the disposition of a branch from its merge state, a fixed table, and the sweep ledger records every outcome",
   "foundation/conflicts.py": "decide is a pure truth table over four booleans from the merge attempt, with no judgment or ranking",
   "foundation/design.py": "select matches the idea's words to a personality by keyword score, deterministically, and design experiments score the looks themselves",
   "foundation/filing.py": "plan fills a filing manifest from a fixed table, a mechanical transform whose result is identical on every run",
+  "foundation/ghmirror.py": "plan is a pure diff between the docs/issues files and their GitHub mirror issues; the file always wins, so there is no alternative to weigh",
+  "foundation/seedadmit.py": "The admission verdict is computed from probes and the year simulation against fixed thresholds in the kit; it chooses nothing among alternatives and has no outcome to score later.",
+  "foundation/seedlaunch.py": "verdict and check compare boot-log stage statuses and ledger age against fixed required stages and a fixed age, a deterministic gate with one answer",
+  "foundation/thought.py": "choose is a fixed rotation rule (a paper whose measured result changed goes first, else the one posted longest ago once repost_days have passed), with nothing weighed; what readers act on is learned by the reach loop's paper arm",
   "foundation/triggers.py": "plan lists each role's tick period from the heartbeat cron and role files, derived arithmetic with no choice",
   "seed/worker/src/airouter.js": "vendored copy of core/airouter; the routing decisions are logged and scored under ai-router by src/airoute.js and decisions.js",
+  "seed/worker/src/critloop.js": "pickForRole takes the first role-matching item from the rank computed by foundation/prioritize.py, which carries the work-queue-priority metric",
   "seed/worker/src/events.js": "routeEvent looks an event name up in EVENT_TABLE generated from doctrine, a table lookup with no ranking",
   "seed/worker/src/pace.js": "rankRows sorts rows by the rank list already chosen by foundation/prioritize.py, which is the instrumented decision",
-  "seed/worker/src/critloop.js": "pickForRole takes the first role-matching item from the rank computed by foundation/prioritize.py, which carries the work-queue-priority metric"
+  "seed/worker/src/contract.js": "routesIn and contractRoute read a router's paths and match a request path against two fixed routes, a lookup with one answer and nothing to weigh",
+  "seed/worker/src/ashby.js": "pick inside cylindrance lists the k-subsets of the variables, a fixed combinatorial enumeration with no alternatives to weigh; the knob trial chosen by nextTrial is logged with its prediction and scored kept or reverted in goal_adjustments",
+  "foundation/sampleaudit.py": "pick and rate draw by a seeded hash against a configured rate, a fixed computation whose verdicts are recorded by the audit itself"
  }
 }

@@ -1,0 +1,12 @@
+{
+  "id": "OL-PR-3119",
+  "title": "OL-PR-3119: land or supersede pull request #3119 (conflict)",
+  "body": "**Owner:** operations\n**Trigger:** lane pass: pull request #3119 is conflict\n**Done check:** cmd:python3 -m foundation loopowner --closed 3119\n**Status:** closed\n\nSERVER-OWNS-LOOPS-1: the server owns pull request #3119 (`agent/RESEARCH-VOICE-1a` at 9ba624f794, opened by rwnq8): RESEARCH-VOICE-1: papers are authored essays, and the gate refuses sameness (1/2). The session that opened it is not its closer and is never asked to act. The branch conflicts with main. Merge main into the branch and resolve it, or redo the change from main in a new pull request and close this one as superseded. Failed checks: checks, foundation, tests-a, tests-b. Files (13): doctrine/writeback/decision-2026-12-01-a-paper-is-written-not-filled-into-a-template-studies-carry-.json, foundation/research.py, foundation/thought.py, research/studies/ashby-1952.json, research/studies/chen-stratton-2026.json, research/studies/knowledge-graph-2026.json, research/studies/open-loops-2026.json, research/studies/safety-by-limits-2026.json, research/studies/second-loop-2026.json, site/research.js, site/research.test.mjs, tests/foundation/test_research.py, tests/foundation/test_thought.py.\n\n**Prediction:** open_prs <= 0 within 24 h\n**Out of scope:** changing what pull request #3119 does; land it as written or carry it onto main unchanged.\n\n**Closing probe:** `python3 -m foundation loopowner --closed 3119` exits 0 (pull request #3119 is merged or closed).\n\n**Evidence:** closing probe passed (2 consecutive passes after a recorded failure): pull request is closed\n",
+  "labels": [
+    "role:operations",
+    "open-loop",
+    "server-owned"
+  ],
+  "milestone": "Now",
+  "workstream": "Open loops"
+}
