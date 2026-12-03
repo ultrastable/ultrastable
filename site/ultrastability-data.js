@@ -4,86 +4,86 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": false,
    "value": 0.769
   },
   "owner_interventions": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": false,
-   "value": 41
+   "value": 37
   },
   "research_in_code": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": false,
-   "value": 0.6
+   "value": 0.636
   },
   "second_loop_keep_rate": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": false,
    "value": 0.067
   },
   "self_shipping": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": false,
    "value": 0.786
   },
   "spec_quality": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": false,
-   "value": 0.808
+   "value": 0.806
   },
   "spend": {
-   "at": "2026-12-03T05:14:03Z",
-   "ok": true,
-   "value": 0.884
+   "at": "2026-12-03T08:30:42Z",
+   "ok": false,
+   "value": 3.263
   },
   "stalled_clocks": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": false,
    "value": 5
   },
   "survival_levels": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": true,
    "value": 3
   },
   "ui_findings": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": true,
    "value": 730
   },
   "value": {
-   "at": "2026-12-03T05:14:03Z",
+   "at": "2026-12-03T08:30:42Z",
    "ok": true,
-   "value": 85.973
+   "value": 20.84
   }
  },
  "readiness": {
-  "bounds": 0.533,
+  "bounds": 0.467,
   "horizon": 1.0,
   "learning": 0.533,
-  "score": 28
+  "score": 25
  },
  "scopes": {
   "platform": {
@@ -402,6 +402,24 @@ export default {
  },
  "self_changes": [
   {
+   "after": 1,
+   "at": "2026-12-03T08:01:45Z",
+   "before": 4,
+   "reading": 3.263,
+   "var": "spend",
+   "verdict": "reverted",
+   "what": "search: chain.max_runs_per_day = 1 (untried in this episode)"
+  },
+  {
+   "after": 3,
+   "at": "2026-12-03T07:29:27Z",
+   "before": 4,
+   "reading": 3.263,
+   "var": "spend",
+   "verdict": "reverted",
+   "what": "wake the executor less often"
+  },
+  {
    "after": 6,
    "at": "2026-11-29T17:36:52Z",
    "before": 4,
@@ -490,24 +508,6 @@ export default {
    "var": "spend",
    "verdict": "reverted",
    "what": "search: chain.max_runs_per_day = 1 (untried in this episode)"
-  },
-  {
-   "after": 3,
-   "at": "2026-11-26T17:01:51Z",
-   "before": 4,
-   "reading": 8.491,
-   "var": "spend",
-   "verdict": "reverted",
-   "what": "wake the executor less often"
-  },
-  {
-   "after": 30,
-   "at": "2026-11-26T10:55:20Z",
-   "before": 50,
-   "reading": 0.986,
-   "var": "deploy_health",
-   "verdict": "reverted",
-   "what": "search: goals.#repair-deploys.weight = 30 (untried in this episode)"
   }
  ]
 };
