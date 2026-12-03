@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-02T00:23:00.384Z",
+ "generated_at": "2026-12-03T05:36:09.449Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6671,
+   "cited_by_count": 6675,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -325,7 +325,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1241,
+   "cited_by_count": 1240,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -488,7 +488,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4066,
+   "cited_by_count": 4064,
    "works": [
     {
      "id": "https://openalex.org/W7233553129",
@@ -531,6 +531,20 @@
      "publication_year": 2026,
      "authors": [],
      "venue": "Bristol University Press eBooks",
+     "abstract": ""
+    },
+    {
+     "id": "https://openalex.org/W1844039462",
+     "doi": "https://doi.org/10.1007/978-3-031-88060-5_20",
+     "title": "Reflections on the Replication Corner: In Praise of Conceptual Replications",
+     "publication_year": 2026,
+     "authors": [
+      "John G Lynch",
+      "Eric T. Bradlow",
+      "Joel C. Huber",
+      "Donald R. Lehmann"
+     ],
+     "venue": "Springer eBooks",
      "abstract": ""
     },
     {
@@ -620,18 +634,6 @@
      ],
      "venue": "Recherche et Applications en Marketing (English Edition)",
      "abstract": "The circular economy gives a prominent role to recycling, entailing the general implementation of waste sorting in private, semi-public, and public locations. Previous literature has extensively explored the psychological and contextual antecedents of waste-sorting behavior, but mainly with a focus on one specific setting, without considering how the sorting location might moderate the influence of these antecedents. To investigate this research question, we develop a dual-route model of waste-sorting behavior based on an integrated TPB-NAM framework. To test this model, we used a survey based on self-reported data considering three successive locations (i.e. home, university, and on the way to university) from the same 296 French college students and analyzed it using structural equation modeling with partial least squares (PLS-SEM). Although both psychological and contextual routes influence waste sorting, we show that their relative importance differs across locations. Furthermore, at university and on the way to university, the contextual route influences the psychological one. These results highlight why individuals’ self-reported waste-sorting behavior may vary across locations and call on academics to replicate pro-environmental behavior models across all relevant contexts before recommending public policies to promote them."
-    },
-    {
-     "id": "https://openalex.org/W7118243860",
-     "doi": "https://doi.org/10.1177/17456916251401849",
-     "title": "Social Psychology’s Empty-Self Metaphor and the Replication Crisis",
-     "publication_year": 2026,
-     "authors": [
-      "Jack W. Klein",
-      "William B. Swann"
-     ],
-     "venue": "Perspectives on Psychological Science",
-     "abstract": "Since the early 20th century, an emphasis on the causal power of situations in social psychology has fostered the view that the self is an empty vessel filled by the contents of the situation. We label this the \"empty-self metaphor,\" with incarnations including situationism and elements of theories of self-presentation, self-perception, social identity, the dramaturgical movement, and others. The persistence of this metatheoretical assumption has led to an underappreciation of an enduring, unique self and to the development of contemporary paradigms (e.g., social priming and embodied cognition) that have hinged on the implicit premise that the self is empty or passive. The self is not empty, of course, and new preliminary evidence we have collected indicates that research predicated on the empty-self metaphor is far less likely to replicate. Although we emphasize that the power of the situation has yielded important theoretical and practical insights, we propose that the field would be strengthened by better accounting for the chronic, dispositional motivations that emanate from an enduring self. We offer suggestions-both theoretical and methodological-that can help social psychologists achieve this goal."
     }
    ]
   },
@@ -639,7 +641,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42083,
+   "cited_by_count": 42122,
    "works": [
     {
      "id": "https://openalex.org/W7239360975",
@@ -798,7 +800,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22735,
+   "cited_by_count": 22757,
    "works": [
     {
      "id": "https://openalex.org/W7237332307",
@@ -965,7 +967,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4103,
+   "cited_by_count": 4114,
    "works": [
     {
      "id": "https://openalex.org/W7237225438",
@@ -1294,7 +1296,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6563,
+   "cited_by_count": 6570,
    "works": [
     {
      "id": "https://openalex.org/W4399934621",
@@ -1628,7 +1630,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1705,
+   "cited_by_count": 1707,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1789,7 +1791,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2167,
+   "cited_by_count": 2168,
    "works": [
     {
      "id": "https://openalex.org/W4407280144",
@@ -1965,7 +1967,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 6911,
+   "cited_by_count": 6922,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2160,7 +2162,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5642,
+   "cited_by_count": 5645,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2341,7 +2343,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11959,
+   "cited_by_count": 11970,
    "works": [
     {
      "id": "https://openalex.org/W7171489707",
@@ -2526,7 +2528,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4454,
+   "cited_by_count": 4458,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2831,7 +2833,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2789,
+   "cited_by_count": 2787,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -3066,6 +3068,19 @@
      "abstract": "A significant energy release over a short time is achieved in replicable experiments involving the interaction of deuterium gas with constantan specimens. The experiments were carried out in a gas chamber where the injected deuterium interacted with heated specimens: (i) Many replicable experiments were performed at initial temperatures in the range of 666–681 °C. The temperatures of the specimens began to increase ~8 s after the beginning of deuterium injection as additional increases of 358–382 °C reached after ~30 s. The released excess power was in the range of 183–209 W, its density ranged from ~114–130 W/g, and the ratio of (output power)/(input power) was ≈ 3.76–3.91. (ii) Several replicable experiments were performed at initial temperatures of 950 °C. In all these experiments, explosive evaporation of the wires occurred immediately after the beginning of deuterium injection. The released excess momentary power was greater than 3400 W, its density was 2280 W/g, and the ratio of (output power)/(input power) was ≈ 16 and greater. The outcomes found were as follows: (a) the released excess power was not of electrical origin; (b) the released excess power of chemical origin was less than ~0.18% of the total released excess power; (c) the significant density of the released excess power; and (d) helium release, correlating with the energy release, was observed. The conclusion that the released energy is of nuclear origin was drawn."
     },
     {
+     "id": "https://openalex.org/W4391016449",
+     "doi": "https://doi.org/10.2308/horizons-2022-152",
+     "title": "Replication of Audit and Financial Accounting Research: We Do More than We Think",
+     "publication_year": 2024,
+     "authors": [
+      "Steven E. Salterio",
+      "Yi Luo",
+      "Constance Adamson"
+     ],
+     "venue": "Accounting Horizons",
+     "abstract": "SYNOPSIS There is a widespread concern that a “replication crisis” exists in the social sciences. Accounting researchers echo this claim and add that little accounting replication research is published. We carry out a conservative study to identify articles published in six leading accounting journals from 1970 to 2016 that attempt to replicate prior financial accounting and auditing research. We find 248 articles that attempted to replicate, in whole or in part, 298 published papers’ results typically in the context of extending the original finds. Highlights of our findings include: (1) the number and percentage of replicating articles have increased over the period; (2) 60 percent of all replication attempts are completely successful, 29 percent report mixed success, leaving 11 percent that fail to replicate. These findings suggest that the accounting academe publishes more replication research than previously documented and that published results are relatively robust when replicated. Data Availability: Data are available from the authors upon request."
+    },
+    {
      "id": "https://openalex.org/W4388723036",
      "doi": "https://doi.org/10.1063/5.0153487",
      "title": "Li–Pd–Rh-D2O electrochemistry experiments at elevated voltage",
@@ -3103,19 +3118,6 @@
      ],
      "venue": "Perspectives on Psychological Science",
      "abstract": "In principle, successful replications should enhance the credibility of scientific findings, and failed replications should reduce credibility. Yet it is unknown how replication typically affects the influence of research. We analyzed the citation history of 98 articles. Each was published by a selective psychology journal in 2008 and subjected to a replication attempt published in 2015. Relative to successful replications, failed replications reduced citations of replicated studies by only 5% to 9% on average, an amount that did not differ significantly from zero. Less than 3% of articles citing the original studies cited the replication attempt. It does not appear that replication failure much reduced the influence of nonreplicated findings in psychology. To increase the influence of replications, we recommend (a) requiring authors to cite replication studies alongside the individual findings and (b) enhancing reference databases and search engines to give higher priority to replication studies."
-    },
-    {
-     "id": "https://openalex.org/W4391016449",
-     "doi": "https://doi.org/10.2308/horizons-2022-152",
-     "title": "Replication of Audit and Financial Accounting Research: We Do More than We Think",
-     "publication_year": 2022,
-     "authors": [
-      "Steven E. Salterio",
-      "Yi Luo",
-      "Constance Adamson"
-     ],
-     "venue": "Accounting Horizons",
-     "abstract": "SYNOPSIS There is a widespread concern that a “replication crisis” exists in the social sciences. Accounting researchers echo this claim and add that little accounting replication research is published. We carry out a conservative study to identify articles published in six leading accounting journals from 1970 to 2016 that attempt to replicate prior financial accounting and auditing research. We find 248 articles that attempted to replicate, in whole or in part, 298 published papers’ results typically in the context of extending the original finds. Highlights of our findings include: (1) the number and percentage of replicating articles have increased over the period; (2) 60 percent of all replication attempts are completely successful, 29 percent report mixed success, leaving 11 percent that fail to replicate. These findings suggest that the accounting academe publishes more replication research than previously documented and that published results are relatively robust when replicated. Data Availability: Data are available from the authors upon request."
     },
     {
      "id": "https://openalex.org/W4200590538",
@@ -3156,7 +3158,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17275,
+   "cited_by_count": 17287,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3615,8 +3617,39 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51875,
+   "cited_by_count": 51957,
    "works": [
+    {
+     "id": "https://openalex.org/W7161605351",
+     "doi": "https://doi.org/10.1016/j.jsb.2026.108393",
+     "title": "INTEGRATOR: structural elucidation of the INO80 chromatin remodeler via experimentally guided molecular simulations",
+     "publication_year": 2026,
+     "authors": [
+      "Jules Nde",
+      "Gihan Panapitiya",
+      "Margaret S. Cheung",
+      "C. Mark Maupin",
+      "Mihaela E. Sardiu"
+     ],
+     "venue": "Journal of Structural Biology",
+     "abstract": "The INO80 chromatin remodeling complex plays a central role in DNA repair, transcription, and replication. Yet, a comprehensive understanding of its structural organization remains incomplete because several subunits are dynamic and are shared with related remodeling complexes. Here, we present an XL-MS-informed computational modeling workflow for the Saccharomyces cerevisiae INO80 complex that integrates available structural information, AlphaFold-based subunit models, molecular docking, and coarse-grained AWSEM molecular dynamics (MD) refinement. Our results reveal the spatial and dynamic organization of key modules, ARP8, ARP5, NHP10, and RVB1/2, within the complex. The resulting structural model agrees with crosslinking constraints used during model construction and highlights the architecture of the previously uncharacterized NHP10 module. This module, including the C-terminal region of the Ino80 scaffolding protein, has remained elusive due to its intrinsic flexibility and lack of high-resolution structural data. To facilitate this integrative modeling, we also present INTEGRATOR (INTEGRAtive TempOral and stRuctural Analysis of protein modules), a workflow package for generating experimentally informed structural hypotheses for large, flexible protein assemblies. The resulting models provide a framework for further structural and functional investigation. Our findings demonstrate that integrative modeling can predict the role of highly disordered protein complexes, such as the NPH10 module, in recruiting other dynamic modules into large protein assemblies, and offer a generalizable framework for predicting the architecture of other complex and heterogeneous molecular machines, a prerequisite for understanding the associated diseases."
+    },
+    {
+     "id": "https://openalex.org/W7242011560",
+     "doi": "https://doi.org/10.1007/s00344-026-12541-0",
+     "title": "Leveraging Proteomics and Multi-Omics for Quality Improvement and Stress Adaptation in Walnut (Juglans regia L.)",
+     "publication_year": 2026,
+     "authors": [
+      "Saba Qayoom Khan",
+      "Rakeeb Ahmad Mir",
+      "Munib-ur-Rehman",
+      "Mohsin Altaf Hajini",
+      "Mir Uzma Parveze",
+      "Sajad Majeed Zargar"
+     ],
+     "venue": "Journal of Plant Growth Regulation",
+     "abstract": ""
+    },
     {
      "id": "https://openalex.org/W7240558724",
      "doi": "https://doi.org/10.1080/07391102.2026.2770613",
@@ -3714,6 +3747,23 @@
      "abstract": "Existing antiviral therapies are constrained by viral mutation, resistance, and adverse effects. Traditional Chinese medicine (TCM) and food–medicine homology (FMH) resources provide alternative therapeutic avenues, yet modern pharmacological studies frequently attribute their efficacy to isolated monomeric compounds. This reductionist perspective neglects the supramolecular assemblies formed by polyphenols, polysaccharides, proteins, and other constituents via non-covalent interactions during decoction, processing, and gastrointestinal digestion. Because such assemblies alter apparent solubility, surface charge and interfacial behaviour, they may change the chemical form in which a constituent actually reaches the mucosa, and therefore the activity attributable to a given marker compound. This review examines antiviral TCM from a supramolecular perspective. We detail the formation of these assemblies during traditional preparation and digestion, and delineate their mechanisms across the viral life cycle, including entry blockade, replication inhibition, and gut–lung mucosal defense. Furthermore, the functional properties of TCM-derived natural nanoparticles and carrier-free delivery systems are evaluated. Classical compatibility principles and processing detoxification are reconceptualized as testable structure–function relationships. Current methodological limitations in structural characterization, safety evaluation, and multi-omics integration are critically discussed. Treating the assembled state as a defined experimental variable, rather than as an uncontrolled feature of the extract, is a prerequisite for moving from empirical formulation to structure–function-guided antiviral pharmacology."
     },
     {
+     "id": "https://openalex.org/W7238844786",
+     "doi": "https://doi.org/10.1016/j.bbrc.2026.154927",
+     "title": "Site-agnostic binding confidence in de novo nanobody design: A structural audit of a 30,000-sequence Boltz campaign against KRAS G12D",
+     "publication_year": 2026,
+     "authors": [
+      "Kumar Viknesh",
+      "Deepali Desai",
+      "Abdulaziz S. Alothaim",
+      "Rajendran Vijayakumar",
+      "Sandeep Sharma",
+      "Lakshmi Narayanan Muthumani",
+      "Kirubhanand Chandrasekaran"
+     ],
+     "venue": "Biochemical and Biophysical Research Communications",
+     "abstract": ""
+    },
+    {
      "id": "https://openalex.org/W7237338910",
      "doi": "https://doi.org/10.1038/s41598-026-81067-y",
      "title": "Exploring conjugation between Streptomyces as a tool to mobilize biosynthetic gene clusters",
@@ -3759,55 +3809,6 @@
      ],
      "venue": "Journal of Cell Science",
      "abstract": "Cyclin-dependent kinases (CDKs) control eukaryotic cell-cycle progression by phosphorylating specific substrates with substrate recognition often involving cyclin-specific docking interactions. However, in minimal cell cycle control systems driven by a single cyclin-CDK complex, how docking interactions contribute to the differential timing of substrate phosphorylation remains unclear. Here, we used AlphaFold-Multimer to systematically predict interactions between the fission yeast mitotic cyclin-CDK fusion Cdc13-L-Cdc2 and its known in vivo CDK substrates. We found that many substrates are predicted to interact with the cyclin hydrophobic patch, and have identified a previously uncharacterised docking motif, [FVIPWGLAM](x)xER[LMV] (ERL motif), with features consistent with an atypical RxL motif. We show that ERL motifs can functionally substitute for canonical RxL motifs to promote phosphorylation of a model CDK substrate by Cdc13-Cdc2, while the S-phase cyclin-CDK Cig2-Cdc2 was found to preferentially phosphorylate substrates containing canonical RxL motifs. Interestingly, Cdc13-L-Cdc2 was not predicted to bind DNA replication substrates preferentially over mitotic substrates, suggesting that other mechanisms underlie the temporal ordering of CDK substrate phosphorylation. These results reveal that cyclin-CDK-substrate interactions are more diverse than previously thought."
-    },
-    {
-     "id": "https://openalex.org/W7236628954",
-     "doi": "https://doi.org/10.1073/pnas.2624265123",
-     "title": "Authentic structure of the CCHFV RNA–nucleoprotein complex at near-atomic resolution",
-     "publication_year": 2026,
-     "authors": [
-      "Zidan Song",
-      "Nan Zhang",
-      "Fan Wu",
-      "Wentao Ni",
-      "Yixiao Liu",
-      "Dongdong Sun",
-      "Bowen Zhang"
-     ],
-     "venue": "Proceedings of the National Academy of Sciences",
-     "abstract": "Crimean-Congo hemorrhagic fever virus (CCHFV) poses a major public health threat without approved vaccines or antivirals. Its ribonucleoprotein (RNP) is essential for replication, but its native architecture and RNA packaging remain elusive. Here, we combine AI-based structural prediction with cryo-electron microscopy to resolve the native structure of the CCHFV RNP purified from CCHFV-infected cells. We report a 3.87 Å structure of a single-turn RNP, and local refinement yielded a 3.55 Å structure of two adjacent NP protomers with continuous RNA. This represents the highest-resolution authentic RNP structure reported among segmented negative-strand RNA viruses (sNSVs), and provides the structural basis for CCHFV RNP assembly. Together with mutational analyses, these findings define the molecular basis of RNA encapsidation and NP oligomerization in the native CCHFV RNP. Our findings provide a hybrid structural framework integrating AI and experimental approaches for understanding genome organization in sNSVs and offer a foundation for future antiviral development."
-    },
-    {
-     "id": "https://openalex.org/W7234708319",
-     "doi": "https://doi.org/10.1186/s43042-026-00924-7",
-     "title": "RhoH dysregulations in human diseases: a systematic review",
-     "publication_year": 2026,
-     "authors": [
-      "Keat Chuan Saw",
-      "Nurul Syafawani Fizal",
-      "Syafinaz Amin Nordin",
-      "Saiful Effendi Syafruddin",
-      "Ana Masara Ahmad Mokhtar"
-     ],
-     "venue": "Egyptian Journal of Medical Human Genetics",
-     "abstract": "RhoH is an atypical Rho GTPase that primarily regulates immunological functions in T-cells. Dysregulation of RhoH has been implicated in various diseases, particularly hematological cancers such as lymphoma and leukemia. However, recent studies have also identified aberrant RhoH expression in non-hematological conditions, including systemic lupus erythematosus (SLE), chronic psoriasis, and epithelial cancer cell lines, despite RhoH being predominantly expressed in hematopoietic cells. Despite these findings, there has been limited systematic review of RhoH dysregulation across different human diseases. To address this gap, this systematic literature review (SLR) investigates the characteristics of RhoH dysregulation in both cancerous and non-cancerous human diseases, regardless of their hematological nature. Following the PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) guidelines, we conducted a thorough search of three major scientific databases: PubMed, Scopus and Web of Science, to identify relevant articles for analysis. The review focuses on two key themes: (1) the types of human diseases associated with RhoH dysregulation and (2) the specific characteristics of RhoH dysregulation. This comprehensive review enhances our understanding of the diverse diseases linked to RhoH dysregulation, providing a foundation for future research into its underlying mechanisms in signalling and disease pathogenesis."
-    },
-    {
-     "id": "https://openalex.org/W7234184842",
-     "doi": "https://doi.org/10.64898/2026.11.13.763891",
-     "title": "Parasite-induced ER-PVM contacts promote CERT-dependent ceramide delivery to the apicomplexan vacuole",
-     "publication_year": 2026,
-     "authors": [
-      "Vaisak Mohan",
-      "Ilaksha Pahwa",
-      "Veeda Narahari",
-      "Ajmal P Mustafa",
-      "Purvit Bhatia",
-      "Sahoo Parnika",
-      "Usha Krishna"
-     ],
-     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
-     "abstract": "Apicomplexan parasites rely on host lipids for replication, yet how host transport machinery is coupled to the parasitophorous vacuole membrane (PVM) remains unresolved. Here, we uncover a host-parasite membrane contact site mechanism driving ceramide delivery to the vacuole. Host ceramide transfer protein (CERT) targets the PVM via its PH domain, cooperating with host VAP-B to promote sphingolipid accumulation and support Toxoplasma and Plasmodium development. By combining VAP-B proximity labeling with FFAT motif predictions, we identified TgVPS13 as a parasite-encoded FFAT effector that physically engages host VAP-B at the host-parasite interface. Conditional depletion of TgVPS13 markedly reduces vacuolar sphingolipid enrichment, partially impairs host CERT recruitment at the PVM, disrupts intravacuolar parasite organization, and severely restricts replication. Together, these findings establish a model in which TgVPS13-VAP-B tethering creates ER-PVM proximity, organizing a functional contact site that optimizes CERT-mediated ceramide transfer for efficient host lipid acquisition."
     }
    ]
   },
@@ -3815,7 +3816,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17919,
+   "cited_by_count": 17930,
    "works": [
     {
      "id": "https://openalex.org/W7233584635",
@@ -4126,7 +4127,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 860,
+   "cited_by_count": 861,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4179,7 +4180,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 426,
+   "cited_by_count": 427,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
@@ -4383,7 +4384,7 @@
      "publication_year": 2025,
      "authors": [
       "Ellis, Zachary",
-      "Joselowitz, Jared",
+      "Jared Joselowitz",
       "Yash Deo",
       "He, Yajie",
       "Kalygina, Anna",
