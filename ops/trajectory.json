@@ -3,7 +3,7 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 180684,
+   "recent7": 181634,
    "series": [
     0,
     0,
@@ -34,12 +34,12 @@
     13843,
     18283,
     42714,
-    1319
+    2269
    ],
    "share_recent": 0.715,
    "share_trend": 0.434,
-   "slope": 1138.3341,
-   "total": 309480
+   "slope": 1144.4632,
+   "total": 310430
   },
   {
    "area": "doctrine",
@@ -78,7 +78,7 @@
     0
    ],
    "share_recent": 0.042,
-   "share_trend": -0.054,
+   "share_trend": -0.055,
    "slope": 45.3951,
    "total": 142489
   },
@@ -118,7 +118,7 @@
     0,
     0
    ],
-   "share_recent": 0.054,
+   "share_recent": 0.053,
    "share_trend": -0.108,
    "slope": 127.8532,
    "total": 123638
@@ -283,7 +283,7 @@
     0
    ],
    "share_recent": 0.024,
-   "share_trend": 0.004,
+   "share_trend": 0.003,
    "slope": 51.972,
    "total": 35372
   },
@@ -493,6 +493,47 @@
    "total": 9666
   },
   {
+   "area": "dashboard",
+   "quiet_days": 0,
+   "recent7": 3664,
+   "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    735,
+    235,
+    26,
+    35,
+    4,
+    195,
+    161,
+    379,
+    19,
+    0,
+    196,
+    1163,
+    639,
+    750,
+    508,
+    0,
+    868,
+    499,
+    679,
+    685,
+    521,
+    0,
+    946,
+    334
+   ],
+   "share_recent": 0.014,
+   "share_trend": 0.008,
+   "slope": 22.0487,
+   "total": 9577
+  },
+  {
    "area": "org-repos",
    "quiet_days": 23,
    "recent7": 0,
@@ -532,47 +573,6 @@
    "share_trend": -0.026,
    "slope": -35.8986,
    "total": 9492
-  },
-  {
-   "area": "dashboard",
-   "quiet_days": 1,
-   "recent7": 3330,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    735,
-    235,
-    26,
-    35,
-    4,
-    195,
-    161,
-    379,
-    19,
-    0,
-    196,
-    1163,
-    639,
-    750,
-    508,
-    0,
-    868,
-    499,
-    679,
-    685,
-    521,
-    0,
-    946,
-    0
-   ],
-   "share_recent": 0.013,
-   "share_trend": 0.007,
-   "slope": 19.8939,
-   "total": 9243
   },
   {
    "area": "seed/scripts",
@@ -1026,7 +1026,7 @@
    "total": 3916
   }
  ],
- "at": "2026-12-03T06:48:55Z",
+ "at": "2026-12-03T07:31:45Z",
  "days": 30,
  "files": [
   {
@@ -1072,7 +1072,7 @@
  ],
  "findings": [
   {
-   "evidence": "recent7 180684 lines, prior weekly mean 39198.8",
+   "evidence": "recent7 181634 lines, prior weekly mean 39198.8",
    "id": "site",
    "kind": "hotspot",
    "why": "site drew 72% of the last week's change, 4.6x its earlier weekly pace"
@@ -1084,49 +1084,49 @@
    "why": "site's share of attention moved 43 points between the first and second half of the window"
   },
   {
-   "evidence": "quiet_days 12; system change in the last 7 days 252620",
+   "evidence": "quiet_days 12; system change in the last 7 days 253904",
    "id": "ip",
    "kind": "neglected",
    "why": "ip had 31241 lines of change, then nothing for 12 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 7; system change in the last 7 days 252620",
+   "evidence": "quiet_days 7; system change in the last 7 days 253904",
    "id": "specs",
    "kind": "neglected",
    "why": "specs had 5142 lines of change, then nothing for 7 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 12; system change in the last 7 days 252620",
+   "evidence": "quiet_days 12; system change in the last 7 days 253904",
    "id": "business",
    "kind": "neglected",
    "why": "business had 3916 lines of change, then nothing for 12 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 13; system change in the last 7 days 252620",
+   "evidence": "quiet_days 13; system change in the last 7 days 253904",
    "id": "demos",
    "kind": "neglected",
    "why": "demos had 1346 lines of change, then nothing for 13 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 14; system change in the last 7 days 252620",
+   "evidence": "quiet_days 14; system change in the last 7 days 253904",
    "id": "GLOSSARY.md",
    "kind": "neglected",
    "why": "GLOSSARY.md had 961 lines of change, then nothing for 14 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 13; system change in the last 7 days 252620",
+   "evidence": "quiet_days 13; system change in the last 7 days 253904",
    "id": "deploy/transfer",
    "kind": "neglected",
    "why": "deploy/transfer had 510 lines of change, then nothing for 13 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 13; system change in the last 7 days 252620",
+   "evidence": "quiet_days 13; system change in the last 7 days 253904",
    "id": "products",
    "kind": "neglected",
    "why": "products had 507 lines of change, then nothing for 13 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 15; system change in the last 7 days 252620",
+   "evidence": "quiet_days 15; system change in the last 7 days 253904",
    "id": "docs/ops",
    "kind": "neglected",
    "why": "docs/ops had 396 lines of change, then nothing for 15 days while the rest of the system moved"
@@ -1230,10 +1230,10 @@
    -3257,
    -3409,
    -4035,
-   -4171
+   -4192
   ],
-  "closed": 5867,
-  "opened": 1696
+  "closed": 5891,
+  "opened": 1699
  },
  "loops": [
   {
@@ -1504,8 +1504,8 @@
   },
   {
    "loop": "cost",
-   "quiet_days": 1,
-   "rows": 16,
+   "quiet_days": 0,
+   "rows": 17,
    "series": [
     0,
     0,
@@ -1536,9 +1536,9 @@
     1,
     0,
     1,
-    0
+    1
    ],
-   "slope": 0.0334
+   "slope": 0.0398
   },
   {
    "loop": "coverage",
@@ -1580,8 +1580,8 @@
   },
   {
    "loop": "criticality",
-   "quiet_days": 1,
-   "rows": 19,
+   "quiet_days": 0,
+   "rows": 20,
    "series": [
     0,
     0,
@@ -1612,9 +1612,9 @@
     1,
     0,
     1,
-    0
+    1
    ],
-   "slope": 0.0291
+   "slope": 0.0356
   },
   {
    "loop": "deploys",
@@ -1884,8 +1884,8 @@
   },
   {
    "loop": "provenance",
-   "quiet_days": 1,
-   "rows": 715,
+   "quiet_days": 0,
+   "rows": 717,
    "series": [
     0,
     0,
@@ -1916,14 +1916,14 @@
     37,
     74,
     81,
-    0
+    2
    ],
-   "slope": 2.7286
+   "slope": 2.7415
   },
   {
    "loop": "resilience",
    "quiet_days": 0,
-   "rows": 1194,
+   "rows": 1195,
    "series": [
     0,
     0,
@@ -1954,14 +1954,14 @@
     64,
     82,
     87,
-    9
+    10
    ],
-   "slope": 4.3092
+   "slope": 4.3157
   },
   {
    "loop": "saydo",
    "quiet_days": 0,
-   "rows": 1032,
+   "rows": 1033,
    "series": [
     0,
     0,
@@ -1992,9 +1992,9 @@
     49,
     67,
     71,
-    10
+    11
    ],
-   "slope": 3.8136
+   "slope": 3.82
   },
   {
    "loop": "seed-launches",
@@ -2075,7 +2075,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1258,
+   "rows": 1259,
    "series": [
     0,
     0,
@@ -2106,14 +2106,14 @@
     64,
     87,
     117,
-    9
+    10
    ],
-   "slope": 4.7942
+   "slope": 4.8007
   },
   {
    "loop": "ultrastability",
    "quiet_days": 0,
-   "rows": 43027,
+   "rows": 43107,
    "series": [
     0,
     0,
@@ -2144,9 +2144,9 @@
     1951,
     2613,
     2847,
-    351
+    431
    ],
-   "slope": 152.9675
+   "slope": 153.4836
   },
   {
    "loop": "worker-merge-evidence",
@@ -2189,7 +2189,7 @@
   {
    "loop": "yearsim",
    "quiet_days": 0,
-   "rows": 1033,
+   "rows": 1034,
    "series": [
     0,
     0,
@@ -2220,9 +2220,9 @@
     49,
     67,
     72,
-    9
+    10
    ],
-   "slope": 3.8142
+   "slope": 3.8207
   }
  ],
  "observed": {
