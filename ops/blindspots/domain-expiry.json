@@ -11,34 +11,34 @@
    "source": "cloudflare-registrar-api",
    "measured": "2026-11-20",
    "auto_renew": true,
-   "days_left": 355,
+   "days_left": 342,
    "gate": false
   },
   {
    "name": "ultrastable.org",
    "expires": "2027-11-10",
-   "source": "cloudflare-registrar-api",
-   "measured": "2026-11-20",
+   "source": "rdap",
+   "measured": "2026-12-03",
    "auto_renew": true,
-   "days_left": 355,
+   "days_left": 342,
    "gate": false
   },
   {
    "name": "ultrastable.app",
    "expires": "2027-11-10",
-   "source": "cloudflare-registrar-api",
-   "measured": "2026-11-20",
+   "source": "rdap",
+   "measured": "2026-12-03",
    "auto_renew": true,
-   "days_left": 355,
+   "days_left": 342,
    "gate": false
   },
   {
    "name": "ultrastable.net",
    "expires": "2027-11-10",
-   "source": "cloudflare-registrar-api",
-   "measured": "2026-11-20",
+   "source": "rdap",
+   "measured": "2026-12-03",
    "auto_renew": true,
-   "days_left": 355,
+   "days_left": 342,
    "gate": false
   }
  ],
