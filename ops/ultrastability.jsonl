@@ -43390,3 +43390,45 @@
 {"at": "2026-12-03T08:30:42Z", "ev": "reading", "ok": false, "seq": 43389, "unmeasured": true, "value": null, "var": "portfolio-board:claims_drift"}
 {"at": "2026-12-03T08:30:42Z", "ev": "reading", "ok": false, "seq": 43390, "unmeasured": true, "value": null, "var": "portfolio-board:value"}
 {"at": "2026-12-03T08:30:42Z", "ev": "dispersed", "fn": "doctrine/clocks.json::chain.max_runs_per_day", "held_by": "pending spend-s2-2026-12-03T08:01:45Z", "seq": 43391, "var": "spend"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43392, "value": 3.263, "var": "spend"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": true, "seq": 43393, "value": 1.0, "var": "deploy_health"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": true, "seq": 43394, "value": 0, "var": "claims_drift"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": true, "seq": 43395, "value": 20.84, "var": "value"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43396, "value": 5, "var": "stalled_clocks"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": true, "seq": 43397, "value": 0, "var": "ui_findings"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": true, "seq": 43398, "value": 1.0, "var": "happy_paths"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": true, "seq": 43399, "value": 730, "var": "unattended_horizon"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43400, "value": 0.786, "var": "self_shipping"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43401, "value": 37, "var": "owner_interventions"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43402, "value": 0.067, "var": "second_loop_keep_rate"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43403, "value": 0.793, "var": "spec_quality"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43404, "value": 0.636, "var": "research_in_code"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43405, "value": 0.769, "var": "lessons_enforced"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": true, "seq": 43406, "value": 3, "var": "survival_levels"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43407, "value": 65.26, "var": "access-check:spend"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43408, "unmeasured": true, "value": null, "var": "access-check:claims_drift"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43409, "value": 0.0, "var": "access-check:value"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43410, "value": 65.26, "var": "air-quality:spend"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43411, "unmeasured": true, "value": null, "var": "air-quality:claims_drift"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43412, "value": 0.0, "var": "air-quality:value"}
+{"at": "2026-12-03T09:05:54Z", "ev": "verdict", "seq": 43413, "step_id": "blindspot:spend-s3-2026-12-03T08:09:32Z", "value": 3.263, "var": "blindspot:spend", "verdict": "reverted"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43414, "value": 3.263, "var": "blindspot:spend"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43415, "unmeasured": true, "value": null, "var": "blindspot:claims_drift"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": true, "seq": 43416, "value": 2.02, "var": "blindspot:value"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43417, "value": 65.26, "var": "country-snapshot:spend"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43418, "unmeasured": true, "value": null, "var": "country-snapshot:claims_drift"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43419, "value": 0.0, "var": "country-snapshot:value"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43420, "value": 65.26, "var": "free-tier-meter:spend"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43421, "unmeasured": true, "value": null, "var": "free-tier-meter:claims_drift"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43422, "unmeasured": true, "value": null, "var": "free-tier-meter:value"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43423, "unmeasured": true, "value": null, "var": "loop-ledger:spend"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43424, "unmeasured": true, "value": null, "var": "loop-ledger:claims_drift"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43425, "unmeasured": true, "value": null, "var": "loop-ledger:value"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43426, "value": 65.26, "var": "numbers-board:spend"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43427, "unmeasured": true, "value": null, "var": "numbers-board:claims_drift"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43428, "unmeasured": true, "value": null, "var": "numbers-board:value"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43429, "value": 65.26, "var": "portfolio-board:spend"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43430, "unmeasured": true, "value": null, "var": "portfolio-board:claims_drift"}
+{"at": "2026-12-03T09:05:54Z", "ev": "reading", "ok": false, "seq": 43431, "unmeasured": true, "value": null, "var": "portfolio-board:value"}
+{"after": 8, "at": "2026-12-03T09:05:54Z", "before": 4, "consulted": ["cost-guard", "tick-heartbeat"], "ev": "step", "id": "spend-s3-2026-12-03T09:05:54Z", "idx": 0, "kind": "param", "n": 1093, "prediction": "criticality.cost within bounds within 3 ticks", "search": true, "seq": 43432, "value": 3.263, "var": "spend", "what": "search: chain.max_runs_per_day = 8 (untried in this episode)"}
+{"at": "2026-12-03T09:05:54Z", "ev": "dispersed", "fn": "doctrine/spinoff.json::budget.max_requests_per_app_per_day", "held_by": "pending blindspot:spend-s3-2026-12-03T08:09:32Z", "seq": 43433, "var": "blindspot:spend"}
