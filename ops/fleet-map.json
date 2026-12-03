@@ -1,6 +1,6 @@
 {
  "rule": "FLEET-MAP-1",
- "at": "2026-12-02T03:15:08Z",
+ "at": "2026-12-03T07:58:49Z",
  "repos": {
   "ultrastable/ultrastable": {
    "status": "not-a-copy",
@@ -22,7 +22,7 @@
    "status": "drifted",
    "how": "github",
    "differ": 135,
-   "missing": 162,
+   "missing": 164,
    "extra": 0,
    "notes": [
     "ultrastable.lock.json is missing: the kernel sync treats every changed file as a local edit and updates nothing"
@@ -59,7 +59,7 @@
   "ultrastable/unlearn": {
    "status": "drifted",
    "how": "github",
-   "differ": 1,
+   "differ": 2,
    "missing": 0,
    "extra": 0,
    "notes": [
