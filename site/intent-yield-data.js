@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-02T04:48:43Z",
+ "at": "2026-12-03T09:16:17Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
@@ -10,11 +10,12 @@ export const INTENT_YIELD = {
   "measured": 59,
   "settled": 0,
   "kept_share": null,
-  "holding_share": 0.949,
+  "holding_share": 0.932,
   "restated_share": 0.067,
   "attention_s_per_kept": 11.2,
   "verdicts": {
-   "holding": 56,
+   "broken": 1,
+   "holding": 55,
    "restated": 3,
    "unmeasured": 45
   }
@@ -1193,14 +1194,14 @@ export const INTENT_YIELD = {
    "title": "Every reference a rule names resolves",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:82",
-   "verdict": "holding",
+   "verdict": "broken",
    "attention_s": 10.4,
    "probes": [
     "python3 -m foundation rulerefs --check"
    ],
    "restatements": 0,
    "restates": null,
-   "item": null
+   "item": "Q-YIELD-8bdb76c6fc"
   },
   {
    "id": "SPEC-GATE-1",
@@ -1461,6 +1462,11 @@ export const INTENT_YIELD = {
   {
    "at": "2026-12-02T04:48:43Z",
    "holding_share": 0.949,
+   "kept_share": null
+  },
+  {
+   "at": "2026-12-03T09:16:17Z",
+   "holding_share": 0.932,
    "kept_share": null
   }
  ],
