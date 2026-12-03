@@ -1,9 +1,9 @@
 {
  "actions-stuck": {
-  "status": "fail",
-  "signature": "d10b36aa74a5",
-  "streak": 1,
-  "since": "2026-12-02T00:37:21Z"
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
  },
  "app-big-questions-health": {
   "status": "pass",
@@ -42,10 +42,10 @@
   "since": ""
  },
  "canon-late": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
+  "status": "fail",
+  "signature": "d10b36aa74a5",
+  "streak": 1,
+  "since": "2026-12-03T05:55:13Z"
  },
  "classes-complete": {
   "status": "pass",
@@ -56,7 +56,7 @@
  "clock-measured": {
   "status": "fail",
   "signature": "4f323525c5e7",
-  "streak": 2,
+  "streak": 3,
   "since": "2026-11-26T16:03:02Z"
  },
  "code-agent-ladder": {
@@ -73,13 +73,13 @@
  },
  "content-drift": {
   "status": "fail",
-  "signature": "4a84e9d8c072",
-  "streak": 2,
+  "signature": "58095337930e",
+  "streak": 1,
   "since": "2026-11-26T16:03:01Z"
  },
  "cost-runaway": {
   "status": "fail",
-  "signature": "1f6cf3780ffc",
+  "signature": "d50ddfda6f4a",
   "streak": 1,
   "since": "2026-11-26T16:03:00Z"
  },
@@ -91,7 +91,7 @@
  },
  "d1-growth": {
   "status": "fail",
-  "signature": "1f6cf3780ffc",
+  "signature": "d50ddfda6f4a",
   "streak": 1,
   "since": "2026-11-26T16:03:00Z"
  },
@@ -116,7 +116,7 @@
  "dg-built-live": {
   "status": "fail",
   "signature": "dbaecb2a2059",
-  "streak": 2,
+  "streak": 3,
   "since": "2026-11-25T21:07:45Z"
  },
  "dg-crons": {
@@ -150,10 +150,10 @@
   "since": ""
  },
  "dg-visibility": {
-  "status": "fail",
-  "signature": "61fcc094423d",
-  "streak": 1,
-  "since": "2026-12-02T00:37:24Z"
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
  },
  "discovered-20bcba4f37": {
   "status": "pass",
@@ -169,8 +169,8 @@
  },
  "fleet-contract": {
   "status": "fail",
-  "signature": "0481690a9e35",
-  "streak": 2,
+  "signature": "9bc3b9bf829b",
+  "streak": 1,
   "since": "2026-11-28T14:51:53Z"
  },
  "foreign-ci-item": {
@@ -182,7 +182,7 @@
  "foundation-tests": {
   "status": "fail",
   "signature": "f77d1bb58da8",
-  "streak": 4,
+  "streak": 5,
   "since": "2026-11-21T13:41:13Z"
  },
  "green-guard": {
@@ -212,7 +212,7 @@
  "live-verify": {
   "status": "fail",
   "signature": "3a77af090a37",
-  "streak": 6,
+  "streak": 7,
   "since": "2026-11-25T21:07:16Z"
  },
  "managers-live": {
@@ -252,16 +252,16 @@
   "since": ""
  },
  "pr-age-bound": {
-  "status": "fail",
-  "signature": "dba930259975",
-  "streak": 1,
-  "since": "2026-11-27T15:54:05Z"
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
  },
  "pr-lost": {
-  "status": "fail",
-  "signature": "e6273d02c9ac",
-  "streak": 1,
-  "since": "2026-12-02T00:39:17Z"
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
  },
  "regen-push": {
   "status": "pass",
@@ -277,7 +277,7 @@
  },
  "repo-conform": {
   "status": "fail",
-  "signature": "4b76ac2509d1",
+  "signature": "85bbc12e7b9b",
   "streak": 1,
   "since": "2026-11-27T15:54:21Z"
  },
@@ -307,7 +307,7 @@
  },
  "seed-autonomous": {
   "status": "fail",
-  "signature": "9ed7ff169b97",
+  "signature": "19d030f32c74",
   "streak": 1,
   "since": "2026-11-24T16:27:15Z"
  },
@@ -349,7 +349,7 @@
  },
  "selftest-workflows": {
   "status": "fail",
-  "signature": "e6711c841890",
+  "signature": "1346d1d4f9c3",
   "streak": 1,
   "since": "2026-11-25T21:07:12Z"
  },
@@ -373,7 +373,7 @@
  },
  "sla-breach": {
   "status": "fail",
-  "signature": "128aadfe8f77",
+  "signature": "390c7f5a3e49",
   "streak": 1,
   "since": "2026-11-21T18:56:59Z"
  },
@@ -397,26 +397,26 @@
  },
  "stewardship-live": {
   "status": "fail",
-  "signature": "05c968152559",
+  "signature": "f7f531733a25",
   "streak": 1,
   "since": "2026-12-02T00:39:23Z"
  },
  "temporal-drift": {
   "status": "fail",
-  "signature": "aef61505208e",
+  "signature": "7cfe8fc46092",
   "streak": 1,
   "since": "2026-11-21T13:41:18Z"
  },
  "tenant-flow": {
   "status": "fail",
-  "signature": "7fb9691d01f0",
+  "signature": "b1d97889b40e",
   "streak": 1,
   "since": "2026-11-28T14:52:22Z"
  },
  "tenant-health": {
   "status": "fail",
   "signature": "d10b36aa74a5",
-  "streak": 3,
+  "streak": 4,
   "since": "2026-11-28T14:46:32Z"
  },
  "vision": {
