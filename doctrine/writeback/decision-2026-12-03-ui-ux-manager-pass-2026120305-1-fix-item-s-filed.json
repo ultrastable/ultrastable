@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "decision-2026-12-03-ui-ux-manager-pass-2026120305-1-fix-item-s-filed",
+  "kind": "decision",
+  "date": "2026-12-03",
+  "title": "UI/UX manager pass 2026120305: 1 fix item(s) filed",
+  "body": "Audit status, funnels, experiment verdicts and fix items recorded in ops/uiux/ by foundation/uiux.py; tests pass.",
+  "probe": "file:ops/uiux/status.json"
+ },
+ "kind": "decision",
+ "title": "UI/UX manager pass 2026120305: 1 fix item(s) filed",
+ "session": ""
+}
