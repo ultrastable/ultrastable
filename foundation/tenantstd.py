@@ -653,12 +653,13 @@ def render_surfaces(tenant: Path, std: dict | None = None, root: Path | None = N
     """Render the identity files from tenant/ultrastable.json with the kit renderer (vendored, else the core's); the paths written."""
     if std is None:
         std, root = locate()
-    reconcile_identity(tenant)
+    corrected = reconcile_identity(tenant)  # the manifest itself changed: it is listed with the rendered files, so the tenant's sync commits it
     tool = _tool(tenant, std, root, "renderer")
     if tool is None:
         raise SystemExit(f"tenantstd: no renderer ({(std.get('conformance') or {}).get('renderer', {}).get('tenant')}) in this repository")
     try:
-        return _module(tool, "tenantstd_surfaces").render(Path(tenant))
+        written = _module(tool, "tenantstd_surfaces").render(Path(tenant))
+        return (["ultrastable.json"] if corrected and "ultrastable.json" not in written else []) + list(written)
     except ValueError as e:  # the kit's Unrenderable: the manifest is not valid, so nothing is rendered and nothing is guessed
         raise SystemExit(f"tenantstd: {tool.name} renders nothing from {Path(tenant) / 'ultrastable.json'}: " + "; ".join(getattr(e, "problems", None) or [str(e)])) from e
 

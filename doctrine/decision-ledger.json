@@ -8195,6 +8195,137 @@
    "body": "After #3290 deployed, core.close.stuck read 0 at 06:00 UTC. A query on the production D1 showed why: every state open items end in, parked and failed, had been left by some other item, so the pooled chain had no absorbing state, while 235 open items rested in parked and 31 in failed. The chain now also uses holding times: an item whose stay outlasts the 90th-percentile completed stay in that state, at least a day, is stuck. The same computation in SQL on production gave about 231 stuck (207 parked past 57.7 h, 24 failed past 24 h). The knob core.doer.recheck only reaches items waiting on a probe, and none of the 231 are: they are needs-external 138, needs-research 80, needs-code 44, loop-breaker 4. So the goal will read off target and its knob will not move it; the goal loop files its own item at the bound. seed/worker test/run.mjs: 1178 pass.",
    "probe": "grep:seed/worker/src/ashby.js::export function dwellStuck",
    "session": "session_0156nqDsD3rf97bBozkQVuW7"
+  },
+  {
+   "id": "lesson-2026-12-02-a-failing-component-files-its-own-item",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A failing component files its own item",
+   "body": "SELF-COMPLIANCE-1: selfcompliance --apply files Q-COMPLY-<id> per failing component with its own probe as the done check, so a tenant that cannot be repaired from Actions is still tracked and closes on its own check passing.",
+   "probe": "grep:foundation/selfcompliance.py::def file_items",
+   "session": "session_0156nqDsSqLEFR5nmA7Zv7Rs"
+  },
+  {
+   "id": "lesson-2026-12-02-a-tenant-corrects-its-own-address-from-the-vendored-registry",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A tenant corrects its own address from the vendored registry",
+   "body": "SELF-COMPLIANCE-1: no Actions credential can write to an existing tenant repository (403 for github-actions[bot], tenant-sync ledger 2026-12-02). The route that works is the tenant's own daily vendor-sync: the core vendors tenant-repos.json and topology.json, tenantstd reconcile_identity corrects identity.public_url before render. Simulated on unlearn: README, manifest and live block all pass.",
+   "probe": "grep:foundation/tenantstd.py::reconcile_identity",
+   "session": "session_0156nqDsSqLEFR5nmA7Zv7Rs"
+  },
+  {
+   "id": "lesson-2026-12-02-the-executor-tells-a-model-when-it-edits-a-file-that-does-no",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The executor tells a model when it edits a file that does not exist",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. After ISSUE-ELSEWHERE-1, 06:28-08:06 UTC every failed attempt edited a path that is an item id (ISSUE-DATA-942e5aafb7f9) and got 'FIND text is not in the file', which reads as a copy error. EDIT-NOPATH-1 names the real fault so the retry picks a real file.",
+   "probe": "grep:foundation/executor.py::EDIT-NOPATH-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-the-executor-gets-a-small-daily-ai-reserve-that-crawl-mode-d",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The executor gets a small daily AI reserve that crawl mode does not take",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. 2026-12-02 11:10 UTC: the account had used 66,849 Workers AI neurons (spend 0.79 USD of the 5 USD day target) and the governor put every surface in crawl, one call an hour, so all five executor rungs answered 502 from routehealth on. EXEC-RESERVE-1: calls through the executor's model route (site /__internal/cf ai/run) draw from a 10,000-neuron daily reserve past crawl; the month's variable money is still a hard edge.",
+   "probe": "grep:seed/worker/src/budget.js::EXEC-RESERVE-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-executor-prs-must-not-carry-the-run-s-own-telemetry-ledgers",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Executor PRs must not carry the run's own telemetry ledgers",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. After EXEC-RESERVE-1 the executor opened its first PR in five days (#3332, 11:30 UTC). Its commit included ops/route-health.jsonl written by the run's routehealth step; openstd rejected it as a new bespoke format, checks failed, the branch went stale and the lane closed it at 12:12. RUN-LEDGERS-OUT-1 keeps the run's ledgers out of git add; they reach loop-evidence through executor_evidence.sh.",
+   "probe": "grep:foundation/executor.py::RUN-LEDGERS-OUT-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-the-executor-idles-when-its-own-queue-is-empty-untested-func",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The executor idles when its own queue is empty; untested functions are a steady supply",
+   "body": "UNTESTED-FN-1, 2026-12-02. Every in-repo item was closed and the executor logged 'no open issue the executor may take' every 10 minutes. selfcode now senses public foundation functions no platform test names (313 across 117 modules) and files one module's tests as a Q-SELF item. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:foundation/selfcode.py::UNTESTED-FN-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-parked-items-get-retried-with-another-model-and-their-last-e",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Parked items get retried with another model and their last error",
+   "body": "PARK-RETRY-1, 2026-12-02. Parking after three failures stays. When the open queue is empty, a parked item whose last failure is over 6 h old is retried, starting on a different ladder rung, with the last failure in the prompt; nine straight failures retire it. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:foundation/queue.py::PARK-RETRY-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-a-selfcode-kind-missing-from-is-own-starved-the-queue",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A selfcode kind missing from is_own starved the queue",
+   "body": "SELFCODE-OWN-1, 2026-12-02. is_own() listed selfcode kinds by hand and left out untested_function. Its parked item was never marked failed, so it took the one filing slot every run and the executor idled 18:18-18:34 UTC. The list now includes it, and a test checks every configured kind. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:tests/foundation/test_selfcode.py::test_every_kind_item_for_files_is_the_loops_own",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-the-executor-ai-reserve-was-too-small-to-finish-one-item",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The executor AI reserve was too small to finish one item",
+   "body": "RESERVE-SIZE-1, 2026-12-02. The 10,000-neuron executor reserve (EXEC-RESERVE-1) was spent after 43 calls, before one untested-function item finished; every later rung got 'crawl mode allows one model call an hour'. Raised to 50,000 (about 0.55 USD a day). Measured in ultrastable-ops budget_ledger: ai_reserve 10630 units, 43 calls. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:seed/worker/src/budget.js::RESERVE-SIZE-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "decision-2026-12-02-executor-closed-q-self-untested-function-foundation-publicre",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Executor closed Q-SELF-untested-function-foundation-publicread-py: Added tests for file_text and is_reach_error with mocked dependencies.",
+   "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: tests/foundation/test_publicread.py.",
+   "probe": "file:tests/foundation/test_publicread.py"
+  },
+  {
+   "id": "decision-2026-12-02-executor-closed-q-self-untested-function-foundation-closedlo",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Executor closed Q-SELF-untested-function-foundation-closedloop-py: Create comprehensive unit tests for all untested functions in foundation/",
+   "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: tests/foundation/test_closedloop.py.",
+   "probe": "file:tests/foundation/test_closedloop.py"
+  },
+  {
+   "id": "lesson-2026-12-02-test-only-merges-ship-no-deploy-deployed-code-items-do",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Test-only merges ship no deploy; deployed-code items do",
+   "body": "SILENT-CATCH-1, 2026-12-02. PR 3362, the first executor-made merge, changed only tests, so criticality.compute read self_deploys 0 at 19:53 UTC. selfcode now senses empty catch blocks in site/*.js and seed/worker/src/*.js (8 in 4 files) and files each file as an item whose fix logs the error in deployed code. The selfcode tests passed. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:foundation/selfcode.py::SILENT-CATCH-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-empty-catch-fixes-are-mechanical-models-failed-all-seven-tri",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Empty catch fixes are mechanical; models failed all seven tries",
+   "body": "SILENT-CATCH-MECH-1, 2026-12-02. Between 20:18 and 21:17 UTC all 7 executor attempts on silent_catch items failed: the FIND text was not copied exactly from 46-180 KB files, or the reviewer could not see the lines. mechfix now computes the edit (log the caught error, keep the binding, insert no quotes); node --check passed on all four files with the edit applied, and the mechfix tests passed. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:foundation/mechfix.py::SILENT-CATCH-MECH-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "decision-2026-12-02-executor-closed-q-self-silent-catch-site-controlplane-js-q-s",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Executor closed Q-SELF-silent-catch-site-controlplane-js: Q-SELF-silent-catch-site-controlplane-js: log the error in 1 empty catch block(s)",
+   "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: site/controlplane.js.",
+   "probe": "file:site/controlplane.js"
+  },
+  {
+   "id": "decision-2026-12-02-executor-closed-q-self-silent-catch-site-oauth-js-q-self-sil",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Executor closed Q-SELF-silent-catch-site-oauth-js: Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.",
+   "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: site/oauth.js.",
+   "probe": "file:site/oauth.js"
   }
  ]
 }

@@ -56,6 +56,17 @@
     "todo": {
       "enabled": true,
       "weight": 1
+    },
+    "untested_function": {
+      "enabled": true,
+      "weight": 2,
+      "why": "UNTESTED-FN-1 (2026-12-02): the own queue ran dry (every in-repo item closed) and the executor idled every 10 minutes. 313 public foundation functions had no test naming them; one module's tests per item is a small, substantive change that a free model can make and the checks can verify."
+    },
+    "silent_catch": {
+      "enabled": true,
+      "weight": 5,
+      "why": "SILENT-CATCH-1 (2026-12-02): test-only items merged but shipped no deploy, so self-originated deploys stayed 0. Empty catch blocks in site/ and seed/worker/src are deployed code where a failure leaves no trace; making them log is a real behaviour change, so its merge is a deploy the system originated.",
+      "edit_in_place": true
     }
   }
 }

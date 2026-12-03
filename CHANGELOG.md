@@ -6,6 +6,69 @@ All notable changes, in the Keep a Changelog 1.1 format; versions follow Semanti
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-03
+
+### Changed
+
+- ccr-pilot-honest-offer (#3401)
+- Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.js (SILENT-CATCH-MECH-1, computed, no model call) (#Q-SELF-silent-catch-site-oauth-js) (#3376)
+- ZERO-MINUTES-1: worker merged #3375
+- Log error with context in empty catch block in site/controlplane.js (#Q-SELF-silent-catch-site-controlplane-js) (#3375)
+- Fix empty catch blocks mechanically instead of by model (SILENT-CATCH-MECH-1) (#3374)
+- File empty catch blocks in deployed Worker code as executor items (SILENT-CATCH-1) (#3368)
+- ZERO-MINUTES-1: worker merged #3367
+- Add tests to tests/foundation/test_closedloop.py for all five untested functions in foundation/closedloop.py, verifying they execute and return lists. (#Q-SELF-untested-function-foundation-closedloop-py) (#3367)
+- ZERO-MINUTES-1: worker merged #3362
+- Added tests for file_text and is_reach_error with mocked dependencies. (#Q-SELF-untested-function-foundation-publicread-py) (#3362)
+- ZERO-MINUTES-1: worker merged #3361
+- Count untested_function items as selfcode's own so a parked one gives way (SELFCODE-OWN-1) (#3361)
+- Raise the executor AI reserve to 50,000 neurons a day (RESERVE-SIZE-1) (#3350)
+- Retry parked items with another model and the last error (PARK-RETRY-1) (#3344)
+- Give the executor a steady supply of small test items (UNTESTED-FN-1) (#3343)
+- Executor PRs leave the run's telemetry ledgers out (#3336)
+- Executor model calls draw from a small daily AI reserve (#3331)
+- Executor says when a model edits a file that does not exist (#3318)
+- Tenants correct their own address; failing components file their own items (#3306)
+- the item chain reads holding times, so an item resting past its normal stay is stuck (ASHBY-CHAIN-DWELL-1) (#3305)
+- Executor skips issues that belong to another repository (#3304)
+- Markov chain and gating run in the tick (ASHBY-MARKOV-LIVE-1, ASHBY-GATING-LIVE-1) (#3290)
+- Split research intake out of research.py (RESEARCH-SPLIT-1) (#3272)
+- DRILL-RETRY-API-1: retry a dropped Cloudflare API call in the drill (#3291)
+- Executor cap throttles instead of halting; site claims probed live (#3271)
+- hold a paper whose finding names code that is not in the repo (#3265)
+- SCOUT-GATE-1: scout runs research --check before its skip-ci commit (#3262)
+- DRILL-RETRY-1: retry a dropped D1 export download (#3269)
+- Score queue items by what their done check proves (USEFUL-1) (#3270)
+- Build Markov absorbing states and gating (ASHBY-KERNEL-1) (#3258)
+- say what exists (hand setup, free pilots); record the reply-to-applicant gate (#3261)
+- VOICE-2 live paper page uses the generated headings for papers without an essay (resubmits #3134) (#3259)
+- The backup drill reads KV values in parallel and reports its progress (#3256)
+- SITE-BUDGET-1: stop the site refusing the executor's model calls (#3251)
+- Read a workflow clock in one API call; keep the meter out of probe evidence (CLOCK-ONE-CALL-1) (#3250)
+- POSTS-WHOLE-1: fix the number gate that turned main red (#3255)
+- Run the ciwatch pass once per run (CIWATCH-ONE-SCAN-1) (#3240)
+- Print the API quota left after each foundation command on a runner (QUOTA-METER-3) (#3241)
+- repair a red deploy gate (#3246)
+- Show k to three figures with who drove the deploys (CRIT-HEADLINE-1) (#3245)
+- The knowledge-graph pass reads the graph once instead of four times (#3235)
+- The backup drill skips the boot proof's scratch databases (#3236)
+- Do not adopt a PR as ci-failed for the lane's own run or the fallback gate (NOT-A-VERDICT-1) (#3233)
+- The daily pass no longer starts a backup drill it cannot finish (#3232)
+- Print the API quota at the start of every guarded workflow (QUOTA-METER-2) (#3216)
+- Run the completion sweep daily, not on every PR event (SWEEP-DAILY-1) (#3220)
+- ZERO-MINUTES-1: worker merged #3212
+- The per-repository pending count reads its partial index instead of the whole repository (#3194)
+- Tell the executor which jobs failed on its last attempt (#3200)
+- ZERO-MINUTES-1: worker merged #3209
+- merge the branches main lacks (#3208)
+- Time-box the loop pass, and close smoke items only on a live pass (#3169)
+- Print what the lane and the collisions check spend of the API quota (#3162)
+- PROSE-1: count template leaks in the papers; group the research list page (#3129)
+
+### Fixed
+
+- list every page of workflows so 62 loops are measured (#3264)
+
 ## [0.5.0] - 2026-12-02
 
 ### Added

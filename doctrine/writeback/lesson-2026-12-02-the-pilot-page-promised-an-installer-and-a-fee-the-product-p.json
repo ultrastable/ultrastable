@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-02-the-pilot-page-promised-an-installer-and-a-fee-the-product-p",
+  "kind": "lesson",
+  "date": "2026-12-02",
+  "title": "The pilot page promised an installer and a fee the product page denies",
+  "body": "/pilot said a tenant is installed in your account and quoted a monthly fee; /how and /product say there is no packaged installer and pilots are free. The offer data now says setup is by hand and pilots are free while the market is tested. The reply-to-applicant step is egress and is recorded as a gate.",
+  "probe": "grep:doctrine/pilot-offer.json::no packaged installer yet",
+  "session": "session_0156nqDrwe9s23ZA5EweFs4S"
+ },
+ "kind": "lesson",
+ "title": "The pilot page promised an installer and a fee the product page denies",
+ "session": "session_0156nqDrwe9s23ZA5EweFs4S"
+}

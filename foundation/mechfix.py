@@ -82,9 +82,37 @@ def key_of(issue: dict) -> str | None:
     return m.group(1) if m and ITEM.match(str(issue.get("number") or issue.get("id") or "")) else None
 
 
+CATCH_ITEM = re.compile(r"^Q-SELF-silent-catch-")
+CATCH_KEY = re.compile(r"signal `silent_catch` on `([^`]+)`")
+EMPTY_CATCH = re.compile(r"catch\s*(?:\(\s*(\w*)\s*\))?\s*\{\s*\}")
+
+
+def fill_catches(src: str) -> tuple[str, int]:
+    """SILENT-CATCH-MECH-1: every empty catch block logs what it caught and keeps its fallback (the code after the block runs as before).
+    The inserted text has no quote characters, so it is safe even inside a string that carries client-side script."""
+    return EMPTY_CATCH.subn(lambda m: f"catch ({m.group(1) or 'e'}) {{ console.error({m.group(1) or 'e'}); }}", src)
+
+
+def catch_call(issue: dict, root=REPO):
+    """Measured 2026-12-02: 7 of 7 model attempts on silent_catch items failed (FIND text not copied exactly from 46-180 KB files, or the
+    reviewer could not see the lines). The fix is fully determined by the text, so it is computed here."""
+    m = CATCH_KEY.search(str(issue.get("body") or ""))
+    rel = m.group(1) if m and CATCH_ITEM.match(str(issue.get("number") or issue.get("id") or "")) else None
+    if not rel or not rel.endswith(".js") or not (Path(root) / rel).is_file():
+        return None
+    out, n = fill_catches((Path(root) / rel).read_text(encoding="utf-8"))
+    if not n:
+        return None
+    return lambda _prompt: {"summary": f"{issue.get('number') or issue.get('id')}: log the error in {n} empty catch block(s) in {rel} (SILENT-CATCH-MECH-1, computed, no model call)",
+                            "files": [{"path": rel, "content": out}]}
+
+
 def call_for(issue: dict, root=REPO):
     """Stands in for the model on a mechanical item: returns a model_call that yields the computed edit, or None when this module has no fix
     (the item then goes to the model ladder as before)."""
+    c = catch_call(issue, root)
+    if c:
+        return c
     rel = key_of(issue)
     if not rel or not (Path(root) / rel).is_file():
         return None

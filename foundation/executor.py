@@ -265,6 +265,10 @@ def apply_edits(edits: list[dict], root=REPO) -> list[str]:
             raise ValueError(f"{e.get('path')!r}: {why}")
         if e.get("edits") and "content" not in e:  # PATCH-EDIT-1: find-and-replace edits are resolved against the file as it stands; nothing is written until every edit of every file resolved
             f = Path(root) / e["path"]
+            if not f.is_file() and any(str(ed.get("find", "")).strip() for ed in e["edits"]):
+                # EDIT-NOPATH-1 (2026-12-02): models named item ids (ISSUE-DATA-942e5aafb7f9) and issue refs as files; say so instead of "FIND not in file"
+                raise ValueError(f"{e['path']}: no such file in the repository, so there is nothing to FIND in it. Edit a path that exists "
+                                 "(item ids and issue numbers are not files), or give the whole content to create a new file")
             text = f.read_text(encoding="utf-8") if f.is_file() else ""
             for ed in e["edits"]:
                 text = agents.apply_edit(text, str(ed.get("find", "")), str(ed.get("replace", "")), e["path"])
@@ -458,10 +462,16 @@ def preexisting_failures(tests: list[tuple[str, str]], root=REPO) -> set[str]:
 REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "ultrastable/ultrastable")
 
 
+# RUN-LEDGERS-OUT-1 (2026-12-02): the run's own telemetry goes to loop-evidence (scripts/executor_evidence.sh), never into the PR. The first
+# executor PR in five days (#3332) carried ops/route-health.jsonl, which the open-standards gate rejects as a new bespoke format, so its
+# checks failed, it went stale against main and was closed.
+RUN_LEDGERS = [f":!{p}" for p in (LOG, "ops/route-health.jsonl", "ops/agent-cost.jsonl", "ops/agentwork.jsonl", "ops/selfcode/ledger.jsonl")]
+
+
 def publish_change(repo: str, root, branch: str, subject: str, body: str, remote: bool = False) -> dict:
     """Commit the working tree on `branch` and open it the executor's way: draft PR, marked ready, checks dispatched on the branch (a PR opened with the workflow token
     raises no pull_request event); the lane merges on green. Used by the product manager loop for the items it files."""
-    steps = [["git", "checkout", "-B", branch], ["git", "add", "-A", "--", ".", f":!{LOG}"],
+    steps = [["git", "checkout", "-B", branch], ["git", "add", "-A", "--", ".", *RUN_LEDGERS],
              ["git", "-c", "user.name=ultrastable-pm", "-c", "user.email=pm@users.noreply.github.com", "commit", "-m", subject], ["git", "push", "-u", "origin", branch]]
     for s in steps:
         code, o = sh(s, root)
@@ -527,6 +537,15 @@ def port_call(issue: dict, root):
         raise RuntimeError(f"PORT verify failed (exit {code}): {cmd}: {out[-400:]}")
     ev = {"schema": "ultrastable-port-evidence/1", "at": now(), "item": issue["number"], "command": cmd, "exit": code, "output": out[-4000:]}
     return lambda _prompt: {"summary": f"{issue['number']}: adapter verify passed", "files": [{"path": f"ops/port-evidence/{runtime}-verify.json", "content": json.dumps(ev, indent=2) + chr(10)}]}
+
+
+def retry_rung(attempt: int, issue: dict, root) -> int:
+    """PARK-RETRY-1: the author rung for this attempt. A parked item's retry is shifted by its failure count and wraps, so each retry starts on a rung the last tries did not."""
+    k = int(issue.get("retry") or 0)
+    if not k:
+        return attempt
+    from . import agent_ladder
+    return (attempt + k) % max(1, len(agent_ladder.rungs(root)))
 
 
 def ladder_call(prompt: str, attempt: int, root):
@@ -672,7 +691,9 @@ def run(repo: str, apply: bool = False, issue_no=None, root=REPO, model_call=Non
             model_call = mechfix.call_for(issue, root)
             if model_call:
                 row["models"] = ["mechfix"]
-        base_prompt = lambda: build_prompt(issue, tree) + (repair["context"] if repair else "")
+        retry_note = (f"\n\nPARKED ITEM, TRY {issue['retry'] + 1}: earlier tries failed {issue['retry']} times. The last one failed with:\n{fence(issue.get('last_failure') or 'no detail')}\n"
+                      "Do not repeat that approach. Read the failure, pick a different and smaller change, and copy FIND lines exactly from CURRENT FILES.") if issue.get("retry") else ""  # PARK-RETRY-1
+        base_prompt = lambda: build_prompt(issue, tree) + (repair["context"] if repair else "") + retry_note
         prompt, failed, files, out = base_prompt(), [], [], {}
         for attempt in range(REPAIRS + 1):  # REPAIR-1: a failed check is fed back to the model; the change is only abandoned after the last try
             if attempt and time_left() < REPAIR_MIN_S:  # EXEC-WATCHDOG-2: end with the real reasons rather than be cut off by the watchdog mid-attempt
@@ -684,7 +705,7 @@ def run(repo: str, apply: bool = False, issue_no=None, root=REPO, model_call=Non
                 if model_call:
                     out, meta = model_call(prompt), {}
                 else:
-                    out, meta = ladder_call(prompt, attempt, lroot)
+                    out, meta = ladder_call(prompt, retry_rung(attempt, issue, lroot), lroot)  # PARK-RETRY-1: a retried item starts on another rung
                     row.setdefault("models", []).append(meta["model"])
                 if str(n).startswith(("Q-SELF-", "Q-INTAKE-")):  # SELFCODE-1 (every Q-SELF item, hand-filed ones too): the self-code loop writes only inside the allowlist of doctrine/selfcode.json, checked before anything is written
                     from . import selfcode
@@ -751,7 +772,7 @@ def run(repo: str, apply: bool = False, issue_no=None, root=REPO, model_call=Non
                 gc, go = sh(g, root)
                 if gc:
                     raise RuntimeError("generator failed: " + " ".join(g) + ": " + go[-300:])
-        sh(["git", "add", "-A", "--", ".", f":!{LOG}"], root)
+        sh(["git", "add", "-A", "--", ".", *RUN_LEDGERS], root)
         sh(["git", "-c", "user.name=ultrastable-executor", "-c", "user.email=executor@users.noreply.github.com", "commit", "-m", f"{out.get('summary', issue['title'])} (#{n})", "-m", trailers(n, row)], root)
         code, o = sh(["git", "push", "-u", "origin", branch], root)
         if repair:  # the pull request already exists: the push is the repair. Never force a branch another actor opened; a rejected push is this run's failure.

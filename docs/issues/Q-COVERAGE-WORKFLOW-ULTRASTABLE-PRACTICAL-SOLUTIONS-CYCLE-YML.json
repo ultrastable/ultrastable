@@ -1,0 +1,13 @@
+{
+  "id": "Q-COVERAGE-WORKFLOW-ULTRASTABLE-PRACTICAL-SOLUTIONS-CYCLE-YML",
+  "title": "Q-COVERAGE-WORKFLOW-ULTRASTABLE-PRACTICAL-SOLUTIONS-CYCLE-YML: workflow ultrastable/practical-solutions/cycle.yml failing",
+  "body": "**Owner:** operations\n**Trigger:** coverage pass: workflow ultrastable/practical-solutions/cycle.yml is failing: last run failure at 2026-12-03T02:16:43Z\n**Done check:** cmd:python3 -m foundation coverage --probe workflow ultrastable/practical-solutions/cycle.yml\n**Closing probe:** cmd:python3 -m foundation coverage --probe workflow ultrastable/practical-solutions/cycle.yml\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** removing the component from the inventory or loosening its probe; other components\n**Status:** closed\n\nCOVERAGE-1: Find why the live reading fails, repair the component or its loop, deploy, and verify the reading is healthy. The item closes only when the probe reads the component healthy live.\n\nsize: M\n\n**Disposition:** shelved (executor-failed, 2026-12-03T14:22:26Z, DISPOSE-1)\n\n**Evidence:** the executor failed 3 consecutive runs on this item; last reason: RuntimeError: checks failed after 3 attempts: the change has no code consumer (CLOSED-LOOP-1): ultrastable/practical-solutions/cycle.yml. Change code that runs (a .py or .js file and its test), or make existing code read the file. Its closing probe still runs on every fleet pass and records `fixed` when it passes; the executor retries it when its open queue is empty (every 30 days at most).\n",
+  "labels": [
+    "role:operations",
+    "agent-ready",
+    "coverage",
+    "ignition"
+  ],
+  "milestone": "Now",
+  "workstream": "Coverage"
+}

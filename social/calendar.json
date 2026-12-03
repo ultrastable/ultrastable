@@ -860,6 +860,99 @@
    "state": "3of7",
    "source": "site/research-data.js",
    "url": "https://ultrastable.io/research/ashby-journal"
+  },
+  {
+   "id": "ev:pv-2dcb7b73ca1d",
+   "date": "2026-12-02",
+   "text": "Shipped by the system itself: The backup drill reads KV values in parallel and reports its progress. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-84b4d050d8f2",
+   "date": "2026-12-02",
+   "text": "Shipped by the system itself: stop the site refusing the executor's model calls. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-0d80f5d66229",
+   "date": "2026-12-02",
+   "text": "Shipped by the system itself: Read a workflow clock in one API call; keep the meter out of probe evidence (CLOCK-ONE-CALL-1). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-0053831629cb",
+   "date": "2026-12-02",
+   "text": "Shipped by the system itself: fix the number gate that turned main red. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "paper:conant-ashby-1970:3of3:2026-12-03",
+   "date": "2026-12-03",
+   "text": "Conant and Ashby: every good regulator must be a model of what it regulates. So where is the model?\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/conant-ashby-1970",
+   "texts": {
+    "bluesky": "Conant and Ashby: every good regulator must be a model of what it regulates. So where is the model?\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/conant-ashby-1970",
+    "mastodon": "A short theorem says good control needs a model of the thing controlled. We ask three questions of our own system: where is the model, what outcomes does it serve, and are our actions specific enough to map to a state.\n\nUltrastable runs on Ultrastable: it writes, measures and republishes these papers from its own records. Practical Solutions is one system it runs. https://ultrastable.org\n\nhttps://ultrastable.io/research/conant-ashby-1970",
+    "linkedin": "Show me the model\n\nThe common answer to 'does an AI agent need a model of what it manages' is that the model lives in the weights. Conant and Ashby's theorem asks for something you can point at.\n\nWe checked three places in our own system. Two hold. Our work items are still too vague in too many cases to map to a state.\n\nMeasured in the system's own records: share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending = 1.0 (n = 7).\n\nWhy this is on my feed: Ultrastable runs on Ultrastable. Its fixes, deploys and these white papers are produced and checked by the system itself, from its own records. Practical Solutions is one example of a system it runs: a free, evidence-based catalogue of fixes for global problems that keeps its own evidence current. The subject is the example; the point is what a self-running system can do for your own work. https://ultrastable.org\n\nFull paper, method and limits: https://ultrastable.io/research/conant-ashby-1970"
+   },
+   "channels": [
+    "bluesky",
+    "mastodon",
+    "linkedin"
+   ],
+   "kind": "paper",
+   "arm": "paper",
+   "paper": "conant-ashby-1970",
+   "state": "3of3",
+   "source": "site/research-data.js",
+   "url": "https://ultrastable.io/research/conant-ashby-1970"
+  },
+  {
+   "id": "ev:pv-64f37ec89d7c",
+   "date": "2026-12-03",
+   "text": "Shipped by the system itself: branchsweep: merge the branches main lacks. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-ac5f6c6f458e",
+   "date": "2026-12-03",
+   "text": "Shipped by the system itself: automerge: ccr-pilot-honest-offer. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-c42ab68a4224",
+   "date": "2026-12-03",
+   "text": "Shipped by the system itself: Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.js (SILENT-CATCH-MECH-1, computed, no model call) (#Q-SELF-silent-catch-site-oauth-js). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-b17a12bc2caa",
+   "date": "2026-12-03",
+   "text": "Shipped by the system itself: Log error with context in empty catch block in site/controlplane.js (#Q-SELF-silent-catch-site-controlplane-js). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }

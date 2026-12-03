@@ -8,8 +8,27 @@
 
 This file is the single source of truth for project memory. Chat memory, tool memory and platform memory stores are read-only pointers to this file and are never edited as a record. Every session starts by reading this file and ends by updating it. Nothing is done until it is deployed end to end; every open item is an issue or an owner card with a default in effect and a closing probe.
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
+- 2026-12-02: Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.js (SILENT-CATCH-MECH-1, computed, no model call) (#Q-SELF-silent-catch-site-oauth-js) (#3376)
+- 2026-12-02: ZERO-MINUTES-1: worker merged #3375
+- 2026-12-02: Log error with context in empty catch block in site/controlplane.js (#Q-SELF-silent-catch-site-controlplane-js) (#3375)
+- 2026-12-02: Fix empty catch blocks mechanically instead of by model (SILENT-CATCH-MECH-1) (#3374)
+- 2026-12-02: File empty catch blocks in deployed Worker code as executor items (SILENT-CATCH-1) (#3368)
+- 2026-12-02: ZERO-MINUTES-1: worker merged #3367
+- 2026-12-02: Add tests to tests/foundation/test_closedloop.py for all five untested functions in foundation/closedloop.py, verifying they execute and return lists. (#Q-SELF-untested-function-foundation-closedloop-py) (#3367)
+- 2026-12-02: ZERO-MINUTES-1: worker merged #3362
+- 2026-12-02: Added tests for file_text and is_reach_error with mocked dependencies. (#Q-SELF-untested-function-foundation-publicread-py) (#3362)
+- 2026-12-02: ZERO-MINUTES-1: worker merged #3361
+- 2026-12-02: Count untested_function items as selfcode's own so a parked one gives way (SELFCODE-OWN-1) (#3361)
+- 2026-12-02: Raise the executor AI reserve to 50,000 neurons a day (RESERVE-SIZE-1) (#3350)
+- 2026-12-02: Retry parked items with another model and the last error (PARK-RETRY-1) (#3344)
+- 2026-12-02: Give the executor a steady supply of small test items (UNTESTED-FN-1) (#3343)
+- 2026-12-02: Executor PRs leave the run's telemetry ledgers out (#3336)
+- 2026-12-02: Executor model calls draw from a small daily AI reserve (#3331)
+- 2026-12-02: Executor says when a model edits a file that does not exist (#3318)
+- 2026-12-02: Tenants correct their own address; failing components file their own items (#3306)
+- 2026-12-02: seed: the item chain reads holding times, so an item resting past its normal stay is stuck (ASHBY-CHAIN-DWELL-1) (#3305)
 - 2026-12-02: Executor skips issues that belong to another repository (#3304)
 - 2026-12-02: seed: Markov chain and gating run in the tick (ASHBY-MARKOV-LIVE-1, ASHBY-GATING-LIVE-1) (#3290)
 - 2026-12-02: Split research intake out of research.py (RESEARCH-SPLIT-1) (#3272)

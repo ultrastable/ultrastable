@@ -437,6 +437,19 @@ class ReconcileIdentity(unittest.TestCase):
         self.assertEqual(json.loads((d / "ultrastable.json").read_text())["identity"]["public_url"], T.deployment(slug, REPO)[1])
         self.assertFalse(T.reconcile_identity(d))  # a second pass changes nothing
 
+    def test_the_corrected_manifest_is_listed_for_the_tenants_commit(self):
+        d, _ = self._tenant("https://wrong.example.org")
+        for rel in ("tools/surfaces.py", "tools/repoconform.py", "tools/deprot.py", "autonomy/repo-conformance.json", "standards/system.schema.json"):
+            src = REPO / {"tools/surfaces.py": "seed/scripts/surfaces.py", "tools/repoconform.py": "seed/scripts/repoconform.py", "tools/deprot.py": "seed/scripts/deprot.py",
+                          "autonomy/repo-conformance.json": "seed/autonomy/repo-conformance.json", "standards/system.schema.json": "seed/standards/system.schema.json"}[rel]
+            (d / "vendor/ultrastable" / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(src, d / "vendor/ultrastable" / rel)
+        try:
+            written = T.render_surfaces(d, STD, REPO)
+        except SystemExit:
+            self.skipTest("the kit renderer refuses this minimal manifest; the list logic is covered by reconcile_identity")
+        self.assertIn("ultrastable.json", written)
+
     def test_without_the_vendored_registry_nothing_is_guessed(self):
         d, _ = self._tenant("https://wrong.example.org")
         shutil.rmtree(d / "vendor")

@@ -169,7 +169,7 @@ export async function verifyAccess(request, env, now = Date.now()) {
   if (!row.scope.split(" ").includes(SCOPE)) return { ok: false, error: "insufficient_scope" };
   let name = row.name, host = "";
   if (!name && /^https:\/\//.test(row.client_id)) { try { host = new URL(row.client_id).hostname; name = host; } catch (e) { name = "mcp-client"; } }  // CIMD clients are not stored: identity is the URL
-  if (!host) { try { const ru = JSON.parse(row.redirect_uris || "[]")[0]; if (ru) { const x = new URL(ru); host = x.hostname || x.protocol.replace(":", ""); } } catch (e) { } }
+  if (!host) { try { const ru = JSON.parse(row.redirect_uris || "[]")[0]; if (ru) { const x = new URL(ru); host = x.hostname || x.protocol.replace(":", ""); } } catch (e) { console.error(e); } }
   const slug = String(name || "mcp-client").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "mcp-client";
   return { ok: true, name: "oauth:" + slug, agent: slug, harness: "oauth:" + (host || "app").replace(/[^a-z0-9.-]/gi, "").slice(0, 40), via: "oauth" };
 }

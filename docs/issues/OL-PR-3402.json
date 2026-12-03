@@ -1,0 +1,12 @@
+{
+  "id": "OL-PR-3402",
+  "title": "OL-PR-3402: land or supersede pull request #3402 (ci-failed)",
+  "body": "**Owner:** operations\n**Trigger:** lane pass: pull request #3402 is ci-failed\n**Done check:** cmd:python3 -m foundation loopowner --closed 3402\n**Status:** closed\n\nSERVER-OWNS-LOOPS-1: the server owns pull request #3402 (`diag/prereceive-probe` at 48802a1078, opened by app/github-actions): automerge: diag/prereceive-probe. The session that opened it is not its closer and is never asked to act. A check failed on the head commit. Read the failing run, then land the same change so that every check passes: push a fix to the branch, or open a new pull request from main that carries the change and close this one as superseded. Failed checks: foundation, tests-a. Files (3): ops/diag-probe.txt, ops/ignition.json, ops/loop-evidence/LATEST.md.\n\n**Prediction:** open_prs <= 0 within 24 h\n**Out of scope:** changing what pull request #3402 does; land it as written or carry it onto main unchanged.\n\n**Closing probe:** `python3 -m foundation loopowner --closed 3402` exits 0 (pull request #3402 is merged or closed).\n\n**Disposition:** shelved (executor-failed, 2026-12-03T05:52:36Z, DISPOSE-1)\n\n**Evidence:** the executor failed 3 consecutive runs on this item; last reason: RuntimeError: checks failed after 3 attempts: the reply was not valid JSON with a files list: ValueError: ops/diag-probe.txt: no such file in the repository, so there is nothing to FIND in it. Edit a path that exists (item ids and issue num. Its closing probe still runs on every fleet pass and records `fixed` when it passes; the executor retries it when its open queue is empty (every 30 days at most).\n",
+  "labels": [
+    "role:operations",
+    "open-loop",
+    "server-owned"
+  ],
+  "milestone": "Now",
+  "workstream": "Open loops"
+}
