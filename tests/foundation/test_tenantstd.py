@@ -418,5 +418,29 @@ class Reading(unittest.TestCase):
         self.assertNotIn("practical-solutions", res)  # exempt with a reason, measured not enforced
 
 
+
+class ReconcileIdentity(unittest.TestCase):
+    """SELF-COMPLIANCE-1: a tenant's own sync corrects where it runs from the registry slice the core vendors; nothing is pushed in from outside."""
+
+    def _tenant(self, url):
+        d = scratch()
+        (d / "vendor/ultrastable/doctrine").mkdir(parents=True)
+        for f in ("tenant-repos.json", "topology.json"):
+            shutil.copy(REPO / "doctrine" / f, d / "vendor/ultrastable/doctrine" / f)
+        slug = next(s for s, t in json.loads((REPO / T.REG).read_text())["tenants"].items() if T.deployment(s, REPO)[0])
+        (d / "ultrastable.json").write_text(json.dumps({"identity": {"slug": slug, "public_url": url}}))
+        return d, slug
+
+    def test_a_wrong_address_is_corrected_from_the_vendored_registry(self):
+        d, slug = self._tenant("https://wrong.example.org")
+        self.assertTrue(T.reconcile_identity(d))
+        self.assertEqual(json.loads((d / "ultrastable.json").read_text())["identity"]["public_url"], T.deployment(slug, REPO)[1])
+        self.assertFalse(T.reconcile_identity(d))  # a second pass changes nothing
+
+    def test_without_the_vendored_registry_nothing_is_guessed(self):
+        d, _ = self._tenant("https://wrong.example.org")
+        shutil.rmtree(d / "vendor")
+        self.assertFalse(T.reconcile_identity(d))
+
 if __name__ == "__main__":
     unittest.main()

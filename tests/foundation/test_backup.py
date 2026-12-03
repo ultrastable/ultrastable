@@ -151,6 +151,31 @@ class Backup(unittest.TestCase):
         self.assertIsNone(re.fullmatch(backup.load(REPO)["exclude_databases"], "ultrastable-org"))       # a real database is never matched
         self.assertIsNone(re.fullmatch(backup.load(REPO)["exclude_databases"], "ultrastable-seed-second-tenant"))
 
+    def test_drill_kv_parallel_1_values_are_read_concurrently_in_key_order_and_the_budget_cuts_at_the_same_key(self):
+        """DRILL-KV-PARALLEL-1: 2,445 values read one request at a time kept the drill past its 15 minutes."""
+        import io, time as _t
+        from contextlib import redirect_stderr
+        acct = FakeAccount(); acct.kv = {f"k{i:03d}": bytes([i % 256]) * 10 for i in range(100)}; real = acct.api
+        def api(method, path, body=None, raw=False):
+            if "/values/" in path:
+                _t.sleep(0.05)
+            return real(method, path, body, raw)
+        acct.api = api
+        err = io.StringIO()
+        t0 = _t.monotonic()
+        with redirect_stderr(err):
+            r = self.run_with(acct)
+        took = _t.monotonic() - t0
+        self.assertLess(took, 2.5, "100 reads of 50 ms one at a time take 5 s")
+        kv = r["kv"][0]
+        self.assertEqual((kv["keys"], kv["saved"], kv["skipped_over_budget"]), (100, 100, 0))
+        self.assertTrue(kv["restored"])
+        self.assertIn("drill kv private: ok", err.getvalue())     # DRILL-PROGRESS-1: one timed line per store
+        self.assertIn("drill d1 org: ok", err.getvalue())
+        cfg = backup.load(self.tmp); cfg["kv_max_bytes"] = 35
+        kv = backup.drill_kv(acct.api, cfg, {"id": "ns1", "title": "private"}, DAY)
+        self.assertEqual((kv["saved"], kv["skipped_over_budget"]), (4, 96), "the budget still cuts after the value that crosses it, in key order")
+
     def test_drill_is_pinned_to_the_ultrastable_account(self):
         seen = []
         real = backup.make_api
@@ -176,6 +201,43 @@ class Backup(unittest.TestCase):
 
     def test_no_credential_is_unmeasured_not_ok(self):
         self.assertIn("unmeasured", backup.run(self.tmp, env={})["skipped"])
+
+
+    def test_download_drop_is_retried_drill_retry_1(self):
+        calls = []
+        def api(method, path, body=None, raw=False):
+            return {"result": {"status": "complete", "result": {"signed_url": "u"}}}
+        def flaky(url):
+            calls.append(url)
+            if len(calls) < 3:
+                raise OSError("SSL: UNEXPECTED_EOF_WHILE_READING")
+            return b"sql"
+        self.assertEqual(backup.export_sql(api, "id", ["t"], flaky, lambda s: None), b"sql")
+        self.assertEqual(len(calls), 3)
+
+    def test_download_that_keeps_failing_still_raises_drill_retry_1(self):
+        def api(method, path, body=None, raw=False):
+            return {"result": {"status": "complete", "result": {"signed_url": "u"}}}
+        def dead(url):
+            raise OSError("reset")
+        with self.assertRaises(OSError):
+            backup.export_sql(api, "id", ["t"], dead, lambda s: None)
+
+
+    def test_api_ssl_drop_is_retried_drill_retry_api_1(self):
+        import io, urllib.error
+        n = []
+        class R(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        def opener(req, timeout=None):
+            n.append(1)
+            if len(n) < 3:
+                raise urllib.error.URLError("SSL: UNEXPECTED_EOF_WHILE_READING")
+            return R(b'{"ok": true}')
+        api = backup.make_api("t", "a", opener=opener, sleep=lambda s: None)
+        self.assertEqual(api("GET", "x"), {"ok": True})
+        self.assertEqual(len(n), 3)
 
 
 if __name__ == "__main__":

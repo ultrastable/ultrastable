@@ -1,0 +1,12 @@
+{
+  "id": "Q-COMPLY-tenant-replication-ledger",
+  "title": "Q-COMPLY-tenant-replication-ledger: tenant-replication-ledger fails its compliance check",
+  "body": "**Owner:** program-manager\n**Trigger:** selfcompliance audit: `tenant-replication-ledger` (tenant) fails its own check\n**Done check:** cmd:python3 -m foundation selfcompliance --probe tenant-replication-ledger\n**Status:** closed\n\nSELF-COMPLIANCE-1: live: README.md Live URL is https://replication-ledger.ultrastable.org; the registry says replication-ledger runs at https://replication-ledger.ultrastable.app; live: README.md Live block is not the one the registries render; run python3 -m foundation tenantstd --scaffold on this repository; identit\nMake the component pass the check it names, in the repository where the defect lives; never weaken the check.\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation selfcompliance --probe tenant-replication-ledger\n\n**Prediction:** component_failures <= 0 within 48 h (read from ops/compliance.json by `python3 -m foundation selfcompliance --probe ID`)\n\n**Out of scope:** loosening, skipping or excusing the check, or removing the component from doctrine/compliance-audit.json.\n\n**Disposition:** shelved (executor-failed, 2026-12-02T12:03:06Z, DISPOSE-1)\n\n**Evidence:** the executor failed 3 consecutive runs on this item; last reason: RuntimeError: checks failed after 3 attempts: the reply was not valid JSON with a files list: ValueError: foundation/docs_audit.py: the FIND text is not in the file (or matches more than one place); copy the lines exactly as the file shows . Its closing probe still runs on every fleet pass and records `fixed` when it passes; the executor retries it when its open queue is empty (every 30 days at most).\n",
+  "labels": [
+    "role:program-manager",
+    "agent-ready",
+    "self-compliance"
+  ],
+  "milestone": "Now",
+  "workstream": "Compliance"
+}

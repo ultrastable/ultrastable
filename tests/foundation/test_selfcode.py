@@ -34,6 +34,17 @@ class Sensors(unittest.TestCase):
         d = tree({"foundation/a.py": "import os  # noqa\nimport re\nfrom m import n\n__all__ = ['n']\nX = 'uses re inside a string'\n"})
         self.assertFalse([f for f in selfcode.sense_files(d) if f["kind"] == "unused_import"])
 
+    def test_untested_function_found_until_a_test_names_it(self):
+        d = tree({"foundation/m.py": "def add(a, b):\n    return a + b\n\n\ndef _private():\n    pass\n\n\ndef main():\n    pass\n",
+                  "scripts/s.py": "def helper():\n    return 1\n"})
+        by = {(f["kind"], f["key"]): f for f in selfcode.sense_files(d)}
+        self.assertEqual(by[("untested_function", "foundation/m.py")]["detail"], ["line 1: add() has no test that calls it"], "private and main are not counted")
+        self.assertNotIn(("untested_function", "scripts/s.py"), by, "only foundation modules are sensed")
+        self.assertIn("tests/foundation/test_<module>.py", selfcode.item_for(by[("untested_function", "foundation/m.py")])["body"])
+        self.assertFalse(selfcode.probe("untested_function", "foundation/m.py", d))
+        (d / "tests/foundation").mkdir(parents=True); (d / "tests/foundation/test_m.py").write_text("from foundation.m import add\nassert add(1, 2) == 3\n")
+        self.assertTrue(selfcode.probe("untested_function", "foundation/m.py", d))
+
     def test_probe_clears_when_fixed(self):
         d = tree({"foundation/a.py": "import os\n"})
         self.assertFalse(selfcode.probe("unused_import", "foundation/a.py", d))
@@ -90,6 +101,21 @@ class Rails(unittest.TestCase):
         self.assertEqual(len(res["filed"]), 1)
         self.assertNotEqual(res["filed"][0], first[0])  # the parked item is on cooldown, the other file is filed
         self.assertTrue(any(r["id"] == first[0] and r["status"] == "failed" for r in selfcode.ledger_rows(d)))
+
+    def test_every_kind_item_for_files_is_the_loops_own(self):
+        kinds = set(json.loads((ROOT / "doctrine/selfcode.json").read_text())["kinds"]) | {"ci_failure", "unknown"}
+        for k in kinds:
+            self.assertTrue(selfcode.is_own(selfcode.item_for({"kind": k, "key": "foundation/x.py", "count": 1, "detail": []})["id"]), k)
+
+    def test_silent_catch_in_deployed_js_found(self):
+        d = tree({"site/a.js": "try { x(); } catch (e) {}\ntry { y(); } catch (e) { console.error('y', e); }\n", "site/b-data.js": "try{}catch{}\n", "seed/worker/src/c.js": "try { z() } catch {}\n"})
+        by = {(f["kind"], f["key"]): f for f in selfcode.sense_files(d)}
+        self.assertEqual(by[("silent_catch", "site/a.js")]["count"], 1)
+        self.assertIn(("silent_catch", "seed/worker/src/c.js"), by)
+        self.assertNotIn(("silent_catch", "site/b-data.js"), by, "generated data files are not sensed")
+        self.assertFalse(selfcode.probe("silent_catch", "site/a.js", d))
+        (d / "site/a.js").write_text("try { x(); } catch (e) { console.error('x', e); }\n")
+        self.assertTrue(selfcode.probe("silent_catch", "site/a.js", d))
 
     def test_kill_switch(self):
         d = tree({})

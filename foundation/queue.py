@@ -59,6 +59,14 @@ def protected_probe(probe: str) -> bool:
     return bool(m and m.group(1).startswith((".github/", "autonomy/")))
 
 
+def other_repo_issue(probe: str, here: str = "ultrastable/ultrastable") -> bool:
+    """ISSUE-ELSEWHERE-1 (2026-12-02): an item that closes when an issue in another repository closes cannot be done by editing this checkout.
+    25 Q-ISSUE-practical-solutions-* items took the executor's every attempt from 04:40 to 06:10 UTC, three failures each, the model inventing
+    file paths like `ultrastable/practical-solutions#294`. Those issues are worked in their own repository (crossrepo, EXECUTOR_TARGET_REPOS)."""
+    m = re.search(r"issueloop --closed ([\w.-]+/[\w.-]+)#\d+", probe or "")
+    return bool(m and m.group(1) != here)
+
+
 def fail_counts(root=REPO) -> dict[str, int]:
     """Consecutive failed executor rows per item (reset by any other result)."""
     fails: dict[str, int] = {}
@@ -68,11 +76,31 @@ def fail_counts(root=REPO) -> dict[str, int]:
     return fails
 
 
+PARK_AT, RETIRE_AT, RETRY_GAP_S = 3, 9, 6 * 3600  # PARK-RETRY-1: parked after 3 straight failures, retried with another approach up to 9, at most every 6 h
+
+
+def last_failures(root=REPO) -> dict[str, dict]:
+    """The latest failed executor row per item: what the next try is told so it does not repeat it."""
+    out: dict[str, dict] = {}
+    for r in executor_rows(root):
+        if r.get("issue") is not None and r.get("result") == "failed":
+            out[str(r["issue"])] = r
+    return out
+
+
+def _age_s(at: str) -> float:
+    import datetime as dt
+    try:
+        return (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(at.replace("Z", "+00:00"))).total_seconds()
+    except (ValueError, AttributeError):
+        return float("inf")
+
+
 def takeable(root=REPO, gated=True) -> list[dict]:
     """QUEUE-1: open queue items in the shape the executor's pick() expects. Owner-held items (identity-bound, ROWAN) are not the executor's.
     An item whose last three executor log rows all failed is parked until a row of another result appears, so a bad item cannot starve the rest."""
     root = Path(root); fails = fail_counts(root)
-    out = []
+    out, parked = [], []
     try:
         from . import prioritize
         scores = prioritize.score_map(root)
@@ -80,9 +108,15 @@ def takeable(root=REPO, gated=True) -> list[dict]:
         scores = {}
     for it in items(root):
         j = it["json"]
-        if it["status"] != "open" or re.search(r"ROWAN|identity-bound", it["owner"], re.I) or fails.get(str(it["id"]), 0) >= 3:
+        if it["status"] != "open" or re.search(r"ROWAN|identity-bound", it["owner"], re.I):
+            continue
+        if other_repo_issue(it["probe"]):
             continue
         if protected_probe(it["probe"]):  # the executor may not write .github/ or autonomy/, so an item whose done check lives there can only fail (it starved the queue head on 2026-11-12)
+            continue
+        if fails.get(str(it["id"]), 0) >= PARK_AT:
+            if fails[str(it["id"])] < RETIRE_AT:
+                parked.append(it)
             continue
         out.append({"number": it["id"], "title": j.get("title", it["id"]), "body": j.get("body", ""), "labels": [{"name": n} for n in j.get("labels", [])],
                     "updated_at": "1970-01-01T00:00:00Z", **({"score": scores[str(it["id"])]} if str(it["id"]) in scores else {})})
@@ -92,6 +126,15 @@ def takeable(root=REPO, gated=True) -> list[dict]:
             j = d["json"]
             out.append({"number": d["id"], "title": j.get("title", d["id"]), "body": j.get("body", ""), "labels": [{"name": n} for n in j.get("labels", [])],
                         "updated_at": "1970-01-01T00:00:00Z", "revived": True})
+    if not out and parked:  # PARK-RETRY-1: parking stays, but an idle executor retries a parked item with another model and its last error in the prompt
+        last = last_failures(root)
+        for it in sorted(parked, key=lambda i: fails[str(i["id"])]):
+            lf = last.get(str(it["id"]), {})
+            if _age_s(lf.get("at", "")) < RETRY_GAP_S:
+                continue
+            j = it["json"]
+            out.append({"number": it["id"], "title": j.get("title", it["id"]), "body": j.get("body", ""), "labels": [{"name": n} for n in j.get("labels", [])],
+                        "updated_at": "1970-01-01T00:00:00Z", "retry": fails[str(it["id"])], "last_failure": str(lf.get("detail", ""))[:1500]})
     if not gated:  # the executor's reach before the criticality gate: foundation/throughput.py asks whether any doer can take an item at all
         return out
     from . import criticality

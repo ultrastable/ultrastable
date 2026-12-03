@@ -474,10 +474,9 @@
       "id": "markov-chain",
       "url": "https://ashby.info/journal/index/index.html#markov",
       "pages": [4539, 4700, 4904],
-      "summary": "A process with transition probabilities runs to its absorbing states, and ultrastability holds for such machines too. Not built: the kernel keeps no record of item status transitions, so absorbing states that are not on the allowed list and the expected ticks to closure cannot be read.",
-      "mechanisms": [],
-      "status": "gap",
-      "item": "Q-ASHBY-markov",
+      "summary": "A process with transition probabilities runs to its absorbing states, and ultrastability holds for such machines too. Live in the tick: seed/worker/src/chain.js reads every item's outcome history from D1 as a chain, chainOf() names the states items enter and never leave, and dwellStuck() reads the holding times: an open item resting in a state that is not verified or superseded, longer than the chain's own 90th-percentile stay there (at least a day) or in a state no item ever left, is stuck. The count is the builtin metric items_stuck_absorbing, held at 0 by the core goal core.close.stuck, so the goal loop files and closes its own item. The Python twin is foundation/regulator/absorbing.py.",
+      "mechanisms": ["foundation/regulator/absorbing.py::def absorbing", "seed/worker/src/ashby.js::export function chainOf", "seed/worker/src/ashby.js::export function dwellStuck", "seed/worker/src/chain.js::export async function itemChain"],
+      "status": "implemented",
       "keywords": ["absorbing", "stochastic"]
     },
     {
@@ -503,10 +502,9 @@
       "id": "gating",
       "url": "https://ashby.info/journal/index/index.html#gating",
       "pages": [6165],
-      "summary": "Adaptations to situations that recur need separate channels, so that adapting to one does not overwrite the adaptation to another. Not built: a knob holds one value whatever the situation.",
-      "mechanisms": [],
-      "status": "gap",
-      "item": "Q-ASHBY-gating",
+      "summary": "Adaptations to situations that recur need separate channels, so that adapting to one does not overwrite the adaptation to another. Live in the goal loop: every goal knob keeps one value per situation (free tier lean or normal) in goal_knob_gates, and a pass in a different situation from the last puts back what was learned the last time that situation held. The Python twin is foundation/regulator/gating.py.",
+      "mechanisms": ["foundation/regulator/gating.py::class Gated", "seed/worker/src/ashby.js::export function gateRecall", "seed/worker/src/goals.js::export async function gateIn"],
+      "status": "implemented",
       "keywords": ["ancillary"]
     }
   ],

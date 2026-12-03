@@ -1,0 +1,12 @@
+{
+  "id": "Q-COMPLY-tenant-open-questions",
+  "title": "Q-COMPLY-tenant-open-questions: tenant-open-questions fails its compliance check",
+  "body": "**Owner:** program-manager\n**Trigger:** selfcompliance audit: `tenant-open-questions` (tenant) fails its own check\n**Done check:** cmd:python3 -m foundation selfcompliance --probe tenant-open-questions\n**Status:** closed\n\nSELF-COMPLIANCE-1: live: README.md Live URL is https://open-questions.ultrastable.org; the registry says open-questions runs at https://open-questions.ultrastable.app; live: README.md Live block is not the one the registries render; run python3 -m foundation tenantstd --scaffold on this repository; identity: ultrastab\nMake the component pass the check it names, in the repository where the defect lives; never weaken the check.\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation selfcompliance --probe tenant-open-questions\n\n**Prediction:** component_failures <= 0 within 48 h (read from ops/compliance.json by `python3 -m foundation selfcompliance --probe ID`)\n\n**Out of scope:** loosening, skipping or excusing the check, or removing the component from doctrine/compliance-audit.json.\n\n**Disposition:** shelved (ttl, 2026-12-02T13:43:15Z, DISPOSE-1)\n\n**Evidence:** open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1). Its closing probe still runs on every fleet pass and records `fixed` when it passes; the executor retries it when its open queue is empty (every 30 days at most).\n",
+  "labels": [
+    "role:program-manager",
+    "agent-ready",
+    "self-compliance"
+  ],
+  "milestone": "Now",
+  "workstream": "Compliance"
+}

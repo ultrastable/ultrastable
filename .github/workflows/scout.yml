@@ -49,4 +49,6 @@ jobs:
           # OPEN-STANDARDS-1: a bot commit lands with [skip ci], so the standards check runs here, before the commit; a ledger line that is not a CloudEvent
           # must not reach main, where it turns every pull request's foundation job red (ops/research/outcomes.jsonl did on 2026-11-28).
           python3 -m foundation openstd --check
+          # SCOUT-GATE-1: the same holds for the research gate; the 2026-12-02 03:05 pass committed with [skip ci] and `research --check` turned red on main.
+          python3 -m foundation research --check
           git diff --cached --quiet || { git commit -m "scout: weekly scout and rnd pass, findings filed, profiles refreshed, sources re-weighted"; python3 tools/push_main.py; }

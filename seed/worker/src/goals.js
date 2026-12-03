@@ -15,7 +15,7 @@ import { record } from './auditchain.js';
 import { beatStats24h } from './beatstats.js';  // READ-BUDGET-9
 import { goalSamples14d } from './goalsamples.js';  // READ-BUDGET-11
 import { dampedCooldown, errorBudget, BURN_RULES } from './control.js';  // CONTROL-1: knob damping, goal error budgets
-import { nextTrial, upsets, accessibility, reducibility, searchBudget, jointRest, cylindrance, protocol, variety, transmission } from './ashby.js';  // ASHBY-KERNEL-1
+import { nextTrial, upsets, accessibility, reducibility, searchBudget, jointRest, cylindrance, protocol, variety, transmission, gateRecall } from './ashby.js';  // ASHBY-KERNEL-1
 import { varietyReading, OWN_ITEM } from './regulation.js';  // ASHBY-KERNEL-1: requisite variety read from the work queue
 // A write the step can live without is still never swallowed: its failure is logged with what it was doing (never swallow an error).
 const failed = what => e => console.error(`goals: ${what} failed:`, e && e.message ? e.message : e);
@@ -34,6 +34,8 @@ export const DDL = [
   `CREATE TABLE IF NOT EXISTS goal_interference (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, adjustment_id INTEGER, knob_id TEXT NOT NULL, goal_id TEXT NOT NULL, upset_goal TEXT NOT NULL, dir INTEGER NOT NULL DEFAULT 0, check_after INTEGER NOT NULL, exonerated INTEGER, checked_at INTEGER)`,
   `CREATE INDEX IF NOT EXISTS goal_interference_open ON goal_interference (exonerated, check_after)`,
   `CREATE INDEX IF NOT EXISTS goal_interference_goal ON goal_interference (goal_id, at)`,
+  // ASHBY-GATING-LIVE-1: the value each knob held at the end of the last pass made in each situation (J.6165).
+  `CREATE TABLE IF NOT EXISTS goal_knob_gates (knob_id TEXT NOT NULL, situation TEXT NOT NULL, value REAL NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (knob_id, situation))`,
 ];
 const ensured = new WeakSet();
 export async function ensure(db) { if (ensured.has(db)) return; for (const s of DDL) await db.prepare(s).run(); ensured.add(db); }
@@ -192,10 +194,35 @@ async function vetoers(db, g, a, c) {
   return upsets({ at: a.at, own: g.id }, series, c.veto);
 }
 
+
+// ASHBY-GATING-LIVE-1 (gating, J.6165): the free tier being short (lean) and not short (normal) recur, and a knob tuned while lean (fewer runs,
+// longer cadences) is the wrong value once the day's allowance is back. Each knob therefore keeps one value per situation: the end of every pass
+// stores the knobs' values under the situation it ran in, and the start of a pass in a different situation puts back what was learned the last
+// time that situation held. A knob never moved in that situation keeps its value. The python twin is foundation/regulator/gating.py.
+export function situationOf(ctx) {
+  return (ctx && ((ctx.costBreach && ctx.costBreach.over) || (ctx.freeTier && ctx.freeTier.level === 'shed'))) ? 'lean' : 'normal';
+}
+export async function gateIn(db, situation, now) {
+  const prev = await first(db, 'SELECT situation FROM goal_knob_gates ORDER BY at DESC, situation LIMIT 1');
+  const knobs = await all(db, 'SELECT id, value FROM goal_knobs');
+  const stored = await all(db, 'SELECT knob_id, situation, value FROM goal_knob_gates WHERE situation=?', situation);
+  const moves = gateRecall(situation, prev && prev.situation, knobs, stored);
+  for (const m of moves) await run(db, 'UPDATE goal_knobs SET value=MIN(MAX(?, min), max), last_changed_at=? WHERE id=?', m.to, now, m.id);
+  if (moves.length) await record(db, { kind: 'goal.gate', actor: 'goals', ref: situation, summary: `situation ${prev && prev.situation} -> ${situation}: ${moves.length} knob(s) back to the values learned for ${situation}`, data: { from: prev && prev.situation, to: situation, moves } }, { now });
+  return moves;
+}
+export async function gateOut(db, situation, now) {
+  await run(db, `INSERT INTO goal_knob_gates (knob_id, situation, value, at) SELECT id, ?, value, ? FROM goal_knobs WHERE true
+    ON CONFLICT (knob_id, situation) DO UPDATE SET value=excluded.value, at=excluded.at`, situation, now);
+}
+
 // ---- the control loop ----
 export async function goalsStep(db, ctx, cfg, { builtins = {}, ensureItem = null } = {}) {
   await ensure(db); const c = cfgOf(cfg), now = ctx.now || Date.now(), out = { read: 0, met: 0, off: 0, adjusted: [], reviewed: [], stretch: [], retired: [], filed: [], vetoed: [], settled: [] };
   if (cfg) await seedGoals(db, cfg, { now });
+  const situation = situationOf(ctx);  // ASHBY-GATING-LIVE-1
+  const gated = await gateIn(db, situation, now).catch(e => { failed('gate in')(e); return []; });
+  if (gated.length) out.gated = { situation, moves: gated };
   if (cfg && cfg.tenant_feeds && cfg.tenant_feeds.length) out.feeds = await pullFeeds(db, cfg.tenant_feeds, { fetchFn: ctx.fetch || (ctx.env && ctx.env.fetch) || fetch, now });
   // ASHBY-KERNEL-1: settle each veto, before any step-function moves in this tick. For one review period after the undo the step-function does not
   // move, so the undo is read alone. If the upset variable is back inside its limits then, or at any reading in the stale_days after (a metric over a
@@ -341,6 +368,7 @@ export async function goalsStep(db, ctx, cfg, { builtins = {}, ensureItem = null
   }
   if (ensureItem) out.regulator = await regulatorItems(db, ctx, now, ensureItem).catch(e => ({ error: String(e && e.message).slice(0, 120) }));
   await run(db, 'DELETE FROM goal_samples WHERE at < ?', now - c.keep_samples_days * 86400e3);
+  await gateOut(db, situation, now).catch(failed('gate out'));
   return out;
 }
 

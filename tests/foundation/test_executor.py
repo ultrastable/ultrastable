@@ -1,6 +1,7 @@
 """Executor: driver-order pick, path guard, edits, no-credential recording."""
 import json, os, sys, tempfile, unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -37,6 +38,18 @@ class Executor(unittest.TestCase):
                 executor.apply_edits([{"path": ".github/workflows/x.yml", "content": "x"}], d)
             with self.assertRaises(ValueError):
                 executor.apply_edits([], d)
+            with self.assertRaisesRegex(ValueError, "no such file"):  # EDIT-NOPATH-1
+                executor.apply_edits([{"path": "ISSUE-DATA-942e5aafb7f9", "edits": [{"find": "a", "replace": "b"}]}], d)
+
+    def test_run_ledgers_stay_out_of_the_pr(self):  # RUN-LEDGERS-OUT-1
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["git", "init", "-q", d], check=True)
+            for p in ("doctrine/x.json", "ops/route-health.jsonl", "ops/agent-cost.jsonl", executor.LOG):
+                (Path(d) / p).parent.mkdir(parents=True, exist_ok=True); (Path(d) / p).write_text("{}\n")
+            subprocess.run(["git", "-C", d, "add", "-A", "--", ".", *executor.RUN_LEDGERS], check=True)
+            staged = subprocess.run(["git", "-C", d, "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.split()
+            self.assertEqual(staged, ["doctrine/x.json"])
 
     def test_no_model_credential_is_recorded_not_hidden(self):
         import os, unittest.mock as m
@@ -55,6 +68,14 @@ class Executor(unittest.TestCase):
     def test_needs_you_page_is_current_and_link_only(self):
         from foundation import needsyou
         self.assertEqual(needsyou.check(), [])
+
+
+class ParkRetry(unittest.TestCase):
+    def test_retry_starts_on_another_rung_and_wraps(self):
+        with mock.patch("foundation.agent_ladder.rungs", return_value=[{}, {}, {}]):
+            self.assertEqual(executor.retry_rung(0, {}, "."), 0)
+            self.assertEqual(executor.retry_rung(0, {"retry": 4}, "."), 1)
+            self.assertEqual(executor.retry_rung(2, {"retry": 3}, "."), 2)
 
 
 class Baseline(unittest.TestCase):
@@ -106,7 +127,15 @@ class QueueMode(unittest.TestCase):
                 executor.log(d, {"issue": "Q-2", "result": "failed"})
             self.assertEqual([i["number"] for i in queue.takeable(d)], ["Q-1"])
             queue.close(d, "Q-1", "closed by the pull request that carries this change")
-            self.assertEqual(queue.takeable(d), [])
+            with mock.patch.object(queue, "_age_s", return_value=60):
+                self.assertEqual(queue.takeable(d), [], "a parked item is not retried inside the gap")
+            with mock.patch.object(queue, "_age_s", return_value=7 * 3600):
+                retry = queue.takeable(d)  # PARK-RETRY-1: with the open queue empty the parked item comes back, told why it failed
+            self.assertEqual([(i["number"], i["retry"]) for i in retry], [("Q-2", 3)])
+            for _ in range(6):
+                executor.log(d, {"issue": "Q-2", "result": "failed", "detail": "FIND not found"})
+            with mock.patch.object(queue, "_age_s", return_value=7 * 3600):
+                self.assertEqual(queue.takeable(d), [], "nine straight failures retire the item")
             self.assertNotIn("Q-1: closed without evidence", "".join(queue.check(d)))
 
 
@@ -185,6 +214,12 @@ class RepairLoop(unittest.TestCase):
         self.assertTrue(q.protected_probe("file:autonomy/x.json"))
         self.assertFalse(q.protected_probe("file:foundation/x.py"))
         self.assertFalse(q.protected_probe(""))
+
+    def test_issues_of_another_repository_are_not_takeable_here(self):  # ISSUE-ELSEWHERE-1
+        from foundation import queue as q
+        self.assertTrue(q.other_repo_issue("cmd:python3 -m foundation issueloop --closed ultrastable/practical-solutions#294"))
+        self.assertFalse(q.other_repo_issue("cmd:python3 -m foundation issueloop --closed ultrastable/ultrastable#12"))
+        self.assertFalse(q.other_repo_issue("grep:foundation/x.py::y"))
 
 
 class PortItems(unittest.TestCase):

@@ -6727,7 +6727,7 @@
    "date": "2026-11-27",
    "title": "CANON-1 cybernetics research program",
    "body": "Ten primary sources (Ashby, Conant-Ashby, Wiener, McCulloch, Beer, Bateson, von Foerster, Pask, Perez Lopez) in doctrine/research.json canon; research --intake files the next one weekly as Q-RES-CANON; two papers ingested now.",
-   "probe": "grep:foundation/research.py::def canon\\(",
+   "probe": "grep:foundation/research_intake.py::def canon\\(",
    "session": "session_0156nqDsUQq8R5at568VZC1L"
   },
   {
@@ -6868,7 +6868,7 @@
    "date": "2026-11-27",
    "title": "CANON-2 probes for the paper pipeline",
    "body": "canon_probe files Q-AUDIT-canon items when a filed paper item has no study, a paper is not live on /research, or not posted socially inside its limit; unreadable page is unmeasured. Detector canon-late, failure mode fm-paper-late.",
-   "probe": "grep:foundation/research.py::def canon_probe",
+   "probe": "grep:foundation/research_intake.py::def canon_probe",
    "session": "session_0156nqDsUQq8R5at568VZC1L"
   },
   {
@@ -8038,6 +8038,294 @@
    "body": "foundation/research.py unsourced joined each post string by character, so 2026 was checked as 2, 0, 2 and 6. The gate passed only while every digit happened to be a measured value; when no measure read 6 the chen-stratton paper was held back and tests-b and foundation went red on main and on every open pull request. A post is now read whole; the test is PostsWhole in tests/foundation/test_research.py and passes. Session: session_0156nqDtPh6QACwoBYcjAain",
    "probe": "grep:foundation/research.py::POSTS-WHOLE-1",
    "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-a-workflow-clock-is-read-in-one-api-call-and-the-meter-stays",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A workflow clock is read in one API call, and the meter stays out of evidence",
+   "body": "QUOTA-METER-3 showed one clock heal pass spending 102 API calls (4198 to 4096 left, executor run 46801968016, 03:23 UTC 2026-12-02): gh run list looks each of 24 workflows up before listing its runs. foundation/clock.py now asks for the runs by workflow file in one call. The same readings showed the meter's own line inside the evidence that foundation queue records from the probes it runs (fleet run 46801968268), so a command started by another foundation command no longer prints it. Prediction: clock heal spends at most 40 calls within 2 h of the merge. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:foundation/clock.py::CLOCK-ONE-CALL-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-site-budget-1-the-site-governed-the-executor-s-model-calls-a",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "SITE-BUDGET-1: the site governed the executor's model calls as a free account with a budget of 0",
+   "body": "The executor's model calls go through the site Worker's AI binding. budgetEnv gave that governor no plan, no budget and no account reading, so the site's share was 1,425 neurons a day and one code-writing call used it. On 2026-12-01 the site ledger counted 1,825 calls turned away while the account had used 3,722 of 66,650 neurons. The change is in seed/worker/src/budget.js (accountSpend) and doctrine/topology.json (CF_PLAN, BUDGET_USD_PER_MONTH), held by foundation/topology.py budget_vars; tests pass, and the live probe is the site ledger's refused count after deploy. The canary row now carries the reply body's reason. Session: session_0156nqDtPh6QACwoBYcjAain",
+   "probe": "grep:seed/worker/src/budget.js::SITE-BUDGET-1",
+   "session": "session_0156nqDtPh6QACwoBYcjAain"
+  },
+  {
+   "id": "lesson-2026-12-02-the-backup-drill-reads-kv-values-in-parallel-and-reports-its",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The backup drill reads KV values in parallel and reports its progress",
+   "body": "DRILL-KV-PARALLEL-1: the drill read 2,445 KV values one request at a time and was still cancelled at 15 minutes on 2026-12-02 after the scratch databases were excluded; it now reads a page 16 at a time in key order (same byte budget, byte-exact values) and prints one timed line per store. The new test ran and fails without the change (5.0 s) and passes with it. Live: KV key counts and read times measured on the account.",
+   "probe": "grep:foundation/backup.py::DRILL-KV-PARALLEL-1"
+  },
+  {
+   "id": "lesson-2026-12-01-voice-2-the-paper-page-has-its-own-heading-list-apart-from-t",
+   "kind": "lesson",
+   "date": "2026-12-01",
+   "title": "VOICE-2 the paper page has its own heading list apart from the generator",
+   "body": "PR 3113 changed the markdown headings in foundation/research.py but site/research.js holds a second fixed list, so the paper page kept one numbered skeleton over every paper. The page now takes the same headings and the problem heading from the study. Ran tests/foundation/test_research.py, 22 pass, and rendered powers-1973 through researchRoutes in node: headings read Summary, the study's claim, Where the answers live, What to run. Not measured: the page after deploy.",
+   "probe": "grep:site/research.js::Where the answers live",
+   "session": "session_0156nqDsD3rf97bBozkQVuW7"
+  },
+  {
+   "id": "lesson-2026-12-02-the-pilot-page-promised-an-installer-and-a-fee-the-product-p",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The pilot page promised an installer and a fee the product page denies",
+   "body": "/pilot said a tenant is installed in your account and quoted a monthly fee; /how and /product say there is no packaged installer and pilots are free. The offer data now says setup is by hand and pilots are free while the market is tested. The reply-to-applicant step is egress and is recorded as a gate.",
+   "probe": "grep:doctrine/pilot-offer.json::no packaged installer yet",
+   "session": "session_0156nqDrwe9s23ZA5EweFs4S"
+  },
+  {
+   "id": "lesson-2026-12-02-markov-absorbing-states-and-gating-are-built-as-pure-functio",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Markov absorbing states and gating are built as pure functions the concept map binds",
+   "body": "A concept the map listed as a gap closes when its mechanism exists and its test passes; absorbing.py reads stuck states from item status histories and gating.py keeps one value per situation.",
+   "probe": "grep:foundation/regulator/gating.py::class Gated",
+   "session": "session_0156nqDv2LkwoVhTQKXeix15"
+  },
+  {
+   "id": "lesson-2026-12-02-coverage-listed-only-the-first-100-workflows-62-loops-unmeas",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Coverage listed only the first 100 workflows: 62 loops unmeasured",
+   "body": "live_workflows read actions/workflows?per_page=100 once; the repository has 144, so every loop owning a later workflow read 'a workflow of this loop was not read'. Now pages up to 10 (COVERAGE-PAGE-1).",
+   "probe": "grep:foundation/coverage.py::COVERAGE-PAGE-1",
+   "session": "session_0156nqDu7SKthEf8aNpfXBmz"
+  },
+  {
+   "id": "lesson-2026-12-02-a-queue-item-is-scored-by-what-its-done-check-proves-not-onl",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A queue item is scored by what its done check proves, not only by the goal its title names",
+   "body": "An item whose check runs a command reads behaviour; one that only finds text or a document proves that text exists. prioritize.usefulness scales the score by that, so work that changes behaviour ranks above work that adds a file.",
+   "probe": "grep:foundation/prioritize.py::def usefulness",
+   "session": "session_0156nqDv2LkwoVhTQKXeix15"
+  },
+  {
+   "id": "lesson-2026-12-02-drill-retry-1-retry-a-dropped-d1-export-download",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "DRILL-RETRY-1: retry a dropped D1 export download",
+   "body": "One transient SSL EOF on a D1 export download failed a 306-second drill. The download is retried up to three times; a persistent failure still raises.",
+   "probe": "grep:foundation/backup.py::DRILL-RETRY-1"
+  },
+  {
+   "id": "decision-2026-12-02-research-papers-held-to-the-code",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Research papers held to the code",
+   "body": "research.gate holds a paper whose finding names a mechanism path or marker not in the repository (RESEARCH-IN-CODE-1). Gating and the item-state chain landed separately in #3258, so this change carries only the gate.",
+   "probe": "grep:foundation/research.py::def in_code",
+   "session": "session_0156nqDrYkzuJcua78o8WaVM"
+  },
+  {
+   "id": "lesson-2026-12-02-scout-gate-1-scout-runs-research-check-before-its-skip-ci-co",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "SCOUT-GATE-1: scout runs research --check before its skip-ci commit",
+   "body": "A scout pass commits to main with [skip ci], so a red research check reached main on 2026-12-02. The scout step now runs research --check before committing.",
+   "probe": "grep:.github/workflows/scout.yml::SCOUT-GATE-1"
+  },
+  {
+   "id": "lesson-2026-12-02-drill-retry-api-1-retry-a-dropped-cloudflare-api-call-in-the",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "DRILL-RETRY-API-1: retry a dropped Cloudflare API call in the drill",
+   "body": "The SSL EOF that fails the drill also hits the D1 API call, not only the download. make_api retries transport errors three times; HTTP errors raise at once.",
+   "probe": "grep:foundation/backup.py::DRILL-RETRY-API-1"
+  },
+  {
+   "id": "lesson-2026-12-02-executor-cap-is-a-throttle-dead-transports-and-empty-reasoni",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Executor cap is a throttle; dead transports and empty reasoning replies do not spend it",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. 2026-12-02: the site AI route answered 502 to every rung, 90 failed attempts filled the 48/day cap and halted the executor after the fix deployed. CAP-THROTTLE-1: attempts where no model answered do not count, and past the cap one attempt an hour still runs. LADDER-EMPTY-1: a reasoning model with empty content (finish_reason=length) passes to the next rung in the same attempt.",
+   "probe": "grep:foundation/clock.py::CAP-THROTTLE-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-site-claims-can-be-probed-against-the-deployed-json-not-only",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Site claims can be probed against the deployed JSON, not only grep",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. LIVE-PROBE-1: doctrine/claims.json live entries take json assertions (path, op, value) that claims --live checks against the deployed endpoint in the daily claims workflow. First four: pulse not stalled, managers with a recorded run, merges by the unattended executor >= 1, claim drift == 0. The merges probe is meant to fail while no loop-originated PR has merged in the window.",
+   "probe": "grep:foundation/claims.py::LIVE-PROBE-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-ashby-markov-live-1-and-ashby-gating-live-1-two-concepts-wer",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "ASHBY-MARKOV-LIVE-1 and ASHBY-GATING-LIVE-1 two concepts were marked implemented while nothing called them",
+   "body": "doctrine/ashby-concepts.json marked markov-chain and gating implemented on foundation/regulator/absorbing.py and gating.py, and grep found no caller of either outside their tests, so the register's bound share counted library code no loop ran. Both now run in the Worker: chain.js reads item outcome histories from D1 and feeds the builtin metric items_stuck_absorbing to the new core goal core.close.stuck, and goals.js keeps one value per goal knob for each free-tier situation in goal_knob_gates. Ran seed/worker test/run.mjs: 1175 pass, including 11 new tests; seed Python tests 206 pass; tests/foundation 289 files pass. Two things found while wiring: items parked behind the owner gate wait by design and would have kept the goal red, so they are excluded; and goalscheck refuses a target with no knob, so the goal carries one: the doer's per-tick recheck cap, hard-coded at 20 before, now read through withKnobs as core.doer.recheck. targets_with_knobs_share reads 0.5 after, 0.429 before. Not measured: the live metric value after deploy.",
+   "probe": "grep:seed/worker/src/tick.js::items_stuck_absorbing",
+   "session": "session_0156nqDsD3rf97bBozkQVuW7"
+  },
+  {
+   "id": "lesson-2026-12-02-research-py-split-by-concern",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "research.py split by concern",
+   "body": "foundation/research.py passed the model-edit limit of 61,440 bytes after two sessions added to it; the intake and canon code moved to research_intake.py, re-exported by a module __getattr__, so one concern per file keeps each edit under the limit.",
+   "probe": "grep:foundation/research_intake.py::RESEARCH-SPLIT-1"
+  },
+  {
+   "id": "lesson-2026-12-02-issues-of-another-repository-are-not-takeable-by-this-repo-s",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Issues of another repository are not takeable by this repo's executor",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. After CAP-THROTTLE-1 the models answered, and every attempt from 04:40 to 06:10 UTC went to Q-ISSUE-practical-solutions-* items whose done check closes an issue in another repository; the model invented file paths like ultrastable/practical-solutions#294. ISSUE-ELSEWHERE-1 keeps them out of queue.takeable; their repository's own executor lane works them.",
+   "probe": "grep:foundation/queue.py::ISSUE-ELSEWHERE-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-ashby-chain-dwell-1-a-pooled-chain-read-0-stuck-items-while-",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "ASHBY-CHAIN-DWELL-1 a pooled chain read 0 stuck items while 266 open items rested in parked or failed",
+   "body": "After #3290 deployed, core.close.stuck read 0 at 06:00 UTC. A query on the production D1 showed why: every state open items end in, parked and failed, had been left by some other item, so the pooled chain had no absorbing state, while 235 open items rested in parked and 31 in failed. The chain now also uses holding times: an item whose stay outlasts the 90th-percentile completed stay in that state, at least a day, is stuck. The same computation in SQL on production gave about 231 stuck (207 parked past 57.7 h, 24 failed past 24 h). The knob core.doer.recheck only reaches items waiting on a probe, and none of the 231 are: they are needs-external 138, needs-research 80, needs-code 44, loop-breaker 4. So the goal will read off target and its knob will not move it; the goal loop files its own item at the bound. seed/worker test/run.mjs: 1178 pass.",
+   "probe": "grep:seed/worker/src/ashby.js::export function dwellStuck",
+   "session": "session_0156nqDsD3rf97bBozkQVuW7"
+  },
+  {
+   "id": "lesson-2026-12-02-a-failing-component-files-its-own-item",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A failing component files its own item",
+   "body": "SELF-COMPLIANCE-1: selfcompliance --apply files Q-COMPLY-<id> per failing component with its own probe as the done check, so a tenant that cannot be repaired from Actions is still tracked and closes on its own check passing.",
+   "probe": "grep:foundation/selfcompliance.py::def file_items",
+   "session": "session_0156nqDsSqLEFR5nmA7Zv7Rs"
+  },
+  {
+   "id": "lesson-2026-12-02-a-tenant-corrects-its-own-address-from-the-vendored-registry",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A tenant corrects its own address from the vendored registry",
+   "body": "SELF-COMPLIANCE-1: no Actions credential can write to an existing tenant repository (403 for github-actions[bot], tenant-sync ledger 2026-12-02). The route that works is the tenant's own daily vendor-sync: the core vendors tenant-repos.json and topology.json, tenantstd reconcile_identity corrects identity.public_url before render. Simulated on unlearn: README, manifest and live block all pass.",
+   "probe": "grep:foundation/tenantstd.py::reconcile_identity",
+   "session": "session_0156nqDsSqLEFR5nmA7Zv7Rs"
+  },
+  {
+   "id": "lesson-2026-12-02-the-executor-tells-a-model-when-it-edits-a-file-that-does-no",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The executor tells a model when it edits a file that does not exist",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. After ISSUE-ELSEWHERE-1, 06:28-08:06 UTC every failed attempt edited a path that is an item id (ISSUE-DATA-942e5aafb7f9) and got 'FIND text is not in the file', which reads as a copy error. EDIT-NOPATH-1 names the real fault so the retry picks a real file.",
+   "probe": "grep:foundation/executor.py::EDIT-NOPATH-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-the-executor-gets-a-small-daily-ai-reserve-that-crawl-mode-d",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The executor gets a small daily AI reserve that crawl mode does not take",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. 2026-12-02 11:10 UTC: the account had used 66,849 Workers AI neurons (spend 0.79 USD of the 5 USD day target) and the governor put every surface in crawl, one call an hour, so all five executor rungs answered 502 from routehealth on. EXEC-RESERVE-1: calls through the executor's model route (site /__internal/cf ai/run) draw from a 10,000-neuron daily reserve past crawl; the month's variable money is still a hard edge.",
+   "probe": "grep:seed/worker/src/budget.js::EXEC-RESERVE-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-executor-prs-must-not-carry-the-run-s-own-telemetry-ledgers",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Executor PRs must not carry the run's own telemetry ledgers",
+   "body": "Session: session_0156nqDuRp7b7awPx2U21uNr. After EXEC-RESERVE-1 the executor opened its first PR in five days (#3332, 11:30 UTC). Its commit included ops/route-health.jsonl written by the run's routehealth step; openstd rejected it as a new bespoke format, checks failed, the branch went stale and the lane closed it at 12:12. RUN-LEDGERS-OUT-1 keeps the run's ledgers out of git add; they reach loop-evidence through executor_evidence.sh.",
+   "probe": "grep:foundation/executor.py::RUN-LEDGERS-OUT-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-the-executor-idles-when-its-own-queue-is-empty-untested-func",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The executor idles when its own queue is empty; untested functions are a steady supply",
+   "body": "UNTESTED-FN-1, 2026-12-02. Every in-repo item was closed and the executor logged 'no open issue the executor may take' every 10 minutes. selfcode now senses public foundation functions no platform test names (313 across 117 modules) and files one module's tests as a Q-SELF item. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:foundation/selfcode.py::UNTESTED-FN-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-parked-items-get-retried-with-another-model-and-their-last-e",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Parked items get retried with another model and their last error",
+   "body": "PARK-RETRY-1, 2026-12-02. Parking after three failures stays. When the open queue is empty, a parked item whose last failure is over 6 h old is retried, starting on a different ladder rung, with the last failure in the prompt; nine straight failures retire it. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:foundation/queue.py::PARK-RETRY-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-a-selfcode-kind-missing-from-is-own-starved-the-queue",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "A selfcode kind missing from is_own starved the queue",
+   "body": "SELFCODE-OWN-1, 2026-12-02. is_own() listed selfcode kinds by hand and left out untested_function. Its parked item was never marked failed, so it took the one filing slot every run and the executor idled 18:18-18:34 UTC. The list now includes it, and a test checks every configured kind. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:tests/foundation/test_selfcode.py::test_every_kind_item_for_files_is_the_loops_own",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-the-executor-ai-reserve-was-too-small-to-finish-one-item",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "The executor AI reserve was too small to finish one item",
+   "body": "RESERVE-SIZE-1, 2026-12-02. The 10,000-neuron executor reserve (EXEC-RESERVE-1) was spent after 43 calls, before one untested-function item finished; every later rung got 'crawl mode allows one model call an hour'. Raised to 50,000 (about 0.55 USD a day). Measured in ultrastable-ops budget_ledger: ai_reserve 10630 units, 43 calls. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:seed/worker/src/budget.js::RESERVE-SIZE-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "decision-2026-12-02-executor-closed-q-self-untested-function-foundation-publicre",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Executor closed Q-SELF-untested-function-foundation-publicread-py: Added tests for file_text and is_reach_error with mocked dependencies.",
+   "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: tests/foundation/test_publicread.py.",
+   "probe": "file:tests/foundation/test_publicread.py"
+  },
+  {
+   "id": "decision-2026-12-02-executor-closed-q-self-untested-function-foundation-closedlo",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Executor closed Q-SELF-untested-function-foundation-closedloop-py: Create comprehensive unit tests for all untested functions in foundation/",
+   "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: tests/foundation/test_closedloop.py.",
+   "probe": "file:tests/foundation/test_closedloop.py"
+  },
+  {
+   "id": "lesson-2026-12-02-test-only-merges-ship-no-deploy-deployed-code-items-do",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Test-only merges ship no deploy; deployed-code items do",
+   "body": "SILENT-CATCH-1, 2026-12-02. PR 3362, the first executor-made merge, changed only tests, so criticality.compute read self_deploys 0 at 19:53 UTC. selfcode now senses empty catch blocks in site/*.js and seed/worker/src/*.js (8 in 4 files) and files each file as an item whose fix logs the error in deployed code. The selfcode tests passed. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:foundation/selfcode.py::SILENT-CATCH-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "lesson-2026-12-02-empty-catch-fixes-are-mechanical-models-failed-all-seven-tri",
+   "kind": "lesson",
+   "date": "2026-12-02",
+   "title": "Empty catch fixes are mechanical; models failed all seven tries",
+   "body": "SILENT-CATCH-MECH-1, 2026-12-02. Between 20:18 and 21:17 UTC all 7 executor attempts on silent_catch items failed: the FIND text was not copied exactly from 46-180 KB files, or the reviewer could not see the lines. mechfix now computes the edit (log the caught error, keep the binding, insert no quotes); node --check passed on all four files with the edit applied, and the mechfix tests passed. Session: session_0156nqDuRp7b7awPx2U21uNr",
+   "probe": "grep:foundation/mechfix.py::SILENT-CATCH-MECH-1",
+   "session": "session_0156nqDuRp7b7awPx2U21uNr"
+  },
+  {
+   "id": "decision-2026-12-02-executor-closed-q-self-silent-catch-site-controlplane-js-q-s",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Executor closed Q-SELF-silent-catch-site-controlplane-js: Q-SELF-silent-catch-site-controlplane-js: log the error in 1 empty catch block(s)",
+   "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: site/controlplane.js.",
+   "probe": "file:site/controlplane.js"
+  },
+  {
+   "id": "decision-2026-12-02-executor-closed-q-self-silent-catch-site-oauth-js-q-self-sil",
+   "kind": "decision",
+   "date": "2026-12-02",
+   "title": "Executor closed Q-SELF-silent-catch-site-oauth-js: Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.",
+   "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: site/oauth.js.",
+   "probe": "file:site/oauth.js"
   }
  ]
 }

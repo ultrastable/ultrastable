@@ -603,6 +603,14 @@
       "url": "live-claims.schema.json"
     },
     {
+      "name": "live-probes.json",
+      "description": "Contract for doctrine/live-probes.json",
+      "fileMatch": [
+        "doctrine/live-probes.json"
+      ],
+      "url": "live-probes.schema.json"
+    },
+    {
       "name": "loop-ownership.json",
       "description": "Contract for doctrine/loop-ownership.json",
       "fileMatch": [

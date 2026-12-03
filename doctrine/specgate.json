@@ -89,7 +89,7 @@
   "foundation/pm.py": 1,
   "foundation/promote.py": 1,
   "foundation/reach.py": 1,
-  "foundation/research.py": 3,
+  "foundation/research_intake.py": 3,
   "foundation/resilience.py": 1,
   "foundation/rnd.py": 3,
   "foundation/rootcause.py": 1,

@@ -1,9 +1,42 @@
 {
- "at": "2026-12-02T04:09:51Z",
+ "at": "2026-12-03T04:19:50Z",
  "gaps": 6,
  "match_share": 0.989,
  "sources": {
   "changes": [
+   {
+    "did": [
+     "site/oauth.js"
+    ],
+    "id": "03a93b09bd0a",
+    "ok": true,
+    "said": "Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.js (SILENT-CATCH-MECH-1, comput"
+   },
+   {
+    "did": [
+     "site/controlplane.js"
+    ],
+    "id": "f940943da075",
+    "ok": true,
+    "said": "Log error with context in empty catch block in site/controlplane.js (#Q-SELF-silent-catch-site-controlplane-js) (#3375)"
+   },
+   {
+    "did": [
+     "tests/foundation/test_closedloop.py",
+     "tests/foundation/test_publicread.py"
+    ],
+    "id": "d450e82ec05a",
+    "ok": true,
+    "said": "Add tests to tests/foundation/test_closedloop.py for all five untested functions in foundation/closedloop.py, verifying "
+   },
+   {
+    "did": [
+     "tests/foundation/test_publicread.py"
+    ],
+    "id": "bc5a66faa199",
+    "ok": true,
+    "said": "Added tests for file_text and is_reach_error with mocked dependencies. (#Q-SELF-untested-function-foundation-publicread-"
+   },
    {
     "did": [
      "actions-budget.json"
@@ -1096,7 +1129,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 230.6 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 254.8 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1156,7 +1189,7 @@
     "ok": true
    },
    {
-    "detail": "0.643 substantive server-originated changes a day (target 1)",
+    "detail": "0.786 substantive server-originated changes a day (target 1)",
     "id": "ships-daily",
     "ok": false
    }
@@ -1165,7 +1198,7 @@
  "summary": {
   "changes": {
    "gaps": 1,
-   "total": 15
+   "total": 19
   },
   "claims": {
    "gaps": 0,
@@ -1184,5 +1217,5 @@
    "total": 2
   }
  },
- "total": 562
+ "total": 566
 }

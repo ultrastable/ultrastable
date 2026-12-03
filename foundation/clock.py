@@ -172,7 +172,8 @@ def report(root=REPO, now: float | None = None, env=None) -> list[dict]:
     return out
 
 
-def should_chain(runs_last_24h: int, max_per_day: int, takeable: int, last_conclusions: list[str], backoff_after: int, budget_ok: bool = True) -> tuple[bool, str]:
+def should_chain(runs_last_24h: int, max_per_day: int, takeable: int, last_conclusions: list[str], backoff_after: int, budget_ok: bool = True,
+                 since_last_s: float = 0.0, throttle_s: float = 3600.0) -> tuple[bool, str]:
     if not budget_ok:
         return False, "the Actions budget guard says pause"
     if takeable == 0:
@@ -180,7 +181,10 @@ def should_chain(runs_last_24h: int, max_per_day: int, takeable: int, last_concl
     if takeable < 0:
         return False, "the queue could not be read"
     if runs_last_24h >= max_per_day:
-        return False, f"{runs_last_24h} runs in 24 h reached the cap of {max_per_day}"
+        # CAP-THROTTLE-1: the cap is a throttle, not a halt (soft budget rule): past it, one attempt per throttle interval still goes ahead
+        if since_last_s < throttle_s:
+            return False, f"{runs_last_24h} runs in 24 h passed the cap of {max_per_day}; throttled to one an hour, next in {int(throttle_s - since_last_s)} s"
+        return True, f"{takeable} takeable item(s), {runs_last_24h} runs past the cap of {max_per_day}; throttled run (CAP-THROTTLE-1)"
     recent = last_conclusions[:backoff_after]
     if len(recent) >= backoff_after and all(x == "failure" for x in recent):
         return False, f"the last {backoff_after} runs failed; backing off until the next daily cron"
@@ -216,9 +220,29 @@ def attempts_last_24h(rows: list[dict], now: float) -> int:
             recent = _ts(r.get("at") or "") >= now - 86400
         except ValueError:
             continue
-        if recent and str(r.get("host", "")).startswith("github-actions") and r.get("issue") is not None and r.get("result") not in NO_ATTEMPT:
+        if recent and str(r.get("host", "")).startswith("github-actions") and r.get("issue") is not None and r.get("result") not in NO_ATTEMPT \
+                and not transport_dead(r):
             n += 1
     return n
+
+
+def transport_dead(row: dict) -> bool:
+    """CAP-THROTTLE-1: an attempt where no model answered (every rung's transport failed) spent no model tokens, so it does not use up the daily cap.
+    Measured 2026-12-02: the site Worker's AI route returned 502 to every rung, 90 such attempts filled the cap of 48 and halted the executor."""
+    d = str(row.get("detail") or "")
+    return row.get("result") == "failed" and "every code agent rung failed" in d and "finish_reason" not in d
+
+
+def last_attempt_age_s(rows: list[dict], now: float) -> float:
+    """Seconds since the newest attempt row written on GitHub Actions (inf when none)."""
+    ts = []
+    for r in rows:
+        try:
+            if str(r.get("host", "")).startswith("github-actions") and r.get("issue") is not None and r.get("result") not in NO_ATTEMPT:
+                ts.append(_ts(r.get("at") or ""))
+        except ValueError:
+            continue
+    return now - max(ts) if ts else float("inf")
 
 
 def wakes_last_hour(rows: list[dict], now: float) -> int:
@@ -261,11 +285,13 @@ def chain(root=REPO, apply=False, now: float | None = None) -> dict:
     done = [x.get("conclusion") or "" for x in rows if x.get("status") == "completed"]
     try:
         from . import queue as qmod
-        used = attempts_last_24h(qmod.executor_rows(root), now)
+        erows = qmod.executor_rows(root)
+        used, since = attempts_last_24h(erows, now), last_attempt_age_s(erows, now)
     except Exception as e:  # an unreadable log must not open the cap: fall back to the run count, which can only be higher
-        used = len([x for x in rows if _ts(x["createdAt"]) >= now - 86400])
+        used, since = len([x for x in rows if _ts(x["createdAt"]) >= now - 86400]), 0.0
     cap, vis = daily_cap(cfg, boost=_balance_boost(root))  # FLOW-BALANCE-1
-    ok, why = should_chain(used, cap, takeable_count(root), done, cfg["backoff_after_failures"])
+    ok, why = should_chain(used, cap, takeable_count(root), done, cfg["backoff_after_failures"], since_last_s=since,
+                           throttle_s=float(cfg.get("throttle_interval_s", 3600)))
     busy = older_unfinished(rows, os.environ.get("GITHUB_RUN_ID"), now)
     if ok and busy:
         ok, why = False, f"an older executor run ({busy[0].get('databaseId')}, {busy[0].get('status')}) is still queued or running; it takes the next item (SPARK-BUSY-1)"

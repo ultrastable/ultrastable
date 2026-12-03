@@ -860,6 +860,42 @@
    "state": "3of7",
    "source": "site/research-data.js",
    "url": "https://ultrastable.io/research/ashby-journal"
+  },
+  {
+   "id": "ev:pv-2dcb7b73ca1d",
+   "date": "2026-12-02",
+   "text": "Shipped by the system itself: The backup drill reads KV values in parallel and reports its progress. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-84b4d050d8f2",
+   "date": "2026-12-02",
+   "text": "Shipped by the system itself: stop the site refusing the executor's model calls. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-0d80f5d66229",
+   "date": "2026-12-02",
+   "text": "Shipped by the system itself: Read a workflow clock in one API call; keep the meter out of probe evidence (CLOCK-ONE-CALL-1). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-0053831629cb",
+   "date": "2026-12-02",
+   "text": "Shipped by the system itself: fix the number gate that turned main red. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }
