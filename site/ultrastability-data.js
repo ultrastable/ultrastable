@@ -4,77 +4,77 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": false,
    "value": 0.769
   },
   "owner_interventions": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": false,
-   "value": 37
+   "value": 35
   },
   "research_in_code": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": false,
    "value": 0.636
   },
   "second_loop_keep_rate": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": false,
    "value": 0.067
   },
   "self_shipping": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": false,
    "value": 0.786
   },
   "spec_quality": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": false,
-   "value": 0.833
+   "value": 0.824
   },
   "spend": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": false,
    "value": 3.263
   },
   "stalled_clocks": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": false,
    "value": 5
   },
   "survival_levels": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": true,
    "value": 3
   },
   "ui_findings": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": true,
    "value": 730
   },
   "value": {
-   "at": "2026-12-03T10:03:32Z",
+   "at": "2026-12-03T10:49:58Z",
    "ok": true,
    "value": 20.84
   }
@@ -402,6 +402,15 @@ export default {
  },
  "self_changes": [
   {
+   "after": 5,
+   "at": "2026-12-03T10:49:58Z",
+   "before": 4,
+   "reading": 3.263,
+   "var": "spend",
+   "verdict": "pending",
+   "what": "search: chain.max_runs_per_day = 5 (untried in this episode)"
+  },
+  {
    "after": 8,
    "at": "2026-12-03T09:05:54Z",
    "before": 4,
@@ -499,15 +508,6 @@ export default {
    "var": "spend",
    "verdict": "reverted",
    "what": "search: chain.max_runs_per_day = 5 (untried in this episode)"
-  },
-  {
-   "after": 8,
-   "at": "2026-11-26T21:15:05Z",
-   "before": 4,
-   "reading": 8.491,
-   "var": "spend",
-   "verdict": "reverted",
-   "what": "search: chain.max_runs_per_day = 8 (untried in this episode)"
   }
  ]
 };
