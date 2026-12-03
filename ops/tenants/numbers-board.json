@@ -1,9 +1,9 @@
 {
- "at": "2026-12-02T02:19:49Z",
+ "at": "2026-12-03T07:11:51Z",
  "claims_drift": null,
  "declared_metric": null,
  "declared_target": null,
  "slug": "numbers-board",
- "spend_vs_budget": 17.68,
+ "spend_vs_budget": 65.26,
  "uptime": 0.0
 }
