@@ -12630,3 +12630,7 @@
 {"at":"2026-12-03T08:37:33Z","role":"author","ok":true,"adapter":"workers-ai-qwen-coder","model":"@cf/qwen/qwen2.5-coder-32b-instruct","family":"qwen","usd":0.0,"priced":false}
 {"at":"2026-12-03T08:49:25Z","role":"author","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.008592,"priced":true}
 {"at":"2026-12-03T08:49:30Z","role":"author","ok":true,"adapter":"workers-ai-qwen-coder","model":"@cf/qwen/qwen2.5-coder-32b-instruct","family":"qwen","usd":0.0,"priced":false}
+{"at":"2026-12-03T09:17:43Z","role":"author","adapter":"workers-ai-glm","model":"@cf/zai-org/glm-4.7-flash","family":"glm","ok":false,"why":"HTTPError: HTTP Error 502: Bad Gateway {\"success\":false,\"errors\":[{\"code\":\"ai_run_failed\",\"message\":\"the model did not answer\",\"detail\":\"3046: Request timeout\"}]}","usd":0}
+{"at":"2026-12-03T09:17:50Z","role":"author","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.00237,"priced":true}
+{"at":"2026-12-03T09:17:56Z","role":"author","ok":true,"adapter":"workers-ai-qwen-coder","model":"@cf/qwen/qwen2.5-coder-32b-instruct","family":"qwen","usd":0.0,"priced":false}
+{"at":"2026-12-03T09:18:12Z","role":"author","adapter":"workers-ai-gpt-oss","model":"@cf/openai/gpt-oss-20b","family":"openai","ok":false,"why":"unusable reply","usd":0.0}
