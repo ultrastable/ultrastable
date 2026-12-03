@@ -3,7 +3,7 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 184188,
+   "recent7": 184602,
    "series": [
     0,
     0,
@@ -34,12 +34,12 @@
     13843,
     18283,
     42714,
-    4823
+    5237
    ],
    "share_recent": 0.718,
-   "share_trend": 0.436,
-   "slope": 1160.9406,
-   "total": 312984
+   "share_trend": 0.437,
+   "slope": 1163.6116,
+   "total": 313398
   },
   {
    "area": "doctrine",
@@ -1026,7 +1026,7 @@
    "total": 3916
   }
  ],
- "at": "2026-12-03T15:29:48Z",
+ "at": "2026-12-03T18:40:12Z",
  "days": 30,
  "files": [
   {
@@ -1040,6 +1040,10 @@
   {
    "days": 19,
    "file": "site/worker.js"
+  },
+  {
+   "days": 18,
+   "file": "social/calendar.json"
   },
   {
    "days": 18,
@@ -1063,70 +1067,66 @@
   },
   {
    "days": 17,
-   "file": "social/calendar.json"
-  },
-  {
-   "days": 17,
    "file": "agents/PROJECT-INSTRUCTIONS.md"
   }
  ],
  "findings": [
   {
-   "evidence": "recent7 184188 lines, prior weekly mean 39198.8",
+   "evidence": "recent7 184602 lines, prior weekly mean 39198.8",
    "id": "site",
    "kind": "hotspot",
    "why": "site drew 72% of the last week's change, 4.7x its earlier weekly pace"
   },
   {
-   "evidence": "share 4% then 47%",
+   "evidence": "share 4% then 48%",
    "id": "site",
    "kind": "drift",
    "why": "site's share of attention moved 44 points between the first and second half of the window"
   },
   {
-   "evidence": "quiet_days 12; system change in the last 7 days 256462",
+   "evidence": "quiet_days 12; system change in the last 7 days 256933",
    "id": "ip",
    "kind": "neglected",
    "why": "ip had 31241 lines of change, then nothing for 12 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 7; system change in the last 7 days 256462",
+   "evidence": "quiet_days 7; system change in the last 7 days 256933",
    "id": "specs",
    "kind": "neglected",
    "why": "specs had 5142 lines of change, then nothing for 7 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 12; system change in the last 7 days 256462",
+   "evidence": "quiet_days 12; system change in the last 7 days 256933",
    "id": "business",
    "kind": "neglected",
    "why": "business had 3916 lines of change, then nothing for 12 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 13; system change in the last 7 days 256462",
+   "evidence": "quiet_days 13; system change in the last 7 days 256933",
    "id": "demos",
    "kind": "neglected",
    "why": "demos had 1346 lines of change, then nothing for 13 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 14; system change in the last 7 days 256462",
+   "evidence": "quiet_days 14; system change in the last 7 days 256933",
    "id": "GLOSSARY.md",
    "kind": "neglected",
    "why": "GLOSSARY.md had 961 lines of change, then nothing for 14 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 13; system change in the last 7 days 256462",
+   "evidence": "quiet_days 13; system change in the last 7 days 256933",
    "id": "deploy/transfer",
    "kind": "neglected",
    "why": "deploy/transfer had 510 lines of change, then nothing for 13 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 13; system change in the last 7 days 256462",
+   "evidence": "quiet_days 13; system change in the last 7 days 256933",
    "id": "products",
    "kind": "neglected",
    "why": "products had 507 lines of change, then nothing for 13 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 15; system change in the last 7 days 256462",
+   "evidence": "quiet_days 15; system change in the last 7 days 256933",
    "id": "docs/ops",
    "kind": "neglected",
    "why": "docs/ops had 396 lines of change, then nothing for 15 days while the rest of the system moved"
@@ -1151,15 +1151,15 @@
   },
   {
    "evidence": "days with changes: 18",
-   "id": "foundation/__main__.py",
+   "id": "social/calendar.json",
    "kind": "hotspot",
-   "why": "foundation/__main__.py was rewritten on 18 of 30 days"
+   "why": "social/calendar.json was rewritten on 18 of 30 days"
   },
   {
    "evidence": "days with changes: 18",
-   "id": ".github/workflows/checks.yml",
+   "id": "foundation/__main__.py",
    "kind": "hotspot",
-   "why": ".github/workflows/checks.yml was rewritten on 18 of 30 days"
+   "why": "foundation/__main__.py was rewritten on 18 of 30 days"
   },
   {
    "evidence": "quiet_days 18",
@@ -1230,9 +1230,9 @@
    -3257,
    -3409,
    -4035,
-   -4363
+   -4373
   ],
-  "closed": 6116,
+  "closed": 6126,
   "opened": 1753
  },
  "loops": [
@@ -1923,7 +1923,7 @@
   {
    "loop": "resilience",
    "quiet_days": 0,
-   "rows": 1221,
+   "rows": 1222,
    "series": [
     0,
     0,
@@ -1954,14 +1954,14 @@
     64,
     82,
     87,
-    36
+    37
    ],
-   "slope": 4.4834
+   "slope": 4.4899
   },
   {
    "loop": "saydo",
    "quiet_days": 0,
-   "rows": 1059,
+   "rows": 1060,
    "series": [
     0,
     0,
@@ -1992,9 +1992,9 @@
     49,
     67,
     71,
-    37
+    38
    ],
-   "slope": 3.9878
+   "slope": 3.9942
   },
   {
    "loop": "seed-launches",
@@ -2075,7 +2075,7 @@
   {
    "loop": "trajectory",
    "quiet_days": 0,
-   "rows": 1285,
+   "rows": 1286,
    "series": [
     0,
     0,
@@ -2106,14 +2106,14 @@
     64,
     87,
     117,
-    36
+    37
    ],
-   "slope": 4.9684
+   "slope": 4.9749
   },
   {
    "loop": "ultrastability",
    "quiet_days": 0,
-   "rows": 44153,
+   "rows": 44193,
    "series": [
     0,
     0,
@@ -2144,9 +2144,9 @@
     1951,
     2613,
     2847,
-    1477
+    1517
    ],
-   "slope": 160.232
+   "slope": 160.4901
   },
   {
    "loop": "worker-merge-evidence",
@@ -2189,7 +2189,7 @@
   {
    "loop": "yearsim",
    "quiet_days": 0,
-   "rows": 1060,
+   "rows": 1061,
    "series": [
     0,
     0,
@@ -2220,9 +2220,9 @@
     49,
     67,
     72,
-    36
+    37
    ],
-   "slope": 3.9884
+   "slope": 3.9949
   }
  ],
  "observed": {
