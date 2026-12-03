@@ -1,0 +1,14 @@
+{
+  "id": "Q-AUDIT-canon-late",
+  "title": "Q-AUDIT-canon-late: fm-paper-late failing (fail): Read the probe output, fix the stalled loop, add a regression test.",
+  "body": "**Owner:** product-manager\n**Trigger:** the daily failure audit files it; the executor takes it in driver order\n**Done check:** cmd:python3 -m foundation failure_audit --probe canon-late\n**Closing probe:** cmd:python3 -m foundation failure_audit --probe canon-late\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** silencing, loosening or deleting the detector; other failure modes\n**Status:** open\n\nFailure mode `fm-paper-late` detected by `canon-late`, failing since 2026-12-03T05:55:13Z.\nEvidence: {\n \"late\": [],\n \"unmeasured\": [\n  \"/research unreadable: AttributeError: module 'urllib' has no attribute 'request'\"\n ],\n \"filed\": []\n}\n\nSignature: d10b36aa74a5 (disposition: fix).\nSuspected root cause: a step of the canon research program is late or unmeasured\nChanged since the last passing commit ba465cad31: `.github/workflows/ciwatch.yml`, `.github/workflows/lane.yml`, `.github/workflows/scout.yml`, `CHANGELOG.md`, `README.md`, `VERSION`, `dashboard/temporal-data.js`, `docs/PROJECT-MEMORY.md`, `doctrine/ashby-concepts.json`, `doctrine/backup.json`, `doctrine/decision-ledger.json`, `doctrine/idea-bank.json` (and 126 more)\nRemedy: Read the probe output, fix the stalled loop, add a regression test.\nFix the earliest cause, so the detector passes; do not weaken or remove the detector.\n\n**Closing probe:** cmd:python3 -m foundation failure_audit --probe canon-late\n",
+  "labels": [
+    "role:product-manager",
+    "audit",
+    "fix",
+    "agent-ready",
+    "p1"
+  ],
+  "milestone": "Now",
+  "workstream": "Failure modes"
+}
