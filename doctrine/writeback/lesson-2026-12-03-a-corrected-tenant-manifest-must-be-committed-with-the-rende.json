@@ -1,0 +1,14 @@
+{
+ "row": {
+  "id": "lesson-2026-12-03-a-corrected-tenant-manifest-must-be-committed-with-the-rende",
+  "kind": "lesson",
+  "date": "2026-12-03",
+  "title": "A corrected tenant manifest must be committed with the rendered files",
+  "body": "SELF-COMPLIANCE-1: measured 2026-12-03, tenant READMEs said .app after the vendored reconcile but ultrastable.json still said .org because the tenant sync only commits the rendered list. render_surfaces now lists ultrastable.json when it corrected it.",
+  "probe": "grep:foundation/tenantstd.py::corrected",
+  "session": "session_0156nqDsSqLEFR5nmA7Zv7Rs"
+ },
+ "kind": "lesson",
+ "title": "A corrected tenant manifest must be committed with the rendered files",
+ "session": "session_0156nqDsSqLEFR5nmA7Zv7Rs"
+}
