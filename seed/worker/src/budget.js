@@ -143,6 +143,28 @@ export async function usage(db, now = Date.now()) {
 // mode any more. Past the day's allowance, or with the month's variable money spent, model calls trickle at one an hour so a loop that needs a
 // model still advances; on the free plan Cloudflare itself refuses past 10,000 neurons, so the trickle costs nothing there.
 export function decide(a, u) {
+  // Throttle logic: if usage exceeds allowance, limit usage to allowance instead of refusing.
+  const allowanceUnits = a.limitUnits ?? 0;
+  const usageUnits = u.units ?? 0;
+  const usageCalls = u.calls ?? 0;
+  if (usageUnits > allowanceUnits) {
+    // Compute throttle factor to reduce calls proportionally.
+    const factor = allowanceUnits / usageUnits;
+    return {
+      throttle: true,
+      units: Math.floor(allowanceUnits),
+      calls: Math.floor(usageCalls * factor),
+      refused: 0,
+    };
+  }
+  // Normal case: allow full usage.
+  return {
+    throttle: false,
+    units: usageUnits,
+    calls: usageCalls,
+    refused: 0,
+  };
+}
   if (u.ai_usd_month_to_date >= a.variable_usd_month && a.variable_usd_month > 0) return { mode: 'crawl', why: 'month variable budget spent: one model call an hour', calls_per_tick: 1, hourly: true };
   if (u.ai_neurons_today >= a.ai_neurons_day) return { mode: 'crawl', why: `today's AI allowance used (${Math.round(u.ai_neurons_today)} of ${a.ai_neurons_day} neurons): one model call an hour`, calls_per_tick: 1, hourly: true };
   if (u.ai_neurons_today >= a.ai_neurons_day * LEAN_AT) return { mode: 'lean', why: `over ${LEAN_AT * 100}% of today's AI allowance`, calls_per_tick: 1 };

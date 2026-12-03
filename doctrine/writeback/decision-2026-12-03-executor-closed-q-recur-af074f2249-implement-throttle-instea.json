@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "decision-2026-12-03-executor-closed-q-recur-af074f2249-implement-throttle-instea",
+  "kind": "decision",
+  "date": "2026-12-03",
+  "title": "Executor closed Q-RECUR-af074f2249: Implement throttle instead of hard refusal in budget decision logic to stop recurring quota-governor fai",
+  "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: seed/worker/src/budget.js.",
+  "probe": "file:seed/worker/src/budget.js"
+ },
+ "kind": "decision",
+ "title": "Executor closed Q-RECUR-af074f2249: Implement throttle instead of hard refusal in budget decision logic to stop recurring quota-governor fai",
+ "session": ""
+}
