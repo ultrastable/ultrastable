@@ -12601,3 +12601,6 @@
 {"at":"2026-12-03T07:17:45Z","role":"author","ok":true,"adapter":"workers-ai-qwen-coder","model":"@cf/qwen/qwen2.5-coder-32b-instruct","family":"qwen","usd":0.0,"priced":false}
 {"at":"2026-12-03T07:25:46Z","role":"author","ok":true,"adapter":"workers-ai-qwen-coder","model":"@cf/qwen/qwen2.5-coder-32b-instruct","family":"qwen","usd":0.0,"priced":false}
 {"at":"2026-12-03T07:25:58Z","role":"author","adapter":"workers-ai-gpt-oss","model":"@cf/openai/gpt-oss-20b","family":"openai","ok":false,"why":"unusable reply","usd":0.0}
+{"at":"2026-12-03T07:30:14Z","role":"author","ok":true,"adapter":"workers-ai-glm","model":"@cf/zai-org/glm-4.7-flash","family":"glm","usd":0.002697,"priced":true}
+{"at":"2026-12-03T07:30:48Z","role":"author","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.005839,"priced":true}
+{"at":"2026-12-03T07:30:52Z","role":"author","ok":true,"adapter":"workers-ai-qwen-coder","model":"@cf/qwen/qwen2.5-coder-32b-instruct","family":"qwen","usd":0.0,"priced":false}
