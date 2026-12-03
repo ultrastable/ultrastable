@@ -26,12 +26,6 @@
  "seed_verify": {
   "ultrastable": [
    {
-    "at": "2026-12-02T10:48:30Z",
-    "url": "https://ultrastable.io/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-02T10:57:51Z",
     "url": "https://ultrastable.io/health",
     "status": 200,
@@ -201,6 +195,12 @@
    },
    {
     "at": "2026-12-03T00:34:05Z",
+    "url": "https://ultrastable.io/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-03T00:54:33Z",
     "url": "https://ultrastable.io/health",
     "status": 200,
     "ok": true
@@ -208,12 +208,6 @@
   ],
   "unlearn": [
    {
-    "at": "2026-12-02T10:48:30Z",
-    "url": "https://unlearn.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-02T10:57:51Z",
     "url": "https://unlearn.ultrastable.app/health",
     "status": 200,
@@ -383,6 +377,12 @@
    },
    {
     "at": "2026-12-03T00:34:05Z",
+    "url": "https://unlearn.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-03T00:54:33Z",
     "url": "https://unlearn.ultrastable.app/health",
     "status": 200,
     "ok": true
@@ -572,13 +572,6 @@
   ],
   "what-works": [
    {
-    "at": "2026-12-02T10:48:30Z",
-    "url": "https://what-works.ultrastable.app/health",
-    "status": null,
-    "ok": false,
-    "error": "HTTP Error 503: Service Unavailable"
-   },
-   {
     "at": "2026-12-02T10:57:51Z",
     "url": "https://what-works.ultrastable.app/health",
     "status": null,
@@ -776,6 +769,13 @@
    },
    {
     "at": "2026-12-03T00:34:05Z",
+    "url": "https://what-works.ultrastable.app/health",
+    "status": null,
+    "ok": false,
+    "error": "HTTP Error 503: Service Unavailable"
+   },
+   {
+    "at": "2026-12-03T00:54:33Z",
     "url": "https://what-works.ultrastable.app/health",
     "status": null,
     "ok": false,
@@ -784,12 +784,6 @@
   ],
   "replication-ledger": [
    {
-    "at": "2026-12-02T10:48:30Z",
-    "url": "https://replication-ledger.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-02T10:57:51Z",
     "url": "https://replication-ledger.ultrastable.app/health",
     "status": 200,
@@ -959,6 +953,12 @@
    },
    {
     "at": "2026-12-03T00:34:05Z",
+    "url": "https://replication-ledger.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-03T00:54:33Z",
     "url": "https://replication-ledger.ultrastable.app/health",
     "status": 200,
     "ok": true
@@ -966,12 +966,6 @@
   ],
   "base-rates": [
    {
-    "at": "2026-12-02T10:48:30Z",
-    "url": "https://base-rates.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-02T10:57:51Z",
     "url": "https://base-rates.ultrastable.app/health",
     "status": 200,
@@ -1141,6 +1135,12 @@
    },
    {
     "at": "2026-12-03T00:34:05Z",
+    "url": "https://base-rates.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-03T00:54:33Z",
     "url": "https://base-rates.ultrastable.app/health",
     "status": 200,
     "ok": true
@@ -1148,12 +1148,6 @@
   ],
   "open-questions": [
    {
-    "at": "2026-12-02T10:48:30Z",
-    "url": "https://open-questions.ultrastable.app/health",
-    "status": 200,
-    "ok": true
-   },
-   {
     "at": "2026-12-02T10:57:51Z",
     "url": "https://open-questions.ultrastable.app/health",
     "status": 200,
@@ -1323,6 +1317,12 @@
    },
    {
     "at": "2026-12-03T00:34:05Z",
+    "url": "https://open-questions.ultrastable.app/health",
+    "status": 200,
+    "ok": true
+   },
+   {
+    "at": "2026-12-03T00:54:33Z",
     "url": "https://open-questions.ultrastable.app/health",
     "status": 200,
     "ok": true
