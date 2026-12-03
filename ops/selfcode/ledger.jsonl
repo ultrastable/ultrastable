@@ -62,3 +62,5 @@
 {"at": "2026-12-03T20:43:37Z", "before": 1, "id": "Q-SELF-untested-function-foundation-identities-py", "key": "foundation/identities.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
 {"at": "2026-12-03T21:12:50Z", "before": 0, "id": "Q-SELF-untested-function-foundation-identities-py", "key": "Q-SELF-untested-function-foundation-identities-py", "kind": "parked", "schema": "ultrastable-selfcode/1", "status": "failed"}
 {"at": "2026-12-03T21:23:18Z", "before": 1, "id": "Q-SELF-untested-function-foundation-jobtrust-py", "key": "foundation/jobtrust.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
+{"at": "2026-12-03T21:53:13Z", "before": 0, "id": "Q-SELF-untested-function-foundation-jobtrust-py", "key": "Q-SELF-untested-function-foundation-jobtrust-py", "kind": "parked", "schema": "ultrastable-selfcode/1", "status": "failed"}
+{"at": "2026-12-03T21:53:33Z", "before": 1, "id": "Q-SELF-untested-function-foundation-statesink-py", "key": "foundation/statesink.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
