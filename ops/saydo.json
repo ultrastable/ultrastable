@@ -1,7 +1,7 @@
 {
- "at": "2026-12-03T05:37:26Z",
- "gaps": 6,
- "match_share": 0.989,
+ "at": "2026-12-03T05:45:28Z",
+ "gaps": 7,
+ "match_share": 0.988,
  "sources": {
   "changes": [
    {
@@ -636,10 +636,12 @@
    {
     "checks": 1,
     "external": [],
-    "failing": [],
+    "failing": [
+     "python3 -m foundation rulerefs --check: FAIL agents/AGENTS.md:126: `ops/supply-chain.json` (path): allowlisted as external, yet it resolves here: remove the allowlist row; FAIL seed/agents/AGENTS.md:126: `ops/supply-chain.json` (path): allo"
+    ],
     "id": "RULE-REFS-1",
     "missing": [],
-    "ok": true,
+    "ok": false,
     "unmeasured": []
    },
    {
@@ -985,8 +987,7 @@
     "failing": [],
     "id": "STANDARDS-1",
     "missing": [
-     "worker/linked.js",
-     "ops/supply-chain.json"
+     "worker/linked.js"
     ],
     "ok": false,
     "unmeasured": []
@@ -1129,7 +1130,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 256.0 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 256.2 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1209,7 +1210,7 @@
    "total": 1
   },
   "rules": {
-   "gaps": 4,
+   "gaps": 5,
    "total": 108
   },
   "year": {
