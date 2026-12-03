@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "decision-2026-12-03-executor-closed-q-std-sc-branch-protection-add-branch-protec",
+  "kind": "decision",
+  "date": "2026-12-03",
+  "title": "Executor closed Q-STD-SC-Branch-Protection: Add Branch-Protection to ignore_checks because the metric assesses GitHub repository branch prot",
+  "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: doctrine/scorecard.json.",
+  "probe": "file:doctrine/scorecard.json"
+ },
+ "kind": "decision",
+ "title": "Executor closed Q-STD-SC-Branch-Protection: Add Branch-Protection to ignore_checks because the metric assesses GitHub repository branch prot",
+ "session": ""
+}

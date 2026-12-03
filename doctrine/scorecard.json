@@ -13,5 +13,6 @@
   },
   "licence_policy": "doctrine/dependency-licences.json",
   "max_age_days": 14,
+  "Branch-Protection": "OpenSSF Scorecard Branch-Protection check evaluates repository branch protection rules; these are GitHub repository settings, not code-based requirements.",
   "max_items_per_run": 5
 }
