@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T19:40:10Z",
+ "at": "2026-12-04T20:41:21Z",
  "gaps": 8,
  "match_share": 0.986,
  "sources": {
@@ -142,14 +142,6 @@
     "id": "c94a91abbb26",
     "ok": false,
     "said": "Port EDIT blocks and file context to the Worker executor (#Q-PATCH-EDIT-WORKER) (#836)"
-   },
-   {
-    "did": [
-     "scripts/smoke_issues.py"
-    ],
-    "id": "a1adf87224ae",
-    "ok": true,
-    "said": "Q-SELF-unused-import-scripts-smoke-issues-py: remove unused import os, subprocess from scripts/smoke_issues.py (MECH-FIX"
    }
   ],
   "claims": [
@@ -1116,7 +1108,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 294.1 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 295.1 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1185,7 +1177,7 @@
  "summary": {
   "changes": {
    "gaps": 1,
-   "total": 17
+   "total": 16
   },
   "claims": {
    "gaps": 0,
@@ -1204,5 +1196,5 @@
    "total": 2
   }
  },
- "total": 564
+ "total": 563
 }
