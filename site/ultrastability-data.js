@@ -4,77 +4,77 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": false,
    "value": 0.769
   },
   "owner_interventions": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": false,
    "value": 18
   },
   "research_in_code": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": false,
    "value": 0.6
   },
   "second_loop_keep_rate": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": false,
-   "value": 0.067
+   "value": 0.033
   },
   "self_shipping": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": false,
    "value": 0.786
   },
   "spec_quality": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": false,
-   "value": 0.842
+   "value": 0.821
   },
   "spend": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": false,
    "value": 5.852
   },
   "stalled_clocks": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": false,
    "value": 5
   },
   "survival_levels": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": false,
    "value": 2
   },
   "ui_findings": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": true,
    "value": 730
   },
   "value": {
-   "at": "2026-12-04T21:27:42Z",
+   "at": "2026-12-04T21:33:47Z",
    "ok": false,
    "value": 0.342
   }
@@ -82,8 +82,8 @@ export default {
  "readiness": {
   "bounds": 0.333,
   "horizon": 1.0,
-  "learning": 0.533,
-  "score": 18
+  "learning": 0.516,
+  "score": 17
  },
  "scopes": {
   "platform": {
