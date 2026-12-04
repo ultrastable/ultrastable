@@ -8,8 +8,17 @@
 
 This file is the single source of truth for project memory. Chat memory, tool memory and platform memory stores are read-only pointers to this file and are never edited as a record. Every session starts by reading this file and ends by updating it. Nothing is done until it is deployed end to end; every open item is an issue or an owner card with a default in effect and a closing probe.
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
+- 2026-12-03: queue: closing-probe verdicts for 24 item(s) (QUEUE-PERSIST-1) (part 2/2) [skip ci]
+- 2026-12-03: queue: closing-probe verdicts for 24 item(s) (QUEUE-PERSIST-1) (part 1/2) [skip ci]
+- 2026-12-03: chore(coverage): live component coverage (part 2/2) [skip ci]
+- 2026-12-03: chore(coverage): live component coverage (part 1/2) [skip ci]
+- 2026-12-03: ZERO-MINUTES-1: worker merged #3439
+- 2026-12-03: spinoff: portfolio tick (#3439)
+- 2026-12-03: branchsweep: merge the branches main lacks (#3408)
+- 2026-12-03: supply-chain: weekly Scorecard and SBOM reading (STANDARDS-1) [skip ci]
+- 2026-12-03: automerge: ccr-pilot-honest-offer (#3401)
 - 2026-12-02: Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.js (SILENT-CATCH-MECH-1, computed, no model call) (#Q-SELF-silent-catch-site-oauth-js) (#3376)
 - 2026-12-02: ZERO-MINUTES-1: worker merged #3375
 - 2026-12-02: Log error with context in empty catch block in site/controlplane.js (#Q-SELF-silent-catch-site-controlplane-js) (#3375)
