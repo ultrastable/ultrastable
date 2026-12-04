@@ -1,0 +1,14 @@
+{
+  "id": "Q-AUDIT-discovered-d9352b321a",
+  "title": "Q-AUDIT-discovered-d9352b321a: fm-discovered-d9352b321a failing (fail): Remove the cause in foundation/failmine.py; seen in audit-content-drift-2026-11-28T14:51:57Z, audit-content-drift-2026-11-30T17:46:32Z, audit-content-drift-2026-12-03T0",
+  "body": "**Owner:** operations\n**Trigger:** the daily failure audit files it; the executor takes it in driver order\n**Done check:** cmd:python3 -m foundation failure_audit --probe discovered-d9352b321a\n**Closing probe:** cmd:python3 -m foundation failure_audit --probe discovered-d9352b321a\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** silencing, loosening or deleting the detector; other failure modes\n**Status:** open\n\nFailure mode `fm-discovered-d9352b321a` detected by `discovered-d9352b321a`, failing since 2026-12-04T06:40:32Z.\nEvidence: d9352b321a: 3 open, last seen 2026-12-03T05:55:05+00:00 (quiet means 0 open and none in 7 days)\n\nSignature: 2bc5c008643f (disposition: fix).\nSuspected root cause: unclassified recurring failure\nRemedy: Remove the cause in foundation/failmine.py; seen in audit-content-drift-2026-11-28T14:51:57Z, audit-content-drift-2026-11-30T17:46:32Z, audit-content-drift-2026-12-03T05:55:05Z\nFix the earliest cause, so the detector passes; do not weaken or remove the detector.\n\n**Closing probe:** cmd:python3 -m foundation failure_audit --probe discovered-d9352b321a\n",
+  "labels": [
+    "role:operations",
+    "audit",
+    "fix",
+    "agent-ready",
+    "p1"
+  ],
+  "milestone": "Now",
+  "workstream": "Failure modes"
+}
