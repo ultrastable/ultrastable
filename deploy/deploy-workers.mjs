@@ -14,7 +14,7 @@ if (!T || !A) { console.error("set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_I
 const verifyOnly = process.argv.includes("--verify");
 const topo = JSON.parse(readFileSync(new URL("../doctrine/topology.json", import.meta.url), "utf8"));
 // site and agents have their own deploy scripts (custom domains, probes); they are verified here too, never deployed twice.
-const OWN_DEPLOY = new Set(["ultrastable-site", "ultrastable-agents"]);
+const OWN_DEPLOY = new Set(["ultrastable-site", "ultrastable-agents", "ultrastable-dashboard"]);
 const live = topo.workers.filter(w => w.state === "live" && !w.retire_candidate);
 const deploy = live.filter(w => !OWN_DEPLOY.has(w.id));
 const sha = (b) => createHash("sha256").update(b).digest("hex");
