@@ -173,7 +173,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (13.8 d)",
+   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (15.1 d)",
    "prediction": "untouched briefs fall below 1 within 7 days",
    "files": [
     "ledger/briefs/child-survival-SLB.md",
@@ -183,8 +183,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-26T16:51:39Z",
-   "last_seen": "2026-12-03T07:10:45Z",
-   "runs": 7,
+   "last_seen": "2026-12-04T14:47:59Z",
+   "runs": 8,
    "item": "Q-TEMPORAL-3477ae4eee",
    "reopened": 0
   },
@@ -279,7 +279,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (12.7 d)",
+   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (14.0 d)",
    "prediction": "untouched candidate-problems fall below 0 within 7 days",
    "files": [
     "ledger/problem-bank.json"
@@ -287,8 +287,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-27T16:37:30Z",
-   "last_seen": "2026-12-03T07:10:45Z",
-   "runs": 6,
+   "last_seen": "2026-12-04T14:47:59Z",
+   "runs": 7,
    "item": "Q-TEMPORAL-932e9c4a09",
    "reopened": 0
   },
@@ -404,9 +404,9 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:19Z",
-   "last_seen": "2026-12-03T07:10:45Z",
-   "runs": 2,
-   "item": null,
+   "last_seen": "2026-12-04T14:47:59Z",
+   "runs": 3,
+   "item": "Q-TEMPORAL-9595c346d2",
    "reopened": 0
   },
   "00ac02213d": {
@@ -416,7 +416,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "watch",
-   "evidence": "ledger/plans.json edited 39 times in 3 days (outside generated and ledger paths)",
+   "evidence": "ledger/plans.json edited 41 times in 3 days (outside generated and ledger paths)",
    "prediction": "ledger/plans.json is edited at most 5 times in 3 days within 7 days",
    "files": [
     "ledger/plans.json"
@@ -424,9 +424,9 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:19Z",
-   "last_seen": "2026-12-03T07:10:45Z",
-   "runs": 2,
-   "item": null,
+   "last_seen": "2026-12-04T14:47:59Z",
+   "runs": 3,
+   "item": "Q-TEMPORAL-00ac02213d",
    "reopened": 0
   },
   "ecbeb719db": {
@@ -436,7 +436,7 @@
    "area": "worker",
    "advocate": "operations",
    "severity": "watch",
-   "evidence": "worker/src/content-dates.gen.js edited 27 times in 3 days (outside generated and ledger paths)",
+   "evidence": "worker/src/content-dates.gen.js edited 28 times in 3 days (outside generated and ledger paths)",
    "prediction": "worker/src/content-dates.gen.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "worker/src/content-dates.gen.js"
@@ -444,9 +444,9 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:19Z",
-   "last_seen": "2026-12-03T07:10:45Z",
-   "runs": 2,
-   "item": null,
+   "last_seen": "2026-12-04T14:47:59Z",
+   "runs": 3,
+   "item": "Q-TEMPORAL-ecbeb719db",
    "reopened": 0
   },
   "ff8f1fd5c0": {
@@ -464,8 +464,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:19Z",
-   "last_seen": "2026-12-03T07:10:45Z",
-   "runs": 2,
+   "last_seen": "2026-12-04T14:47:59Z",
+   "runs": 3,
    "item": null,
    "reopened": 0
   },
@@ -476,14 +476,14 @@
    "area": "data",
    "advocate": "product-manager",
    "severity": "watch",
-   "evidence": "32 commits in 3 days against a baseline of 1.4 a day (7.9x)",
+   "evidence": "31 commits in 3 days against a baseline of 1.4 a day (7.2x)",
    "prediction": "area data recent_rate returns below 3.0x baseline within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-03T07:10:45Z",
-   "last_seen": "2026-12-03T07:10:45Z",
-   "runs": 1,
+   "last_seen": "2026-12-04T14:47:59Z",
+   "runs": 2,
    "item": null,
    "reopened": 0
   }

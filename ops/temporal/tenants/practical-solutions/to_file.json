@@ -1,8 +1,26 @@
 [
  {
-  "id": "Q-TEMPORAL-8806bd4059",
-  "title": "Q-TEMPORAL-8806bd4059: neglect: area:root",
-  "body": "Temporal loop finding (neglect) in root: decay: 1 commits in 3 days after 41 in the 14 days before (2.9 a day). Seen in 1 runs since 2026-11-30T19:05:44Z. Advocate: product-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area root gets at least 4 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 8806bd4059` recomputes it from the repository's own history).",
+  "id": "Q-TEMPORAL-9595c346d2",
+  "title": "Q-TEMPORAL-9595c346d2: hotspot: file:data/plans.json",
+  "body": "Temporal loop finding (hotspot) in data: data/plans.json edited 30 times in 3 days (outside generated and ledger paths). Seen in 3 runs since 2026-12-02T02:18:19Z. Advocate: product-manager.\n\nFind why this keeps being edited (a flaky generator, an unstable spec, a loop that rewrites its own output) and fix the cause with a test or guard. Do not slow the work down; stop the churn.\n\nFiles: data/plans.json.\n\nPrediction: data/plans.json is edited at most 5 times in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 9595c346d2` recomputes it from the repository's own history).",
+  "labels": [
+   "temporal",
+   "agent-task"
+  ]
+ },
+ {
+  "id": "Q-TEMPORAL-00ac02213d",
+  "title": "Q-TEMPORAL-00ac02213d: hotspot: file:ledger/plans.json",
+  "body": "Temporal loop finding (hotspot) in ledger: ledger/plans.json edited 41 times in 3 days (outside generated and ledger paths). Seen in 3 runs since 2026-12-02T02:18:19Z. Advocate: research-publisher.\n\nFind why this keeps being edited (a flaky generator, an unstable spec, a loop that rewrites its own output) and fix the cause with a test or guard. Do not slow the work down; stop the churn.\n\nFiles: ledger/plans.json.\n\nPrediction: ledger/plans.json is edited at most 5 times in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 00ac02213d` recomputes it from the repository's own history).",
+  "labels": [
+   "temporal",
+   "agent-task"
+  ]
+ },
+ {
+  "id": "Q-TEMPORAL-ecbeb719db",
+  "title": "Q-TEMPORAL-ecbeb719db: hotspot: file:worker/src/content-dates.gen.js",
+  "body": "Temporal loop finding (hotspot) in worker: worker/src/content-dates.gen.js edited 28 times in 3 days (outside generated and ledger paths). Seen in 3 runs since 2026-12-02T02:18:19Z. Advocate: operations.\n\nFind why this keeps being edited (a flaky generator, an unstable spec, a loop that rewrites its own output) and fix the cause with a test or guard. Do not slow the work down; stop the churn.\n\nFiles: worker/src/content-dates.gen.js.\n\nPrediction: worker/src/content-dates.gen.js is edited at most 5 times in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled ecbeb719db` recomputes it from the repository's own history).",
   "labels": [
    "temporal",
    "agent-task"
