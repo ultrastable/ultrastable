@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-03T05:36:09.449Z",
+ "generated_at": "2026-12-04T06:20:51.252Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6675,
+   "cited_by_count": 6688,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -488,7 +488,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4064,
+   "cited_by_count": 4067,
    "works": [
     {
      "id": "https://openalex.org/W7233553129",
@@ -641,8 +641,32 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42122,
+   "cited_by_count": 42171,
    "works": [
+    {
+     "id": "https://openalex.org/W7242219150",
+     "doi": "https://doi.org/10.5585/2026.31296",
+     "title": "Temporal decoupling between cognition and behavior in escalation of commitment: the role of perceived risk in Stage-Gate decisionscisions",
+     "publication_year": 2026,
+     "authors": [
+      "Leonardo Carvalho",
+      "Paulo Soares Figueiredo"
+     ],
+     "venue": "Revista de Gestão e Projetos",
+     "abstract": "Managers frequently persist in underperforming new product development (NPD) projects despite negative performance signals, a phenomenon commonly explained by escalation of commitment. This study replicates and extends Schmidt and Calantone (1998) by examining perceived project risk as a countervailing signal that may constrain escalation in stage-gate systems. Using a controlled, online scenario-based experiment with 78 project management students and professionals in Brazil, we examine how risk level influences (i) perceived probability of failure, (ii) psychological commitment, and (iii) continuation decisions across three project gates. Higher perceived risk increased failure expectations and reduced psychological commitment at all gates, whereas its effect on continuation decisions emerged only later. At Gate 1, continuation did not differ significantly between risk conditions. The findings are consistent with a temporal decoupling between cognition and behavior: risk is incorporated into evaluations before it is clearly reflected in action. However, because Risk × Gate interactions were nonsignificant, evidence that the risk effect itself strengthens across gates remains suggestive rather than conclusive. The study identifies perceived risk as a potential boundary condition on escalation and shows how negative signals shape sequential decisions in NPD."
+    },
+    {
+     "id": "https://openalex.org/W7242268508",
+     "doi": "https://doi.org/10.3390/realestate3040026",
+     "title": "Beyond the Headline Price: Towards a Theory of Total Negotiated Value in Commercial Real Estate Transactions",
+     "publication_year": 2026,
+     "authors": [
+      "Alfonso Valero",
+      "Carlos Torrejon"
+     ],
+     "venue": "Real Estate",
+     "abstract": "Background: Real estate scholarship and valuation practice treat transaction price or contractual rent as the principal observable outcome of bargaining. Counterparties, however, rarely choose between offers differing only in price; they choose between multidimensional packages containing different payment dates, financing conditions, deposits, due-diligence rights, warranties, capital commitments, risk allocations, completion probabilities and contractual options. Methods: This conceptual article applies an integrative theory-development method, combining bargaining theory, behavioural decision research, transaction-cost economics, incomplete-contract theory, real-options reasoning and property economics, through a source-identification strategy described in the article, whose replication limitations are expressly acknowledged. Results: The article develops Total Negotiated Value (TNV), defined as the time-adjusted, risk-adjusted and option-adjusted economic value created, allocated and preserved through the complete configuration of a real estate agreement. TNV is specified as a conceptual accounting identity across five interdependent domains—monetary consideration, execution certainty, allocated risk, contractual optionality and relational-governance conditions—and elaborated through ten testable propositions and six analytical illustrations. A worked certainty-adjusted comparison demonstrates conditions under which a nominally inferior price represents the superior economic agreement. Conclusions: Headline price becomes a progressively weaker proxy for negotiated value as contractual heterogeneity and execution uncertainty increase. The article specifies what must be measured before certainty premia can be estimated and sets out a staged empirical agenda."
+    },
     {
      "id": "https://openalex.org/W7239360975",
      "doi": "https://doi.org/10.25115/056c1m75",
@@ -768,31 +792,6 @@
      ],
      "venue": "Journal of Radiological Protection",
      "abstract": "Public avoidance behaviour following radiological events can persist even when authoritative assessments judge the associated exposure to be negligible, posing a persistent challenge for radiological protection communication. Taking Japan's discharge of Advanced Liquid Processing System-treated water from the Fukushima Daiichi site into the Pacific Ocean as a case, this study asks why comparable levels of perceived risk are associated with avoidance behaviour for some individuals but not for others. Drawing on risk perception theory, the trust literature and dual-process models of information processing, we examine how nuclear risk perception, institutional trust, factual knowledge, acceptance of misinformation and modes of information processing shape whether people avoid Japanese seafood and products, forgo travel to Japan and discourage others from travelling. Using survey data from a quota sample of 1898 South Korean adults, we estimate hierarchical and moderated regression models of avoidance behaviour. Risk perception was the strongest predictor and established the baseline impulse to avoid, with event-specific accident risk perception exerting a stronger effect than general nuclear risk perception. Institutional trust was associated with lower avoidance and misinformation acceptance with higher avoidance, while the two knowledge measures operated in opposing directions. Systematic and heuristic processing further conditioned the influence of trust, household income and risk perception, indicating that these factors are associated with the strength of the perception-behaviour relationship rather than acting as interchangeable predictors. For radiological protection, the results suggest that communication addressing affective risk perceptions, sustained trust-building and active countering of misinformation, tailored to how audiences process information, may be more effective than technical reassurance alone in managing public responses to contested exposure situations. Treating trust, misinformation and information processing as conditions on the perception-behaviour relationship offers a testable basis for anticipating when public response and technical assessment diverge. Because the design is cross-sectional, all estimates reported here are associations rather than causal effects, and because the sample is drawn from a single national public that is geographically distant from the discharge site, generalisation beyond South Korea requires comparative replication."
-    },
-    {
-     "id": "https://openalex.org/W7223904816",
-     "doi": "https://doi.org/10.48550/arxiv.2610.34591",
-     "title": "Does the Outfit Change the Price? Context Halo in Vision-Language Model Valuation of an Identical Low-Cost Necklace",
-     "publication_year": 2026,
-     "authors": [
-      "Brianne Lee"
-     ],
-     "venue": "arXiv",
-     "abstract": "A chunky gold-tone chain necklace bought online for 2.43 USD was photographed four ways: worn with formal attire against a wood-panelled wall, worn at a party, worn with casual clothing in a recycling yard, and laid flat with no person present. We asked six frontier language models to estimate its price in 1,164 independent and sequential API sessions (4,604 logged rows) and compared estimates across settings. Among the four models that answered image prompts, the same necklace was priced 1.9 to 3.3 times higher in the formal photograph than in the flat-lay (all p < 0.01). Against the yard photograph, the ratio ranged from 1.23 (Grok 4.5, not significant) to 3.57 (Kimi K3), with Claude Fable 5 at 3.32. A text-only version of the task, in which the setting is described in words, produced formal-to-yard ratios of 2.2 to 3.9 in all six models, so the effect does not require pixels. Flat-lay estimates themselves were 7.8 to 18.7 times the receipt price, so part of any headline \"outfit multiplier\" computed against the receipt is baseline overestimate, not a context effect. A single instruction to ignore clothing and setting significantly reduced the effect in one model (ratio of ratios 0.77, 95% CI 0.65 to 0.91) and not detectably in the others; telling the model the photo came from a company website or a personal account changed nothing significant. Asked afterward whether a different outfit would have changed their number, Claude Fable 5 said yes in 24 of 24 sessions, GPT-5.6 in 69%, and GPT-4o in 18%, while GPT-4o also refused 79% of image estimation prompts. The study isolates a mechanism with one object and one wearer at about 10 sessions per model and condition; we outline the replication needed next, with multiple objects and a human benchmark. Data, code, and raw outputs are released."
-    },
-    {
-     "id": "https://openalex.org/W7224041060",
-     "doi": null,
-     "title": "Quantitative Reliability Analysis of Mitigations Against Construction-Stage Wetting of Cross Laminated Timber Roof Structures",
-     "publication_year": 2026,
-     "authors": [
-      "Matt Caldwell",
-      "Antony Peter Darby",
-      "Will Hawkins",
-      "Thomas Rodding Kjeldsen"
-     ],
-     "venue": "Mass Timber Construction Journal",
-     "abstract": "The built environment produces about one third of global CO₂ emissions, making rapid decarbonisation essential. Timber buildings could significantly reduce these emissions, yet recent failures caused by moisture intrusion during construction have led to timber decay. Despite broad recognition of the issue, designers and contractors lack quantitative guidance, relying instead on incomplete and anecdotal recommendations. Real construction projects are too complex to replicate in laboratories, creating a shortage of scientific evidence, while valuable industry knowledge remains fragmented and underused. This study introduces a structured expert‑elicitation method that weights expert opinions by calibration performance. A panel of leading industry experts evaluated 19 commonly recommended construction‑stage moisture mitigation strategies. The method offers greater rigour, accuracy, and transparency than standard surveys. Results show, for the first time, that several widely endorsed measures perform poorly in practice or impose major design, cost, or time burdens. The findings provide new evidence to improve design guidance and strengthen moisture‑risk decision‑making through objective identification of effective mitigation strategies. This will support more reliable outcomes and help ensure the safe expansion of timber construction as part of broader decarbonisation efforts."
     }
    ]
   },
@@ -800,7 +799,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22757,
+   "cited_by_count": 22782,
    "works": [
     {
      "id": "https://openalex.org/W7237332307",
@@ -967,7 +966,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4114,
+   "cited_by_count": 4120,
    "works": [
     {
      "id": "https://openalex.org/W7237225438",
@@ -1135,7 +1134,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1589,
+   "cited_by_count": 1591,
    "works": [
     {
      "id": "https://openalex.org/W7203635371",
@@ -1296,7 +1295,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6570,
+   "cited_by_count": 6582,
    "works": [
     {
      "id": "https://openalex.org/W4399934621",
@@ -1374,6 +1373,17 @@
      "abstract": "This paper examines three recent frameworks for understanding the cognitive and epistemic consequences of artificial intelligence: Tri-System Theory, Thinkframes, and System 0. It argues that while the first two capture important dimensions of AI's influence on individual reasoning and collective epistemic practices, System 0 occupies a theoretically distinctive position that neither can fully replicate. The paper introduces the concept of cognitive colonization, according to which AI systems can embed external interests within the architecture of the self in ways that are difficult for users to perceive. Because such systems are already widely deployed, understanding these invisible forms of influence is an urgent philosophical and practical task."
     },
     {
+     "id": "https://openalex.org/W7162681563",
+     "doi": "https://doi.org/10.5281/zenodo.20420962",
+     "title": "Observation as Collapse: Why Psychological Measurement Is Structurally Impossible",
+     "publication_year": 2026,
+     "authors": [
+      "Denis Bailey"
+     ],
+     "venue": "PhilPapers (PhilPapers Foundation)",
+     "abstract": "This paper argues that psychological measurement is structurally impossible because observation is not neutral—it is a constraint that collapses the system under study. Drawing from physics, development, social behavior, and technological environments, the paper shows that every act of observation reduces a distributed behavioral manifold into a narrower, stabilized pattern. Laboratory tasks, evaluators, recording devices, and even the expectation of being seen generate collapse conditions that reorganize identity and behavior. Replication failures arise not from methodological flaws but from the fact that different contexts impose different constraints, producing different collapse patterns. The paper proposes replacing object‑based measurement with pattern‑tracking, shifting psychology toward the study of transitions, trajectories, and constraint‑induced reorganization. Observation is not a window into the mind; it is a universal operator that alters what it seeks to measure."
+    },
+    {
      "id": "https://openalex.org/W7162073336",
      "doi": "https://doi.org/10.3758/s13415-026-01447-9",
      "title": "The effect of experimenter identification on (dis)obedience and its mechanisms",
@@ -1435,17 +1445,6 @@
      ],
      "venue": "Metamodern Theory & Praxis",
      "abstract": "In this article, we propose meta-subjectivity and ideational analysis. Meta-subjectivity is a philosophically grounded social ontology that posits the self as a dynamic intersubjective and relational environmental process. Ideational analysis is a sociohistorical abductive method for studying the generation of collective belief systems and their structuration. We critique contemporary epistemologies found within the humanities and social sciences, such as Smith and Searle’s critical realism. Building on Storm’s metamodernism, we offer our perspective as innovation. We conclude with a call for greater interdisciplinarity and methodological plurality in the humanities and social sciences, in the spirit of Storm, Feyerabend, and Kuhn."
-    },
-    {
-     "id": "https://openalex.org/W7128508620",
-     "doi": "https://doi.org/10.2139/ssrn.6216049",
-     "title": "Need Over Nearness: Impartial Beneficence Lowers the Threshold for Helping Strangers Over Close Others",
-     "publication_year": 2026,
-     "authors": [
-      "Dominykas Ragelis"
-     ],
-     "venue": "SSRN Electronic Journal",
-     "abstract": ""
     }
    ]
   },
@@ -1453,7 +1452,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2179,
+   "cited_by_count": 2181,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1619,7 +1618,7 @@
      "title": "The bumpy road to evidence: why many research findings are lost in translation",
      "publication_year": 2013,
      "authors": [
-      "Thomas Felix Lüscher"
+      "Thomas F. Lüscher"
      ],
      "venue": "European Heart Journal",
      "abstract": "When, more than 2500 years ago, Thales of Milet (624–547 BC) claimed that nature was ruled by laws and not by gods, he changed the world.1 Such a concept allowed for the discovery and mathematical proof of impersonal causation of what, until then, had been a mystery ruled by unpredictable gods. Indeed, ever since then the understanding of nature—today we would call it the natural sciences—has become a major activity of mankind. With this strategy, we have come a long way. Initially, it allowed us to use the position of stars and planetary motion for navigation and the discovery of new continents; next, it set the basis for the development of engines and technologies; and finally, it led to the discovery of the human body. Eventually, this allowed for the rise of modern medicine, among many other achievements. As a consequence, theology and philosophy, the dominant disciplines of ancient times, were increasingly challenged and, to a great extent, replaced by scientifically based knowledge about the world, about nature, mankind, and disease. Such knowledge produced pratically useful consequences, such as pumps, steam, and later, petrol-driven engines, trains, cars, aeroplanes, and rockets, allowing us to fly to New York or to the moon. In life sciences, it brought about hygiene, anaesthesia, and in turn, aseptic surgery, antibiotics, vaccination, rescucitation, cardiac surgery, and interventional cardiology;2,3 an impressive and unanticipated achievement indeed. What is evidence? At the beginning of any discovery stands an individual with curiosity; an initial observation is the first step in the process. When Columbus sat at the beach—as the famous movie by Ridley Scott leads us to believe—watching ships leaving the harbour with his son Diego, he asked him, ‘Look!’ ‘Half of the ship has gone’, replied Diego. ‘And now?’ ‘It's gone.’ ‘What does it tell you?’ Diego was not sure. ‘It is round’, replied his father, ‘like this’, presenting an orange he was about to eat. Thus, the interpretation of a finding is as important as the observation itself. But that is not enough; it needs proof, i.e. the journey to the West and the persistance to persue it. Columbus did it all and discovered a new continent, now known as the Americas. What is a scientific fact? Above all, it should be provable, i.e. confirmed or falsified by one's own data and those of other scientists. And indeed, most scientists spend their day providing data to confirm their conclusion. Karl Popper (1902–94) taught us that this is not it.4,5 In fact, observations have to survive the proof of time; the scientific process develops along conjectures and refutations. The statement that all swans are white was falsified with the discovery of black swans in Australia.6,7 Another important aspect of discovery is the fact that it always evolves within a paradigm,8 i.e. in medicine, a basic concept of what the major causes and mechanisms of a disease are. Importantly for what is discussed below, by shear probability new claims are more likely to be falsified; thus, the road to evidence is, by design, a bumpy one. And indeed, innovations are difficult to predict. Simon Newcomb (1835–1909), a physicist of the 19th century, said: ‘Flying with maschines that are heavier than air is without practical importance and senseless, if not completely impossible.’ Yet today, about 3 billion passengers travel by air each year. Around the same time, the famous surgeon Theodor Billroth said: ‘That surgeon who ever would attempt to sew a wound of the heart can be sure of losing any respect of his colleagues for ever.’ Yet today, more than a million cardiac operations are performed every year, not to mention catheter interventions. Particularly in an applied science such as medicine, the practical consequences of a theory are as important as the fact that it has stood the test of time. Indeed, Anitchkow's seminal observation in rabbits fed a high-fat diet led to the concept that fat or its compone"
@@ -1630,7 +1629,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1707,
+   "cited_by_count": 1708,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1967,7 +1966,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 6922,
+   "cited_by_count": 6937,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2162,7 +2161,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5645,
+   "cited_by_count": 5648,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2343,8 +2342,25 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11970,
+   "cited_by_count": 11991,
    "works": [
+    {
+     "id": "https://openalex.org/W7242258507",
+     "doi": "https://doi.org/10.1080/17843286.2026.2772437",
+     "title": "Oseltamivir in the treatment of severe viral pneumonia: a systematic review of clinical outcomes in influenza and COVID-19",
+     "publication_year": 2026,
+     "authors": [
+      "Asım Bedri Erdem",
+      "Behnan Gülünay",
+      "Şennaz Şahin",
+      "Reşad Beyoğlu",
+      "Sezin Bozkurt",
+      "Fırat Kaya",
+      "Neslihan Kaytuoğlu"
+     ],
+     "venue": "Acta Clinica Belgica",
+     "abstract": "Background Oseltamivir is the most widely prescribed antiviral for influenza and, during the COVID-19 pandemic, was administered empirically to very large numbers of patients with undifferentiated viral pneumonia. Its effect on hard clinical outcomes in severe disease remains contested, because the randomised evidence base was generated almost entirely in ambulatory, uncomplicated illness while the severe-disease evidence is dominated by observational data vulnerable to confounding by indication and time-dependent bias. Objectives To systematically appraise the evidence published over the last two decades on the effect of oseltamivir on mortality, need for and duration of organ support, length of stay, and time to clinical improvement in adults and children with severe viral pneumonia caused by influenza virus or SARS-CoV-2, and to determine whether the observed effects reach thresholds of clinical, rather than merely statistical, significance. Methods A systematic review was conducted according to PRISMA 2020. MEDLINE was searched through PubMed from 2006 to October 2026 using three complementary strategies, including a controlled-vocabulary sensitivity search added at revision, and ClinicalTrials.gov was searched for registered trials. Randomised controlled trials, systematic reviews, meta-analyses, network meta-analyses and large multicentre cohorts were prioritised. Risk of bias was assessed independently by two authors with the Cochrane RoB 2 tool for randomised trials and ROBINS-I for non-randomised studies. Certainty of evidence was rated using GRADE. Evidence was summarised separately for patients hospitalised with influenza, those with confirmed pneumonia and those who were critically ill. Clinical significance was interpreted against outcome-specific minimal clinically important difference thresholds expressed in natural units. Results A total of 129 reports were included: 75 from the original searches and 54 from the revision search. Randomised evidence in hospitalised, severely ill patients remains sparse: eight trials totalling approximately 1400 participants underpin the most recent network meta-analysis, and no adequately powered placebo-controlled trial of oseltamivir has ever been completed in influenza pneumonia requiring organ support. A pragmatic open-label trial in 1107 adults hospitalised with lower respiratory tract infection found no reduction in clinical failure when oseltamivir was started a median of six days after illness onset. Against placebo or standard care, oseltamivir may shorten hospitalisation in severe seasonal influenza, but effects on mortality are very uncertain. Doubling or tripling the dose confers no additional clinical or virological benefit. Large individual-participant-data meta-analyses of hospitalised patients report a mortality reduction associated with neuraminidase inhibitor treatment, with the largest signal when treatment begins within 48 hours of symptom onset. Analyses that model treatment as a time-dependent exposure, or that emulate a target trial, give smaller estimates, ranging from no effect to an absolute reduction of 1.8 percentage points. Certainty is therefore low for a small mortality benefit and very low for the body of observational evidence as a whole. Shorter hospital stay, by roughly one to three days, is consistent across meta-analysis and competing-risk analyses (low certainty). Benefit appears smaller, or absent, for influenza B. In COVID-19, there is no evidence of a survival benefit – which is not the same as evidence of no benefit – and no biologically plausible antiviral mechanism against SARS-CoV-2; its widespread empirical use represents avoidable polypharmacy except where influenza co-infection is plausible. Conclusions Early oseltamivir remains a reasonable, low-cost, guideline-supported component of care in suspected or confirmed severe influenza, but the most credible estimate of its effect on mortality is small and close to the threshold of cli"
+    },
     {
      "id": "https://openalex.org/W7171489707",
      "doi": "https://doi.org/10.1186/s13054-026-06393-z",
@@ -2504,23 +2520,6 @@
      ],
      "venue": "VirusDisease",
      "abstract": ""
-    },
-    {
-     "id": "https://openalex.org/W7203466629",
-     "doi": "https://doi.org/10.1016/j.jclinepi.2026.112465",
-     "title": "Reliability of accelerated confirmatory trials during the COVID-19 pandemic: the consequences of low pretrial plausibility",
-     "publication_year": 2026,
-     "authors": [
-      "A. Gougeon",
-      "Emmanuel Massy",
-      "Claudina Michal",
-      "Muriel Rabilloud",
-      "Steeve Provencher",
-      "Laurent Bourguignon",
-      "Rémy Boussageon"
-     ],
-     "venue": "Journal of Clinical Epidemiology",
-     "abstract": "OBJECTIVES: The reliability of confirmatory clinical trials (ie, the post-trial probability) depends on the pretrial probability. During the COVID-19 pandemic, many early COVID-19 confirmatory trials were launched despite limited phase II evidence and weak mechanistic or preclinical support. Whether this accelerated development strategy reduced the reliability of therapeutic evidence remains uncertain. STUDY DESIGN AND SETTING: Overall empirical pretrial plausibility was estimated at the trial level as the proportion of early randomized trials evaluating interventions that were ultimately considered effective in the reference network meta-analysis. For each trial, counterfactual statistical power was estimated using the reported sample size and the number of events. Bayes' theorem was used to calculate the post-trial probability of efficacy, based on sensitivity (ie, trial power), specificity (ie, 1 minus 0.025), and empirical pretrial plausibility. We then compared the positive predictive values (PPVs) of COVID-19 and non-COVID-19 development pipelines. RESULTS: Of the 463 early trials evaluating 150 candidate molecules, 51 assessed interventions ultimately supported by the reference network meta-analysis, corresponding to an empirical trial-level pretrial plausibility of 11%. The median power of COVID-19 trials was 9% (min-max: 6%-100%). Accordingly, the probability that a statistically significant result reflected true efficacy was 31% (20%-83%), compared to 97% for non-COVID-19 trials characterized by the conventional phase II to phase III success benchmark of 50%. With an empirical pretrial plausibility of 11%, a replication framework consisting of two independent, 80% powered trials yielded a PPV of 99.2%. This contrasts with a single 90% to 95% powered trial, which yielded a PPV of 81% to 82%. CONCLUSION: The early COVID-19 trial ecosystem was frequently underpowered and conducted under conditions of low pretrial plausibility, resulting in lower post-trial probabilities of true efficacy than in conventional development pathways. These findings highlight the need for stronger pretrial evidence, coordinated trial prioritization, and replication-oriented strategies in future pandemic responses. PLAIN LANGUAGE SUMMARY: During the COVID-19 pandemic, hundreds of clinical trials were launched within a very short period to identify effective treatments. Many of these studies started before strong laboratory data, animal studies, or early clinical trial results were available. At the same time, many trials enrolled only small numbers of patients, making them less able to reliably detect true treatment effects. In this study, we examined how these conditions may have affected the reliability of COVID-19 treatment research. Using data from more than 400 randomized trials, we estimated how often a statistically significant result was likely to reflect a truly effective treatment. We found that when treatments are tested with limited supporting evidence and low-powered studies, positive trial results are more likely to be misleading or difficult to reproduce. We also explored alternative research strategies. Our findings suggest that repeating smaller but well-designed independent trials may provide more reliable evidence than relying on a single large trial, especially when the initial evidence supporting a treatment is weak. These results highlight the importance of carefully selecting candidate treatments before launching large confirmatory trials during future pandemics. Coordinated international research strategies, adaptive platform trials, and simplified large-scale studies such as the RECOVERY trial may help produce more reliable evidence while avoiding unnecessary duplication and waste of resources."
     }
    ]
   },
@@ -2528,7 +2527,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4458,
+   "cited_by_count": 4466,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2681,7 +2680,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2328,
+   "cited_by_count": 2330,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2833,7 +2832,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2787,
+   "cited_by_count": 2788,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -3073,8 +3072,8 @@
      "title": "Replication of Audit and Financial Accounting Research: We Do More than We Think",
      "publication_year": 2024,
      "authors": [
-      "Steven E. Salterio",
       "Yi Luo",
+      "Steven E. Salterio",
       "Constance Adamson"
      ],
      "venue": "Accounting Horizons",
@@ -3158,7 +3157,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17287,
+   "cited_by_count": 17310,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3316,7 +3315,7 @@
    "doi": "10.1038/nature12968",
    "openalex": "https://openalex.org/W2114648293",
    "is_retracted": true,
-   "cited_by_count": 321,
+   "cited_by_count": 322,
    "works": [
     {
      "id": "https://openalex.org/W7167277592",
@@ -3471,7 +3470,7 @@
    "doi": "10.1126/science.1197258",
    "openalex": "https://openalex.org/W2135819747",
    "is_retracted": true,
-   "cited_by_count": 529,
+   "cited_by_count": 530,
    "works": [
     {
      "id": "https://openalex.org/W7220441062",
@@ -3617,8 +3616,21 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51957,
+   "cited_by_count": 52035,
    "works": [
+    {
+     "id": "https://openalex.org/W7242229379",
+     "doi": "https://doi.org/10.3390/applbiosci5040124",
+     "title": "Genome-Wide Chemogenomic Analysis Reveals Agent-Specific Context Dependence of Gene Function and Individualised ABC Transporter Roles in Saccharomyces cerevisiae",
+     "publication_year": 2026,
+     "authors": [
+      "Saad Harrizi",
+      "Imane Nait Irahal",
+      "Mostafa Kabine"
+     ],
+     "venue": "Applied Biosciences",
+     "abstract": "The fitness contribution of a gene depends on the environment, but how far condition-specific contributions generalise across chemically distinct stressors is rarely tested. We reanalysed genome-wide chemogenomic fitness data from the Saccharomyces cerevisiae deletion collection using BULMA (Baseline-adjusted Unified Landscape of Multi-condition Analysis), a framework that contrasts each strain’s fitness under a stress class with its own baseline across all conditions. Across 4025 genes under oxidative and osmotic stress, context dependence was widespread and reproducible across replicate conditions of the same oxidant (median Spearman ρ = 0.76; three pairs), less so for osmolytes (0.22; 46 pairs), and in 51 independent screens (ρ = 0.20), but did not generalise between distinct oxidants (median ρ = −0.04), with pooled oxidative contrasts dominated by hydrogen peroxide. The most context-dependent genes were enriched for stress response, DNA repair, and vacuolar transport. Estimated effect directions agreed with independently curated oxidative stress phenotypes for 61% of 1160 annotated genes, rising to 71% for the largest effects. Within the ABC transporter family, we found no detectable association between predicted structural similarity and functional-profile similarity, and no evidence of constitutive genetic buffering among paralogs. The curated benchmark was confounded by general growth defects, but a stress-specific signal persisted after growth matching (AUROC 0.60). Per-gene significance was overstated unless chemical agents were treated as the exchangeable units."
+    },
     {
      "id": "https://openalex.org/W7161605351",
      "doi": "https://doi.org/10.1016/j.jsb.2026.108393",
@@ -3633,6 +3645,23 @@
      ],
      "venue": "Journal of Structural Biology",
      "abstract": "The INO80 chromatin remodeling complex plays a central role in DNA repair, transcription, and replication. Yet, a comprehensive understanding of its structural organization remains incomplete because several subunits are dynamic and are shared with related remodeling complexes. Here, we present an XL-MS-informed computational modeling workflow for the Saccharomyces cerevisiae INO80 complex that integrates available structural information, AlphaFold-based subunit models, molecular docking, and coarse-grained AWSEM molecular dynamics (MD) refinement. Our results reveal the spatial and dynamic organization of key modules, ARP8, ARP5, NHP10, and RVB1/2, within the complex. The resulting structural model agrees with crosslinking constraints used during model construction and highlights the architecture of the previously uncharacterized NHP10 module. This module, including the C-terminal region of the Ino80 scaffolding protein, has remained elusive due to its intrinsic flexibility and lack of high-resolution structural data. To facilitate this integrative modeling, we also present INTEGRATOR (INTEGRAtive TempOral and stRuctural Analysis of protein modules), a workflow package for generating experimentally informed structural hypotheses for large, flexible protein assemblies. The resulting models provide a framework for further structural and functional investigation. Our findings demonstrate that integrative modeling can predict the role of highly disordered protein complexes, such as the NPH10 module, in recruiting other dynamic modules into large protein assemblies, and offer a generalizable framework for predicting the architecture of other complex and heterogeneous molecular machines, a prerequisite for understanding the associated diseases."
+    },
+    {
+     "id": "https://openalex.org/W7241966220",
+     "doi": "https://doi.org/10.3390/ijms272310880",
+     "title": "TAAR6 Mutant Mice Show Altered Serotonin Metabolism and Decreased Anxiety-like Behavior",
+     "publication_year": 2026,
+     "authors": [
+      "Ramilya Z. Murtazina",
+      "Savelii R. Kuvarzin",
+      "Evgeniya V. Efimova",
+      "Ali Salahpour",
+      "Mikael S. Mor",
+      "Alexander V. Lopachev",
+      "Rogneda B. Kazanskaya"
+     ],
+     "venue": "International Journal of Molecular Sciences",
+     "abstract": "Trace amine-associated receptor 6 (TAAR6) is a G protein-coupled receptor expressed in limbic brain regions and has been proposed, though not consistently replicated, to be genetically associated with schizophrenia; its physiological functions remain largely unknown. Here we generated and characterized a putative hypomorphic TAAR6 mouse line (TAAR6mut) with documented decrease in the mutant receptor function in vitro. To develop mutant mice, we used CRISPR/Cas9 genome editing, in which two nucleotides were replaced by a 50 bp sequence, resulting in a 48 bp insertion without a frameshift. Structural modeling predicted an additional α-helical segment in the extracellular N-terminal region, while in vitro experiments revealed reduced agonist-induced receptor signaling. Furthermore, we identified two novel TAAR6 agonists, N-methylpiperidine and 2-methyl-1-pyrroline, which also showed reduced or absent potency at the mutant receptor, consistent with a hypomorphic allele. Behavioral phenotyping revealed that TAAR6mut mice exhibit a significant task-dependent reduction in anxiety-like behavior. TAAR6mut mice also displayed an enhanced hypothermic response to the 5-HT1A receptor agonist 8-OH-DPAT. Exploratory neurochemical analysis revealed region-specific elevations in serotonin and its metabolite 5-HIAA in the prefrontal cortex and hippocampus, increased norepinephrine in the prefrontal cortex, and altered dopamine metabolite ratios in the striatum and hypothalamus of TAAR6mut mice. Pharmacological challenge with the dopamine transporter–inhibitor GBR12909 revealed enhanced sensitivity in TAAR6mut mice at low doses. These findings, obtained in male mice, provide the first direct evidence that TAAR6 may modulate emotional behavior and monoamine homeostasis in a region-specific manner and motivate future studies to determine the generality of these effects."
     },
     {
      "id": "https://openalex.org/W7242011560",
@@ -3779,36 +3808,6 @@
      ],
      "venue": "Scientific Reports",
      "abstract": "Streptomyces bacteria harbor conjugative plasmids and integrative conjugative elements that employ a unique mode of DNA transfer. It minimally requires a single FtsK-like motor protein, TraB, and a cis -acting sequence recognized by TraB, clt. Notably, clt -like sequences (clc) are also scattered over Streptomyces chromosomes, driving the co-transfer of their macrofragments along with the plasmid. This could be used to facilitate the exchange of genetic material between different streptomycete strains and even species, thus creating new opportunities for natural product discovery. Here we explored several possible avenues of use of conjugation in the context of the popular chassis strain Streptomyces albidoflavus J1074, such as plasmid and chromosomal marker mobilization, and ability to transfer across species. First, among several clc types being screened in silico, the one for TraB encoded by plasmid pIJ101 was the most abundant. Second, TraB-mediated transfer of replicative (pIJ101-based) plasmid occurred at a frequency of 10% of recipient spore titer. The efficiency of inheritance of the chromosomal marker, distant to the conjugative plasmid location within the genome, was about four orders of magnitude lower. The developed methods might be useful to produce novel J1074 genotypes. Finally, we show that the removal of native plasmid-encoded clt site and repressor gene korA led to further drop (down to 10 − 6) in conjugation efficiency, albeit did not abrogate it completely. Hence, the prospects of chromosomal clc sites for gene transfer across species deserve more attention. We discuss the challenges associated with this genetic system and possible avenues for improvement, in the context of ongoing chassis-centered natural product discovery endeavors."
-    },
-    {
-     "id": "https://openalex.org/W7237047929",
-     "doi": "https://doi.org/10.3389/fsysb.2026.1968124",
-     "title": "Design and proof of concept of a CRISPR/Cas13a-catalytic hairpin assembly framework for circulating microRNA detection in sepsis",
-     "publication_year": 2026,
-     "authors": [
-      "Despina Panteleon",
-      "Maria-Nikolina Kerpinioti",
-      "Irene Pierrakea",
-      "Maria Electra Pavli",
-      "Spiros Giannopoulos",
-      "Nefeli Zormpa-Sfaellou",
-      "Konstantinos Anastasopoulos"
-     ],
-     "venue": "Frontiers in Systems Biology",
-     "abstract": "Sepsis remains a leading cause of mortality worldwide, largely because early diagnosis is slow. Current biomarkers such as C-reactive protein and procalcitonin lack specificity and need up to 24 h to peak, delaying diagnosis in a condition where each hour increases mortality risk. Circulating microRNAs are promising early biomarkers, reflecting rapid molecular changes in the host response to infection. We propose a diagnostic framework combining CRISPR/Cas13a molecular recognition with a Catalytic Hairpin Assembly amplification circuit. Cas13a is programmed to recognize a short microRNA; on activation it cleaves a synthetic substrate collaterally, releasing an initiator that triggers an enzyme-free amplification cascade. In a proof-of-concept experiment a complete redesigned hairpin set (H0, H1 and H2) raised the share of the hairpin pool migrating as the H1-H2 duplex from approximately 34% to approximately 90% relative to a published set used in the same architecture, measured as band intensity in parallel lanes of a single gel. This is reported as a preliminary observation: the comparison rests on technical replicates of one reaction and lacks the no-target control that would establish target-dependent operation of the complete cascade. The system is designed for integration into a portable microneedle-microfluidic biosensor that would permit minimally invasive, serial sampling with an end-to-end assay time of approximately 4 h per measurement; that device has not been built and is described here as a specification. The two microRNAs were chosen by exhaustive screening of a public whole-blood cohort. They separate septic patients from healthy volunteers well (ROC-AUC 0.95) but separate them from patients with non-infectious inflammation poorly (ROC-AUC 0.64), and no panel of up to 263 curated microRNAs improved on that second figure, which is the comparison that matters clinically. That evidence comes from whole blood, a cell-associated compartment, whereas the proposed device would sample interstitial fluid, which is cell-free; performance in the intended sample therefore remains an open question. This article presents a hypothesis and a design, together with the computational and bench evidence that bears on them. No sensitivity, specificity or clinical performance is claimed, and the experiments that would test the proposal are set out explicitly."
-    },
-    {
-     "id": "https://openalex.org/W7166724106",
-     "doi": "https://doi.org/10.1242/jcs.265154",
-     "title": "AlphaFold-Multimer reveals diverse cyclin-CDK substrate docking interactions",
-     "publication_year": 2026,
-     "authors": [
-      "Sarah Willich",
-      "Nitin Kapadia",
-      "Paul Nurse"
-     ],
-     "venue": "Journal of Cell Science",
-     "abstract": "Cyclin-dependent kinases (CDKs) control eukaryotic cell-cycle progression by phosphorylating specific substrates with substrate recognition often involving cyclin-specific docking interactions. However, in minimal cell cycle control systems driven by a single cyclin-CDK complex, how docking interactions contribute to the differential timing of substrate phosphorylation remains unclear. Here, we used AlphaFold-Multimer to systematically predict interactions between the fission yeast mitotic cyclin-CDK fusion Cdc13-L-Cdc2 and its known in vivo CDK substrates. We found that many substrates are predicted to interact with the cyclin hydrophobic patch, and have identified a previously uncharacterised docking motif, [FVIPWGLAM](x)xER[LMV] (ERL motif), with features consistent with an atypical RxL motif. We show that ERL motifs can functionally substitute for canonical RxL motifs to promote phosphorylation of a model CDK substrate by Cdc13-Cdc2, while the S-phase cyclin-CDK Cig2-Cdc2 was found to preferentially phosphorylate substrates containing canonical RxL motifs. Interestingly, Cdc13-L-Cdc2 was not predicted to bind DNA replication substrates preferentially over mitotic substrates, suggesting that other mechanisms underlie the temporal ordering of CDK substrate phosphorylation. These results reveal that cyclin-CDK-substrate interactions are more diverse than previously thought."
     }
    ]
   },
@@ -3816,8 +3815,25 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17930,
+   "cited_by_count": 17952,
    "works": [
+    {
+     "id": "https://openalex.org/W7168261849",
+     "doi": "https://doi.org/10.1007/s00259-026-08318-y",
+     "title": "Hemispheric tau asymmetry in Alzheimer's disease and its associations with accelerated clinical progression and tau accumulation",
+     "publication_year": 2026,
+     "authors": [
+      "Jie Wang",
+      "Zizhao Ju",
+      "Chenyang Li",
+      "Yujing Chen",
+      "Jing Wang",
+      "Shumeng Yan",
+      "Yiman Wei"
+     ],
+     "venue": "European Journal of Nuclear Medicine and Molecular Imaging",
+     "abstract": ""
+    },
     {
      "id": "https://openalex.org/W7233584635",
      "doi": "https://doi.org/10.1016/j.neurobiolaging.2026.11.002",
@@ -3991,23 +4007,6 @@
      ],
      "venue": "BMJ Open",
      "abstract": "ABSTRACT: INTRODUCTION: Alzheimer’s disease (AD) staging has evolved rapidly with the introduction of biological definitions, expanded biomarker modalities and updated diagnostic frameworks. Multiple staging criteria are now used across research and clinical settings yet their real-world application remains unclear. Differences in healthcare infrastructure, biomarker availability and study purpose may influence how these criteria are implemented. This scoping review aims to systematically map how AD biological and clinical staging criteria have been used since 2011, characterise their application across study types and settings, and identify gaps that may inform future research and guideline development. METHODS AND ANALYSIS: We will conduct a scoping review using the methodological framework proposed by Arksey and O’Malley and enhanced by Levac et al, and will report it according to the Preferred Reporting Items for Systematic reviews and Meta-Analyses extension for Scoping Reviews (PRISMA-ScR) guideline. We will search MEDLINE, Embase, Cochrane Central, PsycINFO and Scopus supplemented by forward-citation and backward-citation tracking using Web of Science. The review will begin in October 2026, with the baseline review complete by March 2027 and will be maintained as a living review. Two reviewers will independently screen titles/abstracts and full texts, extract data using a piloted charting form and resolve disagreements through discussion or a third reviewer. We will map study characteristics, staging criteria used, biomarker and clinical measures applied, outcomes assessed and how studies have examined progression or transitions between stages. We will also conduct a gap analysis to identify underexplored populations, outcomes and applications, with an expert panel convened by the Alzheimer’s Association reviewing and validating the identified gaps. Findings will be summarised descriptively using tables, figures and visualisations. ETHICS AND DISSEMINATION: This review does not require ethics approval because it uses published data. We will disseminate the findings through peer-reviewed publication, conference presentations, webinars and plain-language summaries for people living with AD and their families. We will also share results with guideline developers and other stakeholders to support future evidence-based recommendations."
-    },
-    {
-     "id": "https://openalex.org/W7214727797",
-     "doi": "https://doi.org/10.1177/13872877261490130",
-     "title": "A single-center open-label, randomized, parallel-group controlled clinical trial on the long-term effect of the treatment with EGb 761 in blood markers of inflammation and neurodegeneration in patients with mild cognitive impairment: ACE-2020-EGb 761",
-     "publication_year": 2026,
-     "authors": [
-      "Xavier Morató",
-      "Marta Marquié",
-      "Juan Pablo Tartari",
-      "Asunción Lafuente",
-      "María Eugenia Sáez",
-      "Laia Montoliu‐Gaya",
-      "Hanna Huber"
-     ],
-     "venue": "Journal of Alzheimer s Disease",
-     "abstract": "Background Neuroinflammation plays a central role in Alzheimer's disease (AD) pathology and other dementias. EGb 761, a standardized Ginkgo biloba extract, has shown potential anti-inflammatory and neuroprotective properties. Objective This study evaluated the effects of EGb 761 on plasma proteins related to inflammation and neurodegeneration, cognitive performance, and core AD biomarkers in individuals with mild cognitive impairment (MCI). Methods We conducted a 12-month randomized, controlled, open-label clinical trial with a 12-month extension phase in 100 patients with MCI recruited at a single center. During the first 12 months, participants were randomly assigned to EGb 761 or no treatment. In the extension phase, all participants received EGb 761 for an additional 12 months. Plasma samples were collected at baseline and at 6-month intervals throughout both phases. Inflammatory and neurological proteomic profiles were assessed using the Olink Inflammation and Neurology panels. AD biomarkers including Aβ40, Aβ42, Aβ42/40 ratio, GFAP, NfL, and pTau231 were measured in plasma. Clinical, neurological, and neuropsychological assessments were performed at each visit. ResultsEGb 761 was associated with nominally significant longitudinal decreases in 15 plasma proteins linked to innate immunity and axon guidance, replicated in the delayed-start group. ConclusionsEGb 761 exposure is associated with longitudinal modulation of serum markers associated with systemic inflammation and neurodegeneration in MCI. Larger placebo-controlled biomarker-driven trials are warranted to confirm whether this translates into clinically meaningful neuroprotection. Trial registration:Registro Español de estudios clínicos (REec) 2020-003776-41, ClinicalTrials.gov NCT05594355, https://clinicaltrials.gov/study/NCT05594355."
     }
    ]
   },
@@ -4015,7 +4014,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 458,
+   "cited_by_count": 459,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4127,7 +4126,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 861,
+   "cited_by_count": 863,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4180,7 +4179,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 427,
+   "cited_by_count": 428,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
