@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-03T09:16:17Z",
+ "at": "2026-12-04T16:10:59Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
@@ -10,12 +10,12 @@ export const INTENT_YIELD = {
   "measured": 59,
   "settled": 0,
   "kept_share": null,
-  "holding_share": 0.932,
+  "holding_share": 0.915,
   "restated_share": 0.067,
   "attention_s_per_kept": 11.2,
   "verdicts": {
-   "broken": 1,
-   "holding": 55,
+   "broken": 2,
+   "holding": 54,
    "restated": 3,
    "unmeasured": 45
   }
@@ -1154,14 +1154,14 @@ export const INTENT_YIELD = {
    "title": "Open standards, never a home-grown format",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:108",
-   "verdict": "holding",
+   "verdict": "broken",
    "attention_s": 5.6,
    "probes": [
     "python3 -m foundation openstd --check"
    ],
    "restatements": 0,
    "restates": null,
-   "item": null
+   "item": "Q-YIELD-28b3f3a4b5"
   },
   {
    "id": "REDTEAM-1",
@@ -1467,6 +1467,11 @@ export const INTENT_YIELD = {
   {
    "at": "2026-12-03T09:16:17Z",
    "holding_share": 0.932,
+   "kept_share": null
+  },
+  {
+   "at": "2026-12-04T16:10:59Z",
+   "holding_share": 0.915,
    "kept_share": null
   }
  ],

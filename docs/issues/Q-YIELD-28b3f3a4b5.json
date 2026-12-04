@@ -1,0 +1,12 @@
+{
+  "id": "Q-YIELD-28b3f3a4b5",
+  "title": "Q-YIELD-28b3f3a4b5: directive OPEN-STANDARDS-1 is not holding",
+  "body": "**Owner:** operations\n**Trigger:** executor tick, driver order\n**Done check:** cmd:python3 -m foundation openstd --check\n**Status:** open\n\nIntent Yield: the owner's directive OPEN-STANDARDS-1 (Open standards, never a home-grown format, 2026-11-25, agents/AGENTS.md:108) is not holding: its own probe `python3 -m foundation openstd --check` fails (new bespoke format: ops/balance-held.jsonl (event ledger that is not CloudEvents 1.0); declare the standard in doctrine/open-standards.json or meet it now).\n\nThe owner said it once; the system makes it true again so it is never said twice. Fix the cause, not the probe. Prediction: the probe passes within 168 h.\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation openstd --check.",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "intent-yield"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}
