@@ -5,7 +5,7 @@
 {"id": "outreach-disclosure", "at": "2026-11-20", "probe": "grep:scripts/outreach_intro.py::opt-out"}
 {"id": "name-clearance", "at": "2026-11-20", "probe": "fresh:ip/name-clearance.json::at::120::clear"}
 {"id": "dependency-licences", "at": "2026-11-20", "probe": "grep:doctrine/dependency-licences.json::\"verdict\": \"ok\""}
-{"id": "domain-renewal", "at": "2026-11-20", "probe": "fresh:ops/blindspots/domain-expiry.json::at::10::ok"}
+{"reopened": "domain-renewal", "at": "2026-12-04", "closed_at": "2026-11-20"}
 {"id": "ai-disclosure", "at": "2026-11-20", "probe": "grep:outreach/intro-profile.json::automated"}
 {"id": "cost-ceiling", "at": "2026-11-20", "probe": "file:doctrine/cost.json"}
 {"id": "privacy-covers-processing", "at": "2026-11-20", "probe": "grep:site/legalpages.js::(?s)Automated processing.*Voice.*Signing in and connected accounts"}
