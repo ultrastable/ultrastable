@@ -13245,3 +13245,6 @@
 {"at":"2026-12-04T08:16:15Z","role":"author","adapter":"workers-ai-qwen3","model":"@cf/qwen/qwen3.8-27b","family":"qwen","ok":false,"why":"HTTPError: HTTP Error 502: Bad Gateway {\"success\":false,\"errors\":[{\"code\":\"ai_run_failed\",\"message\":\"the model did not answer\",\"detail\":\"3046: Request timeout\"}]}","usd":0}
 {"at":"2026-12-04T08:17:42Z","role":"author","adapter":"workers-ai-glm","model":"@cf/zai-org/glm-4.7-flash","family":"glm","ok":false,"why":"unusable reply","usd":0.000403}
 {"at":"2026-12-04T08:17:49Z","role":"author","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.00266,"priced":true}
+{"at":"2026-12-04T14:55:43Z","role":"author","adapter":"workers-ai-glm","model":"@cf/zai-org/glm-4.7-flash","family":"glm","ok":false,"why":"unusable reply","usd":0.000407}
+{"at":"2026-12-04T14:55:49Z","role":"author","ok":true,"adapter":"workers-ai-llama","model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","family":"llama","usd":0.002573,"priced":true}
+{"at":"2026-12-04T14:58:05Z","role":"reviewer","adapter":"workers-ai-glm","model":"@cf/zai-org/glm-4.7-flash","family":"glm","ok":false,"why":"unusable reply","usd":8.8e-05}
