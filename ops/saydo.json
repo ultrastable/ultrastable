@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T05:13:14Z",
+ "at": "2026-12-04T05:31:31Z",
  "gaps": 8,
  "match_share": 0.986,
  "sources": {
@@ -1132,7 +1132,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 279.6 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 279.9 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
