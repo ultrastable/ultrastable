@@ -3168,3 +3168,4 @@
 {"age_days": 9.2, "at": "2026-12-04T21:46:57Z", "disposition": "shelved", "evidence": "open 221.8 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 9.3, "at": "2026-12-04T21:46:57Z", "disposition": "shelved", "evidence": "open 222.4 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-04T22:14:50Z", "disposition": "shelved", "evidence": "open 6.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-YIELD-28b3f3a4b5", "rule": "ttl", "status_before": "open"}
+{"age_days": 13.5, "at": "2026-12-04T22:23:34Z", "disposition": "shelved", "evidence": "open 323.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SUBST-self-shipping", "rule": "ttl", "status_before": "open"}
