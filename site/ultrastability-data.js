@@ -4,77 +4,77 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": false,
    "value": 0.769
   },
   "owner_interventions": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": false,
    "value": 26
   },
   "research_in_code": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": false,
    "value": 0.636
   },
   "second_loop_keep_rate": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": false,
    "value": 0.067
   },
   "self_shipping": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": false,
    "value": 0.786
   },
   "spec_quality": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": false,
-   "value": 0.75
+   "value": 0.737
   },
   "spend": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": false,
    "value": 3.263
   },
   "stalled_clocks": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": false,
    "value": 5
   },
   "survival_levels": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": true,
    "value": 3
   },
   "ui_findings": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": true,
    "value": 730
   },
   "value": {
-   "at": "2026-12-04T07:00:03Z",
+   "at": "2026-12-04T07:10:01Z",
    "ok": false,
    "value": 0.613
   }
@@ -402,6 +402,15 @@ export default {
  },
  "self_changes": [
   {
+   "after": 5,
+   "at": "2026-12-04T07:10:01Z",
+   "before": 4,
+   "reading": 0.613,
+   "var": "value",
+   "verdict": "pending",
+   "what": "wake the executor more often"
+  },
+  {
    "after": 7,
    "at": "2026-12-03T15:12:09Z",
    "before": 4,
@@ -499,15 +508,6 @@ export default {
    "var": "claims_drift",
    "verdict": "kept",
    "what": "shift executor capacity to say-do fixes (raise the repair-claims weight)"
-  },
-  {
-   "after": 7,
-   "at": "2026-11-26T23:25:47Z",
-   "before": 4,
-   "reading": 8.491,
-   "var": "spend",
-   "verdict": "reverted",
-   "what": "search: chain.max_runs_per_day = 7 (untried in this episode)"
   }
  ]
 };
