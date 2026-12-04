@@ -3045,3 +3045,5 @@
 {"age_days": 5.7, "at": "2026-12-04T06:43:16Z", "disposition": "shelved", "evidence": "open 135.8 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-AUDIT-tenant-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 5.7, "at": "2026-12-04T06:43:16Z", "disposition": "shelved", "evidence": "open 135.8 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-AUDIT-tenant-health", "rule": "ttl", "status_before": "open"}
 {"age_days": 12.5, "at": "2026-12-04T06:43:16Z", "disposition": "shelved", "evidence": "open 299.8 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ROOT-unclassified", "rule": "ttl", "status_before": "open"}
+{"age_days": 11.7, "at": "2026-12-04T07:02:46Z", "disposition": "shelved", "evidence": "open 280.8 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-ultrastable-tenant-repos", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.9, "at": "2026-12-04T07:02:46Z", "disposition": "shelved", "evidence": "open 22.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-practical-solutions-301", "rule": "ttl", "status_before": "open"}
