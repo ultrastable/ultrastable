@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "decision-2026-12-04-executor-closed-q-seed-did-it-work-add-a-deploy-row-for-the-",
+  "kind": "decision",
+  "date": "2026-12-04",
+  "title": "Executor closed Q-SEED-did-it-work: Add a deploy row for the worker in lifecycle.json",
+  "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: worker/deploy.js, instances/did-it-work/lifecycle.json.",
+  "probe": "file:worker/deploy.js"
+ },
+ "kind": "decision",
+ "title": "Executor closed Q-SEED-did-it-work: Add a deploy row for the worker in lifecycle.json",
+ "session": ""
+}

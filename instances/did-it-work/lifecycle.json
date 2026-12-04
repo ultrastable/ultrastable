@@ -15,7 +15,7 @@
   ]
  },
  "deploy": {
-  "worker": ""
+  "worker": "did-it-work-worker"
  },
  "verify": {
   "url": "",
