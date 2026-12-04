@@ -1,0 +1,13 @@
+{
+  "id": "Q-COVERAGE-WORKFLOW-ULTRASTABLE-ULTRASTABLE-TENANT-REPOS-YML",
+  "title": "Q-COVERAGE-WORKFLOW-ULTRASTABLE-ULTRASTABLE-TENANT-REPOS-YML: workflow ultrastable/ultrastable/tenant-repos.yml failing",
+  "body": "**Owner:** operations\n**Trigger:** coverage pass: workflow ultrastable/ultrastable/tenant-repos.yml is failing: last run failure at 2026-12-04T06:08:08Z\n**Done check:** cmd:python3 -m foundation coverage --probe workflow ultrastable/ultrastable/tenant-repos.yml\n**Closing probe:** cmd:python3 -m foundation coverage --probe workflow ultrastable/ultrastable/tenant-repos.yml\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** removing the component from the inventory or loosening its probe; other components\n**Status:** open\n\nCOVERAGE-1: Find why the live reading fails, repair the component or its loop, deploy, and verify the reading is healthy. The item closes only when the probe reads the component healthy live.\n\nsize: M",
+  "labels": [
+    "role:operations",
+    "agent-ready",
+    "coverage",
+    "ignition"
+  ],
+  "milestone": "Now",
+  "workstream": "Coverage"
+}
