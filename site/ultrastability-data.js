@@ -4,77 +4,77 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": false,
    "value": 0.769
   },
   "owner_interventions": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": false,
    "value": 18
   },
   "research_in_code": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": false,
    "value": 0.6
   },
   "second_loop_keep_rate": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": false,
    "value": 0.033
   },
   "self_shipping": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": false,
    "value": 0.786
   },
   "spec_quality": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": false,
    "value": 0.25
   },
   "spend": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": false,
    "value": 5.852
   },
   "stalled_clocks": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": false,
    "value": 5
   },
   "survival_levels": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": false,
    "value": 2
   },
   "ui_findings": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": true,
    "value": 730
   },
   "value": {
-   "at": "2026-12-04T23:23:18Z",
+   "at": "2026-12-04T23:29:07Z",
    "ok": false,
    "value": 0.342
   }
