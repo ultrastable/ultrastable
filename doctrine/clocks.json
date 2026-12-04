@@ -372,7 +372,7 @@
   ],
   "chain": {
     "workflow": "executor",
-    "max_runs_per_day": 4,
+    "max_runs_per_day": 3,
     "backoff_after_failures": 3,
     "max_runs_per_day_public": 48,
     "max_wakes_per_hour": 8

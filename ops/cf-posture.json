@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T07:11:48Z",
+ "at": "2026-12-04T14:47:33Z",
  "account_id": "81e3a4efb4eb66e613529b87682911bb",
  "rules": [
   {
@@ -7,7 +7,7 @@
    "kind": "auto",
    "status": "unmeasured",
    "detail": [
-    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-uptime, ultrastable-what-works, us-idea-16438b610e, us-idea-3b145446e4, us-idea-4bc6af0cea"
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-unlearn, ultrastable-uptime, ultrastable-what-works, us-idea-16438b610e, us-idea-3b145446e4"
    ]
   },
   {
@@ -15,7 +15,7 @@
    "kind": "auto",
    "status": "unmeasured",
    "detail": [
-    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-uptime, ultrastable-what-works, us-idea-16438b610e, us-idea-3b145446e4, us-idea-4bc6af0cea"
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-unlearn, ultrastable-uptime, ultrastable-what-works, us-idea-16438b610e, us-idea-3b145446e4"
    ]
   },
   {
