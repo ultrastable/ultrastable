@@ -16,6 +16,36 @@
  },
  "entries": [
   {
+   "id": "pv-ebe60d5dd385",
+   "at": "2026-12-04T15:21:18Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #3653",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-187c7cde4073",
+   "at": "2026-12-04T15:21:15Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "pr",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "spinoff: portfolio tick (#3653)",
+   "affected": [
+    "ops",
+    "site",
+    "spinoffs"
+   ],
+   "effect": "kept"
+  },
+  {
    "id": "pv-cd005f930064",
    "at": "2026-12-03T08:11:41Z",
    "tenant": "ultrastable",
@@ -3237,40 +3267,6 @@
    "kind": "change",
    "summary": "redmain: repair a red deploy gate (#2646)",
    "affected": [],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f6554f166c49",
-   "at": "2026-11-27T05:12:47Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(seed): essential-variable registry, connectance, world model, observer (#2620) (#2653)",
-   "affected": [
-    "README.md",
-    "docs",
-    "platform",
-    "research",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-2def5653f0e3",
-   "at": "2026-11-27T04:55:11Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(kernel): second-loop mechanisms and Perez Lopez's organisation as seed code, with tick step second_goal (SECOND-LOOP-KERNEL-1, ORG-THEORY-1) (#2629)",
-   "affected": [
-    "docs",
-    "doctrine",
-    "seed"
-   ],
    "effect": "kept"
   }
  ]
