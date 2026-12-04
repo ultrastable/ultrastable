@@ -1,47 +1,131 @@
 {
- "at": "2026-12-02T00:25:34Z",
- "open_ignition_gaps": 9,
+ "at": "2026-12-04T06:23:59Z",
+ "open_ignition_gaps": 25,
  "gaps": [
   {
-   "link": "item OL-PR-2514 relapsed after it closed",
+   "link": "item PORT-BRANCH-parked-claude-project-thread-tvbdin relapsed after it closed",
    "owner": "executor",
-   "closing_probe": "contracts: OL-PR-2514 passes over the hold",
+   "closing_probe": "contracts: PORT-BRANCH-parked-claude-project-thread-tvbdin passes over the hold",
    "source": "contracts"
   },
   {
-   "link": "item PORT-BRANCH-claude-branch-root-cause-1 relapsed after it closed",
+   "link": "item Q-BLIND-domain-renewal relapsed after it closed",
    "owner": "executor",
-   "closing_probe": "contracts: PORT-BRANCH-claude-branch-root-cause-1 passes over the hold",
+   "closing_probe": "contracts: Q-BLIND-domain-renewal passes over the hold",
    "source": "contracts"
   },
   {
-   "link": "item Q-TEMPORAL-4f9b20023a relapsed after it closed",
+   "link": "item Q-CIFAIL-mergeaudit-3117 relapsed after it closed",
    "owner": "executor",
-   "closing_probe": "contracts: Q-TEMPORAL-4f9b20023a passes over the hold",
+   "closing_probe": "contracts: Q-CIFAIL-mergeaudit-3117 passes over the hold",
    "source": "contracts"
   },
   {
-   "link": "item Q-COVERAGE-LOOP-YEARFAIL has no machine-executable closing probe",
-   "owner": "operations",
-   "closing_probe": "contracts: Q-COVERAGE-LOOP-YEARFAIL probe verdict is pass or fail",
+   "link": "item Q-CIFAIL-mergeaudit-3140 relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-CIFAIL-mergeaudit-3140 passes over the hold",
    "source": "contracts"
   },
   {
-   "link": "item Q-SAYDO-rules-DOC-CONSUMED-1 has no machine-executable closing probe",
-   "owner": "operations",
-   "closing_probe": "contracts: Q-SAYDO-rules-DOC-CONSUMED-1 probe verdict is pass or fail",
+   "link": "item Q-CIFAIL-mergeaudit-3144 relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-CIFAIL-mergeaudit-3144 passes over the hold",
    "source": "contracts"
   },
   {
-   "link": "item Q-SAYDO-rules-NO-FABRICATION-1 has no machine-executable closing probe",
-   "owner": "operations",
-   "closing_probe": "contracts: Q-SAYDO-rules-NO-FABRICATION-1 probe verdict is pass or fail",
+   "link": "item Q-CIFAIL-practical-solutions-agent relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-CIFAIL-practical-solutions-agent passes over the hold",
    "source": "contracts"
   },
   {
-   "link": "item Q-SAYDO-rules-RULE-REFS-1 has no machine-executable closing probe",
+   "link": "item Q-CIFAIL-practical-solutions-ci relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-CIFAIL-practical-solutions-ci passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-CIFAIL-practical-solutions-connections relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-CIFAIL-practical-solutions-connections passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-CIFAIL-practical-solutions-deploy-backend relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-CIFAIL-practical-solutions-deploy-backend passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-CIFAIL-practical-solutions-discover relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-CIFAIL-practical-solutions-discover passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-CIFAIL-ultrastable-org-settings relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-CIFAIL-ultrastable-org-settings passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-IMPROVE-SIGNAL-uiux relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-IMPROVE-SIGNAL-uiux passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-METRIC-FAMILIES-WITHOUT-DOER relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-METRIC-FAMILIES-WITHOUT-DOER passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-TEMPORAL-381e97ef1d relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-TEMPORAL-381e97ef1d passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-TEMPORAL-458cb625ba relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-TEMPORAL-458cb625ba passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-TEMPORAL-bfbb87dc25 relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-TEMPORAL-bfbb87dc25 passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-TRAJ-hotspot-site-worker-js relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-TRAJ-hotspot-site-worker-js passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-TRAJ-neglected-loop-contracts relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-TRAJ-neglected-loop-contracts passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-TRAJ-neglected-specs relapsed after it closed",
+   "owner": "executor",
+   "closing_probe": "contracts: Q-TRAJ-neglected-specs passes over the hold",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-COVERAGE-WORKFLOW-ULTRASTABLE-PRACTICAL-SOLUTIONS-BEHAVIOUR-YML has no machine-executable closing probe",
    "owner": "operations",
-   "closing_probe": "contracts: Q-SAYDO-rules-RULE-REFS-1 probe verdict is pass or fail",
+   "closing_probe": "contracts: Q-COVERAGE-WORKFLOW-ULTRASTABLE-PRACTICAL-SOLUTIONS-BEHAVIOUR-YML probe verdict is pass or fail",
+   "source": "contracts"
+  },
+  {
+   "link": "item Q-COVERAGE-WORKFLOW-ULTRASTABLE-PRACTICAL-SOLUTIONS-CONTEXT-YML has no machine-executable closing probe",
+   "owner": "operations",
+   "closing_probe": "contracts: Q-COVERAGE-WORKFLOW-ULTRASTABLE-PRACTICAL-SOLUTIONS-CONTEXT-YML probe verdict is pass or fail",
    "source": "contracts"
   },
   {
@@ -54,6 +138,18 @@
    "link": "metric executor_success_share_7d has no untried lever",
    "owner": "operations",
    "closing_probe": "cmd:python3 -m foundation metricloop --probe executor_success_share_7d",
+   "source": "metricloop"
+  },
+  {
+   "link": "guard relapse_rate_7d worsened while open_items improved",
+   "owner": "operations",
+   "closing_probe": "metricloop: no guard regression on the next pass",
+   "source": "metricloop"
+  },
+  {
+   "link": "guard relapse_rate_7d worsened while executor_success_share_7d improved",
+   "owner": "operations",
+   "closing_probe": "metricloop: no guard regression on the next pass",
    "source": "metricloop"
   }
  ]

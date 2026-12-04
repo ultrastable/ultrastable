@@ -85,3 +85,13 @@
 {"at": "2026-12-02T00:25:34Z", "event": "reading", "hit": true, "metric": "executor_success_share_7d", "value": 0.005}
 {"at": "2026-12-02T00:25:34Z", "baseline": 0.101, "event": "remedy-verdict", "lever": "smaller-items", "metric": "executor_success_share_7d", "value": 0.005, "verdict": "not-moved"}
 {"at": "2026-12-02T00:25:34Z", "event": "lever-exhausted", "metric": "executor_success_share_7d"}
+{"at": "2026-12-04T06:23:59Z", "event": "reading", "hit": true, "metric": "k", "value": 0.0}
+{"at": "2026-12-04T06:23:59Z", "baseline": 0.0, "event": "remedy-start", "lever": "ship-verified-deploy", "metric": "k"}
+{"at": "2026-12-04T06:23:59Z", "event": "reading", "hit": true, "metric": "normalized_cost", "value": 3.263}
+{"at": "2026-12-04T06:23:59Z", "event": "reading", "hit": false, "metric": "open_items", "value": 14}
+{"at": "2026-12-04T06:23:59Z", "event": "reading", "hit": true, "metric": "relapse_rate_7d", "value": 1.538}
+{"at": "2026-12-04T06:23:59Z", "baseline": 1.538, "event": "remedy-start", "lever": "longer-hold", "metric": "relapse_rate_7d"}
+{"at": "2026-12-04T06:23:59Z", "event": "reading", "hit": false, "metric": "families_without_doer", "value": 0}
+{"at": "2026-12-04T06:23:59Z", "event": "reading", "hit": true, "metric": "executor_success_share_7d", "value": 0.012}
+{"at": "2026-12-04T06:23:59Z", "event": "guard-regression", "guard": "relapse_rate_7d", "target": "open_items"}
+{"at": "2026-12-04T06:23:59Z", "event": "guard-regression", "guard": "relapse_rate_7d", "target": "executor_success_share_7d"}
