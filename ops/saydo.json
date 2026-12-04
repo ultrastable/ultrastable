@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T15:59:03Z",
+ "at": "2026-12-04T16:27:04Z",
  "gaps": 8,
  "match_share": 0.986,
  "sources": {
@@ -158,14 +158,6 @@
     "id": "cd2e26a9658a",
     "ok": true,
     "said": "Q-SELF-unused-import-foundation-clockwork-py: remove unused import Path from foundation/clockwork.py (MECH-FIX-1, comput"
-   },
-   {
-    "did": [
-     "foundation/doctrine.py"
-    ],
-    "id": "970134c47d88",
-    "ok": true,
-    "said": "Q-SELF-unused-import-foundation-doctrine-py: remove unused import fnmatch from foundation/doctrine.py (MECH-FIX-1, compu"
    }
   ],
   "claims": [
@@ -1132,7 +1124,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 290.4 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 290.9 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1201,7 +1193,7 @@
  "summary": {
   "changes": {
    "gaps": 1,
-   "total": 19
+   "total": 18
   },
   "claims": {
    "gaps": 0,
@@ -1220,5 +1212,5 @@
    "total": 2
   }
  },
- "total": 566
+ "total": 565
 }
