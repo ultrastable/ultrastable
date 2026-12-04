@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T17:48:19Z",
+ "at": "2026-12-04T18:17:23Z",
  "days": 730,
  "drills": {
   "actions-billing": {
@@ -145,7 +145,7 @@
  "release_horizon_p10": 730,
  "runs": 200,
  "self_commits": {
-  "all": 18,
+  "all": 17,
   "latest": [
    {
     "lines": 2,
