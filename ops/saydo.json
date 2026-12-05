@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T16:50:03Z",
+ "at": "2026-12-05T17:29:06Z",
  "gaps": 7,
  "match_share": 0.987,
  "sources": {
@@ -92,14 +92,6 @@
     "id": "a085f5107c39",
     "ok": true,
     "said": "Modify resolve_generated.py to handle concurrent writes to generated files by using a locking mechanism. (#Q-RECUR-0f615"
-   },
-   {
-    "did": [
-     "foundation/probes/mergeaudit.py"
-    ],
-    "id": "1380548609e6",
-    "ok": true,
-    "said": "Implement mergeaudit probe script to verify PR merging commits pass checks and enforce consistent merge gates. (#Q-CIFAI"
    }
   ],
   "claims": [
@@ -112,9 +104,9 @@
   ],
   "loops": [
    {
-    "detail": "3 of 183 second-order steps kept in 14 days",
+    "detail": "3 of 182 second-order steps kept in 14 days",
     "id": "second-loop-kept",
-    "judged": 183,
+    "judged": 182,
     "kept": 3,
     "ok": true
    }
@@ -1066,7 +1058,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 315.3 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 315.9 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1126,7 +1118,7 @@
     "ok": true
    },
    {
-    "detail": "0.571 substantive server-originated changes a day (target 1)",
+    "detail": "0.5 substantive server-originated changes a day (target 1)",
     "id": "ships-daily",
     "ok": false
    }
@@ -1135,7 +1127,7 @@
  "summary": {
   "changes": {
    "gaps": 0,
-   "total": 11
+   "total": 10
   },
   "claims": {
    "gaps": 0,
@@ -1154,5 +1146,5 @@
    "total": 2
   }
  },
- "total": 558
+ "total": 557
 }
