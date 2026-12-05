@@ -3185,3 +3185,4 @@
 {"age_days": 9.3, "at": "2026-12-04T23:53:05Z", "disposition": "shelved", "evidence": "open 224.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 9.4, "at": "2026-12-04T23:53:05Z", "disposition": "shelved", "evidence": "open 224.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
 {"age_days": 4.2, "at": "2026-12-05T02:12:57Z", "disposition": "shelved", "evidence": "open 101.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-practical-solutions-pipeline", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.3, "at": "2026-12-05T03:33:33Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ULTRA-survival_levels-REDESIGN", "rule": "ttl", "status_before": "open"}
