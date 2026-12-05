@@ -18,3 +18,4 @@
 {"at": "2026-12-01T12:09:13Z", "changed": {"front-end-matches-back-end/claims": "ok"}}
 {"at": "2026-12-02T00:32:16Z", "changed": {"no-merge-over-red/mergeaudit": "violated"}}
 {"at": "2026-12-02T07:37:39Z", "changed": {"no-merge-over-red/mergeaudit": "ok"}}
+{"at": "2026-12-05T14:19:46Z", "changed": {"visible-progress/progress-live": "violated"}}

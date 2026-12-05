@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T05:57:00Z",
+ "at": "2026-12-05T14:19:46Z",
  "probes": {
   "closed-loops/closedloop": {
    "status": "ok",
@@ -212,13 +212,15 @@
    "item": null
   },
   "visible-progress/progress-live": {
-   "status": "ok",
-   "detail": "progress: live reading ok",
+   "status": "violated",
+   "detail": "progress: live reading 2 finding(s)",
    "fixed": false,
-   "item": null
+   "item": "Q-RULE-visible-progress-progress-live"
   }
  },
- "filed": [],
+ "filed": [
+  "Q-RULE-visible-progress-progress-live"
+ ],
  "rules": {
   "closed-loops": {
    "status": "enforced",
@@ -349,7 +351,7 @@
    "statement": "The multi-tenant hosted tier is not offered while any of its controls is unproven; each control's status is the result of its probes (TENANT-CONTROLS-1)."
   },
   "visible-progress": {
-   "status": "enforced",
+   "status": "violated",
    "ci": 1,
    "probes": 3,
    "gaps": [],
