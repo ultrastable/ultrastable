@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T09:10:39Z",
+ "at": "2026-12-05T09:29:29Z",
  "gaps": 7,
  "match_share": 0.988,
  "sources": {
@@ -127,15 +127,6 @@
     "id": "7f67aedd41ab",
     "ok": true,
     "said": "Implement the TemplateGenerator archetype to unblock queued writers. (#Q-SPIN-SCOPE-IMPLEMENT-TEMPLATE-GENERATOR) (#1739"
-   },
-   {
-    "did": [
-     "agents/scoreboard.py",
-     "scripts/smoke_probe.py"
-    ],
-    "id": "d02d20a4dbe3",
-    "ok": true,
-    "said": "Q-SELF-unused-import-scripts-smoke-probe-py: remove unused import json from scripts/smoke_probe.py (MECH-FIX-1, computed"
    }
   ],
   "claims": [
@@ -1102,7 +1093,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 307.6 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 307.9 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1171,7 +1162,7 @@
  "summary": {
   "changes": {
    "gaps": 0,
-   "total": 15
+   "total": 14
   },
   "claims": {
    "gaps": 0,
@@ -1190,5 +1181,5 @@
    "total": 2
   }
  },
- "total": 562
+ "total": 561
 }

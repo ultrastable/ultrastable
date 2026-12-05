@@ -1321,3 +1321,4 @@
 {"at": "2026-12-05T04:06:36Z", "clocks": 51, "kind": "beat", "seq": 1319, "stalled": 5, "stalled_ids": ["unlearn-beat", "what-works-beat", "replication-ledger-beat", "open-questions-beat", "base-rates-beat"], "unmeasured": 0}
 {"age_s": null, "at": "2026-12-05T09:07:17Z", "clock": "base-rates-beat", "detail": "ultrastable-base-rates.ultrastable.workers.dev=404, base-rates.ultrastable.app=200", "kind": "restart", "ok": true, "route": "http", "seq": 1320}
 {"at": "2026-12-05T09:07:17Z", "clocks": 51, "kind": "beat", "seq": 1321, "stalled": 5, "stalled_ids": ["unlearn-beat", "what-works-beat", "replication-ledger-beat", "open-questions-beat", "base-rates-beat"], "unmeasured": 0}
+{"at": "2026-12-05T09:26:33Z", "clocks": 51, "kind": "beat", "seq": 1322, "stalled": 5, "stalled_ids": ["unlearn-beat", "what-works-beat", "replication-ledger-beat", "open-questions-beat", "base-rates-beat"], "unmeasured": 0}
