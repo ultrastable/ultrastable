@@ -1,7 +1,7 @@
 {
   "id": "OL-20261112-13",
   "title": "OL-20261112-13: Archive license repo and publish .github profile",
-  "body": "**Owner:** operations\n**Trigger:** every executor run\n**Done check:** cmd:python3 scripts/fleet_probe.py org-repos-live\n**Status:** closed\n**Residual:** org-repos-license-archive-profile\n\nProbe is check_org_repos.py --live.\n\n**Evidence:** closing probe passed (first pass): ok org profile repo readable\n",
+  "body": "**Owner:** operations\n**Trigger:** every executor run\n**Done check:** cmd:python3 scripts/fleet_probe.py org-repos-live\n**Status:** closed\n**Residual:** org-repos-license-archive-profile\n\nProbe is check_org_repos.py --live.\n\n**Evidence:** closing probe passed (first pass): ok org profile repo readable\n\n\n**Relapse:** 2026-12-05T20:02:48Z closing probe failed again: open org profile repo readable (reopen 1; closes again only after 2 passes over 60 minutes)\n\n**Disposition:** shelved (ttl, 2026-12-05T20:03:05Z, DISPOSE-1)\n\n**Evidence:** open 562.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1). Its closing probe still runs on every fleet pass and records `fixed` when it passes; the executor retries it when its open queue is empty (every 30 days at most).\n",
   "labels": [
     "role:operations",
     "open-loop"
