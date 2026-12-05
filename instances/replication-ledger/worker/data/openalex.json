@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-04T06:20:51.252Z",
+ "generated_at": "2026-12-05T14:42:31.362Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6688,
+   "cited_by_count": 6703,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -325,7 +325,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1240,
+   "cited_by_count": 1241,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -488,7 +488,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4067,
+   "cited_by_count": 4074,
    "works": [
     {
      "id": "https://openalex.org/W7233553129",
@@ -641,7 +641,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42171,
+   "cited_by_count": 42276,
    "works": [
     {
      "id": "https://openalex.org/W7242219150",
@@ -799,7 +799,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22782,
+   "cited_by_count": 22830,
    "works": [
     {
      "id": "https://openalex.org/W7237332307",
@@ -966,7 +966,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4120,
+   "cited_by_count": 4137,
    "works": [
     {
      "id": "https://openalex.org/W7237225438",
@@ -1134,7 +1134,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1591,
+   "cited_by_count": 1593,
    "works": [
     {
      "id": "https://openalex.org/W7203635371",
@@ -1295,7 +1295,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6582,
+   "cited_by_count": 6600,
    "works": [
     {
      "id": "https://openalex.org/W4399934621",
@@ -1452,7 +1452,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2181,
+   "cited_by_count": 2183,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1618,7 +1618,7 @@
      "title": "The bumpy road to evidence: why many research findings are lost in translation",
      "publication_year": 2013,
      "authors": [
-      "Thomas F. Lüscher"
+      "Thomas Felix Lüscher"
      ],
      "venue": "European Heart Journal",
      "abstract": "When, more than 2500 years ago, Thales of Milet (624–547 BC) claimed that nature was ruled by laws and not by gods, he changed the world.1 Such a concept allowed for the discovery and mathematical proof of impersonal causation of what, until then, had been a mystery ruled by unpredictable gods. Indeed, ever since then the understanding of nature—today we would call it the natural sciences—has become a major activity of mankind. With this strategy, we have come a long way. Initially, it allowed us to use the position of stars and planetary motion for navigation and the discovery of new continents; next, it set the basis for the development of engines and technologies; and finally, it led to the discovery of the human body. Eventually, this allowed for the rise of modern medicine, among many other achievements. As a consequence, theology and philosophy, the dominant disciplines of ancient times, were increasingly challenged and, to a great extent, replaced by scientifically based knowledge about the world, about nature, mankind, and disease. Such knowledge produced pratically useful consequences, such as pumps, steam, and later, petrol-driven engines, trains, cars, aeroplanes, and rockets, allowing us to fly to New York or to the moon. In life sciences, it brought about hygiene, anaesthesia, and in turn, aseptic surgery, antibiotics, vaccination, rescucitation, cardiac surgery, and interventional cardiology;2,3 an impressive and unanticipated achievement indeed. What is evidence? At the beginning of any discovery stands an individual with curiosity; an initial observation is the first step in the process. When Columbus sat at the beach—as the famous movie by Ridley Scott leads us to believe—watching ships leaving the harbour with his son Diego, he asked him, ‘Look!’ ‘Half of the ship has gone’, replied Diego. ‘And now?’ ‘It's gone.’ ‘What does it tell you?’ Diego was not sure. ‘It is round’, replied his father, ‘like this’, presenting an orange he was about to eat. Thus, the interpretation of a finding is as important as the observation itself. But that is not enough; it needs proof, i.e. the journey to the West and the persistance to persue it. Columbus did it all and discovered a new continent, now known as the Americas. What is a scientific fact? Above all, it should be provable, i.e. confirmed or falsified by one's own data and those of other scientists. And indeed, most scientists spend their day providing data to confirm their conclusion. Karl Popper (1902–94) taught us that this is not it.4,5 In fact, observations have to survive the proof of time; the scientific process develops along conjectures and refutations. The statement that all swans are white was falsified with the discovery of black swans in Australia.6,7 Another important aspect of discovery is the fact that it always evolves within a paradigm,8 i.e. in medicine, a basic concept of what the major causes and mechanisms of a disease are. Importantly for what is discussed below, by shear probability new claims are more likely to be falsified; thus, the road to evidence is, by design, a bumpy one. And indeed, innovations are difficult to predict. Simon Newcomb (1835–1909), a physicist of the 19th century, said: ‘Flying with maschines that are heavier than air is without practical importance and senseless, if not completely impossible.’ Yet today, about 3 billion passengers travel by air each year. Around the same time, the famous surgeon Theodor Billroth said: ‘That surgeon who ever would attempt to sew a wound of the heart can be sure of losing any respect of his colleagues for ever.’ Yet today, more than a million cardiac operations are performed every year, not to mention catheter interventions. Particularly in an applied science such as medicine, the practical consequences of a theory are as important as the fact that it has stood the test of time. Indeed, Anitchkow's seminal observation in rabbits fed a high-fat diet led to the concept that fat or its compone"
@@ -1629,7 +1629,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1708,
+   "cited_by_count": 1713,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1790,7 +1790,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2168,
+   "cited_by_count": 2169,
    "works": [
     {
      "id": "https://openalex.org/W4407280144",
@@ -1966,7 +1966,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 6937,
+   "cited_by_count": 6950,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2161,7 +2161,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5648,
+   "cited_by_count": 5649,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2342,8 +2342,25 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11991,
+   "cited_by_count": 12006,
    "works": [
+    {
+     "id": "https://openalex.org/W7124280456",
+     "doi": "https://doi.org/10.1172/jci.insight.204733",
+     "title": "Alveolar Immune Profiling Identifies Distinct Subphenotypes of Acute Respiratory Failure",
+     "publication_year": 2026,
+     "authors": [
+      "Eric D. Morrell",
+      "Ted Liu",
+      "Marika Orlov",
+      "Leonoor S. Boers",
+      "Neha Alhad Sathe",
+      "Chelsea Schmitz",
+      "Mallorie A. Mitchem"
+     ],
+     "venue": "JCI Insight",
+     "abstract": "BACKGROUND: Acute respiratory failure causes millions of deaths each year, underscoring the need for improved understanding of its pathophysiology and for strategies to identify treatment- responsive subphenotypes. Although peripheral blood biomarkers have been used to define acute respiratory failure subphenotypes, it remains unclear whether lung-specific molecular profiles can identify biologically and clinically meaningful subphenotypes. METHODS: We applied latent profile analysis to twenty-five soluble proteins measured in alveolar fluid collected from 466 patients with acute respiratory failure to identify subphenotypes. We developed a parsimonious classifier to assign subphenotypes in two external cohorts with early (<72 hours) respiratory failure, and evaluated associations between subphenotypes in early respiratory failure and mortality across all cohorts using an individual participant meta-analysis (n = 257). In a subset of 48 participants, we characterized immune cell populations using spectral flow cytometry. RESULTS: A four-class model provided the best fit (Vuong-Lo-Mendell-Rubin p-value = 0.02). Twenty-eight-day mortality differed significantly across the four subphenotypes. The lowest- mortality subphenotype (12.7%) was characterized by elevated levels of soluble PD-L1, enrichment of T cell-related chemokines, and the highest proportion of memory CD8+ T cells. A second subphenotype exhibited low inflammatory protein levels, higher proportions of exhausted T cell subsets, and intermediate mortality (22.1%). The highest-mortality subphenotype (29.4%) showed increased levels of pyrogenic and neutrophil-associated mediators. Meta-analysis identified similar associations between alveolar subphenotypes and mortality across three cohorts of patients with early respiratory failure. CONCLUSION: Lung-specific molecular profiling identified subphenotypes of acute respiratory failure with distinct immune features and clinical outcomes, supporting its integration into future precision-medicine approaches."
+    },
     {
      "id": "https://openalex.org/W7242258507",
      "doi": "https://doi.org/10.1080/17843286.2026.2772437",
@@ -2359,7 +2376,7 @@
       "Neslihan Kaytuoğlu"
      ],
      "venue": "Acta Clinica Belgica",
-     "abstract": "Background Oseltamivir is the most widely prescribed antiviral for influenza and, during the COVID-19 pandemic, was administered empirically to very large numbers of patients with undifferentiated viral pneumonia. Its effect on hard clinical outcomes in severe disease remains contested, because the randomised evidence base was generated almost entirely in ambulatory, uncomplicated illness while the severe-disease evidence is dominated by observational data vulnerable to confounding by indication and time-dependent bias. Objectives To systematically appraise the evidence published over the last two decades on the effect of oseltamivir on mortality, need for and duration of organ support, length of stay, and time to clinical improvement in adults and children with severe viral pneumonia caused by influenza virus or SARS-CoV-2, and to determine whether the observed effects reach thresholds of clinical, rather than merely statistical, significance. Methods A systematic review was conducted according to PRISMA 2020. MEDLINE was searched through PubMed from 2006 to October 2026 using three complementary strategies, including a controlled-vocabulary sensitivity search added at revision, and ClinicalTrials.gov was searched for registered trials. Randomised controlled trials, systematic reviews, meta-analyses, network meta-analyses and large multicentre cohorts were prioritised. Risk of bias was assessed independently by two authors with the Cochrane RoB 2 tool for randomised trials and ROBINS-I for non-randomised studies. Certainty of evidence was rated using GRADE. Evidence was summarised separately for patients hospitalised with influenza, those with confirmed pneumonia and those who were critically ill. Clinical significance was interpreted against outcome-specific minimal clinically important difference thresholds expressed in natural units. Results A total of 129 reports were included: 75 from the original searches and 54 from the revision search. Randomised evidence in hospitalised, severely ill patients remains sparse: eight trials totalling approximately 1400 participants underpin the most recent network meta-analysis, and no adequately powered placebo-controlled trial of oseltamivir has ever been completed in influenza pneumonia requiring organ support. A pragmatic open-label trial in 1107 adults hospitalised with lower respiratory tract infection found no reduction in clinical failure when oseltamivir was started a median of six days after illness onset. Against placebo or standard care, oseltamivir may shorten hospitalisation in severe seasonal influenza, but effects on mortality are very uncertain. Doubling or tripling the dose confers no additional clinical or virological benefit. Large individual-participant-data meta-analyses of hospitalised patients report a mortality reduction associated with neuraminidase inhibitor treatment, with the largest signal when treatment begins within 48 hours of symptom onset. Analyses that model treatment as a time-dependent exposure, or that emulate a target trial, give smaller estimates, ranging from no effect to an absolute reduction of 1.8 percentage points. Certainty is therefore low for a small mortality benefit and very low for the body of observational evidence as a whole. Shorter hospital stay, by roughly one to three days, is consistent across meta-analysis and competing-risk analyses (low certainty). Benefit appears smaller, or absent, for influenza B. In COVID-19, there is no evidence of a survival benefit – which is not the same as evidence of no benefit – and no biologically plausible antiviral mechanism against SARS-CoV-2; its widespread empirical use represents avoidable polypharmacy except where influenza co-infection is plausible. Conclusions Early oseltamivir remains a reasonable, low-cost, guideline-supported component of care in suspected or confirmed severe influenza, but the most credible estimate of its effect on mortality is small and close to the threshold of cli"
+     "abstract": "BACKGROUND: Oseltamivir is the most widely prescribed antiviral for influenza and, during the COVID-19 pandemic, was administered empirically to very large numbers of patients with undifferentiated viral pneumonia. Its effect on hard clinical outcomes in severe disease remains contested, because the randomised evidence base was generated almost entirely in ambulatory, uncomplicated illness while the severe-disease evidence is dominated by observational data vulnerable to confounding by indication and time-dependent bias. OBJECTIVES: To systematically appraise the evidence published over the last two decades on the effect of oseltamivir on mortality, need for and duration of organ support, length of stay, and time to clinical improvement in adults and children with severe viral pneumonia caused by influenza virus or SARS-CoV-2, and to determine whether the observed effects reach thresholds of clinical, rather than merely statistical, significance. METHODS: A systematic review was conducted according to PRISMA 2020. MEDLINE was searched through PubMed from 2006 to October 2026 using three complementary strategies, including a controlled-vocabulary sensitivity search added at revision, and ClinicalTrials.gov was searched for registered trials. Randomised controlled trials, systematic reviews, meta-analyses, network meta-analyses and large multicentre cohorts were prioritised. Risk of bias was assessed independently by two authors with the Cochrane RoB 2 tool for randomised trials and ROBINS-I for non-randomised studies. Certainty of evidence was rated using GRADE. Evidence was summarised separately for patients hospitalised with influenza, those with confirmed pneumonia and those who were critically ill. Clinical significance was interpreted against outcome-specific minimal clinically important difference thresholds expressed in natural units. RESULTS: A total of 129 reports were included: 75 from the original searches and 54 from the revision search. Randomised evidence in hospitalised, severely ill patients remains sparse: eight trials totalling approximately 1400 participants underpin the most recent network meta-analysis, and no adequately powered placebo-controlled trial of oseltamivir has ever been completed in influenza pneumonia requiring organ support. A pragmatic open-label trial in 1107 adults hospitalised with lower respiratory tract infection found no reduction in clinical failure when oseltamivir was started a median of six days after illness onset. Against placebo or standard care, oseltamivir may shorten hospitalisation in severe seasonal influenza, but effects on mortality are very uncertain. Doubling or tripling the dose confers no additional clinical or virological benefit. Large individual-participant-data meta-analyses of hospitalised patients report a mortality reduction associated with neuraminidase inhibitor treatment, with the largest signal when treatment begins within 48 hours of symptom onset. Analyses that model treatment as a time-dependent exposure, or that emulate a target trial, give smaller estimates, ranging from no effect to an absolute reduction of 1.8 percentage points. Certainty is therefore low for a small mortality benefit and very low for the body of observational evidence as a whole. Shorter hospital stay, by roughly one to three days, is consistent across meta-analysis and competing-risk analyses (low certainty). Benefit appears smaller, or absent, for influenza B. In COVID-19, there is no evidence of a survival benefit - which is not the same as evidence of no benefit - and no biologically plausible antiviral mechanism against SARS-CoV-2; its widespread empirical use represents avoidable polypharmacy except where influenza co-infection is plausible. CONCLUSIONS: Early oseltamivir remains a reasonable, low-cost, guideline-supported component of care in suspected or confirmed severe influenza, but the most credible estimate of its effect on mortality is small and close to the threshold o"
     },
     {
      "id": "https://openalex.org/W7171489707",
@@ -2503,23 +2520,6 @@
      ],
      "venue": "International Journal for Population Data Science",
      "abstract": "Introduction: Clinical trials are usually analysed in a single environment allowing for flexible analysis including adjustment or stratification by subgroup: 'one-stage' analysis of individual-level data. Health systems datasets, often distributed across geography and providers, can streamline clinical trials. Data are increasingly accessible in secure data environments (SDEs). Future trial analyses may involve working across multiple SDEs. Row-level data and identifiable data often cannot leave, requiring a 'two-stage approach', where summary data from each SDE are meta-analysed. Objective: To quantify the potential loss of precision and concomitant increases in required sample sizes, and to make recommendations for trial design and conduct, if clinical trial data are split across silos (e.g. SDEs). Methods: Simulations used data from clinical trials in breast cancer, tuberculosis and prostate cancer with time-to-event, binary and continuous outcome measures. Silos were mimicked by 1000 random partitions into 2, 4, 10 and 25 equal silos and 4 unequal silos proportionate to the UK nations. Data were analysed as if the data could be pooled ignoring silo, pooled accounting for silo (one-stage) or not pooled (two-stage). Estimates and standard errors were presented graphically. Results: For all three outcome measure types, standard errors increased while point estimates spread out as more silos were introduced. Small biases occurred for binary and time-to-event outcomes. This did not always appreciably reduce efficiency. However, in one example with time-to-event data and the largest number of silos, a near-doubling of sample size would have been required to pre-emptively offset the loss of efficiency. Conclusion: Any need to use a two-stage analysis approach has a negative effect compared to doing a one-stage analysis. Technical and data governance solutions to support one-stage analyses are recommended."
-    },
-    {
-     "id": "https://openalex.org/W7203712682",
-     "doi": "https://doi.org/10.1007/s13337-026-00982-w",
-     "title": "Ingavirin as a potentially effective treatment for coronavirus: An investigative study of patient outcomes",
-     "publication_year": 2026,
-     "authors": [
-      "Anahit Mkrtchyan",
-      "Hamzeh Ghorbani",
-      "Arsen Minasyan",
-      "David A. Wood",
-      "Lilit M. Sukiasyan",
-      "Harutyun S. Hovhannisyan",
-      "Rozi Yeremyan"
-     ],
-     "venue": "VirusDisease",
-     "abstract": ""
     }
    ]
   },
@@ -2527,7 +2527,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4466,
+   "cited_by_count": 4471,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2680,7 +2680,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2330,
+   "cited_by_count": 2334,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2832,7 +2832,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2788,
+   "cited_by_count": 2790,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2997,7 +2997,7 @@
    "doi": "10.1016/0022-0728(89)80006-3",
    "openalex": "https://openalex.org/W2131132747",
    "is_retracted": false,
-   "cited_by_count": 1408,
+   "cited_by_count": 1410,
    "works": [
     {
      "id": "https://openalex.org/W7240081104",
@@ -3157,7 +3157,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17310,
+   "cited_by_count": 17321,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3470,7 +3470,7 @@
    "doi": "10.1126/science.1197258",
    "openalex": "https://openalex.org/W2135819747",
    "is_retracted": true,
-   "cited_by_count": 530,
+   "cited_by_count": 531,
    "works": [
     {
      "id": "https://openalex.org/W7220441062",
@@ -3616,8 +3616,92 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 52035,
+   "cited_by_count": 52232,
    "works": [
+    {
+     "id": "https://openalex.org/W4414911255",
+     "doi": "https://doi.org/10.1038/s41467-026-79724-x",
+     "title": "Diel rhythms shape marine viral community structure and activity across the host domains of life",
+     "publication_year": 2026,
+     "authors": [
+      "Muhammad Zain Ul Arifeen",
+      "Songze Chen",
+      "Xiaomeng Wang",
+      "Shuaishuai Xu",
+      "Jianchang Tao",
+      "Yanlin Zhao",
+      "Chuanlun Zhang"
+     ],
+     "venue": "Nature Communications",
+     "abstract": "Diel rhythms, driven by endogenous biological clocks, are fundamental to life on Earth, yet their influence on viral ecology remains largely unexplored. Here, using a bi-hourly time-series of cellular-fraction metagenomes and metatranscriptomes collected over a three-day period in Daya Bay, we characterize the rhythmic control of viral replication and activity, identifying 22,789 viral operational taxonomic units (predominantly assigned to Caudoviricetes ) and 414 giant-virus MAGs. We found significant diel fluctuations, with 14.23% of vOTUs exhibiting diel patterns in metagenomic abundance and 2.08% showing diel transcriptional activity. Beyond cyanophages, synchronous diel viral dynamics extended across major host lineages, including Pelagibacter , Marine Group II archaea, and eukaryotic protists, revealing that rhythmic viral entrainment is a widespread, multi-domain phenomenon. The transcriptional activities of diel viruses and their hosts were strongly positively correlated. Contrary to day-peaking cyanophages and pelagiphages, nucleocytoplasmic large DNA viruses showed nocturnal abundance, with transcription tightly coupled to their hosts. We further identified diel expression of viral auxiliary genes, including UV-endonuclease, peroxidase, chaperones, and early light-induced proteins, which expand the functional scope of virus-mediated diurnal adaptation. These results reveal that viruses across host domains synchronize with environmental cues to optimize replication, with implications for microbial succession and biogeochemical cycles."
+    },
+    {
+     "id": "https://openalex.org/W7138933256",
+     "doi": "https://doi.org/10.1186/s12915-026-02817-y",
+     "title": "High sequence-resolution mapping of novel ARID1A interactions using peptide arrays",
+     "publication_year": 2026,
+     "authors": [
+      "Mercedes Pardo",
+      "Chiara Marcozzi",
+      "Karen A. Lane",
+      "Fernando J. Sialana",
+      "Liudmila Shcherbakova",
+      "Zuza Kozik",
+      "Mandy S. M. Wan"
+     ],
+     "venue": "BMC Biology",
+     "abstract": "Background The canonical BRG1/BRM-associated factor (cBAF) SWItch/Sucrose Non-Fermentable (SWI/SNF) chromatin remodelling complex controls cell proliferation and fate determination by regulating chromatin accessibility and programs of gene expression, DNA damage response, replication, splicing, translation, and cell plasticity. This functional diversity stems from varied protein interactions. ARID1A is the most frequently mutated SWI/SNF subunit in cancer and scaffold of cBAF through the globular C-terminal domain. The rest of ARID1A mostly contains intrinsically disordered regions, key interaction surfaces that are notoriously difficult to study due to highly dynamic conformations. The molecular basis of ARID1A interactions remains obscure, and few have been explored functionally or mapped at an interface level. We perform a PRotein Interaction Screen on peptide MAtrix (PRISMA) to identify novel ARID1A interactions and map short linear motifs that mediate interactions at high sequence resolution. Results Our PRISMA assay recapitulates binding sites of cBAF subunits to ARID1A and detects previously described SLiM-mediated interactions. We reveal potential binding sites for direct interaction with transcriptional repressor SIN3A and confirm its role in SIN3A chromatin recruitment. We identify TOX4, CDK2 and CCNA2 as novel ARID1A interactors. Mutation of a cell cycle-regulated CDK2 phosphorylation site in ARID1A leads to altered gene expression of microtubule factors and reduced cell division. Conclusions Our study provides novel mechanistic insight into ARID1A functions and proposes a role for CDK2-dependent phosphorylation of ARID1A in the regulation of cell division, with important ramifications for cancer. Our data represents a valuable resource to further study ARID1A and SWI/SNF biology, and more broadly, to investigate sequence and structural features governing protein interactions."
+    },
+    {
+     "id": "https://openalex.org/W7242393736",
+     "doi": "https://doi.org/10.64898/2026.12.03.771072",
+     "title": "Two novel marafiviruses and a divergent waikavirus associated with yerba mate (Ilex paraguariensis)",
+     "publication_year": 2026,
+     "authors": [
+      "Andrés G. Jacquat",
+      "Cristobal Simioni",
+      "Patricia Mabel Aguilera",
+      "Nicolás Bejerman",
+      "Mauro Grabiele",
+      "Humberto Debat"
+     ],
+     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+     "abstract": "Yerba mate (Ilex paraguariensis St. Hil.) is an economically and culturally important tree crop of southern South America whose virome is still poorly understood: only four viruses are known, and none has a positive-sense RNA genome. A metagenomic survey of yerba mate roots, yielded three novel positive-sense RNA viruses whose host is most parsimoniously I. paraguariensis. Two belong to the genus Marafivirus (family Tymoviridae): yerba mate-associated marafivirus 1 (YmaMV-1; 6,695 nt) and marafivirus 2 (YmaMV-2; 7,164 nt), each encoding a replication polyprotein with the canonical tymovirid domains, a 3′-proximal coat-protein cistron and a conserved marafibox. The third, yerba mate-associated waikavirus (YmaWV; 11,215 nt), is a highly divergent member of the genus Waikavirus (family Secoviridae) whose 3,516-aa polyprotein is predicted to yield a leader peptide, three coat proteins and the replication module. All three fall below the species demarcation criteria of their families. Conservation profiling identifies the RdRp as the most constrained domain in all three genomes, and the coat proteins adopt jelly-roll folds compatible with T=3 and pseudo-T=3 particles of approximately 32 nm. Both marafiviruses encode in-frame start codons specifying long and short carboxy-co-terminal coat proteins corresponding to CP1 and CP2. YmaWV was detected in ten public sequencing runs representing eight BioSamples, from two studies in two Argentine provinces two years apart, exclusively in I. paraguariensis; one library carried a mixed infection by all three viruses, with marafivirus field isolates segregating as intra-host populations under purifying selection. Together, these results expand the known I. paraguariensis virome to include positive-sense RNA viruses and establish a genomic baseline for downstream biological characterization and phytosanitary monitoring."
+    },
+    {
+     "id": "https://openalex.org/W7242409755",
+     "doi": "https://doi.org/10.64898/2026.12.02.770896",
+     "title": "Protein language models miss activating mutations at regulatory interfaces: a mechanism-resolved analysis of glioma driver genes",
+     "publication_year": 2026,
+     "authors": [
+      "Tahsien Al‐Quraishi"
+     ],
+     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+     "abstract": "Protein language models (PLMs) are entering clinical variant-interpretation pipelines, but their accuracy is usually reported for all variants together. We tested whether PLMs detect gain-of-function (GoF) glioma drivers as well as loss-of-function (LoF) drivers, why they fail, and what this means under clinical evidence thresholds. Eleven predictors, five of them PLMs, were benchmarked on glioma drivers in six GoF and six LoF genes against gnomAD variants, with within-gene normalisation, clustered bootstraps, and replication in germline variants and independent cohorts. We compared PLM and AlphaMissense scores across 231,990 substitutions and related them to conservation, burial, solvent accessibility, and protein interfaces. Every predictor scored GoF drivers below LoF drivers (raw AUROC gap 0.10 for AlphaMissense to 0.34 for ESM-1v). Within genes, the gap vanished for AlphaMissense but persisted for ESM-1v (0.14) and ESM-2 150M (0.22). Compared with AlphaMissense, PLMs under-weighted conserved residues and over-weighted disordered regions. GoF drivers in non-catalytic regulatory domains were surface-exposed, enriched at the PIK3CA-p85 and EGFR dimer interfaces, and missed most often (ESM-1v median detection 0.71 vs 0.97 for active-site drivers). Enlarging ESM-2 from 150M to 650M parameters recovered active-site but not regulatory drivers. Under ClinGen-calibrated thresholds, ESM1b gave benign-supporting evidence to 19 per cent of regulatory drivers, against 3 per cent for AlphaMissense and REVEL. Zero-shot PLMs therefore under-call activating drivers at regulatory interfaces, and variant-interpretation pipelines should weigh PLM evidence by gene mechanism and treat low scores in oncogene regulatory domains as uninformative rather than benign."
+    },
+    {
+     "id": "https://openalex.org/W7242617603",
+     "doi": "https://doi.org/10.48550/arxiv.2612.05448",
+     "title": "Observable-Aligned Learning: Estimation Under Distributional and Dynamical Constraints",
+     "publication_year": 2026,
+     "authors": [
+      "Fu Li"
+     ],
+     "venue": "arXiv",
+     "abstract": "A surrogate can assign high frequencies to the wrong elastic chains and still reproduce the fraction above a threshold. A relaxation curve depends on the order of fluctuations. Our estimator evaluates either observable under a surrogate state or process law. Observable-Aligned Learning (OAL) constructs this law from a given descriptor. Generalized OAL compares candidate descriptors using environment-aligned target samples supplied without instance links, holding each map fixed across validation environments. We give conditions for certifying improvement over a historical target-only estimate even when several representations remain plausible. Descriptor selection improved on both sign selection and target history for red wine quality. Target history gave smaller distribution errors on rolling bike-rental data. In simulated chains, screening for threshold probability gave smaller threshold errors than screening for the full distribution. Cost savings at the required full-distribution accuracy remain unproven. In a switching process with a matching relaxation mode, screening on covariance reduced held-out covariance error relative to marginal screening, while its advantage over target history was inconclusive. At the shifted coordinate, the fixed descriptor beat covariance selection in every replicate."
+    },
+    {
+     "id": "https://openalex.org/W7242080897",
+     "doi": "https://doi.org/10.64898/2026.12.01.770575",
+     "title": "Contact-gated Jacobians identify functionally coupled residues in proteins",
+     "publication_year": 2026,
+     "authors": [
+      "Yingxiang Ma",
+      "Allison S. Walker"
+     ],
+     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+     "abstract": "Residues that are distant in a protein's sequence can come together in its folded structure to form functional sites. Identifying these residues from sequence could aid the interpretation of sequence variation and the design of experiments, yet it remains a challenging problem. A particular challenge is identifying allosteric sites and the residues through which they communicate with the orthosteric site. Protein language models provide residue couplings from which candidate groups of functionally coupled residues, termed sectors, can be extracted. These couplings alone, however, do not require a sector's residues to form a connected network in the folded protein. Here, we introduce a contact-gated Jacobian that combines mutation-response couplings from ESM-C with contacts predicted by OpenFold3. The gate increases the weights of contacting residue pairs while retaining noncontacting couplings and requires no additional training. Across the 70 assay datasets used to select the gating strength, gating increased mean curated functional-site enrichment from a z-score of 2.17 to 2.91 and exceeded sectors derived from contacts alone. The improvement replicated in a held-out panel of 24 proteins with fixed hyperparameters, where mean enrichment rose from 4.18 to 5.00. Curated-site and structural-coherence gains exceeded those from all 100 shuffled-contact realizations. Gated sectors were enriched for catalytic and ligand-binding sites and showed greater within-sector connectivity than ungated sectors. Sectors derived from contact-gated conservation and contact-gated ESM-C couplings did not differ detectably in curated functional-site enrichment, leaving no demonstrated advantage for Jacobian-specific pairwise information. Gating did not improve a graph-bridging proxy for allosteric conduits in the eight-chain panel. These results support predicted contact geometry as a useful constraint for identifying candidate functional cores. Such cores may help prioritize residues for experimental characterization."
+    },
     {
      "id": "https://openalex.org/W7242229379",
      "doi": "https://doi.org/10.3390/applbiosci5040124",
@@ -3680,134 +3764,33 @@
      "abstract": ""
     },
     {
-     "id": "https://openalex.org/W7240558724",
-     "doi": "https://doi.org/10.1080/07391102.2026.2770613",
-     "title": "From static poses to dynamic mechanisms: multi-scale computational enzymology integrating molecular docking, molecular dynamics, QM/MM, and AI for mechanism and enzyme design",
+     "id": "https://openalex.org/W7242568367",
+     "doi": "https://doi.org/10.1177/11769351261512016",
+     "title": "Integrative Bioinformatics Analysis of MSH3 Missense Mutations Reveals Structural Destabilization and Functional Implications in Cancer and Neurodegenerative Disorders",
      "publication_year": 2026,
      "authors": [
-      "Kadry M. Sadek",
-      "Attia A. Abouzaid"
+      "Nosimot Buhari",
+      "Kennedy Smith",
+      "Mudasir Rashid",
+      "Hassan Brim",
+      "Hassan Ashktorab",
+      "Shaolei Teng"
      ],
-     "venue": "Journal of Biomolecular Structure and Dynamics",
-     "abstract": "Computational enzymology now draws on docking, molecular dynamics (MD), enhanced sampling, quantum mechanics/molecular mechanics (QM/MM), machine-learned potentials and generative models, yet individual studies seldom state which conclusions were tested against independent experiment and which remain model-derived hypotheses. Recent overviews mostly describe methods and applications; this review asks what each computational layer actually establishes about an enzyme, and when another layer is needed. It is a narrative review that treats a study as a case study only when a docking or MD step was tied to a QM/MM result or to an experimental readout such as kinetics, melting temperature, mutagenesis or structure. Worked examples include terpene synthases, the radical SAM enzyme QueE, the serine protease neuropsin, thermostability engineering of lipases and PET hydrolases, and a glycosidase specificity switch. Across these systems a docked pose behaves as a hypothesis that needs dynamic and energetic checks; MD explains stability and specificity changes mainly where a measurement exists; and QM/MM resolves bond chemistry but depends on the choice of QM region and on sampling. Deep-learning docking and machine-learned potentials are promising but limited by physical validity and training-domain coverage. The review sets out where the literature agrees, where it disagrees and what remains open, states its own limitations, and proposes a decision-point workflow and a reporting checklist (replicate simulations, convergence diagnostics, an explicit validation level) that would make future studies comparable. Computational observables are most persuasive as comparative descriptors that generate testable predictions."
+     "venue": "Cancer Informatics",
+     "abstract": "Objectives The MutS Homolog 3 (MSH3) gene encodes a key component of the DNA mismatch repair (MMR) system, essential for maintaining genomic stability. Mutations in MSH3 have been associated with colorectal cancer (CRC), particularly within microsatellite instability and adenomatous polyposis syndromes. Beyond its cancer associations, MSH3 has also been implicated in repeat-expansion disorders, including Huntington’s disease. Despite its clinical relevance, the predicted structural effects and potential disease relevance of MSH3 missense mutations remain insufficiently characterized. Methods Using the AlphaFold-predicted MSH3 structure, we analyzed 21,603 missense variants and computed stability changes (ΔΔG) using FoldX. MSH3–MSH2 interaction energetics (ΔΔΔG) were evaluated using the experimental complex structure (PDB ID: 3THX). Pathogenicity was assessed using Meta-SNP and AlphaMissense, with variants cross-referenced with ClinVar, COSMIC, HGMD, and gnomAD. Results Approximately 57.2% of variants destabilized MSH3 (ΔΔG > 0.5 kcal/mol), whereas 10.9% were stabilizing (ΔΔG < −0.5 kcal/mol). Notably, mutations G389W, G572W, G978W, G978Y, and G572Y showed substantial structural disruption, whereas P64F, P64W, P64D, P6D, and P64R increased protein stability. MSH3–MSH2 analysis identified interface residues, including G244, A254, A257, A274, and T326, whose substitutions were predicted to weaken interaction energetics. Correlation analyses revealed partial agreement between predicted stability changes and pathogenicity scores, suggesting that protein stability alone does not fully explain predicted variant effects. Conclusions This comprehensive mutational analysis demonstrates that MSH3 structural destabilization aligns with predicted pathogenicity. Integrating structure-based energy calculations with machine learning predictors supports interpretation of variants of uncertain significance and prioritization of MSH3 mutations for further investigation in cancer and neurodegenerative disease contexts."
     },
     {
-     "id": "https://openalex.org/W7240072984",
-     "doi": "https://doi.org/10.1016/j.sciaf.2026.e03789",
-     "title": "A review on Plasmodium kinome and their phosphorylation signaling networks: Novel avenues for antimalarial drug development",
+     "id": "https://openalex.org/W7241621898",
+     "doi": "https://doi.org/10.64898/2026.11.27.769717",
+     "title": "AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs",
      "publication_year": 2026,
      "authors": [
-      "Bright Selorm Addy",
-      "Peace Doe",
-      "Kwabena Oteng Boahen",
-      "Anthony Sarfo",
-      "Akua Frema Barfour",
-      "Samuel Korsah",
-      "Miriam Tagoe"
+      "Joyita Faruk",
+      "Benjamin R. Cummins",
+      "George Glidden-Handgis"
      ],
-     "venue": "Scientific African",
-     "abstract": "The survival, development, and proliferation of Plasmodium parasites are governed by tightly regulated intracellular signaling pathways, many of which are mediated by protein kinases. Phosphorylation-driven signaling networks coordinate essential cellular processes throughout the parasite life cycle, including cell cycle progression, invasion, differentiation, and transmission between hosts. Although the Plasmodium kinome is markedly reduced in size compared with that of higher eukaryotes, it displays distinctive structural features, atypical regulatory motifs, and divergent activation mechanisms that set it apart from its human counterpart. These evolutionary differences provide a valuable opportunity for the identification of parasite-specific vulnerabilities that can be exploited for selective antimalarial drug development. This review synthesizes current knowledge of the Plasmodium kinome, with emphasis on the classification, functional roles, and stage-specific expression of key protein kinases that are indispensable for parasite viability and pathogenicity. Particular attention is given to kinases implicated in critical developmental transitions, including asexual blood-stage replication, sexual differentiation, and mosquito-stage development. The review also evaluates experimental strategies used to validate protein kinases as drug targets, including genetic manipulation, chemical inhibition and phosphoproteomic profiling. In addition, it discusses the technical and biological challenges associated with kinase-targeted antimalarial discovery, such as functional redundancy, limited genetic tractability, and divergence from canonical eukaryotic signaling paradigms. Finally, the review outlines emerging technologies and future research directions that may overcome existing limitations, thereby advancing kinase-centered approaches for next-generation antimalarial therapies."
-    },
-    {
-     "id": "https://openalex.org/W7239737848",
-     "doi": "https://doi.org/10.3390/ph19121880",
-     "title": "Pharmacophore-Guided Drug Repurposing Identifies Galicaftor as a Potential Ligand for Pseudouridine Synthase 7",
-     "publication_year": 2026,
-     "authors": [
-      "Carlos Martínez-Conde",
-      "Kevin E. Lugo-Garcia",
-      "Fernando Daniel Prieto-Martínez",
-      "Aliesha González‐Arenas",
-      "Luis Córdova-Bahena",
-      "Marco Antonio Velasco-Velázquez"
-     ],
-     "venue": "Pharmaceuticals",
-     "abstract": "Background/Objectives: Pseudouridine synthase 7 (PUS7) supports tumor growth in glioblastoma, neuroblastoma, and other malignancies through catalysis-dependent mechanisms. Although PUS7 is a potential pharmacological target for cancer therapy, only a few small-molecule inhibitors have been reported, and their binding modes remain experimentally unresolved. This study aimed to identify approved and investigational drugs with the potential to bind to the PUS7 catalytic site. Methods: Unresolved regions of the crystal structure of human PUS7 (PDB ID: 5KKP) were reconstructed using homology modeling. Conformational variability of the apo enzyme was investigated using molecular dynamics (MD) simulations, free-energy surface analysis, and robust Perron cluster analysis. A dynamic target-based pharmacophore was generated and used to screen the DrugBank library. The stability of the resulting pharmacophore-matched compounds as PUS7 binders was assessed using MD simulations and MM-PBSA analysis. Results: Four metastable states of PUS7 were identified and used to characterize a consistently identified pocket within the catalytic domain. This pocket was then used to construct an ensemble pharmacophore comprising five features, with occupancies ranging from 11% to 74%. Nine compounds were selected through pharmacophore screening. Galicaftor and canfosfamide exhibited favorable MM-PBSA binding free energy estimates; however, only galicaftor maintained consistent binding poses within the PUS7 catalytic cavity across independent MD replicates. Conclusions: Galicaftor is a potential binder of the PUS7 catalytic cavity. This compound is a candidate for drug repurposing and warrants experimental evaluation to determine its interactions with PUS7."
-    },
-    {
-     "id": "https://openalex.org/W7133244826",
-     "doi": "https://doi.org/10.1371/journal.ppat.1014786",
-     "title": "Noncanonical P gene mRNA editing in Cedar virus generates a U protein that is required for efficient virion production",
-     "publication_year": 2026,
-     "authors": [
-      "Henriette Schwotzer",
-      "Patricia Schupp",
-      "Richard Küchler",
-      "Dmitry S. Ushakov",
-      "Gang Pei",
-      "Laura Rzepa",
-      "Sandra Diederich"
-     ],
-     "venue": "PLoS Pathogens",
-     "abstract": "Highly pathogenic Hendra and Nipah viruses encode accessory P gene products (C, V and W) that antagonize innate immunity and contribute to pathogenicity. Cedar virus (CedV), an apathogenic bat-borne henipavirus, is presumed to lack P gene mRNA editing and therefore is unable to express V and W proteins. Here, we identify CedV peptides originating from a frameshifted P gene open reading frame and demonstrate a previously unrecognized, noncanonical editing site at a homopolymeric adenine tract that introduces single-nucleotide A or G insertion. This mRNA editing produces a protein that we refer to as U protein, whose C-terminal domain shares sequence and predicted structural features with those of the henipavirus V protein. Recombinant CedV mutants defective in mRNA editing were only recoverable by trans-complementation and showed markedly reduced release of infectious virus in cell culture and attenuated replication in mice lacking type I interferon receptor. Our data revise the CedV gene expression models and reveal a noncanonical editing mechanism that supports the production of a U protein critical for efficient infectious virus release. These results expand the fundamental concepts of paramyxovirus gene expression and reveal an unexpected requirement for P-gene editing in efficient infectious-virus production, with implications for the evaluation of potentially high-consequence paramyxoviruses."
-    },
-    {
-     "id": "https://openalex.org/W7238799506",
-     "doi": "https://doi.org/10.1016/j.antiviral.2026.106577",
-     "title": "Replicon-based antiviral screening identifies Simeprevir and Mosnodenvir as inhibitors of Kyasanur Forest Disease virus",
-     "publication_year": 2026,
-     "authors": [
-      "Tanvi Sharad",
-      "Aditi Kanojia",
-      "Murtaj Ahamed SK",
-      "Varun Kailaje",
-      "Gudepalya Renukaiah Rudramurthy",
-      "Chandra Sekhar Gudla",
-      "Shridhar Narayanan"
-     ],
-     "venue": "Antiviral Research",
-     "abstract": ""
-    },
-    {
-     "id": "https://openalex.org/W7238821712",
-     "doi": "https://doi.org/10.1016/j.indcrop.2026.124827",
-     "title": "From decoction assembly to precision-oriented delivery: Antiviral roles of supramolecular complexes in traditional chinese medicine and food–medicine homology systems",
-     "publication_year": 2026,
-     "authors": [
-      "Jia-You Xing",
-      "Yu-Xin Xiang",
-      "Chen Yao",
-      "Heng Wang",
-      "Wei-Fei Lu",
-      "Yu-Jie Guo",
-      "Guo-Yu Yang"
-     ],
-     "venue": "Industrial Crops and Products",
-     "abstract": "Existing antiviral therapies are constrained by viral mutation, resistance, and adverse effects. Traditional Chinese medicine (TCM) and food–medicine homology (FMH) resources provide alternative therapeutic avenues, yet modern pharmacological studies frequently attribute their efficacy to isolated monomeric compounds. This reductionist perspective neglects the supramolecular assemblies formed by polyphenols, polysaccharides, proteins, and other constituents via non-covalent interactions during decoction, processing, and gastrointestinal digestion. Because such assemblies alter apparent solubility, surface charge and interfacial behaviour, they may change the chemical form in which a constituent actually reaches the mucosa, and therefore the activity attributable to a given marker compound. This review examines antiviral TCM from a supramolecular perspective. We detail the formation of these assemblies during traditional preparation and digestion, and delineate their mechanisms across the viral life cycle, including entry blockade, replication inhibition, and gut–lung mucosal defense. Furthermore, the functional properties of TCM-derived natural nanoparticles and carrier-free delivery systems are evaluated. Classical compatibility principles and processing detoxification are reconceptualized as testable structure–function relationships. Current methodological limitations in structural characterization, safety evaluation, and multi-omics integration are critically discussed. Treating the assembled state as a defined experimental variable, rather than as an uncontrolled feature of the extract, is a prerequisite for moving from empirical formulation to structure–function-guided antiviral pharmacology."
-    },
-    {
-     "id": "https://openalex.org/W7238844786",
-     "doi": "https://doi.org/10.1016/j.bbrc.2026.154927",
-     "title": "Site-agnostic binding confidence in de novo nanobody design: A structural audit of a 30,000-sequence Boltz campaign against KRAS G12D",
-     "publication_year": 2026,
-     "authors": [
-      "Kumar Viknesh",
-      "Deepali Desai",
-      "Abdulaziz S. Alothaim",
-      "Rajendran Vijayakumar",
-      "Sandeep Sharma",
-      "Lakshmi Narayanan Muthumani",
-      "Kirubhanand Chandrasekaran"
-     ],
-     "venue": "Biochemical and Biophysical Research Communications",
-     "abstract": ""
-    },
-    {
-     "id": "https://openalex.org/W7237338910",
-     "doi": "https://doi.org/10.1038/s41598-026-81067-y",
-     "title": "Exploring conjugation between Streptomyces as a tool to mobilize biosynthetic gene clusters",
-     "publication_year": 2026,
-     "authors": [
-      "Kateryna Bahriichuk",
-      "Viktoriia Rudenko",
-      "Anastasiia Botserovska",
-      "Sofiia Melnyk",
-      "Yuriy V. Rebets",
-      "Andriy N. Luzhetskyy",
-      "Bohdan O. Ostash"
-     ],
-     "venue": "Scientific Reports",
-     "abstract": "Streptomyces bacteria harbor conjugative plasmids and integrative conjugative elements that employ a unique mode of DNA transfer. It minimally requires a single FtsK-like motor protein, TraB, and a cis -acting sequence recognized by TraB, clt. Notably, clt -like sequences (clc) are also scattered over Streptomyces chromosomes, driving the co-transfer of their macrofragments along with the plasmid. This could be used to facilitate the exchange of genetic material between different streptomycete strains and even species, thus creating new opportunities for natural product discovery. Here we explored several possible avenues of use of conjugation in the context of the popular chassis strain Streptomyces albidoflavus J1074, such as plasmid and chromosomal marker mobilization, and ability to transfer across species. First, among several clc types being screened in silico, the one for TraB encoded by plasmid pIJ101 was the most abundant. Second, TraB-mediated transfer of replicative (pIJ101-based) plasmid occurred at a frequency of 10% of recipient spore titer. The efficiency of inheritance of the chromosomal marker, distant to the conjugative plasmid location within the genome, was about four orders of magnitude lower. The developed methods might be useful to produce novel J1074 genotypes. Finally, we show that the removal of native plasmid-encoded clt site and repressor gene korA led to further drop (down to 10 − 6) in conjugation efficiency, albeit did not abrogate it completely. Hence, the prospects of chromosomal clc sites for gene transfer across species deserve more attention. We discuss the challenges associated with this genetic system and possible avenues for improvement, in the context of ongoing chassis-centered natural product discovery endeavors."
+     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+     "abstract": "Protein structure prediction has advanced rapidly, but a single predicted model captures one arrangement of a protein that may adopt many. For G protein-coupled receptors (GPCRs), whose signaling depends on transitions between conformational states, the question is whether prediction methods can generate ensembles that reflect the range of structures a receptor explores. AlphaFold2 (AF2) can be steered toward structural diversity by subsampling its multiple sequence alignment (MSA) input, yet it remains unclear how the resulting ensemble compares with the conformational landscape sampled by molecular dynamics (MD) simulation: not only in which structures are produced, but in how they are distributed across conformational space. We address this by comparing AF2 ensembles at eight MSA depths against deposited apo MD simulations of five human class A GPCRs, with three replicate trajectories per receptor, using three complementary feature spaces and calibrated reference distributions. Most receptor-setting combinations assigned all predictions to one MD-derived cluster. At the 32:320 alignment cap, every prediction for four receptors exceeded the nearest-MD-frame reference threshold in 20 distance principal components. All 40 ensembles exceeded the random-frame reference for backbone torsional divergence from pooled MD, and 17 were within the reference range of contiguous 20-ns windows. Paired resampling supported improved Cartesian motion agreement at 32:320 relative to the deepest cap. A harmonic model of the MD mean exceeded the best AF2 subspace overlap in four receptors. AF2 captured selected motion features while sampling a restricted range of MD conformations."
     }
    ]
   },
@@ -3815,7 +3798,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17952,
+   "cited_by_count": 17981,
    "works": [
     {
      "id": "https://openalex.org/W7168261849",
@@ -4014,7 +3997,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 459,
+   "cited_by_count": 460,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4126,7 +4109,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 863,
+   "cited_by_count": 865,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4229,7 +4212,7 @@
      "authors": [
       "Angela C. Reaves"
      ],
-     "venue": "FIU - Digital Commons (Florida International University)",
+     "venue": "",
      "abstract": "To stay competitive, many employers are looking for creative and innovative employees to add value to their organization. However, current models of job performance overlook creative performance as an important criterion to measure in the workplace. The purpose of this dissertation is to conduct two separate but related studies on creative performance that aim to provide support that creative performance should be included in models of job performance, and ultimately included in performance evaluations in organizations. Study 1 is a meta-analysis on the relationship between creative performance and task performance, and the relationship between creative performance and organizational citizenship behavior (OCB). Overall, I found support for a medium to large corrected correlation for both the creative performance-task performance (ρ = .51) and creative performance-OCB (ρ = .49) relationships. Further, I also found that both rating-source and study location were significant moderators. Study 2 is a process model that includes creative performance alongside task performance and OCB as the outcome variables. I test a model in which both individual differences (specifically: conscientiousness, extraversion, proactive personality, and self-efficacy) and job characteristics (autonomy, feedback, and supervisor support) predict creative performance, task performance, and OCB through engagement as a mediator. In a sample of 299 employed individuals, I found that all the individual differences and job characteristics were positively correlated with all three performance criteria. I also looked at these relationships in a multiple regression framework and most of the individual differences and job characteristics still predicted the performance criteria. In the mediation analyses, I found support for engagement as a significant mediator of the individual differences-performance and job characteristics-performance relationships. Taken together, Study 1 and Study 2 support the notion that creative performance should be included in models of job performance. Implications for both researchers and practitioners alike are discussed."
     },
     {
@@ -4296,7 +4279,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 503,
+   "cited_by_count": 507,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
