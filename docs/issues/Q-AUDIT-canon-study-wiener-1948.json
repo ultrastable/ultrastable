@@ -1,0 +1,11 @@
+{
+  "id": "Q-AUDIT-canon-study-wiener-1948",
+  "title": "Q-AUDIT-canon-study-wiener-1948: docs/issues/Q-RES-CANON-wiener-1948.json has no study after 168 h",
+  "body": "**Owner:** product-manager\n**Trigger:** research --probe-canon, docs/issues/Q-RES-CANON-wiener-1948.json has no study after 168 h\n**Done check:** cmd:python3 -m foundation research --probe-canon\n**Prediction:** canon_late_steps <= 0 within 24 h\n**Out of scope:** hand-writing the paper or the post outside the loops\n**Status:** open\n\ndocs/issues/Q-RES-CANON-wiener-1948.json has no study after 168 h. Find which loop stalled (research pass, merge lane, deploy, social run), fix that loop's cause, and re-run the probe.",
+  "labels": [
+    "role:product-manager",
+    "research"
+  ],
+  "milestone": "Next",
+  "workstream": "Growth"
+}
