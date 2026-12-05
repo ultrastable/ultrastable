@@ -3,9 +3,11 @@
   "title": "Q-OUTCOME-REPLICATION-LEDGER: replication-ledger * unreadable",
   "body": "**Owner:** program-manager\n**Trigger:** outcome watch: tenant replication-ledger metric * is unreadable on the live feed\n**Done check:** cmd:python3 -m foundation outcomewatch --probe replication-ledger *\n**Status:** closed\n\nOUTCOMEWATCH-1: HTTPError: HTTP Error 404: Not Found. Feed: https://replication-ledger.ultrastable.app/api/outcomes. Repository: ultrastable/replication-ledger.\nA loop that ran and did not move this number has failed, whatever it reported. Find the loop or data path that should move `*`, repair it so the live number moves, and deploy. The item closes only when the live metric has moved (the probe reads the live feed).\n\nsize: M\n\n**Disposition:** shelved (ttl, 2026-12-03T14:17:10Z, DISPOSE-1)\n\n**Evidence:** open 6.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1). Its closing probe still runs on every fleet pass and records `fixed` when it passes; the executor retries it when its open queue is empty (every 30 days at most).\n",
   "labels": [
-    "role:program-manager",
     "agent-ready",
-    "outcome-watch"
+    "escalated",
+    "outcome-watch",
+    "p0",
+    "role:program-manager"
   ],
   "milestone": "Now",
   "workstream": "Outcomes"

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T15:04:29Z",
+ "at": "2026-12-05T15:48:10Z",
  "stalled_any": true,
  "tenants": {
   "base-rates": {
@@ -15,10 +15,10 @@
    "moving": 0
   },
   "ps": {
-   "failing": 0,
-   "failing_share": 0.0,
+   "failing": 1,
+   "failing_share": 0.25,
    "metrics": 4,
-   "moving": 0
+   "moving": 3
   },
   "replication-ledger": {
    "failing": 1,
