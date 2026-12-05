@@ -1010,6 +1010,63 @@
    "arm": "shipped",
    "kind": "event",
    "tag": "EVENT"
+  },
+  {
+   "id": "paper:powers-1973:1of2:2026-12-05",
+   "date": "2026-12-05",
+   "text": "A thermostat with no heater still has a target and a display. It just cannot control anything.\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/powers-1973",
+   "texts": {
+    "bluesky": "A thermostat with no heater still has a target and a display. It just cannot control anything.\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/powers-1973",
+    "mastodon": "Powers described behaviour as the control of what is perceived. We counted how many of our own goals have a bounded knob the system may turn, and whether its changes are read back. Neither number is good yet.\n\nUltrastable runs on Ultrastable: it writes, measures and republishes these papers from its own records. Practical Solutions is one system it runs. https://ultrastable.org\n\nhttps://ultrastable.io/research/powers-1973",
+    "linkedin": "A thermostat with no heater\n\nA goal with a target and no way to act on it is a thermostat with no heater: a number, a gauge and no control.\n\nFollowing William Powers, we counted how many of our goals have a bounded setting the system may turn, and whether its steps get judged against what they were meant to move. Both counts are still short of the target.\n\nMeasured in the system's own records: share of target goals in seed/autonomy/goals.json that have at least one bounded knob the system may turn = 0.5 (n = 8).\n\nWhy this is on my feed: Ultrastable runs on Ultrastable. Its fixes, deploys and these white papers are produced and checked by the system itself, from its own records. Practical Solutions is one example of a system it runs: a free, evidence-based catalogue of fixes for global problems that keeps its own evidence current. The subject is the example; the point is what a self-running system can do for your own work. https://ultrastable.org\n\nFull paper, method and limits: https://ultrastable.io/research/powers-1973"
+   },
+   "channels": [
+    "bluesky",
+    "mastodon",
+    "linkedin"
+   ],
+   "kind": "paper",
+   "arm": "paper",
+   "paper": "powers-1973",
+   "state": "1of2",
+   "source": "site/research-data.js",
+   "url": "https://ultrastable.io/research/powers-1973"
+  },
+  {
+   "id": "ev:pv-f497dd6dc313",
+   "date": "2026-12-05",
+   "text": "Shipped by the system itself: Count untested_function items as selfcode's own so a parked one gives way (SELFCODE-OWN-1). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-731d3c009705",
+   "date": "2026-12-05",
+   "text": "Shipped by the system itself: Retry parked items with another model and the last error (PARK-RETRY-1). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-caa00c460a7c",
+   "date": "2026-12-05",
+   "text": "Shipped by the system itself: Give the executor a steady supply of small test items (UNTESTED-FN-1). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-2d7ad39c1b42",
+   "date": "2026-12-05",
+   "text": "Shipped by the system itself: Executor model calls draw from a small daily AI reserve. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }

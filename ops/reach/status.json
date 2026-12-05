@@ -1,36 +1,36 @@
 {
  "targets": {
   "external_referrals_7d": 118,
-  "ps_page_views_7d": 190,
-  "feed_hits_7d": 24,
+  "ps_page_views_7d": 238,
+  "feed_hits_7d": 30,
   "search_referrals_7d": 62
  },
  "met_runs": {
   "external_referrals_7d": 0,
   "social_referrals_7d": 0,
   "search_referrals_7d": 0,
-  "feed_hits_7d": 1,
-  "ps_page_views_7d": 1,
+  "feed_hits_7d": 0,
+  "ps_page_views_7d": 0,
   "posts_published_7d": 0
  },
  "last": {
   "feed_entries": 40,
-  "at": "2026-12-04T22:31:32.274124+00:00",
+  "at": "2026-12-05T22:19:37.799070+00:00",
   "added": [
    {
-    "id": "ev:pv-5580dc4266f8",
+    "id": "ev:pv-f497dd6dc313",
     "arm": "shipped"
    },
    {
-    "id": "ev:pv-1ab418911907",
+    "id": "ev:pv-731d3c009705",
     "arm": "shipped"
    },
    {
-    "id": "ev:pv-dec1a8d3347a",
+    "id": "ev:pv-caa00c460a7c",
     "arm": "shipped"
    },
    {
-    "id": "ev:pv-4b45a4402b76",
+    "id": "ev:pv-2d7ad39c1b42",
     "arm": "shipped"
    }
   ],
@@ -40,8 +40,8 @@
    "external_referrals_7d": 107,
    "social_referrals_7d": 0,
    "search_referrals_7d": 55,
-   "feed_hits_7d": 41,
-   "ps_page_views_7d": 323,
+   "feed_hits_7d": 46,
+   "ps_page_views_7d": 332,
    "posts_published_7d": 0,
    "suggestions_7d": null
   },
