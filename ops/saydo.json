@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T14:39:29Z",
+ "at": "2026-12-05T15:30:07Z",
  "gaps": 7,
  "match_share": 0.987,
  "sources": {
@@ -100,14 +100,6 @@
     "id": "1380548609e6",
     "ok": true,
     "said": "Implement mergeaudit probe script to verify PR merging commits pass checks and enforce consistent merge gates. (#Q-CIFAI"
-   },
-   {
-    "did": [
-     "agents/spinoff_sweep.py"
-    ],
-    "id": "490ddca85a1f",
-    "ok": true,
-    "said": "Add functionality to agents/spinoff_sweep.py to detect and delete idle us-idea-* Workers when their associated idea is c"
    }
   ],
   "claims": [
@@ -1074,7 +1066,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 313.1 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 313.9 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1134,7 +1126,7 @@
     "ok": true
    },
    {
-    "detail": "0.643 substantive server-originated changes a day (target 1)",
+    "detail": "0.571 substantive server-originated changes a day (target 1)",
     "id": "ships-daily",
     "ok": false
    }
@@ -1143,7 +1135,7 @@
  "summary": {
   "changes": {
    "gaps": 0,
-   "total": 12
+   "total": 11
   },
   "claims": {
    "gaps": 0,
@@ -1162,5 +1154,5 @@
    "total": 2
   }
  },
- "total": 559
+ "total": 558
 }
