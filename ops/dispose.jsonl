@@ -3272,3 +3272,5 @@
 {"age_days": 13.1, "at": "2026-12-05T16:55:48Z", "disposition": "shelved", "evidence": "open 315.4 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-open-questions", "rule": "ttl", "status_before": "open"}
 {"age_days": 10.0, "at": "2026-12-05T16:55:48Z", "disposition": "shelved", "evidence": "open 241.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 10.1, "at": "2026-12-05T16:55:48Z", "disposition": "shelved", "evidence": "open 241.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
+{"age_days": 13.8, "at": "2026-12-05T17:03:36Z", "disposition": "shelved", "evidence": "open 331.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-1854", "rule": "ttl", "status_before": "open"}
+{"age_days": 8.8, "at": "2026-12-05T17:03:36Z", "disposition": "shelved", "evidence": "open 211.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-ultrastable-worklog", "rule": "ttl", "status_before": "open"}
