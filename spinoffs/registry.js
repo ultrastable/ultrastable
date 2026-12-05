@@ -4,7 +4,7 @@
 export default {
  "apps": {},
  "boards": {},
- "built_at": "2026-12-04T15:19:21Z",
+ "built_at": "2026-12-05T15:56:16Z",
  "caps": {
   "max_launches_per_day": 3,
   "max_launches_per_week": 21,
