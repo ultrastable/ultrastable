@@ -1,36 +1,4 @@
 {
- "base-rates": {
-  "feeds": [
-   "https://base-rates.ultrastable.app/feed.json"
-  ],
-  "gaps": [
-   "Open Graph title",
-   "schema.org JSON-LD",
-   "robots.txt names no sitemap",
-   "no sitemap.xml with urls",
-   "no llms.txt"
-  ],
-  "pinged": {
-   "https://base-rates.ultrastable.app/feed.json": 204
-  },
-  "url": "https://base-rates.ultrastable.app/"
- },
- "open-questions": {
-  "feeds": [
-   "https://open-questions.ultrastable.app/feed.json"
-  ],
-  "gaps": [
-   "Open Graph title",
-   "schema.org JSON-LD",
-   "robots.txt names no sitemap",
-   "no sitemap.xml with urls",
-   "no llms.txt"
-  ],
-  "pinged": {
-   "https://open-questions.ultrastable.app/feed.json": 204
-  },
-  "url": "https://open-questions.ultrastable.app/"
- },
  "practical-solutions": {
   "feeds": [
    "https://ultrastable.org/feed.xml"
@@ -51,7 +19,7 @@
    "no llms.txt"
   ],
   "pinged": {},
-  "url": "https://replication-ledger.ultrastable.app/"
+  "url": "https://replication-ledger.ultrastable.org/"
  },
  "ultrastable": {
   "feeds": [],
@@ -64,8 +32,8 @@
  },
  "unlearn": {
   "feeds": [
-   "https://unlearn.ultrastable.app/feed.xml",
-   "https://unlearn.ultrastable.app/feed.json"
+   "https://unlearn.ultrastable.org/feed.xml",
+   "https://unlearn.ultrastable.org/feed.json"
   ],
   "gaps": [
    "Open Graph title",
@@ -73,21 +41,21 @@
    "no llms.txt"
   ],
   "pinged": {
-   "https://unlearn.ultrastable.app/feed.json": 204,
-   "https://unlearn.ultrastable.app/feed.xml": 204
+   "https://unlearn.ultrastable.org/feed.json": 204,
+   "https://unlearn.ultrastable.org/feed.xml": 204
   },
-  "url": "https://unlearn.ultrastable.app/"
+  "url": "https://unlearn.ultrastable.org/"
  },
  "what-works": {
   "feeds": [
-   "https://what-works.ultrastable.app/feed.json"
+   "https://what-works.ultrastable.org/feed.json"
   ],
   "gaps": [
    "no llms.txt"
   ],
   "pinged": {
-   "https://what-works.ultrastable.app/feed.json": 204
+   "https://what-works.ultrastable.org/feed.json": 204
   },
-  "url": "https://what-works.ultrastable.app/"
+  "url": "https://what-works.ultrastable.org/"
  }
 }

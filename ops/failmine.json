@@ -1,85 +1,49 @@
 {
  "schema": "ultrastable-failmine/1",
- "at": "2026-12-05T14:42:12Z",
- "events": 568,
- "open": 103,
- "signatures": 195,
- "recurrence_rate": 0.657,
- "mttr_hours_mean": 62.9,
- "mttr_hours_median": 11.6,
- "remediated": 465,
+ "at": "2026-11-25T16:00:24Z",
+ "events": 255,
+ "open": 12,
+ "signatures": 66,
+ "recurrence_rate": 0.741,
+ "mttr_hours_mean": 26.0,
+ "mttr_hours_median": 7.7,
+ "remediated": 243,
  "classes": [
   {
-   "class": "pr-stuck",
-   "events": 173,
-   "open": 1,
-   "signatures": 4,
-   "root_cause": "nothing server-side owns the PR after the session that opened it ends",
-   "owner": "seed/worker/src/sweeper.js lane",
-   "failure_mode": "fm-waiting-on-person"
-  },
-  {
    "class": "merge-conflict",
-   "events": 133,
-   "open": 1,
-   "signatures": 6,
+   "events": 84,
+   "open": 2,
+   "signatures": 3,
    "root_cause": "two writers change one generated or append-only file and the second PR cannot apply",
    "owner": "scripts/resolve_generated.py, scripts/no_markers.py",
    "failure_mode": "fm-lane-rebase-wedge"
   },
   {
+   "class": "pr-stuck",
+   "events": 78,
+   "open": 2,
+   "signatures": 2,
+   "root_cause": "nothing server-side owns the PR after the session that opened it ends",
+   "owner": "seed/worker/src/sweeper.js lane",
+   "failure_mode": "fm-waiting-on-person"
+  },
+  {
    "class": "ci-red",
-   "events": 115,
-   "open": 21,
-   "signatures": 96,
+   "events": 50,
+   "open": 7,
+   "signatures": 50,
    "root_cause": "a change merged or main moved while a check was red",
    "owner": "foundation/redmain.py",
    "failure_mode": "fm-tests-red"
   },
   {
-   "class": "other",
-   "events": 42,
-   "open": 41,
-   "signatures": 36,
-   "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
-   "owner": "foundation/failmine.py",
-   "failure_mode": null
-  },
-  {
    "class": "gate-skipped",
-   "events": 37,
+   "events": 23,
    "open": 0,
    "signatures": 1,
    "root_cause": "a merge path reads mergeable_state instead of a green full checks run",
    "owner": "foundation/mergeaudit.py, green guard",
    "failure_mode": "fm-merge-without-checks"
-  },
-  {
-   "class": "loop-stalled",
-   "events": 23,
-   "open": 17,
-   "signatures": 19,
-   "root_cause": "a loop has one trigger and that trigger did not fire",
-   "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
-   "failure_mode": "fm-clock-silent"
-  },
-  {
-   "class": "quota-governor",
-   "events": 18,
-   "open": 14,
-   "signatures": 16,
-   "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
-   "owner": "seed/worker/src/budget.js soft throttle",
-   "failure_mode": null
-  },
-  {
-   "class": "credential",
-   "events": 13,
-   "open": 6,
-   "signatures": 13,
-   "root_cause": "a credential lapses with no renewal probe ahead of expiry",
-   "owner": "foundation/credwatch.py, seed/worker/src/auth/",
-   "failure_mode": null
   },
   {
    "class": "tick-step-failed",
@@ -91,47 +55,74 @@
    "failure_mode": "fm-clock-silent"
   },
   {
-   "class": "trivial-change",
+   "class": "credential",
+   "events": 4,
+   "open": 1,
+   "signatures": 4,
+   "root_cause": "a credential lapses with no renewal probe ahead of expiry",
+   "owner": "foundation/credwatch.py, seed/worker/src/auth/",
+   "failure_mode": null
+  },
+  {
+   "class": "loop-stalled",
    "events": 2,
-   "open": 2,
+   "open": 0,
    "signatures": 2,
-   "root_cause": "a generator or bot commits volatile values instead of behaviour",
-   "owner": "foundation/substance.py",
+   "root_cause": "a loop has one trigger and that trigger did not fire",
+   "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
+   "failure_mode": "fm-clock-silent"
+  },
+  {
+   "class": "other",
+   "events": 1,
+   "open": 0,
+   "signatures": 1,
+   "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
+   "owner": "foundation/failmine.py",
+   "failure_mode": null
+  },
+  {
+   "class": "quota-governor",
+   "events": 1,
+   "open": 0,
+   "signatures": 1,
+   "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
+   "owner": "seed/worker/src/budget.js soft throttle",
    "failure_mode": null
   }
  ],
  "recurring": [
   {
-   "sig": "5f8b2445f4",
-   "class": "pr-stuck",
-   "signature": "ol-pr land or supersede pull request ci",
-   "count": 159,
-   "open": 0,
-   "last": "2026-12-03T05:10:16Z",
+   "sig": "0f61587b9e",
+   "class": "merge-conflict",
+   "signature": "ol-pr land or supersede pull request conflict",
+   "count": 82,
+   "open": 2,
+   "last": "2026-11-25T15:43:11Z",
    "ids": [
-    "OL-PR-3266",
-    "OL-PR-3268",
-    "OL-PR-3290",
-    "OL-PR-3344",
-    "OL-PR-3378",
-    "OL-PR-3402"
+    "OL-PR-2022",
+    "OL-PR-2055",
+    "OL-PR-2085",
+    "OL-PR-2108",
+    "OL-PR-2112",
+    "OL-PR-2116"
    ],
    "disposition": "incident"
   },
   {
-   "sig": "0f61587b9e",
-   "class": "merge-conflict",
-   "signature": "ol-pr land or supersede pull request conflict",
-   "count": 128,
-   "open": 0,
-   "last": "2026-12-02T05:00:55Z",
+   "sig": "5f8b2445f4",
+   "class": "pr-stuck",
+   "signature": "ol-pr land or supersede pull request ci",
+   "count": 68,
+   "open": 2,
+   "last": "2026-11-25T15:32:52Z",
    "ids": [
-    "OL-PR-2931",
-    "OL-PR-3105",
-    "OL-PR-3116",
-    "OL-PR-3119",
-    "OL-PR-3122",
-    "OL-PR-3273"
+    "OL-PR-2053",
+    "OL-PR-2054",
+    "OL-PR-2087",
+    "OL-PR-2099",
+    "OL-PR-2101",
+    "OL-PR-2113"
    ],
    "disposition": "incident"
   },
@@ -139,33 +130,16 @@
    "sig": "7f3c1db956",
    "class": "gate-skipped",
    "signature": "q-cifail-mergeaudit pr merged without a green checks",
-   "count": 37,
+   "count": 23,
    "open": 0,
-   "last": "2026-12-02T20:07:21Z",
+   "last": "2026-11-22T13:26:40Z",
    "ids": [
-    "Q-CIFAIL-mergeaudit-3140",
-    "Q-CIFAIL-mergeaudit-3117",
-    "Q-CIFAIL-mergeaudit-3144",
-    "Q-CIFAIL-mergeaudit-3209",
-    "Q-CIFAIL-mergeaudit-3212",
-    "Q-CIFAIL-mergeaudit-3367"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "be3e6aaca8",
-   "class": "ci-red",
-   "signature": "q-audit audit merged pr",
-   "count": 17,
-   "open": 0,
-   "last": "2026-11-27T12:41:41Z",
-   "ids": [
-    "Q-AUDIT-2718",
-    "Q-AUDIT-2722",
-    "Q-AUDIT-2742",
-    "Q-AUDIT-2752",
-    "Q-AUDIT-2765",
-    "Q-AUDIT-2790"
+    "Q-CIFAIL-mergeaudit-1851",
+    "Q-CIFAIL-mergeaudit-1854",
+    "Q-CIFAIL-mergeaudit-1876",
+    "Q-CIFAIL-mergeaudit-1885",
+    "Q-CIFAIL-mergeaudit-1894",
+    "Q-CIFAIL-mergeaudit-1936"
    ],
    "disposition": "incident"
   },
@@ -173,16 +147,16 @@
    "sig": "39caaf9374",
    "class": "pr-stuck",
    "signature": "ol-pr land or supersede pull request needs",
-   "count": 12,
+   "count": 10,
    "open": 0,
-   "last": "2026-12-01T22:49:11Z",
+   "last": "2026-11-21T08:19:47Z",
    "ids": [
+    "OL-PR-694",
+    "OL-PR-709",
     "OL-PR-710",
     "OL-PR-737",
     "OL-PR-812",
-    "OL-PR-841",
-    "OL-PR-2127",
-    "OL-PR-3114"
+    "OL-PR-841"
    ],
    "disposition": "incident"
   },
@@ -218,147 +192,15 @@
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T18"
    ],
    "disposition": "incident"
-  },
-  {
-   "sig": "5585760d42",
-   "class": "ci-red",
-   "signature": "pr age bound open closable stale unmeasured",
-   "count": 4,
-   "open": 4,
-   "last": "2026-12-04T06:40:06Z",
-   "ids": [
-    "audit-pr-age-bound-2026-11-27T15:54:05Z",
-    "audit-pr-age-bound-2026-11-28T14:51:59Z",
-    "audit-pr-age-bound-2026-11-30T17:46:35Z",
-    "audit-pr-age-bound-2026-12-04T06:40:06Z"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "95160dac44",
-   "class": "loop-stalled",
-   "signature": "selftest workflows last scheduled runs all failed silent loop stop ultrastable practical solutions github",
-   "count": 4,
-   "open": 4,
-   "last": "2026-11-28T14:50:00Z",
-   "ids": [
-    "audit-selftest-workflows-2026-11-25T21:07:12Z",
-    "audit-selftest-workflows-2026-11-26T16:01:07Z",
-    "audit-selftest-workflows-2026-11-27T15:52:22Z",
-    "audit-selftest-workflows-2026-11-28T14:50:00Z"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "55856f7a43",
-   "class": "other",
-   "signature": "temporal drift t file research papers md stood for runs research papers md edited",
-   "count": 3,
-   "open": 3,
-   "last": "2026-12-04T06:35:18Z",
-   "ids": [
-    "audit-temporal-drift-2026-12-02T00:34:23Z",
-    "audit-temporal-drift-2026-12-03T05:49:18Z",
-    "audit-temporal-drift-2026-12-04T06:35:18Z"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "d9352b321a",
-   "class": "other",
-   "signature": "content drift trastable org megaproject cost overrun text is characters https base rates ultrastable",
-   "count": 3,
-   "open": 3,
-   "last": "2026-12-03T05:55:05Z",
-   "ids": [
-    "audit-content-drift-2026-11-28T14:51:57Z",
-    "audit-content-drift-2026-11-30T17:46:32Z",
-    "audit-content-drift-2026-12-03T05:55:05Z"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "3b7eef409f",
-   "class": "loop-stalled",
-   "signature": "seed autonomous watchdog gh failing watchdog stopped live changes failing redmain failing tenant deploy",
-   "count": 2,
-   "open": 2,
-   "last": "2026-12-04T06:35:39Z",
-   "ids": [
-    "audit-seed-autonomous-2026-12-03T05:49:42Z",
-    "audit-seed-autonomous-2026-12-04T06:35:39Z"
-   ],
-   "disposition": "mutate"
-  },
-  {
-   "sig": "632e45ead5",
-   "class": "other",
-   "signature": "fleet contract uestions ultrastable org the registry reads the system at https open questions",
-   "count": 2,
-   "open": 2,
-   "last": "2026-12-03T05:55:02Z",
-   "ids": [
-    "audit-fleet-contract-2026-11-30T17:46:27Z",
-    "audit-fleet-contract-2026-12-03T05:55:02Z"
-   ],
-   "disposition": "mutate"
-  },
-  {
-   "sig": "af074f2249",
-   "class": "quota-governor",
-   "signature": "d growth mit breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 2,
-   "open": 2,
-   "last": "2026-12-02T00:39:15Z",
-   "ids": [
-    "audit-d1-growth-2026-11-27T15:54:01Z",
-    "audit-d1-growth-2026-12-02T00:39:15Z"
-   ],
-   "disposition": "mutate"
-  },
-  {
-   "sig": "b84abf8b01",
-   "class": "quota-governor",
-   "signature": "cost runaway mit breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 2,
-   "open": 2,
-   "last": "2026-12-02T00:39:15Z",
-   "ids": [
-    "audit-cost-runaway-2026-11-27T15:54:01Z",
-    "audit-cost-runaway-2026-12-02T00:39:15Z"
-   ],
-   "disposition": "mutate"
-  },
-  {
-   "sig": "c706da2f45",
-   "class": "other",
-   "signature": "temporal drift eline of a day x hotspot file site saydo data js stood",
-   "count": 2,
-   "open": 2,
-   "last": "2026-11-28T14:46:08Z",
-   "ids": [
-    "audit-temporal-drift-2026-11-27T15:49:00Z",
-    "audit-temporal-drift-2026-11-28T14:46:08Z"
-   ],
-   "disposition": "mutate"
   }
  ],
- "discovered": [
-  "fm-discovered-55856f7a43"
- ],
+ "discovered": [],
  "escalated": [
-  "Q-RECUR-5f8b2445f4",
   "Q-RECUR-0f61587b9e",
+  "Q-RECUR-5f8b2445f4",
   "Q-RECUR-7f3c1db956",
   "Q-RECUR-39caaf9374",
-  "Q-RECUR-5585760d42",
-  "Q-RECUR-95160dac44",
-  "Q-RECUR-55856f7a43",
-  "Q-RECUR-d9352b321a",
-  "Q-RECUR-3b7eef409f",
-  "Q-RECUR-632e45ead5",
-  "Q-RECUR-af074f2249",
-  "Q-RECUR-b84abf8b01",
-  "Q-RECUR-c706da2f45"
+  "Q-RECUR-9ead069526",
+  "Q-RECUR-b680afd12d"
  ]
 }
