@@ -3345,3 +3345,4 @@
 {"age_days": 0.3, "at": "2026-12-05T22:04:00Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-COVERAGE-MANAGER-RESEARCH-PUBLISHER", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-05T22:04:00Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-COVERAGE-MANAGER-STAFF", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-05T22:04:00Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-COVERAGE-WORKFLOW-ULTRASTABLE-ULTRASTABLE-EXECUTOR-YML", "rule": "ttl", "status_before": "open"}
+{"age_days": 12.3, "at": "2026-12-05T22:12:49Z", "disposition": "shelved", "evidence": "open 294.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-practical-solutions-gapscan", "rule": "ttl", "status_before": "open"}
