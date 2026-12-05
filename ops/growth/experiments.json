@@ -18,7 +18,8 @@
    "predicted_pct": 10,
    "started": "2026-11-21T15:19:17Z",
    "check_after_days": 7,
-   "verdict": null
+   "verdict": "unmeasured",
+   "reviewed": "2026-12-05T10:43:36Z"
   },
   {
    "item": "Q-GROW-CASE-STUDY",
@@ -27,7 +28,8 @@
    "predicted_pct": 10,
    "started": "2026-11-21T15:19:17Z",
    "check_after_days": 7,
-   "verdict": null
+   "verdict": "unmeasured",
+   "reviewed": "2026-12-05T10:43:36Z"
   },
   {
    "item": "Q-GROW-CHANGELOG-FEED",
@@ -36,7 +38,8 @@
    "predicted_pct": 15,
    "started": "2026-11-21T15:19:17Z",
    "check_after_days": 7,
-   "verdict": null
+   "verdict": "unmeasured",
+   "reviewed": "2026-12-05T10:43:36Z"
   },
   {
    "item": "Q-GROW-DEMO-DASHBOARD",
@@ -45,7 +48,8 @@
    "predicted_pct": 10,
    "started": "2026-11-21T15:19:17Z",
    "check_after_days": 7,
-   "verdict": null
+   "verdict": "unmeasured",
+   "reviewed": "2026-12-05T10:43:36Z"
   },
   {
    "item": "Q-GROW-front-door-example-systems",
@@ -54,7 +58,8 @@
    "predicted_pct": 15,
    "started": "2026-11-21T15:19:17Z",
    "check_after_days": 7,
-   "verdict": null
+   "verdict": "unmeasured",
+   "reviewed": "2026-12-05T10:43:36Z"
   },
   {
    "item": "Q-GROW-adaptive-follow-ups",
@@ -63,7 +68,9 @@
    "predicted_pct": 15,
    "started": "2026-11-25T17:21:19Z",
    "check_after_days": 7,
-   "verdict": null
+   "verdict": "replace",
+   "moved_pct": -29.7,
+   "reviewed": "2026-12-05T10:43:36Z"
   },
   {
    "item": "Q-GROW-shorter-pilot-form",
@@ -72,7 +79,9 @@
    "predicted_pct": 15,
    "started": "2026-11-25T17:21:19Z",
    "check_after_days": 7,
-   "verdict": null
+   "verdict": "kept",
+   "moved_pct": 34.6,
+   "reviewed": "2026-12-05T10:43:36Z"
   }
  ]
 }
