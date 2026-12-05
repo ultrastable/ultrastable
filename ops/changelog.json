@@ -9,12 +9,42 @@
   "external": "a signal from outside (scout finding, funder reply, competitor change)"
  },
  "counts_by_origin": {
-  "agent": 127,
-  "loop": 24,
+  "agent": 128,
+  "loop": 23,
   "owner": 46,
   "system": 3
  },
  "entries": [
+  {
+   "id": "pv-661cbc19350e",
+   "at": "2026-12-05T16:01:20Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #3821",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-283ec004e8a2",
+   "at": "2026-12-05T16:01:17Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "pr",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "spinoff: portfolio tick (#3821)",
+   "affected": [
+    "ops",
+    "site",
+    "spinoffs"
+   ],
+   "effect": "kept"
+  },
   {
    "id": "pv-ebe60d5dd385",
    "at": "2026-12-04T15:21:18Z",
@@ -3238,35 +3268,6 @@
     "ops",
     "tests"
    ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-5e4b26f5bb06",
-   "at": "2026-11-27T06:19:16Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "Implement active hard-limit regulation in free-tier meter config to automatically divert spend on breach and ensure the closing probe fails while out of bounds. (#Q-ULTRA-free-tier-meter-spend-REDESIG",
-   "affected": [
-    "actions-budget.json",
-    "docs",
-    "doctrine",
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-56fe965286ac",
-   "at": "2026-11-27T05:21:23Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "redmain: repair a red deploy gate (#2646)",
-   "affected": [],
    "effect": "kept"
   }
  ]
