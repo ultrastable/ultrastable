@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T19:49:06Z",
+ "at": "2026-12-05T20:39:31Z",
  "gaps": 7,
  "match_share": 0.987,
  "sources": {
@@ -71,27 +71,6 @@
     "id": "96e38e8c0ab1",
     "ok": true,
     "said": "Fix the root cause of recurring gate-skipped failures by changing the merge audit to read the full checks run status ins"
-   },
-   {
-    "did": [
-     "seed/worker/src/sweeper.js",
-     "tests/test_sweeper.js"
-    ],
-    "id": "611a809fdc5a",
-    "ok": true,
-    "said": "Raise hard error in GH helper on bad status to prevent silent failures and stuck loops (#Q-RECUR-5f8b2445f4) (#1851)"
-   },
-   {
-    "did": [
-     "scripts/check_readmes.py",
-     "scripts/resolve_generated.py",
-     "seed/scripts/check_readmes.py",
-     "seed/worker/src/redmain.js",
-     "seed/worker/test/redmain.test.js"
-    ],
-    "id": "a085f5107c39",
-    "ok": true,
-    "said": "Modify resolve_generated.py to handle concurrent writes to generated files by using a locking mechanism. (#Q-RECUR-0f615"
    }
   ],
   "claims": [
@@ -1058,7 +1037,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 318.2 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 319.1 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1118,7 +1097,7 @@
     "ok": true
    },
    {
-    "detail": "0.5 substantive server-originated changes a day (target 1)",
+    "detail": "0.357 substantive server-originated changes a day (target 1)",
     "id": "ships-daily",
     "ok": false
    }
@@ -1127,7 +1106,7 @@
  "summary": {
   "changes": {
    "gaps": 0,
-   "total": 10
+   "total": 8
   },
   "claims": {
    "gaps": 0,
@@ -1146,5 +1125,5 @@
    "total": 2
   }
  },
- "total": 557
+ "total": 555
 }

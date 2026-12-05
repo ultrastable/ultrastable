@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T19:47:13Z",
+ "at": "2026-12-05T20:37:32Z",
  "days": 730,
  "drills": {
   "actions-billing": {
@@ -145,7 +145,7 @@
  "release_horizon_p10": 730,
  "runs": 200,
  "self_commits": {
-  "all": 10,
+  "all": 8,
   "latest": [
    {
     "lines": 2,
@@ -173,11 +173,11 @@
     "title": "Implement active hard-limit regulation in free-tier meter config to automatically divert spend on br"
    }
   ],
-  "substantive": 7,
+  "substantive": 5,
   "window_days": 14
  },
- "self_rate_per_day": 0.5,
- "self_releases_year_p50": 124.1,
+ "self_rate_per_day": 0.357,
+ "self_releases_year_p50": 88.6,
  "sensitivity": {
   "base": {
    "p10": 730,
