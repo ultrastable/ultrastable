@@ -1,3 +1,6 @@
 {
- "product-manager": 0.75
+ "infrastructure-manager": 1.25,
+ "operations": 1.25,
+ "product-manager": 1.25,
+ "uiux-manager": 1.25
 }

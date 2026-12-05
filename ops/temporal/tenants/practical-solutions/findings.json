@@ -173,7 +173,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (15.1 d)",
+   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (16.2 d)",
    "prediction": "untouched briefs fall below 1 within 7 days",
    "files": [
     "ledger/briefs/child-survival-SLB.md",
@@ -183,8 +183,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-26T16:51:39Z",
-   "last_seen": "2026-12-04T14:47:59Z",
-   "runs": 8,
+   "last_seen": "2026-12-05T15:35:10Z",
+   "runs": 9,
    "item": "Q-TEMPORAL-3477ae4eee",
    "reopened": 0
   },
@@ -279,7 +279,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (14.0 d)",
+   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (15.0 d)",
    "prediction": "untouched candidate-problems fall below 0 within 7 days",
    "files": [
     "ledger/problem-bank.json"
@@ -287,8 +287,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-27T16:37:30Z",
-   "last_seen": "2026-12-04T14:47:59Z",
-   "runs": 7,
+   "last_seen": "2026-12-05T15:35:10Z",
+   "runs": 8,
    "item": "Q-TEMPORAL-932e9c4a09",
    "reopened": 0
   },
@@ -320,17 +320,16 @@
    "area": "tools",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "decay: 3 commits in 3 days after 168 in the 14 days before (12.0 a day)",
-   "prediction": "area tools gets at least 18 commits in 3 days within 7 days",
+   "evidence": "decay: 1 commits in 3 days after 110 in the 14 days before (7.9 a day)",
+   "prediction": "area tools gets at least 12 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
-   "status": "settled",
-   "first_seen": "2026-11-29T15:31:30Z",
-   "last_seen": "2026-11-30T19:05:44Z",
-   "runs": 2,
-   "item": "Q-TEMPORAL-7cddbbbd11",
-   "reopened": 0,
-   "settled_at": "2026-12-02T02:18:19Z"
+   "status": "open",
+   "first_seen": "2026-12-05T15:35:10Z",
+   "last_seen": "2026-12-05T15:35:10Z",
+   "runs": 1,
+   "item": "Q-TEMPORAL-7cddbbbd11-r1",
+   "reopened": 1
   },
   "55c354d3c4": {
    "id": "55c354d3c4",
@@ -339,17 +338,16 @@
    "area": "ux",
    "advocate": "uiux-manager",
    "severity": "act",
-   "evidence": "decay: 1 commits in 3 days after 61 in the 14 days before (4.4 a day)",
-   "prediction": "area ux gets at least 7 commits in 3 days within 7 days",
+   "evidence": "decay: 1 commits in 3 days after 35 in the 14 days before (2.5 a day)",
+   "prediction": "area ux gets at least 4 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
-   "status": "settled",
-   "first_seen": "2026-11-29T15:31:30Z",
-   "last_seen": "2026-11-30T19:05:44Z",
-   "runs": 2,
-   "item": "Q-TEMPORAL-55c354d3c4",
-   "reopened": 0,
-   "settled_at": "2026-12-02T02:18:19Z"
+   "status": "open",
+   "first_seen": "2026-12-05T15:35:10Z",
+   "last_seen": "2026-12-05T15:35:10Z",
+   "runs": 1,
+   "item": "Q-TEMPORAL-55c354d3c4-r1",
+   "reopened": 1
   },
   "01bb7480cb": {
    "id": "01bb7480cb",
@@ -358,17 +356,16 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "decay: 1 commits in 3 days after 90 in the 14 days before (6.4 a day)",
-   "prediction": "area workflows gets at least 10 commits in 3 days within 7 days",
+   "evidence": "decay: 1 commits in 3 days after 60 in the 14 days before (4.3 a day)",
+   "prediction": "area workflows gets at least 6 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
-   "status": "settled",
-   "first_seen": "2026-11-29T15:31:30Z",
-   "last_seen": "2026-11-30T19:05:44Z",
-   "runs": 2,
+   "status": "open",
+   "first_seen": "2026-12-05T15:35:10Z",
+   "last_seen": "2026-12-05T15:35:10Z",
+   "runs": 1,
    "item": "Q-TEMPORAL-01bb7480cb",
-   "reopened": 0,
-   "settled_at": "2026-12-02T02:18:19Z"
+   "reopened": 1
   },
   "8806bd4059": {
    "id": "8806bd4059",
@@ -377,17 +374,16 @@
    "area": "root",
    "advocate": "product-manager",
    "severity": "act",
-   "evidence": "decay: 1 commits in 3 days after 41 in the 14 days before (2.9 a day)",
+   "evidence": "decay: 1 commits in 3 days after 37 in the 14 days before (2.6 a day)",
    "prediction": "area root gets at least 4 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
-   "status": "settled",
-   "first_seen": "2026-11-30T19:05:44Z",
-   "last_seen": "2026-11-30T19:05:44Z",
+   "status": "open",
+   "first_seen": "2026-12-05T15:35:10Z",
+   "last_seen": "2026-12-05T15:35:10Z",
    "runs": 1,
    "item": "Q-TEMPORAL-8806bd4059",
-   "reopened": 0,
-   "settled_at": "2026-12-02T02:18:19Z"
+   "reopened": 1
   },
   "9595c346d2": {
    "id": "9595c346d2",
@@ -402,12 +398,13 @@
     "data/plans.json"
    ],
    "last_good": null,
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-02T02:18:19Z",
    "last_seen": "2026-12-04T14:47:59Z",
    "runs": 3,
    "item": "Q-TEMPORAL-9595c346d2",
-   "reopened": 0
+   "reopened": 0,
+   "settled_at": "2026-12-05T15:35:10Z"
   },
   "00ac02213d": {
    "id": "00ac02213d",
@@ -416,7 +413,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "watch",
-   "evidence": "ledger/plans.json edited 41 times in 3 days (outside generated and ledger paths)",
+   "evidence": "ledger/plans.json edited 16 times in 3 days (outside generated and ledger paths)",
    "prediction": "ledger/plans.json is edited at most 5 times in 3 days within 7 days",
    "files": [
     "ledger/plans.json"
@@ -424,8 +421,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:19Z",
-   "last_seen": "2026-12-04T14:47:59Z",
-   "runs": 3,
+   "last_seen": "2026-12-05T15:35:10Z",
+   "runs": 4,
    "item": "Q-TEMPORAL-00ac02213d",
    "reopened": 0
   },
@@ -436,7 +433,7 @@
    "area": "worker",
    "advocate": "operations",
    "severity": "watch",
-   "evidence": "worker/src/content-dates.gen.js edited 28 times in 3 days (outside generated and ledger paths)",
+   "evidence": "worker/src/content-dates.gen.js edited 10 times in 3 days (outside generated and ledger paths)",
    "prediction": "worker/src/content-dates.gen.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "worker/src/content-dates.gen.js"
@@ -444,8 +441,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:19Z",
-   "last_seen": "2026-12-04T14:47:59Z",
-   "runs": 3,
+   "last_seen": "2026-12-05T15:35:10Z",
+   "runs": 4,
    "item": "Q-TEMPORAL-ecbeb719db",
    "reopened": 0
   },
@@ -456,7 +453,7 @@
    "area": "worker",
    "advocate": "operations",
    "severity": "watch",
-   "evidence": "worker/src/links.gen.js edited 29 times in 3 days (outside generated and ledger paths)",
+   "evidence": "worker/src/links.gen.js edited 16 times in 3 days (outside generated and ledger paths)",
    "prediction": "worker/src/links.gen.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "worker/src/links.gen.js"
@@ -464,9 +461,9 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:19Z",
-   "last_seen": "2026-12-04T14:47:59Z",
-   "runs": 3,
-   "item": null,
+   "last_seen": "2026-12-05T15:35:10Z",
+   "runs": 4,
+   "item": "Q-TEMPORAL-ff8f1fd5c0",
    "reopened": 0
   },
   "9d339148cf": {
@@ -480,12 +477,13 @@
    "prediction": "area data recent_rate returns below 3.0x baseline within 7 days",
    "files": [],
    "last_good": null,
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-03T07:10:45Z",
    "last_seen": "2026-12-04T14:47:59Z",
    "runs": 2,
    "item": null,
-   "reopened": 0
+   "reopened": 0,
+   "settled_at": "2026-12-05T15:35:10Z"
   }
  },
  "settled": [
@@ -624,6 +622,22 @@
    "first_seen": "2026-11-30T19:05:44Z",
    "settled_at": "2026-12-02T02:18:19Z",
    "runs": 1
+  },
+  {
+   "id": "9595c346d2",
+   "kind": "hotspot",
+   "subject": "file:data/plans.json",
+   "first_seen": "2026-12-02T02:18:19Z",
+   "settled_at": "2026-12-05T15:35:10Z",
+   "runs": 3
+  },
+  {
+   "id": "9d339148cf",
+   "kind": "hotspot",
+   "subject": "area:data",
+   "first_seen": "2026-12-03T07:10:45Z",
+   "settled_at": "2026-12-05T15:35:10Z",
+   "runs": 2
   }
  ]
 }
