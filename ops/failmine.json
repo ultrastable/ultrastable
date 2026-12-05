@@ -1,13 +1,13 @@
 {
  "schema": "ultrastable-failmine/1",
- "at": "2026-12-04T06:19:47Z",
- "events": 558,
- "open": 94,
- "signatures": 188,
- "recurrence_rate": 0.663,
- "mttr_hours_mean": 61.4,
- "mttr_hours_median": 10.7,
- "remediated": 464,
+ "at": "2026-12-05T14:42:12Z",
+ "events": 568,
+ "open": 103,
+ "signatures": 195,
+ "recurrence_rate": 0.657,
+ "mttr_hours_mean": 62.9,
+ "mttr_hours_median": 11.6,
+ "remediated": 465,
  "classes": [
   {
    "class": "pr-stuck",
@@ -29,18 +29,18 @@
   },
   {
    "class": "ci-red",
-   "events": 112,
-   "open": 19,
-   "signatures": 94,
+   "events": 115,
+   "open": 21,
+   "signatures": 96,
    "root_cause": "a change merged or main moved while a check was red",
    "owner": "foundation/redmain.py",
    "failure_mode": "fm-tests-red"
   },
   {
    "class": "other",
-   "events": 39,
-   "open": 38,
-   "signatures": 34,
+   "events": 42,
+   "open": 41,
+   "signatures": 36,
    "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
    "owner": "foundation/failmine.py",
    "failure_mode": null
@@ -56,18 +56,18 @@
   },
   {
    "class": "loop-stalled",
-   "events": 21,
-   "open": 15,
-   "signatures": 18,
+   "events": 23,
+   "open": 17,
+   "signatures": 19,
    "root_cause": "a loop has one trigger and that trigger did not fire",
    "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
    "failure_mode": "fm-clock-silent"
   },
   {
    "class": "quota-governor",
-   "events": 16,
-   "open": 12,
-   "signatures": 14,
+   "events": 18,
+   "open": 14,
+   "signatures": 16,
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "seed/worker/src/budget.js soft throttle",
    "failure_mode": null
@@ -220,6 +220,21 @@
    "disposition": "incident"
   },
   {
+   "sig": "5585760d42",
+   "class": "ci-red",
+   "signature": "pr age bound open closable stale unmeasured",
+   "count": 4,
+   "open": 4,
+   "last": "2026-12-04T06:40:06Z",
+   "ids": [
+    "audit-pr-age-bound-2026-11-27T15:54:05Z",
+    "audit-pr-age-bound-2026-11-28T14:51:59Z",
+    "audit-pr-age-bound-2026-11-30T17:46:35Z",
+    "audit-pr-age-bound-2026-12-04T06:40:06Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "95160dac44",
    "class": "loop-stalled",
    "signature": "selftest workflows last scheduled runs all failed silent loop stop ultrastable practical solutions github",
@@ -235,16 +250,16 @@
    "disposition": "incident"
   },
   {
-   "sig": "5585760d42",
-   "class": "ci-red",
-   "signature": "pr age bound open closable stale unmeasured",
+   "sig": "55856f7a43",
+   "class": "other",
+   "signature": "temporal drift t file research papers md stood for runs research papers md edited",
    "count": 3,
    "open": 3,
-   "last": "2026-11-30T17:46:35Z",
+   "last": "2026-12-04T06:35:18Z",
    "ids": [
-    "audit-pr-age-bound-2026-11-27T15:54:05Z",
-    "audit-pr-age-bound-2026-11-28T14:51:59Z",
-    "audit-pr-age-bound-2026-11-30T17:46:35Z"
+    "audit-temporal-drift-2026-12-02T00:34:23Z",
+    "audit-temporal-drift-2026-12-03T05:49:18Z",
+    "audit-temporal-drift-2026-12-04T06:35:18Z"
    ],
    "disposition": "incident"
   },
@@ -263,15 +278,15 @@
    "disposition": "incident"
   },
   {
-   "sig": "55856f7a43",
-   "class": "other",
-   "signature": "temporal drift t file research papers md stood for runs research papers md edited",
+   "sig": "3b7eef409f",
+   "class": "loop-stalled",
+   "signature": "seed autonomous watchdog gh failing watchdog stopped live changes failing redmain failing tenant deploy",
    "count": 2,
    "open": 2,
-   "last": "2026-12-03T05:49:18Z",
+   "last": "2026-12-04T06:35:39Z",
    "ids": [
-    "audit-temporal-drift-2026-12-02T00:34:23Z",
-    "audit-temporal-drift-2026-12-03T05:49:18Z"
+    "audit-seed-autonomous-2026-12-03T05:49:42Z",
+    "audit-seed-autonomous-2026-12-04T06:35:39Z"
    ],
    "disposition": "mutate"
   },
@@ -329,18 +344,18 @@
   }
  ],
  "discovered": [
-  "fm-discovered-d9352b321a"
+  "fm-discovered-55856f7a43"
  ],
  "escalated": [
   "Q-RECUR-5f8b2445f4",
   "Q-RECUR-0f61587b9e",
   "Q-RECUR-7f3c1db956",
-  "Q-RECUR-be3e6aaca8",
   "Q-RECUR-39caaf9374",
-  "Q-RECUR-95160dac44",
   "Q-RECUR-5585760d42",
-  "Q-RECUR-d9352b321a",
+  "Q-RECUR-95160dac44",
   "Q-RECUR-55856f7a43",
+  "Q-RECUR-d9352b321a",
+  "Q-RECUR-3b7eef409f",
   "Q-RECUR-632e45ead5",
   "Q-RECUR-af074f2249",
   "Q-RECUR-b84abf8b01",

@@ -44,7 +44,7 @@
  "canon-late": {
   "status": "fail",
   "signature": "d10b36aa74a5",
-  "streak": 2,
+  "streak": 3,
   "since": "2026-12-03T05:55:13Z"
  },
  "classes-complete": {
@@ -56,7 +56,7 @@
  "clock-measured": {
   "status": "fail",
   "signature": "4f323525c5e7",
-  "streak": 4,
+  "streak": 5,
   "since": "2026-11-26T16:03:02Z"
  },
  "code-agent-ladder": {
@@ -74,12 +74,12 @@
  "content-drift": {
   "status": "fail",
   "signature": "58095337930e",
-  "streak": 2,
+  "streak": 3,
   "since": "2026-11-26T16:03:01Z"
  },
  "cost-runaway": {
   "status": "fail",
-  "signature": "e6d9111e5ad9",
+  "signature": "f82b2379a710",
   "streak": 1,
   "since": "2026-11-26T16:03:00Z"
  },
@@ -91,7 +91,7 @@
  },
  "d1-growth": {
   "status": "fail",
-  "signature": "e6d9111e5ad9",
+  "signature": "f82b2379a710",
   "streak": 1,
   "since": "2026-11-26T16:03:00Z"
  },
@@ -116,7 +116,7 @@
  "dg-built-live": {
   "status": "fail",
   "signature": "dbaecb2a2059",
-  "streak": 4,
+  "streak": 5,
   "since": "2026-11-25T21:07:45Z"
  },
  "dg-crons": {
@@ -161,10 +161,16 @@
   "streak": 0,
   "since": ""
  },
+ "discovered-55856f7a43": {
+  "status": "fail",
+  "signature": "f26173aa4d14",
+  "streak": 1,
+  "since": "2026-12-05T15:03:14Z"
+ },
  "discovered-d9352b321a": {
   "status": "fail",
   "signature": "2bc5c008643f",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-12-04T06:40:32Z"
  },
  "durable-facts": {
@@ -176,7 +182,7 @@
  "fleet-contract": {
   "status": "fail",
   "signature": "9bc3b9bf829b",
-  "streak": 2,
+  "streak": 3,
   "since": "2026-11-28T14:51:53Z"
  },
  "foreign-ci-item": {
@@ -188,7 +194,7 @@
  "foundation-tests": {
   "status": "fail",
   "signature": "f77d1bb58da8",
-  "streak": 6,
+  "streak": 7,
   "since": "2026-11-21T13:41:13Z"
  },
  "green-guard": {
@@ -218,7 +224,7 @@
  "live-verify": {
   "status": "fail",
   "signature": "3a77af090a37",
-  "streak": 8,
+  "streak": 9,
   "since": "2026-11-25T21:07:16Z"
  },
  "managers-live": {
@@ -259,7 +265,7 @@
  },
  "pr-age-bound": {
   "status": "fail",
-  "signature": "82240b122abf",
+  "signature": "a618f88cc5f9",
   "streak": 1,
   "since": "2026-12-04T06:40:06Z"
  },
@@ -284,7 +290,7 @@
  "repo-conform": {
   "status": "fail",
   "signature": "85bbc12e7b9b",
-  "streak": 2,
+  "streak": 3,
   "since": "2026-11-27T15:54:21Z"
  },
  "retry-spin": {
@@ -313,7 +319,7 @@
  },
  "seed-autonomous": {
   "status": "fail",
-  "signature": "33154b110ee9",
+  "signature": "400337c644eb",
   "streak": 1,
   "since": "2026-11-24T16:27:15Z"
  },
@@ -356,7 +362,7 @@
  "selftest-workflows": {
   "status": "fail",
   "signature": "f0c3e0a06fef",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-11-25T21:07:12Z"
  },
  "silent-drop": {
@@ -379,7 +385,7 @@
  },
  "sla-breach": {
   "status": "fail",
-  "signature": "3e7381712aac",
+  "signature": "12a3fe0d15d6",
   "streak": 1,
   "since": "2026-11-21T18:56:59Z"
  },
@@ -402,27 +408,27 @@
   "since": ""
  },
  "stewardship-live": {
-  "status": "fail",
-  "signature": "658606dec33d",
-  "streak": 1,
-  "since": "2026-12-02T00:39:23Z"
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
  },
  "temporal-drift": {
   "status": "fail",
-  "signature": "7efd785b3e71",
+  "signature": "b8aa75b68564",
   "streak": 1,
   "since": "2026-11-21T13:41:18Z"
  },
  "tenant-flow": {
   "status": "fail",
   "signature": "b1d97889b40e",
-  "streak": 2,
+  "streak": 3,
   "since": "2026-11-28T14:52:22Z"
  },
  "tenant-health": {
   "status": "fail",
   "signature": "d10b36aa74a5",
-  "streak": 5,
+  "streak": 6,
   "since": "2026-11-28T14:46:32Z"
  },
  "vision": {

@@ -912,6 +912,18 @@
    "status": "open",
    "cadence_ticks": 144,
    "probe": "grep:foundation/failmine.py::def probe"
+  },
+  {
+   "id": "fm-discovered-55856f7a43",
+   "trigger": "temporal drift t file research papers md stood for runs research papers md edited",
+   "symptom": "3 events of class other",
+   "blast_radius": "unknown until remediated",
+   "detection": "python3 -m foundation failmine --probe 55856f7a43",
+   "root_cause": "unclassified recurring failure",
+   "remediation": "fix in foundation/failmine.py; the probe passes when the signature is quiet 7 days",
+   "status": "open",
+   "cadence_ticks": 144,
+   "probe": "grep:foundation/failmine.py::def probe"
   }
  ],
  "controls": [
