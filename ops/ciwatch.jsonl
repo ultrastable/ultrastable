@@ -22,3 +22,134 @@
 {"at":"2026-11-17T15:14:56Z","repo":"ultrastable/practical-solutions","workflow":"Graph Update: pip in /reference/python #1712239921","run":44108864327,"conclusion":"success","result":"green"}
 {"at":"2026-11-17T15:14:56Z","repo":"ultrastable/practical-solutions","workflow":"bootstrap","run":44096335543,"conclusion":"failure","result":"filed","item":"Q-CIFAIL-practical-solutions-bootstrap","existed":true}
 {"at":"2026-11-17T15:14:56Z","repo":"ultrastable/practical-solutions","workflow":"cycle","run":44077866261,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"worklog","run":47542718479,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"findable","run":47542717375,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"executor","run":47542520575,"conclusion":"failure","result":"filed","item":"Q-CIFAIL-ultrastable-executor","existed":true}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"intent-yield","run":47542222914,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"seed-launch","run":47542156092,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"ciwatch","run":47541917159,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"watchdog","run":47541917232,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"issueloop","run":47541751916,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"fleet","run":47541583040,"conclusion":"failure","result":"filed","item":"Q-CIFAIL-ultrastable-fleet","existed":true}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"product-manager","run":47541279076,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"regen-generated","run":47539555307,"conclusion":"failure","result":"filed","item":"Q-CIFAIL-ultrastable-regen-generated","existed":true}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"deploy-site","run":47539551965,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"deploy-ultrastable","run":47539551942,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"cleanroom","run":47539131282,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"coverage","run":47539064942,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"owner-links-audit","run":47539025003,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"claims","run":47539009811,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"spinoff","run":47538844574,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"tenant-sync","run":47538445928,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"sessions","run":47538137800,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"outcome-watch","run":47538072285,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ultrastable","workflow":"smoke-live","run":47537997969,"conclusion":"failure","result":"filed","item":"Q-CIFAIL-ultrastable-smoke-live","existed":true}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/workers","workflow":"Graph Update: pip in /products/gaplint, /runtimes/python #1716037341","run":44482256650,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/workers","workflow":"loops","run":44136082206,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/workers","workflow":"ci","run":44133543544,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/workers","workflow":"idea-intake","run":44125065945,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/workers","workflow":"self-start","run":44046610961,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/spec","workflow":"loop-lints","run":44130734311,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"audit-anchor","run":47542775937,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"pipeline","run":47541993671,"conclusion":"failure","result":"filed","item":"Q-CIFAIL-practical-solutions-pipeline","existed":true}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"release","run":47538922691,"conclusion":"failure","result":"filed","item":"Q-CIFAIL-practical-solutions-release","existed":true}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"indexnow","run":47537025977,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"deploy-backend","run":47531870740,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"host-sync","run":47531856612,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"branch-sweep","run":47530797680,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"ci","run":47530629070,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"connections","run":47530468325,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"deploy-tenant","run":47529993562,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"ensemble","run":47529827718,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"vendor-seed","run":47529786379,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"deploy-lag","run":47527795885,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"translate","run":47527122095,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"redteam","run":47526562247,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"branch-cleanup","run":47524314796,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"synth","run":47520260390,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"cycle","run":47517077435,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"problemscan","run":47516823601,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"discover","run":47513978473,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"agent","run":47513976336,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"context","run":47511900126,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"plans","run":47510900886,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"impact-loop","run":47498629871,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"count-claims","run":47496634152,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/practical-solutions","workflow":"changes-watch","run":47495590654,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/ops","result":"unmeasured","detail":"ultrastable/ops: unreadable ({\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}gh)"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/.github","workflow":"agent-files","run":47532237224,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/.github","workflow":"branch-cleanup","run":47524479282,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/.github","workflow":"github_actions in /. - Update #1751350073","run":47061858532,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/.github","workflow":"openstd","run":46038662612,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/.github","workflow":"github_actions in /. - Update #1733534639","run":45908747302,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/.github","workflow":"github_actions in /. - Update #1733534396","run":45908742767,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/unlearn","workflow":"vendor-sync","run":47532237481,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/unlearn","workflow":"branch-cleanup","run":47525137554,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/unlearn","workflow":"automerge","run":47513148472,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/unlearn","workflow":"github_actions in /. - Update #1750887534","run":47037518509,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/unlearn","workflow":"npm_and_yarn in /. - Update #1742612103","run":46578764378,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/unlearn","workflow":"ci","run":46305950502,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/unlearn","workflow":"github_actions in /. - Update #1733534867","run":45908754744,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/unlearn","workflow":"npm_and_yarn in /. - Update #1733534881","run":45908755748,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/unlearn","workflow":"npm_and_yarn in /. - Update #1733534520","run":45908745972,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/unlearn","workflow":"github_actions in /. - Update #1733534489","run":45908745907,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"vendor-sync","run":47531950061,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"branch-cleanup","run":47524054368,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"automerge","run":47513177622,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"github_actions in /. - Update #1757563318","run":47449006994,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"npm_and_yarn in /. - Update #1746474088","run":46775089024,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"citations","run":46496176467,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"ci","run":46305943024,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"github_actions in /. - Update #1735566807","run":46084142235,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"npm_and_yarn in /. - Update #1735414628","run":46071051632,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"github_actions in /. - Update #1735414620","run":46071050107,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"npm_and_yarn in /. - Update #1735414530","run":46071046139,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/what-works","workflow":"github_actions in /. - Update #1735414516","run":46071046127,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/replication-ledger","workflow":"vendor-sync","run":47531523229,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/replication-ledger","workflow":"branch-cleanup","run":47524428036,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/replication-ledger","workflow":"automerge","run":47513208996,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/replication-ledger","workflow":"github_actions in /. - Update #1754104841","run":47235884021,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/replication-ledger","workflow":"npm_and_yarn in /. - Update #1741891058","run":46546741451,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/replication-ledger","workflow":"ci","run":46305958876,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/replication-ledger","workflow":"github_actions in /. - Update #1735414230","run":46071029869,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/replication-ledger","workflow":"github_actions in /. - Update #1735414165","run":46071027584,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/replication-ledger","workflow":"npm_and_yarn in /. - Update #1735414173","run":46071027510,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/base-rates","workflow":"vendor-sync","run":47532252655,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/base-rates","workflow":"branch-cleanup","run":47525099867,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/base-rates","workflow":"loop","run":47499201239,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/base-rates","workflow":"github_actions in /. - Update #1757045031","run":47407843620,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/base-rates","workflow":"ci","run":46775924814,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/base-rates","workflow":"npm_and_yarn in /. - Update #1745513688","run":46730976413,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/base-rates","workflow":"npm_and_yarn in /. - Update #1735413504","run":46070980827,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/base-rates","workflow":"github_actions in /. - Update #1735413492","run":46070981467,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/base-rates","workflow":"github_actions in /. - Update #1735413353","run":46070975823,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/base-rates","workflow":"npm_and_yarn in /. - Update #1735413364","run":46070975931,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/did-it-work","workflow":"vendor-sync","run":47531682472,"conclusion":"failure","result":"deferred","detail":"max_items_per_run reached; next run takes it"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/did-it-work","workflow":"branch-cleanup","run":47524696709,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/did-it-work","workflow":"automerge","run":47513146434,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/did-it-work","workflow":"github_actions in /. - Update #1754298871","run":47246440575,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/did-it-work","workflow":"npm_and_yarn in /. - Update #1742046457","run":46555225206,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/did-it-work","workflow":"ci","run":46305965731,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/did-it-work","workflow":"npm_and_yarn in /. - Update #1735413837","run":46070999533,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/did-it-work","workflow":"github_actions in /. - Update #1735413822","run":46070999055,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/did-it-work","workflow":"npm_and_yarn in /. - Update #1735413766","run":46070998790,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/did-it-work","workflow":"github_actions in /. - Update #1735413753","run":46070998773,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/open-questions","workflow":"vendor-sync","run":47530025425,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/open-questions","workflow":"branch-cleanup","run":47525036565,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/open-questions","workflow":"loop","run":47516443255,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/open-questions","workflow":"automerge","run":47513209727,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/open-questions","workflow":"github_actions in /. - Update #1754366271","run":47248917900,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/open-questions","workflow":"npm_and_yarn in /. - Update #1742133205","run":46559631694,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:17Z","repo":"ultrastable/open-questions","workflow":"ci","run":46159450585,"conclusion":"success","result":"green"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/ultrastable","check":"aged-queue","result":"clean"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/workers","check":"aged-queue","result":"clean"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/spec","check":"aged-queue","result":"clean"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/practical-solutions","check":"aged-queue","result":"clean"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/ops","check":"aged-queue","result":"unmeasured","detail":"ultrastable/ops: issues unreadable ({\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/issues/issues#list-repository-issues\",\"status\":)"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/.github","check":"aged-queue","result":"clean"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/unlearn","check":"aged-queue","result":"clean"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/what-works","check":"aged-queue","result":"clean"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/replication-ledger","check":"aged-queue","result":"clean"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/base-rates","check":"aged-queue","result":"clean"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/did-it-work","check":"aged-queue","result":"clean"}
+{"at":"2026-12-05T16:37:57Z","repo":"ultrastable/open-questions","check":"aged-queue","result":"clean"}
