@@ -3372,3 +3372,5 @@
 {"age_days": 13.9, "at": "2026-12-06T10:54:58Z", "disposition": "shelved", "evidence": "open 333.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-open-questions", "rule": "ttl", "status_before": "open"}
 {"age_days": 10.8, "at": "2026-12-06T10:54:58Z", "disposition": "shelved", "evidence": "open 259.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 10.8, "at": "2026-12-06T10:54:58Z", "disposition": "shelved", "evidence": "open 259.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
+{"age_days": 14.1, "at": "2026-12-06T15:55:33Z", "disposition": "shelved", "evidence": "open 337.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SMOKE-buffer-registration", "rule": "ttl", "status_before": "open"}
+{"age_days": 15.9, "at": "2026-12-06T15:55:33Z", "disposition": "shelved", "evidence": "open 381.8 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SMOKE-org-languages-live", "rule": "ttl", "status_before": "open"}
