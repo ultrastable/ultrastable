@@ -3442,3 +3442,6 @@
 {"age_days": 14.3, "at": "2026-12-06T21:33:49Z", "disposition": "shelved", "evidence": "open 344.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-open-questions", "rule": "ttl", "status_before": "open"}
 {"age_days": 11.2, "at": "2026-12-06T21:33:49Z", "disposition": "shelved", "evidence": "open 269.6 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 11.3, "at": "2026-12-06T21:33:49Z", "disposition": "shelved", "evidence": "open 270.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.3, "at": "2026-12-06T21:43:13Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TEMPORAL-9a81e17b01-r2", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.3, "at": "2026-12-06T21:43:13Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TEMPORAL-c9d655385f-r2", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.3, "at": "2026-12-06T21:43:13Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TEMPORAL-d18b87ccc8-r2", "rule": "ttl", "status_before": "open"}
