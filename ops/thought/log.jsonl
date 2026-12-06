@@ -11,3 +11,4 @@
 {"at": "2026-12-03T17:19:08Z", "id": "paper:conant-ashby-1970:3of3:2026-12-03", "paper": "conant-ashby-1970", "state": "3of3", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
 {"at": "2026-12-04T22:31:32Z", "id": "paper:beer-vsm-1972:3of3:2026-12-04", "paper": "beer-vsm-1972", "state": "3of3", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
 {"at": "2026-12-05T22:19:37Z", "id": "paper:powers-1973:1of2:2026-12-05", "paper": "powers-1973", "state": "1of2", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
+{"at": "2026-12-06T22:23:10Z", "id": "paper:foerster-1974:2of2:2026-12-06", "paper": "foerster-1974", "state": "2of2", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}

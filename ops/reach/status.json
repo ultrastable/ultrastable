@@ -9,28 +9,28 @@
   "external_referrals_7d": 0,
   "social_referrals_7d": 0,
   "search_referrals_7d": 0,
-  "feed_hits_7d": 0,
-  "ps_page_views_7d": 0,
+  "feed_hits_7d": 1,
+  "ps_page_views_7d": 1,
   "posts_published_7d": 0
  },
  "last": {
   "feed_entries": 40,
-  "at": "2026-12-05T22:19:37.799070+00:00",
+  "at": "2026-12-06T22:23:10.695657+00:00",
   "added": [
    {
-    "id": "ev:pv-f497dd6dc313",
+    "id": "ev:pv-a0277c220095",
     "arm": "shipped"
    },
    {
-    "id": "ev:pv-731d3c009705",
+    "id": "ev:pv-a1ecd1c313db",
     "arm": "shipped"
    },
    {
-    "id": "ev:pv-caa00c460a7c",
+    "id": "ev:pv-0e8dd3337d3a",
     "arm": "shipped"
    },
    {
-    "id": "ev:pv-2d7ad39c1b42",
+    "id": "ev:pv-b55c6638ddd0",
     "arm": "shipped"
    }
   ],
@@ -40,8 +40,8 @@
    "external_referrals_7d": 107,
    "social_referrals_7d": 0,
    "search_referrals_7d": 55,
-   "feed_hits_7d": 46,
-   "ps_page_views_7d": 332,
+   "feed_hits_7d": 47,
+   "ps_page_views_7d": 348,
    "posts_published_7d": 0,
    "suggestions_7d": null
   },

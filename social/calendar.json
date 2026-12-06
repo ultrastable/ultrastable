@@ -1067,6 +1067,63 @@
    "arm": "shipped",
    "kind": "event",
    "tag": "EVENT"
+  },
+  {
+   "id": "paper:foerster-1974:2of2:2026-12-06",
+   "date": "2026-12-06",
+   "text": "A system that writes papers about itself is its own observer. How do you stop it grading itself generously?\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/foerster-1974",
+   "texts": {
+    "bluesky": "A system that writes papers about itself is its own observer. How do you stop it grading itself generously?\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/foerster-1974",
+    "mastodon": "Von Foerster put the observer inside the system. We apply that to a research program that measures itself: counting unmeasured findings against it, and making work items hard to misread.\n\nUltrastable runs on Ultrastable: it writes, measures and republishes these papers from its own records. Practical Solutions is one system it runs. https://ultrastable.org\n\nhttps://ultrastable.io/research/foerster-1974",
+    "linkedin": "The system that writes about itself\n\nSecond-order cybernetics says the one who describes a system is part of it. A system that writes papers about its own performance is feeding those papers back into its own loops.\n\nThe paper asks how to keep that honest: count the unmeasured against the program, exclude the self-referential finding, and write work items that cannot be read two ways.\n\nMeasured in the system's own records: share of every finding in every paper whose own measurement meets its target, excluding this metric = 0.673 (n = 55).\n\nWhy this is on my feed: Ultrastable runs on Ultrastable. Its fixes, deploys and these white papers are produced and checked by the system itself, from its own records. Practical Solutions is one example of a system it runs: a free, evidence-based catalogue of fixes for global problems that keeps its own evidence current. The subject is the example; the point is what a self-running system can do for your own work. https://ultrastable.org\n\nFull paper, method and limits: https://ultrastable.io/research/foerster-1974"
+   },
+   "channels": [
+    "bluesky",
+    "mastodon",
+    "linkedin"
+   ],
+   "kind": "paper",
+   "arm": "paper",
+   "paper": "foerster-1974",
+   "state": "2of2",
+   "source": "site/research-data.js",
+   "url": "https://ultrastable.io/research/foerster-1974"
+  },
+  {
+   "id": "ev:pv-a0277c220095",
+   "date": "2026-12-06",
+   "text": "Shipped by the system itself: Executor says when a model edits a file that does not exist. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-a1ecd1c313db",
+   "date": "2026-12-06",
+   "text": "Shipped by the system itself: Tenants correct their own address; failing components file their own items. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-0e8dd3337d3a",
+   "date": "2026-12-06",
+   "text": "Shipped by the system itself: seed: the item chain reads holding times, so an item resting past its normal stay is stuck (ASHBY-CHAIN-DWELL-1). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-b55c6638ddd0",
+   "date": "2026-12-06",
+   "text": "Shipped by the system itself: Executor skips issues that belong to another repository. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }
