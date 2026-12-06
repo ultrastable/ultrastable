@@ -3,9 +3,8 @@
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 104680,
+   "recent7": 93077,
    "series": [
-    0,
     0,
     0,
     0,
@@ -34,19 +33,19 @@
     42714,
     7245,
     6167,
-    4663
+    4777,
+    48
    ],
-   "share_recent": 0.839,
-   "share_trend": 0.444,
-   "slope": 963.0207,
-   "total": 326236
+   "share_recent": 0.854,
+   "share_trend": 0.464,
+   "slope": 818.8601,
+   "total": 326398
   },
   {
    "area": "doctrine",
-   "quiet_days": 0,
-   "recent7": 1926,
+   "quiet_days": 1,
+   "recent7": 1806,
    "series": [
-    0,
     0,
     0,
     0,
@@ -75,19 +74,19 @@
     760,
     0,
     31,
-    29
+    29,
+    0
    ],
-   "share_recent": 0.015,
-   "share_trend": -0.075,
-   "slope": -81.0294,
+   "share_recent": 0.017,
+   "share_trend": -0.101,
+   "slope": -144.4549,
    "total": 142549
   },
   {
    "area": "workers",
-   "quiet_days": 7,
+   "quiet_days": 8,
    "recent7": 0,
    "series": [
-    0,
     0,
     0,
     0,
@@ -116,19 +115,19 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.0,
-   "share_trend": -0.101,
-   "slope": 17.8305,
+   "share_trend": -0.065,
+   "slope": -37.1809,
    "total": 123638
   },
   {
    "area": "foundation",
-   "quiet_days": 3,
-   "recent7": 3114,
+   "quiet_days": 4,
+   "recent7": 2676,
    "series": [
-    0,
     0,
     0,
     0,
@@ -157,19 +156,19 @@
     1207,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.025,
-   "share_trend": -0.023,
-   "slope": -11.2945,
+   "share_trend": -0.036,
+   "slope": -35.2647,
    "total": 53873
   },
   {
    "area": "instances",
-   "quiet_days": 0,
-   "recent7": 3544,
+   "quiet_days": 1,
+   "recent7": 1051,
    "series": [
-    0,
     0,
     0,
     0,
@@ -198,28 +197,29 @@
     72,
     191,
     251,
-    315
+    315,
+    0
    ],
-   "share_recent": 0.028,
-   "share_trend": 0.003,
-   "slope": 15.784,
+   "share_recent": 0.01,
+   "share_trend": 0.008,
+   "slope": -4.7824,
    "total": 46223
   },
   {
    "area": "qnfo-platform-thread",
-   "quiet_days": 20,
+   "quiet_days": 21,
    "recent7": 0,
    "series": [
     0,
     0,
     0,
-    0,
     19412,
     0,
     0,
     0,
     0,
     19412,
+    0,
     0,
     0,
     0,
@@ -242,16 +242,15 @@
     0
    ],
    "share_recent": 0.0,
-   "share_trend": -0.097,
-   "slope": -138.1944,
+   "share_trend": -0.083,
+   "slope": -155.4687,
    "total": 38824
   },
   {
    "area": "seed/worker",
-   "quiet_days": 3,
-   "recent7": 1161,
+   "quiet_days": 4,
+   "recent7": 1144,
    "series": [
-    0,
     0,
     0,
     0,
@@ -280,19 +279,19 @@
     543,
     0,
     0,
+    0,
     0
    ],
-   "share_recent": 0.009,
-   "share_trend": 0.002,
-   "slope": 20.4952,
+   "share_recent": 0.01,
+   "share_trend": 0.001,
+   "slope": 4.7568,
    "total": 35372
   },
   {
    "area": "tests/foundation",
-   "quiet_days": 3,
-   "recent7": 2020,
+   "quiet_days": 4,
+   "recent7": 1858,
    "series": [
-    0,
     0,
     0,
     0,
@@ -321,19 +320,19 @@
     847,
     0,
     0,
+    0,
     0
    ],
-   "share_recent": 0.016,
-   "share_trend": 0.009,
-   "slope": 26.3261,
+   "share_recent": 0.017,
+   "share_trend": 0.007,
+   "slope": 12.1815,
    "total": 31790
   },
   {
    "area": "ip",
-   "quiet_days": 14,
+   "quiet_days": 15,
    "recent7": 0,
    "series": [
-    0,
     0,
     0,
     0,
@@ -362,19 +361,19 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.0,
-   "share_trend": -0.019,
-   "slope": -75.7324,
+   "share_trend": -0.067,
+   "slope": -89.6327,
    "total": 31241
   },
   {
    "area": "doctrine/schemas",
-   "quiet_days": 3,
-   "recent7": 313,
+   "quiet_days": 4,
+   "recent7": 226,
    "series": [
-    0,
     0,
     0,
     0,
@@ -403,19 +402,19 @@
     82,
     0,
     0,
+    0,
     0
    ],
-   "share_recent": 0.003,
-   "share_trend": 0.033,
-   "slope": 42.3143,
+   "share_recent": 0.002,
+   "share_trend": 0.037,
+   "slope": 33.3448,
    "total": 20159
   },
   {
    "area": "platform",
-   "quiet_days": 3,
-   "recent7": 38,
+   "quiet_days": 4,
+   "recent7": 36,
    "series": [
-    0,
     0,
     0,
     0,
@@ -444,19 +443,19 @@
     16,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.0,
-   "share_trend": -0.036,
-   "slope": -65.9942,
+   "share_trend": -0.031,
+   "slope": -72.5028,
    "total": 14628
   },
   {
    "area": "dashboard",
-   "quiet_days": 0,
-   "recent7": 3642,
+   "quiet_days": 1,
+   "recent7": 2957,
    "series": [
-    0,
     0,
     0,
     0,
@@ -485,25 +484,26 @@
     946,
     334,
     548,
-    608
+    608,
+    0
    ],
-   "share_recent": 0.029,
-   "share_trend": 0.009,
-   "slope": 20.7406,
+   "share_recent": 0.027,
+   "share_trend": 0.007,
+   "slope": 15.9651,
    "total": 10733
   },
   {
    "area": "kit",
-   "quiet_days": 23,
+   "quiet_days": 24,
    "recent7": 0,
    "series": [
     0,
     0,
     0,
-    0,
     4833,
     0,
     4833,
+    0,
     0,
     0,
     0,
@@ -529,16 +529,15 @@
     0
    ],
    "share_recent": 0.0,
-   "share_trend": -0.024,
-   "slope": -40.8574,
+   "share_trend": -0.021,
+   "slope": -45.1582,
    "total": 9666
   },
   {
    "area": "org-repos",
-   "quiet_days": 25,
+   "quiet_days": 26,
    "recent7": 0,
    "series": [
-    0,
     0,
     0,
     0,
@@ -567,19 +566,19 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.0,
-   "share_trend": -0.024,
-   "slope": -44.3453,
+   "share_trend": -0.02,
+   "slope": -48.5686,
    "total": 9492
   },
   {
    "area": "seed/scripts",
-   "quiet_days": 3,
+   "quiet_days": 4,
    "recent7": 151,
    "series": [
-    0,
     0,
     0,
     0,
@@ -608,19 +607,19 @@
     40,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.001,
-   "share_trend": 0.007,
-   "slope": 9.8761,
+   "share_trend": 0.005,
+   "slope": 5.8187,
    "total": 9119
   },
   {
    "area": "scripts",
-   "quiet_days": 3,
-   "recent7": 261,
+   "quiet_days": 4,
+   "recent7": 252,
    "series": [
-    0,
     0,
     0,
     0,
@@ -649,19 +648,19 @@
     62,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.002,
    "share_trend": -0.011,
-   "slope": -14.6311,
+   "slope": -18.2863,
    "total": 8215
   },
   {
    "area": "research",
-   "quiet_days": 3,
-   "recent7": 2700,
+   "quiet_days": 4,
+   "recent7": 2630,
    "series": [
-    0,
     0,
     0,
     0,
@@ -690,19 +689,19 @@
     664,
     0,
     0,
+    0,
     0
    ],
-   "share_recent": 0.022,
-   "share_trend": 0.013,
-   "slope": 23.16,
+   "share_recent": 0.024,
+   "share_trend": 0.009,
+   "slope": 19.5097,
    "total": 8204
   },
   {
    "area": "local-workspace",
-   "quiet_days": 25,
+   "quiet_days": 26,
    "recent7": 0,
    "series": [
-    0,
     0,
     0,
     0,
@@ -731,19 +730,19 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.0,
-   "share_trend": -0.02,
-   "slope": -37.8888,
+   "share_trend": -0.017,
+   "slope": -41.4972,
    "total": 8110
   },
   {
    "area": "seed/standards",
-   "quiet_days": 8,
+   "quiet_days": 9,
    "recent7": 0,
    "series": [
-    0,
     0,
     0,
     0,
@@ -772,19 +771,19 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.0,
-   "share_trend": -0.007,
-   "slope": -5.0672,
+   "share_trend": -0.005,
+   "slope": -8.2151,
    "total": 7075
   },
   {
    "area": "specs",
-   "quiet_days": 9,
+   "quiet_days": 10,
    "recent7": 0,
    "series": [
-    0,
     0,
     0,
     0,
@@ -813,19 +812,19 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.0,
-   "share_trend": -0.009,
-   "slope": -6.6154,
+   "share_trend": -0.008,
+   "slope": -8.9032,
    "total": 5142
   },
   {
    "area": "seed/autonomy",
-   "quiet_days": 3,
+   "quiet_days": 4,
    "recent7": 29,
    "series": [
-    0,
     0,
     0,
     0,
@@ -854,19 +853,19 @@
     29,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.0,
    "share_trend": 0.005,
-   "slope": 7.3399,
+   "slope": 5.0525,
    "total": 5141
   },
   {
    "area": "deploy/sibling-patches",
-   "quiet_days": 23,
+   "quiet_days": 24,
    "recent7": 0,
    "series": [
-    0,
     0,
     0,
     0,
@@ -895,19 +894,19 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.0,
-   "share_trend": -0.013,
-   "slope": -19.3146,
+   "share_trend": -0.011,
+   "slope": -21.5869,
    "total": 5107
   },
   {
    "area": ".github",
-   "quiet_days": 3,
+   "quiet_days": 4,
    "recent7": 128,
    "series": [
-    0,
     0,
     0,
     0,
@@ -936,19 +935,19 @@
     13,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.001,
-   "share_trend": -0.004,
-   "slope": -6.1568,
+   "share_trend": -0.005,
+   "slope": -8.2618,
    "total": 4731
   },
   {
    "area": "outreach",
-   "quiet_days": 5,
+   "quiet_days": 6,
    "recent7": 122,
    "series": [
-    0,
     0,
     0,
     0,
@@ -977,19 +976,19 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.001,
-   "share_trend": -0.009,
-   "slope": -12.9573,
+   "share_trend": -0.007,
+   "slope": -14.7135,
    "total": 3947
   },
   {
    "area": "business",
-   "quiet_days": 14,
+   "quiet_days": 15,
    "recent7": 0,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1018,15 +1017,16 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "share_recent": 0.0,
-   "share_trend": -0.004,
-   "slope": -9.4999,
+   "share_trend": -0.008,
+   "slope": -11.2423,
    "total": 3916
   }
  ],
- "at": "2026-12-05T21:51:52Z",
+ "at": "2026-12-06T04:10:35Z",
  "days": 30,
  "files": [
   {
@@ -1035,11 +1035,11 @@
   },
   {
    "days": 20,
-   "file": "doctrine/decision-ledger.json"
+   "file": "social/calendar.json"
   },
   {
-   "days": 19,
-   "file": "social/calendar.json"
+   "days": 20,
+   "file": "doctrine/decision-ledger.json"
   },
   {
    "days": 19,
@@ -1072,64 +1072,58 @@
  ],
  "findings": [
   {
-   "evidence": "recent7 104680 lines, prior weekly mean 67430.1",
-   "id": "site",
-   "kind": "hotspot",
-   "why": "site drew 84% of the last week's change, 1.6x its earlier weekly pace"
-  },
-  {
-   "evidence": "share 5% then 50%",
+   "evidence": "share 7% then 54%",
    "id": "site",
    "kind": "drift",
-   "why": "site's share of attention moved 44 points between the first and second half of the window"
+   "why": "site's share of attention moved 46 points between the first and second half of the window"
   },
   {
-   "evidence": "quiet_days 7; system change in the last 7 days 124799",
+   "evidence": "quiet_days 8; system change in the last 7 days 109023",
    "id": "workers",
    "kind": "neglected",
-   "why": "workers had 123638 lines of change, then nothing for 7 days while the rest of the system moved"
+   "why": "workers had 123638 lines of change, then nothing for 8 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 14; system change in the last 7 days 124799",
+   "evidence": "quiet_days 15; system change in the last 7 days 109023",
    "id": "ip",
    "kind": "neglected",
-   "why": "ip had 31241 lines of change, then nothing for 14 days while the rest of the system moved"
+   "why": "ip had 31241 lines of change, then nothing for 15 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 8; system change in the last 7 days 124799",
+   "evidence": "quiet_days 9; system change in the last 7 days 109023",
    "id": "seed/standards",
    "kind": "neglected",
-   "why": "seed/standards had 7075 lines of change, then nothing for 8 days while the rest of the system moved"
+   "why": "seed/standards had 7075 lines of change, then nothing for 9 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 9; system change in the last 7 days 124799",
+   "evidence": "quiet_days 10; system change in the last 7 days 109023",
    "id": "specs",
    "kind": "neglected",
-   "why": "specs had 5142 lines of change, then nothing for 9 days while the rest of the system moved"
+   "why": "specs had 5142 lines of change, then nothing for 10 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 14; system change in the last 7 days 124799",
+   "evidence": "quiet_days 15; system change in the last 7 days 109023",
    "id": "business",
    "kind": "neglected",
-   "why": "business had 3916 lines of change, then nothing for 14 days while the rest of the system moved"
+   "why": "business had 3916 lines of change, then nothing for 15 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 8; system change in the last 7 days 124799",
+   "evidence": "quiet_days 9; system change in the last 7 days 109023",
    "id": "brand",
    "kind": "neglected",
-   "why": "brand had 3672 lines of change, then nothing for 8 days while the rest of the system moved"
+   "why": "brand had 3672 lines of change, then nothing for 9 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 8; system change in the last 7 days 124799",
+   "evidence": "quiet_days 9; system change in the last 7 days 109023",
    "id": "seed/bootstrap",
    "kind": "neglected",
-   "why": "seed/bootstrap had 3443 lines of change, then nothing for 8 days while the rest of the system moved"
+   "why": "seed/bootstrap had 3443 lines of change, then nothing for 9 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 8; system change in the last 7 days 124799",
-   "id": "seed/tests",
+   "evidence": "quiet_days 7; system change in the last 7 days 109023",
+   "id": "seed/doctrine",
    "kind": "neglected",
-   "why": "seed/tests had 3074 lines of change, then nothing for 8 days while the rest of the system moved"
+   "why": "seed/doctrine had 3279 lines of change, then nothing for 7 days while the rest of the system moved"
   },
   {
    "evidence": "days with changes: 23",
@@ -1139,15 +1133,15 @@
   },
   {
    "evidence": "days with changes: 20",
+   "id": "social/calendar.json",
+   "kind": "hotspot",
+   "why": "social/calendar.json was rewritten on 20 of 30 days"
+  },
+  {
+   "evidence": "days with changes: 20",
    "id": "doctrine/decision-ledger.json",
    "kind": "hotspot",
    "why": "doctrine/decision-ledger.json was rewritten on 20 of 30 days"
-  },
-  {
-   "evidence": "days with changes: 19",
-   "id": "social/calendar.json",
-   "kind": "hotspot",
-   "why": "social/calendar.json was rewritten on 19 of 30 days"
   },
   {
    "evidence": "days with changes: 19",
@@ -1162,70 +1156,69 @@
    "why": "foundation/__main__.py was rewritten on 18 of 30 days"
   },
   {
-   "evidence": "quiet_days 8",
+   "evidence": "quiet_days 9",
    "id": "loop:agent-cost",
    "kind": "neglected",
-   "why": "the agent-cost ledger had 65 rows, then none for 8 days: the loop that writes it has gone quiet"
+   "why": "the agent-cost ledger had 65 rows, then none for 9 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 8",
+   "evidence": "quiet_days 9",
    "id": "loop:agentwork",
    "kind": "neglected",
-   "why": "the agentwork ledger had 15 rows, then none for 8 days: the loop that writes it has gone quiet"
+   "why": "the agentwork ledger had 15 rows, then none for 9 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 20",
+   "evidence": "quiet_days 21",
    "id": "loop:bindings",
    "kind": "neglected",
-   "why": "the bindings ledger had 15 rows, then none for 20 days: the loop that writes it has gone quiet"
+   "why": "the bindings ledger had 15 rows, then none for 21 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 8",
+   "evidence": "quiet_days 9",
    "id": "loop:checks-session",
    "kind": "neglected",
-   "why": "the checks-session ledger had 109 rows, then none for 8 days: the loop that writes it has gone quiet"
+   "why": "the checks-session ledger had 109 rows, then none for 9 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 18",
+   "evidence": "quiet_days 19",
    "id": "loop:ciwatch",
    "kind": "neglected",
-   "why": "the ciwatch ledger had 24 rows, then none for 18 days: the loop that writes it has gone quiet"
+   "why": "the ciwatch ledger had 24 rows, then none for 19 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 10",
+   "evidence": "quiet_days 11",
    "id": "loop:contracts",
    "kind": "neglected",
-   "why": "the contracts ledger had 1071 rows, then none for 10 days: the loop that writes it has gone quiet"
+   "why": "the contracts ledger had 1071 rows, then none for 11 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 8",
+   "evidence": "quiet_days 9",
    "id": "loop:improvements",
    "kind": "neglected",
-   "why": "the improvements ledger had 975 rows, then none for 8 days: the loop that writes it has gone quiet"
+   "why": "the improvements ledger had 975 rows, then none for 9 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 20",
+   "evidence": "quiet_days 21",
    "id": "loop:issue-lifecycle",
    "kind": "neglected",
-   "why": "the issue-lifecycle ledger had 203 rows, then none for 20 days: the loop that writes it has gone quiet"
+   "why": "the issue-lifecycle ledger had 203 rows, then none for 21 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 20",
+   "evidence": "quiet_days 21",
    "id": "loop:metric-loop",
    "kind": "neglected",
-   "why": "the metric-loop ledger had 10 rows, then none for 20 days: the loop that writes it has gone quiet"
+   "why": "the metric-loop ledger had 10 rows, then none for 21 days: the loop that writes it has gone quiet"
   },
   {
-   "evidence": "quiet_days 15",
+   "evidence": "quiet_days 16",
    "id": "loop:told",
    "kind": "neglected",
-   "why": "the told ledger had 6 rows, then none for 15 days: the loop that writes it has gone quiet"
+   "why": "the told ledger had 6 rows, then none for 16 days: the loop that writes it has gone quiet"
   }
  ],
- "history_days": 26,
+ "history_days": 27,
  "issues": {
   "backlog_series": [
-   0,
    0,
    0,
    0,
@@ -1254,18 +1247,18 @@
    -4035,
    -4562,
    -4916,
-   -5227
+   -5248,
+   -5254
   ],
-  "closed": 7046,
+  "closed": 7073,
   "opened": 1819
  },
  "loops": [
   {
    "loop": "agent-cost",
-   "quiet_days": 8,
+   "quiet_days": 9,
    "rows": 65,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1294,16 +1287,16 @@
     0,
     0,
     0,
+    0,
     0
    ],
-   "slope": 0.0305
+   "slope": 0.0016
   },
   {
    "loop": "agentwork",
-   "quiet_days": 8,
+   "quiet_days": 9,
    "rows": 15,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1332,13 +1325,14 @@
     0,
     0,
     0,
+    0,
     0
    ],
-   "slope": 0.0091
+   "slope": 0.0024
   },
   {
    "loop": "balance-held",
-   "quiet_days": 1,
+   "quiet_days": 2,
    "rows": 8,
    "series": [
     0,
@@ -1368,18 +1362,17 @@
     0,
     0,
     0,
-    0,
     8,
+    0,
     0
    ],
-   "slope": 0.0481
+   "slope": 0.0445
   },
   {
    "loop": "bindings",
-   "quiet_days": 20,
+   "quiet_days": 21,
    "rows": 15,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1408,16 +1401,16 @@
     0,
     0,
     0,
+    0,
     0
    ],
-   "slope": -0.042
+   "slope": -0.0487
   },
   {
    "loop": "boot-accept",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 15,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1446,16 +1439,16 @@
     1,
     1,
     1,
-    1
+    1,
+    0
    ],
-   "slope": 0.0554
+   "slope": 0.0487
   },
   {
    "loop": "checks-session",
-   "quiet_days": 8,
+   "quiet_days": 9,
    "rows": 109,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1484,16 +1477,16 @@
     0,
     0,
     0,
+    0,
     0
    ],
-   "slope": -0.0986
+   "slope": -0.1471
   },
   {
    "loop": "ciwatch",
-   "quiet_days": 18,
+   "quiet_days": 19,
    "rows": 24,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1522,16 +1515,16 @@
     0,
     0,
     0,
+    0,
     0
    ],
-   "slope": -0.0374
+   "slope": -0.0481
   },
   {
    "loop": "contracts",
-   "quiet_days": 10,
+   "quiet_days": 11,
    "rows": 1071,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1560,13 +1553,14 @@
     0,
     0,
     0,
+    0,
     0
    ],
-   "slope": 0.5115
+   "slope": 0.0349
   },
   {
    "loop": "cost",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 19,
    "series": [
     0,
@@ -1575,7 +1569,6 @@
     0,
     0,
     0,
-    0,
     1,
     0,
     0,
@@ -1598,13 +1591,14 @@
     1,
     1,
     1,
-    1
+    1,
+    0
    ],
-   "slope": 0.0372
+   "slope": 0.0287
   },
   {
    "loop": "coverage",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 6,
    "series": [
     0,
@@ -1631,21 +1625,20 @@
     0,
     0,
     0,
-    0,
     1,
     2,
     1,
     1,
-    1
+    1,
+    0
    ],
-   "slope": 0.0329
+   "slope": 0.0303
   },
   {
    "loop": "criticality",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 22,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1674,16 +1667,16 @@
     1,
     1,
     1,
-    1
+    1,
+    0
    ],
-   "slope": 0.0303
+   "slope": 0.0205
   },
   {
    "loop": "deploys",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 2116,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1712,16 +1705,16 @@
     153,
     20,
     2,
-    2
+    2,
+    0
    ],
-   "slope": 3.0808
+   "slope": 2.1393
   },
   {
    "loop": "executor-log",
-   "quiet_days": 3,
+   "quiet_days": 4,
    "rows": 30,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1750,16 +1743,16 @@
     5,
     0,
     0,
+    0,
     0
    ],
-   "slope": 0.0329
+   "slope": 0.0196
   },
   {
    "loop": "improvements",
-   "quiet_days": 8,
+   "quiet_days": 9,
    "rows": 975,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1788,16 +1781,16 @@
     0,
     0,
     0,
+    0,
     0
    ],
-   "slope": -1.4405
+   "slope": -1.8743
   },
   {
    "loop": "issue-lifecycle",
-   "quiet_days": 20,
+   "quiet_days": 21,
    "rows": 203,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1826,16 +1819,16 @@
     0,
     0,
     0,
+    0,
     0
    ],
-   "slope": -0.7077
+   "slope": -0.798
   },
   {
    "loop": "metric-loop",
-   "quiet_days": 20,
+   "quiet_days": 21,
    "rows": 10,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1864,16 +1857,16 @@
     0,
     0,
     0,
+    0,
     0
    ],
-   "slope": -0.0245
+   "slope": -0.0289
   },
   {
    "loop": "outcomes",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 50,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1902,13 +1895,14 @@
     0,
     15,
     15,
-    16
+    16,
+    0
    ],
-   "slope": 0.2954
+   "slope": 0.2732
   },
   {
    "loop": "perception-cost",
-   "quiet_days": 1,
+   "quiet_days": 2,
    "rows": 2,
    "series": [
     0,
@@ -1931,7 +1925,6 @@
     0,
     0,
     0,
-    0,
     1,
     0,
     0,
@@ -1940,16 +1933,16 @@
     0,
     0,
     1,
+    0,
     0
    ],
-   "slope": 0.0089
+   "slope": 0.008
   },
   {
    "loop": "provenance",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 756,
    "series": [
-    0,
     0,
     0,
     0,
@@ -1978,16 +1971,16 @@
     113,
     4,
     3,
-    2
+    2,
+    0
    ],
-   "slope": 2.3092
+   "slope": 1.9729
   },
   {
    "loop": "resilience",
    "quiet_days": 0,
-   "rows": 1355,
+   "rows": 1360,
    "series": [
-    0,
     0,
     0,
     0,
@@ -2016,16 +2009,16 @@
     87,
     71,
     63,
-    36
+    36,
+    5
    ],
-   "slope": 4.2022
+   "slope": 3.6316
   },
   {
    "loop": "saydo",
    "quiet_days": 0,
-   "rows": 1163,
+   "rows": 1164,
    "series": [
-    0,
     0,
     0,
     0,
@@ -2054,16 +2047,16 @@
     71,
     58,
     49,
-    34
+    34,
+    1
    ],
-   "slope": 3.6759
+   "slope": 3.1648
   },
   {
    "loop": "seed-launches",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 35,
    "series": [
-    0,
     0,
     0,
     0,
@@ -2092,16 +2085,16 @@
     2,
     2,
     2,
-    2
+    2,
+    0
    ],
-   "slope": 0.115
+   "slope": 0.0994
   },
   {
    "loop": "told",
-   "quiet_days": 15,
+   "quiet_days": 16,
    "rows": 6,
    "series": [
-    0,
     0,
     0,
     0,
@@ -2130,16 +2123,16 @@
     0,
     0,
     0,
+    0,
     0
    ],
-   "slope": -0.0147
+   "slope": -0.0174
   },
   {
    "loop": "trajectory",
-   "quiet_days": 0,
-   "rows": 1389,
+   "quiet_days": 1,
+   "rows": 1390,
    "series": [
-    0,
     0,
     0,
     0,
@@ -2168,16 +2161,16 @@
     117,
     58,
     49,
-    33
+    34,
+    0
    ],
-   "slope": 4.4545
+   "slope": 3.8425
   },
   {
    "loop": "ultrastability",
    "quiet_days": 0,
-   "rows": 48335,
+   "rows": 48374,
    "series": [
-    0,
     0,
     0,
     0,
@@ -2206,16 +2199,16 @@
     2847,
     2317,
     1977,
-    1365
+    1365,
+    39
    ],
-   "slope": 146.2948
+   "slope": 125.0403
   },
   {
    "loop": "worker-merge-evidence",
-   "quiet_days": 0,
+   "quiet_days": 1,
    "rows": 49,
    "series": [
-    0,
     0,
     0,
     0,
@@ -2244,16 +2237,16 @@
     6,
     1,
     1,
-    1
+    1,
+    0
    ],
-   "slope": 0.1039
+   "slope": 0.0821
   },
   {
    "loop": "yearsim",
    "quiet_days": 0,
-   "rows": 1164,
+   "rows": 1165,
    "series": [
-    0,
     0,
     0,
     0,
@@ -2282,19 +2275,19 @@
     72,
     57,
     49,
-    34
+    34,
+    1
    ],
-   "slope": 3.6756
+   "slope": 3.1642
   }
  ],
  "observed": {
   "ci_unavailable": {
-   "days": 26,
+   "days": 27,
    "events": 109,
-   "rate_year": 1530.2,
+   "rate_year": 1473.5,
    "recent_year": 0.0,
    "series": [
-    0,
     0,
     0,
     0,
@@ -2323,14 +2316,15 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "trend": -0.9
   },
   "conflict_merges": {
-   "days": 26,
+   "days": 27,
    "events": 8,
-   "rate_year": 112.3,
+   "rate_year": 108.1,
    "recent_year": 0.0,
    "series": [
     0,
@@ -2339,7 +2333,6 @@
     0,
     0,
     0,
-    0,
     1,
     0,
     1,
@@ -2355,6 +2348,7 @@
     0,
     0,
     1,
+    0,
     0,
     0,
     0,
@@ -2367,9 +2361,9 @@
    "trend": -0.9
   },
   "deploy_not_live": {
-   "days": 26,
+   "days": 27,
    "events": 1,
-   "rate_year": 14.0,
+   "rate_year": 13.5,
    "recent_year": 0.0,
    "series": [
     0,
@@ -2386,8 +2380,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -2406,7 +2400,7 @@
    "trend": -0.9
   },
   "reverts": {
-   "days": 26,
+   "days": 27,
    "events": 0,
    "rate_year": 0.0,
    "recent_year": 0.0,
@@ -2445,5 +2439,5 @@
    "trend": 0.0
   }
  },
- "today": "2026-12-05"
+ "today": "2026-12-06"
 }
