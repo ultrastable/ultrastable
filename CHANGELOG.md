@@ -6,6 +6,13 @@ All notable changes, in the Keep a Changelog 1.1 format; versions follow Semanti
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-06
+
+### Changed
+
+- ZERO-MINUTES-1: worker merged #3821
+- portfolio tick (#3821)
+
 ## [0.5.3] - 2026-12-05
 
 ### Changed
