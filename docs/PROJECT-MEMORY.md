@@ -8,8 +8,10 @@
 
 This file is the single source of truth for project memory. Chat memory, tool memory and platform memory stores are read-only pointers to this file and are never edited as a record. Every session starts by reading this file and ends by updating it. Nothing is done until it is deployed end to end; every open item is an issue or an owner card with a default in effect and a closing probe.
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
+- 2026-12-05: ZERO-MINUTES-1: worker merged #3821
+- 2026-12-05: spinoff: portfolio tick (#3821)
 - 2026-12-04: queue: closing-probe verdicts for 39 item(s) (QUEUE-PERSIST-1) (part 2/2) [skip ci]
 - 2026-12-04: queue: closing-probe verdicts for 39 item(s) (QUEUE-PERSIST-1) (part 1/2) [skip ci]
 - 2026-12-04: ZERO-MINUTES-1: worker merged #3653
