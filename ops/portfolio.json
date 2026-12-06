@@ -1,24 +1,24 @@
 {
- "at": "2026-12-05T15:48:10Z",
+ "at": "2026-12-06T15:50:29Z",
  "stalled_any": true,
  "tenants": {
   "base-rates": {
-   "failing": 0,
-   "failing_share": 0.0,
+   "failing": 3,
+   "failing_share": 1.0,
    "metrics": 3,
    "moving": 0
   },
   "open-questions": {
-   "failing": 0,
-   "failing_share": 0.0,
+   "failing": 1,
+   "failing_share": 0.5,
    "metrics": 2,
-   "moving": 0
+   "moving": 1
   },
   "ps": {
-   "failing": 1,
-   "failing_share": 0.25,
+   "failing": 4,
+   "failing_share": 1.0,
    "metrics": 4,
-   "moving": 3
+   "moving": 0
   },
   "replication-ledger": {
    "failing": 1,
@@ -27,16 +27,16 @@
    "moving": 0
   },
   "unlearn": {
-   "failing": 0,
-   "failing_share": 0.0,
+   "failing": 3,
+   "failing_share": 1.0,
    "metrics": 3,
    "moving": 0
   },
   "what-works": {
-   "failing": 0,
-   "failing_share": 0.0,
+   "failing": 1,
+   "failing_share": 0.5,
    "metrics": 2,
-   "moving": 0
+   "moving": 1
   }
  }
 }

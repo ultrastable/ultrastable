@@ -1,0 +1,12 @@
+{
+  "id": "Q-OUTCOME-WHAT-WORKS-CITATIONS-RESOLVED-SHARE",
+  "title": "Q-OUTCOME-WHAT-WORKS-CITATIONS-RESOLVED-SHARE: what-works citations_resolved_share stalled",
+  "body": "**Owner:** program-manager\n**Trigger:** outcome watch: tenant what-works metric citations_resolved_share is stalled on the live feed\n**Done check:** cmd:python3 -m foundation outcomewatch --probe what-works citations_resolved_share\n**Status:** open\n\nOUTCOMEWATCH-1: citations_resolved_share read 1 now and 1 at the start of a 3.0-day window. Feed: https://what-works.ultrastable.app/api/outcomes. Repository: ultrastable/what-works.\nA loop that ran and did not move this number has failed, whatever it reported. Find the loop or data path that should move `citations_resolved_share`, repair it so the live number moves, and deploy. The item closes only when the live metric has moved (the probe reads the live feed).\n\nsize: M",
+  "labels": [
+    "role:program-manager",
+    "agent-ready",
+    "outcome-watch"
+  ],
+  "milestone": "Now",
+  "workstream": "Outcomes"
+}

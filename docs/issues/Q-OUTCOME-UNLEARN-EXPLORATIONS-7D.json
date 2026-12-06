@@ -1,0 +1,12 @@
+{
+  "id": "Q-OUTCOME-UNLEARN-EXPLORATIONS-7D",
+  "title": "Q-OUTCOME-UNLEARN-EXPLORATIONS-7D: unlearn explorations_7d stalled",
+  "body": "**Owner:** program-manager\n**Trigger:** outcome watch: tenant unlearn metric explorations_7d is stalled on the live feed\n**Done check:** cmd:python3 -m foundation outcomewatch --probe unlearn explorations_7d\n**Status:** open\n\nOUTCOMEWATCH-1: explorations_7d read 0 now and 0 at the start of a 3.0-day window. Feed: https://unlearn.ultrastable.app/api/outcomes. Repository: ultrastable/unlearn.\nA loop that ran and did not move this number has failed, whatever it reported. Find the loop or data path that should move `explorations_7d`, repair it so the live number moves, and deploy. The item closes only when the live metric has moved (the probe reads the live feed).\n\nsize: M",
+  "labels": [
+    "role:program-manager",
+    "agent-ready",
+    "outcome-watch"
+  ],
+  "milestone": "Now",
+  "workstream": "Outcomes"
+}

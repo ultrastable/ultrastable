@@ -1,0 +1,12 @@
+{
+  "id": "Q-OUTCOME-UNLEARN-LEAKS",
+  "title": "Q-OUTCOME-UNLEARN-LEAKS: unlearn leaks stalled",
+  "body": "**Owner:** program-manager\n**Trigger:** outcome watch: tenant unlearn metric leaks is stalled on the live feed\n**Done check:** cmd:python3 -m foundation outcomewatch --probe unlearn leaks\n**Status:** open\n\nOUTCOMEWATCH-1: leaks read 0 now and 0 at the start of a 3.0-day window. Feed: https://unlearn.ultrastable.app/api/outcomes. Repository: ultrastable/unlearn.\nA loop that ran and did not move this number has failed, whatever it reported. Find the loop or data path that should move `leaks`, repair it so the live number moves, and deploy. The item closes only when the live metric has moved (the probe reads the live feed).\n\nsize: M",
+  "labels": [
+    "role:program-manager",
+    "agent-ready",
+    "outcome-watch"
+  ],
+  "milestone": "Now",
+  "workstream": "Outcomes"
+}

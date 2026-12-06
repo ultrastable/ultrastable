@@ -1,0 +1,12 @@
+{
+  "id": "Q-OUTCOME-BASE-RATES-BEATS",
+  "title": "Q-OUTCOME-BASE-RATES-BEATS: base-rates beats stalled",
+  "body": "**Owner:** program-manager\n**Trigger:** outcome watch: tenant base-rates metric beats is stalled on the live feed\n**Done check:** cmd:python3 -m foundation outcomewatch --probe base-rates beats\n**Status:** open\n\nOUTCOMEWATCH-1: beats read 24 now and 24 at the start of a 3.0-day window. Feed: https://base-rates.ultrastable.app/api/outcomes. Repository: ultrastable/base-rates.\nA loop that ran and did not move this number has failed, whatever it reported. Find the loop or data path that should move `beats`, repair it so the live number moves, and deploy. The item closes only when the live metric has moved (the probe reads the live feed).\n\nsize: M",
+  "labels": [
+    "role:program-manager",
+    "agent-ready",
+    "outcome-watch"
+  ],
+  "milestone": "Now",
+  "workstream": "Outcomes"
+}
