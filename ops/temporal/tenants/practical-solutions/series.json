@@ -1,17 +1,16 @@
 {
- "at": "2026-12-05T15:35:10Z",
+ "at": "2026-12-06T15:38:43Z",
  "areas": [
   {
    "id": "worker",
-   "recent": 21,
-   "baseline": 212,
+   "recent": 15,
+   "baseline": 205,
    "baseline_days": 14,
-   "recent_rate": 7.0,
-   "baseline_rate": 15.14,
-   "last_active": "2026-12-05",
-   "total": 294,
+   "recent_rate": 5.0,
+   "baseline_rate": 14.64,
+   "last_active": "2026-12-06",
+   "total": 301,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -38,20 +37,20 @@
     31,
     12,
     4,
-    5
+    5,
+    6
    ]
   },
   {
    "id": "ledger",
-   "recent": 29,
-   "baseline": 219,
+   "recent": 25,
+   "baseline": 222,
    "baseline_days": 14,
-   "recent_rate": 9.67,
-   "baseline_rate": 15.64,
-   "last_active": "2026-12-05",
-   "total": 267,
+   "recent_rate": 8.33,
+   "baseline_rate": 15.86,
+   "last_active": "2026-12-06",
+   "total": 278,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -78,20 +77,20 @@
     43,
     13,
     6,
-    10
+    10,
+    9
    ]
   },
   {
    "id": "tools",
-   "recent": 1,
-   "baseline": 110,
+   "recent": 0,
+   "baseline": 96,
    "baseline_days": 14,
-   "recent_rate": 0.33,
-   "baseline_rate": 7.86,
+   "recent_rate": 0.0,
+   "baseline_rate": 6.86,
    "last_active": "2026-12-02",
    "total": 180,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -118,20 +117,20 @@
     8,
     1,
     0,
+    0,
     0
    ]
   },
   {
    "id": "workflows",
-   "recent": 1,
-   "baseline": 60,
+   "recent": 0,
+   "baseline": 53,
    "baseline_days": 14,
-   "recent_rate": 0.33,
-   "baseline_rate": 4.29,
+   "recent_rate": 0.0,
+   "baseline_rate": 3.79,
    "last_active": "2026-12-02",
    "total": 98,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -158,20 +157,20 @@
     6,
     1,
     0,
+    0,
     0
    ]
   },
   {
    "id": "ux",
-   "recent": 1,
-   "baseline": 35,
+   "recent": 0,
+   "baseline": 32,
    "baseline_days": 14,
-   "recent_rate": 0.33,
-   "baseline_rate": 2.5,
+   "recent_rate": 0.0,
+   "baseline_rate": 2.29,
    "last_active": "2026-12-02",
    "total": 69,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -198,20 +197,20 @@
     6,
     1,
     0,
+    0,
     0
    ]
   },
   {
    "id": "data",
-   "recent": 7,
-   "baseline": 37,
+   "recent": 0,
+   "baseline": 43,
    "baseline_days": 14,
-   "recent_rate": 2.33,
-   "baseline_rate": 2.64,
+   "recent_rate": 0.0,
+   "baseline_rate": 3.07,
    "last_active": "2026-12-02",
    "total": 51,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -238,20 +237,20 @@
     24,
     7,
     0,
+    0,
     0
    ]
   },
   {
    "id": "root",
-   "recent": 1,
-   "baseline": 37,
+   "recent": 0,
+   "baseline": 30,
    "baseline_days": 14,
-   "recent_rate": 0.33,
-   "baseline_rate": 2.64,
+   "recent_rate": 0.0,
+   "baseline_rate": 2.14,
    "last_active": "2026-12-02",
    "total": 45,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -278,6 +277,7 @@
     2,
     1,
     0,
+    0,
     0
    ]
   },
@@ -296,7 +296,6 @@
     0,
     0,
     0,
-    0,
     2,
     0,
     0,
@@ -306,6 +305,7 @@
     1,
     5,
     1,
+    0,
     0,
     0,
     0,
@@ -344,13 +344,13 @@
     0,
     0,
     0,
-    0,
     1,
     0,
     0,
     0,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -388,10 +388,10 @@
     0,
     0,
     0,
-    0,
     2,
     0,
     1,
+    0,
     0,
     0,
     0,
@@ -419,8 +419,8 @@
     0,
     0,
     0,
-    0,
     2,
+    0,
     0,
     0,
     0,
@@ -469,8 +469,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -510,8 +510,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -550,8 +550,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -568,7 +568,6 @@
    "events": 26,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -593,6 +592,7 @@
     1,
     1,
     1,
+    0,
     0,
     0,
     0
@@ -631,10 +631,9 @@
   },
   {
    "id": "ledger:releases:all",
-   "events": 17,
+   "events": 18,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -659,6 +658,7 @@
     1,
     1,
     0,
+    1,
     1,
     1,
     1
@@ -693,7 +693,7 @@
     0,
     0
    ],
-   "last": "2026-12-04"
+   "last": "2026-12-05"
   }
  ]
 }

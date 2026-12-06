@@ -1,5 +1,7 @@
 {
  "infrastructure-manager": 1.5,
- "operations": 1.5,
- "org-designer": 1.25
+ "operations": 2.0,
+ "org-designer": 1.25,
+ "portfolio-manager": 1.25,
+ "research-publisher": 1.25
 }

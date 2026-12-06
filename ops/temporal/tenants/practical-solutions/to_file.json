@@ -1,26 +1,26 @@
 [
  {
-  "id": "Q-TEMPORAL-ff8f1fd5c0",
-  "title": "Q-TEMPORAL-ff8f1fd5c0: hotspot: file:worker/src/links.gen.js",
-  "body": "Temporal loop finding (hotspot) in worker: worker/src/links.gen.js edited 16 times in 3 days (outside generated and ledger paths). Seen in 4 runs since 2026-12-02T02:18:19Z. Advocate: operations.\n\nFind why this keeps being edited (a flaky generator, an unstable spec, a loop that rewrites its own output) and fix the cause with a test or guard. Do not slow the work down; stop the churn.\n\nFiles: worker/src/links.gen.js.\n\nPrediction: worker/src/links.gen.js is edited at most 5 times in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled ff8f1fd5c0` recomputes it from the repository's own history).",
+  "id": "Q-TEMPORAL-01bb7480cb-r1",
+  "title": "Q-TEMPORAL-01bb7480cb-r1: neglect: area:workflows",
+  "body": "Temporal loop finding (neglect) in workflows: untouched: 0 commits in 3 days after 53 in the 14 days before (3.8 a day). Seen in 2 runs since 2026-12-05T15:35:10Z. Advocate: infrastructure-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area workflows gets at least 6 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 01bb7480cb` recomputes it from the repository's own history).",
   "labels": [
    "temporal",
    "agent-task"
   ]
  },
  {
-  "id": "Q-TEMPORAL-7cddbbbd11-r1",
-  "title": "Q-TEMPORAL-7cddbbbd11-r1: neglect: area:tools",
-  "body": "Temporal loop finding (neglect) in tools: decay: 1 commits in 3 days after 110 in the 14 days before (7.9 a day). Seen in 1 runs since 2026-12-05T15:35:10Z. Advocate: operations.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area tools gets at least 12 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 7cddbbbd11` recomputes it from the repository's own history).",
+  "id": "Q-TEMPORAL-8806bd4059-r1",
+  "title": "Q-TEMPORAL-8806bd4059-r1: neglect: area:root",
+  "body": "Temporal loop finding (neglect) in root: untouched: 0 commits in 3 days after 30 in the 14 days before (2.1 a day). Seen in 2 runs since 2026-12-05T15:35:10Z. Advocate: product-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area root gets at least 3 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 8806bd4059` recomputes it from the repository's own history).",
   "labels": [
    "temporal",
    "agent-task"
   ]
  },
  {
-  "id": "Q-TEMPORAL-55c354d3c4-r1",
-  "title": "Q-TEMPORAL-55c354d3c4-r1: neglect: area:ux",
-  "body": "Temporal loop finding (neglect) in ux: decay: 1 commits in 3 days after 35 in the 14 days before (2.5 a day). Seen in 1 runs since 2026-12-05T15:35:10Z. Advocate: uiux-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area ux gets at least 4 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 55c354d3c4` recomputes it from the repository's own history).",
+  "id": "Q-TEMPORAL-63f101a225",
+  "title": "Q-TEMPORAL-63f101a225: neglect: area:data",
+  "body": "Temporal loop finding (neglect) in data: untouched: 0 commits in 3 days after 43 in the 14 days before (3.1 a day). Seen in 1 runs since 2026-12-06T15:38:43Z. Advocate: product-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area data gets at least 5 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 63f101a225` recomputes it from the repository's own history).",
   "labels": [
    "temporal",
    "agent-task"

@@ -1,0 +1,12 @@
+{
+  "id": "Q-TEMPORAL-d18b87ccc8-r2",
+  "title": "Q-TEMPORAL-d18b87ccc8-r2: stopped loop: ledger:deploys:ultrastable-open-questions",
+  "body": "**Owner:** infrastructure-manager\n**Trigger:** executor tick, driver order\n**Done check:** cmd:python3 -m foundation temporal --settled d18b87ccc8\n**Status:** open\n\nTemporal loop finding (stopped_loop) in workflows: ultrastable-open-questions: last event 82 h ago, it used to arrive every 1.0 h (81.6 intervals). Seen in 3 runs since 2026-12-04T14:48:02Z. Advocate: infrastructure-manager.\n\nRun the loop by hand, read why it stopped, fix the cause and make it fire again. `python3 -m foundation pathfinder --regress` lists the commits since it last worked.\n\nFiles: deploy/deploy-workers.mjs.\n\nPrediction: ledger:deploys:ultrastable-open-questions records an event within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled d18b87ccc8` recomputes it from the repository's own history).\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation temporal --settled d18b87ccc8.",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "temporal"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}
