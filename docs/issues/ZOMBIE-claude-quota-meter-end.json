@@ -1,0 +1,11 @@
+{
+  "id": "ZOMBIE-claude-quota-meter-end",
+  "title": "ZOMBIE-claude-quota-meter-end: finish or retire claude/quota-meter-end",
+  "body": "**Owner:** operations\n**Trigger:** session idle 0.2 h (ttl 0.17 h)\n**Status:** open\n\nBranch `claude/quota-meter-end` at 14b2a12aa1 has work main lacks and no live session. Finish it, or supersede it with evidence. Closing probe: `git rev-list --count origin/main..parked/claude/quota-meter-end` is 0 or the work is merged. The reaper parked the branch as parked/claude/quota-meter-end; the sha above holds the work.",
+  "labels": [
+    "role:operations",
+    "ws:sessions"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}

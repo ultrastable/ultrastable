@@ -1,0 +1,11 @@
+{
+  "id": "Q-SMOKE-org-ask",
+  "title": "Q-SMOKE-org-ask: production does not match the claim (org-ask)",
+  "body": "**Owner:** executor\n**Trigger:** smoke-live (daily)\n**Done check:** grep:scripts/smoke_live.py::org-ask\n**Status:** open\n\nSMOKE-LIVE-1: /ask returns a cited answer\n\nLive evidence: `HTTP 0; cited=False; `\n\nFix the code or the words so production does what is claimed, deploy, and smoke-live closes this.\n\nsize: S\n\n**Closing probe:** workflow smoke-live, check `org-ask` = PASS.\n",
+  "labels": [
+    "p1",
+    "agent-ready"
+  ],
+  "milestone": "Now",
+  "workstream": "Claims"
+}

@@ -9,2334 +9,291 @@
   "external": "a signal from outside (scout finding, funder reply, competitor change)"
  },
  "counts_by_origin": {
-  "agent": 128,
-  "loop": 23,
-  "owner": 46,
-  "system": 3
+  "owner": 26,
+  "agent": 8
  },
  "entries": [
   {
-   "id": "pv-661cbc19350e",
-   "at": "2026-12-05T16:01:20Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3821",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-283ec004e8a2",
-   "at": "2026-12-05T16:01:17Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "spinoff: portfolio tick (#3821)",
-   "affected": [
-    "ops",
-    "site",
-    "spinoffs"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-ebe60d5dd385",
-   "at": "2026-12-04T15:21:18Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3653",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-187c7cde4073",
-   "at": "2026-12-04T15:21:15Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "spinoff: portfolio tick (#3653)",
-   "affected": [
-    "ops",
-    "site",
-    "spinoffs"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-cd005f930064",
-   "at": "2026-12-03T08:11:41Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3439",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-7d464cbdf511",
-   "at": "2026-12-03T08:11:38Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "spinoff: portfolio tick (#3439)",
-   "affected": [
-    "ops",
-    "site",
-    "spinoffs"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-64f37ec89d7c",
-   "at": "2026-12-03T05:45:43Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "branchsweep: merge the branches main lacks (#3408)",
-   "affected": [
-    "doctrine",
-    "ops",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-ac5f6c6f458e",
-   "at": "2026-12-03T05:07:58Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "automerge: ccr-pilot-honest-offer (#3401)",
-   "affected": [
-    "doctrine"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-c42ab68a4224",
-   "at": "2026-12-02T22:02:30Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.js (SILENT-CATCH-MECH-1, computed, no model call) (#Q-SELF-silent-catch-site-oauth-js) (#3376)",
-   "affected": [
-    "docs",
-    "doctrine",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-9418295cd151",
-   "at": "2026-12-02T21:51:10Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3375",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b17a12bc2caa",
-   "at": "2026-12-02T21:51:06Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "Log error with context in empty catch block in site/controlplane.js (#Q-SELF-silent-catch-site-controlplane-js) (#3375)",
-   "affected": [
-    "docs",
-    "doctrine",
-    "ops",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-5580dc4266f8",
-   "at": "2026-12-02T21:45:50Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "Fix empty catch blocks mechanically instead of by model (SILENT-CATCH-MECH-1) (#3374)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-1ab418911907",
-   "at": "2026-12-02T20:04:56Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "File empty catch blocks in deployed Worker code as executor items (SILENT-CATCH-1) (#3368)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-3ac2ab281f11",
-   "at": "2026-12-02T20:01:06Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3367",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-dec1a8d3347a",
-   "at": "2026-12-02T20:01:03Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "Add tests to tests/foundation/test_closedloop.py for all five untested functions in foundation/closedloop.py, verifying they execute and return lists. (#Q-SELF-untested-function-foundation-closedloop-",
-   "affected": [
-    "docs",
-    "doctrine",
-    "ops",
-    "site",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-61e80c79f0f3",
-   "at": "2026-12-02T19:32:12Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3362",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-4b45a4402b76",
-   "at": "2026-12-02T19:32:09Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "Added tests for file_text and is_reach_error with mocked dependencies. (#Q-SELF-untested-function-foundation-publicread-py) (#3362)",
-   "affected": [
-    "docs",
-    "doctrine",
-    "site",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-ea7524f911b1",
-   "at": "2026-12-02T19:11:20Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3361",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f497dd6dc313",
-   "at": "2026-12-02T19:11:17Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "Count untested_function items as selfcode's own so a parked one gives way (SELFCODE-OWN-1) (#3361)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-119f0887fb60",
-   "at": "2026-12-02T17:00:35Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "Raise the executor AI reserve to 50,000 neurons a day (RESERVE-SIZE-1) (#3350)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-731d3c009705",
-   "at": "2026-12-02T15:59:42Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "Retry parked items with another model and the last error (PARK-RETRY-1) (#3344)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-caa00c460a7c",
-   "at": "2026-12-02T15:45:09Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "Give the executor a steady supply of small test items (UNTESTED-FN-1) (#3343)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f45bcba4a616",
-   "at": "2026-12-02T13:06:45Z",
+   "id": "pv-324cba6ff2ba",
+   "at": "2026-11-25T18:18:50+01:00",
    "tenant": "ultrastable",
    "origin": "owner",
    "channel": "pr",
    "actor": "owner",
    "kind": "change",
-   "summary": "Executor PRs leave the run's telemetry ledgers out (#3336)",
+   "summary": "Daily self-test for silent loops and frozen pages; unfreeze /balance and /changelog (SELFTEST-1) (#2185)",
    "affected": [
+    ".github",
     "doctrine",
     "foundation",
+    "ops",
     "tests"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-2d7ad39c1b42",
-   "at": "2026-12-02T11:26:10Z",
+   "id": "pv-bb139214dc5d",
+   "at": "2026-11-25T17:19:41Z",
    "tenant": "ultrastable",
    "origin": "owner",
    "channel": "pr",
    "actor": "owner",
    "kind": "change",
-   "summary": "Executor model calls draw from a small daily AI reserve (#3331)",
+   "summary": "Let product-manager PRs pass CI: test_pm stops reading the live queue (#2186)",
    "affected": [
     "doctrine",
-    "seed",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-a0277c220095",
-   "at": "2026-12-02T08:23:35Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Executor says when a model edits a file that does not exist (#3318)",
-   "affected": [
-    "doctrine",
-    "foundation",
     "tests"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-a1ecd1c313db",
-   "at": "2026-12-02T07:35:22Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Tenants correct their own address; failing components file their own items (#3306)",
-   "affected": [
-    "docs",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-0e8dd3337d3a",
-   "at": "2026-12-02T06:24:12Z",
+   "id": "pv-6ccc54d46835",
+   "at": "2026-11-25T17:18:04Z",
    "tenant": "ultrastable",
    "origin": "agent",
    "channel": "pr",
    "actor": "claude-code",
    "kind": "change",
-   "summary": "seed: the item chain reads holding times, so an item resting past its normal stay is stuck (ASHBY-CHAIN-DWELL-1) (#3305)",
+   "summary": "Knowledge graphs: tenants map their own records with the shared engine (DATAGRAPH-1 built rows) (#2151)",
    "affected": [
     "README.md",
-    "doctrine",
-    "platform",
-    "seed",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b55c6638ddd0",
-   "at": "2026-12-02T06:19:25Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Executor skips issues that belong to another repository (#3304)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-388282ba7a88",
-   "at": "2026-12-02T05:19:57Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "seed: Markov chain and gating run in the tick (ASHBY-MARKOV-LIVE-1, ASHBY-GATING-LIVE-1) (#3290)",
-   "affected": [
-    "README.md",
-    "doctrine",
-    "platform",
-    "research",
-    "seed",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-eca6a266146a",
-   "at": "2026-12-02T05:10:07Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "Split research intake out of research.py (RESEARCH-SPLIT-1) (#3272)",
-   "affected": [
-    "doctrine",
-    "foundation"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-ae1b75eac819",
-   "at": "2026-12-02T05:01:16Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "DRILL-RETRY-API-1: retry a dropped Cloudflare API call in the drill (#3291)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-a7cdf55086ad",
-   "at": "2026-12-02T04:58:03Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Executor cap throttles instead of halting; site claims probed live (#3271)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "seed",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-0cde33ef355b",
-   "at": "2026-12-02T04:48:35Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "research: hold a paper whose finding names code that is not in the repo (#3265)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-21555fa62770",
-   "at": "2026-12-02T04:48:31Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "SCOUT-GATE-1: scout runs research --check before its skip-ci commit (#3262)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-d82dff06e4db",
-   "at": "2026-12-02T04:42:30Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "DRILL-RETRY-1: retry a dropped D1 export download (#3269)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-0767f9190a67",
-   "at": "2026-12-02T04:41:26Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "Score queue items by what their done check proves (USEFUL-1) (#3270)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-cb9b476bb346",
-   "at": "2026-12-02T04:36:17Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "fix(coverage): list every page of workflows so 62 loops are measured (#3264)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-d8f5e733f56f",
-   "at": "2026-12-02T04:25:24Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "Build Markov absorbing states and gating (ASHBY-KERNEL-1) (#3258)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-59a29c45031f",
-   "at": "2026-12-02T04:25:19Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "pilot: say what exists (hand setup, free pilots); record the reply-to-applicant gate (#3261)",
-   "affected": [
-    "doctrine",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-169c2d21552f",
-   "at": "2026-12-02T04:24:18Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "site: VOICE-2 live paper page uses the generated headings for papers without an essay (resubmits #3134) (#3259)",
-   "affected": [
-    "doctrine",
-    "site",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-2dcb7b73ca1d",
-   "at": "2026-12-02T04:11:14Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "The backup drill reads KV values in parallel and reports its progress (#3256)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-84b4d050d8f2",
-   "at": "2026-12-02T04:10:33Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "SITE-BUDGET-1: stop the site refusing the executor's model calls (#3251)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "seed",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-0d80f5d66229",
-   "at": "2026-12-02T04:07:41Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Read a workflow clock in one API call; keep the meter out of probe evidence (CLOCK-ONE-CALL-1) (#3250)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-0053831629cb",
-   "at": "2026-12-02T03:59:52Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "POSTS-WHOLE-1: fix the number gate that turned main red (#3255)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "research",
-    "site",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-6c04f1e168d1",
-   "at": "2026-12-02T03:02:14Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Run the ciwatch pass once per run (CIWATCH-ONE-SCAN-1) (#3240)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e1ed2e2bf668",
-   "at": "2026-12-02T02:59:36Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Print the API quota left after each foundation command on a runner (QUOTA-METER-3) (#3241)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-61768d882966",
-   "at": "2026-12-02T02:59:31Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "redmain: repair a red deploy gate (#3246)",
-   "affected": [],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-100583259cba",
-   "at": "2026-12-02T02:51:40Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Show k to three figures with who drove the deploys (CRIT-HEADLINE-1) (#3245)",
-   "affected": [
-    "doctrine",
-    "scripts",
-    "site",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-4075d8c18cc0",
-   "at": "2026-12-02T02:34:35Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "The knowledge-graph pass reads the graph once instead of four times (#3235)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-81b07e2c82f0",
-   "at": "2026-12-02T02:34:30Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "The backup drill skips the boot proof's scratch databases (#3236)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-c96027b176f4",
-   "at": "2026-12-02T01:59:42Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Do not adopt a PR as ci-failed for the lane's own run or the fallback gate (NOT-A-VERDICT-1) (#3233)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-7c18942e8492",
-   "at": "2026-12-02T01:46:16Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "The daily pass no longer starts a backup drill it cannot finish (#3232)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b3e8f623ef4e",
-   "at": "2026-12-02T01:44:37Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Print the API quota at the start of every guarded workflow (QUOTA-METER-2) (#3216)",
-   "affected": [
-    "doctrine",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-8e2b8391795e",
-   "at": "2026-12-02T01:44:30Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Run the completion sweep daily, not on every PR event (SWEEP-DAILY-1) (#3220)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-c02cd7b2fb94",
-   "at": "2026-12-02T00:41:00Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3212",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-0a88310eed51",
-   "at": "2026-12-02T00:34:23Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "The per-repository pending count reads its partial index instead of the whole repository (#3194)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-5e3bf40b3a36",
-   "at": "2026-12-02T00:31:53Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Tell the executor which jobs failed on its last attempt (#3200)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b902cc6b6e08",
-   "at": "2026-12-02T00:31:45Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3209",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-224a35160d8c",
-   "at": "2026-12-02T00:28:06Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "branchsweep: merge the branches main lacks (#3208)",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-fe5f110a7bd8",
-   "at": "2026-12-02T00:27:06Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "Time-box the loop pass, and close smoke items only on a live pass (#3169)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-0f41577333c2",
-   "at": "2026-12-02T00:26:32Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Print what the lane and the collisions check spend of the API quota (#3162)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-02ce839e7b3f",
-   "at": "2026-12-02T00:24:21Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "PROSE-1: count template leaks in the papers; group the research list page (#3129)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "site",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-7e23f2fd9a42",
-   "at": "2026-12-02T00:17:12Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Stop the executor shipping a test that makes its own item true (#3156)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-1f4561273f9a",
-   "at": "2026-12-02T00:05:40Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Every component gets a monitoring and an improving manager (#3105)",
-   "affected": [
-    ".claude",
-    ".githooks",
-    ".github",
-    "docs",
-    "doctrine",
-    "foundation"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-adbeb956013b",
-   "at": "2026-12-02T00:02:36Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Say on the claims page how many sentences are only text-matched (#3154)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "seed",
-    "site",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-5b3583ee19eb",
-   "at": "2026-12-01T23:42:47Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Stop cancelled lane runs waking the worklog reap (#3150)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-def3be1f98c2",
-   "at": "2026-12-01T23:42:41Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Stand the lane's follow-up steps down when the quota is spent (#3152)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-3f50b7671d3b",
-   "at": "2026-12-01T23:42:33Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Hold the Worker's merge when the checks run was cancelled (#3155)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b911aa15d45f",
-   "at": "2026-12-01T23:42:24Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3153",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-360b366a81e9",
-   "at": "2026-12-01T23:42:21Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Leave labels alone when a head's checks can't be read (#3153)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "seed",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b6e599f582de",
-   "at": "2026-12-01T23:20:30Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "fix(stalls): bound evidence ledgers, fleet runs after a failure, prbound first-label cap, no update-branch over running checks (#3114)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "seed",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b429fe0b15f1",
-   "at": "2026-12-01T23:04:41Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3117",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-9e12988d29a1",
-   "at": "2026-12-01T23:04:38Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "research: remove the formulaic voice, add a lint that keeps it out (#3117)",
-   "affected": [
-    "doctrine",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-479a81035ca5",
-   "at": "2026-12-01T22:57:47Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "RESEARCH-VOICE-1: the remaining seven essays; essay required for every study (2/2) (#3146)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "research",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-4dcaf3a834d7",
-   "at": "2026-12-01T22:55:12Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "A pull-request run's lane does not fail on merges the branch policy reserves for main (#3126)",
-   "affected": [
-    "doctrine",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-5c3138708776",
-   "at": "2026-12-01T22:54:43Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Stop the executor sparking after lane runs that did nothing (#3142)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-6b2f4ebd54f1",
-   "at": "2026-12-01T22:54:34Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "A draft run's failed gate is told apart by its run id, not its start time (#3143)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-fdf8a9c8cca6",
-   "at": "2026-12-01T22:54:24Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Lane skips a pass when its API quota is spent (#3139)",
-   "affected": [
-    "doctrine",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-2f125f6d8112",
-   "at": "2026-12-01T22:54:19Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3144",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-5356f4f0c765",
-   "at": "2026-12-01T22:54:16Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "ROADMAP-AGENT-STANDARDS-WAVE: QNFO.REACH #7: standards wave STD-4 to STD-14, click-first (#3144)",
-   "affected": [
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-00306695ddfb",
-   "at": "2026-12-01T22:47:54Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Stop the test jobs timing out at their own duration (#3133)",
-   "affected": [
-    ".github",
-    "doctrine"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e0940f7adc1a",
-   "at": "2026-12-01T22:47:38Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "A merge in one repository no longer invalidates every repository's cached changelog (#3145)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-22a2c4820132",
-   "at": "2026-12-01T22:41:40Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "Full merge passes rotate through every open PR (#3138)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-3bbc80b05582",
-   "at": "2026-12-01T22:39:00Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Give executor PRs the verify line their checks require (#3111)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-2786be4c8488",
-   "at": "2026-12-01T22:34:16Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #3140",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-799426f6de2b",
-   "at": "2026-12-01T22:34:13Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "COLLISION-RETRY-1: a refused API read is retried, then fails closed (#3140)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-d34eca3d1b34",
-   "at": "2026-12-01T22:31:53Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Self-compliance: one audited figure per component, drifted tenants repaired (#3124)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "ops",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b006133f8c26",
-   "at": "2026-12-01T22:31:41Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "SPEC-FILERS-1: the loops' own filers meet the spec gate at the source (#3125)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "seed",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-ada9e613c09f",
-   "at": "2026-12-01T22:29:54Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "RESEARCH-VOICE-1: authored essays, own index lines and posts (1/2, on top of #3113) (#3137)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "research",
-    "site",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-4bbed55897df",
-   "at": "2026-12-01T22:28:00Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Close red PRs instead of clearing their timer (#3109)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "seed",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-be2c684c5d35",
-   "at": "2026-12-01T21:57:55Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "The AI governor decides on the measured account total, not its own over-count (#3110)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-6fe148db2eea",
-   "at": "2026-12-01T21:56:32Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "Where a tenant runs follows the registries, so a move reaches every tenant repository (#3121)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-eddb68823e68",
-   "at": "2026-12-01T21:56:25Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "The header fixer replaces an older license line instead of stacking under it (#3112)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-bc6cbaea4010",
-   "at": "2026-12-01T21:56:19Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "A scratch boot-proof runtime is stopped after its proof (#3108)",
-   "affected": [
-    "deploy",
-    "doctrine",
-    "foundation",
-    "site",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f6640aee31ad",
-   "at": "2026-12-01T21:43:54Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "COVERAGE-LEDGER-1: coverage ledger meets the open-standards gate (main is red without it) (#3130)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "ops",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-0aa462e49ce2",
-   "at": "2026-12-01T21:40:10Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "The two apps outside any repository are watched by the operations manager (#3123)",
-   "affected": [
-    "doctrine"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-7a9cadeb0d9e",
-   "at": "2026-12-01T21:28:51Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "research: VOICE-1 papers written from each study's data, sameness check; anticipation and habituation built (#3113)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-26cbf7d1c2c7",
-   "at": "2026-12-01T20:49:52Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "feat(coverage): managers monitor every app and component (#3107)",
-   "affected": [
-    ".github",
     "agents",
+    "docs",
     "doctrine",
     "foundation",
-    "instances",
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-72148fc3e54b",
-   "at": "2026-12-01T18:48:13Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(lane): a head on which no job has run gets its checks started (READY-NO-RUN-1); two owner-held causes recorded as gates (#3098)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "ops",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-8f7e40737302",
-   "at": "2026-12-01T18:30:04Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "perf(tick): three readers of the org database that grow or repeat are bounded (READ-BUDGET-12) (#3097)",
-   "affected": [
-    "doctrine",
-    "seed",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-676f58387bb4",
-   "at": "2026-12-01T18:02:52Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "OUTCOMEWATCH-1: managers judge live tenant outcomes (#3093)",
-   "affected": [
-    ".github",
-    "agents",
-    "doctrine",
-    "foundation",
-    "instances",
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f94b2bb33072",
-   "at": "2026-12-01T12:07:04Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "Bump wrangler from 4.168.0 to 4.169.0 in /seed in the npm group (#3077)",
-   "affected": [
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-c44ca71ef224",
-   "at": "2026-11-30T10:57:33Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "perf(tick): reconcile and the alert settle read the org database by key (READ-BUDGET-11) (#2961)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-ae8f4ef121f4",
-   "at": "2026-11-30T09:33:43Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "A gate whose jobs were all skipped is not a verdict (#2950)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-5c442c6f320e",
-   "at": "2026-11-30T07:07:08Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(actions-guard): visibility comes from the run's event payload, not an API call (GUARD-PAYLOAD-1) (#2949)",
-   "affected": [
-    "doctrine",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b4c882c70d9e",
-   "at": "2026-11-30T04:25:18Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "A branch's edit to an existing ledger row survives the merge (#2945)",
-   "affected": [
-    "doctrine",
-    "scripts",
-    "seed",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-71136e9e9f6d",
-   "at": "2026-11-30T04:17:23Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "The tenant mover follows ledger probes and the smoke checks the old domain (#2946)",
-   "affected": [
-    "doctrine",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-c9633313d5da",
-   "at": "2026-11-30T04:17:15Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "A work record missing a field still renders (#2947)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-9a92b124c69d",
-   "at": "2026-11-30T04:17:07Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "A pull-request run of the lane does not try to write main (#2948)",
-   "affected": [
-    "doctrine",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-a886445384fe",
-   "at": "2026-11-30T04:09:47Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "An older run's checks gate is not a ci-failed verdict (#2944)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-602a04644341",
-   "at": "2026-11-30T04:08:46Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "Point the ledger-openalex workflow at replication-ledger.ultrastable.app (#2942)",
-   "affected": [
-    ".github",
-    "doctrine"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f3be047cf088",
-   "at": "2026-11-30T04:08:24Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(worker): a change the checks are certain to refuse opens no pull request (NATIVE-FIT-1) (#2943)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-548077bc50b6",
-   "at": "2026-11-30T03:39:15Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(transparency): the /live snapshot gathers its sources side by side against one deadline (LIVE-DEADLINE-1) (#2940)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f016e3954616",
-   "at": "2026-11-30T03:31:20Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "DOMAIN-SPLIT-1: move unlearn to unlearn.ultrastable.app (#2930)",
-   "affected": [
-    "README.md",
-    "catalog-info.yaml",
-    "doctrine",
-    "github",
-    "instances",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b4d466cd3fd3",
-   "at": "2026-11-30T03:26:20Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(snapshot): the daily D1 copy reads a page at a time and counts its attempts first (SNAPSHOT-BOUNDED-1) (#2933)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-68cb7ea0662e",
-   "at": "2026-11-30T03:19:44Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "DOMAIN-SPLIT-1: move replication-ledger to replication-ledger.ultrastable.app (#2931)",
-   "affected": [
-    "README.md",
-    "catalog-info.yaml",
-    "doctrine",
-    "github",
-    "instances",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-537a796dff50",
-   "at": "2026-11-30T03:09:46Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "DOMAIN-SPLIT-1: move open-questions to open-questions.ultrastable.app (#2928)",
-   "affected": [
-    "README.md",
-    "catalog-info.yaml",
-    "doctrine",
-    "github",
-    "instances",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-6cec3b054515",
-   "at": "2026-11-30T02:58:09Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "DOMAIN-SPLIT-1: move base-rates to base-rates.ultrastable.app (#2927)",
-   "affected": [
-    "README.md",
-    "catalog-info.yaml",
-    "doctrine",
-    "github",
-    "instances",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b2a2e0a54735",
-   "at": "2026-11-30T02:58:03Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "DOMAIN-SPLIT-1: move What Works to what-works.ultrastable.app (#2926)",
-   "affected": [
-    "README.md",
-    "catalog-info.yaml",
-    "doctrine",
-    "instances",
-    "scripts",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-51f7ab903d9d",
-   "at": "2026-11-30T02:49:37Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "UNKNOWNS-TEST-ORDER: the gap test no longer depends on which question is asked first (#2932)",
-   "affected": [
-    "doctrine",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-09855dbfd378",
-   "at": "2026-11-29T20:45:34Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix: issues and PRs resolve themselves in time (SELF-RESOLVE-1); retriage parses empty fields; cloud-session branches are reaped (#2918)",
-   "affected": [
-    "agents",
-    "doctrine",
-    "foundation",
-    "scripts",
-    "seed",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-4352217c5f9c",
-   "at": "2026-11-29T20:35:44Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "DIRECTED-LAUNCH-1: one request launches an app at <slug>.ultrastable.app (#2920)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "spinoffs",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f7cd17c4a113",
-   "at": "2026-11-29T20:28:13Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(audit): tenant-flow files a finding when a live site lags its main (#2919)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-95a35ad5a773",
-   "at": "2026-11-28T14:51:21Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "commit",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #2899",
-   "affected": [
-    "ops"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-a043e8389e72",
-   "at": "2026-11-28T07:26:36Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(tick): file an item when the GitHub-only loop watch cannot read or dispatch a loop (#2890)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-1df3bc4c7248",
-   "at": "2026-11-28T07:07:01Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(tenantstd): TEST-COVERAGE-1 and the stuck-queue lesson (#2871)",
-   "affected": [
-    "README.md",
-    "catalog-info.yaml",
-    "doctrine",
-    "foundation",
-    "github",
     "instances"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-a585a6b125d3",
-   "at": "2026-11-28T06:35:18Z",
+   "id": "pv-bbbbd8f544bb",
+   "at": "2026-11-25T17:07:37Z",
    "tenant": "ultrastable",
-   "origin": "agent",
+   "origin": "owner",
    "channel": "pr",
-   "actor": "claude-code",
+   "actor": "owner",
    "kind": "change",
-   "summary": "runner: refuse unfit targets, reject uninstalled imports and invalid JSON (#2869)",
-   "affected": [
-    "doctrine",
-    "workers"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-17abd749f4c5",
-   "at": "2026-11-28T06:34:18Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "lane: start on pull_request events so a draft PR is not left to the daily sweep (#2876)",
+   "summary": "List and cross-link every Ultrastable system; let seeded systems register themselves (DISCOVER-1) (#2132)",
    "affected": [
     ".github",
-    "doctrine",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f37cf8597b36",
-   "at": "2026-11-28T06:33:04Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "feat: TEST-COVERAGE-1, CloudEvents research ledger, and ciwatch covering tenants and idle queues (#2870)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-620d72cb0904",
-   "at": "2026-11-28T06:32:44Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(scout): the bot commit that skips CI runs the standards check itself (OPEN-STANDARDS-1) (#2875)",
-   "affected": [
-    ".github",
-    "doctrine"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-748a9aa75f5d",
-   "at": "2026-11-28T06:31:39Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(deploydrift): measure tenant Workers against their repository and redeploy when behind (#2878)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-9d39998aec9c",
-   "at": "2026-11-28T06:19:10Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "chore(tenants): remove the six conformance-pending exceptions; the fleet reads 12 of 12 conforming (REPO-CONFORM-2) (#2848)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "ops",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-2aec27fa39af",
-   "at": "2026-11-27T17:18:26Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "docs(handoff): what the resumed specification run shipped, and what it did not (SHIP-PLAN-1) (#2844)",
-   "affected": [
+    "README.md",
+    "agents",
+    "brand",
     "docs",
     "doctrine"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-9630e3e87a74",
-   "at": "2026-11-27T16:56:52Z",
+   "id": "pv-8f1e3040a86d",
+   "at": "2026-11-25T17:06:36Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "Repair five red loops: self-coding models, spinoff deploy, UI audit of retired apps, ciwatch push, checksrun timeout (#2165)",
+   "affected": [
+    ".github",
+    "docs",
+    "doctrine",
+    "foundation",
+    "instances",
+    "scripts"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-b353f2f233b4",
+   "at": "2026-11-25T17:00:37+01:00",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "Keep tenant redeploys running when another tenant's repo cannot be created; judge Unlearn on its own feeds (#2133)",
+   "affected": [
+    ".github",
+    "doctrine",
+    "instances"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-208aa9c7f8d0",
+   "at": "2026-11-25T16:56:09Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "LAUNCH-PATH-1: anyone can launch an idea with no code agent (#2112)",
+   "affected": [
+    ".github",
+    "README.md",
+    "agents",
+    "deploy",
+    "docs",
+    "doctrine"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-1d5173738307",
+   "at": "2026-11-25T16:50:59Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "DATAGRAPH-1: every system keeps a knowledge graph of all its data (#2158)",
+   "affected": [
+    ".github",
+    "README.md",
+    "agents",
+    "docs",
+    "doctrine",
+    "foundation"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-2a74b74f4ae3",
+   "at": "2026-11-25T16:45:30Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "Keep generated data fresh, and make every system update itself and the platform (SYNC-BOTH-WAYS-1) (#2123)",
+   "affected": [
+    ".github",
+    "agents",
+    "docs",
+    "doctrine",
+    "foundation",
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-f04ec82b727a",
+   "at": "2026-11-25T16:37:27Z",
    "tenant": "ultrastable",
    "origin": "agent",
    "channel": "pr",
    "actor": "claude-code",
    "kind": "change",
-   "summary": "feat(foundation): hits window, owner-action wording and spec tests (#2843)",
+   "summary": "Replication Ledger: OpenAlex polite pool and one 429 retry (#2160)",
    "affected": [
-    ".gitignore",
+    "docs",
     "doctrine",
     "foundation",
-    "scripts",
+    "instances",
     "site",
     "tests"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-7a76bc57aae4",
-   "at": "2026-11-27T16:31:48Z",
+   "id": "pv-9d8d86ea9785",
+   "at": "2026-11-25T16:21:10Z",
    "tenant": "ultrastable",
    "origin": "agent",
    "channel": "pr",
    "actor": "claude-code",
    "kind": "change",
-   "summary": "feat(core): ladder, kernel, predict, trust and the other modules cite their requirements (#2839)",
-   "affected": [
-    "doctrine",
-    "workers"
-   ],
+   "summary": "Register What Works for progress, stickiness, the showcase and the social queue (#2124)",
+   "affected": [],
    "effect": "kept"
   },
   {
-   "id": "pv-be2b32e88314",
-   "at": "2026-11-27T16:19:32Z",
+   "id": "pv-0a5831ee9d64",
+   "at": "2026-11-25T16:21:01Z",
    "tenant": "ultrastable",
    "origin": "agent",
    "channel": "pr",
    "actor": "claude-code",
    "kind": "change",
-   "summary": "feat(core): claims, elicit, vault, sla and walkthrough reconciled with their requirements (#2838)",
-   "affected": [
-    "doctrine",
-    "workers"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-0b92005e4dc4",
-   "at": "2026-11-27T16:04:51Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(runtime): console and tick routes, launcher bundle and platform adapters (#2830)",
-   "affected": [
-    "doctrine",
-    "workers"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-d713b6d44c8c",
-   "at": "2026-11-27T15:47:58Z",
-   "tenant": "ultrastable",
-   "origin": "system",
-   "channel": "pr",
-   "actor": "bootstrap",
-   "kind": "change",
-   "summary": "feat(tools): text-form vendoring, install, self-start and release verification (#2829)",
+   "summary": "Replication Ledger keeps itself current: hourly discovery beat (#2150)",
    "affected": [
     "doctrine",
     "foundation",
-    "tests",
-    "workers"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f9cbd88f6b64",
-   "at": "2026-11-27T15:34:24Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(packs): sandboxed hosted packs, egress guard and fleet stagger skips (#2828)",
-   "affected": [
-    "doctrine",
-    "workers"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-1430e24f6e71",
-   "at": "2026-11-27T15:16:09Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(storage): tenant store statement classes, vector port, migration apply and export classifier (#2827)",
-   "affected": [
-    "doctrine",
-    "tenants",
-    "tests",
-    "workers"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-63411edf8051",
-   "at": "2026-11-27T15:01:11Z",
-   "tenant": "ultrastable",
-   "origin": "system",
-   "channel": "pr",
-   "actor": "bootstrap",
-   "kind": "change",
-   "summary": "feat(seed): bootstrap policy guard, runtime manifest, dashboard connection status and test citations (#2825)",
-   "affected": [
-    "dashboard",
-    "doctrine",
-    "seed",
-    "workers"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-97877a2044ac",
-   "at": "2026-11-27T14:55:41Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(fleet): kernel lock per tenant and canary-first pin bump (R8, R9) (#2817)",
-   "affected": [
-    "doctrine",
-    "foundation",
+    "instances",
+    "site",
     "tests"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-09b9c4454b13",
-   "at": "2026-11-27T14:49:18Z",
+   "id": "pv-5f77f027e2ba",
+   "at": "2026-11-25T16:20:26Z",
    "tenant": "ultrastable",
    "origin": "owner",
    "channel": "pr",
    "actor": "owner",
    "kind": "change",
-   "summary": "Protect the owner-owned kernel registries in the protected-path gate (#2822)",
+   "summary": "Read every tenant's health parts live and ship tenant merges within the hour (TENANT-HEALTH-1, TENANT-DEPLOY-1) (#2134)",
    "affected": [
+    "README.md",
     "doctrine",
-    "scripts",
+    "foundation",
+    "platform",
+    "seed",
     "tests"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-d829cca9aa75",
-   "at": "2026-11-27T14:36:46Z",
+   "id": "pv-51ae6cc0bffb",
+   "at": "2026-11-25T16:10:11Z",
    "tenant": "ultrastable",
-   "origin": "loop",
+   "origin": "agent",
    "channel": "pr",
-   "actor": "executor",
+   "actor": "claude-code",
    "kind": "change",
-   "summary": "feat(seed): tick Worker holds, criticality ratio, health fields and spec tests (#2819)",
+   "summary": "Register What Works for progress, stickiness, the showcase and the social queue (#2124)",
    "affected": [
     "doctrine",
-    "seed",
-    "workers"
+    "instances",
+    "site",
+    "social"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-7f1188425df6",
-   "at": "2026-11-27T14:34:50Z",
+   "id": "pv-21f40357bd05",
+   "at": "2026-11-25T16:09:17Z",
    "tenant": "ultrastable",
    "origin": "owner",
    "channel": "pr",
    "actor": "owner",
    "kind": "change",
-   "summary": "Kernel check fails when a pinned signature escapes the recognition lint (#2818)",
+   "summary": "org profile probe: no pipe into grep -q (SLA-ISSUE-1) (#2122)",
+   "affected": [],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-f440a3505fce",
+   "at": "2026-11-25T16:08:47Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "Replication Ledger front end, deployed by the platform; FULLSTACK-1 for every tenant (#2127)",
+   "affected": [],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-ce2517bbea2c",
+   "at": "2026-11-25T16:08:15Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "STATIC-CONTENT-1: a page that never changes is a failure mode (#2145)",
    "affected": [
     "doctrine",
     "foundation",
@@ -2345,928 +302,273 @@
    "effect": "kept"
   },
   {
-   "id": "pv-03c380b0d3a7",
-   "at": "2026-11-27T14:20:55Z",
+   "id": "pv-40b4cfab2c79",
+   "at": "2026-11-25T16:05:17Z",
    "tenant": "ultrastable",
-   "origin": "agent",
+   "origin": "owner",
    "channel": "pr",
-   "actor": "claude-code",
+   "actor": "owner",
    "kind": "change",
-   "summary": "chore(spec-ids): requirement-id forms, reuse report and protected-change reasons (#2815)",
+   "summary": "Replication Ledger front end, deployed by the platform; FULLSTACK-1 for every tenant (#2127)",
    "affected": [
-    "docs",
-    "doctrine",
-    "scripts",
-    "seed",
-    "tests",
-    "workers"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-611978d5f709",
-   "at": "2026-11-27T13:50:53Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "kernel 9.2.0: complete self-contained kernel, check, skills (#2804)",
-   "affected": [
-    ".claude",
+    ".github",
     "agents",
     "doctrine",
     "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-b69b16b34b33",
-   "at": "2026-11-27T13:42:56Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Pin Kernel 9.1.0 text with doctrine/kernel.lock (#2755)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-aae070cbdd9e",
-   "at": "2026-11-27T13:41:17Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(kit): the system definition names what machine-readable by birth means; one tenant repository standard (REPO-CONFORM-2 3/3) (#2801)",
-   "affected": [
-    "brand",
-    "docs",
-    "doctrine",
-    "foundation",
-    "scaffold",
+    "instances",
     "seed"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-0f04236d4da2",
-   "at": "2026-11-27T13:37:34Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "foundation: CODE-REGULATOR-1 failure-mode hardening (stacked on #2766) (#2768)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-ff4e356e4dca",
-   "at": "2026-11-27T13:26:58Z",
+   "id": "pv-ca537e9f4817",
+   "at": "2026-11-25T16:01:32Z",
    "tenant": "ultrastable",
    "origin": "owner",
    "channel": "pr",
    "actor": "owner",
    "kind": "change",
-   "summary": "Write the perception-cost ledger as CloudEvents; fixes red main (#2803)",
+   "summary": "org profile probe: no pipe into grep -q (SLA-ISSUE-1) (#2122)",
    "affected": [
     "doctrine",
-    "foundation",
-    "ops",
-    "tests"
+    "scripts"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-ddfbcaf18803",
-   "at": "2026-11-27T12:57:56Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "foundation: CODE-REGULATOR-1 sampled audit (P8) and D1 schema export (#2766)",
-   "affected": [
-    ".gitignore",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-be81052e3167",
-   "at": "2026-11-27T12:57:37Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(kit): machine-readable conformance reader and core-root conformance (REPO-CONFORM-2 2/3) (#2743)",
-   "affected": [
-    ".github",
-    "CHANGELOG.md",
-    "CITATION.cff",
-    "CONTRIBUTING.md",
-    "LICENSES",
-    "REUSE.toml"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-16553da65577",
-   "at": "2026-11-27T12:56:22Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "SPEC-AUDIT-ITEMS-1: audit items meet the spec gate (#2787)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-72ed3562016c",
-   "at": "2026-11-27T12:52:53Z",
+   "id": "pv-80ade69cb68d",
+   "at": "2026-11-25T15:48:07Z",
    "tenant": "ultrastable",
    "origin": "owner",
    "channel": "pr",
    "actor": "owner",
    "kind": "change",
-   "summary": "Fold repo map and impact onto the regulator engine; fix perception-cost landing (#2791)",
+   "summary": "Turn on auto-merge and auto-delete in every repo by default (#2121)",
    "affected": [
+    "docs",
     "doctrine",
-    "foundation",
-    "scripts",
-    "tests"
+    "scripts"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-e05372cdc6ed",
-   "at": "2026-11-27T12:52:11Z",
+   "id": "pv-9bb0f2fef5ea",
+   "at": "2026-11-25T15:42:35Z",
    "tenant": "ultrastable",
-   "origin": "agent",
+   "origin": "owner",
    "channel": "pr",
-   "actor": "claude-code",
+   "actor": "owner",
    "kind": "change",
-   "summary": "feat(shape): staged state-out-of-git plan (R1 stage 0) (#2789)",
+   "summary": "Replication Ledger: first slice as its own tenant (TENANT-REPO-1) (#2119)",
+   "affected": [
+    "docs",
+    "doctrine",
+    "instances"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-7f1d60305ad3",
+   "at": "2026-11-25T15:42:23Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "Improve loop that always has work, with front-end and back-end lanes, in every system (IMPROVE-1, FRONTEND-AUTO-1) (#2099)",
    "affected": [
     ".github",
+    "agents",
+    "docs",
     "doctrine",
     "foundation",
-    "tests"
+    "instances"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-ecc41e88dfbd",
-   "at": "2026-11-27T12:42:26Z",
+   "id": "pv-f5764ff1c40a",
+   "at": "2026-11-25T15:41:15Z",
    "tenant": "ultrastable",
-   "origin": "agent",
+   "origin": "owner",
    "channel": "pr",
-   "actor": "claude-code",
+   "actor": "owner",
    "kind": "change",
-   "summary": "feat(checks): rule of two per workflow job (R12) (#2747)",
+   "summary": "Deploy What Works: Worker, D1 and route in the topology (#2113)",
    "affected": [
-    ".github",
     "doctrine",
-    "foundation",
-    "tests"
+    "instances"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-a0f5e517fdff",
-   "at": "2026-11-27T12:38:24Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "Fix red main from the spinoff snapshot, and gate spinoff data (#2790)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-d03e3509f5db",
-   "at": "2026-11-27T12:21:25Z",
+   "id": "pv-56d45f9f8020",
+   "at": "2026-11-25T15:41:02Z",
    "tenant": "ultrastable",
    "origin": "agent",
    "channel": "commit",
    "actor": "claude-code",
    "kind": "change",
-   "summary": "ZERO-MINUTES-1: worker merged #2765",
+   "summary": "ZERO-MINUTES-1: worker merged #2118",
    "affected": [
     "ops"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-26890b268c61",
-   "at": "2026-11-27T12:21:22Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "spinoff: portfolio tick (#2765)",
-   "affected": [
-    "ops",
-    "site",
-    "spinoffs"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-3ce22ce8f9c7",
-   "at": "2026-11-27T12:20:22Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "foundation: CODE-REGULATOR-1 algedonic preempt, stable-prefix check, PostToolUse token feed (stacked on #2742) (#2745)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-96558c00fdac",
-   "at": "2026-11-27T12:18:43Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "Treat spinoffs/registry.js as generated so spinoff PRs pass SUBSTANCE-1 (#2756)",
-   "affected": [
-    "doctrine",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-7ce3a732e43a",
-   "at": "2026-11-27T12:14:28Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(lane): measure red merges to main (R5) (#2752)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-98beaf7e99be",
-   "at": "2026-11-27T12:14:23Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(deploy): seed D1 route skips a duplicate ADD COLUMN (#2753)",
-   "affected": [
-    "doctrine",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-5885d415cfca",
-   "at": "2026-11-27T12:11:16Z",
+   "id": "pv-292519ac76bb",
+   "at": "2026-11-25T15:40:59Z",
    "tenant": "ultrastable",
    "origin": "owner",
    "channel": "pr",
    "actor": "owner",
    "kind": "change",
-   "summary": "Add repo map, conclusion cache, impact tests and sampled audit (#2746)",
+   "summary": "Branch cleanup: keep evidence branches, skip repos it cannot read (#2118)",
    "affected": [
-    ".gitignore",
+    "doctrine",
+    "scripts"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-391c427e132a",
+   "at": "2026-11-25T15:31:17Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "Run branch cleanup from the lane's completion sweep (#2115)",
+   "affected": [
+    "doctrine",
+    "scripts"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-c473606580a4",
+   "at": "2026-11-25T15:15:03Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "Add What Works, a living atlas of policy evidence, as a tenant (#2108)",
+   "affected": [
+    "doctrine",
+    "instances"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-65d6143ee673",
+   "at": "2026-11-25T15:14:23Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "Fix the branch sweep so stale branches actually get deleted (#2111)",
+   "affected": [
+    "doctrine",
+    "foundation"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-0d7b366890ed",
+   "at": "2026-11-25T15:11:14Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #2110",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-9373e690adc0",
+   "at": "2026-11-25T15:11:11Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "org profile probe: find its issue by exact title (SLA-ISSUE-1) (#2110)",
+   "affected": [
+    "doctrine",
+    "scripts"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-9e4d29cd17b0",
+   "at": "2026-11-25T14:59:09Z",
+   "tenant": "ultrastable",
+   "origin": "owner",
+   "channel": "pr",
+   "actor": "owner",
+   "kind": "change",
+   "summary": "Delete every branch once its PR is merged or closed (#2103)",
+   "affected": [
+    "docs",
     "doctrine",
     "foundation",
     "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-27813b9d1c97",
-   "at": "2026-11-27T12:08:43Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "foundation: add CODE-REGULATOR-1 (repo model, conclusion cache, essential-variable step-changes, impact selection) (#2742)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-3a0a60511b68",
-   "at": "2026-11-27T12:08:20Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "feat(research): server-side probes for the paper pipeline (CANON-2) (#2751)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e904d2f9e9b2",
-   "at": "2026-11-27T12:08:11Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "Deploy the backup site script from site/edge.js (#2748)",
-   "affected": [
-    "deploy",
-    "doctrine"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-5470b73a57de",
-   "at": "2026-11-27T12:02:09Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "CYBERNETICS-DEDUP-1: one paper per canon source (#2744)",
-   "affected": [
-    "doctrine",
-    "research",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-2beba484b035",
-   "at": "2026-11-27T11:54:33Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(deploy): health gate after deploy (R6) (#2740)",
-   "affected": [
-    "deploy",
-    "doctrine"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e9b8621ed80a",
-   "at": "2026-11-27T11:42:49Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "Live recency probe, per-section dates, and unstick the spinoff headroom refresh (#2739)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "seed",
     "site",
     "tests"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-2b192a1eaeb9",
-   "at": "2026-11-27T11:34:26Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "CYBERNETICS-PROGRAM-1: Beer, Powers, Ashby journal and von Foerster studies (#2721)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "research",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-041fa2708167",
-   "at": "2026-11-27T11:16:37Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(ashby): the journal's concept index is a register with a disposition per entry; one trial per step-function (ASHBY-ARCHIVE-1, MULTISTABLE-1) (#2722)",
-   "affected": [
-    ".github",
-    "docs",
-    "doctrine",
-    "foundation",
-    "research",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-740203bf8b68",
-   "at": "2026-11-27T11:12:45Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(deploy): watchdog redeploys a Worker behind main (R6) (#2718)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-793ed2ac5473",
-   "at": "2026-11-27T11:05:29Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(research): Pérez López 1974 freely-adaptive system, audited and built (FREELY-ADAPTIVE-1) (#2615)",
-   "affected": [
-    ".github",
-    "docs",
-    "doctrine",
-    "foundation",
-    "research",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f8e1dcfb3bf4",
-   "at": "2026-11-27T11:05:25Z",
+   "id": "pv-37de9ab5381b",
+   "at": "2026-11-25T14:56:00Z",
    "tenant": "ultrastable",
    "origin": "owner",
    "channel": "pr",
    "actor": "owner",
    "kind": "change",
-   "summary": "Show last-updated time and update schedule on every site page (RECENCY-1) (#2712)",
+   "summary": "Move Unlearn's code to its own repo (#2101)",
    "affected": [
-    "catalog-info.yaml",
+    ".github",
     "doctrine",
+    "foundation",
     "instances",
-    "seed",
-    "site"
+    "ops",
+    "seed"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-fcd4695390a3",
-   "at": "2026-11-27T10:55:13Z",
+   "id": "pv-ac5f1b6ad896",
+   "at": "2026-11-25T14:46:02Z",
    "tenant": "ultrastable",
    "origin": "agent",
    "channel": "pr",
    "actor": "claude-code",
    "kind": "change",
-   "summary": "fix(research): the Conant and Ashby summary states its idea without addressing the reader (#2716)",
-   "affected": [
-    "doctrine",
-    "research"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-d4ee0023c53b",
-   "at": "2026-11-27T10:24:29Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "build(deps): Bump ossf/scorecard-action from 2.4.4 to 2.6.0 in the actions group (#2710)",
+   "summary": "Bump the actions group with 2 updates (#2045)",
    "affected": [
     ".github"
    ],
    "effect": "kept"
   },
   {
-   "id": "pv-2116eacbb0a8",
-   "at": "2026-11-27T10:22:42Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "fix(regen): every pure generator runs at pull-request time (REGEN-PARITY-1) (#2705)",
-   "affected": [
-    "docs",
-    "doctrine",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-9e86ea9339ca",
-   "at": "2026-11-27T10:20:54Z",
+   "id": "pv-98f6b6c59c6f",
+   "at": "2026-11-25T14:44:01Z",
    "tenant": "ultrastable",
    "origin": "owner",
    "channel": "pr",
    "actor": "owner",
    "kind": "change",
-   "summary": "feat(research): cybernetics canon program with two new Ashby papers (#2698)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "research",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-4d83e05567ae",
-   "at": "2026-11-27T10:16:35Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "feat(executor): refuse a model reply of the wrong shape (R12) (#2708)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-d7284547a69d",
-   "at": "2026-11-27T10:16:14Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(deploy): read live Workers against main (R6) (#2706)",
+   "summary": "Run retriage and the org profile probe on the fleet clock (SLA-ISSUE-1) (#2100)",
    "affected": [
     ".github",
     "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e6a75d4771ed",
-   "at": "2026-11-27T10:12:24Z",
-   "tenant": "ultrastable",
-   "origin": "system",
-   "channel": "pr",
-   "actor": "bootstrap",
-   "kind": "change",
-   "summary": "feat(kit): render every identity file from one manifest; deploy button builds from the repo root (REPO-CONFORM-2 1/3) (#2702)",
-   "affected": [
-    ".github",
-    "docs",
-    "doctrine",
-    "foundation",
-    "sbom.cdx.json",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-697d2525db2e",
-   "at": "2026-11-27T10:11:57Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(lane): the closer times a conflict from when it began, not from when the pull request opened (PR-BOUND-3) (#2704)",
-   "affected": [
-    "docs",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-add914b10e47",
-   "at": "2026-11-27T10:03:15Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "fix(checks): a skipped required check no longer counts as passed (SKIPPED-NOT-GREEN-1) (#2664)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "scripts",
-    "seed",
-    "test"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e82f40ab7c96",
-   "at": "2026-11-27T10:02:03Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(agents): one short entry file; standing rules fetched by path (AGENT-ENTRY-1) (#2686)",
-   "affected": [
-    "AGENTS.md",
-    "CLAUDE.md",
-    "agents",
-    "docs",
-    "doctrine",
-    "foundation"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e68f6e85e7dc",
-   "at": "2026-11-27T09:56:33Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(deploy): roll back drifted Worker deploys (R6) (#2701)",
-   "affected": [
-    "deploy",
-    "doctrine"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-32b5791e8c1b",
-   "at": "2026-11-27T09:38:39Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(lane): a pull request carries no generator-owned files, so main moving under it cannot kill it (PR-NO-GENERATED-1) (#2694)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "scripts",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-eb086b96d99d",
-   "at": "2026-11-27T09:29:55Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(checks): workflow tokens read-only at the top, identities registered (ZHC-R4) (#2697)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e759cd60be7b",
-   "at": "2026-11-27T09:29:30Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(site): growth hits window in milliseconds and cached (READ-BUDGET-12) (#2696)",
-   "affected": [
-    "doctrine",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f8d95e439399",
-   "at": "2026-11-27T09:23:44Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "fix(executor): take only the org's own issues and fence issue text as data (ZHC-R12) (#2695)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-6d6c9702c83a",
-   "at": "2026-11-27T09:14:08Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "feat(checks): refuse executor PRs that only undo main's last day (ZHC-R13) (#2690)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-57f421edd7a7",
-   "at": "2026-11-27T09:02:43Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(checks): tests-protected guard (ZHC-R11) (#2689)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-2e83c6e7f425",
-   "at": "2026-11-27T08:58:18Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "fix(executor): carry the trailers into the squash merge (ZHC-R7) (#2688)",
-   "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f09eba8fe5d4",
-   "at": "2026-11-27T08:56:13Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "fix(executor): a model-level failure no longer downs the provider route; retire GitHub Models rungs (LADDER-1) (#2680)",
-   "affected": [
-    ".github",
-    "docs",
-    "doctrine",
-    "foundation",
-    "scripts",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-4867a0f327aa",
-   "at": "2026-11-27T08:49:35Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "feat(executor): canary every coder route before trusting it (ZHC-R14) (#2687)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "scripts",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-2dad5deb68e4",
-   "at": "2026-11-27T08:28:15Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "perf(tick): serve goal samples and live changes from keyed caches (READ-BUDGET-11) (#2665)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-14189ae9fd5c",
-   "at": "2026-11-27T08:07:07Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(sweeper): refresh behind PRs only where the base requires it (ZHC-R3) (#2681)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e3dadbb19208",
-   "at": "2026-11-27T08:02:05Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "feat(repos): core reads 15/15 standard files; design questions answered with probes (#2663)",
-   "affected": [
-    "CHANGELOG.md",
-    "CONTRIBUTING.md",
-    "REUSE.toml",
-    "doctrine",
-    "foundation",
-    "llms.txt"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-ece75fff1c87",
-   "at": "2026-11-27T07:53:48Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "fix(ci): restore actions-budget.json and refuse executor changes that drop a config key (SCHEMA-KEEP-1) (#2682)",
-   "affected": [
-    "actions-budget.json",
-    "doctrine",
-    "foundation",
-    "ops",
-    "tests"
+    "scripts"
    ],
    "effect": "kept"
   }

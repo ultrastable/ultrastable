@@ -1,7 +1,7 @@
 {
   "id": "Q-AUDIT-2706",
   "title": "Q-AUDIT-2706: audit merged PR #2706",
-  "body": "**Owner:** staff\n**Trigger:** every lane pass\n**Done check:** cmd:python3 -m foundation sampleaudit --probe 2706\n**Closing probe:** cmd:python3 -m foundation sampleaudit --probe 2706\n**Prediction:** item_open <= 0 within 72 h\n**Out of scope:** re-auditing other pull requests; fixing a defect inside this item (a defect gets its own fix item)\n**Status:** closed\n\nSAMPLE-AUDIT-1: PR #2706 (feat(deploy): read live Workers against main (R6)) merged at 2026-11-27T10:16:16Z was picked for audit (protected path).\n\nRead the merged diff with a clean context; the reviewer is not the author. Write `\"verdict\": \"clean\"` or `\"verdict\": \"defect\"` and a `\"reason\"` into this file. A defect also gets its own fix item.\n\n**Disposition:** shelved (ttl, 2026-12-01T23:43:22Z, DISPOSE-1)\n\n**Evidence:** open 107.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1). Its closing probe still runs on every fleet pass and records `fixed` when it passes; the executor retries it when its open queue is empty (every 30 days at most).\n",
+  "body": "**Owner:** staff\n**Trigger:** every lane pass\n**Done check:** cmd:python3 -m foundation sampleaudit --probe 2706\n**Status:** open\n\nSAMPLE-AUDIT-1: PR #2706 (feat(deploy): read live Workers against main (R6)) merged at 2026-11-27T10:16:16Z was picked for audit (protected path).\n\nRead the merged diff with a clean context; the reviewer is not the author. Write `\"verdict\": \"clean\"` or `\"verdict\": \"defect\"` and a `\"reason\"` into this file. A defect also gets its own fix item.",
   "merged_at": "2026-11-27T10:16:16Z",
   "labels": [
     "role:staff",

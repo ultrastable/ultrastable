@@ -1,10 +1,10 @@
 {
- "at": "2026-12-06T10:49:02Z",
+ "at": "2026-11-25T16:45:09Z",
  "days": 730,
  "drills": {
   "actions-billing": {
    "capacity": 0.5,
-   "evidence": "second route present: foundation/checksrun.py, seed/worker/src/sweeper.js, seed/worker/src/handoff.js; checksrun steps: 56",
+   "evidence": "second route present: foundation/checksrun.py, seed/worker/src/sweeper.js, seed/worker/src/handoff.js; checksrun steps: 45",
    "exercised": false,
    "mode": "degrades",
    "recover": true
@@ -41,7 +41,7 @@
   },
   "dependency-break": {
    "capacity": 0.9,
-   "evidence": "every ecosystem is advanced by Dependabot: github-actions 1, npm 5; 4 manifest(s) on the shrink-only baseline doctrine/deprot.json",
+   "evidence": "every ecosystem is advanced by Dependabot: github-actions 1, npm 4",
    "exercised": true,
    "mode": "recovers",
    "recover": true
@@ -71,7 +71,7 @@
   },
   "model-retirement": {
    "capacity": 0.9,
-   "evidence": "8 vendor-wide retirements through agents.complete: 8 still produced a change, 2 on a healed rung; modelwatch.observed turned 1 recorded 410s into catalog retirements; watchdog runs it: True",
+   "evidence": "8 vendor-wide retirements through agents.complete: 8 still produced a change, 1 on a healed rung; modelwatch.observed turned 1 recorded 410s into catalog retirements; watchdog runs it: True",
    "exercised": true,
    "mode": "recovers",
    "recover": true
@@ -79,7 +79,7 @@
   "node-eol": {
    "capacity": 0.95,
    "date": "2028-04-30",
-   "evidence": "pins: 24 x17; earliest end of maintenance 2028-04-30; automatic rewrite to 24 works: True",
+   "evidence": "pins: 24 x13; earliest end of maintenance 2028-04-30; automatic rewrite to 24 works: True",
    "exercised": true,
    "mode": "recovers",
    "recover": true
@@ -112,7 +112,7 @@
    "why": "its recovery is declared but no drill exercises code"
   },
   {
-   "evidence": "second route present: foundation/checksrun.py, seed/worker/src/sweeper.js, seed/worker/src/handoff.js; checksrun steps: 56",
+   "evidence": "second route present: foundation/checksrun.py, seed/worker/src/sweeper.js, seed/worker/src/handoff.js; checksrun steps: 45",
    "id": "actions-billing",
    "why": "its recovery is declared but no drill exercises code"
   },
@@ -128,9 +128,9 @@
   }
  ],
  "horizon": {
-  "capacity_year_p50": 0.692,
+  "capacity_year_p50": 0.69,
   "killers": {
-   "token-revoked": 10
+   "token-revoked": 15
   },
   "p10": 730,
   "p50": 730,
@@ -145,39 +145,39 @@
  "release_horizon_p10": 730,
  "runs": 200,
  "self_commits": {
-  "all": 7,
+  "all": 16,
   "latest": [
    {
-    "lines": 2,
-    "sha": "03a93b09bd0a",
-    "title": "Q-SELF-silent-catch-site-oauth-js: log the error in 1 empty catch block(s) in site/oauth.js (SILENT-"
-   },
-   {
-    "lines": 2,
-    "sha": "f940943da075",
-    "title": "Log error with context in empty catch block in site/controlplane.js (#Q-SELF-silent-catch-site-contr"
-   },
-   {
-    "lines": 71,
-    "sha": "d450e82ec05a",
-    "title": "Add tests to tests/foundation/test_closedloop.py for all five untested functions in foundation/close"
-   },
-   {
     "lines": 18,
-    "sha": "bc5a66faa199",
-    "title": "Added tests for file_text and is_reach_error with mocked dependencies. (#Q-SELF-untested-function-fo"
+    "sha": "96e38e8c0ab1",
+    "title": "Fix the root cause of recurring gate-skipped failures by changing the merge audit to read the full c"
    },
    {
-    "lines": 0,
-    "sha": "54d6e57e7d0c",
-    "title": "Implement active hard-limit regulation in free-tier meter config to automatically divert spend on br"
+    "lines": 34,
+    "sha": "611a809fdc5a",
+    "title": "Raise hard error in GH helper on bad status to prevent silent failures and stuck loops (#Q-RECUR-5f8"
+   },
+   {
+    "lines": 19,
+    "sha": "a085f5107c39",
+    "title": "Modify resolve_generated.py to handle concurrent writes to generated files by using a locking mechan"
+   },
+   {
+    "lines": 97,
+    "sha": "1380548609e6",
+    "title": "Implement mergeaudit probe script to verify PR merging commits pass checks and enforce consistent me"
+   },
+   {
+    "lines": 138,
+    "sha": "490ddca85a1f",
+    "title": "Add functionality to agents/spinoff_sweep.py to detect and delete idle us-idea-* Workers when their "
    }
   ],
-  "substantive": 4,
+  "substantive": 10,
   "window_days": 14
  },
- "self_rate_per_day": 0.286,
- "self_releases_year_p50": 72.2,
+ "self_rate_per_day": 0.714,
+ "self_releases_year_p50": 179.8,
  "sensitivity": {
   "base": {
    "p10": 730,
@@ -193,7 +193,7 @@
      },
      "2.0": {
       "d_survive": -0.05,
-      "p10": 440,
+      "p10": 428,
       "survive_year": 0.95
      }
     },
@@ -204,17 +204,34 @@
    {
     "effect": {
      "0.5": {
+      "d_survive": -0.017,
+      "p10": 730,
+      "survive_year": 0.983
+     },
+     "2.0": {
+      "d_survive": 0.0,
+      "p10": 718,
+      "survive_year": 1.0
+     }
+    },
+    "id": "ai-quota",
+    "rate": 60,
+    "swing": 0.017
+   },
+   {
+    "effect": {
+     "0.5": {
+      "d_survive": -0.017,
+      "p10": 730,
+      "survive_year": 0.983
+     },
+     "2.0": {
       "d_survive": 0.0,
       "p10": 730,
       "survive_year": 1.0
-     },
-     "2.0": {
-      "d_survive": -0.017,
-      "p10": 649,
-      "survive_year": 0.983
      }
     },
-    "id": "actions-billing",
+    "id": "cloudflare-incident",
     "rate": 4,
     "swing": 0.017
    },
@@ -228,23 +245,6 @@
      "2.0": {
       "d_survive": -0.017,
       "p10": 730,
-      "survive_year": 0.983
-     }
-    },
-    "id": "ai-quota",
-    "rate": 60,
-    "swing": 0.017
-   },
-   {
-    "effect": {
-     "0.5": {
-      "d_survive": 0.0,
-      "p10": 730,
-      "survive_year": 1.0
-     },
-     "2.0": {
-      "d_survive": -0.017,
-      "p10": 528,
       "survive_year": 0.983
      }
     },
@@ -272,19 +272,53 @@
    {
     "effect": {
      "0.5": {
-      "d_survive": -0.017,
-      "p10": 628,
-      "survive_year": 0.983
+      "d_survive": 0.0,
+      "p10": 730,
+      "survive_year": 1.0
      },
      "2.0": {
       "d_survive": -0.017,
-      "p10": 610,
+      "p10": 730,
       "survive_year": 0.983
      }
     },
     "id": "merge-conflict",
-    "rate": 108.1,
+    "rate": 159.7,
     "swing": 0.017
+   },
+   {
+    "effect": {
+     "0.5": {
+      "d_survive": -0.017,
+      "p10": 630,
+      "survive_year": 0.983
+     },
+     "2.0": {
+      "d_survive": 0.0,
+      "p10": 674,
+      "survive_year": 1.0
+     }
+    },
+    "id": "scheduler-silent",
+    "rate": 52,
+    "swing": 0.017
+   },
+   {
+    "effect": {
+     "0.5": {
+      "d_survive": 0.0,
+      "p10": 720,
+      "survive_year": 1.0
+     },
+     "2.0": {
+      "d_survive": 0.0,
+      "p10": 730,
+      "survive_year": 1.0
+     }
+    },
+    "id": "actions-billing",
+    "rate": 4,
+    "swing": 0.0
    },
    {
     "effect": {
@@ -301,23 +335,6 @@
     },
     "id": "actions-outage",
     "rate": 24,
-    "swing": 0.0
-   },
-   {
-    "effect": {
-     "0.5": {
-      "d_survive": 0.0,
-      "p10": 730,
-      "survive_year": 1.0
-     },
-     "2.0": {
-      "d_survive": 0.0,
-      "p10": 730,
-      "survive_year": 1.0
-     }
-    },
-    "id": "cloudflare-incident",
-    "rate": 4,
     "swing": 0.0
    },
    {
@@ -353,36 +370,19 @@
     "id": "model-retirement",
     "rate": 6,
     "swing": 0.0
-   },
-   {
-    "effect": {
-     "0.5": {
-      "d_survive": 0.0,
-      "p10": 730,
-      "survive_year": 1.0
-     },
-     "2.0": {
-      "d_survive": 0.0,
-      "p10": 653,
-      "survive_year": 1.0
-     }
-    },
-    "id": "scheduler-silent",
-    "rate": 52,
-    "swing": 0.0
    }
   ],
   "runs": 60
  },
  "strict": {
-  "capacity_year_p50": 0.572,
+  "capacity_year_p50": 0.728,
   "killers": {
-   "domain-renewal": 84,
-   "token-revoked": 116
+   "domain-renewal": 100,
+   "token-revoked": 100
   },
-  "p10": 33,
-  "p50": 263,
-  "p90": 339,
+  "p10": 42,
+  "p50": 349,
+  "p90": 350,
   "survive_year": 0.0
  },
  "target_days": 365
