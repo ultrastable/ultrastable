@@ -9,12 +9,42 @@
   "external": "a signal from outside (scout finding, funder reply, competitor change)"
  },
  "counts_by_origin": {
-  "agent": 128,
-  "loop": 23,
-  "owner": 46,
+  "agent": 130,
+  "loop": 22,
+  "owner": 45,
   "system": 3
  },
  "entries": [
+  {
+   "id": "pv-3f12f991e855",
+   "at": "2026-12-07T20:11:46Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #4008",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-8ce118ed5c03",
+   "at": "2026-12-07T20:11:44Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "pr",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "spinoff: portfolio tick (#4008)",
+   "affected": [
+    "ops",
+    "site",
+    "spinoffs"
+   ],
+   "effect": "kept"
+  },
   {
    "id": "pv-661cbc19350e",
    "at": "2026-12-05T16:01:20Z",
@@ -3230,43 +3260,6 @@
    "affected": [
     "doctrine",
     "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e3dadbb19208",
-   "at": "2026-11-27T08:02:05Z",
-   "tenant": "ultrastable",
-   "origin": "owner",
-   "channel": "pr",
-   "actor": "owner",
-   "kind": "change",
-   "summary": "feat(repos): core reads 15/15 standard files; design questions answered with probes (#2663)",
-   "affected": [
-    "CHANGELOG.md",
-    "CONTRIBUTING.md",
-    "REUSE.toml",
-    "doctrine",
-    "foundation",
-    "llms.txt"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-ece75fff1c87",
-   "at": "2026-11-27T07:53:48Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "fix(ci): restore actions-budget.json and refuse executor changes that drop a config key (SCHEMA-KEEP-1) (#2682)",
-   "affected": [
-    "actions-budget.json",
-    "doctrine",
-    "foundation",
-    "ops",
-    "tests"
    ],
    "effect": "kept"
   }
