@@ -3476,3 +3476,4 @@
 {"age_days": 0.3, "at": "2026-12-06T22:26:13Z", "disposition": "shelved", "evidence": "open 6.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-ultrastable-3570", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-06T22:26:13Z", "disposition": "shelved", "evidence": "open 6.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-ultrastable-3571", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-06T22:26:13Z", "disposition": "shelved", "evidence": "open 6.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-ultrastable-3572", "rule": "ttl", "status_before": "open"}
+{"age_days": 7.1, "at": "2026-12-07T01:32:51Z", "disposition": "shelved", "evidence": "open 169.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TRAJ-neglected-outreach", "rule": "ttl", "status_before": "open"}
