@@ -1,26 +1,8 @@
 [
  {
-  "id": "Q-TEMPORAL-01bb7480cb-r1",
-  "title": "Q-TEMPORAL-01bb7480cb-r1: neglect: area:workflows",
-  "body": "Temporal loop finding (neglect) in workflows: untouched: 0 commits in 3 days after 53 in the 14 days before (3.8 a day). Seen in 2 runs since 2026-12-05T15:35:10Z. Advocate: infrastructure-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area workflows gets at least 6 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 01bb7480cb` recomputes it from the repository's own history).",
-  "labels": [
-   "temporal",
-   "agent-task"
-  ]
- },
- {
-  "id": "Q-TEMPORAL-8806bd4059-r1",
-  "title": "Q-TEMPORAL-8806bd4059-r1: neglect: area:root",
-  "body": "Temporal loop finding (neglect) in root: untouched: 0 commits in 3 days after 30 in the 14 days before (2.1 a day). Seen in 2 runs since 2026-12-05T15:35:10Z. Advocate: product-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area root gets at least 3 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 8806bd4059` recomputes it from the repository's own history).",
-  "labels": [
-   "temporal",
-   "agent-task"
-  ]
- },
- {
-  "id": "Q-TEMPORAL-63f101a225",
-  "title": "Q-TEMPORAL-63f101a225: neglect: area:data",
-  "body": "Temporal loop finding (neglect) in data: untouched: 0 commits in 3 days after 43 in the 14 days before (3.1 a day). Seen in 1 runs since 2026-12-06T15:38:43Z. Advocate: product-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area data gets at least 5 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 63f101a225` recomputes it from the repository's own history).",
+  "id": "Q-TEMPORAL-64a961a37f",
+  "title": "Q-TEMPORAL-64a961a37f: stopped loop: ledger:cycles:all",
+  "body": "Temporal loop finding (stopped_loop) in ledger: all: last event 142 h ago, it used to arrive every 23.6 h (6.0 intervals). Seen in 2 runs since 2026-12-06T15:38:43Z. Advocate: operations.\n\nRun the loop by hand, read why it stopped, fix the cause and make it fire again. `python3 -m foundation pathfinder --regress` lists the commits since it last worked.\n\nFiles: .github/workflows/cycle.yml.\n\nPrediction: ledger:cycles:all records an event within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 64a961a37f` recomputes it from the repository's own history).",
   "labels": [
    "temporal",
    "agent-task"
