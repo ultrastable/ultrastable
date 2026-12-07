@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-06T14:41:19.322Z",
+ "generated_at": "2026-12-07T17:32:32.267Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6703,
+   "cited_by_count": 6707,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -325,7 +325,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1241,
+   "cited_by_count": 1239,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -460,11 +460,10 @@
      "title": "Perceived Environmental Safety Buffers the Adverse Effect of Loneliness on the Subjective Well-being of Urban Residents",
      "publication_year": 2025,
      "authors": [
-      "Jieun Shin",
       "Hyunseop Han",
-      "박은정",
       "Jeong‐Gil Seo",
-      "Hoon‐Seok Choi"
+      "박은정",
+      "Jieun Shin"
      ],
      "venue": "감성과학",
      "abstract": "Loneliness, a well-established risk factor for mental health, has been strongly associated with low subjective well-being (SWB). However, less is known about potential boundary conditions that may ameliorate this ‘dark side’ of loneliness. Social connections are critical for SWB based on innate evolutionary traits; a lack of belonging was directly harmful to human survival in the past. In this study, we hypothesized that loneliness would exert a more pronounced influence on SWB when an individual’s need for others (i.e., a social resource) is perceived as high while simultaneously existing in a harsh environment. With a particular focus on urban residents in Seoul, who are presumed to be more vulnerable to loneliness, we examined whether feeling lonely matters less to SWB under favorable environmental conditions. As expected, a pilot study indicated that loneliness was less harmful to the SWB of individuals who perceived their surroundings as relatively secure and favorable. We then replicated the results in an experimental study by exposing people to cues of either a harsh (e.g., via scarcity cues) or a favorable environment."
@@ -488,7 +487,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4074,
+   "cited_by_count": 4077,
    "works": [
     {
      "id": "https://openalex.org/W7233553129",
@@ -539,7 +538,7 @@
      "title": "Reflections on the Replication Corner: In Praise of Conceptual Replications",
      "publication_year": 2026,
      "authors": [
-      "John G Lynch",
+      "John G. Lynch Jr.",
       "Eric T. Bradlow",
       "Joel C. Huber",
       "Donald R. Lehmann"
@@ -553,7 +552,7 @@
      "title": "Volume III: Empirical Generalizations and Meta-Analysis. Don Lehman’s Contributions to Understanding Empirical Generalization Through Meta-Analysis",
      "publication_year": 2026,
      "authors": [
-      "John G Lynch"
+      "John G. Lynch Jr."
      ],
      "venue": "Springer eBooks",
      "abstract": ""
@@ -622,18 +621,15 @@
      "abstract": "Chapter 5 examines research on unconscious mental states and processes, starting with the emergence of the ‘cognitive unconscious’ during the 1990s. The chapter reviews the developments of doubts about initial claims regarding implicit perceptions and attitudes, particularly the ability of implicit attitude measures to tap unconscious prejudices. It covers the troubled history of how social priming research became one of the prominent examples of the replication crisis in psychology. Its central focus is on debates about the extent to which automaticity and unconscious biases dominate judgements and decisions, to the detriment of autonomy. The setting for these debates is the emergence of ‘dual systems’ models of cognition, wherein ‘System 1’ operates automatically and quickly while ‘System 2’ operates in a deliberative style and with a sense of voluntary control. Chapter 5 concludes with a brief overview of lay beliefs about how the unconscious thinks."
     },
     {
-     "id": "https://openalex.org/W7125687584",
-     "doi": "https://doi.org/10.1177/20515707251406495",
-     "title": "Space oddity: How context matters in waste-sorting behavior",
+     "id": "https://openalex.org/W7134281351",
+     "doi": "https://doi.org/10.1007/978-3-031-70581-6_122-1",
+     "title": "Replication Crisis",
      "publication_year": 2026,
      "authors": [
-      "Béatrice Parguel",
-      "Stéphanie Monjon",
-      "Fanny Reniou",
-      "Élisa Monnot"
+      "Klaus Nielsen"
      ],
-     "venue": "Recherche et Applications en Marketing (English Edition)",
-     "abstract": "The circular economy gives a prominent role to recycling, entailing the general implementation of waste sorting in private, semi-public, and public locations. Previous literature has extensively explored the psychological and contextual antecedents of waste-sorting behavior, but mainly with a focus on one specific setting, without considering how the sorting location might moderate the influence of these antecedents. To investigate this research question, we develop a dual-route model of waste-sorting behavior based on an integrated TPB-NAM framework. To test this model, we used a survey based on self-reported data considering three successive locations (i.e. home, university, and on the way to university) from the same 296 French college students and analyzed it using structural equation modeling with partial least squares (PLS-SEM). Although both psychological and contextual routes influence waste sorting, we show that their relative importance differs across locations. Furthermore, at university and on the way to university, the contextual route influences the psychological one. These results highlight why individuals’ self-reported waste-sorting behavior may vary across locations and call on academics to replicate pro-environmental behavior models across all relevant contexts before recommending public policies to promote them."
+     "venue": "Springer eBooks",
+     "abstract": ""
     }
    ]
   },
@@ -641,7 +637,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42276,
+   "cited_by_count": 42331,
    "works": [
     {
      "id": "https://openalex.org/W7242219150",
@@ -799,7 +795,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22830,
+   "cited_by_count": 22857,
    "works": [
     {
      "id": "https://openalex.org/W7237332307",
@@ -966,7 +962,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4137,
+   "cited_by_count": 4149,
    "works": [
     {
      "id": "https://openalex.org/W7237225438",
@@ -1134,8 +1130,25 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1593,
+   "cited_by_count": 1597,
    "works": [
+    {
+     "id": "https://openalex.org/W7216140169",
+     "doi": "https://doi.org/10.1038/s41594-026-01895-4",
+     "title": "Single-molecule chromatin tracing reveals a diversity of megabase heterochromatin domains",
+     "publication_year": 2026,
+     "authors": [
+      "Dania Camila Pulido",
+      "Jia Emil You",
+      "Angelo Luiz Angonezi",
+      "A. A. Kuznetsov",
+      "Fei Xu",
+      "Tobias Verheijen",
+      "Ahilya N. Saw"
+     ],
+     "venue": "Nature Structural & Molecular Biology",
+     "abstract": "Chromosomes fold into distinct domains that regulate transcription, replication and repair. In addition to well-characterized topologically associating domains (TADs) and compartments, the diversity of heterochromatin domains remains poorly defined at the sequence level. Here, using single-molecule tracing of nascent heterochromatin in Caenorhabditis elegans, we identify three classes of megabase-scale domains: (1) sharp-boundary, condensin I-dependent TAD-like domains (TADLs), which arise before zygotic genome activation; (2) similarly sized, but condensin-independent, elegans condensin-independent domains (elCIDs), one of which encompasses the 5S-spliced leader repeat locus; and (3) decompacted, diffuse structures that are abundant in the population but probably missed by crosslinking assays. Condensin I sits at the border of the TADL domain, whereas DNA-binding proteins, active histone marks and maternally active genes flank the elCID domains, suggesting that boundaries are established by distinct mechanisms for different types of domains. Our results uncover previously unrecognized heterochromatin architectures and implicate maternal transcriptional activity in shaping domain boundaries in early embryos in C. elegans."
+    },
     {
      "id": "https://openalex.org/W7203635371",
      "doi": "https://doi.org/10.1080/15248372.2026.2724516",
@@ -1276,18 +1289,6 @@
      ],
      "venue": "SSRN Electronic Journal",
      "abstract": ""
-    },
-    {
-     "id": "https://openalex.org/W3187100018",
-     "doi": "https://doi.org/10.1080/08989621.2021.1963708",
-     "title": "Replication and trustworthiness",
-     "publication_year": 2021,
-     "authors": [
-      "Rik Peels",
-      "L.M. Bouter"
-     ],
-     "venue": "Accountability in Research",
-     "abstract": "This paper explores various relations that exist between replication and trustworthiness. After defining \"trust\", \"trustworthiness\", \"replicability\", \"replication study\", and \"successful replication\", we consider, respectively, how trustworthiness relates to each of the three main kinds of replication: reproductions, direct replications, and conceptual replications. Subsequently, we explore how trustworthiness relates to the intentionality of a replication. After that, we discuss whether the trustworthiness of research findings depends merely on evidential considerations or also on what is at stake. We conclude by adding replication to the other issues that should be considered in assessing the trustworthiness of research findings: (1) the likelihood of the findings before the primary study was done (that is, the prior probability of the findings), (2) the study size and the methodological quality of the primary study, (3) the number of replications that were performed and the quality and consistency of their aggregated findings, and (4) what is at stake."
     }
    ]
   },
@@ -1357,6 +1358,17 @@
      ],
      "venue": "Games",
      "abstract": "Scientific theories survive on institutional fitness, not empirical merit alone. Under Soviet Stalinism, Vygotsky and Luria’s cultural-historical psychology was suppressed while Leontiev’s Activity Theory flourished because it aligned with Marxist-Pavlovian materialism. A game-theoretic framework formalizes this dynamic through three coupled mechanisms: a researcher utility function (Ur = αT + βR − γC), a state utility function (Us(e) = δI(e) − εD(e) − κ(e)), and a replicator dynamic for institutional selection. Under sufficiently high punishment coefficients, the unique Nash equilibrium is aligned with the ideologically safe theory regardless of empirical truth, and the replicator dynamics drive empirically stronger theories to extinction in the institutional population. Classical findings on conformity and obedience from Sherif, Asch, Festinger, Schachter, and Milgram supply the foundations for the model’s parameters. This pattern—termed here as epistemological selection pressure—explains the Vygotsky case. Because the model assumes severe punishment, active enforcement, complete information, and a binary choice, it applies most directly to authoritarian science; contemporary liberal institutions correspond to the low-punishment regime in which the same model predicts that empirical merit can prevail, so the mechanism is expected to recur only in attenuated form within specific high-pressure domains where scientific truth and institutional power remain entangled."
+    },
+    {
+     "id": "https://openalex.org/W7164902841",
+     "doi": "https://doi.org/10.1007/978-3-031-70581-6_273-1",
+     "title": "Experimental Methods",
+     "publication_year": 2026,
+     "authors": [
+      "Davood G. Gozli"
+     ],
+     "venue": "Springer eBooks",
+     "abstract": ""
     },
     {
      "id": "https://openalex.org/W7164541607",
@@ -1433,18 +1445,6 @@
      ],
      "venue": "Frontiers in Water",
      "abstract": "The rise of human-water research in hydrology has increased the need for data on human behavior and decision-making. To address this demand, hydrologists have embraced methods from the social sciences, such as surveys, interviews, and agent-based modeling (ABM). However, collecting human data is expensive and time-consuming. Therefore, some social scientists have started evaluating whether Large Language Models (LLMs) could serve as a tool for generating human-like data for surveys and social simulations. This approach have the potential to transform human-water research by making access to human data faster and more affordable. Yet, human-water researchers should be cautious about adopting this method. The method has faced criticism in the social sciences, and similar caveats would apply to human-water research. While LLMs can provide responses based on different demographic personas, they fail to replicate human complexity and diversity. They also pose challenges to scientific rigor due to limited transparency and the risks of hallucinations. Most importantly, LLM-generated data fails to accurately represent marginalized groups, and undermines efforts to make human–water research more participatory, inclusive, and transformative."
-    },
-    {
-     "id": "https://openalex.org/W7131623199",
-     "doi": "https://doi.org/10.70613/2025.0002",
-     "title": "Meta-Subjectivity and Ideational Analysis: A Process Social Ontology and Abductive Research Method",
-     "publication_year": 2026,
-     "authors": [
-      "Steven Foertsch",
-      "Harrison S Jackson"
-     ],
-     "venue": "Metamodern Theory & Praxis",
-     "abstract": "In this article, we propose meta-subjectivity and ideational analysis. Meta-subjectivity is a philosophically grounded social ontology that posits the self as a dynamic intersubjective and relational environmental process. Ideational analysis is a sociohistorical abductive method for studying the generation of collective belief systems and their structuration. We critique contemporary epistemologies found within the humanities and social sciences, such as Smith and Searle’s critical realism. Building on Storm’s metamodernism, we offer our perspective as innovation. We conclude with a call for greater interdisciplinarity and methodological plurality in the humanities and social sciences, in the spirit of Storm, Feyerabend, and Kuhn."
     }
    ]
   },
@@ -1452,7 +1452,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2183,
+   "cited_by_count": 2185,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1629,7 +1629,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1713,
+   "cited_by_count": 1715,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1790,7 +1790,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2169,
+   "cited_by_count": 2172,
    "works": [
     {
      "id": "https://openalex.org/W4407280144",
@@ -1966,7 +1966,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 6950,
+   "cited_by_count": 6961,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2161,7 +2161,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5649,
+   "cited_by_count": 5645,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2342,7 +2342,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 12006,
+   "cited_by_count": 12013,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2527,7 +2527,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4471,
+   "cited_by_count": 4474,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2680,7 +2680,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2334,
+   "cited_by_count": 2343,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2997,7 +2997,7 @@
    "doi": "10.1016/0022-0728(89)80006-3",
    "openalex": "https://openalex.org/W2131132747",
    "is_retracted": false,
-   "cited_by_count": 1410,
+   "cited_by_count": 1408,
    "works": [
     {
      "id": "https://openalex.org/W7240081104",
@@ -3157,7 +3157,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17321,
+   "cited_by_count": 17346,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3470,7 +3470,7 @@
    "doi": "10.1126/science.1197258",
    "openalex": "https://openalex.org/W2135819747",
    "is_retracted": true,
-   "cited_by_count": 531,
+   "cited_by_count": 529,
    "works": [
     {
      "id": "https://openalex.org/W7220441062",
@@ -3616,7 +3616,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 52232,
+   "cited_by_count": 52330,
    "works": [
     {
      "id": "https://openalex.org/W4414911255",
@@ -3764,6 +3764,20 @@
      "abstract": ""
     },
     {
+     "id": "https://openalex.org/W7242013031",
+     "doi": "https://doi.org/10.51878/cendekia.v7i1.17122",
+     "title": "KODRAT PENALARAN DAN REVOLUSI ILMIAH: DARI RASIONALIRAS KRITIS MENUJU PERUBAHAN PARADIGMA",
+     "publication_year": 2026,
+     "authors": [
+      "Sunarjati Sunarjati",
+      "Irza Azzahra Nariswari",
+      "Syafrizal Syafrizal",
+      "Aan Asphianto"
+     ],
+     "venue": "CENDEKIA Jurnal Ilmu Pengetahuan",
+     "abstract": "This article discusses the relationship between the nature of reasoning and scientific revolutions from the perspective of the philosophy of science. The central question examined is whether scientific thinking is purely deductive and inductive, or rather a hybrid practice integrating abduction, rational critique, empirical experience, and scientific community consensus. This study applies a literature-critical review approach by evaluating classical works by Thomas S. Kuhn (1962/2012), Karl R. Popper (1959/2002), Charles S. Peirce (1934, 1998), and Imre Lakatos (1978) selected via purposive sampling, alongside modern literature on scientific methodology. Textual data were analyzed using philosophical content analysis and comparative synthesis. The study yields three primary findings. First, scientific reasoning is multi-layered, wherein abduction generates hypotheses, deduction derives logical implications, and induction alongside comparative testing evaluates empirical support. Second, scientific rationality rests not on absolute certainty, but on openness to criticism, traceability of evidence, and error correction (fallibilism). Third, scientific revolutions are not mere accumulations of new data, but comprehensive shifts in problem frameworks, explanatory standards, instruments, and community procedures. Thus, scientific revolutions are rational even though they proceed non-linearly and non-cumulatively. This article formulates an integrative model uniting continuity of reasoning with paradigm discontinuity, and tests it against two contemporary challenges: the replication crisis and the application of artificial intelligence in scientific research. ABSTRAK Artikel ini membahas hubungan antara kodrat penalaran dan revolusi ilmiah dari sudut pandang filsafat ilmu. Pertanyaan kunci yang dikaji adalah apakah pemikiran ilmiah semata-mata bersifat deduktif dan induktif, ataukah merupakan praktik campuran yang memadukan abduksi, kritik rasional, pengalaman empiris, dan konsensus komunitas ilmiah. Penelitian ini menerapkan pendekatan literature-critical review dengan mengevaluasi karya klasik Thomas S. Kuhn (1962/2012), Karl R. Popper (1959/2002), Charles S. Peirce (1934, 1998), dan Imre Lakatos (1978) yang dipilih menggunakan teknik purposive sampling, serta literatur modern tentang metodologi sains. Data kepustakaan dianalisis menggunakan teknik analisis isi filosofis dan sintesis komparatif. Penelitian ini menghasilkan tiga temuan utama. Pertama, pemikiran ilmiah bersifat berlapis, di mana abduksi memunculkan hipotesis, deduksi menurunkan implikasi logis, serta induksi dan pengujian komparatif mengevaluasi dukungan empiris. Kedua, rasionalitas ilmiah tidak bertumpu pada kepastian mutlak, melainkan pada keterbukaan terhadap kritik, keterlacakan bukti, dan koreksi kesalahan (fallibilism). Ketiga, revolusi ilmiah bukan sekadar akumulasi data baru, tetapi pergeseran kerangka masalah, standar penjelasan, instrumen, dan prosedur komunitas ilmiah secara menyeluruh. Dengan demikian, revolusi ilmiah bersifat rasional meskipun berlangsung tidak linear dan nonkumulatif. Artikel ini merumuskan model integratif yang menyatukan kesinambungan penalaran dan diskontinuitas paradigma, lalu mengujinya pada dua tantangan kontemporer, yaitu krisis replikasi dan penerapan kecerdasan buatan (artificial intelligence) dalam riset ilmiah."
+    },
+    {
      "id": "https://openalex.org/W7242568367",
      "doi": "https://doi.org/10.1177/11769351261512016",
      "title": "Integrative Bioinformatics Analysis of MSH3 Missense Mutations Reveals Structural Destabilization and Functional Implications in Cancer and Neurodegenerative Disorders",
@@ -3778,19 +3792,6 @@
      ],
      "venue": "Cancer Informatics",
      "abstract": "Objectives The MutS Homolog 3 (MSH3) gene encodes a key component of the DNA mismatch repair (MMR) system, essential for maintaining genomic stability. Mutations in MSH3 have been associated with colorectal cancer (CRC), particularly within microsatellite instability and adenomatous polyposis syndromes. Beyond its cancer associations, MSH3 has also been implicated in repeat-expansion disorders, including Huntington’s disease. Despite its clinical relevance, the predicted structural effects and potential disease relevance of MSH3 missense mutations remain insufficiently characterized. Methods Using the AlphaFold-predicted MSH3 structure, we analyzed 21,603 missense variants and computed stability changes (ΔΔG) using FoldX. MSH3–MSH2 interaction energetics (ΔΔΔG) were evaluated using the experimental complex structure (PDB ID: 3THX). Pathogenicity was assessed using Meta-SNP and AlphaMissense, with variants cross-referenced with ClinVar, COSMIC, HGMD, and gnomAD. Results Approximately 57.2% of variants destabilized MSH3 (ΔΔG > 0.5 kcal/mol), whereas 10.9% were stabilizing (ΔΔG < −0.5 kcal/mol). Notably, mutations G389W, G572W, G978W, G978Y, and G572Y showed substantial structural disruption, whereas P64F, P64W, P64D, P6D, and P64R increased protein stability. MSH3–MSH2 analysis identified interface residues, including G244, A254, A257, A274, and T326, whose substitutions were predicted to weaken interaction energetics. Correlation analyses revealed partial agreement between predicted stability changes and pathogenicity scores, suggesting that protein stability alone does not fully explain predicted variant effects. Conclusions This comprehensive mutational analysis demonstrates that MSH3 structural destabilization aligns with predicted pathogenicity. Integrating structure-based energy calculations with machine learning predictors supports interpretation of variants of uncertain significance and prioritization of MSH3 mutations for further investigation in cancer and neurodegenerative disease contexts."
-    },
-    {
-     "id": "https://openalex.org/W7241621898",
-     "doi": "https://doi.org/10.64898/2026.11.27.769717",
-     "title": "AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs",
-     "publication_year": 2026,
-     "authors": [
-      "Joyita Faruk",
-      "Benjamin R. Cummins",
-      "George Glidden-Handgis"
-     ],
-     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
-     "abstract": "Protein structure prediction has advanced rapidly, but a single predicted model captures one arrangement of a protein that may adopt many. For G protein-coupled receptors (GPCRs), whose signaling depends on transitions between conformational states, the question is whether prediction methods can generate ensembles that reflect the range of structures a receptor explores. AlphaFold2 (AF2) can be steered toward structural diversity by subsampling its multiple sequence alignment (MSA) input, yet it remains unclear how the resulting ensemble compares with the conformational landscape sampled by molecular dynamics (MD) simulation: not only in which structures are produced, but in how they are distributed across conformational space. We address this by comparing AF2 ensembles at eight MSA depths against deposited apo MD simulations of five human class A GPCRs, with three replicate trajectories per receptor, using three complementary feature spaces and calibrated reference distributions. Most receptor-setting combinations assigned all predictions to one MD-derived cluster. At the 32:320 alignment cap, every prediction for four receptors exceeded the nearest-MD-frame reference threshold in 20 distance principal components. All 40 ensembles exceeded the random-frame reference for backbone torsional divergence from pooled MD, and 17 were within the reference range of contiguous 20-ns windows. Paired resampling supported improved Cartesian motion agreement at 32:320 relative to the deepest cap. A harmonic model of the MD mean exceeded the best AF2 subspace overlap in four receptors. AF2 captured selected motion features while sampling a restricted range of MD conformations."
     }
    ]
   },
@@ -3798,7 +3799,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17981,
+   "cited_by_count": 18008,
    "works": [
     {
      "id": "https://openalex.org/W7168261849",
@@ -3997,7 +3998,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 460,
+   "cited_by_count": 458,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4162,7 +4163,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 428,
+   "cited_by_count": 429,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
