@@ -3540,3 +3540,4 @@
 {"age_days": 18.5, "at": "2026-12-07T21:45:06Z", "disposition": "shelved", "evidence": "open 444.4 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-ultrastable-product-manager", "rule": "ttl", "status_before": "open"}
 {"age_days": 16.1, "at": "2026-12-07T22:03:33Z", "disposition": "shelved", "evidence": "open 387.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-1817", "rule": "ttl", "status_before": "open"}
 {"age_days": 17.2, "at": "2026-12-07T22:03:33Z", "disposition": "shelved", "evidence": "open 413.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-practical-solutions-host-sync", "rule": "ttl", "status_before": "open"}
+{"age_days": 16.0, "at": "2026-12-07T22:20:53Z", "disposition": "shelved", "evidence": "open 384.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-1851", "rule": "ttl", "status_before": "open"}
