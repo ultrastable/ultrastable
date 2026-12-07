@@ -41,10 +41,15 @@
      "at": "2026-11-30",
      "event": "dry-run-send",
      "detail": "would email info@allenai.org"
+    },
+    {
+     "at": "2026-12-07",
+     "event": "dry-run-send",
+     "detail": "would email info@allenai.org"
     }
    ],
    "guard": [],
-   "dry_run_at": "2026-11-30"
+   "dry_run_at": "2026-12-07"
   },
   "intro:P-ADALOVELACE": {
    "registry_id": "P-ADALOVELACE",
@@ -75,6 +80,11 @@
     },
     {
      "at": "2026-11-30",
+     "event": "form-only",
+     "detail": "no published role mailbox; contact page https://www.adalovelaceinstitute.org/contact. Forms are not submitted by the system"
+    },
+    {
+     "at": "2026-12-07",
      "event": "form-only",
      "detail": "no published role mailbox; contact page https://www.adalovelaceinstitute.org/contact. Forms are not submitted by the system"
     }
@@ -111,6 +121,11 @@
      "at": "2026-11-30",
      "event": "no-public-route",
      "detail": "no contact page or role mailbox found"
+    },
+    {
+     "at": "2026-12-07",
+     "event": "no-public-route",
+     "detail": "no contact page or role mailbox found"
     }
    ]
   },
@@ -143,6 +158,11 @@
     },
     {
      "at": "2026-11-30",
+     "event": "form-only",
+     "detail": "no published role mailbox; contact page https://ainowinstitute.org/contact-us. Forms are not submitted by the system"
+    },
+    {
+     "at": "2026-12-07",
      "event": "form-only",
      "detail": "no published role mailbox; contact page https://ainowinstitute.org/contact-us. Forms are not submitted by the system"
     }
@@ -179,6 +199,11 @@
      "at": "2026-11-30",
      "event": "form-only",
      "detail": "no published role mailbox; contact page https://datasociety.net/contact. Forms are not submitted by the system"
+    },
+    {
+     "at": "2026-12-07",
+     "event": "form-only",
+     "detail": "no published role mailbox; contact page https://datasociety.net/contact. Forms are not submitted by the system"
     }
    ]
   },
@@ -211,6 +236,11 @@
     },
     {
      "at": "2026-11-30",
+     "event": "form-only",
+     "detail": "no published role mailbox; contact page https://partnershiponai.org/contact. Forms are not submitted by the system"
+    },
+    {
+     "at": "2026-12-07",
      "event": "form-only",
      "detail": "no published role mailbox; contact page https://partnershiponai.org/contact. Forms are not submitted by the system"
     }
@@ -257,10 +287,15 @@
      "at": "2026-11-30",
      "event": "dry-run-send",
      "detail": "would email hello@humanetech.com"
+    },
+    {
+     "at": "2026-12-07",
+     "event": "dry-run-send",
+     "detail": "would email hello@humanetech.com"
     }
    ],
    "guard": [],
-   "dry_run_at": "2026-11-30"
+   "dry_run_at": "2026-12-07"
   },
   "intro:P-MOZILLA": {
    "registry_id": "P-MOZILLA",
@@ -291,6 +326,11 @@
     },
     {
      "at": "2026-11-30",
+     "event": "no-public-route",
+     "detail": "no contact page or role mailbox found"
+    },
+    {
+     "at": "2026-12-07",
      "event": "no-public-route",
      "detail": "no contact page or role mailbox found"
     }
@@ -337,10 +377,15 @@
      "at": "2026-11-30",
      "event": "dry-run-send",
      "detail": "would email info@astera.org"
+    },
+    {
+     "at": "2026-12-07",
+     "event": "dry-run-send",
+     "detail": "would email info@astera.org"
     }
    ],
    "guard": [],
-   "dry_run_at": "2026-11-30"
+   "dry_run_at": "2026-12-07"
   },
   "intro:P-FORESIGHT": {
    "registry_id": "P-FORESIGHT",
@@ -371,6 +416,11 @@
     },
     {
      "at": "2026-11-30",
+     "event": "form-only",
+     "detail": "no published role mailbox; contact page https://foresight.org/contact. Forms are not submitted by the system"
+    },
+    {
+     "at": "2026-12-07",
      "event": "form-only",
      "detail": "no published role mailbox; contact page https://foresight.org/contact. Forms are not submitted by the system"
     }
@@ -417,10 +467,15 @@
      "at": "2026-11-30",
      "event": "dry-run-send",
      "detail": "would email contact@eleuther.ai"
+    },
+    {
+     "at": "2026-12-07",
+     "event": "dry-run-send",
+     "detail": "would email contact@eleuther.ai"
     }
    ],
    "guard": [],
-   "dry_run_at": "2026-11-30"
+   "dry_run_at": "2026-12-07"
   },
   "intro:P-GOVAI": {
    "registry_id": "P-GOVAI",
@@ -458,10 +513,15 @@
      "at": "2026-11-30",
      "event": "dry-run-send",
      "detail": "would email contact@governance.ai"
+    },
+    {
+     "at": "2026-12-07",
+     "event": "dry-run-send",
+     "detail": "would email contact@governance.ai"
     }
    ],
    "guard": [],
-   "dry_run_at": "2026-11-30"
+   "dry_run_at": "2026-12-07"
   },
   "intro:P-CAIS": {
    "registry_id": "P-CAIS",
@@ -504,10 +564,15 @@
      "at": "2026-11-30",
      "event": "dry-run-send",
      "detail": "would email contact@safe.ai"
+    },
+    {
+     "at": "2026-12-07",
+     "event": "dry-run-send",
+     "detail": "would email contact@safe.ai"
     }
    ],
    "guard": [],
-   "dry_run_at": "2026-11-30"
+   "dry_run_at": "2026-12-07"
   },
   "intro:P-OPENPHIL": {
    "registry_id": "P-OPENPHIL",
@@ -538,6 +603,11 @@
     },
     {
      "at": "2026-11-30",
+     "event": "form-only",
+     "detail": "no published role mailbox; contact page https://www.openphilanthropy.org/contact. Forms are not submitted by the system"
+    },
+    {
+     "at": "2026-12-07",
      "event": "form-only",
      "detail": "no published role mailbox; contact page https://www.openphilanthropy.org/contact. Forms are not submitted by the system"
     }
@@ -572,6 +642,11 @@
     },
     {
      "at": "2026-11-30",
+     "event": "form-only",
+     "detail": "no published role mailbox; contact page https://www.schmidtsciences.org/contact. Forms are not submitted by the system"
+    },
+    {
+     "at": "2026-12-07",
      "event": "form-only",
      "detail": "no published role mailbox; contact page https://www.schmidtsciences.org/contact. Forms are not submitted by the system"
     }

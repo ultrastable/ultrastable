@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-30",
- "commit": "07974fd",
+ "generated": "2026-12-07",
+ "commit": "9ee5ed4",
  "problems": [],
  "panels": [
   {
@@ -490,7 +490,7 @@
    "rows": [
     [
      "Loops registered",
-     "120; 120 close by the system, 0 by an owner card",
+     "122; 122 close by the system, 0 by an owner card",
      "ok"
     ],
     [
@@ -506,7 +506,7 @@
    "rows": [
     [
      "Loops and needs questioned",
-     "3 of 142 (2%)",
+     "3 of 144 (2%)",
      "info"
     ],
     [
@@ -547,7 +547,7 @@
     ],
     [
      "front-end-matches-back-end",
-     "violated; 2 CI check(s), 4 runtime probe(s); gap: Practical Solutions *.gen.js bundles do not yet report freshness",
+     "unmeasured; 2 CI check(s), 4 runtime probe(s); gap: Practical Solutions *.gen.js bundles do not yet report freshness",
      "warn"
     ],
     [
@@ -627,12 +627,12 @@
     ],
     [
      "visible-progress",
-     "enforced; 1 CI check(s), 3 runtime probe(s)",
-     "ok"
+     "violated; 1 CI check(s), 3 runtime probe(s)",
+     "warn"
     ],
     [
      "last run",
-     "2026-11-30T10:59:59Z",
+     "2026-12-07T16:58:24Z",
      "info"
     ]
    ]
