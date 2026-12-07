@@ -1250,6 +1250,40 @@
    "root_cause": "unclassified recurring failure",
    "owner": "operations",
    "remedy": "Remove the cause in foundation/failmine.py; seen in audit-temporal-drift-2026-12-02T00:34:23Z, audit-temporal-drift-2026-12-03T05:49:18Z, audit-temporal-drift-2026-12-04T06:35:18Z"
+  },
+  {
+   "id": "discovered-af074f2249",
+   "failure_mode": "fm-discovered-af074f2249",
+   "kind": "command",
+   "run": [
+    "python3",
+    "-m",
+    "foundation",
+    "failmine",
+    "--probe",
+    "af074f2249"
+   ],
+   "timeout": 60,
+   "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
+   "owner": "operations",
+   "remedy": "Remove the cause in seed/worker/src/budget.js soft throttle; seen in audit-d1-growth-2026-11-27T15:54:01Z, audit-d1-growth-2026-12-02T00:39:15Z, audit-d1-growth-2026-12-05T15:02:42Z"
+  },
+  {
+   "id": "discovered-b84abf8b01",
+   "failure_mode": "fm-discovered-b84abf8b01",
+   "kind": "command",
+   "run": [
+    "python3",
+    "-m",
+    "foundation",
+    "failmine",
+    "--probe",
+    "b84abf8b01"
+   ],
+   "timeout": 60,
+   "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
+   "owner": "operations",
+   "remedy": "Remove the cause in seed/worker/src/budget.js soft throttle; seen in audit-cost-runaway-2026-11-27T15:54:01Z, audit-cost-runaway-2026-12-02T00:39:15Z, audit-cost-runaway-2026-12-05T15:02:42Z"
   }
  ]
 }

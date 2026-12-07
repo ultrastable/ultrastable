@@ -1,0 +1,14 @@
+{
+  "id": "Q-RECUR-a3ea1bd830",
+  "title": "Q-RECUR-a3ea1bd830: ci-red recurred 2x: open last seen quiet means open and none in days",
+  "body": "**Owner:** executor\n**Trigger:** the failure miner files it after every merge and daily\n**Done check:** cmd:python3 -m foundation failmine --probe a3ea1bd830\n**Closing probe:** cmd:python3 -m foundation failmine --probe a3ea1bd830\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** closing the events without removing their cause; other failure classes\n**Status:** open\n\nRecurring failure, class `ci-red`, seen 2 times (open 2, last 2026-12-05T15:03:14Z).\nSignature: open last seen quiet means open and none in days\nEvents: audit-discovered-20bcba4f37-2026-11-27T15:54:22Z, audit-discovered-55856f7a43-2026-12-05T15:03:14Z\nRoot cause (5 whys): a change merged or main moved while a check was red\nOwning mechanism: foundation/redmain.py\nSeen twice: the last fix did not hold. Change the approach, do not repeat the fix.\n\n**Closing probe:** cmd:python3 -m foundation failmine --probe a3ea1bd830\n",
+  "labels": [
+    "audit",
+    "mutate",
+    "agent-ready",
+    "p1",
+    "raises-self"
+  ],
+  "milestone": "Now",
+  "workstream": "Failure modes"
+}

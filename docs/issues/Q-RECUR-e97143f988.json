@@ -1,0 +1,14 @@
+{
+  "id": "Q-RECUR-e97143f988",
+  "title": "Q-RECUR-e97143f988: ci-red recurred 2x: q-audit-discovered failing fail remove the cause in",
+  "body": "**Owner:** executor\n**Trigger:** the failure miner files it after every merge and daily\n**Done check:** cmd:python3 -m foundation failmine --probe e97143f988\n**Closing probe:** cmd:python3 -m foundation failmine --probe e97143f988\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** closing the events without removing their cause; other failure classes\n**Status:** open\n\nRecurring failure, class `ci-red`, seen 2 times (open 0, last 2026-12-05T15:03:30Z).\nSignature: q-audit-discovered failing fail remove the cause in\nEvents: Q-AUDIT-discovered-20bcba4f37, Q-AUDIT-discovered-55856f7a43\nRoot cause (5 whys): a change merged or main moved while a check was red\nOwning mechanism: foundation/redmain.py\nSeen twice: the last fix did not hold. Change the approach, do not repeat the fix.\n\n**Closing probe:** cmd:python3 -m foundation failmine --probe e97143f988\n",
+  "labels": [
+    "audit",
+    "mutate",
+    "agent-ready",
+    "p1",
+    "raises-self"
+  ],
+  "milestone": "Now",
+  "workstream": "Failure modes"
+}

@@ -1,13 +1,13 @@
 {
  "schema": "ultrastable-failmine/1",
- "at": "2026-12-05T14:42:12Z",
- "events": 568,
- "open": 103,
- "signatures": 195,
- "recurrence_rate": 0.657,
- "mttr_hours_mean": 62.9,
- "mttr_hours_median": 11.6,
- "remediated": 465,
+ "at": "2026-12-07T17:31:19Z",
+ "events": 577,
+ "open": 110,
+ "signatures": 199,
+ "recurrence_rate": 0.655,
+ "mttr_hours_mean": 67.3,
+ "mttr_hours_median": 24.0,
+ "remediated": 467,
  "classes": [
   {
    "class": "pr-stuck",
@@ -29,18 +29,18 @@
   },
   {
    "class": "ci-red",
-   "events": 115,
-   "open": 21,
-   "signatures": 96,
+   "events": 120,
+   "open": 23,
+   "signatures": 98,
    "root_cause": "a change merged or main moved while a check was red",
    "owner": "foundation/redmain.py",
    "failure_mode": "fm-tests-red"
   },
   {
    "class": "other",
-   "events": 42,
-   "open": 41,
-   "signatures": 36,
+   "events": 44,
+   "open": 43,
+   "signatures": 38,
    "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
    "owner": "foundation/failmine.py",
    "failure_mode": null
@@ -56,9 +56,9 @@
   },
   {
    "class": "loop-stalled",
-   "events": 23,
-   "open": 17,
-   "signatures": 19,
+   "events": 25,
+   "open": 18,
+   "signatures": 21,
    "root_cause": "a loop has one trigger and that trigger did not fire",
    "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
    "failure_mode": "fm-clock-silent"
@@ -66,8 +66,8 @@
   {
    "class": "quota-governor",
    "events": 18,
-   "open": 14,
-   "signatures": 16,
+   "open": 16,
+   "signatures": 14,
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "seed/worker/src/budget.js soft throttle",
    "failure_mode": null
@@ -204,6 +204,22 @@
    "disposition": "incident"
   },
   {
+   "sig": "5585760d42",
+   "class": "ci-red",
+   "signature": "pr age bound open closable stale unmeasured",
+   "count": 5,
+   "open": 5,
+   "last": "2026-12-05T15:02:44Z",
+   "ids": [
+    "audit-pr-age-bound-2026-11-27T15:54:05Z",
+    "audit-pr-age-bound-2026-11-28T14:51:59Z",
+    "audit-pr-age-bound-2026-11-30T17:46:35Z",
+    "audit-pr-age-bound-2026-12-04T06:40:06Z",
+    "audit-pr-age-bound-2026-12-05T15:02:44Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "b680afd12d",
    "class": "tick-step-failed",
    "signature": "nc-plus-tickfail-criticality",
@@ -216,21 +232,6 @@
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T15",
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T16",
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T18"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "5585760d42",
-   "class": "ci-red",
-   "signature": "pr age bound open closable stale unmeasured",
-   "count": 4,
-   "open": 4,
-   "last": "2026-12-04T06:40:06Z",
-   "ids": [
-    "audit-pr-age-bound-2026-11-27T15:54:05Z",
-    "audit-pr-age-bound-2026-11-28T14:51:59Z",
-    "audit-pr-age-bound-2026-11-30T17:46:35Z",
-    "audit-pr-age-bound-2026-12-04T06:40:06Z"
    ],
    "disposition": "incident"
   },
@@ -260,6 +261,34 @@
     "audit-temporal-drift-2026-12-02T00:34:23Z",
     "audit-temporal-drift-2026-12-03T05:49:18Z",
     "audit-temporal-drift-2026-12-04T06:35:18Z"
+   ],
+   "disposition": "incident"
+  },
+  {
+   "sig": "af074f2249",
+   "class": "quota-governor",
+   "signature": "d growth mit breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 3,
+   "open": 3,
+   "last": "2026-12-05T15:02:42Z",
+   "ids": [
+    "audit-d1-growth-2026-11-27T15:54:01Z",
+    "audit-d1-growth-2026-12-02T00:39:15Z",
+    "audit-d1-growth-2026-12-05T15:02:42Z"
+   ],
+   "disposition": "incident"
+  },
+  {
+   "sig": "b84abf8b01",
+   "class": "quota-governor",
+   "signature": "cost runaway mit breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 3,
+   "open": 3,
+   "last": "2026-12-05T15:02:42Z",
+   "ids": [
+    "audit-cost-runaway-2026-11-27T15:54:01Z",
+    "audit-cost-runaway-2026-12-02T00:39:15Z",
+    "audit-cost-runaway-2026-12-05T15:02:42Z"
    ],
    "disposition": "incident"
   },
@@ -304,28 +333,15 @@
    "disposition": "mutate"
   },
   {
-   "sig": "af074f2249",
-   "class": "quota-governor",
-   "signature": "d growth mit breach ai neurons kind ai neurons neurons limit cost level of",
+   "sig": "a3ea1bd830",
+   "class": "ci-red",
+   "signature": "open last seen quiet means open and none in days",
    "count": 2,
    "open": 2,
-   "last": "2026-12-02T00:39:15Z",
+   "last": "2026-12-05T15:03:14Z",
    "ids": [
-    "audit-d1-growth-2026-11-27T15:54:01Z",
-    "audit-d1-growth-2026-12-02T00:39:15Z"
-   ],
-   "disposition": "mutate"
-  },
-  {
-   "sig": "b84abf8b01",
-   "class": "quota-governor",
-   "signature": "cost runaway mit breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 2,
-   "open": 2,
-   "last": "2026-12-02T00:39:15Z",
-   "ids": [
-    "audit-cost-runaway-2026-11-27T15:54:01Z",
-    "audit-cost-runaway-2026-12-02T00:39:15Z"
+    "audit-discovered-20bcba4f37-2026-11-27T15:54:22Z",
+    "audit-discovered-55856f7a43-2026-12-05T15:03:14Z"
    ],
    "disposition": "mutate"
   },
@@ -341,10 +357,24 @@
     "audit-temporal-drift-2026-11-28T14:46:08Z"
    ],
    "disposition": "mutate"
+  },
+  {
+   "sig": "e97143f988",
+   "class": "ci-red",
+   "signature": "q-audit-discovered failing fail remove the cause in",
+   "count": 2,
+   "open": 0,
+   "last": "2026-12-05T15:03:30Z",
+   "ids": [
+    "Q-AUDIT-discovered-20bcba4f37",
+    "Q-AUDIT-discovered-55856f7a43"
+   ],
+   "disposition": "mutate"
   }
  ],
  "discovered": [
-  "fm-discovered-55856f7a43"
+  "fm-discovered-af074f2249",
+  "fm-discovered-b84abf8b01"
  ],
  "escalated": [
   "Q-RECUR-5f8b2445f4",
@@ -354,11 +384,13 @@
   "Q-RECUR-5585760d42",
   "Q-RECUR-95160dac44",
   "Q-RECUR-55856f7a43",
+  "Q-RECUR-af074f2249",
+  "Q-RECUR-b84abf8b01",
   "Q-RECUR-d9352b321a",
   "Q-RECUR-3b7eef409f",
   "Q-RECUR-632e45ead5",
-  "Q-RECUR-af074f2249",
-  "Q-RECUR-b84abf8b01",
-  "Q-RECUR-c706da2f45"
+  "Q-RECUR-a3ea1bd830",
+  "Q-RECUR-c706da2f45",
+  "Q-RECUR-e97143f988"
  ]
 }
