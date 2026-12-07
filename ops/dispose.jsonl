@@ -3481,3 +3481,4 @@
 {"age_days": 5.2, "at": "2026-12-07T03:33:43Z", "disposition": "shelved", "evidence": "open 124.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-3140", "rule": "ttl", "status_before": "open"}
 {"age_days": 5.2, "at": "2026-12-07T03:33:43Z", "disposition": "shelved", "evidence": "open 124.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-3144", "rule": "ttl", "status_before": "open"}
 {"age_days": 5.2, "at": "2026-12-07T06:12:56Z", "disposition": "shelved", "evidence": "open 125.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-3209", "rule": "ttl", "status_before": "open"}
+{"age_days": 15.9, "at": "2026-12-07T08:34:47Z", "disposition": "shelved", "evidence": "open 381.9 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-934", "rule": "ttl", "status_before": "open"}
