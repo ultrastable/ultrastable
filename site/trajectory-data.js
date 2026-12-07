@@ -5,7 +5,7 @@ export default {
   {
    "area": "site",
    "quiet_days": 0,
-   "recent7": 83115,
+   "recent7": 84171,
    "series": [
     0,
     0,
@@ -36,11 +36,11 @@ export default {
     6167,
     4777,
     3551,
-    378
+    1434
    ],
-   "share_recent": 0.849,
-   "share_trend": 0.486,
-   "total": 330279
+   "share_recent": 0.825,
+   "share_trend": 0.484,
+   "total": 331335
   },
   {
    "area": "doctrine",
@@ -79,7 +79,7 @@ export default {
     58
    ],
    "share_recent": 0.016,
-   "share_trend": -0.157,
+   "share_trend": -0.158,
    "total": 142607
   },
   {
@@ -158,7 +158,7 @@ export default {
     0,
     0
    ],
-   "share_recent": 0.026,
+   "share_recent": 0.025,
    "share_trend": -0.033,
    "total": 53873
   },
@@ -198,7 +198,7 @@ export default {
     4,
     149
    ],
-   "share_recent": 0.011,
+   "share_recent": 0.01,
    "share_trend": -0.003,
    "total": 46376
   },
@@ -279,7 +279,7 @@ export default {
     0
    ],
    "share_recent": 0.016,
-   "share_trend": 0.01,
+   "share_trend": 0.009,
    "total": 31790
   },
   {
@@ -323,14 +323,14 @@ export default {
    "total": 31241
   }
  ],
- "at": "2026-12-07T18:11:01Z",
+ "at": "2026-12-07T19:59:18Z",
  "days": 30,
  "findings": [
   {
    "evidence": "share 8% then 56%",
    "id": "site",
    "kind": "drift",
-   "why": "site's share of attention moved 49 points between the first and second half of the window"
+   "why": "site's share of attention moved 48 points between the first and second half of the window"
   },
   {
    "evidence": "share 22% then 6%",
@@ -339,49 +339,49 @@ export default {
    "why": "doctrine's share of attention moved -16 points between the first and second half of the window"
   },
   {
-   "evidence": "quiet_days 9; system change in the last 7 days 97882",
+   "evidence": "quiet_days 9; system change in the last 7 days 102000",
    "id": "workers",
    "kind": "neglected",
    "why": "workers had 123638 lines of change, then nothing for 9 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 16; system change in the last 7 days 97882",
+   "evidence": "quiet_days 16; system change in the last 7 days 102000",
    "id": "ip",
    "kind": "neglected",
    "why": "ip had 31241 lines of change, then nothing for 16 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 10; system change in the last 7 days 97882",
+   "evidence": "quiet_days 10; system change in the last 7 days 102000",
    "id": "seed/standards",
    "kind": "neglected",
    "why": "seed/standards had 7075 lines of change, then nothing for 10 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 11; system change in the last 7 days 97882",
+   "evidence": "quiet_days 11; system change in the last 7 days 102000",
    "id": "specs",
    "kind": "neglected",
    "why": "specs had 5142 lines of change, then nothing for 11 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 7; system change in the last 7 days 97882",
+   "evidence": "quiet_days 7; system change in the last 7 days 102000",
    "id": "outreach",
    "kind": "neglected",
    "why": "outreach had 3947 lines of change, then nothing for 7 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 16; system change in the last 7 days 97882",
+   "evidence": "quiet_days 16; system change in the last 7 days 102000",
    "id": "business",
    "kind": "neglected",
    "why": "business had 3916 lines of change, then nothing for 16 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 10; system change in the last 7 days 97882",
+   "evidence": "quiet_days 10; system change in the last 7 days 102000",
    "id": "brand",
    "kind": "neglected",
    "why": "brand had 3672 lines of change, then nothing for 10 days while the rest of the system moved"
   },
   {
-   "evidence": "quiet_days 10; system change in the last 7 days 97882",
+   "evidence": "quiet_days 10; system change in the last 7 days 102000",
    "id": "seed/bootstrap",
    "kind": "neglected",
    "why": "seed/bootstrap had 3443 lines of change, then nothing for 10 days while the rest of the system moved"
@@ -431,16 +431,16 @@ export default {
    -4916,
    -5248,
    -5497,
-   -5597
+   -5606
   ],
-  "closed": 7444,
-  "opened": 1847
+  "closed": 7456,
+  "opened": 1850
  },
  "loops": [
   {
    "loop": "ultrastability",
    "quiet_days": 0,
-   "rows": 49314,
+   "rows": 49394,
    "series": [
     0,
     0,
@@ -471,7 +471,7 @@ export default {
     1977,
     1365,
     940,
-    39
+    119
    ]
   },
   {
@@ -513,8 +513,8 @@ export default {
   },
   {
    "loop": "trajectory",
-   "quiet_days": 1,
-   "rows": 1413,
+   "quiet_days": 0,
+   "rows": 1414,
    "series": [
     0,
     0,
@@ -545,13 +545,13 @@ export default {
     49,
     34,
     23,
-    0
+    1
    ]
   },
   {
    "loop": "resilience",
    "quiet_days": 0,
-   "rows": 1398,
+   "rows": 1403,
    "series": [
     0,
     0,
@@ -582,13 +582,13 @@ export default {
     63,
     36,
     38,
-    5
+    10
    ]
   },
   {
    "loop": "yearsim",
    "quiet_days": 0,
-   "rows": 1188,
+   "rows": 1189,
    "series": [
     0,
     0,
@@ -619,13 +619,13 @@ export default {
     49,
     34,
     23,
-    1
+    2
    ]
   },
   {
    "loop": "saydo",
    "quiet_days": 0,
-   "rows": 1187,
+   "rows": 1188,
    "series": [
     0,
     0,
@@ -656,7 +656,7 @@ export default {
     49,
     34,
     23,
-    1
+    2
    ]
   },
   {

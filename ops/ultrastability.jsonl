@@ -49351,3 +49351,44 @@
 {"at": "2026-12-07T19:12:56Z", "ev": "reading", "ok": false, "seq": 49350, "value": 42.18, "var": "portfolio-board:spend"}
 {"at": "2026-12-07T19:12:56Z", "ev": "reading", "ok": false, "seq": 49351, "unmeasured": true, "value": null, "var": "portfolio-board:claims_drift"}
 {"at": "2026-12-07T19:12:56Z", "ev": "reading", "ok": false, "seq": 49352, "unmeasured": true, "value": null, "var": "portfolio-board:value"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49353, "value": 2.109, "var": "spend"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": true, "seq": 49354, "value": 1.0, "var": "deploy_health"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": true, "seq": 49355, "value": 0, "var": "claims_drift"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49356, "value": 0.948, "var": "value"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49357, "value": 5, "var": "stalled_clocks"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": true, "seq": 49358, "value": 0, "var": "ui_findings"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": true, "seq": 49359, "value": 1.0, "var": "happy_paths"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": true, "seq": 49360, "value": 730, "var": "unattended_horizon"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49361, "value": 0.286, "var": "self_shipping"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49362, "value": 14, "var": "owner_interventions"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49363, "value": 0.067, "var": "second_loop_keep_rate"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49364, "value": 0.412, "var": "spec_quality"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49365, "value": 0.618, "var": "research_in_code"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49366, "value": 0.769, "var": "lessons_enforced"}
+{"at": "2026-12-07T19:57:15Z", "consulted": ["executor", "criticality-loop"], "ev": "step", "id": "survival_levels-0-2026-12-07T19:57:15Z", "idx": 0, "item": "Q-ULTRA-survival_levels-1", "kind": "item", "n": 675, "prediction": "freeadapt.levels within bounds within 3 ticks", "seq": 49367, "value": 2, "var": "survival_levels", "what": "build: run `python3 -m foundation freeadapt --levels`, take the level that fails (k under its floor, the executor's attempts mostly discarded, or that share falling) and change the loop that feeds it until the reading holds 3"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49368, "value": 2, "var": "survival_levels"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49369, "value": 42.18, "var": "access-check:spend"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49370, "unmeasured": true, "value": null, "var": "access-check:claims_drift"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49371, "value": 0.0, "var": "access-check:value"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49372, "value": 42.18, "var": "air-quality:spend"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49373, "unmeasured": true, "value": null, "var": "air-quality:claims_drift"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49374, "value": 0.0, "var": "air-quality:value"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49375, "value": 2.109, "var": "blindspot:spend"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49376, "unmeasured": true, "value": null, "var": "blindspot:claims_drift"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": true, "seq": 49377, "value": 2.02, "var": "blindspot:value"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49378, "value": 42.18, "var": "country-snapshot:spend"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49379, "unmeasured": true, "value": null, "var": "country-snapshot:claims_drift"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49380, "value": 0.0, "var": "country-snapshot:value"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49381, "value": 42.18, "var": "free-tier-meter:spend"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49382, "unmeasured": true, "value": null, "var": "free-tier-meter:claims_drift"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49383, "unmeasured": true, "value": null, "var": "free-tier-meter:value"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49384, "unmeasured": true, "value": null, "var": "loop-ledger:spend"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49385, "unmeasured": true, "value": null, "var": "loop-ledger:claims_drift"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49386, "unmeasured": true, "value": null, "var": "loop-ledger:value"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49387, "value": 42.18, "var": "numbers-board:spend"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49388, "unmeasured": true, "value": null, "var": "numbers-board:claims_drift"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49389, "unmeasured": true, "value": null, "var": "numbers-board:value"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49390, "value": 42.18, "var": "portfolio-board:spend"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49391, "unmeasured": true, "value": null, "var": "portfolio-board:claims_drift"}
+{"at": "2026-12-07T19:57:15Z", "ev": "reading", "ok": false, "seq": 49392, "unmeasured": true, "value": null, "var": "portfolio-board:value"}
+{"after": 4, "at": "2026-12-07T19:57:15Z", "before": 3, "consulted": ["agent-executor", "criticality-loop"], "ev": "step", "id": "value-0-2026-12-07T19:57:15Z", "idx": 0, "kind": "param", "n": 1258, "prediction": "criticality.k within bounds within 3 ticks", "seq": 49393, "value": 0.948, "var": "value", "what": "wake the executor more often"}
