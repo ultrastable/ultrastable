@@ -1,0 +1,14 @@
+{
+  "id": "Q-AUDIT-boot-accept",
+  "title": "Q-AUDIT-boot-accept: fm-surfaces-not-integrated failing (fail): Read ops/boot-accept.jsonl failed_layers and each layer's detail, fix the seed kernel or deploy/deploy-seed.mjs, add a regression test in seed/worker/test/bootaccept.test.js or",
+  "body": "**Owner:** operations\n**Trigger:** the daily failure audit files it; the executor takes it in driver order\n**Done check:** cmd:python3 -m foundation failure_audit --probe boot-accept\n**Closing probe:** cmd:python3 -m foundation failure_audit --probe boot-accept\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** silencing, loosening or deleting the detector; other failure modes\n**Status:** open\n\nFailure mode `fm-surfaces-not-integrated` detected by `boot-accept`, failing since 2026-12-07T17:47:17Z.\nEvidence: second-tenant: failed layers ['repo']: repo: ultrastable/second-tenant: HTTP 403\n\nSignature: 355852b55626 (disposition: fix).\nSuspected root cause: a surface was added and proved on its own, but a launched system does not serve it with the others: a visibility gate hid the discovery manifest and the knowledge graph on every seed, and seeds deployed without their public URL or repository\nChanged since the last passing commit abbeb1ce5b: `CHANGELOG.md`, `README.md`, `VERSION`, `dashboard/temporal-data.js`, `docs/PROJECT-MEMORY.md`, `doctrine/detectors.json`, `doctrine/registers.json`, `instances/replication-ledger/worker/data/openalex.json`, `site/balance-data.js`, `site/claims-data.js`, `site/dashboard-data.js`, `site/failmine-data.js` (and 11 more)\nRemedy: Read ops/boot-accept.jsonl failed_layers and each layer's detail, fix the seed kernel or deploy/deploy-seed.mjs, add a regression test in seed/worker/test/bootaccept.test.js or tests/foundation/test_bootaccept.py, dispatch seed-launch.yml.\nFix the earliest cause, so the detector passes; do not weaken or remove the detector.\n\n**Closing probe:** cmd:python3 -m foundation failure_audit --probe boot-accept\n",
+  "labels": [
+    "role:operations",
+    "audit",
+    "fix",
+    "agent-ready",
+    "p1"
+  ],
+  "milestone": "Now",
+  "workstream": "Failure modes"
+}
