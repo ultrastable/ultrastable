@@ -3537,3 +3537,4 @@
 {"age_days": 11.5, "at": "2026-12-07T21:03:36Z", "disposition": "shelved", "evidence": "open 277.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-FIND-ultrastable", "rule": "ttl", "status_before": "open"}
 {"age_days": 11.5, "at": "2026-12-07T21:03:36Z", "disposition": "shelved", "evidence": "open 277.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-FIND-unlearn", "rule": "ttl", "status_before": "open"}
 {"age_days": 11.5, "at": "2026-12-07T21:03:36Z", "disposition": "shelved", "evidence": "open 277.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-FIND-what-works", "rule": "ttl", "status_before": "open"}
+{"age_days": 18.5, "at": "2026-12-07T21:45:06Z", "disposition": "shelved", "evidence": "open 444.4 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-ultrastable-product-manager", "rule": "ttl", "status_before": "open"}
