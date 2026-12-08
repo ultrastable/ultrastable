@@ -3602,3 +3602,5 @@
 {"age_days": 20.0, "at": "2026-12-08T02:34:53Z", "disposition": "shelved", "evidence": "open 480.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-611", "rule": "ttl", "status_before": "open"}
 {"age_days": 20.0, "at": "2026-12-08T02:34:53Z", "disposition": "shelved", "evidence": "open 480.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-614", "rule": "ttl", "status_before": "open"}
 {"age_days": 20.0, "at": "2026-12-08T02:42:59Z", "disposition": "shelved", "evidence": "open 480.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-616", "rule": "ttl", "status_before": "open"}
+{"age_days": 20.0, "at": "2026-12-08T02:53:08Z", "disposition": "shelved", "evidence": "open 480.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-617", "rule": "ttl", "status_before": "open"}
+{"age_days": 20.0, "at": "2026-12-08T02:53:08Z", "disposition": "shelved", "evidence": "open 480.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-mergeaudit-619", "rule": "ttl", "status_before": "open"}
