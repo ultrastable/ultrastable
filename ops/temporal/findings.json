@@ -211,7 +211,7 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: 1199 failures in a row, 106 in the last 3 days against 1092 in the 14 before",
+   "evidence": "all: 1206 failures in a row, 61 in the last 3 days against 1141 in the 14 before",
    "prediction": "ledger:clocks:all has no failure in its next 3 events within 7 days",
    "files": [
     "foundation/clock.py"
@@ -219,8 +219,8 @@
    "last_good": "add800e814fc",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 14,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 15,
    "item": "Q-TEMPORAL-67d6a95a40",
    "reopened": 0
   },
@@ -231,7 +231,7 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "pr-outcome: last event 117 h ago, it used to arrive every 1.8 h (63.9 intervals)",
+   "evidence": "pr-outcome: last event 140 h ago, it used to arrive every 1.8 h (76.5 intervals)",
    "prediction": "ledger:executor:pr-outcome records an event within 7 days",
    "files": [
     "foundation/executor.py"
@@ -239,8 +239,8 @@
    "last_good": "03a93b09bd0a",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 14,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 15,
    "item": "Q-TEMPORAL-4f9b20023a",
    "reopened": 0
   },
@@ -375,7 +375,7 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-agents: last event 109 h ago, it used to arrive every 1.0 h (109.2 intervals)",
+   "evidence": "ultrastable-agents: last event 132 h ago, it used to arrive every 1.0 h (132.3 intervals)",
    "prediction": "ledger:deploys:ultrastable-agents records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
@@ -383,8 +383,8 @@
    "last_good": "55f1850ab65b",
    "status": "open",
    "first_seen": "2026-12-04T14:48:02Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 4,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 5,
    "item": "Q-TEMPORAL-bfbb87dc25-r2",
    "reopened": 2
   },
@@ -395,7 +395,7 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-dashboard: last event 109 h ago, it used to arrive every 1.0 h (109.2 intervals)",
+   "evidence": "ultrastable-dashboard: last event 132 h ago, it used to arrive every 1.0 h (132.3 intervals)",
    "prediction": "ledger:deploys:ultrastable-dashboard records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
@@ -403,8 +403,8 @@
    "last_good": "55f1850ab65b",
    "status": "open",
    "first_seen": "2026-12-04T14:48:02Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 4,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 5,
    "item": "Q-TEMPORAL-381e97ef1d-r2",
    "reopened": 2
   },
@@ -436,7 +436,7 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-site: last event 109 h ago, it used to arrive every 1.0 h (109.2 intervals)",
+   "evidence": "ultrastable-site: last event 132 h ago, it used to arrive every 1.0 h (132.3 intervals)",
    "prediction": "ledger:deploys:ultrastable-site records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
@@ -444,8 +444,8 @@
    "last_good": "55f1850ab65b",
    "status": "open",
    "first_seen": "2026-12-04T14:48:02Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 4,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 5,
    "item": "Q-TEMPORAL-b2caf01433-r2",
    "reopened": 2
   },
@@ -456,7 +456,7 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-tenants: last event 109 h ago, it used to arrive every 1.0 h (109.2 intervals)",
+   "evidence": "ultrastable-tenants: last event 132 h ago, it used to arrive every 1.0 h (132.3 intervals)",
    "prediction": "ledger:deploys:ultrastable-tenants records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
@@ -464,8 +464,8 @@
    "last_good": "55f1850ab65b",
    "status": "open",
    "first_seen": "2026-12-04T14:48:02Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 4,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 5,
    "item": "Q-TEMPORAL-e127ef84b4-r2",
    "reopened": 2
   },
@@ -476,7 +476,7 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-tick: last event 109 h ago, it used to arrive every 1.0 h (109.2 intervals)",
+   "evidence": "ultrastable-tick: last event 132 h ago, it used to arrive every 1.0 h (132.3 intervals)",
    "prediction": "ledger:deploys:ultrastable-tick records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
@@ -484,8 +484,8 @@
    "last_good": "55f1850ab65b",
    "status": "open",
    "first_seen": "2026-12-04T14:48:02Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 4,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 5,
    "item": "Q-TEMPORAL-9a81e17b01-r2",
    "reopened": 2
   },
@@ -496,7 +496,7 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-unlearn: last event 109 h ago, it used to arrive every 1.0 h (109.2 intervals)",
+   "evidence": "ultrastable-unlearn: last event 132 h ago, it used to arrive every 1.0 h (132.3 intervals)",
    "prediction": "ledger:deploys:ultrastable-unlearn records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
@@ -504,8 +504,8 @@
    "last_good": "55f1850ab65b",
    "status": "open",
    "first_seen": "2026-12-04T14:48:02Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 4,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 5,
    "item": "Q-TEMPORAL-c9d655385f-r2",
    "reopened": 2
   },
@@ -535,7 +535,7 @@
    "area": "site",
    "advocate": "uiux-manager",
    "severity": "watch",
-   "evidence": "site/saydo-data.js edited 106 times in 3 days (outside generated and ledger paths)",
+   "evidence": "site/saydo-data.js edited 61 times in 3 days (outside generated and ledger paths)",
    "prediction": "site/saydo-data.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "site/saydo-data.js"
@@ -543,8 +543,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-23T18:00:44Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 13,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 14,
    "item": "Q-TEMPORAL-2ce384e48d",
    "reopened": 0
   },
@@ -696,7 +696,7 @@
    "area": "site",
    "advocate": "uiux-manager",
    "severity": "watch",
-   "evidence": "site/balance-data.js edited 406 times in 3 days (outside generated and ledger paths)",
+   "evidence": "site/balance-data.js edited 419 times in 3 days (outside generated and ledger paths)",
    "prediction": "site/balance-data.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "site/balance-data.js"
@@ -704,8 +704,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-03T07:10:47Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 5,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 6,
    "item": "Q-TEMPORAL-3cb24e3833-r1",
    "reopened": 1
   },
@@ -775,7 +775,7 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-open-questions: last event 109 h ago, it used to arrive every 1.0 h (109.2 intervals)",
+   "evidence": "ultrastable-open-questions: last event 132 h ago, it used to arrive every 1.0 h (132.3 intervals)",
    "prediction": "ledger:deploys:ultrastable-open-questions records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
@@ -783,8 +783,8 @@
    "last_good": "55f1850ab65b",
    "status": "open",
    "first_seen": "2026-12-04T14:48:02Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 4,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 5,
    "item": "Q-TEMPORAL-d18b87ccc8-r2",
    "reopened": 2
   },
@@ -795,7 +795,7 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-spinoffs: last event 109 h ago, it used to arrive every 1.0 h (109.2 intervals)",
+   "evidence": "ultrastable-spinoffs: last event 132 h ago, it used to arrive every 1.0 h (132.3 intervals)",
    "prediction": "ledger:deploys:ultrastable-spinoffs records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
@@ -803,8 +803,8 @@
    "last_good": "55f1850ab65b",
    "status": "open",
    "first_seen": "2026-12-04T14:48:02Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 4,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 5,
    "item": "Q-TEMPORAL-3b2c4e015c-r1",
    "reopened": 1
   },
@@ -857,7 +857,7 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-base-rates: last event 109 h ago, it used to arrive every 1.0 h (109.2 intervals)",
+   "evidence": "ultrastable-base-rates: last event 132 h ago, it used to arrive every 1.0 h (132.3 intervals)",
    "prediction": "ledger:deploys:ultrastable-base-rates records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
@@ -865,8 +865,8 @@
    "last_good": "55f1850ab65b",
    "status": "open",
    "first_seen": "2026-12-04T14:48:02Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 4,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 5,
    "item": "Q-TEMPORAL-88c0706bc7-r1",
    "reopened": 1
   },
@@ -877,7 +877,7 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-what-works: last event 109 h ago, it used to arrive every 1.0 h (109.2 intervals)",
+   "evidence": "ultrastable-what-works: last event 132 h ago, it used to arrive every 1.0 h (132.3 intervals)",
    "prediction": "ledger:deploys:ultrastable-what-works records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
@@ -885,8 +885,8 @@
    "last_good": "55f1850ab65b",
    "status": "open",
    "first_seen": "2026-12-04T14:48:02Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 4,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 5,
    "item": "Q-TEMPORAL-9619cff97e-r1",
    "reopened": 1
   },
@@ -918,14 +918,14 @@
    "area": "agents",
    "advocate": "org-designer",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 61 in the 14 days before (4.4 a day)",
-   "prediction": "area agents gets at least 7 commits in 3 days within 7 days",
+   "evidence": "untouched: 0 commits in 3 days after 56 in the 14 days before (4.0 a day)",
+   "prediction": "area agents gets at least 6 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:21Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 6,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 7,
    "item": "Q-TEMPORAL-ec78027dc6",
    "reopened": 0
   },
@@ -940,12 +940,13 @@
    "prediction": "area deploy gets at least 4 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-02T02:18:21Z",
    "last_seen": "2026-12-07T19:11:59Z",
    "runs": 6,
    "item": "Q-TEMPORAL-6a0423d089",
-   "reopened": 0
+   "reopened": 0,
+   "settled_at": "2026-12-08T18:18:22Z"
   },
   "8cb349a8da": {
    "id": "8cb349a8da",
@@ -954,14 +955,14 @@
    "area": "workers-core",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 66 in the 14 days before (4.7 a day)",
-   "prediction": "area workers-core gets at least 7 commits in 3 days within 7 days",
+   "evidence": "untouched: 0 commits in 3 days after 55 in the 14 days before (3.9 a day)",
+   "prediction": "area workers-core gets at least 6 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:21Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 6,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 7,
    "item": "Q-TEMPORAL-8cb349a8da",
    "reopened": 0
   },
@@ -993,15 +994,15 @@
    "area": "instances",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "decay: 3 commits in 3 days after 77 in the 14 days before (5.5 a day)",
+   "evidence": "decay: 3 commits in 3 days after 74 in the 14 days before (5.3 a day)",
    "prediction": "area instances gets at least 8 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-04T14:48:02Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 4,
-   "item": null,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 5,
+   "item": "Q-TEMPORAL-d5d1e6ca75",
    "reopened": 0
   },
   "8806bd4059": {
@@ -1030,19 +1031,18 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: last event 5 h ago, it used to arrive every 1.0 h (4.9 intervals)",
+   "evidence": "all: last event 17 h ago, it used to arrive every 1.0 h (17.0 intervals)",
    "prediction": "ledger:clocks:all records an event within 7 days",
    "files": [
     "foundation/clock.py"
    ],
-   "last_good": "82caec95e81a",
-   "status": "settled",
-   "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-06T15:38:47Z",
+   "last_good": "945e9c135002",
+   "status": "open",
+   "first_seen": "2026-12-08T18:18:22Z",
+   "last_seen": "2026-12-08T18:18:22Z",
    "runs": 1,
    "item": null,
-   "reopened": 1,
-   "settled_at": "2026-12-07T19:11:59Z"
+   "reopened": 2
   },
   "565954a861": {
    "id": "565954a861",
@@ -1072,15 +1072,15 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 122 in the 14 days before (8.7 a day)",
-   "prediction": "area workflows gets at least 13 commits in 3 days within 7 days",
+   "evidence": "untouched: 0 commits in 3 days after 111 in the 14 days before (7.9 a day)",
+   "prediction": "area workflows gets at least 12 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-05T15:35:14Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 3,
-   "item": null,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 4,
+   "item": "Q-TEMPORAL-01bb7480cb",
    "reopened": 0
   },
   "4eb2027adb": {
@@ -1090,15 +1090,15 @@
    "area": "doctrine",
    "advocate": "portfolio-manager",
    "severity": "act",
-   "evidence": "decay: 3 commits in 3 days after 820 in the 14 days before (58.6 a day)",
-   "prediction": "area doctrine gets at least 88 commits in 3 days within 7 days",
+   "evidence": "decay: 2 commits in 3 days after 735 in the 14 days before (52.5 a day)",
+   "prediction": "area doctrine gets at least 79 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 2,
-   "item": null,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 3,
+   "item": "Q-TEMPORAL-4eb2027adb",
    "reopened": 0
   },
   "eddc2d4d36": {
@@ -1108,14 +1108,14 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 251 in the 14 days before (17.9 a day)",
-   "prediction": "area foundation gets at least 27 commits in 3 days within 7 days",
+   "evidence": "untouched: 0 commits in 3 days after 220 in the 14 days before (15.7 a day)",
+   "prediction": "area foundation gets at least 24 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 2,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 3,
    "item": null,
    "reopened": 0
   },
@@ -1132,8 +1132,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 2,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 3,
    "item": null,
    "reopened": 0
   },
@@ -1144,14 +1144,14 @@
    "area": "scripts",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 99 in the 14 days before (7.1 a day)",
-   "prediction": "area scripts gets at least 11 commits in 3 days within 7 days",
+   "evidence": "untouched: 0 commits in 3 days after 83 in the 14 days before (5.9 a day)",
+   "prediction": "area scripts gets at least 9 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 2,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 3,
    "item": null,
    "reopened": 0
   },
@@ -1162,14 +1162,14 @@
    "area": "seed",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 194 in the 14 days before (13.9 a day)",
-   "prediction": "area seed gets at least 21 commits in 3 days within 7 days",
+   "evidence": "untouched: 0 commits in 3 days after 171 in the 14 days before (12.2 a day)",
+   "prediction": "area seed gets at least 18 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 2,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 3,
    "item": null,
    "reopened": 0
   },
@@ -1180,14 +1180,14 @@
    "area": "tests",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 290 in the 14 days before (20.7 a day)",
-   "prediction": "area tests gets at least 31 commits in 3 days within 7 days",
+   "evidence": "untouched: 0 commits in 3 days after 262 in the 14 days before (18.7 a day)",
+   "prediction": "area tests gets at least 28 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-07T19:11:59Z",
-   "runs": 2,
+   "last_seen": "2026-12-08T18:18:22Z",
+   "runs": 3,
    "item": null,
    "reopened": 0
   }
@@ -1656,6 +1656,14 @@
    "first_seen": "2026-12-06T15:38:47Z",
    "settled_at": "2026-12-07T19:11:59Z",
    "runs": 1
+  },
+  {
+   "id": "6a0423d089",
+   "kind": "neglect",
+   "subject": "area:deploy",
+   "first_seen": "2026-12-02T02:18:21Z",
+   "settled_at": "2026-12-08T18:18:22Z",
+   "runs": 6
   }
  ]
 }

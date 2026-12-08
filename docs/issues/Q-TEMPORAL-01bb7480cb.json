@@ -1,0 +1,12 @@
+{
+  "id": "Q-TEMPORAL-01bb7480cb",
+  "title": "Q-TEMPORAL-01bb7480cb: neglect: area:workflows",
+  "body": "**Owner:** infrastructure-manager\n**Trigger:** executor tick, driver order\n**Done check:** cmd:python3 -m foundation temporal --settled 01bb7480cb\n**Status:** open\n\nTemporal loop finding (neglect) in workflows: untouched: 0 commits in 3 days after 111 in the 14 days before (7.9 a day). Seen in 4 runs since 2026-12-05T15:35:14Z. Advocate: infrastructure-manager.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area workflows gets at least 12 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 01bb7480cb` recomputes it from the repository's own history).\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation temporal --settled 01bb7480cb.",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "temporal"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}
