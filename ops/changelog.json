@@ -16,6 +16,36 @@
  },
  "entries": [
   {
+   "id": "pv-c4488c1a7840",
+   "at": "2026-12-08T19:01:57Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #4118",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-f197c20d49bc",
+   "at": "2026-12-08T19:01:53Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "pr",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "spinoff: portfolio tick (#4118)",
+   "affected": [
+    "ops",
+    "site",
+    "spinoffs"
+   ],
+   "effect": "kept"
+  },
+  {
    "id": "pv-3f12f991e855",
    "at": "2026-12-07T20:11:46Z",
    "tenant": "ultrastable",
@@ -3230,36 +3260,6 @@
     "foundation",
     "scripts",
     "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-2dad5deb68e4",
-   "at": "2026-11-27T08:28:15Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "perf(tick): serve goal samples and live changes from keyed caches (READ-BUDGET-11) (#2665)",
-   "affected": [
-    "doctrine",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-14189ae9fd5c",
-   "at": "2026-11-27T08:07:07Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(sweeper): refresh behind PRs only where the base requires it (ZHC-R3) (#2681)",
-   "affected": [
-    "doctrine",
-    "seed"
    ],
    "effect": "kept"
   }
