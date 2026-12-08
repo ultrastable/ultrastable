@@ -1,18 +1,18 @@
 {
  "schema": "ultrastable-failmine/1",
- "at": "2026-12-07T17:31:19Z",
- "events": 577,
- "open": 110,
- "signatures": 199,
- "recurrence_rate": 0.655,
- "mttr_hours_mean": 67.3,
- "mttr_hours_median": 24.0,
- "remediated": 467,
+ "at": "2026-12-08T17:10:03Z",
+ "events": 592,
+ "open": 122,
+ "signatures": 206,
+ "recurrence_rate": 0.652,
+ "mttr_hours_mean": 80.7,
+ "mttr_hours_median": 25.9,
+ "remediated": 470,
  "classes": [
   {
    "class": "pr-stuck",
-   "events": 173,
-   "open": 1,
+   "events": 174,
+   "open": 2,
    "signatures": 4,
    "root_cause": "nothing server-side owns the PR after the session that opened it ends",
    "owner": "seed/worker/src/sweeper.js lane",
@@ -29,18 +29,18 @@
   },
   {
    "class": "ci-red",
-   "events": 120,
-   "open": 23,
-   "signatures": 98,
+   "events": 124,
+   "open": 25,
+   "signatures": 100,
    "root_cause": "a change merged or main moved while a check was red",
    "owner": "foundation/redmain.py",
    "failure_mode": "fm-tests-red"
   },
   {
    "class": "other",
-   "events": 44,
-   "open": 43,
-   "signatures": 38,
+   "events": 48,
+   "open": 47,
+   "signatures": 40,
    "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
    "owner": "foundation/failmine.py",
    "failure_mode": null
@@ -56,8 +56,8 @@
   },
   {
    "class": "loop-stalled",
-   "events": 25,
-   "open": 18,
+   "events": 26,
+   "open": 20,
    "signatures": 21,
    "root_cause": "a loop has one trigger and that trigger did not fire",
    "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
@@ -65,18 +65,18 @@
   },
   {
    "class": "quota-governor",
-   "events": 18,
-   "open": 16,
-   "signatures": 14,
+   "events": 22,
+   "open": 18,
+   "signatures": 16,
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "seed/worker/src/budget.js soft throttle",
    "failure_mode": null
   },
   {
    "class": "credential",
-   "events": 13,
-   "open": 6,
-   "signatures": 13,
+   "events": 14,
+   "open": 7,
+   "signatures": 14,
    "root_cause": "a credential lapses with no renewal probe ahead of expiry",
    "owner": "foundation/credwatch.py, seed/worker/src/auth/",
    "failure_mode": null
@@ -105,16 +105,16 @@
    "sig": "5f8b2445f4",
    "class": "pr-stuck",
    "signature": "ol-pr land or supersede pull request ci",
-   "count": 159,
-   "open": 0,
-   "last": "2026-12-03T05:10:16Z",
+   "count": 160,
+   "open": 1,
+   "last": "2026-12-08T16:42:05Z",
    "ids": [
-    "OL-PR-3266",
     "OL-PR-3268",
     "OL-PR-3290",
     "OL-PR-3344",
     "OL-PR-3378",
-    "OL-PR-3402"
+    "OL-PR-3402",
+    "OL-PR-4091"
    ],
    "disposition": "incident"
   },
@@ -251,6 +251,36 @@
    "disposition": "incident"
   },
   {
+   "sig": "af074f2249",
+   "class": "quota-governor",
+   "signature": "d growth mit breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 4,
+   "open": 4,
+   "last": "2026-12-07T17:53:21Z",
+   "ids": [
+    "audit-d1-growth-2026-11-27T15:54:01Z",
+    "audit-d1-growth-2026-12-02T00:39:15Z",
+    "audit-d1-growth-2026-12-05T15:02:42Z",
+    "audit-d1-growth-2026-12-07T17:53:21Z"
+   ],
+   "disposition": "incident"
+  },
+  {
+   "sig": "b84abf8b01",
+   "class": "quota-governor",
+   "signature": "cost runaway mit breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 4,
+   "open": 4,
+   "last": "2026-12-07T17:53:21Z",
+   "ids": [
+    "audit-cost-runaway-2026-11-27T15:54:01Z",
+    "audit-cost-runaway-2026-12-02T00:39:15Z",
+    "audit-cost-runaway-2026-12-05T15:02:42Z",
+    "audit-cost-runaway-2026-12-07T17:53:21Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "55856f7a43",
    "class": "other",
    "signature": "temporal drift t file research papers md stood for runs research papers md edited",
@@ -265,30 +295,16 @@
    "disposition": "incident"
   },
   {
-   "sig": "af074f2249",
-   "class": "quota-governor",
-   "signature": "d growth mit breach ai neurons kind ai neurons neurons limit cost level of",
+   "sig": "632e45ead5",
+   "class": "other",
+   "signature": "fleet contract uestions ultrastable org the registry reads the system at https open questions",
    "count": 3,
    "open": 3,
-   "last": "2026-12-05T15:02:42Z",
+   "last": "2026-12-07T17:53:18Z",
    "ids": [
-    "audit-d1-growth-2026-11-27T15:54:01Z",
-    "audit-d1-growth-2026-12-02T00:39:15Z",
-    "audit-d1-growth-2026-12-05T15:02:42Z"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "b84abf8b01",
-   "class": "quota-governor",
-   "signature": "cost runaway mit breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 3,
-   "open": 3,
-   "last": "2026-12-05T15:02:42Z",
-   "ids": [
-    "audit-cost-runaway-2026-11-27T15:54:01Z",
-    "audit-cost-runaway-2026-12-02T00:39:15Z",
-    "audit-cost-runaway-2026-12-05T15:02:42Z"
+    "audit-fleet-contract-2026-11-30T17:46:27Z",
+    "audit-fleet-contract-2026-12-03T05:55:02Z",
+    "audit-fleet-contract-2026-12-07T17:53:18Z"
    ],
    "disposition": "incident"
   },
@@ -307,6 +323,20 @@
    "disposition": "incident"
   },
   {
+   "sig": "daccdc7e5a",
+   "class": "ci-red",
+   "signature": "discovered open last seen quiet means open and none in days",
+   "count": 3,
+   "open": 3,
+   "last": "2026-12-07T17:54:11Z",
+   "ids": [
+    "audit-discovered-d9352b321a-2026-12-04T06:40:32Z",
+    "audit-discovered-af074f2249-2026-12-07T17:54:10Z",
+    "audit-discovered-b84abf8b01-2026-12-07T17:54:11Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "3b7eef409f",
    "class": "loop-stalled",
    "signature": "seed autonomous watchdog gh failing watchdog stopped live changes failing redmain failing tenant deploy",
@@ -316,19 +346,6 @@
    "ids": [
     "audit-seed-autonomous-2026-12-03T05:49:42Z",
     "audit-seed-autonomous-2026-12-04T06:35:39Z"
-   ],
-   "disposition": "mutate"
-  },
-  {
-   "sig": "632e45ead5",
-   "class": "other",
-   "signature": "fleet contract uestions ultrastable org the registry reads the system at https open questions",
-   "count": 2,
-   "open": 2,
-   "last": "2026-12-03T05:55:02Z",
-   "ids": [
-    "audit-fleet-contract-2026-11-30T17:46:27Z",
-    "audit-fleet-contract-2026-12-03T05:55:02Z"
    ],
    "disposition": "mutate"
   },
@@ -346,6 +363,19 @@
    "disposition": "mutate"
   },
   {
+   "sig": "b3028d8103",
+   "class": "other",
+   "signature": "stewardship live ger infrastructure manager is late monitor manager portfolio manager is late monitor",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-07T17:54:07Z",
+   "ids": [
+    "audit-stewardship-live-2026-12-03T05:55:44Z",
+    "audit-stewardship-live-2026-12-07T17:54:07Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
    "sig": "c706da2f45",
    "class": "other",
    "signature": "temporal drift eline of a day x hotspot file site saydo data js stood",
@@ -355,6 +385,19 @@
    "ids": [
     "audit-temporal-drift-2026-11-27T15:49:00Z",
     "audit-temporal-drift-2026-11-28T14:46:08Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
+   "sig": "e658c3525e",
+   "class": "loop-stalled",
+   "signature": "managers live last dispatch beat h ago due every min at ticking late stopped",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-07T17:53:20Z",
+   "ids": [
+    "audit-managers-live-2026-11-30T17:46:29Z",
+    "audit-managers-live-2026-12-07T17:53:20Z"
    ],
    "disposition": "mutate"
   },
@@ -373,8 +416,7 @@
   }
  ],
  "discovered": [
-  "fm-discovered-af074f2249",
-  "fm-discovered-b84abf8b01"
+  "fm-discovered-632e45ead5"
  ],
  "escalated": [
   "Q-RECUR-5f8b2445f4",
@@ -383,14 +425,17 @@
   "Q-RECUR-39caaf9374",
   "Q-RECUR-5585760d42",
   "Q-RECUR-95160dac44",
-  "Q-RECUR-55856f7a43",
   "Q-RECUR-af074f2249",
   "Q-RECUR-b84abf8b01",
-  "Q-RECUR-d9352b321a",
-  "Q-RECUR-3b7eef409f",
+  "Q-RECUR-55856f7a43",
   "Q-RECUR-632e45ead5",
+  "Q-RECUR-d9352b321a",
+  "Q-RECUR-daccdc7e5a",
+  "Q-RECUR-3b7eef409f",
   "Q-RECUR-a3ea1bd830",
+  "Q-RECUR-b3028d8103",
   "Q-RECUR-c706da2f45",
+  "Q-RECUR-e658c3525e",
   "Q-RECUR-e97143f988"
  ]
 }

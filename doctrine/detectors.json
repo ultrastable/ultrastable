@@ -1284,6 +1284,23 @@
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "operations",
    "remedy": "Remove the cause in seed/worker/src/budget.js soft throttle; seen in audit-cost-runaway-2026-11-27T15:54:01Z, audit-cost-runaway-2026-12-02T00:39:15Z, audit-cost-runaway-2026-12-05T15:02:42Z"
+  },
+  {
+   "id": "discovered-632e45ead5",
+   "failure_mode": "fm-discovered-632e45ead5",
+   "kind": "command",
+   "run": [
+    "python3",
+    "-m",
+    "foundation",
+    "failmine",
+    "--probe",
+    "632e45ead5"
+   ],
+   "timeout": 60,
+   "root_cause": "unclassified recurring failure",
+   "owner": "operations",
+   "remedy": "Remove the cause in foundation/failmine.py; seen in audit-fleet-contract-2026-11-30T17:46:27Z, audit-fleet-contract-2026-12-03T05:55:02Z, audit-fleet-contract-2026-12-07T17:53:18Z"
   }
  ]
 }
