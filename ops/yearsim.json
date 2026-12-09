@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T00:21:09Z",
+ "at": "2026-12-09T00:38:54Z",
  "days": 730,
  "drills": {
   "actions-billing": {
@@ -128,11 +128,11 @@
   }
  ],
  "horizon": {
-  "capacity_year_p50": 0.731,
+  "capacity_year_p50": 0.737,
   "killers": {
-   "token-revoked": 12
+   "token-revoked": 23
   },
-  "p10": 730,
+  "p10": 692,
   "p50": 730,
   "p90": 730,
   "survive_year": 0.99
@@ -142,7 +142,7 @@
  "rates_observed": [
   "merge-conflict"
  ],
- "release_horizon_p10": 730,
+ "release_horizon_p10": 692,
  "runs": 200,
  "self_commits": {
   "all": 7,
@@ -177,10 +177,10 @@
   "window_days": 14
  },
  "self_rate_per_day": 0.286,
- "self_releases_year_p50": 76.3,
+ "self_releases_year_p50": 76.9,
  "sensitivity": {
   "base": {
-   "p10": 730,
+   "p10": 648,
    "survive_year": 0.967
   },
   "ranked": [
@@ -192,26 +192,43 @@
       "survive_year": 1.0
      },
      "2.0": {
-      "d_survive": 0.033,
-      "p10": 730,
-      "survive_year": 1.0
+      "d_survive": -0.1,
+      "p10": 340,
+      "survive_year": 0.867
      }
     },
-    "id": "actions-billing",
-    "rate": 4,
-    "swing": 0.033
+    "id": "token-revoked",
+    "rate": 1,
+    "swing": 0.1
+   },
+   {
+    "effect": {
+     "0.5": {
+      "d_survive": 0.016,
+      "p10": 654,
+      "survive_year": 0.983
+     },
+     "2.0": {
+      "d_survive": -0.05,
+      "p10": 490,
+      "survive_year": 0.917
+     }
+    },
+    "id": "github-down",
+    "rate": 3,
+    "swing": 0.05
    },
    {
     "effect": {
      "0.5": {
       "d_survive": 0.033,
-      "p10": 671,
+      "p10": 730,
       "survive_year": 1.0
      },
      "2.0": {
-      "d_survive": 0.033,
+      "d_survive": 0.016,
       "p10": 730,
-      "survive_year": 1.0
+      "survive_year": 0.983
      }
     },
     "id": "actions-outage",
@@ -221,13 +238,13 @@
    {
     "effect": {
      "0.5": {
-      "d_survive": 0.016,
+      "d_survive": 0.033,
       "p10": 730,
-      "survive_year": 0.983
+      "survive_year": 1.0
      },
      "2.0": {
       "d_survive": 0.033,
-      "p10": 730,
+      "p10": 652,
       "survive_year": 1.0
      }
     },
@@ -238,18 +255,18 @@
    {
     "effect": {
      "0.5": {
-      "d_survive": 0.016,
-      "p10": 688,
-      "survive_year": 0.983
+      "d_survive": 0.033,
+      "p10": 711,
+      "survive_year": 1.0
      },
      "2.0": {
-      "d_survive": 0.033,
-      "p10": 730,
-      "survive_year": 1.0
+      "d_survive": 0.0,
+      "p10": 603,
+      "survive_year": 0.967
      }
     },
-    "id": "cost-spike",
-    "rate": 6,
+    "id": "cloudflare-incident",
+    "rate": 4,
     "swing": 0.033
    },
    {
@@ -261,8 +278,25 @@
      },
      "2.0": {
       "d_survive": 0.0,
-      "p10": 692,
+      "p10": 643,
       "survive_year": 0.967
+     }
+    },
+    "id": "merge-conflict",
+    "rate": 97.3,
+    "swing": 0.033
+   },
+   {
+    "effect": {
+     "0.5": {
+      "d_survive": 0.033,
+      "p10": 730,
+      "survive_year": 1.0
+     },
+     "2.0": {
+      "d_survive": 0.033,
+      "p10": 577,
+      "survive_year": 1.0
      }
     },
     "id": "scheduler-silent",
@@ -272,81 +306,47 @@
    {
     "effect": {
      "0.5": {
-      "d_survive": 0.033,
-      "p10": 730,
-      "survive_year": 1.0
+      "d_survive": 0.016,
+      "p10": 692,
+      "survive_year": 0.983
      },
      "2.0": {
       "d_survive": -0.017,
-      "p10": 419,
+      "p10": 602,
       "survive_year": 0.95
      }
     },
-    "id": "token-revoked",
-    "rate": 1,
-    "swing": 0.033
-   },
-   {
-    "effect": {
-     "0.5": {
-      "d_survive": 0.016,
-      "p10": 730,
-      "survive_year": 0.983
-     },
-     "2.0": {
-      "d_survive": 0.016,
-      "p10": 730,
-      "survive_year": 0.983
-     }
-    },
-    "id": "cloudflare-incident",
+    "id": "actions-billing",
     "rate": 4,
-    "swing": 0.016
+    "swing": 0.017
    },
    {
     "effect": {
      "0.5": {
       "d_survive": 0.016,
-      "p10": 615,
+      "p10": 720,
       "survive_year": 0.983
      },
      "2.0": {
-      "d_survive": 0.0,
-      "p10": 730,
-      "survive_year": 0.967
+      "d_survive": 0.016,
+      "p10": 644,
+      "survive_year": 0.983
      }
     },
-    "id": "github-down",
-    "rate": 3,
+    "id": "cost-spike",
+    "rate": 6,
     "swing": 0.016
    },
    {
     "effect": {
      "0.5": {
-      "d_survive": 0.016,
-      "p10": 637,
-      "survive_year": 0.983
-     },
-     "2.0": {
       "d_survive": 0.0,
-      "p10": 730,
+      "p10": 649,
       "survive_year": 0.967
-     }
-    },
-    "id": "merge-conflict",
-    "rate": 100.7,
-    "swing": 0.016
-   },
-   {
-    "effect": {
-     "0.5": {
-      "d_survive": 0.016,
-      "p10": 730,
-      "survive_year": 0.983
      },
      "2.0": {
       "d_survive": 0.016,
-      "p10": 583,
+      "p10": 730,
       "survive_year": 0.983
      }
     },
@@ -358,12 +358,12 @@
     "effect": {
      "0.5": {
       "d_survive": 0.0,
-      "p10": 730,
+      "p10": 648,
       "survive_year": 0.967
      },
      "2.0": {
       "d_survive": 0.0,
-      "p10": 730,
+      "p10": 648,
       "survive_year": 0.967
      }
     },
@@ -375,13 +375,13 @@
   "runs": 60
  },
  "strict": {
-  "capacity_year_p50": 0.492,
+  "capacity_year_p50": 0.578,
   "killers": {
-   "domain-renewal": 73,
-   "token-revoked": 127
+   "domain-renewal": 81,
+   "token-revoked": 119
   },
   "p10": 35,
-  "p50": 225,
+  "p50": 279,
   "p90": 336,
   "survive_year": 0.0
  },

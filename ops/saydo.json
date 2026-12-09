@@ -1,7 +1,7 @@
 {
- "at": "2026-12-09T00:23:02Z",
- "gaps": 7,
- "match_share": 0.987,
+ "at": "2026-12-09T00:40:49Z",
+ "gaps": 8,
+ "match_share": 0.986,
  "sources": {
   "changes": [
    {
@@ -654,10 +654,12 @@
    {
     "checks": 3,
     "external": [],
-    "failing": [],
+    "failing": [
+     "python3 -m foundation trajectory --check: site/trajectory-data.js is stale: run trajectory --run --apply"
+    ],
     "id": "YEAR-SIM-1",
     "missing": [],
-    "ok": true,
+    "ok": false,
     "unmeasured": []
    },
    {
@@ -1027,7 +1029,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 394.8 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 395.1 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1082,7 +1084,7 @@
   ],
   "year": [
    {
-    "detail": "simulated horizon p10 730 days against 365",
+    "detail": "simulated horizon p10 692 days against 365",
     "id": "unattended-year",
     "ok": true
    },
@@ -1107,7 +1109,7 @@
    "total": 1
   },
   "rules": {
-   "gaps": 6,
+   "gaps": 7,
    "total": 108
   },
   "year": {
