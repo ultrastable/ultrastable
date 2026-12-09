@@ -9,12 +9,42 @@
   "external": "a signal from outside (scout finding, funder reply, competitor change)"
  },
  "counts_by_origin": {
-  "agent": 130,
-  "loop": 22,
+  "agent": 132,
+  "loop": 20,
   "owner": 45,
   "system": 3
  },
  "entries": [
+  {
+   "id": "pv-edc5b506897d",
+   "at": "2026-12-09T21:41:34Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #4270",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-8034bbaecd34",
+   "at": "2026-12-09T21:41:31Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "pr",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "spinoff: portfolio tick (#4270)",
+   "affected": [
+    "ops",
+    "site",
+    "spinoffs"
+   ],
+   "effect": "kept"
+  },
   {
    "id": "pv-c4488c1a7840",
    "at": "2026-12-08T19:01:57Z",
@@ -3222,43 +3252,6 @@
    "affected": [
     "doctrine",
     "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f09eba8fe5d4",
-   "at": "2026-11-27T08:56:13Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "fix(executor): a model-level failure no longer downs the provider route; retire GitHub Models rungs (LADDER-1) (#2680)",
-   "affected": [
-    ".github",
-    "docs",
-    "doctrine",
-    "foundation",
-    "scripts",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-4867a0f327aa",
-   "at": "2026-11-27T08:49:35Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "feat(executor): canary every coder route before trusting it (ZHC-R14) (#2687)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "scripts",
     "tests"
    ],
    "effect": "kept"
