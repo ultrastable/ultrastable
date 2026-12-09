@@ -3779,3 +3779,4 @@
 {"age_days": 17.3, "at": "2026-12-09T21:27:10Z", "disposition": "shelved", "evidence": "open 414.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SMOKE-buffer-registration", "rule": "ttl", "status_before": "open"}
 {"age_days": 19.1, "at": "2026-12-09T21:27:10Z", "disposition": "shelved", "evidence": "open 459.4 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SMOKE-org-languages-live", "rule": "ttl", "status_before": "open"}
 {"age_days": 14.2, "at": "2026-12-09T21:35:12Z", "disposition": "shelved", "evidence": "open 340.8 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SYNC-DRIFT-practical-solutions", "rule": "ttl", "status_before": "open"}
+{"age_days": 22.0, "at": "2026-12-09T22:47:20Z", "disposition": "shelved", "evidence": "open 528.4 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-ultrastable-regen-generated", "rule": "ttl", "status_before": "open"}
