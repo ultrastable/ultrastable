@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T18:18:39Z",
+ "at": "2026-12-09T20:52:36Z",
  "account_id": "81e3a4efb4eb66e613529b87682911bb",
  "rules": [
   {
@@ -7,7 +7,7 @@
    "kind": "auto",
    "status": "unmeasured",
    "detail": [
-    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-seed-second-tenant, ultrastable-site, ultrastable-spinoffs, ultrastable-tenants, ultrastable-tick"
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-seed-bootproof-12081938, ultrastable-seed-second-tenant, ultrastable-site, ultrastable-spinoffs, ultrastable-tenants"
    ]
   },
   {
@@ -15,7 +15,7 @@
    "kind": "auto",
    "status": "unmeasured",
    "detail": [
-    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-seed-second-tenant, ultrastable-site, ultrastable-spinoffs, ultrastable-tenants, ultrastable-tick"
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-seed-bootproof-12081938, ultrastable-seed-second-tenant, ultrastable-site, ultrastable-spinoffs, ultrastable-tenants"
    ]
   },
   {

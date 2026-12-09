@@ -1,0 +1,12 @@
+{
+  "id": "Q-TEMPORAL-99dc558093",
+  "title": "Q-TEMPORAL-99dc558093: neglect: area:research",
+  "body": "**Owner:** research-publisher\n**Trigger:** executor tick, driver order\n**Done check:** cmd:python3 -m foundation temporal --settled 99dc558093\n**Status:** open\n\nTemporal loop finding (neglect) in research: untouched: 0 commits in 3 days after 225 in the 14 days before (16.1 a day). Seen in 4 runs since 2026-12-06T15:38:47Z. Advocate: research-publisher.\n\nAssign the area's advocate to it: pick the highest-value open item or the stalest entry in this area, move it or record its disposition, and say what attention it needs from now on.\n\nPrediction: area research gets at least 24 commits in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 99dc558093` recomputes it from the repository's own history).\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation temporal --settled 99dc558093.",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "temporal"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}
