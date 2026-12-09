@@ -2,19 +2,19 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const FAILMINE = {
  "schema": "ultrastable-failmine/1",
- "at": "2026-12-08T17:10:03Z",
- "events": 592,
- "open": 122,
- "signatures": 206,
- "recurrence_rate": 0.652,
- "mttr_hours_mean": 80.7,
- "mttr_hours_median": 25.9,
- "remediated": 470,
+ "at": "2026-12-09T19:25:24Z",
+ "events": 602,
+ "open": 130,
+ "signatures": 208,
+ "recurrence_rate": 0.654,
+ "mttr_hours_mean": 81.4,
+ "mttr_hours_median": 25.7,
+ "remediated": 472,
  "classes": [
   {
    "class": "pr-stuck",
    "events": 174,
-   "open": 2,
+   "open": 1,
    "signatures": 4,
    "root_cause": "nothing server-side owns the PR after the session that opened it ends",
    "owner": "seed/worker/src/sweeper.js lane",
@@ -31,8 +31,8 @@ export const FAILMINE = {
   },
   {
    "class": "ci-red",
-   "events": 124,
-   "open": 25,
+   "events": 128,
+   "open": 28,
    "signatures": 100,
    "root_cause": "a change merged or main moved while a check was red",
    "owner": "foundation/redmain.py",
@@ -40,9 +40,9 @@ export const FAILMINE = {
   },
   {
    "class": "other",
-   "events": 48,
-   "open": 47,
-   "signatures": 40,
+   "events": 51,
+   "open": 50,
+   "signatures": 42,
    "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
    "owner": "foundation/failmine.py",
    "failure_mode": null
@@ -58,8 +58,8 @@ export const FAILMINE = {
   },
   {
    "class": "loop-stalled",
-   "events": 26,
-   "open": 20,
+   "events": 27,
+   "open": 21,
    "signatures": 21,
    "root_cause": "a loop has one trigger and that trigger did not fire",
    "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
@@ -67,8 +67,8 @@ export const FAILMINE = {
   },
   {
    "class": "quota-governor",
-   "events": 22,
-   "open": 18,
+   "events": 24,
+   "open": 20,
    "signatures": 16,
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "seed/worker/src/budget.js soft throttle",
@@ -108,7 +108,7 @@ export const FAILMINE = {
    "class": "pr-stuck",
    "signature": "ol-pr land or supersede pull request ci",
    "count": 160,
-   "open": 1,
+   "open": 0,
    "last": "2026-12-08T16:42:05Z",
    "ids": [
     "OL-PR-3268",
@@ -222,6 +222,22 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
+   "sig": "af074f2249",
+   "class": "quota-governor",
+   "signature": "d growth mit breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 5,
+   "open": 5,
+   "last": "2026-12-08T17:32:07Z",
+   "ids": [
+    "audit-d1-growth-2026-11-27T15:54:01Z",
+    "audit-d1-growth-2026-12-02T00:39:15Z",
+    "audit-d1-growth-2026-12-05T15:02:42Z",
+    "audit-d1-growth-2026-12-07T17:53:21Z",
+    "audit-d1-growth-2026-12-08T17:32:07Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "b680afd12d",
    "class": "tick-step-failed",
    "signature": "nc-plus-tickfail-criticality",
@@ -234,6 +250,53 @@ export const FAILMINE = {
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T15",
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T16",
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T18"
+   ],
+   "disposition": "incident"
+  },
+  {
+   "sig": "b84abf8b01",
+   "class": "quota-governor",
+   "signature": "cost runaway mit breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 5,
+   "open": 5,
+   "last": "2026-12-08T17:32:07Z",
+   "ids": [
+    "audit-cost-runaway-2026-11-27T15:54:01Z",
+    "audit-cost-runaway-2026-12-02T00:39:15Z",
+    "audit-cost-runaway-2026-12-05T15:02:42Z",
+    "audit-cost-runaway-2026-12-07T17:53:21Z",
+    "audit-cost-runaway-2026-12-08T17:32:07Z"
+   ],
+   "disposition": "incident"
+  },
+  {
+   "sig": "daccdc7e5a",
+   "class": "ci-red",
+   "signature": "discovered open last seen quiet means open and none in days",
+   "count": 5,
+   "open": 5,
+   "last": "2026-12-08T17:33:00Z",
+   "ids": [
+    "audit-discovered-d9352b321a-2026-12-04T06:40:32Z",
+    "audit-discovered-af074f2249-2026-12-07T17:54:10Z",
+    "audit-discovered-b84abf8b01-2026-12-07T17:54:11Z",
+    "audit-discovered-af074f2249-2026-12-08T17:32:59Z",
+    "audit-discovered-b84abf8b01-2026-12-08T17:33:00Z"
+   ],
+   "disposition": "incident"
+  },
+  {
+   "sig": "632e45ead5",
+   "class": "other",
+   "signature": "fleet contract uestions ultrastable org the registry reads the system at https open questions",
+   "count": 4,
+   "open": 4,
+   "last": "2026-12-08T17:32:03Z",
+   "ids": [
+    "audit-fleet-contract-2026-11-30T17:46:27Z",
+    "audit-fleet-contract-2026-12-03T05:55:02Z",
+    "audit-fleet-contract-2026-12-07T17:53:18Z",
+    "audit-fleet-contract-2026-12-08T17:32:03Z"
    ],
    "disposition": "incident"
   },
@@ -253,36 +316,6 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
-   "sig": "af074f2249",
-   "class": "quota-governor",
-   "signature": "d growth mit breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 4,
-   "open": 4,
-   "last": "2026-12-07T17:53:21Z",
-   "ids": [
-    "audit-d1-growth-2026-11-27T15:54:01Z",
-    "audit-d1-growth-2026-12-02T00:39:15Z",
-    "audit-d1-growth-2026-12-05T15:02:42Z",
-    "audit-d1-growth-2026-12-07T17:53:21Z"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "b84abf8b01",
-   "class": "quota-governor",
-   "signature": "cost runaway mit breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 4,
-   "open": 4,
-   "last": "2026-12-07T17:53:21Z",
-   "ids": [
-    "audit-cost-runaway-2026-11-27T15:54:01Z",
-    "audit-cost-runaway-2026-12-02T00:39:15Z",
-    "audit-cost-runaway-2026-12-05T15:02:42Z",
-    "audit-cost-runaway-2026-12-07T17:53:21Z"
-   ],
-   "disposition": "incident"
-  },
-  {
    "sig": "55856f7a43",
    "class": "other",
    "signature": "temporal drift t file research papers md stood for runs research papers md edited",
@@ -297,16 +330,16 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
-   "sig": "632e45ead5",
-   "class": "other",
-   "signature": "fleet contract uestions ultrastable org the registry reads the system at https open questions",
+   "sig": "a3ea1bd830",
+   "class": "ci-red",
+   "signature": "open last seen quiet means open and none in days",
    "count": 3,
    "open": 3,
-   "last": "2026-12-07T17:53:18Z",
+   "last": "2026-12-08T17:33:02Z",
    "ids": [
-    "audit-fleet-contract-2026-11-30T17:46:27Z",
-    "audit-fleet-contract-2026-12-03T05:55:02Z",
-    "audit-fleet-contract-2026-12-07T17:53:18Z"
+    "audit-discovered-20bcba4f37-2026-11-27T15:54:22Z",
+    "audit-discovered-55856f7a43-2026-12-05T15:03:14Z",
+    "audit-discovered-632e45ead5-2026-12-08T17:33:02Z"
    ],
    "disposition": "incident"
   },
@@ -325,16 +358,16 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
-   "sig": "daccdc7e5a",
+   "sig": "e97143f988",
    "class": "ci-red",
-   "signature": "discovered open last seen quiet means open and none in days",
+   "signature": "q-audit-discovered failing fail remove the cause in",
    "count": 3,
-   "open": 3,
-   "last": "2026-12-07T17:54:11Z",
+   "open": 0,
+   "last": "2026-12-08T17:33:27Z",
    "ids": [
-    "audit-discovered-d9352b321a-2026-12-04T06:40:32Z",
-    "audit-discovered-af074f2249-2026-12-07T17:54:10Z",
-    "audit-discovered-b84abf8b01-2026-12-07T17:54:11Z"
+    "Q-AUDIT-discovered-20bcba4f37",
+    "Q-AUDIT-discovered-55856f7a43",
+    "Q-AUDIT-discovered-632e45ead5"
    ],
    "disposition": "incident"
   },
@@ -348,19 +381,6 @@ export const FAILMINE = {
    "ids": [
     "audit-seed-autonomous-2026-12-03T05:49:42Z",
     "audit-seed-autonomous-2026-12-04T06:35:39Z"
-   ],
-   "disposition": "mutate"
-  },
-  {
-   "sig": "a3ea1bd830",
-   "class": "ci-red",
-   "signature": "open last seen quiet means open and none in days",
-   "count": 2,
-   "open": 2,
-   "last": "2026-12-05T15:03:14Z",
-   "ids": [
-    "audit-discovered-20bcba4f37-2026-11-27T15:54:22Z",
-    "audit-discovered-55856f7a43-2026-12-05T15:03:14Z"
    ],
    "disposition": "mutate"
   },
@@ -391,6 +411,19 @@ export const FAILMINE = {
    "disposition": "mutate"
   },
   {
+   "sig": "e265c027dc",
+   "class": "loop-stalled",
+   "signature": "seed autonomous evidence failing watchdog gh failing live changes failing redmain failing tenant deploy",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-08T17:26:08Z",
+   "ids": [
+    "audit-seed-autonomous-2026-11-27T15:49:23Z",
+    "audit-seed-autonomous-2026-12-08T17:26:08Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
    "sig": "e658c3525e",
    "class": "loop-stalled",
    "signature": "managers live last dispatch beat h ago due every min at ticking late stopped",
@@ -402,42 +435,26 @@ export const FAILMINE = {
     "audit-managers-live-2026-12-07T17:53:20Z"
    ],
    "disposition": "mutate"
-  },
-  {
-   "sig": "e97143f988",
-   "class": "ci-red",
-   "signature": "q-audit-discovered failing fail remove the cause in",
-   "count": 2,
-   "open": 0,
-   "last": "2026-12-05T15:03:30Z",
-   "ids": [
-    "Q-AUDIT-discovered-20bcba4f37",
-    "Q-AUDIT-discovered-55856f7a43"
-   ],
-   "disposition": "mutate"
   }
  ],
- "discovered": [
-  "fm-discovered-632e45ead5"
- ],
+ "discovered": [],
  "escalated": [
   "Q-RECUR-5f8b2445f4",
-  "Q-RECUR-0f61587b9e",
   "Q-RECUR-7f3c1db956",
-  "Q-RECUR-39caaf9374",
   "Q-RECUR-5585760d42",
-  "Q-RECUR-95160dac44",
   "Q-RECUR-af074f2249",
   "Q-RECUR-b84abf8b01",
-  "Q-RECUR-55856f7a43",
-  "Q-RECUR-632e45ead5",
-  "Q-RECUR-d9352b321a",
   "Q-RECUR-daccdc7e5a",
-  "Q-RECUR-3b7eef409f",
+  "Q-RECUR-632e45ead5",
+  "Q-RECUR-95160dac44",
+  "Q-RECUR-55856f7a43",
   "Q-RECUR-a3ea1bd830",
+  "Q-RECUR-d9352b321a",
+  "Q-RECUR-e97143f988",
+  "Q-RECUR-3b7eef409f",
   "Q-RECUR-b3028d8103",
   "Q-RECUR-c706da2f45",
-  "Q-RECUR-e658c3525e",
-  "Q-RECUR-e97143f988"
+  "Q-RECUR-e265c027dc",
+  "Q-RECUR-e658c3525e"
  ]
 };
