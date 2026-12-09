@@ -8,8 +8,18 @@
 
 This file is the single source of truth for project memory. Chat memory, tool memory and platform memory stores are read-only pointers to this file and are never edited as a record. Every session starts by reading this file and ends by updating it. Nothing is done until it is deployed end to end; every open item is an issue or an owner card with a default in effect and a closing probe.
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 
+- 2026-12-09: queue: closing-probe verdicts for 45 item(s) (QUEUE-PERSIST-1) (part 3/3) [skip ci]
+- 2026-12-09: queue: closing-probe verdicts for 45 item(s) (QUEUE-PERSIST-1) (part 2/3) [skip ci]
+- 2026-12-09: queue: closing-probe verdicts for 45 item(s) (QUEUE-PERSIST-1) (part 1/3) [skip ci]
+- 2026-12-08: issueloop: file Q-ISSUE items for unprobed or failing issues (part 3/3) [skip ci]
+- 2026-12-08: issueloop: file Q-ISSUE items for unprobed or failing issues (part 2/3) [skip ci]
+- 2026-12-08: issueloop: file Q-ISSUE items for unprobed or failing issues (part 1/3) [skip ci]
+- 2026-12-08: ZERO-MINUTES-1: worker merged #4118
+- 2026-12-08: spinoff: portfolio tick (#4118)
+- 2026-12-08: queue: closing-probe verdicts for 38 item(s) (QUEUE-PERSIST-1) (part 2/2) [skip ci]
+- 2026-12-08: queue: closing-probe verdicts for 38 item(s) (QUEUE-PERSIST-1) (part 1/2) [skip ci]
 - 2026-12-07: ZERO-MINUTES-1: worker merged #4008
 - 2026-12-07: spinoff: portfolio tick (#4008)
 - 2026-12-07: index: refresh issues-by-area and IP register from issues [skip ci]
