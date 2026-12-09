@@ -1,0 +1,12 @@
+{
+  "id": "Q-OUTCOME-OPEN-QUESTIONS-BEATS",
+  "title": "Q-OUTCOME-OPEN-QUESTIONS-BEATS: open-questions beats stalled",
+  "body": "**Owner:** program-manager\n**Trigger:** outcome watch: tenant open-questions metric beats is stalled on the live feed\n**Done check:** cmd:python3 -m foundation outcomewatch --probe open-questions beats\n**Status:** open\n\nOUTCOMEWATCH-1: beats read 3 now and 3 at the start of a 3.0-day window. Feed: https://open-questions.ultrastable.app/api/outcomes. Repository: ultrastable/open-questions.\nA loop that ran and did not move this number has failed, whatever it reported. Find the loop or data path that should move `beats`, repair it so the live number moves, and deploy. The item closes only when the live metric has moved (the probe reads the live feed).\n\nsize: M",
+  "labels": [
+    "role:program-manager",
+    "agent-ready",
+    "outcome-watch"
+  ],
+  "milestone": "Now",
+  "workstream": "Outcomes"
+}

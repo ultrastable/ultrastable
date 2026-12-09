@@ -1,0 +1,13 @@
+{
+  "id": "Q-OUTCOME-BASE-RATES-REREAD-SHARE-7D-ROOT",
+  "title": "Q-OUTCOME-BASE-RATES-REREAD-SHARE-7D-ROOT: repair the doer behind a stalled outcome",
+  "body": "**Owner:** project-manager\n**Trigger:** Q-OUTCOME-BASE-RATES-REREAD-SHARE-7D escalated: stage no-attempt after 0 executor attempts, live metric still not moving\n**Done check:** cmd:python3 -m foundation outcomewatch --probe base-rates reread_share_7d\n**Status:** open\n\nThe doer for `reread_share_7d` is not delivering. Find why the executor does not land a working fix for Q-OUTCOME-BASE-RATES-REREAD-SHARE-7D (queue parking, failing probe, wrong repo, a loop that runs and writes nothing), repair that, and verify the live metric moves.\n\nsize: M",
+  "labels": [
+    "role:project-manager",
+    "agent-ready",
+    "outcome-watch",
+    "p0"
+  ],
+  "milestone": "Now",
+  "workstream": "Outcomes"
+}
