@@ -1,0 +1,50 @@
+{
+ "at": "2026-12-09T19:13:29.813Z",
+ "mode": "live",
+ "pages": 3,
+ "hosts": [
+  "https://ultrastable.io",
+  "https://ultrastable.org",
+  "https://ultrastable.app"
+ ],
+ "axe": false,
+ "findings": [
+  {
+   "kind": "performance",
+   "path": "ultrastable.org/",
+   "viewport": "phone",
+   "rule": "ttfb",
+   "detail": "2531ms > 800"
+  },
+  {
+   "kind": "performance",
+   "path": "ultrastable.org/",
+   "viewport": "phone",
+   "rule": "lcp",
+   "detail": "2574ms > 2500"
+  }
+ ],
+ "paths": [],
+ "perf": {
+  "ultrastable.io/@phone": {
+   "ttfb": 596,
+   "lcp": 629,
+   "cls": 0
+  },
+  "ultrastable.io/@desktop": {
+   "ttfb": 2,
+   "lcp": 34,
+   "cls": 0
+  },
+  "ultrastable.org/@phone": {
+   "ttfb": 2531,
+   "lcp": 2574,
+   "cls": 0
+  },
+  "ultrastable.org/@desktop": {
+   "ttfb": 1,
+   "lcp": 51,
+   "cls": 0
+  }
+ }
+}
