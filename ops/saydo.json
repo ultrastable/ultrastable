@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:21:40Z",
+ "at": "2026-12-10T22:49:52Z",
  "gaps": 7,
  "match_share": 0.987,
  "sources": {
@@ -65,9 +65,9 @@
   ],
   "loops": [
    {
-    "detail": "6 of 77 second-order steps kept in 14 days",
+    "detail": "6 of 76 second-order steps kept in 14 days",
     "id": "second-loop-kept",
-    "judged": 77,
+    "judged": 76,
     "kept": 6,
     "ok": true
    }
@@ -1019,7 +1019,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 440.8 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 441.3 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
