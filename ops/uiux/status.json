@@ -1,16 +1,17 @@
 {
- "at": "2026-11-26T17:43:44Z",
+ "at": "2026-12-10T00:05:01Z",
  "audit_at": "2026-11-17T18:46:57.420Z",
- "audit_fresh": true,
+ "audit_fresh": false,
  "audit_mode": "offline",
  "by_kind": {},
  "experiments": [],
- "findings_blocking": 0,
+ "findings_blocking": null,
  "findings_total": 0,
- "happy_path_pass_share": 1.0,
+ "happy_path_pass_share": null,
  "pages": 22,
  "paths": {},
  "unmeasured": [
-  "analytics: no CLOUDFLARE_API_TOKEN, funnels and experiments not read"
+  "analytics: no CLOUDFLARE_API_TOKEN, funnels and experiments not read",
+  "audit: report older than fresh_days"
  ]
 }
