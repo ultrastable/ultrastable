@@ -3837,3 +3837,4 @@
 {"age_days": 0.3, "at": "2026-12-10T04:34:52Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-ultrastable-4245", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-10T04:34:52Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-ultrastable-4246", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-10T06:17:42Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TRAJ-neglected-seed-scripts", "rule": "ttl", "status_before": "open"}
+{"age_days": 7.4, "at": "2026-12-10T14:43:33Z", "disposition": "shelved", "evidence": "open 177.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-practical-solutions-vendor-seed", "rule": "ttl", "status_before": "open"}
