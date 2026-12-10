@@ -3797,3 +3797,4 @@
 {"age_days": 14.3, "at": "2026-12-10T00:18:19Z", "disposition": "shelved", "evidence": "open 344.4 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 14.4, "at": "2026-12-10T00:18:19Z", "disposition": "shelved", "evidence": "open 344.9 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-10T01:56:22Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-RECUR-e265c027dc", "rule": "ttl", "status_before": "open"}
+{"age_days": 12.6, "at": "2026-12-10T02:16:33Z", "disposition": "shelved", "evidence": "open 303.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-RES-perez-lopez-1974-P1", "rule": "ttl", "status_before": "open"}
