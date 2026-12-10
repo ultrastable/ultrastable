@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-09T19:59:35.861Z",
+ "generated_at": "2026-12-10T21:21:13.354Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6678,
+   "cited_by_count": 6722,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -169,7 +169,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2182,
+   "cited_by_count": 2197,
    "works": [
     {
      "id": "https://openalex.org/W7222897309",
@@ -325,7 +325,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1234,
+   "cited_by_count": 1238,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -487,7 +487,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4036,
+   "cited_by_count": 4066,
    "works": [
     {
      "id": "https://openalex.org/W7233553129",
@@ -637,7 +637,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42182,
+   "cited_by_count": 42580,
    "works": [
     {
      "id": "https://openalex.org/W7242219150",
@@ -674,6 +674,18 @@
      ],
      "venue": "Вестник Российско-Армянского университета (серия: гуманитарные и общественные науки)",
      "abstract": "The development of behavioural economics has made it possible to identify consistent patterns of irrational behaviour arising during information processing and decision-making. In this context, price serves as a psychological signal that can shape subjective assessments of a product's value, fairness, and quality. This study aims to test the replicability of anchoring and framing effects on consumer decisions in the Armenian economy. The results revealed no statistically significant differences between the experimental conditions; consequently, there are insufficient grounds to conclude that how a price is presented influences the perceived value of an offer, the assessment of product quality, or the willingness to purchase. An additional result obtained from the data analysis is a strong correlation – consistent across all experimental conditions – between the perceived value of a deal and the expected quality of the product; this may indicate a halo effect in consumer behaviour in the context of the Armenian economy."
+    },
+    {
+     "id": "https://openalex.org/W7249941402",
+     "doi": "https://doi.org/10.1016/j.jpsychires.2026.12.018",
+     "title": "PTSD Symptoms and Decision-Making Following Combat and Civilian Trauma",
+     "publication_year": 2026,
+     "authors": [
+      "Gili Levi",
+      "Inon Zuckerman"
+     ],
+     "venue": "Journal of Psychiatric Research",
+     "abstract": ""
     },
     {
      "id": "https://openalex.org/W7239360975",
@@ -776,17 +788,6 @@
      ],
      "venue": "Cognitive Science",
      "abstract": "Are simpler explanations better, all else equal? Many people seem to think so. And many capitalize on this preference by claiming that their explanations are simple-perhaps the simplest! But some scholars have argued that the case for simplicity's status as a theoretical virtue is quite thin. And some psychological studies raise questions about the reliability of simplicity's benefits. Alas, once acquired, status as a theoretical virtue is rarely lost. To advance the debate, we conducted three experiments that test another way so-called theoretical virtues may impact reasoning (N = 1312). Merely labeling diagnoses \"the simplest explanation\" made them more alluring in ways that were not warranted by relevant base rates, symptoms, or other causal information (experiment 1)-even when those diagnoses were not actually the simplest! Neither the opposite label (\"most complex\") nor an alternative explanatory virtue label (\"most unifying\") had such consistent or reliable effects (experiment 2), suggesting simplicity itself is particularly seductive. The good news is that judgments and decisions were mostly unaffected by fallacious appeals to simplicity when we switched to other contexts and measures (experiment 3). That limited generalization suggests a variety of testable hypotheses about the boundaries and moderators of simplicity's allure. For example, perhaps people rely more on intuitions about simplicity when diagnostic decision-making would otherwise require effortful reflection on technical terminology and difficult-to-compute probabilities. Together, our findings replicate and extend prior research on simplicity preferences, complement recent arguments and evidence about the risk of considering simplicity, and increase suspicion about simplicity's virtuous status."
-    },
-    {
-     "id": "https://openalex.org/W7225006968",
-     "doi": "https://doi.org/10.5121/ijci.2026.150505",
-     "title": "STRESS-TESTING FIXED EFFECTS: A MONTE CARLO EVALUATION OF A TWO-WAY FIXEDEFFECTS FRAMEWORK FOR COGNITIVE OVERRELIANCE IN HUMAN-AI COLLABORATION",
-     "publication_year": 2026,
-     "authors": [
-      "Kelechi. P Okpara"
-     ],
-     "venue": "International Journal on Cybernetics & Informatics",
-     "abstract": "Predictive AI systems are increasingly embedded in tasks once reserved for expert judgment, raising a question for information systems research: Does algorithmic assistance sharpen professional judgment, or erode it? Before committing to a longitudinal registry study, this paper asks a logically prior question: does the identification strategy such a study would use actually work, and under what conditions would it fail? We construct a synthetic panel of 50 experts evaluating 40 cases across four periods (2,000 observations per replication), embedding a known relationship among algorithmic reliance, decision variation, and diagnostic error. Across 500 Monte Carlo replications, a two-way fixed-effects (TWFE) framework recovers the built-in decision-homogenization effect and U-shaped reliance-error relationship with low bias and near-nominal coverage. We then extend this baseline in two ways. First, comparing TWFE against pooled OLS under independent and confounded data-generating processes shows that pooled OLS is essentially unbiased in the first case and biased by roughly 52% in the second, while TWFE remains unbiased in both cases, clarifying precisely when the fixed-effects correction does identifying work instead of improving precision. Second, stress-testing the estimating equation against four departures from its baseline assumptions, a kinked threshold relationship, heterogeneous reliance slopes, a logistic error process, and reliance that responds dynamically to past errors, shows the pipeline remains well-calibrated under slope heterogeneity, but that coverage and the power of the Lind-Mehlum U-shape test both deteriorate markedly under a logistic error process and dynamic feedback. All results describe estimator behavior under a known synthetic data-generating process; they are not empirical claims about real professionals."
     }
    ]
   },
@@ -794,7 +795,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22679,
+   "cited_by_count": 22852,
    "works": [
     {
      "id": "https://openalex.org/W7247675154",
@@ -959,8 +960,25 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4148,
+   "cited_by_count": 4175,
    "works": [
+    {
+     "id": "https://openalex.org/W7249959682",
+     "doi": "https://doi.org/10.2196/110601",
+     "title": "AI-Supported Interventions in Health Professions Education: Instructional Component–Informed Systematic Review and Multilevel Meta-Analysis",
+     "publication_year": 2026,
+     "authors": [
+      "Lu Lu",
+      "Tian-Zheng Wang",
+      "Xing-Ling Chen",
+      "Sheng-Rong Lin",
+      "Qiang-Qiang Zhao",
+      "Zhi-Guo Wu",
+      "Min-qi Lu"
+     ],
+     "venue": "JMIR Medical Education",
+     "abstract": "Background AI-supported education comprises varied instructional designs and educational outcomes. Broad technology labels can obscure these differences. Objective We aimed to compare the effects of AI-supported educational interventions versus educational comparators, including conventional teaching and expert instruction or feedback, on clinical performance, clinical reasoning, knowledge acquisition, knowledge retention, and satisfaction and attitude in health professions education and to explore associations between instructional components and effect sizes. Methods We searched 4 bibliographic databases. Randomized comparative studies were synthesized using multilevel random-effects models. Model-based intervals were compared with study-cluster cluster-robust (CR2) intervals using Satterthwaite degrees of freedom. We assessed sensitivity to effect provenance, end point selection, and outcome exclusions, including the Self-Directed Learning Scale (SDLS). We examined 12 components using the 44-effect primary dataset, with additional adjustment for outcome domain and sensitivity analyses using 26 effects. Risk of bias and certainty were assessed using RoB 2 (Cochrane risk-of-bias tool for randomized trials, version 2) and GRADE (Grading of Recommendations Assessment, Development and Evaluation). Results Twenty-two studies were included; 21 contributed 44 continuous effects and 1 contributed 3 binary outcomes. Clinical performance had the largest numerical estimate (Hedges g=0.81; model 95% CI 0.51-1.11; CR2 95% CI 0.46-1.16), without a formal between-domain comparison. Knowledge acquisition yielded Hedges g=0.50 (model 95% CI 0.14-0.86; CR2 95% CI 0.04-0.95). Excluding SDLS left 9 effects from 6 studies (Hedges g=0.51; model 95% CI 0.07-0.95; CR2 95% CI –0.08 to 1.09). Knowledge retention remained uncertain (Hedges g=0.61; model 95% CI 0.20-1.01; CR2 95% CI –0.24 to 1.45). No statistically significant pooled association was observed for clinical reasoning (Hedges g=0.04; model 95% CI –0.36 to 0.44; CR2 95% CI –2.56 to 2.64). Because this domain included only 2 studies, the estimate is subject to substantial uncertainty; this result should not be interpreted as evidence that AI-supported education has no effect on clinical reasoning. Overall Hedges g was 0.60 (model 95% CI 0.39-0.81; CR2 95% CI 0.38-0.83). All 12 primary component model intervals included zero. Certainty was low for the overall synthesis, clinical performance, knowledge acquisition, and knowledge retention, and very low for clinical reasoning. Conclusions AI-supported education showed a positive association with clinical performance, with low certainty of evidence. A component-based perspective offers a way to describe teaching designs in relation to learning objectives. Future trials should compare clearly specified component combinations and account for the teaching provided to comparator groups. Trial Registration PROSPERO CRD420261431473; https://www.crd.york.ac.uk/PROSPERO/view/CRD420261431473"
+    },
     {
      "id": "https://openalex.org/W7237225438",
      "doi": "https://doi.org/10.7346/sird-1s2026-p115",
@@ -1108,18 +1126,6 @@
      ],
      "venue": "Frontiers in Psychology",
      "abstract": "A questionnaire survey was conducted among college students from a university in Sichuan Province to examine the relationship between ADHD symptoms and the use of efficient learning strategies, with a focus on the parallel mediating roles of learning motivation and mind-wandering. Of the 919 questionnaires distributed, 730 valid responses (N = 730) were retained for analysis. Structural equation modeling with bootstrap confidence intervals indicated that learning motivation and mind-wandering acted as parallel mediators in the relationship between ADHD symptoms and strategy use, with both learning motivation and mind-wandering showing negative indirect effects (learning motivation: β = -0.130, 95% CI [-0.196, -0.061]; mind-wandering: β = -0.107, 95% CI [-0.198, -0.027]). The direct effect of ADHD symptoms on strategy use was non-significant (β = -0.056, 95% CI [-0.160, 0.053]), whereas both indirect effects were statistically significant, albeit with small-to-moderate effect sizes. These findings contribute to understanding the associated mechanisms of academic difficulties in college students with elevated ADHD symptoms, particularly highlighting the dual pathways of motivation and mind-wandering. The study offers tentative theoretical implications and suggests directions for future intervention research (e.g., motivational reinforcement, attentional training); given the small-to-moderate absolute magnitudes of the indirect effects, these practical implications should be interpreted with caution pending replication."
-    },
-    {
-     "id": "https://openalex.org/W7213464824",
-     "doi": "https://doi.org/10.3390/bs16091671",
-     "title": "Telling Students to Evaluate Does Not Make It Happen: Task Stage, Offloading Tendency, and Error Detection in AI-Assisted Student Writing",
-     "publication_year": 2026,
-     "authors": [
-      "Mengmeng Fan",
-      "Pengcheng Chang"
-     ],
-     "venue": "Behavioral Sciences",
-     "abstract": "Instructors can prescribe which part of a writing task a student may delegate to generative AI, but not how the student works. This four-arm randomised experiment separated them. At Site A, 744 undergraduates were randomised to one of four divisions of labour across four rounds of report writing-AI drafts and the student evaluates and revises; the student drafts and AI evaluates; the student drafts, AI revises, and the student adjudicates each change; no AI-with all AI withdrawn at Week 6 post-test, immediately after the final round (639 completed). A reduced three-arm replication at Site B randomised 126 students (109 completed). Both arrangements in which the student judged AI-produced text outperformed the arrangement in which AI judged student-produced text and the no-AI control (d = 0.35 to 0.36), whereas having AI evaluate was equivalent to no AI. The benefit was unevenly distributed (arm × tendency F(3, 629) = 7.25, p < 0.001), and logs showed students high in dependent tendency re-outsourcing their assigned evaluation (b = 0.072, p < 0.001). Satisfaction carried no information about error detection (r = 0.015), while self-rated quality was weakly associated with writing performance. Prescribing a division of labour governs the assignment, not the cognition."
     }
    ]
   },
@@ -1127,7 +1133,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1576,
+   "cited_by_count": 1587,
    "works": [
     {
      "id": "https://openalex.org/W7216140169",
@@ -1293,7 +1299,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6482,
+   "cited_by_count": 6531,
    "works": [
     {
      "id": "https://openalex.org/W4399934621",
@@ -1449,7 +1455,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2186,
+   "cited_by_count": 2207,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1626,7 +1632,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1716,
+   "cited_by_count": 1721,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1787,7 +1793,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2174,
+   "cited_by_count": 2184,
    "works": [
     {
      "id": "https://openalex.org/W4407280144",
@@ -1963,7 +1969,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 6963,
+   "cited_by_count": 7027,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2153,7 +2159,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5590,
+   "cited_by_count": 5599,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2334,7 +2340,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11663,
+   "cited_by_count": 11674,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2519,7 +2525,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4458,
+   "cited_by_count": 4491,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2672,7 +2678,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2330,
+   "cited_by_count": 2362,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2824,7 +2830,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2776,
+   "cited_by_count": 2838,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2989,7 +2995,7 @@
    "doi": "10.1016/0022-0728(89)80006-3",
    "openalex": "https://openalex.org/W2131132747",
    "is_retracted": false,
-   "cited_by_count": 1406,
+   "cited_by_count": 1442,
    "works": [
     {
      "id": "https://openalex.org/W7240081104",
@@ -3149,7 +3155,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17351,
+   "cited_by_count": 17744,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3307,7 +3313,7 @@
    "doi": "10.1038/nature12968",
    "openalex": "https://openalex.org/W2114648293",
    "is_retracted": true,
-   "cited_by_count": 318,
+   "cited_by_count": 319,
    "works": [
     {
      "id": "https://openalex.org/W7167277592",
@@ -3462,7 +3468,7 @@
    "doi": "10.1126/science.1197258",
    "openalex": "https://openalex.org/W2135819747",
    "is_retracted": true,
-   "cited_by_count": 527,
+   "cited_by_count": 528,
    "works": [
     {
      "id": "https://openalex.org/W7220441062",
@@ -3608,8 +3614,25 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51371,
+   "cited_by_count": 51659,
    "works": [
+    {
+     "id": "https://openalex.org/W7247663900",
+     "doi": "https://doi.org/10.1016/j.ijbiomac.2026.155558",
+     "title": "Structural characterization of DNA engagement and oligomeric assembly of the African swine fever virus helicase–primase pC962R across nucleotide conditions",
+     "publication_year": 2026,
+     "authors": [
+      "Lu Dai",
+      "Yongjie Sunkang",
+      "Ting Zhang",
+      "Yaning Li",
+      "Jingzhi Wang",
+      "Jing Zhu",
+      "Liuqing Yang"
+     ],
+     "venue": "International Journal of Biological Macromolecules",
+     "abstract": ""
+    },
     {
      "id": "https://openalex.org/W7248788970",
      "doi": "https://doi.org/10.48550/arxiv.2612.10785",
@@ -3626,6 +3649,18 @@
      ],
      "venue": "arXiv",
      "abstract": "Long-horizon scientific research requires AI agents that collect data, run experiments, and refine their methods. Recursive self-improvement (RSI) extends this capability from improving scientific solutions to improving the programs that produce them, including the self-improver itself. However, how well current models can do this in science remains unclear: existing benchmarks either fix the agent design or study RSI in machine learning and robotics. We introduce RSI4S-Bench, a benchmark for evaluating RSI across 48 research projects in five scientific domains. Agents start with limited data, request more labels or experiments along the way, and revise their research programs under a shared budget. We evaluate three levels, with a Meta Agent as the self-improver: improving the research program under a fixed Meta Agent (L3), letting the Meta Agent modify itself (L4), and transferring evolved agents to new tasks (L5). Across seven LLMs (three proprietary and four open-weight), frontier proprietary models lead overall: Gemini-4-Argon tops L3 and L4 (86% L3 win share versus at most 52% for open-weight models), while Qwen4-Max leads in medicine and at L5. Trajectory analysis shows that Gemini-4-Argon acquires labels in stages and builds new scientific representations, whereas Deepseek-4.1-Flash keeps refining its current method. Yet no model reliably improves how it does research: self-modification (L4) brings no net gain over L3 for strong or weak models, and transfer (L5) improves only 22 of 42 downstream comparisons, one of six for Gemini-4-Argon. Performing research well and improving how one performs research are thus distinct capabilities, and RSI4S-Bench measures both. Code and benchmark are available at https://github.com/PKU-YuanGroup/RSI4S."
+    },
+    {
+     "id": "https://openalex.org/W7248813411",
+     "doi": "https://doi.org/10.64898/2026.12.04.771338",
+     "title": "Insights into the virome of the oriental rat flea Xenopsylla cheopis, the primary vector of the plague agent Yersinia pestis",
+     "publication_year": 2026,
+     "authors": [
+      "Nicolás Bejerman",
+      "Humberto Debat"
+     ],
+     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+     "abstract": "The oriental rat flea Xenopsylla cheopis is the principal vector of Yersinia pestis, however its virome is undescribed for the species. We re-analysed an RNA-seq library prepared from X. cheopis collected off the Oriental house rat Rattus tanezumi in Yunnan, China, which led to the identification of ten RNA viruses, a chaq-like RNA and one endogenous viral element. The RNA viruses comprise five picorna-like viruses, a virga-like virus, a chuvi-like virus, a bunya-like virus, two orthomyxo-like viruses and a galbut-like partitivirus. The closest relatives of four of these viruses were themselves recovered from fleas in Australia, Europe and China, and none shows affinity with vertebrate-infecting lineages. Virus-derived sequence from three lineages occurs in the X. cheopis genome, which to our knowledge is the first paleovirological survey reported for the Siphonaptera. This work provides the first glimpse of the Xenopsylla cheopis virome, revealing a distinct, actively replicating insect-specific viral community in the principal plague vector."
     },
     {
      "id": "https://openalex.org/W7167485129",
@@ -3747,38 +3782,6 @@
      ],
      "venue": "Applied Biosciences",
      "abstract": "The fitness contribution of a gene depends on the environment, but how far condition-specific contributions generalise across chemically distinct stressors is rarely tested. We reanalysed genome-wide chemogenomic fitness data from the Saccharomyces cerevisiae deletion collection using BULMA (Baseline-adjusted Unified Landscape of Multi-condition Analysis), a framework that contrasts each strain’s fitness under a stress class with its own baseline across all conditions. Across 4025 genes under oxidative and osmotic stress, context dependence was widespread and reproducible across replicate conditions of the same oxidant (median Spearman ρ = 0.76; three pairs), less so for osmolytes (0.22; 46 pairs), and in 51 independent screens (ρ = 0.20), but did not generalise between distinct oxidants (median ρ = −0.04), with pooled oxidative contrasts dominated by hydrogen peroxide. The most context-dependent genes were enriched for stress response, DNA repair, and vacuolar transport. Estimated effect directions agreed with independently curated oxidative stress phenotypes for 61% of 1160 annotated genes, rising to 71% for the largest effects. Within the ABC transporter family, we found no detectable association between predicted structural similarity and functional-profile similarity, and no evidence of constitutive genetic buffering among paralogs. The curated benchmark was confounded by general growth defects, but a stress-specific signal persisted after growth matching (AUROC 0.60). Per-gene significance was overstated unless chemical agents were treated as the exchangeable units."
-    },
-    {
-     "id": "https://openalex.org/W7161605351",
-     "doi": "https://doi.org/10.1016/j.jsb.2026.108393",
-     "title": "INTEGRATOR: structural elucidation of the INO80 chromatin remodeler via experimentally guided molecular simulations",
-     "publication_year": 2026,
-     "authors": [
-      "Jules Nde",
-      "Gihan Panapitiya",
-      "Margaret S. Cheung",
-      "C. Mark Maupin",
-      "Mihaela E. Sardiu"
-     ],
-     "venue": "Journal of Structural Biology",
-     "abstract": "The INO80 chromatin remodeling complex plays a central role in DNA repair, transcription, and replication. Yet, a comprehensive understanding of its structural organization remains incomplete because several subunits are dynamic and are shared with related remodeling complexes. Here, we present an XL-MS-informed computational modeling workflow for the Saccharomyces cerevisiae INO80 complex that integrates available structural information, AlphaFold-based subunit models, molecular docking, and coarse-grained AWSEM molecular dynamics (MD) refinement. Our results reveal the spatial and dynamic organization of key modules, ARP8, ARP5, NHP10, and RVB1/2, within the complex. The resulting structural model agrees with crosslinking constraints used during model construction and highlights the architecture of the previously uncharacterized NHP10 module. This module, including the C-terminal region of the Ino80 scaffolding protein, has remained elusive due to its intrinsic flexibility and lack of high-resolution structural data. To facilitate this integrative modeling, we also present INTEGRATOR (INTEGRAtive TempOral and stRuctural Analysis of protein modules), a workflow package for generating experimentally informed structural hypotheses for large, flexible protein assemblies. The resulting models provide a framework for further structural and functional investigation. Our findings demonstrate that integrative modeling can predict the role of highly disordered protein complexes, such as the NPH10 module, in recruiting other dynamic modules into large protein assemblies, and offer a generalizable framework for predicting the architecture of other complex and heterogeneous molecular machines, a prerequisite for understanding the associated diseases."
-    },
-    {
-     "id": "https://openalex.org/W7241966220",
-     "doi": "https://doi.org/10.3390/ijms272310880",
-     "title": "TAAR6 Mutant Mice Show Altered Serotonin Metabolism and Decreased Anxiety-like Behavior",
-     "publication_year": 2026,
-     "authors": [
-      "Ramilya Z. Murtazina",
-      "Savelii R. Kuvarzin",
-      "Evgeniya V. Efimova",
-      "Ali Salahpour",
-      "Mikael S. Mor",
-      "Alexander V. Lopachev",
-      "Rogneda B. Kazanskaya"
-     ],
-     "venue": "International Journal of Molecular Sciences",
-     "abstract": "Trace amine-associated receptor 6 (TAAR6) is a G protein-coupled receptor expressed in limbic brain regions and has been proposed, though not consistently replicated, to be genetically associated with schizophrenia; its physiological functions remain largely unknown. Here we generated and characterized a putative hypomorphic TAAR6 mouse line (TAAR6mut) with documented decrease in the mutant receptor function in vitro. To develop mutant mice, we used CRISPR/Cas9 genome editing, in which two nucleotides were replaced by a 50 bp sequence, resulting in a 48 bp insertion without a frameshift. Structural modeling predicted an additional α-helical segment in the extracellular N-terminal region, while in vitro experiments revealed reduced agonist-induced receptor signaling. Furthermore, we identified two novel TAAR6 agonists, N-methylpiperidine and 2-methyl-1-pyrroline, which also showed reduced or absent potency at the mutant receptor, consistent with a hypomorphic allele. Behavioral phenotyping revealed that TAAR6mut mice exhibit a significant task-dependent reduction in anxiety-like behavior. TAAR6mut mice also displayed an enhanced hypothermic response to the 5-HT1A receptor agonist 8-OH-DPAT. Exploratory neurochemical analysis revealed region-specific elevations in serotonin and its metabolite 5-HIAA in the prefrontal cortex and hippocampus, increased norepinephrine in the prefrontal cortex, and altered dopamine metabolite ratios in the striatum and hypothalamus of TAAR6mut mice. Pharmacological challenge with the dopamine transporter–inhibitor GBR12909 revealed enhanced sensitivity in TAAR6mut mice at low doses. These findings, obtained in male mice, provide the first direct evidence that TAAR6 may modulate emotional behavior and monoamine homeostasis in a region-specific manner and motivate future studies to determine the generality of these effects."
     }
    ]
   },
@@ -3786,7 +3789,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17569,
+   "cited_by_count": 17615,
    "works": [
     {
      "id": "https://openalex.org/W7168261849",
@@ -3985,7 +3988,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 454,
+   "cited_by_count": 456,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4097,7 +4100,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 863,
+   "cited_by_count": 865,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4150,7 +4153,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 425,
+   "cited_by_count": 428,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
@@ -4267,7 +4270,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 508,
+   "cited_by_count": 510,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
