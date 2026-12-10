@@ -1,7 +1,7 @@
 {
   "id": "Q-OUTCOME-BASE-RATES-BEATS-ROOT",
   "title": "Q-OUTCOME-BASE-RATES-BEATS-ROOT: repair the doer behind a stalled outcome",
-  "body": "**Owner:** project-manager\n**Trigger:** Q-OUTCOME-BASE-RATES-BEATS escalated: stage no-attempt after 0 executor attempts, live metric still not moving\n**Done check:** cmd:python3 -m foundation outcomewatch --probe base-rates beats\n**Status:** open\n\nThe doer for `beats` is not delivering. Find why the executor does not land a working fix for Q-OUTCOME-BASE-RATES-BEATS (queue parking, failing probe, wrong repo, a loop that runs and writes nothing), repair that, and verify the live metric moves.\n\nsize: M",
+  "body": "**Owner:** project-manager\n**Trigger:** Q-OUTCOME-BASE-RATES-BEATS escalated: stage no-attempt after 0 executor attempts, live metric still not moving\n**Done check:** cmd:python3 -m foundation outcomewatch --probe base-rates beats\n**Status:** closed\n\nThe doer for `beats` is not delivering. Find why the executor does not land a working fix for Q-OUTCOME-BASE-RATES-BEATS (queue parking, failing probe, wrong repo, a loop that runs and writes nothing), repair that, and verify the live metric moves.\n\nsize: M\n\n**Disposition:** shelved (ttl, 2026-12-10T03:26:09Z, DISPOSE-1)\n\n**Evidence:** open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1). Its closing probe still runs on every fleet pass and records `fixed` when it passes; the executor retries it when its open queue is empty (every 30 days at most).\n",
   "labels": [
     "role:project-manager",
     "agent-ready",
