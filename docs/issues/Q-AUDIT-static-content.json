@@ -1,0 +1,14 @@
+{
+  "id": "Q-AUDIT-static-content",
+  "title": "Q-AUDIT-static-content: fm-static-content failing (fail): Bind the named page to a loop (generated block, feed or live read) in the system that serves it; never edit its text only to change it.",
+  "body": "**Owner:** product-manager\n**Trigger:** the daily failure audit files it; the executor takes it in driver order\n**Done check:** cmd:python3 -m foundation failure_audit --probe static-content\n**Closing probe:** cmd:python3 -m foundation failure_audit --probe static-content\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** silencing, loosening or deleting the detector; other failure modes\n**Status:** open\n\nFailure mode `fm-static-content` detected by `static-content`, failing since 2026-12-10T21:38:36Z.\nEvidence:  unreadable https://replication-ledger.ultrastable.app/sitemap.xml: HTTP Error 404: Not Found\nstatic-content: unreadable https://open-questions.ultrastable.app/sitemap.xml: HTTP Error 404: Not Found\nstatic-content: unreadable https://base-rates.ultrastable.app/sitemap.xml: HTTP Error 404: Not Found\n\nSignature: f0fcbaa7afd8 (disposition: fix).\nSuspected root cause: a published page is not bound to any loop that regenerates it, so it stopped changing\nChanged since the last passing commit 9298f22dc9: `CHANGELOG.md`, `README.md`, `VERSION`, `dashboard/temporal-data.js`, `docs/PROJECT-MEMORY.md`, `instances/replication-ledger/worker/data/openalex.json`, `site/balance-data.js`, `site/claims-data.js`, `site/dashboard-data.js`, `site/failmine-data.js`, `site/intent-yield-data.js`, `site/saydo-data.js` (and 9 more)\nRemedy: Bind the named page to a loop (generated block, feed or live read) in the system that serves it; never edit its text only to change it.\nFix the earliest cause, so the detector passes; do not weaken or remove the detector.\n\n**Closing probe:** cmd:python3 -m foundation failure_audit --probe static-content\n",
+  "labels": [
+    "role:product-manager",
+    "audit",
+    "fix",
+    "agent-ready",
+    "p1"
+  ],
+  "milestone": "Now",
+  "workstream": "Failure modes"
+}

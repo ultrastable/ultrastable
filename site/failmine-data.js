@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const FAILMINE = {
  "schema": "ultrastable-failmine/1",
- "at": "2026-12-09T19:25:24Z",
- "events": 602,
- "open": 130,
- "signatures": 208,
- "recurrence_rate": 0.654,
- "mttr_hours_mean": 81.4,
- "mttr_hours_median": 25.7,
+ "at": "2026-12-10T21:20:22Z",
+ "events": 609,
+ "open": 137,
+ "signatures": 213,
+ "recurrence_rate": 0.65,
+ "mttr_hours_mean": 83.6,
+ "mttr_hours_median": 26.0,
  "remediated": 472,
  "classes": [
   {
@@ -40,9 +40,9 @@ export const FAILMINE = {
   },
   {
    "class": "other",
-   "events": 51,
-   "open": 50,
-   "signatures": 42,
+   "events": 54,
+   "open": 53,
+   "signatures": 44,
    "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
    "owner": "foundation/failmine.py",
    "failure_mode": null
@@ -58,18 +58,18 @@ export const FAILMINE = {
   },
   {
    "class": "loop-stalled",
-   "events": 27,
-   "open": 21,
-   "signatures": 21,
+   "events": 29,
+   "open": 23,
+   "signatures": 22,
    "root_cause": "a loop has one trigger and that trigger did not fire",
    "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
    "failure_mode": "fm-clock-silent"
   },
   {
    "class": "quota-governor",
-   "events": 24,
-   "open": 20,
-   "signatures": 16,
+   "events": 26,
+   "open": 22,
+   "signatures": 18,
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "seed/worker/src/budget.js soft throttle",
    "failure_mode": null
@@ -316,6 +316,20 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
+   "sig": "3b7eef409f",
+   "class": "loop-stalled",
+   "signature": "seed autonomous watchdog gh failing watchdog stopped live changes failing redmain failing tenant deploy",
+   "count": 3,
+   "open": 3,
+   "last": "2026-12-09T19:41:20Z",
+   "ids": [
+    "audit-seed-autonomous-2026-12-03T05:49:42Z",
+    "audit-seed-autonomous-2026-12-04T06:35:39Z",
+    "audit-seed-autonomous-2026-12-09T19:41:20Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "55856f7a43",
    "class": "other",
    "signature": "temporal drift t file research papers md stood for runs research papers md edited",
@@ -372,15 +386,15 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
-   "sig": "3b7eef409f",
-   "class": "loop-stalled",
-   "signature": "seed autonomous watchdog gh failing watchdog stopped live changes failing redmain failing tenant deploy",
+   "sig": "0ecea46bd1",
+   "class": "other",
+   "signature": "sla breach in limit state unstable slawatch ultrastable ops slawatch ultrastable github pr open",
    "count": 2,
    "open": 2,
-   "last": "2026-12-04T06:35:39Z",
+   "last": "2026-12-09T19:41:03Z",
    "ids": [
-    "audit-seed-autonomous-2026-12-03T05:49:42Z",
-    "audit-seed-autonomous-2026-12-04T06:35:39Z"
+    "audit-sla-breach-2026-12-05T14:57:47Z",
+    "audit-sla-breach-2026-12-09T19:41:03Z"
    ],
    "disposition": "mutate"
   },
@@ -440,18 +454,18 @@ export const FAILMINE = {
  "discovered": [],
  "escalated": [
   "Q-RECUR-5f8b2445f4",
-  "Q-RECUR-7f3c1db956",
   "Q-RECUR-5585760d42",
   "Q-RECUR-af074f2249",
   "Q-RECUR-b84abf8b01",
   "Q-RECUR-daccdc7e5a",
   "Q-RECUR-632e45ead5",
   "Q-RECUR-95160dac44",
+  "Q-RECUR-3b7eef409f",
   "Q-RECUR-55856f7a43",
   "Q-RECUR-a3ea1bd830",
   "Q-RECUR-d9352b321a",
   "Q-RECUR-e97143f988",
-  "Q-RECUR-3b7eef409f",
+  "Q-RECUR-0ecea46bd1",
   "Q-RECUR-b3028d8103",
   "Q-RECUR-c706da2f45",
   "Q-RECUR-e265c027dc",
