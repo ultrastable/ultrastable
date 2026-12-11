@@ -1,37 +1,37 @@
 {
- "week": "2026-W48",
- "generated": "2026-11-25T17:21:19Z",
- "previous_week": null,
+ "week": "2026-W50",
+ "generated": "2026-12-11T00:05:36Z",
+ "previous_week": "2026-W48",
  "metrics": [
   {
    "id": "pageviews_7d",
-   "value": 11924,
-   "previous": null,
-   "delta_pct": null,
+   "value": 3235,
+   "previous": 11924,
+   "delta_pct": -72.9,
    "target": 1500,
    "breach": false
   },
   {
    "id": "visitors_7d",
-   "value": 3164,
-   "previous": null,
-   "delta_pct": null,
+   "value": 1324,
+   "previous": 3164,
+   "delta_pct": -58.2,
    "target": 650,
    "breach": false
   },
   {
    "id": "agent_hits_7d",
-   "value": 9314,
-   "previous": null,
-   "delta_pct": null,
+   "value": 15458,
+   "previous": 9314,
+   "delta_pct": 66.0,
    "target": 1000,
    "breach": false
   },
   {
    "id": "pilot_page_views_7d",
-   "value": 3856,
-   "previous": null,
-   "delta_pct": null,
+   "value": 1528,
+   "previous": 3856,
+   "delta_pct": -60.4,
    "target": 400,
    "breach": false
   }
@@ -39,10 +39,46 @@
  "breaches": [],
  "verdicts": [
   {
-   "item": "Q-GROW-second-tenant-deploying",
+   "item": "Q-GROW-AGENT-DIRECTORIES",
+   "metric": "agent_hits_7d",
+   "verdict": "unmeasured",
+   "moved_pct": null
+  },
+  {
+   "item": "Q-GROW-CASE-STUDY",
    "metric": "pilot_page_views_7d",
-   "verdict": "kept",
-   "moved_pct": 173.9
+   "verdict": "unmeasured",
+   "moved_pct": null
+  },
+  {
+   "item": "Q-GROW-CHANGELOG-FEED",
+   "metric": "agent_hits_7d",
+   "verdict": "unmeasured",
+   "moved_pct": null
+  },
+  {
+   "item": "Q-GROW-DEMO-DASHBOARD",
+   "metric": "pilot_page_views_7d",
+   "verdict": "unmeasured",
+   "moved_pct": null
+  },
+  {
+   "item": "Q-GROW-front-door-example-systems",
+   "metric": "pilot_page_views_7d",
+   "verdict": "unmeasured",
+   "moved_pct": null
+  },
+  {
+   "item": "Q-GROW-adaptive-follow-ups",
+   "metric": "visitors_7d",
+   "verdict": "replace",
+   "moved_pct": -58.2
+  },
+  {
+   "item": "Q-GROW-shorter-pilot-form",
+   "metric": "pilot_page_views_7d",
+   "verdict": "replace",
+   "moved_pct": -60.4
   }
  ],
  "next_experiments": [
@@ -50,21 +86,21 @@
    "item": "Q-GROW-USE-CASE-PAGES",
    "title": "GROW-7: one page per kind of system the product runs (club site, service fleet, research desk) with a deep link into the interview",
    "metric": "pageviews_7d",
-   "prediction": "pageviews_7d >= 13712 within 168 h",
+   "prediction": "pageviews_7d >= 3720 within 168 h",
    "closing_probe": "file:site/usecases.js"
   },
   {
    "item": "Q-GROW-SHARE-CARDS",
    "title": "GROW-9: a share card per page generated from the live record",
    "metric": "visitors_7d",
-   "prediction": "visitors_7d >= 3638 within 168 h",
+   "prediction": "visitors_7d >= 1522 within 168 h",
    "closing_probe": "file:site/cards.js"
   },
   {
    "item": "Q-GROW-MARKDOWN-PAGES",
    "title": "GROW-11: markdown content negotiation for every page",
    "metric": "agent_hits_7d",
-   "prediction": "agent_hits_7d >= 11176 within 168 h",
+   "prediction": "agent_hits_7d >= 18549 within 168 h",
    "closing_probe": "grep:site/worker.js::text/markdown"
   }
  ],
@@ -72,6 +108,34 @@
   {
    "item": "Q-GROW-second-tenant-deploying",
    "verdict": "kept"
+  },
+  {
+   "item": "Q-GROW-AGENT-DIRECTORIES",
+   "verdict": "unmeasured"
+  },
+  {
+   "item": "Q-GROW-CASE-STUDY",
+   "verdict": "unmeasured"
+  },
+  {
+   "item": "Q-GROW-CHANGELOG-FEED",
+   "verdict": "unmeasured"
+  },
+  {
+   "item": "Q-GROW-DEMO-DASHBOARD",
+   "verdict": "unmeasured"
+  },
+  {
+   "item": "Q-GROW-front-door-example-systems",
+   "verdict": "unmeasured"
+  },
+  {
+   "item": "Q-GROW-adaptive-follow-ups",
+   "verdict": "replace"
+  },
+  {
+   "item": "Q-GROW-shorter-pilot-form",
+   "verdict": "replace"
   }
  ]
 }
