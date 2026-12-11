@@ -1,47 +1,47 @@
 {
-  "at": "2026-11-26T17:43:08.417992+00:00",
+  "at": "2026-12-11T12:14:06.812705+00:00",
   "signals": [
     {
       "id": "reach",
       "path": "ops/reach/metrics.jsonl",
       "state": "ok",
-      "value": 83,
-      "age_h": 18.1
+      "value": 130,
+      "age_h": 4.6
     },
     {
       "id": "search",
       "path": "ops/reach/metrics.jsonl",
       "state": "ok",
-      "value": 38,
-      "age_h": 18.1
+      "value": 70,
+      "age_h": 4.6
     },
     {
       "id": "social",
       "path": "ops/reach/metrics.jsonl",
       "state": "ok",
       "value": 0,
-      "age_h": 18.1
+      "age_h": 4.6
     },
     {
       "id": "tenant",
       "path": "ops/reach/metrics.jsonl",
       "state": "ok",
-      "value": 164,
-      "age_h": 18.1
+      "value": 390,
+      "age_h": 4.6
     },
     {
       "id": "suggestions",
       "path": "ops/reach/metrics.jsonl",
       "state": "unmeasured",
       "value": null,
-      "age_h": 18.1
+      "age_h": 4.6
     },
     {
       "id": "market",
       "path": "ops/rnd/log.jsonl",
-      "state": "ok",
-      "value": 4,
-      "age_h": 10.9
+      "state": "stale",
+      "value": 6,
+      "age_h": 225.1
     },
     {
       "id": "insight",
@@ -53,48 +53,142 @@
     {
       "id": "uiux",
       "path": "ops/uiux/status.json",
-      "state": "ok",
+      "state": "stale",
       "value": 1,
-      "age_h": 23.8
+      "age_h": 354.5
     },
     {
       "id": "tenant-sync",
       "path": "ops/tenant-sync/metrics.json",
       "state": "ok",
       "value": 1,
-      "age_h": 0.6
+      "age_h": 13.0
     }
   ],
   "tiers": [
     {
       "id": "portfolio",
       "window_days": 14,
-      "merges": 67,
+      "merges": 24,
       "alive": true
     },
     {
       "id": "program",
       "window_days": 7,
-      "merges": 49,
-      "alive": true
+      "merges": 0,
+      "alive": false
     },
     {
       "id": "project",
       "window_days": 3,
-      "merges": 115,
+      "merges": 3,
       "alive": true
     },
     {
       "id": "product",
       "window_days": 7,
-      "merges": 48,
-      "alive": true
+      "merges": 0,
+      "alive": false
     }
   ],
   "open": 0,
   "filed": [
-    "Q-IMPROVE-fe-font-display",
-    "Q-IMPROVE-webmention"
+    "Q-IMPROVE-fe-ab-cta",
+    "Q-IMPROVE-STALL-program",
+    "Q-IMPROVE-STALL-product",
+    "Q-IMPROVE-embed"
   ],
-  "settle": []
+  "settle": [
+    {
+      "id": "Q-IMPROVE-plus-seed-improve",
+      "metric": "external_referrals_7d",
+      "baseline": 83.0,
+      "now": 130,
+      "verdict": "kept"
+    },
+    {
+      "id": "Q-IMPROVE-llms-full",
+      "metric": "external_referrals_7d",
+      "baseline": 83.0,
+      "now": 130,
+      "verdict": "kept"
+    },
+    {
+      "id": "Q-IMPROVE-plus-executor-verdicts",
+      "metric": "external_referrals_7d",
+      "baseline": 83.0,
+      "now": 130,
+      "verdict": "kept"
+    },
+    {
+      "id": "Q-IMPROVE-impact-page",
+      "metric": "external_referrals_7d",
+      "baseline": 83.0,
+      "now": 130,
+      "verdict": "kept"
+    },
+    {
+      "id": "Q-IMPROVE-fe-vitals-beacon",
+      "metric": "uiux:findings_total",
+      "baseline": 0.0,
+      "now": 0,
+      "verdict": "replace"
+    },
+    {
+      "id": "Q-IMPROVE-be-server-timing",
+      "metric": "uiux:findings_total",
+      "baseline": 0.0,
+      "now": 0,
+      "verdict": "replace"
+    },
+    {
+      "id": "Q-IMPROVE-opensearch",
+      "metric": "search_referrals_7d",
+      "baseline": 38.0,
+      "now": 70,
+      "verdict": "kept"
+    },
+    {
+      "id": "Q-IMPROVE-fe-skip-link",
+      "metric": "uiux:findings_total",
+      "baseline": 0.0,
+      "now": 0,
+      "verdict": "replace"
+    },
+    {
+      "id": "Q-IMPROVE-be-early-hints",
+      "metric": "external_referrals_7d",
+      "baseline": 83.0,
+      "now": 130,
+      "verdict": "kept"
+    },
+    {
+      "id": "Q-IMPROVE-fe-speculation",
+      "metric": "uiux:findings_total",
+      "baseline": 0.0,
+      "now": 0,
+      "verdict": "replace"
+    },
+    {
+      "id": "Q-IMPROVE-rel-me",
+      "metric": "social_referrals_7d",
+      "baseline": 0.0,
+      "now": 0,
+      "verdict": "replace"
+    },
+    {
+      "id": "Q-IMPROVE-fe-font-display",
+      "metric": "uiux:findings_total",
+      "baseline": 0.0,
+      "now": 0,
+      "verdict": "replace"
+    },
+    {
+      "id": "Q-IMPROVE-webmention",
+      "metric": "external_referrals_7d",
+      "baseline": 83.0,
+      "now": 130,
+      "verdict": "kept"
+    }
+  ]
 }
