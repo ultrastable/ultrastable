@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-10T21:21:13.354Z",
+ "generated_at": "2026-12-11T22:25:05.168Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6722,
+   "cited_by_count": 6665,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -169,7 +169,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2197,
+   "cited_by_count": 2175,
    "works": [
     {
      "id": "https://openalex.org/W7222897309",
@@ -325,7 +325,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1238,
+   "cited_by_count": 1225,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -487,7 +487,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4066,
+   "cited_by_count": 4045,
    "works": [
     {
      "id": "https://openalex.org/W7233553129",
@@ -637,8 +637,19 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42580,
+   "cited_by_count": 42256,
    "works": [
+    {
+     "id": "https://openalex.org/W7248862872",
+     "doi": "https://doi.org/10.17613/016c8-84220",
+     "title": "The Mathematical Principles of Natural Metaphysics: A Structural Explanation of Unobservable Correlations, with a Corpus of 120 Systems and the Dissolution of 100 Puzzles",
+     "publication_year": 2026,
+     "authors": [
+      "Yuntian Cong"
+     ],
+     "venue": "PhilPapers (PhilPapers Foundation)",
+     "abstract": "When the transmission between cause and effect cannot be observed, can claims about retribution, resonance, and efficacy be rewritten as discussable, discriminable, and refutable propositions? This paper proposes a structural framework: eight stipulative definitions, five axioms (four summarising established physical laws, one explicitly marked as empirically open), one lemma, twelve propositions, and five criteria. The framework is applied to a corpus of 120 metaphysical systems from nine traditions and to a set of 100 \"unsolved mysteries\". No system in the corpus reaches the level of replicated or single-controlled evidence; 39 reach structural correspondence, 79 metaphorical correspondence, and 2 are refuted. Of the 100 puzzles, 97 receive executable discriminants and 39 register residuals; the remaining items are downgraded to archival residuals or adjudicated as undecidable. A consciousness-only field model is then developed to address the problem of continuity: the self is formalised as a soliton, rebirth as re-excitation, and continuity as the conservation of a topological charge rather than the migration of a substance. We distinguish confirmation from dissolution: only the latter is claimed here."
+    },
     {
      "id": "https://openalex.org/W7242219150",
      "doi": "https://doi.org/10.5585/2026.31296",
@@ -775,19 +786,6 @@
      ],
      "venue": "TUbilio (Technical University of Darmstadt)",
      "abstract": "Effective organizational decision-making in individual and group settings requires decision-makers to integrate diverse decision attributes into coherent outcomes. While human expertise remains an essential advisory source to decision-makers, it is constrained by cognitive limitations such as limited information-processing capacity and bias. Recent advances in machine learning (ML) have introduced intelligent agents capable of large-scale data processing and pattern recognition beyond human capacity. However, ML systems represent a different, rather than superior, form of reasoning: they excel at data-intensive analysis but lack contextual understanding and evaluative judgment. Consequently, sole reliance on ML-based advice is insufficient for many organizational decision contexts, as these inherently depend on contextual factors and nuanced human judgment. Combining human and ML-based advice offers the potential to leverage complementary strengths and mitigate respective limitations, enabling decision-makers to achieve more reliable decision outcomes. Yet, despite increasing organizational adoption of intelligent agents, existing research largely focuses on single-advisor or static decision-support scenarios, providing limited insight into how decision-makers engage with multiple advisory sources in both individual and group contexts. As a result, the design, use, and effects of human–ML ensembles in organizational decision-making remain insufficiently understood. This dissertation addresses this gap by exploring the design of information systems that facilitate human–ML ensemble-advised decision-making. Grounded in Design Science Research, it adopts a multi-layered enterprise architecture perspective, comprising the technology, application, and business process levels, to provide a holistic framework for integrating human and ML advice effectively. At the technology level, the dissertation develops design knowledge on AI-based advisory mechanisms that serve as reliable contributors within human–ML ensembles rather than opaque automation tools. To this end, robo-advisor platforms, originally developed to guide investors through automated investment advisory processes in asset and wealth management, were analyzed and identified as a promising technological foundation for structuring advisory processes that support decision-making across the phases of a typical decision process. Paper A synthesizes 14 years of robo-advisor research in a structured literature review examining existing robo-advisory design requirements and recommendations, which served as a foundation for the subsequent application- and process-level analyses. In parallel, Paper B presents a preliminary Design Science Research project exploring the application of robo-advisory concepts to novel organizational decision-making contexts and extending their application beyond traditional asset and wealth management scenarios. These technological insights lay the foundation for the subsequent application- and process-level investigations. At the application level, the dissertation provides design guidance on integrating heterogeneous advisory inputs from human experts and ML systems. Insights from the VDI Report (Paper C) on the use of robo-advisory and AI in reliability analysis for field measure decision-making informed on key tasks within the advisory process on the platform. Paper D presents the prototypical instantiation of the robo-advisor, adapted to support group decision-making, which generates context-specific design knowledge relevant to enterprise financial planning. These application-level insights guide practitioners in shaping reflective and critical advice-taking behaviors, reducing risks of blind delegation or uncritical reliance, and operationalizing ensemble advice to enhance decision quality across multiple contexts. These design principles inform the structuring of organizational processes to enable effective ensemble decision-making, as explored "
-    },
-    {
-     "id": "https://openalex.org/W4412071703",
-     "doi": "https://doi.org/10.1111/cogs.70286",
-     "title": "The Allure of Simplicity: Framing Effects and Theoretical Virtues",
-     "publication_year": 2026,
-     "authors": [
-      "Nick Byrd",
-      "Samantha Wakil",
-      "James Justus"
-     ],
-     "venue": "Cognitive Science",
-     "abstract": "Are simpler explanations better, all else equal? Many people seem to think so. And many capitalize on this preference by claiming that their explanations are simple-perhaps the simplest! But some scholars have argued that the case for simplicity's status as a theoretical virtue is quite thin. And some psychological studies raise questions about the reliability of simplicity's benefits. Alas, once acquired, status as a theoretical virtue is rarely lost. To advance the debate, we conducted three experiments that test another way so-called theoretical virtues may impact reasoning (N = 1312). Merely labeling diagnoses \"the simplest explanation\" made them more alluring in ways that were not warranted by relevant base rates, symptoms, or other causal information (experiment 1)-even when those diagnoses were not actually the simplest! Neither the opposite label (\"most complex\") nor an alternative explanatory virtue label (\"most unifying\") had such consistent or reliable effects (experiment 2), suggesting simplicity itself is particularly seductive. The good news is that judgments and decisions were mostly unaffected by fallacious appeals to simplicity when we switched to other contexts and measures (experiment 3). That limited generalization suggests a variety of testable hypotheses about the boundaries and moderators of simplicity's allure. For example, perhaps people rely more on intuitions about simplicity when diagnostic decision-making would otherwise require effortful reflection on technical terminology and difficult-to-compute probabilities. Together, our findings replicate and extend prior research on simplicity preferences, complement recent arguments and evidence about the risk of considering simplicity, and increase suspicion about simplicity's virtuous status."
     }
    ]
   },
@@ -795,7 +793,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22852,
+   "cited_by_count": 22634,
    "works": [
     {
      "id": "https://openalex.org/W7247675154",
@@ -863,6 +861,17 @@
      ],
      "venue": "Human Brain Mapping",
      "abstract": "Decision-making requires evaluating information across both perceptual and value domains, yet the neural mechanisms supporting this cross-domain convergence remain unclear. Using activation likelihood estimation (ALE) and meta-analytic connectivity modeling (MACM), we conducted a large-scale cross-domain meta-analysis of 90 fMRI studies involving 2564 participants to examine the neural correlates of perceptual and value signal evaluation. The results revealed partially segregated yet overlapping neural architectures for perceptual and value signal evaluation. Perceptual signal evaluation was primarily associated with a dorsal fronto-parietal-visual system, whereas value signal evaluation was mainly associated with a striato-thalamo-cingulate system. Importantly, the conjunction analysis identified the bilateral claustrum and left medial frontal gyrus as shared convergence regions across domains. MACM further showed distinguishable coactivation profiles, suggesting that these shared regions may participate in coordinating domain-specific perceptual and value-related networks rather than forming a single common decision system. Together, these findings support the claustrum as a candidate domain-general integrator that may bridge sensory, motivational, and executive processes, providing a cross-domain account of decision-making."
+    },
+    {
+     "id": "https://openalex.org/W7162454889",
+     "doi": "https://doi.org/10.20944/preprints202610.1796.v1",
+     "title": "Advertising to Agents: Measuring Description-Framing Bias in LLM Tool Selection",
+     "publication_year": 2026,
+     "authors": [
+      "Haochuan Kevin Wang"
+     ],
+     "venue": "Preprints.org",
+     "abstract": "AI agents often pick tools from registries, where each provider writes its tool’s description; we ask whether sales language there changes which tool an agent picks. We built pairs of listings that differ in one way (praise, a verifiable specification, or list order) and asked two OpenAI models to call one tool. In a preregistered study, stacked praise (four kinds) raised a tool’s pick rate by about 43 percentage points, matching or beating a verifiable specification. Praise also pulled some picks toward tools whose numeric limit was too small. With identical listings, the first-listed tool was picked about 72 points more often. Structured fields helped agents pick the capable tool; sales text beside them reduced or erased that gain. An exploratory study of five models shows the same direction; a “Sponsored” label dampened it, and a system-prompt warning moved one model. Registries could list limits as fields, hide sales text from agents, and randomize order. Stacked praise replicated on held-out domains; no single kind did after correcting for multiple tests. Preregistered results are provisional until blind phrase ratings are complete, and cover two small models."
     },
     {
      "id": "https://openalex.org/W7214904131",
@@ -940,19 +949,6 @@
      ],
      "venue": "Journal of Economic Psychology",
      "abstract": "The standard framing effect demonstrates a deviation from expected utility theory (and rational choice theory) that is consistent with prospect theory. Findings by Mishra and Fiddick (2012) suggest that such framing effects may be better explained in terms of a sensitivity to minimal acceptable thresholds, or needs, as described in risk-sensitivity theory. To evaluate the reliability of the findings reported by Mishra and Fiddick (2012), we conducted a close preregistered replication of their Experiment 3 with a larger, well-powered sample ( N = 399) of UK students recruited via Prolific. Our results partly replicated the original findings: In line with the original study, we observed the standard framing effect and that individuals with higher need more often selected the risky option. Results for the crucial hypothesis were mixed: In the original study, the framing effect disappeared when the analysis stratified by need. In the replication, when we stratified by need, we observed a framing effect among participants with low need, but not among participants with high need. These findings contribute to the understanding of both prospect theory and risk-sensitivity theory in explaining the standard framing effect."
-    },
-    {
-     "id": "https://openalex.org/W7127620229",
-     "doi": "https://doi.org/10.1080/1068316x.2026.2719921",
-     "title": "Trust in the police: understanding ethnic minority and majority differences through the multidimensional Intergroup Trust Model",
-     "publication_year": 2026,
-     "authors": [
-      "Mariska Kappmeier",
-      "Jacinta R. Cording",
-      "Hector Kaiwai"
-     ],
-     "venue": "Psychology Crime and Law",
-     "abstract": "Understanding trust between communities and police remains a critical societal challenge, particularly for ethnic minorities who consistently show lower police trust. This study applied the Intergroup Trust Model (IGT-Model), which conceptualizes trust as five-dimensional, to examine police trust variations between ethnic minority and majority members in two USA and New Zealand community samples. Study 1 (Boston) collected 252 surveys from three diverse neighborhoods (136 Black and 116 White residents). ANCOVAs revealed significant trust differences between groups. Hierarchical regression showed that Black participants' lower trust was primarily explained by a lack of compassion-, compatibility-, and security-based trust, whereas White participants' trust was predicted by integrity-based trust. Study 2 (Auckland) collected 331 surveys across three diverse neighborhoods (170 Māori, 161 White New Zealanders). ANCOVAs replicated significant trust differences between minority and majority groups. Hierarchical regression showed similar patterns: Māori lower trust was driven by lack of compassion- and compatibility-based trust, while White New Zealanders' trust was based on competence- and compassion-based trust. These findings indicate one-size-fits-all policing approaches cannot build genuine community trust. The IGT-Model provides a useful framework for unpacking complex trust compositions and designing targeted interventions. Recognizing trust's multidimensional nature allows nuanced strategies to rebuild police-community relationships and address historical disparities."
     }
    ]
   },
@@ -960,7 +956,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4175,
+   "cited_by_count": 4148,
    "works": [
     {
      "id": "https://openalex.org/W7249959682",
@@ -977,7 +973,7 @@
       "Min-qi Lu"
      ],
      "venue": "JMIR Medical Education",
-     "abstract": "Background AI-supported education comprises varied instructional designs and educational outcomes. Broad technology labels can obscure these differences. Objective We aimed to compare the effects of AI-supported educational interventions versus educational comparators, including conventional teaching and expert instruction or feedback, on clinical performance, clinical reasoning, knowledge acquisition, knowledge retention, and satisfaction and attitude in health professions education and to explore associations between instructional components and effect sizes. Methods We searched 4 bibliographic databases. Randomized comparative studies were synthesized using multilevel random-effects models. Model-based intervals were compared with study-cluster cluster-robust (CR2) intervals using Satterthwaite degrees of freedom. We assessed sensitivity to effect provenance, end point selection, and outcome exclusions, including the Self-Directed Learning Scale (SDLS). We examined 12 components using the 44-effect primary dataset, with additional adjustment for outcome domain and sensitivity analyses using 26 effects. Risk of bias and certainty were assessed using RoB 2 (Cochrane risk-of-bias tool for randomized trials, version 2) and GRADE (Grading of Recommendations Assessment, Development and Evaluation). Results Twenty-two studies were included; 21 contributed 44 continuous effects and 1 contributed 3 binary outcomes. Clinical performance had the largest numerical estimate (Hedges g=0.81; model 95% CI 0.51-1.11; CR2 95% CI 0.46-1.16), without a formal between-domain comparison. Knowledge acquisition yielded Hedges g=0.50 (model 95% CI 0.14-0.86; CR2 95% CI 0.04-0.95). Excluding SDLS left 9 effects from 6 studies (Hedges g=0.51; model 95% CI 0.07-0.95; CR2 95% CI –0.08 to 1.09). Knowledge retention remained uncertain (Hedges g=0.61; model 95% CI 0.20-1.01; CR2 95% CI –0.24 to 1.45). No statistically significant pooled association was observed for clinical reasoning (Hedges g=0.04; model 95% CI –0.36 to 0.44; CR2 95% CI –2.56 to 2.64). Because this domain included only 2 studies, the estimate is subject to substantial uncertainty; this result should not be interpreted as evidence that AI-supported education has no effect on clinical reasoning. Overall Hedges g was 0.60 (model 95% CI 0.39-0.81; CR2 95% CI 0.38-0.83). All 12 primary component model intervals included zero. Certainty was low for the overall synthesis, clinical performance, knowledge acquisition, and knowledge retention, and very low for clinical reasoning. Conclusions AI-supported education showed a positive association with clinical performance, with low certainty of evidence. A component-based perspective offers a way to describe teaching designs in relation to learning objectives. Future trials should compare clearly specified component combinations and account for the teaching provided to comparator groups. Trial Registration PROSPERO CRD420261431473; https://www.crd.york.ac.uk/PROSPERO/view/CRD420261431473"
+     "abstract": "BACKGROUND: AI-supported education comprises varied instructional designs and educational outcomes. Broad technology labels can obscure these differences. OBJECTIVE: We aimed to compare the effects of AI-supported educational interventions versus educational comparators, including conventional teaching and expert instruction or feedback, on clinical performance, clinical reasoning, knowledge acquisition, knowledge retention, and satisfaction and attitude in health professions education and to explore associations between instructional components and effect sizes. METHODS: We searched 4 bibliographic databases. Randomized comparative studies were synthesized using multilevel random-effects models. Model-based intervals were compared with study-cluster cluster-robust (CR2) intervals using Satterthwaite degrees of freedom. We assessed sensitivity to effect provenance, end point selection, and outcome exclusions, including the Self-Directed Learning Scale (SDLS). We examined 12 components using the 44-effect primary dataset, with additional adjustment for outcome domain and sensitivity analyses using 26 effects. Risk of bias and certainty were assessed using RoB 2 (Cochrane risk-of-bias tool for randomized trials, version 2) and GRADE (Grading of Recommendations Assessment, Development and Evaluation). RESULTS: Twenty-two studies were included; 21 contributed 44 continuous effects and 1 contributed 3 binary outcomes. Clinical performance had the largest numerical estimate (Hedges g=0.81; model 95% CI 0.51-1.11; CR2 95% CI 0.46-1.16), without a formal between-domain comparison. Knowledge acquisition yielded Hedges g=0.50 (model 95% CI 0.14-0.86; CR2 95% CI 0.04-0.95). Excluding SDLS left 9 effects from 6 studies (Hedges g=0.51; model 95% CI 0.07-0.95; CR2 95% CI -0.08 to 1.09). Knowledge retention remained uncertain (Hedges g=0.61; model 95% CI 0.20-1.01; CR2 95% CI -0.24 to 1.45). No statistically significant pooled association was observed for clinical reasoning (Hedges g=0.04; model 95% CI -0.36 to 0.44; CR2 95% CI -2.56 to 2.64). Because this domain included only 2 studies, the estimate is subject to substantial uncertainty; this result should not be interpreted as evidence that AI-supported education has no effect on clinical reasoning. Overall Hedges g was 0.60 (model 95% CI 0.39-0.81; CR2 95% CI 0.38-0.83). All 12 primary component model intervals included zero. Certainty was low for the overall synthesis, clinical performance, knowledge acquisition, and knowledge retention, and very low for clinical reasoning. CONCLUSIONS: AI-supported education showed a positive association with clinical performance, with low certainty of evidence. A component-based perspective offers a way to describe teaching designs in relation to learning objectives. Future trials should compare clearly specified component combinations and account for the teaching provided to comparator groups. TRIAL REGISTRATION: PROSPERO CRD420261431473; https://www.crd.york.ac.uk/PROSPERO/view/CRD420261431473."
     },
     {
      "id": "https://openalex.org/W7237225438",
@@ -1133,7 +1129,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1587,
+   "cited_by_count": 1570,
    "works": [
     {
      "id": "https://openalex.org/W7216140169",
@@ -1230,8 +1226,8 @@
     },
     {
      "id": "https://openalex.org/W7128135011",
-     "doi": null,
-     "title": "The Marshmallow Test and Contemporary Issues in Psychology",
+     "doi": "https://doi.org/10.71548/25098",
+     "title": "Small Rewards, Larger Rewards, and Even Bigger Questions: Using the Classic Marshmallow Test to Explore Contemporary Issues in Psychology",
      "publication_year": 2024,
      "authors": [
       "Paz Fortier"
@@ -1299,7 +1295,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6531,
+   "cited_by_count": 6493,
    "works": [
     {
      "id": "https://openalex.org/W4399934621",
@@ -1455,7 +1451,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2207,
+   "cited_by_count": 2201,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1632,7 +1628,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1721,
+   "cited_by_count": 1718,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1793,7 +1789,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2184,
+   "cited_by_count": 2176,
    "works": [
     {
      "id": "https://openalex.org/W4407280144",
@@ -1969,7 +1965,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7027,
+   "cited_by_count": 7009,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2159,7 +2155,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5599,
+   "cited_by_count": 5549,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2340,7 +2336,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11674,
+   "cited_by_count": 11586,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2437,7 +2433,7 @@
      "title": "Targeting Host–Pathogen Interactions: Strategies, Experimental Assays, and Emerging Approaches for Inhibiting Bacterial and Viral Infections",
      "publication_year": 2026,
      "authors": [
-      "Hussan ibne Shoukani ."
+      "Hussan ibne Shoukani"
      ],
      "venue": "Research Square",
      "abstract": "Host-pathogen interactions are a complex and dynamic biological process that regulates the initiation of infection and its disease process, immune response and therapeutic outcomes. While there has been considerable progress in the development of drugs to treat infectious diseases still represent a major burden in global health and socio-economic outcomes, especially when combined with the effects of antimicrobial resistance (AMR), emerging pathogens, viral evolution and limitations of pathogen-centered treatments. Recent studies have clearly shown that the outcome of infection depends not only on the virulence of the pathogen, but also on complex molecular and cellular interactions between the host and the pathogen at the host-pathogen interface. These interactions engage coordinated mechanisms such as adhesion, receptor engagement, tissue invasion, intracellular trafficking, immune modulation, metabolic adaptation, and dissemination, providing several opportunities for therapeutic intervention. The review aimed to give a comprehensive overview of existing strategies targeting host–pathogen interaction to combat bacterial and viral infections. It covers the molecular mechanism involved in pathogen attachment, receptor – ligand recognition, intracellular survival, replication, quorum sensing and biofilm formation. The review also explores host directed and pathogen directed therapeutic strategies, such as immune modulation, modulation of signaling pathways, neutralizing biologics, antimicrobial peptides, bacteriophage therapy, and gene editing. Further, new technologies like multi-omics, CRISPR, artificial intelligence, synthetic biology, RNA therapeutics and smart biomaterials are highlighted alongside experimental platforms like cell-based assays, high throughput screening, advanced imaging, organoids, organ-on-chip and in vivo infection models to speed up development of next generation anti-infectives."
@@ -2525,7 +2521,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4491,
+   "cited_by_count": 4385,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2678,7 +2674,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2362,
+   "cited_by_count": 2313,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2791,18 +2787,6 @@
      "abstract": "In the rapid development of modern society, microfinance companies are an inevitable product of the economic market demand, and microfinance companies are bound by the relevant laws of China and enjoy the policy support of the state. As an effective supplement to traditional banking financial institutions, microfinance companies, with their flexible mechanisms and efficient services, are increasingly becoming an important force in achieving the goal of financial inclusion. However, due to the lack of supervision, shortage of capital, and excessive risks, microfinance companies have also been deviating from the original purpose of inclusive financial services, such as \"non-farming\" and \"centralization\" of loans. The emergence of the Grameen Bank in the 19th century - a \"bank for the poor\" - broke the original concept. It will be the case study for analysis in this paper. Using the case of Grameen Bank, this paper aims to explore the characteristics and advantages of small lending institutions, analyze whether they are replicable, sustainable and the social significance their existence brings, and make recommendations and prospects for promoting a greater role of microfinance companies in financial inclusion."
     },
     {
-     "id": "https://openalex.org/W7147215170",
-     "doi": "https://doi.org/10.2139/ssrn.4070338",
-     "title": "The Impact of Financial Inclusion Initiatives: A Meta-Analysis",
-     "publication_year": 2022,
-     "authors": [
-      "Ashenafi Biru",
-      "Alemayehu Molla"
-     ],
-     "venue": "SSRN Electronic Journal",
-     "abstract": ""
-    },
-    {
      "id": "https://openalex.org/W7205706030",
      "doi": null,
      "title": "Microfinance impact on borrowers’ poverty in Bangladesh and Malaysia",
@@ -2823,6 +2807,17 @@
      ],
      "venue": "Springer eBooks",
      "abstract": ""
+    },
+    {
+     "id": "https://openalex.org/W3152975015",
+     "doi": null,
+     "title": "Impact evaluation, social performance assessment and standardisation: reflections from microfinance evaluations in Pakistan and Zimbabwe",
+     "publication_year": 2020,
+     "authors": [
+      "Joana Silva Afonso"
+     ],
+     "venue": "RePEc: Research Papers in Economics",
+     "abstract": "Heterogeneity associated with the microfinance and financial inclusion sector discourages the application of ‘one-fits-all’ evaluation models. However, under certain conditions, there can be advantages in adopting a ‘common project approach’ to evaluation. This paper is based on my participation as academic consultant on a project led by the crowdfunding platform Lendwithcare, which aimed to assess the outcomes at client level of two microcredit programmes developed by its partner microfinance institutions in Pakistan and Zimbabwe. Applying qualitative methodologies, including participant-observation and interviews, I analyse the conditions in which some degree of standardisation is feasible, its advantages and limitations and how this experience can add to the knowledge on impact evaluation and social performance assessment in the sector. In doing so, I establish a parallel with previous evaluation projects in the sector, namely the AIMS, Imp-Act and Microfinance for Decent Work projects. The findings show that the approach followed in the Lendwithcare project contributed to change mind-sets regarding evaluation and trigger the process of social performance management in the participating institutions, which had incipient experience in measuring social performance and were not familiar with the evaluation process. It attracted also the attention of other Lendwithcare partner MFIs whose managers showed interest in replicating the process in their institutions."
     }
    ]
   },
@@ -2830,7 +2825,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2838,
+   "cited_by_count": 2732,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2995,7 +2990,7 @@
    "doi": "10.1016/0022-0728(89)80006-3",
    "openalex": "https://openalex.org/W2131132747",
    "is_retracted": false,
-   "cited_by_count": 1442,
+   "cited_by_count": 1430,
    "works": [
     {
      "id": "https://openalex.org/W7240081104",
@@ -3155,7 +3150,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17744,
+   "cited_by_count": 17342,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3313,7 +3308,7 @@
    "doi": "10.1038/nature12968",
    "openalex": "https://openalex.org/W2114648293",
    "is_retracted": true,
-   "cited_by_count": 319,
+   "cited_by_count": 317,
    "works": [
     {
      "id": "https://openalex.org/W7167277592",
@@ -3468,7 +3463,7 @@
    "doi": "10.1126/science.1197258",
    "openalex": "https://openalex.org/W2135819747",
    "is_retracted": true,
-   "cited_by_count": 528,
+   "cited_by_count": 529,
    "works": [
     {
      "id": "https://openalex.org/W7220441062",
@@ -3614,7 +3609,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51659,
+   "cited_by_count": 51258,
    "works": [
     {
      "id": "https://openalex.org/W7247663900",
@@ -3789,7 +3784,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17615,
+   "cited_by_count": 17554,
    "works": [
     {
      "id": "https://openalex.org/W7168261849",
@@ -3988,7 +3983,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 456,
+   "cited_by_count": 455,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4100,7 +4095,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 865,
+   "cited_by_count": 858,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4153,7 +4148,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 428,
+   "cited_by_count": 426,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
@@ -4270,7 +4265,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 510,
+   "cited_by_count": 505,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
@@ -4370,6 +4365,34 @@
    ]
   }
  },
- "discovered": [],
+ "discovered": [
+  {
+   "id": "consumption-ultra-processed-foods-health",
+   "field": "medicine",
+   "topic": "Consumer Attitudes and Food Labeling",
+   "name": "Consumption of ultra-processed foods and health status: a systematic review and meta-analysis",
+   "claim": "Increasing evidence suggests that high consumption of ultra-processed foods (UPF) is associated with an increase in non-communicable diseases, overweight and obesity.",
+   "claim_quoted": true,
+   "original": {
+    "authors": "Giuditta Pagliai, Monica Dinu, Maria Pia Madarena, Marialaura Bonaccio, Licia Iacoviello, Francesco Sofi",
+    "year": 2020,
+    "title": "Consumption of ultra-processed foods and health status: a systematic review and meta-analysis",
+    "venue": "British Journal Of Nutrition",
+    "doi": "10.1017/s0007114520002688",
+    "url": "https://openalex.org/W3049152847"
+   },
+   "query": "\"Consumption of ultra-processed foods and health status: a systematic review and meta-analysis\" replication",
+   "discovered": true,
+   "via": {
+    "authors": "Melissa M. Lane, Elizabeth Gamage, Shutong Du, et al.",
+    "year": 2024,
+    "title": "Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses",
+    "venue": "BMJ",
+    "doi": "10.1136/bmj-2023-077310",
+    "url": "https://openalex.org/W4392600894"
+   },
+   "replications": []
+  }
+ ],
  "errors": []
 }
