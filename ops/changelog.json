@@ -9,12 +9,42 @@
   "external": "a signal from outside (scout finding, funder reply, competitor change)"
  },
  "counts_by_origin": {
-  "agent": 132,
-  "loop": 20,
+  "agent": 133,
+  "loop": 19,
   "owner": 45,
   "system": 3
  },
  "entries": [
+  {
+   "id": "pv-5389ceca0e1f",
+   "at": "2026-12-10T23:31:27Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #4364",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-6cad32016867",
+   "at": "2026-12-10T23:31:25Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "pr",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "spinoff: portfolio tick (#4364)",
+   "affected": [
+    "ops",
+    "site",
+    "spinoffs"
+   ],
+   "effect": "kept"
+  },
   {
    "id": "pv-edc5b506897d",
    "at": "2026-12-09T21:41:34Z",
@@ -3217,39 +3247,6 @@
    "summary": "feat(checks): refuse executor PRs that only undo main's last day (ZHC-R13) (#2690)",
    "affected": [
     ".github",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-57f421edd7a7",
-   "at": "2026-11-27T09:02:43Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(checks): tests-protected guard (ZHC-R11) (#2689)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-2e83c6e7f425",
-   "at": "2026-11-27T08:58:18Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "fix(executor): carry the trailers into the squash merge (ZHC-R7) (#2688)",
-   "affected": [
     "doctrine",
     "foundation",
     "tests"
