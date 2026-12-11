@@ -1,0 +1,14 @@
+{
+  "id": "Q-RECUR-1a178dbf2a",
+  "title": "Q-RECUR-1a178dbf2a: quota-governor recurred 2x: d growth it breach ai neurons kind ai neurons neurons limit cost level of",
+  "body": "**Owner:** executor\n**Trigger:** the failure miner files it after every merge and daily\n**Done check:** cmd:python3 -m foundation failmine --probe 1a178dbf2a\n**Closing probe:** cmd:python3 -m foundation failmine --probe 1a178dbf2a\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** closing the events without removing their cause; other failure classes\n**Status:** open\n\nRecurring failure, class `quota-governor`, seen 2 times (open 2, last 2026-12-10T21:42:21Z).\nSignature: d growth it breach ai neurons kind ai neurons neurons limit cost level of\nEvents: audit-d1-growth-2026-12-09T19:47:29Z, audit-d1-growth-2026-12-10T21:42:21Z\nRoot cause (5 whys): a fixed cap refuses work instead of throttling against measured spend\nOwning mechanism: seed/worker/src/budget.js soft throttle\nSeen twice: the last fix did not hold. Change the approach, do not repeat the fix.\n\n**Closing probe:** cmd:python3 -m foundation failmine --probe 1a178dbf2a\n",
+  "labels": [
+    "audit",
+    "mutate",
+    "agent-ready",
+    "p1",
+    "raises-self"
+  ],
+  "milestone": "Now",
+  "workstream": "Failure modes"
+}
