@@ -1295,6 +1295,42 @@
    "arm": "shipped",
    "kind": "event",
    "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-100583259cba",
+   "date": "2026-12-11",
+   "text": "Shipped by the system itself: Show k to three figures with who drove the deploys (CRIT-HEADLINE-1). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-4075d8c18cc0",
+   "date": "2026-12-11",
+   "text": "Shipped by the system itself: The knowledge-graph pass reads the graph once instead of four times. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-81b07e2c82f0",
+   "date": "2026-12-11",
+   "text": "Shipped by the system itself: The backup drill skips the boot proof's scratch databases. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-c96027b176f4",
+   "date": "2026-12-11",
+   "text": "Shipped by the system itself: Do not adopt a PR as ci-failed for the lane's own run or the fallback gate (NOT-A-VERDICT-1). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }
