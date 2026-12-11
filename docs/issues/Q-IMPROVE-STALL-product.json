@@ -1,0 +1,15 @@
+{
+  "id": "Q-IMPROVE-STALL-product",
+  "title": "Q-IMPROVE-STALL-product: product manager landed no improvement in 7 days",
+  "body": "**Owner:** product-manager\n**Trigger:** improve --run\n**Done check:** cmd:python3 -m foundation improve --probe tier:product\n**Prediction:** product_merges >= 1 within 168 h\n**Status:** open\n\nNo merge on main matched this tier's evidence pattern in 7 days. Take the highest-value item for this tier from the queue and ship it; if the queue holds none, file one from doctrine/improve.json.\n\n**Closing probe:** cmd:python3 -m foundation improve --probe tier:product\n",
+  "labels": [
+    "p0",
+    "agent-ready",
+    "role:product-manager",
+    "growth",
+    "improve",
+    "stall"
+  ],
+  "milestone": "Now",
+  "workstream": "Growth"
+}
