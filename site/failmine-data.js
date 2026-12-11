@@ -2,20 +2,20 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const FAILMINE = {
  "schema": "ultrastable-failmine/1",
- "at": "2026-12-10T21:20:22Z",
- "events": 609,
- "open": 137,
- "signatures": 213,
- "recurrence_rate": 0.65,
- "mttr_hours_mean": 83.6,
+ "at": "2026-12-11T22:24:07Z",
+ "events": 619,
+ "open": 146,
+ "signatures": 218,
+ "recurrence_rate": 0.648,
+ "mttr_hours_mean": 85.3,
  "mttr_hours_median": 26.0,
- "remediated": 472,
+ "remediated": 473,
  "classes": [
   {
    "class": "pr-stuck",
-   "events": 174,
-   "open": 1,
-   "signatures": 4,
+   "events": 175,
+   "open": 2,
+   "signatures": 5,
    "root_cause": "nothing server-side owns the PR after the session that opened it ends",
    "owner": "seed/worker/src/sweeper.js lane",
    "failure_mode": "fm-waiting-on-person"
@@ -31,18 +31,18 @@ export const FAILMINE = {
   },
   {
    "class": "ci-red",
-   "events": 128,
-   "open": 28,
-   "signatures": 100,
+   "events": 130,
+   "open": 29,
+   "signatures": 101,
    "root_cause": "a change merged or main moved while a check was red",
    "owner": "foundation/redmain.py",
    "failure_mode": "fm-tests-red"
   },
   {
    "class": "other",
-   "events": 54,
-   "open": 53,
-   "signatures": 44,
+   "events": 58,
+   "open": 57,
+   "signatures": 47,
    "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
    "owner": "foundation/failmine.py",
    "failure_mode": null
@@ -58,8 +58,8 @@ export const FAILMINE = {
   },
   {
    "class": "loop-stalled",
-   "events": 29,
-   "open": 23,
+   "events": 30,
+   "open": 24,
    "signatures": 22,
    "root_cause": "a loop has one trigger and that trigger did not fire",
    "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
@@ -67,8 +67,8 @@ export const FAILMINE = {
   },
   {
    "class": "quota-governor",
-   "events": 26,
-   "open": 22,
+   "events": 28,
+   "open": 24,
    "signatures": 18,
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "seed/worker/src/budget.js soft throttle",
@@ -209,15 +209,16 @@ export const FAILMINE = {
    "sig": "5585760d42",
    "class": "ci-red",
    "signature": "pr age bound open closable stale unmeasured",
-   "count": 5,
-   "open": 5,
-   "last": "2026-12-05T15:02:44Z",
+   "count": 6,
+   "open": 6,
+   "last": "2026-12-10T21:42:24Z",
    "ids": [
     "audit-pr-age-bound-2026-11-27T15:54:05Z",
     "audit-pr-age-bound-2026-11-28T14:51:59Z",
     "audit-pr-age-bound-2026-11-30T17:46:35Z",
     "audit-pr-age-bound-2026-12-04T06:40:06Z",
-    "audit-pr-age-bound-2026-12-05T15:02:44Z"
+    "audit-pr-age-bound-2026-12-05T15:02:44Z",
+    "audit-pr-age-bound-2026-12-10T21:42:24Z"
    ],
    "disposition": "incident"
   },
@@ -372,6 +373,20 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
+   "sig": "e265c027dc",
+   "class": "loop-stalled",
+   "signature": "seed autonomous evidence failing watchdog gh failing live changes failing redmain failing tenant deploy",
+   "count": 3,
+   "open": 3,
+   "last": "2026-12-10T21:36:28Z",
+   "ids": [
+    "audit-seed-autonomous-2026-11-27T15:49:23Z",
+    "audit-seed-autonomous-2026-12-08T17:26:08Z",
+    "audit-seed-autonomous-2026-12-10T21:36:28Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "e97143f988",
    "class": "ci-red",
    "signature": "q-audit-discovered failing fail remove the cause in",
@@ -399,6 +414,32 @@ export const FAILMINE = {
    "disposition": "mutate"
   },
   {
+   "sig": "1a178dbf2a",
+   "class": "quota-governor",
+   "signature": "d growth it breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-10T21:42:21Z",
+   "ids": [
+    "audit-d1-growth-2026-12-09T19:47:29Z",
+    "audit-d1-growth-2026-12-10T21:42:21Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
+   "sig": "4cc1df62af",
+   "class": "other",
+   "signature": "selftest data site feed data js generated h ago limit h frozen its generator",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-10T21:38:36Z",
+   "ids": [
+    "audit-selftest-data-2026-11-25T21:05:50Z",
+    "audit-selftest-data-2026-12-10T21:38:36Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
    "sig": "b3028d8103",
    "class": "other",
    "signature": "stewardship live ger infrastructure manager is late monitor manager portfolio manager is late monitor",
@@ -412,6 +453,19 @@ export const FAILMINE = {
    "disposition": "mutate"
   },
   {
+   "sig": "b8c05d241d",
+   "class": "quota-governor",
+   "signature": "cost runaway it breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-10T21:42:21Z",
+   "ids": [
+    "audit-cost-runaway-2026-12-09T19:47:29Z",
+    "audit-cost-runaway-2026-12-10T21:42:21Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
    "sig": "c706da2f45",
    "class": "other",
    "signature": "temporal drift eline of a day x hotspot file site saydo data js stood",
@@ -421,19 +475,6 @@ export const FAILMINE = {
    "ids": [
     "audit-temporal-drift-2026-11-27T15:49:00Z",
     "audit-temporal-drift-2026-11-28T14:46:08Z"
-   ],
-   "disposition": "mutate"
-  },
-  {
-   "sig": "e265c027dc",
-   "class": "loop-stalled",
-   "signature": "seed autonomous evidence failing watchdog gh failing live changes failing redmain failing tenant deploy",
-   "count": 2,
-   "open": 2,
-   "last": "2026-12-08T17:26:08Z",
-   "ids": [
-    "audit-seed-autonomous-2026-11-27T15:49:23Z",
-    "audit-seed-autonomous-2026-12-08T17:26:08Z"
    ],
    "disposition": "mutate"
   },
@@ -464,11 +505,14 @@ export const FAILMINE = {
   "Q-RECUR-55856f7a43",
   "Q-RECUR-a3ea1bd830",
   "Q-RECUR-d9352b321a",
+  "Q-RECUR-e265c027dc",
   "Q-RECUR-e97143f988",
   "Q-RECUR-0ecea46bd1",
+  "Q-RECUR-1a178dbf2a",
+  "Q-RECUR-4cc1df62af",
   "Q-RECUR-b3028d8103",
+  "Q-RECUR-b8c05d241d",
   "Q-RECUR-c706da2f45",
-  "Q-RECUR-e265c027dc",
   "Q-RECUR-e658c3525e"
  ]
 };
