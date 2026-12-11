@@ -211,7 +211,7 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: 1224 failures in a row, 21 in the last 3 days against 1066 in the 14 before",
+   "evidence": "all: 1232 failures in a row, 24 in the last 3 days against 990 in the 14 before",
    "prediction": "ledger:clocks:all has no failure in its next 3 events within 7 days",
    "files": [
     "foundation/clock.py"
@@ -219,8 +219,8 @@
    "last_good": "add800e814fc",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 17,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 18,
    "item": "Q-TEMPORAL-67d6a95a40",
    "reopened": 0
   },
@@ -231,7 +231,7 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "pr-outcome: last event 193 h ago, it used to arrive every 1.8 h (105.0 intervals)",
+   "evidence": "pr-outcome: last event 217 h ago, it used to arrive every 1.8 h (118.5 intervals)",
    "prediction": "ledger:executor:pr-outcome records an event within 7 days",
    "files": [
     "foundation/executor.py"
@@ -239,8 +239,8 @@
    "last_good": "03a93b09bd0a",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 17,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 18,
    "item": "Q-TEMPORAL-4f9b20023a",
    "reopened": 0
   },
@@ -381,12 +381,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "943f75b1630e",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-04T14:48:02Z",
    "last_seen": "2026-12-10T22:35:44Z",
    "runs": 7,
    "item": "Q-TEMPORAL-bfbb87dc25-r2",
-   "reopened": 2
+   "reopened": 2,
+   "settled_at": "2026-12-11T23:25:38Z"
   },
   "381e97ef1d": {
    "id": "381e97ef1d",
@@ -401,12 +402,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "943f75b1630e",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-04T14:48:02Z",
    "last_seen": "2026-12-10T22:35:44Z",
    "runs": 7,
    "item": "Q-TEMPORAL-381e97ef1d-r2",
-   "reopened": 2
+   "reopened": 2,
+   "settled_at": "2026-12-11T23:25:38Z"
   },
   "458cb625ba": {
    "id": "458cb625ba",
@@ -442,12 +444,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "943f75b1630e",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-04T14:48:02Z",
    "last_seen": "2026-12-10T22:35:44Z",
    "runs": 7,
    "item": "Q-TEMPORAL-b2caf01433-r2",
-   "reopened": 2
+   "reopened": 2,
+   "settled_at": "2026-12-11T23:25:38Z"
   },
   "e127ef84b4": {
    "id": "e127ef84b4",
@@ -462,12 +465,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "943f75b1630e",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-04T14:48:02Z",
    "last_seen": "2026-12-10T22:35:44Z",
    "runs": 7,
    "item": "Q-TEMPORAL-e127ef84b4-r2",
-   "reopened": 2
+   "reopened": 2,
+   "settled_at": "2026-12-11T23:25:38Z"
   },
   "9a81e17b01": {
    "id": "9a81e17b01",
@@ -482,12 +486,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "943f75b1630e",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-04T14:48:02Z",
    "last_seen": "2026-12-10T22:35:44Z",
    "runs": 7,
    "item": "Q-TEMPORAL-9a81e17b01-r2",
-   "reopened": 2
+   "reopened": 2,
+   "settled_at": "2026-12-11T23:25:38Z"
   },
   "c9d655385f": {
    "id": "c9d655385f",
@@ -502,12 +507,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "943f75b1630e",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-04T14:48:02Z",
    "last_seen": "2026-12-10T22:35:44Z",
    "runs": 7,
    "item": "Q-TEMPORAL-c9d655385f-r2",
-   "reopened": 2
+   "reopened": 2,
+   "settled_at": "2026-12-11T23:25:38Z"
   },
   "8fd50318d7": {
    "id": "8fd50318d7",
@@ -535,7 +541,7 @@
    "area": "site",
    "advocate": "uiux-manager",
    "severity": "watch",
-   "evidence": "site/saydo-data.js edited 21 times in 3 days (outside generated and ledger paths)",
+   "evidence": "site/saydo-data.js edited 24 times in 3 days (outside generated and ledger paths)",
    "prediction": "site/saydo-data.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "site/saydo-data.js"
@@ -543,8 +549,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-23T18:00:44Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 16,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 17,
    "item": "Q-TEMPORAL-2ce384e48d",
    "reopened": 0
   },
@@ -696,7 +702,7 @@
    "area": "site",
    "advocate": "uiux-manager",
    "severity": "watch",
-   "evidence": "site/balance-data.js edited 432 times in 3 days (outside generated and ledger paths)",
+   "evidence": "site/balance-data.js edited 435 times in 3 days (outside generated and ledger paths)",
    "prediction": "site/balance-data.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "site/balance-data.js"
@@ -704,8 +710,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-03T07:10:47Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 8,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 9,
    "item": "Q-TEMPORAL-3cb24e3833-r1",
    "reopened": 1
   },
@@ -781,12 +787,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "943f75b1630e",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-04T14:48:02Z",
    "last_seen": "2026-12-10T22:35:44Z",
    "runs": 7,
    "item": "Q-TEMPORAL-d18b87ccc8-r2",
-   "reopened": 2
+   "reopened": 2,
+   "settled_at": "2026-12-11T23:25:38Z"
   },
   "3b2c4e015c": {
    "id": "3b2c4e015c",
@@ -801,12 +808,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "943f75b1630e",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-04T14:48:02Z",
    "last_seen": "2026-12-10T22:35:44Z",
    "runs": 7,
    "item": "Q-TEMPORAL-3b2c4e015c-r1",
-   "reopened": 1
+   "reopened": 1,
+   "settled_at": "2026-12-11T23:25:38Z"
   },
   "25d570cacc": {
    "id": "25d570cacc",
@@ -863,12 +871,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "943f75b1630e",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-04T14:48:02Z",
    "last_seen": "2026-12-10T22:35:44Z",
    "runs": 7,
    "item": "Q-TEMPORAL-88c0706bc7-r1",
-   "reopened": 1
+   "reopened": 1,
+   "settled_at": "2026-12-11T23:25:38Z"
   },
   "9619cff97e": {
    "id": "9619cff97e",
@@ -883,12 +892,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "943f75b1630e",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-04T14:48:02Z",
    "last_seen": "2026-12-10T22:35:44Z",
    "runs": 7,
    "item": "Q-TEMPORAL-9619cff97e-r1",
-   "reopened": 1
+   "reopened": 1,
+   "settled_at": "2026-12-11T23:25:38Z"
   },
   "3396753039": {
    "id": "3396753039",
@@ -918,14 +928,14 @@
    "area": "agents",
    "advocate": "org-designer",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 36 in the 14 days before (2.6 a day)",
+   "evidence": "untouched: 0 commits in 3 days after 35 in the 14 days before (2.5 a day)",
    "prediction": "area agents gets at least 4 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:21Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 9,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 10,
    "item": "Q-TEMPORAL-ec78027dc6",
    "reopened": 0
   },
@@ -961,8 +971,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:21Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 9,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 10,
    "item": "Q-TEMPORAL-8cb349a8da",
    "reopened": 0
   },
@@ -1032,19 +1042,18 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: last event 17 h ago, it used to arrive every 1.0 h (17.0 intervals)",
+   "evidence": "all: last event 6 h ago, it used to arrive every 1.0 h (6.5 intervals)",
    "prediction": "ledger:clocks:all records an event within 7 days",
    "files": [
     "foundation/clock.py"
    ],
-   "last_good": "945e9c135002",
-   "status": "settled",
-   "first_seen": "2026-12-08T18:18:22Z",
-   "last_seen": "2026-12-08T18:18:22Z",
+   "last_good": "e5225d036680",
+   "status": "open",
+   "first_seen": "2026-12-11T23:25:38Z",
+   "last_seen": "2026-12-11T23:25:38Z",
    "runs": 1,
-   "item": null,
-   "reopened": 2,
-   "settled_at": "2026-12-09T20:53:13Z"
+   "item": "Q-TEMPORAL-432324dde7-r3",
+   "reopened": 3
   },
   "565954a861": {
    "id": "565954a861",
@@ -1080,8 +1089,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-05T15:35:14Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 6,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 7,
    "item": "Q-TEMPORAL-01bb7480cb",
    "reopened": 0
   },
@@ -1092,14 +1101,14 @@
    "area": "doctrine",
    "advocate": "portfolio-manager",
    "severity": "act",
-   "evidence": "decay: 2 commits in 3 days after 547 in the 14 days before (39.1 a day)",
-   "prediction": "area doctrine gets at least 59 commits in 3 days within 7 days",
+   "evidence": "decay: 1 commits in 3 days after 544 in the 14 days before (38.9 a day)",
+   "prediction": "area doctrine gets at least 58 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 5,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 6,
    "item": "Q-TEMPORAL-4eb2027adb",
    "reopened": 0
   },
@@ -1110,14 +1119,14 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 166 in the 14 days before (11.9 a day)",
+   "evidence": "untouched: 0 commits in 3 days after 165 in the 14 days before (11.8 a day)",
    "prediction": "area foundation gets at least 18 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 5,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 6,
    "item": "Q-TEMPORAL-eddc2d4d36",
    "reopened": 0
   },
@@ -1134,8 +1143,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 5,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 6,
    "item": "Q-TEMPORAL-99dc558093",
    "reopened": 0
   },
@@ -1152,8 +1161,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 5,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 6,
    "item": "Q-TEMPORAL-1408ef2fde",
    "reopened": 0
   },
@@ -1164,14 +1173,14 @@
    "area": "seed",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 116 in the 14 days before (8.3 a day)",
+   "evidence": "untouched: 0 commits in 3 days after 115 in the 14 days before (8.2 a day)",
    "prediction": "area seed gets at least 12 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 5,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 6,
    "item": "Q-TEMPORAL-a0b27a446a",
    "reopened": 0
   },
@@ -1182,14 +1191,14 @@
    "area": "tests",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 201 in the 14 days before (14.4 a day)",
-   "prediction": "area tests gets at least 22 commits in 3 days within 7 days",
+   "evidence": "untouched: 0 commits in 3 days after 200 in the 14 days before (14.3 a day)",
+   "prediction": "area tests gets at least 21 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:47Z",
-   "last_seen": "2026-12-10T22:35:44Z",
-   "runs": 5,
+   "last_seen": "2026-12-11T23:25:38Z",
+   "runs": 6,
    "item": "Q-TEMPORAL-2608a16438",
    "reopened": 0
   }
@@ -1682,6 +1691,86 @@
    "first_seen": "2026-12-08T18:18:22Z",
    "settled_at": "2026-12-09T20:53:13Z",
    "runs": 1
+  },
+  {
+   "id": "bfbb87dc25",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-agents",
+   "first_seen": "2026-12-04T14:48:02Z",
+   "settled_at": "2026-12-11T23:25:38Z",
+   "runs": 7
+  },
+  {
+   "id": "381e97ef1d",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-dashboard",
+   "first_seen": "2026-12-04T14:48:02Z",
+   "settled_at": "2026-12-11T23:25:38Z",
+   "runs": 7
+  },
+  {
+   "id": "b2caf01433",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-site",
+   "first_seen": "2026-12-04T14:48:02Z",
+   "settled_at": "2026-12-11T23:25:38Z",
+   "runs": 7
+  },
+  {
+   "id": "e127ef84b4",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-tenants",
+   "first_seen": "2026-12-04T14:48:02Z",
+   "settled_at": "2026-12-11T23:25:38Z",
+   "runs": 7
+  },
+  {
+   "id": "9a81e17b01",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-tick",
+   "first_seen": "2026-12-04T14:48:02Z",
+   "settled_at": "2026-12-11T23:25:38Z",
+   "runs": 7
+  },
+  {
+   "id": "c9d655385f",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-unlearn",
+   "first_seen": "2026-12-04T14:48:02Z",
+   "settled_at": "2026-12-11T23:25:38Z",
+   "runs": 7
+  },
+  {
+   "id": "d18b87ccc8",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-open-questions",
+   "first_seen": "2026-12-04T14:48:02Z",
+   "settled_at": "2026-12-11T23:25:38Z",
+   "runs": 7
+  },
+  {
+   "id": "3b2c4e015c",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-spinoffs",
+   "first_seen": "2026-12-04T14:48:02Z",
+   "settled_at": "2026-12-11T23:25:38Z",
+   "runs": 7
+  },
+  {
+   "id": "88c0706bc7",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-base-rates",
+   "first_seen": "2026-12-04T14:48:02Z",
+   "settled_at": "2026-12-11T23:25:38Z",
+   "runs": 7
+  },
+  {
+   "id": "9619cff97e",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-what-works",
+   "first_seen": "2026-12-04T14:48:02Z",
+   "settled_at": "2026-12-11T23:25:38Z",
+   "runs": 7
   }
  ]
 }

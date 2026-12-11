@@ -1,0 +1,12 @@
+{
+  "id": "Q-TEMPORAL-432324dde7-r3",
+  "title": "Q-TEMPORAL-432324dde7-r3: stopped loop: ledger:clocks:all",
+  "body": "**Owner:** operations\n**Trigger:** executor tick, driver order\n**Done check:** cmd:python3 -m foundation temporal --settled 432324dde7\n**Status:** open\n\nTemporal loop finding (stopped_loop) in foundation: all: last event 6 h ago, it used to arrive every 1.0 h (6.5 intervals). Seen in 1 runs since 2026-12-11T23:25:38Z. Advocate: operations.\n\nRun the loop by hand, read why it stopped, fix the cause and make it fire again. `python3 -m foundation pathfinder --regress` lists the commits since it last worked.\n\nFiles: foundation/clock.py.\n\nPrediction: ledger:clocks:all records an event within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 432324dde7` recomputes it from the repository's own history).\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation temporal --settled 432324dde7.",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "temporal"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}

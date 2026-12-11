@@ -173,7 +173,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (21.5 d)",
+   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (22.5 d)",
    "prediction": "untouched briefs fall below 1 within 7 days",
    "files": [
     "ledger/briefs/child-survival-SLB.md",
@@ -183,8 +183,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-26T16:51:39Z",
-   "last_seen": "2026-12-10T22:35:43Z",
-   "runs": 14,
+   "last_seen": "2026-12-11T23:25:37Z",
+   "runs": 15,
    "item": "Q-TEMPORAL-3477ae4eee",
    "reopened": 0
   },
@@ -279,7 +279,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (20.3 d)",
+   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (21.3 d)",
    "prediction": "untouched candidate-problems fall below 0 within 7 days",
    "files": [
     "ledger/problem-bank.json"
@@ -287,8 +287,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-27T16:37:30Z",
-   "last_seen": "2026-12-10T22:35:43Z",
-   "runs": 13,
+   "last_seen": "2026-12-11T23:25:37Z",
+   "runs": 14,
    "item": "Q-TEMPORAL-932e9c4a09",
    "reopened": 0
   },
@@ -326,8 +326,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-05T15:35:10Z",
-   "last_seen": "2026-12-10T22:35:43Z",
-   "runs": 6,
+   "last_seen": "2026-12-11T23:25:37Z",
+   "runs": 7,
    "item": "Q-TEMPORAL-7cddbbbd11-r1",
    "reopened": 1
   },
@@ -416,7 +416,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "watch",
-   "evidence": "ledger/plans.json edited 13 times in 3 days (outside generated and ledger paths)",
+   "evidence": "ledger/plans.json edited 10 times in 3 days (outside generated and ledger paths)",
    "prediction": "ledger/plans.json is edited at most 5 times in 3 days within 7 days",
    "files": [
     "ledger/plans.json"
@@ -424,8 +424,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:19Z",
-   "last_seen": "2026-12-10T22:35:43Z",
-   "runs": 9,
+   "last_seen": "2026-12-11T23:25:37Z",
+   "runs": 10,
    "item": "Q-TEMPORAL-00ac02213d",
    "reopened": 0
   },
@@ -457,7 +457,7 @@
    "area": "worker",
    "advocate": "operations",
    "severity": "watch",
-   "evidence": "worker/src/links.gen.js edited 13 times in 3 days (outside generated and ledger paths)",
+   "evidence": "worker/src/links.gen.js edited 10 times in 3 days (outside generated and ledger paths)",
    "prediction": "worker/src/links.gen.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "worker/src/links.gen.js"
@@ -465,8 +465,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-02T02:18:19Z",
-   "last_seen": "2026-12-10T22:35:43Z",
-   "runs": 9,
+   "last_seen": "2026-12-11T23:25:37Z",
+   "runs": 10,
    "item": "Q-TEMPORAL-ff8f1fd5c0",
    "reopened": 0
   },
@@ -496,14 +496,14 @@
    "area": "data",
    "advocate": "product-manager",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 39 in the 14 days before (2.8 a day)",
+   "evidence": "untouched: 0 commits in 3 days after 38 in the 14 days before (2.7 a day)",
    "prediction": "area data gets at least 4 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:43Z",
-   "last_seen": "2026-12-10T22:35:43Z",
-   "runs": 5,
+   "last_seen": "2026-12-11T23:25:37Z",
+   "runs": 6,
    "item": "Q-TEMPORAL-63f101a225",
    "reopened": 0
   },
@@ -514,7 +514,7 @@
    "area": "ledger",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: last event 218 h ago, it used to arrive every 23.6 h (9.2 intervals)",
+   "evidence": "all: last event 242 h ago, it used to arrive every 23.6 h (10.2 intervals)",
    "prediction": "ledger:cycles:all records an event within 7 days",
    "files": [
     ".github/workflows/cycle.yml"
@@ -522,8 +522,8 @@
    "last_good": "77aafc02755e",
    "status": "open",
    "first_seen": "2026-12-06T15:38:43Z",
-   "last_seen": "2026-12-10T22:35:43Z",
-   "runs": 5,
+   "last_seen": "2026-12-11T23:25:37Z",
+   "runs": 6,
    "item": "Q-TEMPORAL-64a961a37f",
    "reopened": 0
   }
