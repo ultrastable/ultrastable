@@ -3909,3 +3909,5 @@
 {"age_days": 15.4, "at": "2026-12-11T01:45:30Z", "disposition": "shelved", "evidence": "open 370.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-11T03:44:50Z", "disposition": "shelved", "evidence": "open 6.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-AUDIT-static-content", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-11T03:44:50Z", "disposition": "shelved", "evidence": "open 6.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-RECUR-0ecea46bd1", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.3, "at": "2026-12-11T04:45:48Z", "disposition": "shelved", "evidence": "open 6.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TEMPORAL-2608a16438", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.3, "at": "2026-12-11T04:45:48Z", "disposition": "shelved", "evidence": "open 6.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-TEMPORAL-a0b27a446a", "rule": "ttl", "status_before": "open"}
