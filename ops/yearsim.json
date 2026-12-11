@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:15:53Z",
+ "at": "2026-12-11T00:09:52Z",
  "days": 730,
  "drills": {
   "actions-billing": {
@@ -377,12 +377,12 @@
  "strict": {
   "capacity_year_p50": 0.578,
   "killers": {
-   "domain-renewal": 81,
-   "token-revoked": 119
+   "domain-renewal": 80,
+   "token-revoked": 120
   },
   "p10": 35,
   "p50": 279,
-  "p90": 335,
+  "p90": 334,
   "survive_year": 0.0
  },
  "target_days": 365
