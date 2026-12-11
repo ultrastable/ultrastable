@@ -1,0 +1,11 @@
+{
+  "id": "Q-ISSUE-practical-solutions-328",
+  "title": "Q-ISSUE-practical-solutions-328: Impact: what keeps \"Subsidise hygienic latrines for the poorest households, alongside community mobilisation\" from ready to implement",
+  "body": "**Owner:** executor\n**Trigger:** issueloop, daily\n**Done check:** cmd:python3 -m foundation issueloop --closed ultrastable/practical-solutions#328\n**Closing probe:** cmd:python3 -m foundation issueloop --closed ultrastable/practical-solutions#328\n**Prediction:** item_open <= 0 within 336 h\n**Out of scope:** other issues in the repository; deleting or loosening the issue's own probe to make it pass\n**Status:** open\n\nISSUE-LOOP-1: ultrastable/practical-solutions#328 (Impact: what keeps \"Subsidise hygienic latrines for the poorest households, alongside community mobilisation\" from ready to implement) is unprobed: no probe line in the body. Fix it in code and close it, or add a `Closing probe:` line the loop can run (file, grep, allow-listed cmd, or GET url expect \"text\").\n\nsize: S\n",
+  "labels": [
+    "p2",
+    "agent-ready"
+  ],
+  "milestone": "Now",
+  "workstream": "Issues"
+}
