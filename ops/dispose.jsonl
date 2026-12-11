@@ -3929,3 +3929,5 @@
 {"age_days": 19.1, "at": "2026-12-11T17:05:53Z", "disposition": "shelved", "evidence": "open 459.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-open-questions", "rule": "ttl", "status_before": "open"}
 {"age_days": 16.0, "at": "2026-12-11T17:05:53Z", "disposition": "shelved", "evidence": "open 385.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 16.1, "at": "2026-12-11T17:05:53Z", "disposition": "shelved", "evidence": "open 385.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.8, "at": "2026-12-11T20:04:29Z", "disposition": "shelved", "evidence": "open 19.9 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-practical-solutions-327", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.8, "at": "2026-12-11T20:04:29Z", "disposition": "shelved", "evidence": "open 19.9 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-practical-solutions-328", "rule": "ttl", "status_before": "open"}
