@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T01:50:35Z",
+ "at": "2026-12-11T17:00:22Z",
  "gaps": 7,
  "match_share": 0.987,
  "sources": {
@@ -36,14 +36,6 @@
     "id": "bc5a66faa199",
     "ok": true,
     "said": "Added tests for file_text and is_reach_error with mocked dependencies. (#Q-SELF-untested-function-foundation-publicread-"
-   },
-   {
-    "did": [
-     "actions-budget.json"
-    ],
-    "id": "54d6e57e7d0c",
-    "ok": true,
-    "said": "Implement active hard-limit regulation in free-tier meter config to automatically divert spend on breach and ensure the "
    }
   ],
   "claims": [
@@ -56,10 +48,10 @@
   ],
   "loops": [
    {
-    "detail": "7 of 55 second-order steps kept in 14 days",
+    "detail": "6 of 49 second-order steps kept in 14 days",
     "id": "second-loop-kept",
-    "judged": 55,
-    "kept": 7,
+    "judged": 49,
+    "kept": 6,
     "ok": true
    }
   ],
@@ -1010,7 +1002,7 @@
     "checks": 1,
     "external": [],
     "failing": [
-     "python3 -m foundation dispose --check: an open item is 444.3 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
+     "python3 -m foundation dispose --check: an open item is 459.4 hours old, past the 6 hour limit plus two: the fleet pass is not disposing (DISPOSE-1, SLA-8H-1)"
     ],
     "id": "DISPOSE-1",
     "missing": [],
@@ -1079,7 +1071,7 @@
  "summary": {
   "changes": {
    "gaps": 0,
-   "total": 5
+   "total": 4
   },
   "claims": {
    "gaps": 0,
@@ -1098,5 +1090,5 @@
    "total": 2
   }
  },
- "total": 552
+ "total": 551
 }

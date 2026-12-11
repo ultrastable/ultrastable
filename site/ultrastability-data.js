@@ -4,79 +4,79 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": false,
    "value": 0.769
   },
   "owner_interventions": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": true,
    "value": 0
   },
   "research_in_code": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": false,
    "value": 0.673
   },
   "second_loop_keep_rate": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": false,
    "value": 0.167
   },
   "self_shipping": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": false,
    "value": 0.143
   },
   "spec_quality": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": false,
-   "value": 0.741
+   "value": 0.444
   },
   "spend": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": false,
    "value": 2.301
   },
   "stalled_clocks": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": false,
    "value": 6
   },
   "survival_levels": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": true,
    "value": 3
   },
   "ui_findings": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": true,
    "value": 692
   },
   "value": {
-   "at": "2026-12-11T01:48:57Z",
+   "at": "2026-12-11T16:58:47Z",
    "ok": true,
-   "value": 21.73
+   "value": 16.515
   }
  },
  "readiness": {
