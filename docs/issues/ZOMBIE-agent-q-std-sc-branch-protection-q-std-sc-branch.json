@@ -1,0 +1,11 @@
+{
+  "id": "ZOMBIE-agent-q-std-sc-branch-protection-q-std-sc-branch",
+  "title": "ZOMBIE-agent-q-std-sc-branch-protection-q-std-sc-branch: finish or retire agent/Q-STD-SC-Branch-Protection-q-std-sc-branch-protection-openssf-score",
+  "body": "**Owner:** operations\n**Trigger:** session idle 1.9 h (ttl 0.17 h)\n**Status:** open\n\nBranch `agent/Q-STD-SC-Branch-Protection-q-std-sc-branch-protection-openssf-score` at 8751e062df has work main lacks and no live session. Finish it, or supersede it with evidence. Closing probe: `git rev-list --count origin/main..parked/agent/Q-STD-SC-Branch-Protection-q-std-sc-branch-protection-openssf-score` is 0 or the work is merged. The reaper parked the branch as parked/agent/Q-STD-SC-Branch-Protection-q-std-sc-branch-protection-openssf-score; the sha above holds the work.",
+  "labels": [
+    "role:operations",
+    "ws:sessions"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}

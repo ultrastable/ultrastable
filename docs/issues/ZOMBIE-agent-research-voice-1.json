@@ -1,0 +1,11 @@
+{
+  "id": "ZOMBIE-agent-research-voice-1",
+  "title": "ZOMBIE-agent-research-voice-1: finish or retire agent/RESEARCH-VOICE-1",
+  "body": "**Owner:** operations\n**Trigger:** session idle 6.1 h (ttl 0.17 h)\n**Status:** open\n\nBranch `agent/RESEARCH-VOICE-1` at 9d0a8b08e1 has work main lacks and no live session. Finish it, or supersede it with evidence. Closing probe: `git rev-list --count origin/main..parked/agent/RESEARCH-VOICE-1` is 0 or the work is merged. The reaper parked the branch as parked/agent/RESEARCH-VOICE-1; the sha above holds the work.",
+  "labels": [
+    "role:operations",
+    "ws:sessions"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}

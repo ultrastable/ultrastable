@@ -1,7 +1,6 @@
 {
- "infrastructure-manager": 1.5,
- "operations": 2.0,
- "org-designer": 1.25,
- "portfolio-manager": 1.25,
- "research-publisher": 1.25
+ "funding-manager": 1.25,
+ "operations": 1.25,
+ "project-manager": 1.25,
+ "uiux-manager": 0.75
 }
