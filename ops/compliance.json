@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:15:58+00:00",
+ "at": "2026-12-11T23:49:28+00:00",
  "audited": 17,
  "compliant": 11,
  "components": [
@@ -122,6 +122,8 @@
   {
    "action": "push-failed",
    "files": [
+    "wrote .github/workflows/ci.yml",
+    "wrote .github/workflows/vendor-sync.yml",
     "vendored doctrine/tenant-repos.json -> vendor/ultrastable/doctrine/tenant-repos.json",
     "vendored doctrine/topology.json -> vendor/ultrastable/doctrine/topology.json",
     "vendored doctrine/tenant-standard.json -> vendor/ultrastable/tenant-standard.json",
