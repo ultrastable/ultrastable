@@ -4109,3 +4109,4 @@
 {"age_days": 20.4, "at": "2026-12-12T22:53:56Z", "disposition": "shelved", "evidence": "open 489.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-open-questions", "rule": "ttl", "status_before": "open"}
 {"age_days": 17.3, "at": "2026-12-12T22:53:56Z", "disposition": "shelved", "evidence": "open 415.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 17.3, "at": "2026-12-12T22:53:56Z", "disposition": "shelved", "evidence": "open 415.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
+{"age_days": 11.0, "at": "2026-12-12T23:03:28Z", "disposition": "shelved", "evidence": "open 263.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
