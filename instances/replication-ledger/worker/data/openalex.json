@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-11T22:25:05.168Z",
+ "generated_at": "2026-12-12T21:02:33.965Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6665,
+   "cited_by_count": 6686,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -169,7 +169,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2175,
+   "cited_by_count": 2179,
    "works": [
     {
      "id": "https://openalex.org/W7222897309",
@@ -325,7 +325,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1225,
+   "cited_by_count": 1230,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -487,8 +487,21 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4045,
+   "cited_by_count": 4061,
    "works": [
+    {
+     "id": "https://openalex.org/W7250336706",
+     "doi": "https://doi.org/10.1016/j.poetic.2026.102142",
+     "title": "Culture, cognition, and psychology’s replication crisis: A critical review and bibliometric analysis",
+     "publication_year": 2026,
+     "authors": [
+      "Gordon Brett",
+      "He Wang",
+      "Xinyue Wang"
+     ],
+     "venue": "Poetics",
+     "abstract": ""
+    },
     {
      "id": "https://openalex.org/W7233553129",
      "doi": "https://doi.org/10.63544/jbii.v5i11.286",
@@ -584,17 +597,6 @@
      "abstract": "Across psychology, bold empirical claims often outpace the evidential support on which they rest. The replication crisis has shown that statistical significance alone provides little guidance about what should rationally be believed. To address this gap between results and rhetoric, we introduce the Bayesian audit-a conceptual and normative framework, rather than a new statistical method, for evaluating whether scientific claims are proportionate to the strength of their evidence. The audit proceeds by identifying the claim, specifying priors, translating the empirical evidence into a likelihood-based measure, updating to obtain posterior belief, testing sensitivity, and synthesizing proportional conclusions. Applied to a well-known case in social psychology-the \"elderly priming\" study by Bargh et al. (1996)-the audit reveals that the original finding corresponds to only modest Bayesian evidence (Bayes factor ≈ 3). Under reasonable priors (0.05-0.20), the posterior probability that the effect is genuine remains below 0.5, and replication attempts provide limited additional evidential impact at the level of individual studies. The exercise illustrates how strong theoretical language can emerge from weak evidential shifts and how Bayesian reasoning can realign scientific communication with inferential logic. The framework is particularly relevant for psychological science, where replication failures often reflect over-claiming rather than data absence, and where proportional reasoning can help restore coherence between evidence and belief."
     },
     {
-     "id": "https://openalex.org/W7160647661",
-     "doi": "https://doi.org/10.7146/irtp.v3i1.167376",
-     "title": "The Replication Crisis in Psychology",
-     "publication_year": 2026,
-     "authors": [
-      "Klaus Nielsen"
-     ],
-     "venue": "International Review of Theoretical Psychologies",
-     "abstract": "The replication crisis in psychology is often framed as a methodological failure—an issue of flawed statistical practices, publication bias, and poor experimental design. While these factors undoubtedly play a role, this article argues that the replication crisis is much more than a methodological problem. Psychology’s struggle with replication is not merely a consequence of weak methodologies but a reflection of deeper epistemological, theoretical, historical, political, and institutional challenges within the discipline. In this article, I present five reasons why the replication crisis should be understood as more than just a crisis of methods."
-    },
-    {
      "id": "https://openalex.org/W4389352117",
      "doi": "https://doi.org/10.65864/50gcdoofg6",
      "title": "The Virtues of Lab Experiments",
@@ -610,6 +612,17 @@
      "abstract": "Physical laboratory experiments occupy a key position within experimental economics for a wide range of research questions, offering crucial methodological rigor by ensuring human authenticity, controlling informational conditions, directing interpersonal interactions, ensuring protocol credibility, and reliably administering monetary incentives. These factors contribute to the empirical robustness of experimental findings. The continued advancement of online experimental platforms offers complementary scientific benefits to laboratory experiments, such as lowering costs and increasing sample diversity. We identify and elaborate on specific research questions for which laboratory-based methods offer clear scientific advantages, emphasizing their ability to yield precise, insightful, and replicable data."
     },
     {
+     "id": "https://openalex.org/W7160647661",
+     "doi": "https://doi.org/10.7146/irtp.v3i1.167376",
+     "title": "The Replication Crisis in Psychology",
+     "publication_year": 2026,
+     "authors": [
+      "Klaus Nielsen"
+     ],
+     "venue": "International Review of Theoretical Psychologies",
+     "abstract": "The replication crisis in psychology is often framed as a methodological failure—an issue of flawed statistical practices, publication bias, and poor experimental design. While these factors undoubtedly play a role, this article argues that the replication crisis is much more than a methodological problem. Psychology’s struggle with replication is not merely a consequence of weak methodologies but a reflection of deeper epistemological, theoretical, historical, political, and institutional challenges within the discipline. In this article, I present five reasons why the replication crisis should be understood as more than just a crisis of methods."
+    },
+    {
      "id": "https://openalex.org/W7154113399",
      "doi": "https://doi.org/10.1093/9780198960614.003.0005",
      "title": "How the Unconscious Thinks",
@@ -619,17 +632,6 @@
      ],
      "venue": "Oxford University Press eBooks",
      "abstract": "Chapter 5 examines research on unconscious mental states and processes, starting with the emergence of the ‘cognitive unconscious’ during the 1990s. The chapter reviews the developments of doubts about initial claims regarding implicit perceptions and attitudes, particularly the ability of implicit attitude measures to tap unconscious prejudices. It covers the troubled history of how social priming research became one of the prominent examples of the replication crisis in psychology. Its central focus is on debates about the extent to which automaticity and unconscious biases dominate judgements and decisions, to the detriment of autonomy. The setting for these debates is the emergence of ‘dual systems’ models of cognition, wherein ‘System 1’ operates automatically and quickly while ‘System 2’ operates in a deliberative style and with a sense of voluntary control. Chapter 5 concludes with a brief overview of lay beliefs about how the unconscious thinks."
-    },
-    {
-     "id": "https://openalex.org/W7134281351",
-     "doi": "https://doi.org/10.1007/978-3-031-70581-6_122-1",
-     "title": "Replication Crisis",
-     "publication_year": 2026,
-     "authors": [
-      "Klaus Nielsen"
-     ],
-     "venue": "Springer eBooks",
-     "abstract": ""
     }
    ]
   },
@@ -637,8 +639,49 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42256,
+   "cited_by_count": 42389,
    "works": [
+    {
+     "id": "https://openalex.org/W7250374093",
+     "doi": "https://doi.org/10.3724/sp.j.1042.2027.0662",
+     "title": "Psychologizing large language models: Practices, risks, and future directions",
+     "publication_year": 2026,
+     "authors": [
+      "刘祖宏",
+      "Ronggang Zhou",
+      "解煜彬",
+      "Xiaohan He",
+      "Boyang Liu",
+      "Ruilin WU"
+     ],
+     "venue": "Advances in Psychological Science",
+     "abstract": "Large language models (LLMs) are increasingly incorporated into psychological and behavioral research not only as technical tools but also as systems whose human-like outputs are interpreted through psychological concepts. The central problem addressed in this article is that existing debates over such practices are often framed as disputes about whether LLMs can or cannot possess particular psychological capacities, while the deeper source of disagreement lies in the interpretive stance adopted toward their outputs. To clarify this issue, we conceptualize LLMs’ psychologization as the practice of incorporating LLMs into research procedures originally developed for human psychology, cognition, and behavior, and using psychological concepts and methods to employ, evaluate, or interpret their human-like outputs. Methodologically, we conducted a systematic literature review following a structured process of retrieval, screening, and coding. Searches were performed in Web of Science and Scopus for studies published between January 2022 and June 2026. After deduplication, 7,423 records were screened, and 316 English-language studies were included in the final analysis. The included studies were coded according to the roles assigned to LLMs, their research tasks, core research questions, findings, and limitations. This review provides the empirical basis for identifying recurring forms of LLM psychologization and for developing an integrative analytical framework. The first major contribution is a distinction among three forms of LLM psychologization: instrumental, functional, and agent-level psychologization. Instrumental psychologization treats LLMs as cognitive tools that extend researchers’ capabilities in tasks such as concept organization, scenario generation, measurement development, and qualitative analysis. Functional psychologization treats LLMs as computational models of human minds and behavior, focusing on whether their outputs can reproduce or predict human response distributions, cognitive patterns, and social behaviors. Agent-level psychologization instead takes LLMs themselves as objects of psychological description and examines the human-like properties they display in interaction, including theory of mind, cognitive biases, emotion, empathy, personality, and cultural tendencies. These three forms differ not only in application but also in the level of psychological interpretation they require. The second contribution is an integrative framework linking research purposes, functional roles, and levels of interpretation. Drawing on Dennett’s physical, design, and intentional stances, Simon’s account of artificial systems, and the concept of cognitive tools, we adapt these traditions into three research-oriented stances: the tool, design, and intentional stances. The framework shows that LLM outputs can be interpreted at progressively stronger levels, from utility as extensions of human cognition, to functional resemblance in input-output relations, and finally to human-like psychological attributes used to describe and predict model behavior. This distinction helps separate claims about methodological usefulness, behavioral similarity, and psychological properties, thereby preventing conclusions established at one level from being inappropriately generalized to another. The third contribution is a risk framework aligned with these interpretive levels. Stability is a cross-cutting concern because LLM outputs vary with prompts, model versions, parameter settings, and repeated sampling. We therefore argue that model responses should be treated as conditional data distributions rather than isolated deterministic observations. Instrumental psychologization additionally faces risks of hallucination, information imbalance, model-selection effects, and prompt-induced bias. Functional psychologization is especially vulnerable to overfitting: behavioral similarity may reflect reproduction of statistical regularities or superfi"
+    },
+    {
+     "id": "https://openalex.org/W7249941402",
+     "doi": "https://doi.org/10.1016/j.jpsychires.2026.12.018",
+     "title": "PTSD symptoms and decision-making following combat and civilian trauma",
+     "publication_year": 2026,
+     "authors": [
+      "Gili Levi",
+      "Inon Zuckerman"
+     ],
+     "venue": "Journal of Psychiatric Research",
+     "abstract": ""
+    },
+    {
+     "id": "https://openalex.org/W7250402993",
+     "doi": "https://doi.org/10.65864/crl7rxqqb8",
+     "title": "Misreaction to Conflicting Signals",
+     "publication_year": 2026,
+     "authors": [
+      "Anna Kerkhof",
+      "Johannes Münster",
+      "Frederik Schwerter"
+     ],
+     "venue": "CESifo",
+     "abstract": "People often update beliefs from several signals at once. These may conflict and differ in how easy they are to understand. In our model, individuals weigh each signal by how well they understand it and the other signals. Adding an easier signal takes weight from a harder one. Depending on which signal is easier, beliefs underreact or overreact, and conflicting signals can produce misreaction: beliefs move opposite to the Bayesian update. Three preregistered experiments and a reanalysis of independent data support these predictions. Information moves beliefs not only through its content but also through the difficulty of everything alongside it."
+    },
     {
      "id": "https://openalex.org/W7248862872",
      "doi": "https://doi.org/10.17613/016c8-84220",
@@ -685,18 +728,6 @@
      ],
      "venue": "Вестник Российско-Армянского университета (серия: гуманитарные и общественные науки)",
      "abstract": "The development of behavioural economics has made it possible to identify consistent patterns of irrational behaviour arising during information processing and decision-making. In this context, price serves as a psychological signal that can shape subjective assessments of a product's value, fairness, and quality. This study aims to test the replicability of anchoring and framing effects on consumer decisions in the Armenian economy. The results revealed no statistically significant differences between the experimental conditions; consequently, there are insufficient grounds to conclude that how a price is presented influences the perceived value of an offer, the assessment of product quality, or the willingness to purchase. An additional result obtained from the data analysis is a strong correlation – consistent across all experimental conditions – between the perceived value of a deal and the expected quality of the product; this may indicate a halo effect in consumer behaviour in the context of the Armenian economy."
-    },
-    {
-     "id": "https://openalex.org/W7249941402",
-     "doi": "https://doi.org/10.1016/j.jpsychires.2026.12.018",
-     "title": "PTSD Symptoms and Decision-Making Following Combat and Civilian Trauma",
-     "publication_year": 2026,
-     "authors": [
-      "Gili Levi",
-      "Inon Zuckerman"
-     ],
-     "venue": "Journal of Psychiatric Research",
-     "abstract": ""
     },
     {
      "id": "https://openalex.org/W7239360975",
@@ -761,31 +792,6 @@
      ],
      "venue": "Journal of risk and financial management",
      "abstract": "This study maps and synthesises research on behavioural biases and investor decision-making in emerging markets, including sustainable investing, to identify the field’s structure, the consistency of its evidence and its gaps. Following PRISMA 2020, three Scopus search strings (2010–2026) returned 1037 unique records, which were screened against six pre-defined criteria, including a uniform requirement that the empirical setting be an emerging or developing market. The 399 eligible documents were analysed bibliometrically (performance analysis, construct co-occurrence and thematic mapping), and the 386 empirical studies among them were coded with a structured extraction form, appraised for methodological quality and synthesised without meta-analysis by vote counting of effect directions, with sign tests, sensitivity analyses and GRADE-adapted certainty ratings. Output grew by 27.1% a year (2011–2025) and is concentrated in India, China, Indonesia and Pakistan, while GCC markets are the setting of 4.3% of documents. Of 328 bias–outcome associations reported by 152 individual-investor studies, 62.5% use generic self-reported “investment decision” scales and 41.5% are reported without a direction of effect. The most consistent findings are that overconfidence is associated with more trading activity (10 of 10 studies reporting a direction; low certainty) and that market-wide herding is conditional on down markets and crises (unconditional in seven of 26 tests; moderate certainty). Mediation by risk perception rests on 17 cross-sectional surveys concentrated in South Asia (low certainty), herding is inconsistently related to individual decisions, and financial literacy is associated with fewer cognitive biases but not with less overconfidence. Research should prioritise behavioural outcome data, measures of decision quality and multi-country designs before these mechanisms are treated as established."
-    },
-    {
-     "id": "https://openalex.org/W7225745286",
-     "doi": "https://doi.org/10.1108/tqm-04-2026-0294",
-     "title": "From decision support to continuous improvement: GenAI appropriation, performance and self-assessment calibration",
-     "publication_year": 2026,
-     "authors": [
-      "Giuliano Marolla",
-      "Olivia McDermott",
-      "Susanne Durst",
-      "Angelo Rosa"
-     ],
-     "venue": "The TQM Journal",
-     "abstract": "Purpose This study investigates how different modes of generative artificial intelligence (GenAI) appropriation are associated with two complementary dimensions of continuous improvement in decision-making. The first is decision-making performance, which reflects the cognitive ability to make effective choices; the second is pre-feedback self-assessment calibration, which captures the metacognitive ability to align perceived decision quality with objective outcomes across iterative decision-making cycles. Design/methodology/approach The study involved 36 managers from manufacturing companies enrolled in lean six sigma green belt courses. To assess decision-making performance over time, a multi-round business simulation game designed to replicate complex decision-making scenarios was employed. At the end of each simulation round, participants completed a questionnaire measuring their ability to self-assess the quality of their decisions. Semi-structured interviews were also conducted to examine how participants interacted with GenAI. Findings The results indicate that different modes of GenAI appropriation are associated with distinct trajectories of decision-making performance and self-assessment calibration. Reflective use of the technology was associated with higher decision-making performance and greater improvement in self-assessment calibration. Passive use, characterised by a high level of delegation of decision-making to GenAI, was associated with more volatile performance trajectories and poorer calibration. Progressively reflective use was associated with intermediate but improving trajectories over time. Originality/value This study introduces a longitudinal perspective on GenAI-supported decision-making by jointly examining decision-making performance and pre-feedback self-assessment calibration across repeated decision cycles. By relating different appropriation modes to cognitive and metacognitive trajectories, this study extends research beyond approaches focused on isolated performance outcomes and provides a process-oriented view of decision-making improvement over time."
-    },
-    {
-     "id": "https://openalex.org/W7237034688",
-     "doi": "https://doi.org/10.26083/tuda-8597",
-     "title": "Studies of AI-based Expert Decision-Making in Planning and Forecasting for Warranty Extension Management",
-     "publication_year": 2026,
-     "authors": [
-      "Nicole Maria Namyslo"
-     ],
-     "venue": "TUbilio (Technical University of Darmstadt)",
-     "abstract": "Effective organizational decision-making in individual and group settings requires decision-makers to integrate diverse decision attributes into coherent outcomes. While human expertise remains an essential advisory source to decision-makers, it is constrained by cognitive limitations such as limited information-processing capacity and bias. Recent advances in machine learning (ML) have introduced intelligent agents capable of large-scale data processing and pattern recognition beyond human capacity. However, ML systems represent a different, rather than superior, form of reasoning: they excel at data-intensive analysis but lack contextual understanding and evaluative judgment. Consequently, sole reliance on ML-based advice is insufficient for many organizational decision contexts, as these inherently depend on contextual factors and nuanced human judgment. Combining human and ML-based advice offers the potential to leverage complementary strengths and mitigate respective limitations, enabling decision-makers to achieve more reliable decision outcomes. Yet, despite increasing organizational adoption of intelligent agents, existing research largely focuses on single-advisor or static decision-support scenarios, providing limited insight into how decision-makers engage with multiple advisory sources in both individual and group contexts. As a result, the design, use, and effects of human–ML ensembles in organizational decision-making remain insufficiently understood. This dissertation addresses this gap by exploring the design of information systems that facilitate human–ML ensemble-advised decision-making. Grounded in Design Science Research, it adopts a multi-layered enterprise architecture perspective, comprising the technology, application, and business process levels, to provide a holistic framework for integrating human and ML advice effectively. At the technology level, the dissertation develops design knowledge on AI-based advisory mechanisms that serve as reliable contributors within human–ML ensembles rather than opaque automation tools. To this end, robo-advisor platforms, originally developed to guide investors through automated investment advisory processes in asset and wealth management, were analyzed and identified as a promising technological foundation for structuring advisory processes that support decision-making across the phases of a typical decision process. Paper A synthesizes 14 years of robo-advisor research in a structured literature review examining existing robo-advisory design requirements and recommendations, which served as a foundation for the subsequent application- and process-level analyses. In parallel, Paper B presents a preliminary Design Science Research project exploring the application of robo-advisory concepts to novel organizational decision-making contexts and extending their application beyond traditional asset and wealth management scenarios. These technological insights lay the foundation for the subsequent application- and process-level investigations. At the application level, the dissertation provides design guidance on integrating heterogeneous advisory inputs from human experts and ML systems. Insights from the VDI Report (Paper C) on the use of robo-advisory and AI in reliability analysis for field measure decision-making informed on key tasks within the advisory process on the platform. Paper D presents the prototypical instantiation of the robo-advisor, adapted to support group decision-making, which generates context-specific design knowledge relevant to enterprise financial planning. These application-level insights guide practitioners in shaping reflective and critical advice-taking behaviors, reducing risks of blind delegation or uncritical reliance, and operationalizing ensemble advice to enhance decision quality across multiple contexts. These design principles inform the structuring of organizational processes to enable effective ensemble decision-making, as explored "
     }
    ]
   },
@@ -793,7 +799,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22634,
+   "cited_by_count": 22679,
    "works": [
     {
      "id": "https://openalex.org/W7247675154",
@@ -956,7 +962,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4148,
+   "cited_by_count": 4166,
    "works": [
     {
      "id": "https://openalex.org/W7249959682",
@@ -1129,7 +1135,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1570,
+   "cited_by_count": 1575,
    "works": [
     {
      "id": "https://openalex.org/W7216140169",
@@ -1295,7 +1301,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6493,
+   "cited_by_count": 6503,
    "works": [
     {
      "id": "https://openalex.org/W4399934621",
@@ -1451,7 +1457,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2201,
+   "cited_by_count": 2203,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1628,7 +1634,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1718,
+   "cited_by_count": 1719,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1789,7 +1795,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2176,
+   "cited_by_count": 2177,
    "works": [
     {
      "id": "https://openalex.org/W4407280144",
@@ -1965,7 +1971,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7009,
+   "cited_by_count": 7015,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2155,7 +2161,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5549,
+   "cited_by_count": 5552,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2336,7 +2342,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11586,
+   "cited_by_count": 11591,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2521,7 +2527,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4385,
+   "cited_by_count": 4393,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2674,7 +2680,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2313,
+   "cited_by_count": 2315,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2825,7 +2831,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2732,
+   "cited_by_count": 2735,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -3150,7 +3156,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17342,
+   "cited_by_count": 17383,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3308,8 +3314,19 @@
    "doi": "10.1038/nature12968",
    "openalex": "https://openalex.org/W2114648293",
    "is_retracted": true,
-   "cited_by_count": 317,
+   "cited_by_count": 319,
    "works": [
+    {
+     "id": "https://openalex.org/W7250367668",
+     "doi": "https://doi.org/10.12688/f1000research.195772.1",
+     "title": "Most published preclinical findings do not replicate: a synthesis of direct, indirect and theoretical evidence",
+     "publication_year": 2026,
+     "authors": [
+      "Csaba Szabó"
+     ],
+     "venue": "F1000Research",
+     "abstract": "Preclinical findings determine, to a considerable degree, which molecular targets are pursued and which therapeutic candidates advance into clinical development; it is therefore important to know how often such findings can be independently confirmed. This review examines the evidence from systematic replication programs (industry reports, field-specific multilaboratory networks and the two large replication projects whose data are openly available), from theoretical models and indirect sources, and from a snapshot of the current literature. When the open data of the Reproducibility Project: Cancer Biology and the Brazilian Reproducibility Initiative are re-analyzed with a common criterion (a statistically significant effect in the original direction that retains at least half of the original effect), only 20% and 11–16% of the original findings, respectively, replicate meaningfully. The other programs, although they used different criteria, point in the same direction. In a sample of 100 randomly selected positive findings from preclinical articles published in PLOS ONE in 2025, almost half (48%) were reported at the weakest level of significance (p < 0.05); even if their observed effects were the true ones, such findings would reach statistical significance again in an exact replication with a probability of only 50–73%. Under the criteria set here for meaningful replication, and with scenario-based adjustments for the products of paper mills and for the greater complexity of typical experiments, the available lines of evidence indicate that approximately 93% of randomly selected positive preclinical findings (95% interval 86–97%) would not replicate meaningfully. This proportion lies between 87% and 97% in various sensitivity analyses. The implications of this conclusion for scientists, journals and funders are discussed."
+    },
     {
      "id": "https://openalex.org/W7167277592",
      "doi": "https://doi.org/10.17352/qbt.000001",
@@ -3439,23 +3456,6 @@
      ],
      "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
      "abstract": "This reports the results of an attempt by Haruko Obokata to replicate the phenomenon of stimulus-triggered acquisition of pluripotency (STAP), which was first reported in a pair of papers authored by Obokata and colleagues in 2014. The most conclusive evidence for the pluripotency of so-called STAP cells was their purported ability to contribute to chimera formation. In the follow-up trial presented here, putative STAP cells prepared by Obokata were injected into 1154 embryos, of which 671 were recovered. However, the injected cells made no significant contribution in any tissue in any of the embryos developed."
-    },
-    {
-     "id": "https://openalex.org/W2116613741",
-     "doi": "https://doi.org/10.1038/nature15513",
-     "title": "Failure to replicate the STAP cell phenomenon",
-     "publication_year": 2015,
-     "authors": [
-      "Alejandro De Los Angeles",
-      "Francesco Ferrari",
-      "Yuko Fujiwara",
-      "Ronald Mathieu",
-      "Soohyun Lee",
-      "Semin Lee",
-      "Ho-Chou Tu"
-     ],
-     "venue": "Nature",
-     "abstract": ""
     }
    ]
   },
@@ -3609,8 +3609,38 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51258,
+   "cited_by_count": 51372,
    "works": [
+    {
+     "id": "https://openalex.org/W7250399568",
+     "doi": "https://doi.org/10.3389/fcimb.2026.2072888",
+     "title": "Editorial: Integrating artificial intelligence and biological methods to unravel virus host adaptation mechanisms",
+     "publication_year": 2026,
+     "authors": [
+      "Si-Rui Yan",
+      "Jiayu Shang",
+      "Jing Li"
+     ],
+     "venue": "Frontiers in Cellular and Infection Microbiology",
+     "abstract": "The genomic similarity index converted viral gene similarity based on several quantitative indexes into a reassortment risk to evaluate H7N9 reassortment. It flagged historically documented reassortment and ranked 581 spillover events by time and location. The host-directed workflow joined prior-knowledge inference, phenotypic screening, and paired transcriptomic and proteomic profiling to single out antiviral compounds, and rewired the host antiviral and inflammatory networks, highlighting the complexity of host response to virus infection. Spillover and host-adaptation dynamics also unfolded across environmental interfaces where mobile genetic elements and phages circulated, so the carrier-centric pipeline extended surveillance to the surrounding ecosystem, pairing metagenomic and metatranscriptomic sequencing with a deep-learning classifier of mobile genetic elements. In a constructed wetland, genomic antibiotic-resistance gene abundance fell by up to 98.5 percent while transcript-level activity rose, and phage-associated expression in sediment climbed from 4.0 to 92.5 percent. Raw counts, in other words, concealed a low-abundance, high-activity reservoir. The antibody redesign showed virus-host interaction at the molecular level, underlining a more fine-tuned viral adaptation to host and a strategic importance in antiviral antibody optimization via focusing on a twin-cysteine-stabilized H3 loop. Beyond the Topic studies, recent AI tools expanded structural and sequence modeling across viral proteins and genomes. AlphaFold established the accuracy ceiling of alignment-based folding, coupling a neural network to a multiple-sequence alignment to reach experimental-level precision (Jumper et al., 2021). ESMFold then removed the alignment: a 15-billion-parameter protein language model folded a single sequence into an atomic structure, trading a small margin of accuracy for an order-of-magnitude gain in speed (Lin et al., 2023). Viral foundation models extended this logic to the blind and incomplete inputs that defeated supervised systems. GIVAL was built on a viral protein language model trained across diverse viral protein sequences with semi-supervised label optimization, providing a general tool to predict host adaptation from viral gene inputs (Jiang et al., 2025). LucaVirus coupled nucleotide and protein representations in one model trained across nearly all catalogued viruses and matched far larger systems at a fraction of the parameters (Pan et al., 2026). Beyond residue-and sequence-level embeddings, viral foundation models also differed in the genomic unit they encoded. Protein Set Transformer treated a genome as a set of proteins and learned genome-level relationships without functional labels (Martin et al., 2025). ViraLM flagged viral contigs in metagenomic data and stayed accurate on short, fragmented sequences where homology tools failed (Peng et al., 2024). Reassortment needed a different treatment because the unit of interest was the segment combination rather than a single site. HAIRANGE built on an attention architecture and a non-pretrained Codon2Vec embedder that encoded each codon together with its residue context across the viral genome (Wei et al., 2025). It separated genuine segment compatibility from pre-existing sequence similarity, and laboratory assays tested its predictions against polymerase activity. Some tools did more than predict. A virtual laboratory coordinated scientist agents to design binding proteins end to end, from literature retrieval to an executed pipeline (Swanson et al., 2025). Deep mutational scanning with reverse genetics resolved escape mutations and the fitness trade-offs between binding and replication that single assays missed (Huang et al., 2025). ARNLE read spike sequences to track SARS-CoV-2 adaptation to humans and pinpoint the key mutations behind dominant variants (Liu et al., 2024). Together, these approaches linked molecular variation to receptor binding, immune evasi"
+    },
+    {
+     "id": "https://openalex.org/W7250244880",
+     "doi": "https://doi.org/10.1093/femsml/uqag043",
+     "title": "High-dimensional single cell phenotypic profiling of phage ORFan proteins in Pseudomonas aeruginosa",
+     "publication_year": 2026,
+     "authors": [
+      "Samiya Siddiqui",
+      "Hannelore Longin",
+      "Marie Van der Gucht",
+      "Jeroen Wagemans",
+      "Kaat Schroven",
+      "Hannelore Longin",
+      "Vera van Noort"
+     ],
+     "venue": "microLife",
+     "abstract": "Phage-encoded early proteins alter host physiology to support viral replication. Yet, most of these proteins remain functionally unannotated as “phage ORFans”. While their characterization has largely relied on bulk interaction mapping and population-level assays, their effects at single-cell resolution remain underexplored. Here, we combined high-dimensional single-cell microscopy with quantitative feature extraction and statistical analysis to systematically characterize the phenotypic effects of eight early phiKMV gene products when recombinantly expressed in Pseudomonas aeruginosa PAO1. Single-cell phenotyping identified a robust hierarchy of phenotypic disruption, with gp04 and gp05 producing the strongest effects on host-cell organization. Despite these pronounced phenotypes, the scaling relationship between cell size and nucleoid size remained preserved. Expression of gp04 induced filamentous growth accompanied by multi-nucleoid accumulation. In contrast, gp05 expression produced enlarged cells containing a single expanded nucleoid that remained proportionally coupled to cell size despite altered nucleoid organization. Biochemical characterization identified gp05 as a non-sequence-specific nucleic acid-binding protein that interacts with both phage and host DNA. Binding efficiency varied across the substrates tested, with preferential binding to supercoiled relative to linearized plasmid DNA. To our knowledge, this represents the first experimental characterization of this previously uncharacterized ORFan protein. Together, these results show that individual early phiKMV proteins can induce distinct cellular phenotypes in P. aeruginosa PAO1 and illustrate the value of quantitative single-cell phenotyping for investigating phage proteins that lack informative sequence- or structure-based annotations."
+    },
     {
      "id": "https://openalex.org/W7247663900",
      "doi": "https://doi.org/10.1016/j.ijbiomac.2026.155558",
@@ -3752,31 +3782,6 @@
      ],
      "venue": "arXiv",
      "abstract": "In complex systems, paired observations help predict costly responses from inexpensive descriptors. For disordered elastic chains, a scientist might use mean spring stiffness to estimate the fraction whose highest angular frequency is at or above a threshold. Observable-Aligned Learning (OAL) uses a given descriptor to construct a surrogate law on which to evaluate the observable. Generalized OAL compares a finite set of descriptors using historical source and target samples matched by environment, with individual links withheld. The surrogate describes configurations for a threshold probability and ordered paths for a relaxation curve. On red wine quality, descriptor selection improved distribution estimates over both choosing the sign of a fixed descriptor and using target history alone. Target history gave smaller errors in all five rolling tests on bike rentals. In simulated chains, screening for threshold probability gave smaller tail errors than screening for the full distribution. The study established no savings at the required full-distribution accuracy. In a switching process with a matching relaxation mode, covariance screening reduced held-out covariance loss from 0.17118 to 0.03620 relative to marginal screening, while its advantage over target history was inconclusive. At the shifted coordinate, the fixed descriptor beat covariance screening in all 24 replicates."
-    },
-    {
-     "id": "https://openalex.org/W7242080897",
-     "doi": "https://doi.org/10.64898/2026.12.01.770575",
-     "title": "Contact-gated Jacobians identify functionally coupled residues in proteins",
-     "publication_year": 2026,
-     "authors": [
-      "Yingxiang Ma",
-      "Allison S. Walker"
-     ],
-     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
-     "abstract": "Residues that are distant in a protein’s sequence can come together in its folded structure to form functional sites. Identifying these residues from sequence could aid the interpretation of sequence variation and the design of experiments, yet it remains a challenging problem. A particular challenge is identifying allosteric sites and the residues through which they communicate with the orthosteric site. Protein language models provide residue couplings from which candidate groups of functionally coupled residues, termed sectors, can be extracted. These couplings alone, however, do not require a sector’s residues to form a connected network in the folded protein. Here, we introduce a contactgated Jacobian that combines mutation-response couplings from ESM-C with contacts predicted by OpenFold3. The gate increases the weights of contacting residue pairs while retaining noncontacting couplings and requires no additional training. Across the 70 assay datasets used to select the gating strength, gating increased mean curated functional-site enrichment from a z-score of 2.17 to 2.91 and exceeded sectors derived from contacts alone. The improvement replicated in a held-out panel of 24 proteins with fixed hyperparameters, where mean enrichment rose from 4.18 to 5.00. Curated-site and structural-coherence gains exceeded those from all 100 shuffled-contact realizations. Gated sectors were enriched for catalytic and ligand-binding sites and showed greater within-sector connectivity than ungated sectors. Sectors derived from contact-gated conservation and contact-gated ESM-C couplings did not differ detectably in curated functional-site enrichment, leaving no demonstrated advantage for Jacobian-specific pairwise information. Gating did not improve a graph-bridging proxy for allosteric conduits in the eight-chain panel. These results support predicted contact geometry as a useful constraint for identifying candidate functional cores. Such cores may help prioritize residues for experimental characterization."
-    },
-    {
-     "id": "https://openalex.org/W7242229379",
-     "doi": "https://doi.org/10.3390/applbiosci5040124",
-     "title": "Genome-Wide Chemogenomic Analysis Reveals Agent-Specific Context Dependence of Gene Function and Individualised ABC Transporter Roles in Saccharomyces cerevisiae",
-     "publication_year": 2026,
-     "authors": [
-      "Saad Harrizi",
-      "Imane Nait Irahal",
-      "Mostafa Kabine"
-     ],
-     "venue": "Applied Biosciences",
-     "abstract": "The fitness contribution of a gene depends on the environment, but how far condition-specific contributions generalise across chemically distinct stressors is rarely tested. We reanalysed genome-wide chemogenomic fitness data from the Saccharomyces cerevisiae deletion collection using BULMA (Baseline-adjusted Unified Landscape of Multi-condition Analysis), a framework that contrasts each strain’s fitness under a stress class with its own baseline across all conditions. Across 4025 genes under oxidative and osmotic stress, context dependence was widespread and reproducible across replicate conditions of the same oxidant (median Spearman ρ = 0.76; three pairs), less so for osmolytes (0.22; 46 pairs), and in 51 independent screens (ρ = 0.20), but did not generalise between distinct oxidants (median ρ = −0.04), with pooled oxidative contrasts dominated by hydrogen peroxide. The most context-dependent genes were enriched for stress response, DNA repair, and vacuolar transport. Estimated effect directions agreed with independently curated oxidative stress phenotypes for 61% of 1160 annotated genes, rising to 71% for the largest effects. Within the ABC transporter family, we found no detectable association between predicted structural similarity and functional-profile similarity, and no evidence of constitutive genetic buffering among paralogs. The curated benchmark was confounded by general growth defects, but a stress-specific signal persisted after growth matching (AUROC 0.60). Per-gene significance was overstated unless chemical agents were treated as the exchangeable units."
     }
    ]
   },
@@ -3784,8 +3789,25 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17554,
+   "cited_by_count": 17570,
    "works": [
+    {
+     "id": "https://openalex.org/W7249773048",
+     "doi": "https://doi.org/10.64898/2026.12.07.26369791",
+     "title": "Processing Pipelines for Tracking Longitudinal [18 F]-FDG PET Decline in Neurodegenerative Dementias",
+     "publication_year": 2026,
+     "authors": [
+      "Elijah Mak",
+      "Christopher George Schwarz",
+      "Emily Gallmetzer",
+      "Scott A. Przybelski",
+      "Matthew L. Senjem",
+      "Prashanthi Vemuri",
+      "Clifford R. Jack"
+     ],
+     "venue": "medRxiv",
+     "abstract": "BACKGROUND Longitudinal imaging pipelines may process each scan independently or incorporate information across multiple serial examinations to reduce visit-by-visit variability. Such a distinction may be important for FDG-PET, where longitudinal changes could be small relative to between-participant differences and may be sensitive to variation introduced throughout the preprocessing pipeline. Here, we compared cross-sectional and longitudinal pipelines of FreeSurfer and the Mayo Clinic Adult Lifespan Template (MCALT) Pipeline for regional FDG-PET quantification. METHODS The cohort included 396 participants across cognitively unimpaired (CU), prodromal, and dementia stages of Alzheimer’s disease (AD) and dementia with Lewy bodies (DLB). Serial MRI and FDG-PET examinations were processed using cross-sectional and longitudinal FreeSurfer and MCALT pipelines. MCALT Longitudinal uses participant-specific MRI and PET templates, whereas FreeSurfer Longitudinal stabilizes the anatomical reconstruction while registering PET independently to each visit. Pons-normalized SUVRs were quantified across 74 regions from the Desikan-Killiany-Tourville atlas. Within the CU group, we evaluated cross-pipeline agreement in regional SUVRs and estimated longitudinal variance components and relative sample-size requirements using linear mixed-effects models (LMEs) with 1,000 participant-level bootstrap replicates. Cross-pipeline consistency of longitudinal effects was evaluated in the AD and DLB spectra using region-wise LMEs of group-by-time interactions with false discovery rate (FDR) correction. RESULTS Regional SUVRs were highly correlated across all six pipeline pairs (pooled r = 0.975–0.999), and subject-specific regional slopes were also strongly correlated (median ROI-level r = 0.915–0.989). MCALT Longitudinal had the lowest residual variance (9.0–16.1% lower than the other three pipelines), with the other pipelines estimated to require 9.2–19.3% more participants for a three-visit, 24-month design. In contrast, FreeSurfer Longitudinal and Cross-sectional had similar precision metrics. Patterns of disease-related group-by-time effects were strongly concordant across pipelines, particularly in the AD spectrum (66/74 regions FDR q<0.05 with all four pipelines; Jaccard index = 0.968). Pipeline differences were more apparent for weaker contrasts such as the DLB spectrum (28–36/74 regions, FDR q<0.05; Jaccard index = 0.730) and MCI-LB (0–3/74 regions; Jaccard index = 0.389), though the underlying regional effect estimates remained strongly correlated. DISCUSSION All pipelines produced highly concordant regional FDG measurements at both the regional SUVR and participant-specific slope levels, and our choice of pipeline had little impact on detecting robust and widespread FDG decline such as those seen in the AD spectrum. MCALT Longitudinal pipeline produced lower measurement variability and correspondingly lower estimated sample-size requirements than the other three pipelines, whereas FreeSurfer Longitudinal showed no clear precision advantage over FreeSurfer Cross-sectional in this implementation. Pipeline-related differences were more consequential for subtler, more spatially restricted effects such as those in DLB and MCI-LB."
+    },
     {
      "id": "https://openalex.org/W7168261849",
      "doi": "https://doi.org/10.1007/s00259-026-08318-y",
@@ -3959,23 +3981,6 @@
      ],
      "venue": "Alzheimer s & Dementia",
      "abstract": "INTRODUCTION: Lifestyle and environmental factors contributing to cardiovascular risk are components of the exposome, yet molecular signatures associated with cumulative cardiovascular risk in Alzheimer's disease (AD) remain incompletely understood. METHODS: We analyzed blood-based transcriptomics data from two independent cohorts: Seoul National University Bundang Hospital (SNUBH; N = 148, Korean) and Alzheimer's Disease Neuroimaging Initiative (ADNI; N = 743, predominantly European ancestry). Framingham cardiovascular risk score (FRS)-associated co-expression network modules were identified, followed by pathway-based enrichment, hub gene-based participant stratification, and bidirectional cross-cohort discovery-replication analyses. RESULTS: Two co-expression modules were associated with FRS in SNUBH, and six in ADNI. Bidirectional analyses identified two preserved modules with consistent module-FRS associations across cohorts, enriched in pathways implicated in cellular responses to exposure, including RNA-protein homeostasis, mitochondrial function, and hematopoietic processes. Hub genes in the two modules stratified participants into molecularly distinct subgroups concordant with clinical FRS categories. DISCUSSION: FRS-associated molecular pathways were identified and warrant further investigation as potential targets for risk modification."
-    },
-    {
-     "id": "https://openalex.org/W7223889781",
-     "doi": "https://doi.org/10.1136/bmjopen-2026-121221",
-     "title": "Mapping the evidence on the use of Alzheimer’s disease staging criteria (2011–2026): a scoping review to prioritise action for guidelines – protocol",
-     "publication_year": 2026,
-     "authors": [
-      "Nazmul Islam",
-      "Farid Foroutan",
-      "Theodore M. Johnson",
-      "Amanda G Smith",
-      "Clifford R. Jack",
-      "Ozioma C. Okonkwo",
-      "Sebastian Palmqvist"
-     ],
-     "venue": "BMJ Open",
-     "abstract": "ABSTRACT: INTRODUCTION: Alzheimer’s disease (AD) staging has evolved rapidly with the introduction of biological definitions, expanded biomarker modalities and updated diagnostic frameworks. Multiple staging criteria are now used across research and clinical settings yet their real-world application remains unclear. Differences in healthcare infrastructure, biomarker availability and study purpose may influence how these criteria are implemented. This scoping review aims to systematically map how AD biological and clinical staging criteria have been used since 2011, characterise their application across study types and settings, and identify gaps that may inform future research and guideline development. METHODS AND ANALYSIS: We will conduct a scoping review using the methodological framework proposed by Arksey and O’Malley and enhanced by Levac et al, and will report it according to the Preferred Reporting Items for Systematic reviews and Meta-Analyses extension for Scoping Reviews (PRISMA-ScR) guideline. We will search MEDLINE, Embase, Cochrane Central, PsycINFO and Scopus supplemented by forward-citation and backward-citation tracking using Web of Science. The review will begin in October 2026, with the baseline review complete by March 2027 and will be maintained as a living review. Two reviewers will independently screen titles/abstracts and full texts, extract data using a piloted charting form and resolve disagreements through discussion or a third reviewer. We will map study characteristics, staging criteria used, biomarker and clinical measures applied, outcomes assessed and how studies have examined progression or transitions between stages. We will also conduct a gap analysis to identify underexplored populations, outcomes and applications, with an expert panel convened by the Alzheimer’s Association reviewing and validating the identified gaps. Findings will be summarised descriptively using tables, figures and visualisations. ETHICS AND DISSEMINATION: This review does not require ethics approval because it uses published data. We will disseminate the findings through peer-reviewed publication, conference presentations, webinars and plain-language summaries for people living with AD and their families. We will also share results with guideline developers and other stakeholders to support future evidence-based recommendations."
     }
    ]
   },
@@ -3983,7 +3988,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 455,
+   "cited_by_count": 457,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4095,7 +4100,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 858,
+   "cited_by_count": 859,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4148,7 +4153,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 426,
+   "cited_by_count": 429,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
@@ -4363,36 +4368,205 @@
      "abstract": "As Automatic Speech Recognition (ASR) is increasingly deployed in clinical dialogue, standard evaluations still rely heavily on Word Error Rate (WER). This paper challenges that standard, investigating whether WER or other common metrics correlate with the clinical impact of transcription errors. We establish a gold-standard benchmark by having expert clinicians compare ground-truth utterances to their ASR-generated counterparts, labeling the clinical impact of any discrepancies found in two distinct doctor-patient dialogue datasets. Our analysis reveals that WER and a comprehensive suite of existing metrics correlate poorly with the clinician-assigned risk labels (No, Minimal, or Significant Impact). To bridge this evaluation gap, we introduce an LLM-as-a-Judge, programmatically optimized using GEPA through DSPy to replicate expert clinical assessment. The optimized judge (Gemini-2.5-Pro) achieves human-comparable performance, obtaining 90% accuracy and a strong Cohen's kappa of 0.816. This work provides a validated, automated framework for moving ASR evaluation beyond simple textual fidelity to a necessary, scalable assessment of safety in clinical dialogue."
     }
    ]
+  },
+  "consumption-ultra-processed-foods-health": {
+   "doi": "10.1017/s0007114520002688",
+   "openalex": "https://openalex.org/W3049152847",
+   "is_retracted": false,
+   "cited_by_count": 1352,
+   "works": [
+    {
+     "id": "https://openalex.org/W7204078080",
+     "doi": "https://doi.org/10.1080/10408398.2026.2719168",
+     "title": "A systematic review to critically appraise methodological rigor in research on ultra-processed food and cardiovascular disease and hypertension",
+     "publication_year": 2026,
+     "authors": [
+      "Tefera Chane Mekonnen",
+      "Zegeye Abebe",
+      "Anteneh Mengist Dessie",
+      "Teketo Kassaw Tegegne",
+      "Tolassa Wakayo Ushula",
+      "Kacie Marie Dickinson",
+      "Catherine Brady"
+     ],
+     "venue": "Critical Reviews in Food Science and Nutrition",
+     "abstract": "Despite growing research linking ultra-processed food (UPF) consumption to risk of cardiovascular disease (CVD) and hypertension, no study has systematically evaluated the methodological rigor underlying these associations. We systematically searched major databases to identify eligible studies. Data were extracted for dietary assessment methods, UPF classification, covariate selection, confounding control, statistical modeling and effect estimates. Random-effects meta-analysis was conducted to pool effect estimates. Meta-regression and sensitivity analyses were performed to explore sources of heterogeneity. Substantial heterogeneity was observed in the application of the NOVA classification for categorizing UPFs across the 46 eligible studies. Only two studies employed a directed acyclic graph to inform confounder selection; 42 used models with suboptimal adjustment, and 38 were overfitted due to adjustment for potential mediators. Pooled analyses indicated that higher consumption of UPFs was associated with a 9% higher risk of CVD and a 16% higher risk of hypertension, with stronger associations observed for coronary heart and cerebrovascular diseases. While higher UPF intake is consistently associated with increased risks of CVD and hypertension, methodological limitations may attenuate the observed associations. Strengthening methodological rigor through harmonized UPF classification and causal frameworks is essential to better elucidate the effect of UPF consumption on cardiometabolic health."
+    },
+    {
+     "id": "https://openalex.org/W7172417950",
+     "doi": "https://doi.org/10.3390/nu18152521",
+     "title": "Food Additive Mixtures, Glucose Metabolism, and Type 2 Diabetes Mellitus Risk: Mechanistic Insights from Epidemiology, Human Intervention Studies, and Experimental Models",
+     "publication_year": 2026,
+     "authors": [
+      "Roko Šantić",
+      "Marko Kumrić",
+      "Nikola Pavlović",
+      "Joško Božić"
+     ],
+     "venue": "Nutrients",
+     "abstract": "Food additives are consumed as mixtures in ultra-processed foods, but their independent contribution to glucose dysregulation is difficult to separate from diet quality and food matrix. PubMed/MEDLINE, Embase, Web of Science Core Collection, Scopus, and CENTRAL were searched from inception to 30 April 2026, followed by a supplementary PubMed update on 26 July 2026. This critical narrative review integrates epidemiological, human-intervention, animal, ex vivo, and mechanistic evidence. Successive NutriNet-Santé analyses associate several additive co-exposure profiles, emulsifiers, preservatives, food colouring additives, and non-nutritive sweeteners with incident type 2 diabetes mellitus. However, these analyses use substantially overlapping participants, lack independent additive-specific cohort replication, and remain vulnerable to residual confounding. Experimental evidence is strongest for selected emulsifiers and sweeteners, which may alter gut microbiota, intestinal barrier function, inflammatory signalling, or short-term glycaemic responses. No human trial has demonstrated the complete pathway from additive exposure to clinically meaningful insulin resistance or diabetes, and null or compound-specific findings argue against a uniform class effect. Current evidence therefore supports biological plausibility, not causality or additive-specific clinical recommendations. Longer controlled feeding trials should test realistic mixtures while holding the food matrix constant and should incorporate exposure validation, repeated microbiome and metabolomic sampling, intestinal permeability measures, and validated insulin-sensitivity endpoints."
+    },
+    {
+     "id": "https://openalex.org/W7167938568",
+     "doi": "https://doi.org/10.64898/2026.07.09.26357611",
+     "title": "A systematic review to critically appraise methodological rigour in research on ultra-processed food and cardiovascular disease and hypertension",
+     "publication_year": 2026,
+     "authors": [
+      "Tefera Chane Mekonnen",
+      "Zegeye Abebe",
+      "Anteneh Mengist Dessie",
+      "Teketo Kassaw Tegegne",
+      "Tolassa Wakayo Ushula",
+      "Kacie Marie Dickinson",
+      "Catherine Brady"
+     ],
+     "venue": "medRxiv",
+     "abstract": "Despite growing research linking ultra-processed food (UPF) consumption to risk of cardiovascular disease (CVD) and hypertension, no study has systematically evaluated the methodological rigor underlying these associations. We systematically searched major databases to identify eligible studies. Data were extracted for dietary assessment methods, UPF classification, covariate selection, confounding control, statistical modelling and effect estimates. Random-effects meta-analysis was conducted to pool effect estimates. Meta-regression and sensitivity analyses were performed to explore sources of heterogeneity. Substantial heterogeneity was observed in the application of the NOVA classification for categorising UPFs across the 46 eligible studies. Only two studies employed a directed acyclic graph to inform confounder selection; 43 used models with suboptimal adjustment, and 42 were overfitted due to adjustment for potential mediators. Pooled analyses indicated that higher consumption of UPFs was associated with a 9% higher risk of CVD and a 16% higher risk of hypertension, with stronger associations observed for coronary heart and cerebrovascular diseases. While higher UPF intake is consistently associated with increased risks of CVD and hypertension, methodological limitations may attenuate the observed associations. Strengthening methodological rigour through harmonized UPF classification and causal frameworks is essential to better elucidate the effect of UPF consumption on cardiometabolic health."
+    },
+    {
+     "id": "https://openalex.org/W7163656809",
+     "doi": "https://doi.org/10.1093/nutrit/nuag076",
+     "title": "Effect of Ultra-Processed Foods Consumption on Human Health Outcomes: An Umbrella Review of Systematic Reviews and Meta-Analyses",
+     "publication_year": 2026,
+     "authors": [
+      "Javier Andrés Rodríguez Hilarión",
+      "Jorge A. Ramos‐Castaneda",
+      "Samuel Durán‐Agüero",
+      "Claudia L. Sánchez-Camargo"
+     ],
+     "venue": "Nutrition Reviews",
+     "abstract": "CONTEXT: Ultra-processed foods (UPFs) are industrial formulations with high levels of sugar, saturated fats, and other ingredients that generate multiple negative effects on human health. OBJECTIVE: To summarize all the available evidence from systematic reviews and meta-analyses on the association between the consumption of UPFs and human health outcomes. DATA SOURCES: MEDLINE, Embase, Scopus, Cochrane Database of Systematic Reviews, LILACS, and manual screening. DATA EXTRACTION: This is an umbrella review of the evidence on the effect of UPF consumption, under the definition of the NOVA classification, on human health outcomes. The quality assessment was conducted by 2 investigators working independently. Twenty-six studies were included (n = 11 systematic reviews and 15 meta-analyses). DATA ANALYSIS: An association between high amounts of UPF consumption and increased risk of higher adiposity parameters, body fat, respiratory diseases, and obesity was found in children and adolescents. A higher risk of all-cause mortality; type 2 diabetes mellitus; mental and sleep disorders; cardiovascular, cerebrovascular, and digestive diseases; as well as all types of cancer in both sexes was found for adults, including colorectal and prostate cancer in men, and breast cancer in women. However, limited inverse associations were identified: higher amounts of consumption of certain cereals and dairy foods was associated with a decreased risk of specific outcomes such as hypertension, adiposity parameters, body fat and weight, and lipid profile. After reaching a consensus, 16 studies were rated as good quality, 7 as acceptable quality, and 3 as poor quality. CONCLUSIONS: UPF consumption is mainly associated with considerable health outcomes, particularly a higher risk of chronic noncommunicable diseases, all-cause mortality, and mental disorders. However, the strength of this evidence is heterogeneous, so caution should be exercised regarding the implications it has for the accuracy and interpretation of the results."
+    },
+    {
+     "id": "https://openalex.org/W7162189751",
+     "doi": "https://doi.org/10.1038/s41430-026-01755-w",
+     "title": "The cross-sectional and prospective associations between time-restricted eating and cardiometabolic health in community-dwelling adults: A systematic review and meta-analysis of observational studies",
+     "publication_year": 2026,
+     "authors": [
+      "Viktoria Feit",
+      "Norbert Schmitz",
+      "Katharina Knaub",
+      "Lea-Marie Schick",
+      "Isabelle Mack",
+      "Mahdieh Shojaa"
+     ],
+     "venue": "European Journal of Clinical Nutrition",
+     "abstract": "BACKGROUND/OBJECTIVES: Well-established cardiometabolic disease (CMD) prevention strategies emphasize maintaining a balanced diet, regular physical activity, and a normal weight. The role of time-restricted eating (TRE; ≤12 h daily eating window) in improving cardiometabolic health remains elusive. This systematic review and meta-analysis of observational studies investigated the associations between TRE and cardiometabolic health in adults. SUBJECTS/METHODS: We systematically searched PubMed, the Cochrane Library, Web of Science, and CINAHL for observational studies examining the association between TRE and cardiometabolic markers in adults for all articles published up to January 13, 2025. Risk of bias was assessed using the NIH Quality Assessment Tool. Qualitative and random-effects meta-analyses were performed if ≥3 studies reported the same outcome; otherwise, results were summarized narratively. RESULTS: 12 cross-sectional and 6 cohort studies were included. Meta-analysis of cross-sectional studies showed no significant association between TRE and abdominal obesity (OR = 0.96; 95% CI: 0.86-1.07; I² = 59%), metabolic syndrome (OR = 1.04; 95% CI: 0.90-1.19; I² = 32%), elevated blood pressure/hypertension (OR = 1.04; 95% CI: 0.971.12; I² = 0%), reduced high-density lipoprotein cholesterol (OR = 0.94; 95% CI: 0.83-1.06; I² = 78%), elevated triglycerides (OR = 1.06; 95% CI: 0.99-1.14; I² = 0%), and prediabetes/type 2 diabetes mellitus (OR = 1.04; 95% CI: 0.96-1.12; I² = 50%). Due to insufficient data, no conclusions could be drawn about prospective associations. CONCLUSIONS: To date, cross-sectional data have not consistently demonstrated associations between TRE and cardiometabolic health in community-dwelling adults. Until stronger real-world evidence emerges, the priority should remain on established CMD prevention strategies. REGISTRY AND REGISTRY NUMBER FOR SYSTEMATIC REVIEWS OR META-ANALYSES: PROSPERO registration number: CRD42023390410."
+    },
+    {
+     "id": "https://openalex.org/W7124427002",
+     "doi": "https://doi.org/10.1002/hsr2.71753",
+     "title": "Ultra‐Processed Food Consumption, Mental Health, and Quality of Life in Adults: A Systematic Review Protocol",
+     "publication_year": 2026,
+     "authors": [
+      "José Igor Ferreira Santos Jesus",
+      "Milka Barbosa Costa",
+      "Gabriel Victor Alves Santos",
+      "Kaio Vinicius C Silva",
+      "Suelen Marçal Nogueira",
+      "Manuel Monfort-Pañego",
+      "Priscilla Rayanne e Silva Noll"
+     ],
+     "venue": "Health Science Reports",
+     "abstract": "Background and Aims: The consumption of ultra-processed foods is linked to an increase in chronic noncommunicable diseases and risk of mortality. Adverse effects on health have a direct impact on quality of life, compromising general well-being. Thus, with this systematic review protocol, we aimed to review the literature on the association of high consumption of ultra-processed foods with quality of life and mental health in adults and quantify it through meta-analysis. Methods: This protocol is based on PRISMA-P and has been registered on PROSPERO (CRD42024599909). The CINAHL, EMBASE, FSTA, LILACS, Scopus, Ovid, PsycNET, PubMed, and Web of Science databases will be searched. This strategy uses the MeSH terms and their variations. The search was limited to original peer-reviewed articles with no language restrictions. Two reviewers independently read and extracted data. Methodological quality and risk of bias will be assessed using the GRADE, CASP, and Downs and Black methods. Results: This protocol describes how the results of the systematic review will be organized, detailing the procedures for study selection, inclusion, and data analysis. Conclusions: It is hoped that it will offer a consolidated and up-to-date view of the impact of ultra-processed foods on the quality of life and mental health. Trial Registration: PROSPERO: CRD42024599909."
+    },
+    {
+     "id": "https://openalex.org/W4411915787",
+     "doi": "https://doi.org/10.3389/fpubh.2025.1575136",
+     "title": "Applying the Nova food classification to food product databases using discriminative ingredients: a methodological proposal",
+     "publication_year": 2025,
+     "authors": [
+      "Mariana Fagundes Grilo",
+      "Beatriz Silva Nunes",
+      "Ana Clara Duran",
+      "Camila Zancheta Ricardo",
+      "Larissa Galastri Baraldi",
+      "Eurídice Martínez Steele",
+      "Camila Aparecida Borges"
+     ],
+     "venue": "Frontiers in Public Health",
+     "abstract": "Background: Growing interest in the Nova food classification system surged among various stakeholders, driven primarily by compelling evidence linking the consumption of ultra-processed foods (UPFs) to negative health outcomes. This growing interest underscores the potential value of identifying clear markers to classify UPFs, particularly to support research and regulatory efforts. Objective: To propose replicable methods to identify UPFs, by testing the sensitivity and specificity of these methods using a large sample of packaged foods from the 2017 Brazilian Food Labels Database. Methods: We created five scenarios to identify UPFs using substances of rare culinary use and food additives typically found in UPFs and compared them with the Nova food classification process based on the product name and food categories, considered the classic method to identify UPFs. We estimated the proportion of foods and beverages identified as UPFs using the different scenarios based on the presence of discriminative ingredients. We used a diagnostic test and a receiver operating characteristic (ROC) to understand which of the five scenarios performed better compared to the classic method to identify UPFs. Finally, we conducted a sensitivity analysis to test the role of vitamins and minerals in identifying UPFs. Results: We found variations in UPFs prevalence from 47 to 72% across the five scenarios, compared to 70% using the classic method to identify UPFs in Brazilian packaged foods. The scenario using food additives of a sole cosmetic function and substances of rare culinary use (scenario 3) identified a 65% UPF, while maintaining reasonable sensitivity and specificity, and the best-performing ROC curve. There was no significant difference in identifying UPFs when comparing the addition of vitamins and minerals to the food additives with sole cosmetic function. Conclusion: This study shows that using ingredient-based criteria, specifically cosmetic additives and substances of rare culinary use, can reliably identify UPFs, offering reproducibility, and supporting its use in research and policy applications."
+    },
+    {
+     "id": "https://openalex.org/W4411466795",
+     "doi": "https://doi.org/10.1002/fft2.70064",
+     "title": "Food for Thought: A Systematic Review and Meta‐Analysis on the Effects of Ultra‐Processed Foods on Cognition in Children and Adolescents",
+     "publication_year": 2025,
+     "authors": [
+      "Lan Nguyen",
+      "Jared Walters",
+      "Bernadette Spies",
+      "Amelia Coppus",
+      "Jenaya Massie",
+      "Thamiris Penteado Bertonha"
+     ],
+     "venue": "Food Frontiers",
+     "abstract": "In the current economic climate, rising costs of unprocessed and organic foods have driven many families toward more affordable alternatives—particularly processed and ultra‐processed foods (UPFs) such as sugar‐sweetened beverages, instant noodles, sweet/salty snacks, and processed meats. Despite their convenience, UPFs provide minimal nutritional value, which may hinder cognitive development, particularly in childhood and adolescence. Given the recent surge of studies within this field, this systematic review and meta‐analysis synthesized existing research to evaluate the link between UPF consumption and cognitive development in youths (children and adolescents). A comprehensive search identified 35 relevant studies encompassing 84,062 participants. Increased UPF consumption was consistently associated with poorer cognitive performance in both children and adolescents across most cognitive domains, including attention, executive functioning, fluid intelligence, language, and visuospatial ability. No significant associations were found between UPF consumption and both memory and processing speed, potentially due to a limited number of studies exploring these outcomes, thereby warranting further investigation. Moreover, consumption of energy drinks, salty snacks, and a combination of UPFs (food and drinks) consistently yielded the strongest negative mean effect sizes across most cognitive domains, indicating that these UPFs are linked with poorer cognitive performance in youths. These findings emphasize the need for dietary interventions aimed at reducing UPF consumption to support optimal cognitive development in children and adolescents. Additionally, the results provide valuable insights to inform public health policies, highlighting the importance of promoting healthier dietary choices and implementing education campaigns to mitigate the cognitive risks associated with UPF consumption."
+    },
+    {
+     "id": "https://openalex.org/W4411227497",
+     "doi": "https://doi.org/10.1016/j.clnesp.2025.06.011",
+     "title": "Ultra-processed food consumption is linked to an increased risk of chronic respiratory diseases: A systematic review and meta-analysis of prospective cohort studies",
+     "publication_year": 2025,
+     "authors": [
+      "Tefera Chane Mekonnen",
+      "Zumin Shi",
+      "Bereket Gebremichael",
+      "Yohannes Adama Melaku",
+      "Tiffany K. Gill"
+     ],
+     "venue": "Clinical Nutrition ESPEN",
+     "abstract": "BACKGROUND: Chronic respiratory diseases (CRDs) are a leading cause of global mortality, with dietary factors, including ultra-processed food (UPF) consumption, contributing to their burden. The relationship between UPF intake and CRD risk in adults remains unclear. OBJECTIVES: This study evaluates epidemiological evidence linking UPF exposure to overall CRD risk and cause-specific respiratory conditions. METHODS: A systematic review and meta-analysis were conducted using PubMed, Embase, PsycINFO, Scopus, ProQuest, Web of Science, and Cochrane Library databases, covering studies from 2009 to January 2024. Cohort studies examining UPF exposure and CRD risk were included. Risk of bias was assessed using the National Institute of Health tool, and NutriGrade scoring evaluated the quality of meta-evidence. Adjusted hazard ratios (HRs) were pooled using random-effects meta-analysis. RESULTS: Six cohort studies (k = 18) involving 948,428 participants and 11,341 CRD events were analyzed. Higher UPF exposure was associated with an increased CRD risk but not lung cancer. Each 10 % increase in UPF intake corresponded to a 19 % higher CRD risk (relative risk [RR] = 1.19; 95 % confidence interval [CI]:1.004-1.40; NutriGrade = moderate) but showed no significant association with lung cancer (RR = 1.09; 95 % CI: 0.88-1.38; NutriGrade = very low). Results were consistent across sensitivity analyses. CONCLUSIONS: Greater UPF consumption is linked to higher CRD risk, underscoring the need for public health interventions to reduce UPF exposure and mitigate CRD burden. High study heterogeneity highlights the need for further mechanistic research. SYSTEMATIC REVIEW REGISTRATION: PROSPERO CRD42022345920."
+    },
+    {
+     "id": "https://openalex.org/W4409898572",
+     "doi": "https://doi.org/10.1016/j.amepre.2025.02.018",
+     "title": "Premature Mortality Attributable to Ultraprocessed Food Consumption in 8 Countries",
+     "publication_year": 2025,
+     "authors": [
+      "Eduardo Augusto Fernandes Nilson",
+      "Felipe Mendes Delpino",
+      "Carolina Batis",
+      "Priscila Pereira Machado",
+      "Jean‐Claude Moubarac",
+      "Gustavo Cediel",
+      "Camila Corvalán"
+     ],
+     "venue": "American Journal of Preventive Medicine",
+     "abstract": ""
+    },
+    {
+     "id": "https://openalex.org/W4409523003",
+     "doi": "https://doi.org/10.1089/met.2024.0206",
+     "title": "The Pooled Prevalence of Metabolic Syndrome in Morocco Population: A Systematic Review and Meta-Analysis of 32 Studies",
+     "publication_year": 2025,
+     "authors": [
+      "Hamid Najeh",
+      "Bouchra Rherissi",
+      "Ahmed Belmouden",
+      "Smail Chadli"
+     ],
+     "venue": "Metabolic Syndrome and Related Disorders",
+     "abstract": "The prevalence of metabolic syndrome (MetS) is increasing worldwide. This is becoming a significant public health problem. In Morocco, it is estimated that 94.3% of people aged between 18 and 69 years have at least one risk factor for non-communicable diseases. This systematic review and meta-analysis aimed to measure the overall prevalence of MetS in the Moroccan population. This systematic review included studies published up to March 20, 2024. Data were retrieved from international databases, including EMBASE, Scopus, and MEDLINE/PubMed. Searches were conducted using the keywords \"metabolic syndrome,\" \"prevalence,\" and \"Moroccan.\" The overall prevalence of MetS was calculated using a random-effects model to account for heterogeneity across studies. A total of 32 studies were conducted in Morocco, with a sample of 13 889 participants. The overall prevalence of MetS in the Moroccan population was 34.68%, with 39.66% in women and 30.51% in men. The pooled prevalence in apparently healthy individuals was 29.41%, which increased to 61.84% in patients with type 2 diabetes, 58.81% in patients with general obesity, 47.09% in patients with hypertension, and 28.29% in patients with rheumatoid arthritis. For an average age under 40 years, the pooled prevalence was 25.44%; for an average age between 40 and 50 years, the pooled prevalence was 25.52%; and for an average age of 50 years or more, the prevalence was 43.23%. The results of this study highlight the huge prevalence of MetS in the Moroccan population, with significant variations depending on the subgroups studied, diagnostic criteria used, and age group, highlighting the urgent need to develop and implement effective strategies to tackle this major public health challenge in Morocco."
+    },
+    {
+     "id": "https://openalex.org/W4408942507",
+     "doi": "https://doi.org/10.30574/wjarr.2025.25.3.0925",
+     "title": "Assessing the impact of food labeling policies on consumer behavior, non-communicable disease risks, and machine learning-driven insights: analyzing purchasing patterns and health outcomes in central Lagos, Nigeria",
+     "publication_year": 2025,
+     "authors": [
+      "Chinyelu Maureen Uzoma",
+      "Nosakhare J. Uwugiaren",
+      "Chike A. Ugwunze",
+      "Yusuf D. Abdullah",
+      "Hauwa M. Umaru"
+     ],
+     "venue": "World Journal of Advanced Research and Reviews",
+     "abstract": "This study sought to assess the implications of food labelling policies in Lagos Nigeria on consumer awareness, comprehension of labels, and the potential of food labels to lower prevalence of NCDs. A variety of consumers was interviewed semi-structured interviews aimed at exploring their understanding of food labels, the difficulties they have in making sense of the nutritional information and what they believed of the current labelling practices. The research found that consumers are very aware of food labels, but struggle to connect meaningfully. Some of the participants were well aware of nutritional labels, but others got confused by complex terminology and deceptive claims. Additionally, skepticism surrounding the accuracy of labels was prevalent, particularly concerning claims such as \"low-fat\" or \"organic.\" It was found that public health interventions related to increasing consumer education, making label formats clearer, and making regulations more transparent are needed in the study. The research proved that the adoption of front of pack (FOP) labelling systems, including traffic light labels, could significantly enhance the user’s understanding and help consume healthier foods. Mobile apps and QR codes were identified to have potentials in leveraging technological innovations to engage consumers further with real time nutritional information. The second aspect of the study revolves around the socio-economic and cultural barriers which affect the adoption of food labelling, particularly in informal markets. The results highlight the need for an integrative approach to improving food labelling policies in Lagos, Nigeria: education, technology, regulation, and targeted interventions—methods that can be replicated and scaled in contexts similar to Lagos."
+    }
+   ]
   }
  },
- "discovered": [
-  {
-   "id": "consumption-ultra-processed-foods-health",
-   "field": "medicine",
-   "topic": "Consumer Attitudes and Food Labeling",
-   "name": "Consumption of ultra-processed foods and health status: a systematic review and meta-analysis",
-   "claim": "Increasing evidence suggests that high consumption of ultra-processed foods (UPF) is associated with an increase in non-communicable diseases, overweight and obesity.",
-   "claim_quoted": true,
-   "original": {
-    "authors": "Giuditta Pagliai, Monica Dinu, Maria Pia Madarena, Marialaura Bonaccio, Licia Iacoviello, Francesco Sofi",
-    "year": 2020,
-    "title": "Consumption of ultra-processed foods and health status: a systematic review and meta-analysis",
-    "venue": "British Journal Of Nutrition",
-    "doi": "10.1017/s0007114520002688",
-    "url": "https://openalex.org/W3049152847"
-   },
-   "query": "\"Consumption of ultra-processed foods and health status: a systematic review and meta-analysis\" replication",
-   "discovered": true,
-   "via": {
-    "authors": "Melissa M. Lane, Elizabeth Gamage, Shutong Du, et al.",
-    "year": 2024,
-    "title": "Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses",
-    "venue": "BMJ",
-    "doi": "10.1136/bmj-2023-077310",
-    "url": "https://openalex.org/W4392600894"
-   },
-   "replications": []
-  }
- ],
+ "discovered": [],
  "errors": []
 }
