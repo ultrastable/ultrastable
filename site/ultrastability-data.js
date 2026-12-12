@@ -4,77 +4,77 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": false,
    "value": 0.769
   },
   "owner_interventions": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": true,
    "value": 0
   },
   "research_in_code": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": false,
    "value": 0.655
   },
   "second_loop_keep_rate": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": false,
    "value": 0.167
   },
   "self_shipping": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": false,
    "value": 0.143
   },
   "spec_quality": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": false,
-   "value": 0.533
+   "value": 0.682
   },
   "spend": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": false,
    "value": 2.593
   },
   "stalled_clocks": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": false,
    "value": 6
   },
   "survival_levels": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": true,
    "value": 3
   },
   "ui_findings": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": true,
    "value": 692
   },
   "value": {
-   "at": "2026-12-12T00:19:21Z",
+   "at": "2026-12-12T02:09:32Z",
    "ok": true,
    "value": 19.283
   }
