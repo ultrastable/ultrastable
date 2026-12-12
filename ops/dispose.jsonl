@@ -4012,3 +4012,4 @@
 {"age_days": 0.3, "at": "2026-12-12T06:35:07Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-ultrastable-4402", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-12T06:35:07Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-ultrastable-4403", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-12T06:35:07Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-ultrastable-4404", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.4, "at": "2026-12-12T09:34:28Z", "disposition": "shelved", "evidence": "open 9.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ISSUE-practical-solutions-331", "rule": "ttl", "status_before": "open"}
