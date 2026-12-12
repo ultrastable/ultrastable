@@ -1,13 +1,13 @@
 {
- "at": "2026-12-12T16:04:33Z",
+ "at": "2026-12-12T16:18:15Z",
  "windows": {
   "day": {
    "days": 1,
    "filed": 18,
    "superseded": 0,
    "net_inflow": 18,
-   "closed": 104,
-   "balance": 86,
+   "closed": 105,
+   "balance": 87,
    "ok": true
   },
   "week": {
@@ -15,26 +15,42 @@
    "filed": 168,
    "superseded": 0,
    "net_inflow": 168,
-   "closed": 370,
-   "balance": 202,
+   "closed": 368,
+   "balance": 200,
    "ok": true
   }
  },
- "open": 2,
+ "open": 3,
  "sla": {
-  "within": 2,
-  "breached": 0,
-  "compliance": 1.0,
+  "within": 0,
+  "breached": 3,
+  "compliance": 0.0,
   "oldest_days": 14.0,
-  "worst": []
+  "worst": [
+   {
+    "id": "Q-ISSUE--github-19",
+    "age_days": 14.0,
+    "sla_days": 14
+   },
+   {
+    "id": "Q-ISSUE-seed-31",
+    "age_days": 14.0,
+    "sla_days": 14
+   },
+   {
+    "id": "Q-BALANCE-flow",
+    "age_days": 10.7,
+    "sla_days": 2
+   }
+  ]
  },
- "tipped": false,
+ "tipped": true,
  "throttle": {
-  "on": false,
+  "on": true,
   "daily_quota": 52,
-  "quota_left": null
+  "quota_left": 34
  },
- "closure_boost": 1,
+ "closure_boost": 3,
  "actions": {
   "superseded": 0,
   "batches": [],
@@ -42,28 +58,6 @@
  },
  "filed": null,
  "history": [
-  {
-   "at": "2026-12-12T08:44:35Z",
-   "day_in": 18,
-   "day_out": 105,
-   "week_in": 185,
-   "week_out": 378,
-   "week_balance": 193,
-   "open": 3,
-   "sla": 1.0,
-   "tipped": false
-  },
-  {
-   "at": "2026-12-12T08:44:42Z",
-   "day_in": 18,
-   "day_out": 105,
-   "week_in": 185,
-   "week_out": 378,
-   "week_balance": 193,
-   "open": 3,
-   "sla": 1.0,
-   "tipped": false
-  },
   {
    "at": "2026-12-12T08:54:48Z",
    "day_in": 18,
@@ -1031,6 +1025,28 @@
    "open": 2,
    "sla": 1.0,
    "tipped": false
+  },
+  {
+   "at": "2026-12-12T16:18:07Z",
+   "day_in": 18,
+   "day_out": 105,
+   "week_in": 168,
+   "week_out": 369,
+   "week_balance": 201,
+   "open": 2,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-12T16:18:15Z",
+   "day_in": 18,
+   "day_out": 105,
+   "week_in": 168,
+   "week_out": 368,
+   "week_balance": 200,
+   "open": 3,
+   "sla": 0.0,
+   "tipped": true
   }
  ]
 }
