@@ -1,0 +1,12 @@
+{
+  "id": "Q-REPAIR-STAGE-PR",
+  "title": "Q-REPAIR-STAGE-PR: repair the pr stage",
+  "body": "**Owner:** operations\n**Trigger:** executor tick, driver order\n**Done check:** cmd:python3 -m foundation clock --check\n**Status:** open\n\nThe pipeline stage `pr` (an unattended pull request was opened) has missed 4 SLAs (age 704791.3 s, SLA 172800 s) and reached the incident step of the escalation ladder. Find the earliest cause, fix it at the root and leave a test; the stage must be fresh in the next stage report.\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation clock --check.",
+  "labels": [
+    "p0",
+    "repair",
+    "agent-ready"
+  ],
+  "milestone": "Now",
+  "workstream": "Clockwork"
+}
