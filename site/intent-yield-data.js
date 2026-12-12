@@ -2,22 +2,23 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-11T00:27:37Z",
+ "at": "2026-12-12T00:41:26Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
-  "measured": 60,
-  "settled": 0,
-  "kept_share": null,
-  "holding_share": 0.917,
+  "measured": 59,
+  "settled": 6,
+  "kept_share": 1.0,
+  "holding_share": 0.915,
   "restated_share": 0.067,
-  "attention_s_per_kept": 11.2,
+  "attention_s_per_kept": 8.8,
   "verdicts": {
    "broken": 2,
-   "holding": 55,
+   "holding": 48,
+   "kept": 6,
    "restated": 3,
-   "unmeasured": 44
+   "unmeasured": 45
   }
  },
  "probes_run": 60,
@@ -41,7 +42,7 @@ export const INTENT_YIELD = {
    "title": "Closed loops only; nobody reads, reviews or decides",
    "date": "2026-11-12",
    "source": "agents/AGENTS.md:120",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 3.2,
    "probes": [
     "python3 -m foundation closedloop --check"
@@ -67,7 +68,7 @@ export const INTENT_YIELD = {
    "title": "Every document is consumed by code",
    "date": "2026-11-12",
    "source": "agents/AGENTS.md:117",
-   "verdict": "holding",
+   "verdict": "unmeasured",
    "attention_s": 2.4,
    "probes": [
     "python3 -m foundation docs_audit --check"
@@ -81,7 +82,7 @@ export const INTENT_YIELD = {
    "title": "Every loop declares its flows and closes its feedback",
    "date": "2026-11-12",
    "source": "agents/AGENTS.md:46",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 8.8,
    "probes": [
     "python3 -m foundation flows --check"
@@ -119,7 +120,7 @@ export const INTENT_YIELD = {
    "title": "R&D and competitive analysis are the product manager's job, as code",
    "date": "2026-11-12",
    "source": "agents/AGENTS.md:53",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 8.8,
    "probes": [
     "python3 -m foundation rnd --check"
@@ -133,7 +134,7 @@ export const INTENT_YIELD = {
    "title": "Scout the state of the art; keep improving",
    "date": "2026-11-12",
    "source": "agents/AGENTS.md:52",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 10.8,
    "probes": [
     "python3 -m foundation scout --check"
@@ -171,7 +172,7 @@ export const INTENT_YIELD = {
    "title": "Load from the repository, never from tool memory.",
    "date": "2026-11-12",
    "source": "agents/AGENTS.md:17",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 3.2,
    "probes": [
     "python3 -m foundation directive --check"
@@ -197,7 +198,7 @@ export const INTENT_YIELD = {
    "title": "Server-side only",
    "date": "2026-11-12",
    "source": "agents/AGENTS.md:28",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 1.2,
    "probes": [
     "python3 -m foundation serverside --check"
@@ -1503,6 +1504,11 @@ export const INTENT_YIELD = {
    "at": "2026-12-11T00:27:37Z",
    "holding_share": 0.917,
    "kept_share": null
+  },
+  {
+   "at": "2026-12-12T00:41:26Z",
+   "holding_share": 0.915,
+   "kept_share": 1.0
   }
  ],
  "predictions": []
