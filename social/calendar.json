@@ -1331,6 +1331,42 @@
    "arm": "shipped",
    "kind": "event",
    "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-7c18942e8492",
+   "date": "2026-12-12",
+   "text": "Shipped by the system itself: The daily pass no longer starts a backup drill it cannot finish. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-b3e8f623ef4e",
+   "date": "2026-12-12",
+   "text": "Shipped by the system itself: Print the API quota at the start of every guarded workflow (QUOTA-METER-2). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-8e2b8391795e",
+   "date": "2026-12-12",
+   "text": "Shipped by the system itself: Run the completion sweep daily, not on every PR event (SWEEP-DAILY-1). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-0a88310eed51",
+   "date": "2026-12-12",
+   "text": "Shipped by the system itself: The per-repository pending count reads its partial index instead of the whole repository. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }
