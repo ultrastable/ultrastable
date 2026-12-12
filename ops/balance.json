@@ -1,13 +1,13 @@
 {
- "at": "2026-12-12T19:44:46Z",
+ "at": "2026-12-12T19:55:31Z",
  "windows": {
   "day": {
    "days": 1,
    "filed": 19,
    "superseded": 0,
    "net_inflow": 19,
-   "closed": 103,
-   "balance": 84,
+   "closed": 101,
+   "balance": 82,
    "ok": true
   },
   "week": {
@@ -25,16 +25,16 @@
   "within": 1,
   "breached": 3,
   "compliance": 0.25,
-  "oldest_days": 14.1,
+  "oldest_days": 14.2,
   "worst": [
    {
     "id": "Q-ISSUE--github-19",
-    "age_days": 14.1,
+    "age_days": 14.2,
     "sla_days": 14
    },
    {
     "id": "Q-ISSUE-seed-31",
-    "age_days": 14.1,
+    "age_days": 14.2,
     "sla_days": 14
    },
    {
@@ -58,28 +58,6 @@
  },
  "filed": null,
  "history": [
-  {
-   "at": "2026-12-12T12:22:58Z",
-   "day_in": 18,
-   "day_out": 109,
-   "week_in": 185,
-   "week_out": 369,
-   "week_balance": 184,
-   "open": 2,
-   "sla": 1.0,
-   "tipped": false
-  },
-  {
-   "at": "2026-12-12T12:23:05Z",
-   "day_in": 18,
-   "day_out": 109,
-   "week_in": 185,
-   "week_out": 369,
-   "week_balance": 184,
-   "open": 2,
-   "sla": 1.0,
-   "tipped": false
-  },
   {
    "at": "2026-12-12T12:35:06Z",
    "day_in": 18,
@@ -1041,6 +1019,28 @@
    "at": "2026-12-12T19:44:46Z",
    "day_in": 19,
    "day_out": 103,
+   "week_in": 169,
+   "week_out": 365,
+   "week_balance": 196,
+   "open": 4,
+   "sla": 0.25,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-12T19:55:24Z",
+   "day_in": 19,
+   "day_out": 102,
+   "week_in": 169,
+   "week_out": 366,
+   "week_balance": 197,
+   "open": 3,
+   "sla": 0.333,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-12T19:55:31Z",
+   "day_in": 19,
+   "day_out": 101,
    "week_in": 169,
    "week_out": 365,
    "week_balance": 196,
