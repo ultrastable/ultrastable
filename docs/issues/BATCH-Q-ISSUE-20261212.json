@@ -1,0 +1,22 @@
+{
+  "id": "BATCH-Q-ISSUE-20261212",
+  "title": "BATCH-Q-ISSUE-20261212: 8 Q-ISSUE findings batched into one fix",
+  "body": "**Owner:** executor\n**Trigger:** FLOW-BALANCE-1: family Q-ISSUE filed 8 open items in one day while inflow exceeded closures\n**Done check:** cmd:python3 -m foundation balance --batch-probe BATCH-Q-ISSUE-20261212\n**Status:** open\n\nOne item for one flood: fix the shared cause once. Members (each keeps its own closing probe and turns fixed when it passes):\n\n- Q-ISSUE-ultrastable-4488\n- Q-ISSUE-ultrastable-4489\n- Q-ISSUE-ultrastable-4490\n- Q-ISSUE-ultrastable-4491\n- Q-ISSUE-ultrastable-4492\n- Q-ISSUE-ultrastable-4537\n- Q-ISSUE-ultrastable-4541\n- Q-ISSUE-ultrastable-4542\n\nsize: M\n\n**Closing probe:** every member's own probe has passed (its file shows Disposition fixed or Status closed with no superseded disposition).\n",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "batch"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations",
+  "members": [
+    "Q-ISSUE-ultrastable-4488",
+    "Q-ISSUE-ultrastable-4489",
+    "Q-ISSUE-ultrastable-4490",
+    "Q-ISSUE-ultrastable-4491",
+    "Q-ISSUE-ultrastable-4492",
+    "Q-ISSUE-ultrastable-4537",
+    "Q-ISSUE-ultrastable-4541",
+    "Q-ISSUE-ultrastable-4542"
+  ]
+}
