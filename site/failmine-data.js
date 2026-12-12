@@ -2,23 +2,32 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const FAILMINE = {
  "schema": "ultrastable-failmine/1",
- "at": "2026-12-11T22:24:07Z",
- "events": 619,
- "open": 146,
- "signatures": 218,
- "recurrence_rate": 0.648,
- "mttr_hours_mean": 85.3,
+ "at": "2026-12-12T21:02:37Z",
+ "events": 630,
+ "open": 157,
+ "signatures": 219,
+ "recurrence_rate": 0.652,
+ "mttr_hours_mean": 86.6,
  "mttr_hours_median": 26.0,
  "remediated": 473,
  "classes": [
   {
    "class": "pr-stuck",
-   "events": 175,
-   "open": 2,
-   "signatures": 5,
+   "events": 177,
+   "open": 3,
+   "signatures": 6,
    "root_cause": "nothing server-side owns the PR after the session that opened it ends",
    "owner": "seed/worker/src/sweeper.js lane",
    "failure_mode": "fm-waiting-on-person"
+  },
+  {
+   "class": "ci-red",
+   "events": 134,
+   "open": 33,
+   "signatures": 102,
+   "root_cause": "a change merged or main moved while a check was red",
+   "owner": "foundation/redmain.py",
+   "failure_mode": "fm-tests-red"
   },
   {
    "class": "merge-conflict",
@@ -30,18 +39,9 @@ export const FAILMINE = {
    "failure_mode": "fm-lane-rebase-wedge"
   },
   {
-   "class": "ci-red",
-   "events": 130,
-   "open": 29,
-   "signatures": 101,
-   "root_cause": "a change merged or main moved while a check was red",
-   "owner": "foundation/redmain.py",
-   "failure_mode": "fm-tests-red"
-  },
-  {
    "class": "other",
-   "events": 58,
-   "open": 57,
+   "events": 61,
+   "open": 60,
    "signatures": 47,
    "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
    "owner": "foundation/failmine.py",
@@ -57,22 +57,22 @@ export const FAILMINE = {
    "failure_mode": "fm-merge-without-checks"
   },
   {
-   "class": "loop-stalled",
-   "events": 30,
-   "open": 24,
-   "signatures": 22,
-   "root_cause": "a loop has one trigger and that trigger did not fire",
-   "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
-   "failure_mode": "fm-clock-silent"
-  },
-  {
    "class": "quota-governor",
-   "events": 28,
-   "open": 24,
+   "events": 30,
+   "open": 26,
    "signatures": 18,
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "seed/worker/src/budget.js soft throttle",
    "failure_mode": null
+  },
+  {
+   "class": "loop-stalled",
+   "events": 30,
+   "open": 25,
+   "signatures": 21,
+   "root_cause": "a loop has one trigger and that trigger did not fire",
+   "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
+   "failure_mode": "fm-clock-silent"
   },
   {
    "class": "credential",
@@ -189,6 +189,23 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
+   "sig": "5585760d42",
+   "class": "ci-red",
+   "signature": "pr age bound open closable stale unmeasured",
+   "count": 7,
+   "open": 7,
+   "last": "2026-12-11T22:45:28Z",
+   "ids": [
+    "audit-pr-age-bound-2026-11-28T14:51:59Z",
+    "audit-pr-age-bound-2026-11-30T17:46:35Z",
+    "audit-pr-age-bound-2026-12-04T06:40:06Z",
+    "audit-pr-age-bound-2026-12-05T15:02:44Z",
+    "audit-pr-age-bound-2026-12-10T21:42:24Z",
+    "audit-pr-age-bound-2026-12-11T22:45:28Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "9ead069526",
    "class": "tick-step-failed",
    "signature": "nc-plus-tickfail-measure",
@@ -206,19 +223,19 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
-   "sig": "5585760d42",
+   "sig": "daccdc7e5a",
    "class": "ci-red",
-   "signature": "pr age bound open closable stale unmeasured",
-   "count": 6,
-   "open": 6,
-   "last": "2026-12-10T21:42:24Z",
+   "signature": "discovered open last seen quiet means open and none in days",
+   "count": 7,
+   "open": 7,
+   "last": "2026-12-11T22:46:17Z",
    "ids": [
-    "audit-pr-age-bound-2026-11-27T15:54:05Z",
-    "audit-pr-age-bound-2026-11-28T14:51:59Z",
-    "audit-pr-age-bound-2026-11-30T17:46:35Z",
-    "audit-pr-age-bound-2026-12-04T06:40:06Z",
-    "audit-pr-age-bound-2026-12-05T15:02:44Z",
-    "audit-pr-age-bound-2026-12-10T21:42:24Z"
+    "audit-discovered-af074f2249-2026-12-07T17:54:10Z",
+    "audit-discovered-b84abf8b01-2026-12-07T17:54:11Z",
+    "audit-discovered-af074f2249-2026-12-08T17:32:59Z",
+    "audit-discovered-b84abf8b01-2026-12-08T17:33:00Z",
+    "audit-discovered-af074f2249-2026-12-11T22:46:15Z",
+    "audit-discovered-b84abf8b01-2026-12-11T22:46:17Z"
    ],
    "disposition": "incident"
   },
@@ -226,15 +243,33 @@ export const FAILMINE = {
    "sig": "af074f2249",
    "class": "quota-governor",
    "signature": "d growth mit breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 5,
-   "open": 5,
-   "last": "2026-12-08T17:32:07Z",
+   "count": 6,
+   "open": 6,
+   "last": "2026-12-11T22:45:24Z",
    "ids": [
     "audit-d1-growth-2026-11-27T15:54:01Z",
     "audit-d1-growth-2026-12-02T00:39:15Z",
     "audit-d1-growth-2026-12-05T15:02:42Z",
     "audit-d1-growth-2026-12-07T17:53:21Z",
-    "audit-d1-growth-2026-12-08T17:32:07Z"
+    "audit-d1-growth-2026-12-08T17:32:07Z",
+    "audit-d1-growth-2026-12-11T22:45:24Z"
+   ],
+   "disposition": "incident"
+  },
+  {
+   "sig": "b84abf8b01",
+   "class": "quota-governor",
+   "signature": "cost runaway mit breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 6,
+   "open": 6,
+   "last": "2026-12-11T22:45:24Z",
+   "ids": [
+    "audit-cost-runaway-2026-11-27T15:54:01Z",
+    "audit-cost-runaway-2026-12-02T00:39:15Z",
+    "audit-cost-runaway-2026-12-05T15:02:42Z",
+    "audit-cost-runaway-2026-12-07T17:53:21Z",
+    "audit-cost-runaway-2026-12-08T17:32:07Z",
+    "audit-cost-runaway-2026-12-11T22:45:24Z"
    ],
    "disposition": "incident"
   },
@@ -251,38 +286,6 @@ export const FAILMINE = {
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T15",
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T16",
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T18"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "b84abf8b01",
-   "class": "quota-governor",
-   "signature": "cost runaway mit breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 5,
-   "open": 5,
-   "last": "2026-12-08T17:32:07Z",
-   "ids": [
-    "audit-cost-runaway-2026-11-27T15:54:01Z",
-    "audit-cost-runaway-2026-12-02T00:39:15Z",
-    "audit-cost-runaway-2026-12-05T15:02:42Z",
-    "audit-cost-runaway-2026-12-07T17:53:21Z",
-    "audit-cost-runaway-2026-12-08T17:32:07Z"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "daccdc7e5a",
-   "class": "ci-red",
-   "signature": "discovered open last seen quiet means open and none in days",
-   "count": 5,
-   "open": 5,
-   "last": "2026-12-08T17:33:00Z",
-   "ids": [
-    "audit-discovered-d9352b321a-2026-12-04T06:40:32Z",
-    "audit-discovered-af074f2249-2026-12-07T17:54:10Z",
-    "audit-discovered-b84abf8b01-2026-12-07T17:54:11Z",
-    "audit-discovered-af074f2249-2026-12-08T17:32:59Z",
-    "audit-discovered-b84abf8b01-2026-12-08T17:33:00Z"
    ],
    "disposition": "incident"
   },
@@ -317,6 +320,21 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
+   "sig": "e265c027dc",
+   "class": "loop-stalled",
+   "signature": "seed autonomous evidence failing watchdog gh failing live changes failing redmain failing tenant deploy",
+   "count": 4,
+   "open": 4,
+   "last": "2026-12-11T22:40:10Z",
+   "ids": [
+    "audit-seed-autonomous-2026-11-27T15:49:23Z",
+    "audit-seed-autonomous-2026-12-08T17:26:08Z",
+    "audit-seed-autonomous-2026-12-10T21:36:28Z",
+    "audit-seed-autonomous-2026-12-11T22:40:10Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "3b7eef409f",
    "class": "loop-stalled",
    "signature": "seed autonomous watchdog gh failing watchdog stopped live changes failing redmain failing tenant deploy",
@@ -327,6 +345,20 @@ export const FAILMINE = {
     "audit-seed-autonomous-2026-12-03T05:49:42Z",
     "audit-seed-autonomous-2026-12-04T06:35:39Z",
     "audit-seed-autonomous-2026-12-09T19:41:20Z"
+   ],
+   "disposition": "incident"
+  },
+  {
+   "sig": "4cc1df62af",
+   "class": "other",
+   "signature": "selftest data site feed data js generated h ago limit h frozen its generator",
+   "count": 3,
+   "open": 3,
+   "last": "2026-12-11T22:41:50Z",
+   "ids": [
+    "audit-selftest-data-2026-11-25T21:05:50Z",
+    "audit-selftest-data-2026-12-10T21:38:36Z",
+    "audit-selftest-data-2026-12-11T22:41:50Z"
    ],
    "disposition": "incident"
   },
@@ -373,20 +405,6 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
-   "sig": "e265c027dc",
-   "class": "loop-stalled",
-   "signature": "seed autonomous evidence failing watchdog gh failing live changes failing redmain failing tenant deploy",
-   "count": 3,
-   "open": 3,
-   "last": "2026-12-10T21:36:28Z",
-   "ids": [
-    "audit-seed-autonomous-2026-11-27T15:49:23Z",
-    "audit-seed-autonomous-2026-12-08T17:26:08Z",
-    "audit-seed-autonomous-2026-12-10T21:36:28Z"
-   ],
-   "disposition": "incident"
-  },
-  {
    "sig": "e97143f988",
    "class": "ci-red",
    "signature": "q-audit-discovered failing fail remove the cause in",
@@ -427,15 +445,28 @@ export const FAILMINE = {
    "disposition": "mutate"
   },
   {
-   "sig": "4cc1df62af",
+   "sig": "1e5e141e00",
    "class": "other",
-   "signature": "selftest data site feed data js generated h ago limit h frozen its generator",
+   "signature": "stewardship live onitor manager operations is late monitor manager portfolio manager is late monitor",
    "count": 2,
    "open": 2,
-   "last": "2026-12-10T21:38:36Z",
+   "last": "2026-12-11T22:46:10Z",
    "ids": [
-    "audit-selftest-data-2026-11-25T21:05:50Z",
-    "audit-selftest-data-2026-12-10T21:38:36Z"
+    "audit-stewardship-live-2026-12-02T00:39:23Z",
+    "audit-stewardship-live-2026-12-11T22:46:10Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
+   "sig": "38f0e79cb0",
+   "class": "other",
+   "signature": "temporal drift ys after in the days before a day neglect area tests stood",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-11T22:39:46Z",
+   "ids": [
+    "audit-temporal-drift-2026-12-10T21:36:04Z",
+    "audit-temporal-drift-2026-12-11T22:39:46Z"
    ],
    "disposition": "mutate"
   },
@@ -490,29 +521,47 @@ export const FAILMINE = {
     "audit-managers-live-2026-12-07T17:53:20Z"
    ],
    "disposition": "mutate"
+  },
+  {
+   "sig": "e967431436",
+   "class": "pr-stuck",
+   "signature": "tenant flow repos ultrastable spinoffs issues state open per page gh not found http",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-11T22:46:09Z",
+   "ids": [
+    "audit-tenant-flow-2026-12-10T21:43:03Z",
+    "audit-tenant-flow-2026-12-11T22:46:09Z"
+   ],
+   "disposition": "mutate"
   }
  ],
- "discovered": [],
+ "discovered": [
+  "fm-discovered-4cc1df62af"
+ ],
  "escalated": [
   "Q-RECUR-5f8b2445f4",
   "Q-RECUR-5585760d42",
+  "Q-RECUR-daccdc7e5a",
   "Q-RECUR-af074f2249",
   "Q-RECUR-b84abf8b01",
-  "Q-RECUR-daccdc7e5a",
   "Q-RECUR-632e45ead5",
   "Q-RECUR-95160dac44",
+  "Q-RECUR-e265c027dc",
   "Q-RECUR-3b7eef409f",
+  "Q-RECUR-4cc1df62af",
   "Q-RECUR-55856f7a43",
   "Q-RECUR-a3ea1bd830",
   "Q-RECUR-d9352b321a",
-  "Q-RECUR-e265c027dc",
   "Q-RECUR-e97143f988",
   "Q-RECUR-0ecea46bd1",
   "Q-RECUR-1a178dbf2a",
-  "Q-RECUR-4cc1df62af",
+  "Q-RECUR-1e5e141e00",
+  "Q-RECUR-38f0e79cb0",
   "Q-RECUR-b3028d8103",
   "Q-RECUR-b8c05d241d",
   "Q-RECUR-c706da2f45",
-  "Q-RECUR-e658c3525e"
+  "Q-RECUR-e658c3525e",
+  "Q-RECUR-e967431436"
  ]
 };

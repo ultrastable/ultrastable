@@ -960,6 +960,18 @@
    "status": "open",
    "cadence_ticks": 144,
    "probe": "grep:foundation/failmine.py::def probe"
+  },
+  {
+   "id": "fm-discovered-4cc1df62af",
+   "trigger": "selftest data site feed data js generated h ago limit h frozen its generator",
+   "symptom": "3 events of class other",
+   "blast_radius": "unknown until remediated",
+   "detection": "python3 -m foundation failmine --probe 4cc1df62af",
+   "root_cause": "unclassified recurring failure",
+   "remediation": "fix in foundation/failmine.py; the probe passes when the signature is quiet 7 days",
+   "status": "open",
+   "cadence_ticks": 144,
+   "probe": "grep:foundation/failmine.py::def probe"
   }
  ],
  "controls": [
