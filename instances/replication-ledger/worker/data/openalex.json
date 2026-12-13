@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-12T21:02:33.965Z",
+ "generated_at": "2026-12-13T20:21:57.191Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6686,
+   "cited_by_count": 6693,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -169,8 +169,21 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2179,
+   "cited_by_count": 2185,
    "works": [
+    {
+     "id": "https://openalex.org/W7250733457",
+     "doi": "https://doi.org/10.66556/2786-586x.60.slobodianyk-v",
+     "title": "From the James–Lange Theory to Contemporary Neuroscience: The Evolution of Ideas about the Brain Mechanisms of Emotion",
+     "publication_year": 2026,
+     "authors": [
+      "Володимир СЛОБОДЯНИК",
+      "З. Романець",
+      "O. V. Lazarenko"
+     ],
+     "venue": "Academic Visions",
+     "abstract": "Ideas about how the brain and the body generate emotions run through general, experimental and historical psychology as well as neuroscience, yet in teaching and research literature the classical theories of emotion are usually presented as a sequence of “refutations” without being compared with the results of current experimental and neuroscientific research. The aim of the article is to identify the main stages in the evolution of ideas about the brain mechanisms of emotion, from the James–Lange theory to contemporary neuroscientific models, and to substantiate a set of criteria for comparing theories of emotion. The article is theoretical and historical: historical-psychological analysis, a narrative review of the primary sources of classical theories and of recent meta-analyses, reviews and experimental studies retrieved from Crossref, OpenAlex and Europe PMC, and a comparative analysis of theories against six criteria were applied. A five-stage periodisation is proposed – peripheral, central (thalamic and limbic), cognitive, neurobiological and integrative network-interoceptive – and each stage is shown to have relied on its own methods of measuring emotion. The results of experimental tests of classical claims are summarised: meta-analyses have not found consistent autonomic “fingerprints” of discrete emotions, the facial feedback effect has proved small and dependent on the procedure, whereas experimentally increasing the heart rate of animals enhanced anxiety-like behaviour only in a risky context. The brain mechanisms of emotion are described as interactions of the amygdala and the insular, anterior cingulate and ventromedial prefrontal cortices within distributed networks rather than as the work of a single “emotion centre”; atypical interoception is considered a probable transdiagnostic factor in disorders of emotion regulation. The novelty of the study lies in the further development of the historical periodisation of theories of emotion, supplemented with an analysis of how the methods of measuring and experimentally testing emotion changed, and in an improved criterion-based approach to comparing the theories. The comparative tables can be used in teaching general, experimental and historical psychology, psychodiagnostics, anatomy and physiology of the central nervous system and pathopsychology."
+    },
     {
      "id": "https://openalex.org/W7222897309",
      "doi": "https://doi.org/10.58830/ozgur.pub1549.c6277",
@@ -306,18 +319,6 @@
      ],
      "venue": "PsyArXiv (OSF Preprints)",
      "abstract": "Vaidis, D. C., Sleegers, W. W., Van Leeuwen, F., DeMarree, K. G., Sætrevik, B., Ross, R. M., ... & Priolo, D. (2024), published in AMPPS, included 104 authors from 39 research teams attempting to replicate the induced-compliance paradigm in study 1 Croyle and Cooper (1983). The study was preregistered and receives public marks for transparency and rigor. Yet, one thing that is transparently missing is any mention of pilot or pretesting the study to make sure it works before having the 39 labs try to replicate with those materials. This leaves the entire effort open to small problems, since it is also the first time most of the teams were trying a study like this. Thus, we ask what piloting mechanisms if any were employed, and suggest to the community more generally that it makes sense to make sure a protocol is working before sending it out to e.g., 39 places."
-    },
-    {
-     "id": "https://openalex.org/W4400071028",
-     "doi": "https://doi.org/10.3758/s13423-024-02521-4",
-     "title": "Using theoretical constraints and the TASI taxonomy to delineate predictably replicable findings",
-     "publication_year": 2024,
-     "authors": [
-      "Klaus Fiedler",
-      "David Trafimow"
-     ],
-     "venue": "Psychonomic Bulletin & Review",
-     "abstract": ""
     }
    ]
   },
@@ -325,7 +326,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1230,
+   "cited_by_count": 1232,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -487,7 +488,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4061,
+   "cited_by_count": 4071,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -639,7 +640,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42389,
+   "cited_by_count": 42467,
    "works": [
     {
      "id": "https://openalex.org/W7250374093",
@@ -760,7 +761,7 @@
      "publication_year": 2026,
      "authors": [
       "Moriya Dechtiar",
-      "Daniel Katz",
+      "Daniel Martin Katz",
       "Michael James Bommarito",
       "Hongming Wang",
       "Sylvain Jaume"
@@ -799,7 +800,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22679,
+   "cited_by_count": 22716,
    "works": [
     {
      "id": "https://openalex.org/W7247675154",
@@ -962,7 +963,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4166,
+   "cited_by_count": 4178,
    "works": [
     {
      "id": "https://openalex.org/W7249959682",
@@ -1135,7 +1136,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1575,
+   "cited_by_count": 1577,
    "works": [
     {
      "id": "https://openalex.org/W7216140169",
@@ -1301,7 +1302,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6503,
+   "cited_by_count": 6514,
    "works": [
     {
      "id": "https://openalex.org/W4399934621",
@@ -1457,7 +1458,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2203,
+   "cited_by_count": 2204,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1971,7 +1972,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7015,
+   "cited_by_count": 7021,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2161,7 +2162,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5552,
+   "cited_by_count": 5553,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2342,7 +2343,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11591,
+   "cited_by_count": 11601,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2527,7 +2528,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4393,
+   "cited_by_count": 4395,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2680,7 +2681,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2315,
+   "cited_by_count": 2317,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -3156,7 +3157,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17383,
+   "cited_by_count": 17429,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3211,7 +3212,7 @@
      "publication_year": 2024,
      "authors": [
       "Elena Gazzarrini",
-      "Enrique Alonso García",
+      "Enrique Garcia",
       "Domenic Gosein",
       "X. Espinal Curull"
      ],
@@ -3314,7 +3315,7 @@
    "doi": "10.1038/nature12968",
    "openalex": "https://openalex.org/W2114648293",
    "is_retracted": true,
-   "cited_by_count": 319,
+   "cited_by_count": 320,
    "works": [
     {
      "id": "https://openalex.org/W7250367668",
@@ -3463,7 +3464,7 @@
    "doi": "10.1126/science.1197258",
    "openalex": "https://openalex.org/W2135819747",
    "is_retracted": true,
-   "cited_by_count": 529,
+   "cited_by_count": 530,
    "works": [
     {
      "id": "https://openalex.org/W7220441062",
@@ -3609,7 +3610,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51372,
+   "cited_by_count": 51459,
    "works": [
     {
      "id": "https://openalex.org/W7250399568",
@@ -3789,7 +3790,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17570,
+   "cited_by_count": 17588,
    "works": [
     {
      "id": "https://openalex.org/W7249773048",
@@ -3988,7 +3989,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 457,
+   "cited_by_count": 459,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4100,7 +4101,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 859,
+   "cited_by_count": 860,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4153,7 +4154,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 429,
+   "cited_by_count": 430,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
@@ -4270,7 +4271,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 505,
+   "cited_by_count": 506,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
@@ -4373,7 +4374,7 @@
    "doi": "10.1017/s0007114520002688",
    "openalex": "https://openalex.org/W3049152847",
    "is_retracted": false,
-   "cited_by_count": 1352,
+   "cited_by_count": 1354,
    "works": [
     {
      "id": "https://openalex.org/W7204078080",
