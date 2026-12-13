@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-12T23:15:56Z",
+ "at": "2026-12-13T22:58:50Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
-  "settled": 6,
+  "settled": 9,
   "kept_share": 1.0,
   "holding_share": 0.915,
   "restated_share": 0.067,
-  "attention_s_per_kept": 8.8,
+  "attention_s_per_kept": 6.4,
   "verdicts": {
    "broken": 2,
-   "holding": 48,
-   "kept": 6,
+   "holding": 45,
+   "kept": 9,
    "restated": 3,
    "unmeasured": 45
   }
@@ -236,7 +236,7 @@ export const INTENT_YIELD = {
    "title": "Mantra, as code",
    "date": "2026-11-13",
    "source": "agents/AGENTS.md:56",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 4.4,
    "probes": [
     "python3 -m foundation criticality --check"
@@ -250,7 +250,7 @@ export const INTENT_YIELD = {
    "title": "Point and click, always; never ask a person to handle a credential",
    "date": "2026-11-13",
    "source": "agents/AGENTS.md:61",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 6.4,
    "probes": [
     "python3 -m foundation pointclick --check"
@@ -264,7 +264,7 @@ export const INTENT_YIELD = {
    "title": "Server side owns every loop; a client never closes one",
    "date": "2026-11-13",
    "source": "agents/AGENTS.md:59",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 11.6,
    "probes": [
     "python3 -m foundation loopowner --check"
@@ -1512,6 +1512,11 @@ export const INTENT_YIELD = {
   },
   {
    "at": "2026-12-12T23:15:56Z",
+   "holding_share": 0.915,
+   "kept_share": 1.0
+  },
+  {
+   "at": "2026-12-13T22:58:50Z",
    "holding_share": 0.915,
    "kept_share": 1.0
   }
