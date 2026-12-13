@@ -173,7 +173,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (23.4 d)",
+   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (24.4 d)",
    "prediction": "untouched briefs fall below 1 within 7 days",
    "files": [
     "ledger/briefs/child-survival-SLB.md",
@@ -183,8 +183,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-26T16:51:39Z",
-   "last_seen": "2026-12-12T22:06:53Z",
-   "runs": 16,
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 17,
    "item": "Q-TEMPORAL-3477ae4eee",
    "reopened": 0
   },
@@ -279,7 +279,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (22.3 d)",
+   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (23.3 d)",
    "prediction": "untouched candidate-problems fall below 0 within 7 days",
    "files": [
     "ledger/problem-bank.json"
@@ -287,8 +287,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-27T16:37:30Z",
-   "last_seen": "2026-12-12T22:06:53Z",
-   "runs": 15,
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 16,
    "item": "Q-TEMPORAL-932e9c4a09",
    "reopened": 0
   },
@@ -324,12 +324,13 @@
    "prediction": "area tools gets at least 4 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-05T15:35:10Z",
    "last_seen": "2026-12-12T22:06:53Z",
    "runs": 8,
    "item": "Q-TEMPORAL-7cddbbbd11-r1",
-   "reopened": 1
+   "reopened": 1,
+   "settled_at": "2026-12-13T21:29:48Z"
   },
   "55c354d3c4": {
    "id": "55c354d3c4",
@@ -422,13 +423,12 @@
     "ledger/plans.json"
    ],
    "last_good": null,
-   "status": "settled",
-   "first_seen": "2026-12-02T02:18:19Z",
-   "last_seen": "2026-12-11T23:25:37Z",
-   "runs": 10,
+   "status": "open",
+   "first_seen": "2026-12-13T21:29:48Z",
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 1,
    "item": "Q-TEMPORAL-00ac02213d",
-   "reopened": 0,
-   "settled_at": "2026-12-12T22:06:53Z"
+   "reopened": 1
   },
   "ecbeb719db": {
    "id": "ecbeb719db",
@@ -464,13 +464,12 @@
     "worker/src/links.gen.js"
    ],
    "last_good": null,
-   "status": "settled",
-   "first_seen": "2026-12-02T02:18:19Z",
-   "last_seen": "2026-12-11T23:25:37Z",
-   "runs": 10,
+   "status": "open",
+   "first_seen": "2026-12-13T21:29:48Z",
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 1,
    "item": "Q-TEMPORAL-ff8f1fd5c0",
-   "reopened": 0,
-   "settled_at": "2026-12-12T22:06:53Z"
+   "reopened": 1
   },
   "9d339148cf": {
    "id": "9d339148cf",
@@ -498,14 +497,14 @@
    "area": "data",
    "advocate": "product-manager",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 37 in the 14 days before (2.6 a day)",
+   "evidence": "decay: 1 commits in 3 days after 36 in the 14 days before (2.6 a day)",
    "prediction": "area data gets at least 4 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:43Z",
-   "last_seen": "2026-12-12T22:06:53Z",
-   "runs": 7,
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 8,
    "item": "Q-TEMPORAL-63f101a225",
    "reopened": 0
   },
@@ -516,7 +515,7 @@
    "area": "ledger",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: last event 265 h ago, it used to arrive every 23.6 h (11.2 intervals)",
+   "evidence": "all: last event 288 h ago, it used to arrive every 23.6 h (12.2 intervals)",
    "prediction": "ledger:cycles:all records an event within 7 days",
    "files": [
     ".github/workflows/cycle.yml"
@@ -524,8 +523,8 @@
    "last_good": "77aafc02755e",
    "status": "open",
    "first_seen": "2026-12-06T15:38:43Z",
-   "last_seen": "2026-12-12T22:06:53Z",
-   "runs": 7,
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 8,
    "item": "Q-TEMPORAL-64a961a37f",
    "reopened": 0
   }
@@ -730,6 +729,14 @@
    "first_seen": "2026-12-02T02:18:19Z",
    "settled_at": "2026-12-12T22:06:53Z",
    "runs": 10
+  },
+  {
+   "id": "7cddbbbd11",
+   "kind": "neglect",
+   "subject": "area:tools",
+   "first_seen": "2026-12-05T15:35:10Z",
+   "settled_at": "2026-12-13T21:29:48Z",
+   "runs": 8
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "tenant": "practical-solutions",
- "at": "2026-12-12T22:06:53Z",
+ "at": "2026-12-13T21:29:48Z",
  "history_from": "2026-11-13",
  "window": {
   "recent_days": 3,
@@ -10,15 +10,14 @@
  "areas": [
   {
    "id": "worker",
-   "recent": 12,
-   "baseline": 151,
+   "recent": 14,
+   "baseline": 124,
    "baseline_days": 14,
-   "recent_rate": 4.0,
-   "baseline_rate": 10.79,
-   "last_active": "2026-12-12",
-   "total": 333,
+   "recent_rate": 4.67,
+   "baseline_rate": 8.86,
+   "last_active": "2026-12-13",
+   "total": 338,
    "spark": [
-    0,
     0,
     8,
     42,
@@ -45,20 +44,20 @@
     5,
     4,
     4,
-    4
+    4,
+    6
    ]
   },
   {
    "id": "ledger",
-   "recent": 19,
-   "baseline": 206,
+   "recent": 21,
+   "baseline": 176,
    "baseline_days": 14,
-   "recent_rate": 6.33,
-   "baseline_rate": 14.71,
-   "last_active": "2026-12-12",
-   "total": 326,
+   "recent_rate": 7.0,
+   "baseline_rate": 12.57,
+   "last_active": "2026-12-13",
+   "total": 334,
    "spark": [
-    0,
     0,
     0,
     8,
@@ -85,20 +84,20 @@
     8,
     6,
     7,
-    6
+    6,
+    8
    ]
   },
   {
    "id": "tools",
    "recent": 0,
-   "baseline": 42,
+   "baseline": 12,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 3.0,
+   "baseline_rate": 0.86,
    "last_active": "2026-12-02",
    "total": 180,
    "spark": [
-    0,
     0,
     9,
     51,
@@ -125,20 +124,20 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "id": "workflows",
    "recent": 0,
-   "baseline": 27,
+   "baseline": 11,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 1.93,
+   "baseline_rate": 0.79,
    "last_active": "2026-12-02",
    "total": 98,
    "spark": [
-    1,
     0,
     2,
     24,
@@ -165,20 +164,20 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "id": "ux",
    "recent": 0,
-   "baseline": 13,
+   "baseline": 8,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 0.93,
+   "baseline_rate": 0.57,
    "last_active": "2026-12-02",
    "total": 69,
    "spark": [
-    0,
     0,
     2,
     20,
@@ -205,20 +204,20 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "id": "data",
-   "recent": 0,
-   "baseline": 37,
+   "recent": 1,
+   "baseline": 36,
    "baseline_days": 14,
-   "recent_rate": 0.0,
-   "baseline_rate": 2.64,
+   "recent_rate": 0.33,
+   "baseline_rate": 2.57,
    "last_active": "2026-12-12",
    "total": 52,
    "spark": [
-    0,
     0,
     0,
     7,
@@ -245,20 +244,20 @@
     0,
     0,
     0,
-    0
+    0,
+    1
    ]
   },
   {
    "id": "root",
    "recent": 0,
-   "baseline": 12,
+   "baseline": 5,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 0.86,
+   "baseline_rate": 0.36,
    "last_active": "2026-12-02",
    "total": 45,
    "spark": [
-    0,
     0,
     2,
     2,
@@ -285,6 +284,7 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
@@ -298,7 +298,6 @@
    "last_active": "2026-11-21",
    "total": 12,
    "spark": [
-    0,
     0,
     0,
     3,
@@ -325,16 +324,17 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "id": "doctrine",
    "recent": 0,
-   "baseline": 2,
+   "baseline": 1,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 0.14,
+   "baseline_rate": 0.07,
    "last_active": "2026-11-26",
    "total": 3,
    "spark": [
@@ -344,13 +344,13 @@
     0,
     0,
     0,
-    0,
     1,
     0,
     0,
     0,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -371,10 +371,10 @@
   {
    "id": "scripts",
    "recent": 0,
-   "baseline": 3,
+   "baseline": 1,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 0.21,
+   "baseline_rate": 0.07,
    "last_active": "2026-11-27",
    "total": 3,
    "spark": [
@@ -388,10 +388,10 @@
     0,
     0,
     0,
-    0,
     2,
     0,
     1,
+    0,
     0,
     0,
     0,
@@ -419,8 +419,8 @@
    "total": 2,
    "spark": [
     0,
-    0,
     2,
+    0,
     0,
     0,
     0,
@@ -469,8 +469,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -510,8 +510,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -550,8 +550,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -578,7 +578,6 @@
     1,
     1,
     1,
-    1,
     2,
     1,
     1,
@@ -593,6 +592,7 @@
     1,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -638,10 +638,9 @@
   },
   {
    "id": "ledger:releases:all",
-   "events": 24,
+   "events": 25,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -668,7 +667,8 @@
     1,
     1,
     0,
-    1
+    1,
+    2
    ],
    "fail_spark": [
     0,
@@ -715,7 +715,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (23.4 d)",
+   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (24.4 d)",
    "prediction": "untouched briefs fall below 1 within 7 days",
    "files": [
     "ledger/briefs/child-survival-SLB.md",
@@ -725,8 +725,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-26T16:51:39Z",
-   "last_seen": "2026-12-12T22:06:53Z",
-   "runs": 16,
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 17,
    "item": "Q-TEMPORAL-3477ae4eee",
    "reopened": 0
   },
@@ -737,7 +737,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (22.3 d)",
+   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (23.3 d)",
    "prediction": "untouched candidate-problems fall below 0 within 7 days",
    "files": [
     "ledger/problem-bank.json"
@@ -745,28 +745,10 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-27T16:37:30Z",
-   "last_seen": "2026-12-12T22:06:53Z",
-   "runs": 15,
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 16,
    "item": "Q-TEMPORAL-932e9c4a09",
    "reopened": 0
-  },
-  {
-   "id": "7cddbbbd11",
-   "kind": "neglect",
-   "subject": "area:tools",
-   "area": "tools",
-   "advocate": "operations",
-   "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 42 in the 14 days before (3.0 a day)",
-   "prediction": "area tools gets at least 4 commits in 3 days within 7 days",
-   "files": [],
-   "last_good": null,
-   "status": "open",
-   "first_seen": "2026-12-05T15:35:10Z",
-   "last_seen": "2026-12-12T22:06:53Z",
-   "runs": 8,
-   "item": "Q-TEMPORAL-7cddbbbd11-r1",
-   "reopened": 1
   },
   {
    "id": "63f101a225",
@@ -775,14 +757,14 @@
    "area": "data",
    "advocate": "product-manager",
    "severity": "act",
-   "evidence": "untouched: 0 commits in 3 days after 37 in the 14 days before (2.6 a day)",
+   "evidence": "decay: 1 commits in 3 days after 36 in the 14 days before (2.6 a day)",
    "prediction": "area data gets at least 4 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:43Z",
-   "last_seen": "2026-12-12T22:06:53Z",
-   "runs": 7,
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 8,
    "item": "Q-TEMPORAL-63f101a225",
    "reopened": 0
   },
@@ -793,7 +775,7 @@
    "area": "ledger",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: last event 265 h ago, it used to arrive every 23.6 h (11.2 intervals)",
+   "evidence": "all: last event 288 h ago, it used to arrive every 23.6 h (12.2 intervals)",
    "prediction": "ledger:cycles:all records an event within 7 days",
    "files": [
     ".github/workflows/cycle.yml"
@@ -801,21 +783,53 @@
    "last_good": "77aafc02755e",
    "status": "open",
    "first_seen": "2026-12-06T15:38:43Z",
-   "last_seen": "2026-12-12T22:06:53Z",
-   "runs": 7,
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 8,
    "item": "Q-TEMPORAL-64a961a37f",
    "reopened": 0
+  },
+  {
+   "id": "00ac02213d",
+   "kind": "hotspot",
+   "subject": "file:ledger/plans.json",
+   "area": "ledger",
+   "advocate": "research-publisher",
+   "severity": "watch",
+   "evidence": "ledger/plans.json edited 10 times in 3 days (outside generated and ledger paths)",
+   "prediction": "ledger/plans.json is edited at most 5 times in 3 days within 7 days",
+   "files": [
+    "ledger/plans.json"
+   ],
+   "last_good": null,
+   "status": "open",
+   "first_seen": "2026-12-13T21:29:48Z",
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 1,
+   "item": "Q-TEMPORAL-00ac02213d",
+   "reopened": 1
+  },
+  {
+   "id": "ff8f1fd5c0",
+   "kind": "hotspot",
+   "subject": "file:worker/src/links.gen.js",
+   "area": "worker",
+   "advocate": "operations",
+   "severity": "watch",
+   "evidence": "worker/src/links.gen.js edited 10 times in 3 days (outside generated and ledger paths)",
+   "prediction": "worker/src/links.gen.js is edited at most 5 times in 3 days within 7 days",
+   "files": [
+    "worker/src/links.gen.js"
+   ],
+   "last_good": null,
+   "status": "open",
+   "first_seen": "2026-12-13T21:29:48Z",
+   "last_seen": "2026-12-13T21:29:48Z",
+   "runs": 1,
+   "item": "Q-TEMPORAL-ff8f1fd5c0",
+   "reopened": 1
   }
  ],
  "settled": [
-  {
-   "id": "5f09f22b3f",
-   "kind": "hotspot",
-   "subject": "file:worker/src/pages.js",
-   "first_seen": "2026-11-21T11:56:24Z",
-   "settled_at": "2026-11-24T17:38:47Z",
-   "runs": 4
-  },
   {
    "id": "2822daa6f2",
    "kind": "hotspot",
@@ -967,6 +981,14 @@
    "first_seen": "2026-12-02T02:18:19Z",
    "settled_at": "2026-12-12T22:06:53Z",
    "runs": 10
+  },
+  {
+   "id": "7cddbbbd11",
+   "kind": "neglect",
+   "subject": "area:tools",
+   "first_seen": "2026-12-05T15:35:10Z",
+   "settled_at": "2026-12-13T21:29:48Z",
+   "runs": 8
   }
  ],
  "history": [
@@ -1166,6 +1188,16 @@
    "settled": 25,
    "hotspot": 0,
    "neglect": 2,
+   "stale_entry": 2,
+   "stopped_loop": 1,
+   "repeated_failure": 0
+  },
+  {
+   "day": "2026-12-13",
+   "open": 6,
+   "settled": 26,
+   "hotspot": 2,
+   "neglect": 1,
    "stale_entry": 2,
    "stopped_loop": 1,
    "repeated_failure": 0
