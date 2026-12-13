@@ -4232,3 +4232,4 @@
 {"age_days": 17.9, "at": "2026-12-13T13:03:27Z", "disposition": "shelved", "evidence": "open 429.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-replication-ledger", "rule": "ttl", "status_before": "open"}
 {"age_days": 17.9, "at": "2026-12-13T13:03:27Z", "disposition": "shelved", "evidence": "open 429.6 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SEED-what-works", "rule": "ttl", "status_before": "open"}
 {"age_days": 11.6, "at": "2026-12-13T13:13:28Z", "disposition": "shelved", "evidence": "open 277.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
+{"age_days": 11.6, "at": "2026-12-13T13:24:46Z", "disposition": "shelved", "evidence": "open 277.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
