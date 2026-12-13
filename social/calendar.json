@@ -1367,6 +1367,42 @@
    "arm": "shipped",
    "kind": "event",
    "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-5e3bf40b3a36",
+   "date": "2026-12-13",
+   "text": "Shipped by the system itself: Tell the executor which jobs failed on its last attempt. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-224a35160d8c",
+   "date": "2026-12-13",
+   "text": "Shipped by the system itself: branchsweep: merge the branches main lacks. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-fe5f110a7bd8",
+   "date": "2026-12-13",
+   "text": "Shipped by the system itself: Time-box the loop pass, and close smoke items only on a live pass. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-0f41577333c2",
+   "date": "2026-12-13",
+   "text": "Shipped by the system itself: Print what the lane and the collisions check spend of the API quota. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }
