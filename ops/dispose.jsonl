@@ -4291,3 +4291,6 @@
 {"age_days": 11.9, "at": "2026-12-13T21:34:36Z", "disposition": "shelved", "evidence": "open 285.8 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 11.9, "at": "2026-12-13T21:46:14Z", "disposition": "shelved", "evidence": "open 286.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 11.9, "at": "2026-12-13T21:52:47Z", "disposition": "shelved", "evidence": "open 286.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
+{"age_days": 11.9, "at": "2026-12-13T22:03:52Z", "disposition": "shelved", "evidence": "open 286.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
+{"age_days": 21.3, "at": "2026-12-13T22:03:52Z", "disposition": "shelved", "evidence": "open 511.4 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SMOKE-buffer-registration", "rule": "ttl", "status_before": "open"}
+{"age_days": 23.2, "at": "2026-12-13T22:03:52Z", "disposition": "shelved", "evidence": "open 556.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SMOKE-org-languages-live", "rule": "ttl", "status_before": "open"}
