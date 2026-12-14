@@ -1403,6 +1403,42 @@
    "arm": "shipped",
    "kind": "event",
    "tag": "EVENT"
+  },
+  {
+   "id": "ev:evd-2026-w51",
+   "date": "2026-12-14",
+   "text": "In the last 7 days Ultrastable put 25 new versions live (220 deploys across 12 services) and checked each deploy against its code. https://ultrastable.io/progress",
+   "source": "doctrine/reach.json",
+   "arm": "evidence",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-7e23f2fd9a42",
+   "date": "2026-12-14",
+   "text": "Shipped by the system itself: Stop the executor shipping a test that makes its own item true. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-1f4561273f9a",
+   "date": "2026-12-14",
+   "text": "Shipped by the system itself: Every component gets a monitoring and an improving manager. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-adbeb956013b",
+   "date": "2026-12-14",
+   "text": "Shipped by the system itself: Say on the claims page how many sentences are only text-matched. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }
