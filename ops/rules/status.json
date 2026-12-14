@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T21:58:06Z",
+ "at": "2026-12-14T22:32:36Z",
  "probes": {
   "closed-loops/closedloop": {
    "status": "ok",
@@ -206,10 +206,10 @@
    "item": null
   },
   "visible-progress/progress-apps": {
-   "status": "ok",
-   "detail": "progress: apps ok",
+   "status": "violated",
+   "detail": "progress: apps 1 finding(s)",
    "fixed": false,
-   "item": null
+   "item": "Q-RULE-visible-progress-progress-apps"
   },
   "visible-progress/progress-live": {
    "status": "violated",
@@ -218,7 +218,9 @@
    "item": "Q-RULE-visible-progress-progress-live"
   }
  },
- "filed": [],
+ "filed": [
+  "Q-RULE-visible-progress-progress-apps"
+ ],
  "rules": {
   "closed-loops": {
    "status": "enforced",

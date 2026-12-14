@@ -19,3 +19,4 @@
 {"at": "2026-12-02T00:32:16Z", "changed": {"no-merge-over-red/mergeaudit": "violated"}}
 {"at": "2026-12-02T07:37:39Z", "changed": {"no-merge-over-red/mergeaudit": "ok"}}
 {"at": "2026-12-05T14:19:46Z", "changed": {"visible-progress/progress-live": "violated"}}
+{"at": "2026-12-14T22:32:36Z", "changed": {"visible-progress/progress-apps": "violated"}}
