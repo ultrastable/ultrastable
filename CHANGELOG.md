@@ -6,6 +6,12 @@ All notable changes, in the Keep a Changelog 1.1 format; versions follow Semanti
 
 ## [Unreleased]
 
+## [0.5.9] - 2026-12-14
+
+### Changed
+
+- ZERO-MINUTES-1: worker merged #4659
+
 ## [0.5.8] - 2026-12-11
 
 ### Changed
