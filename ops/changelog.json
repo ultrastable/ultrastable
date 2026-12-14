@@ -9,12 +9,26 @@
   "external": "a signal from outside (scout finding, funder reply, competitor change)"
  },
  "counts_by_origin": {
-  "agent": 133,
-  "loop": 19,
+  "agent": 134,
+  "loop": 18,
   "owner": 45,
   "system": 3
  },
  "entries": [
+  {
+   "id": "pv-acc1a913d385",
+   "at": "2026-12-14T12:52:36Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #4659",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
   {
    "id": "pv-5389ceca0e1f",
    "at": "2026-12-10T23:31:27Z",
@@ -3230,23 +3244,6 @@
    "kind": "change",
    "summary": "fix(executor): take only the org's own issues and fence issue text as data (ZHC-R12) (#2695)",
    "affected": [
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-6d6c9702c83a",
-   "at": "2026-11-27T09:14:08Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "feat(checks): refuse executor PRs that only undo main's last day (ZHC-R13) (#2690)",
-   "affected": [
-    ".github",
     "doctrine",
     "foundation",
     "tests"
