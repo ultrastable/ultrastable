@@ -4400,3 +4400,6 @@
 {"age_days": 12.5, "at": "2026-12-14T12:23:33Z", "disposition": "shelved", "evidence": "open 300.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 12.5, "at": "2026-12-14T12:35:42Z", "disposition": "shelved", "evidence": "open 300.9 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 12.5, "at": "2026-12-14T12:44:29Z", "disposition": "shelved", "evidence": "open 301.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
+{"age_days": 12.5, "at": "2026-12-14T12:54:57Z", "disposition": "shelved", "evidence": "open 301.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
+{"age_days": 16.4, "at": "2026-12-14T12:54:57Z", "disposition": "shelved", "evidence": "open 392.6 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-RES-conant-ashby-1970-R3", "rule": "ttl", "status_before": "open"}
+{"age_days": 16.4, "at": "2026-12-14T12:54:57Z", "disposition": "shelved", "evidence": "open 392.6 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-RES-foerster-1974-O2", "rule": "ttl", "status_before": "open"}
