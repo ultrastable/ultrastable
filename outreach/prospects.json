@@ -9,7 +9,7 @@
    "status": "verified",
    "email": "info@allenai.org",
    "email_source": "https://allenai.org/contact",
-   "last_verified": "2026-11-14"
+   "last_verified": "2026-12-15"
   },
   {
    "id": "P-ADALOVELACE",
@@ -58,7 +58,7 @@
    "status": "verified",
    "email": "hello@humanetech.com",
    "email_source": "https://www.humanetech.com",
-   "last_verified": "2026-11-14"
+   "last_verified": "2026-12-15"
   },
   {
    "id": "P-MOZILLA",
@@ -75,7 +75,7 @@
    "status": "verified",
    "email": "info@astera.org",
    "email_source": "https://astera.org",
-   "last_verified": "2026-11-14"
+   "last_verified": "2026-12-15"
   },
   {
    "id": "P-FORESIGHT",
@@ -93,7 +93,7 @@
    "status": "verified",
    "email": "contact@eleuther.ai",
    "email_source": "https://www.eleuther.ai",
-   "last_verified": "2026-11-14"
+   "last_verified": "2026-12-15"
   },
   {
    "id": "P-GOVAI",
@@ -103,7 +103,7 @@
    "status": "verified",
    "email": "contact@governance.ai",
    "email_source": "https://www.governance.ai",
-   "last_verified": "2026-11-14"
+   "last_verified": "2026-12-15"
   },
   {
    "id": "P-CAIS",
@@ -113,7 +113,7 @@
    "status": "verified",
    "email": "contact@safe.ai",
    "email_source": "https://safe.ai",
-   "last_verified": "2026-11-14"
+   "last_verified": "2026-12-15"
   },
   {
    "id": "P-OPENPHIL",
