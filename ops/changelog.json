@@ -9,12 +9,42 @@
   "external": "a signal from outside (scout finding, funder reply, competitor change)"
  },
  "counts_by_origin": {
-  "agent": 134,
-  "loop": 18,
+  "agent": 135,
+  "loop": 17,
   "owner": 45,
   "system": 3
  },
  "entries": [
+  {
+   "id": "pv-20565b751467",
+   "at": "2026-12-15T02:42:18Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #4701",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-d07874f1e7fa",
+   "at": "2026-12-15T02:42:16Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "pr",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "spinoff: portfolio tick (#4701)",
+   "affected": [
+    "ops",
+    "site",
+    "spinoffs"
+   ],
+   "effect": "kept"
+  },
   {
    "id": "pv-acc1a913d385",
    "at": "2026-12-14T12:52:36Z",
@@ -3213,37 +3243,6 @@
    "summary": "feat(checks): workflow tokens read-only at the top, identities registered (ZHC-R4) (#2697)",
    "affected": [
     ".github",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e759cd60be7b",
-   "at": "2026-11-27T09:29:30Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(site): growth hits window in milliseconds and cached (READ-BUDGET-12) (#2696)",
-   "affected": [
-    "doctrine",
-    "site"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-f8d95e439399",
-   "at": "2026-11-27T09:23:44Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "fix(executor): take only the org's own issues and fence issue text as data (ZHC-R12) (#2695)",
-   "affected": [
     "doctrine",
     "foundation",
     "tests"
