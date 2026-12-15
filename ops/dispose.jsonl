@@ -4540,3 +4540,4 @@
 {"age_days": 19.4, "at": "2026-12-15T02:34:44Z", "disposition": "shelved", "evidence": "open 465.8 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SYNC-DRIFT-practical-solutions", "rule": "ttl", "status_before": "open"}
 {"age_days": 13.1, "at": "2026-12-15T02:44:43Z", "disposition": "shelved", "evidence": "open 315.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 13.1, "at": "2026-12-15T02:54:25Z", "disposition": "shelved", "evidence": "open 315.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
+{"age_days": 13.1, "at": "2026-12-15T03:04:12Z", "disposition": "shelved", "evidence": "open 315.3 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
