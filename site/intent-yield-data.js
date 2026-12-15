@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-13T22:58:50Z",
+ "at": "2026-12-15T03:55:09Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
-  "settled": 9,
+  "settled": 15,
   "kept_share": 1.0,
   "holding_share": 0.915,
   "restated_share": 0.067,
-  "attention_s_per_kept": 6.4,
+  "attention_s_per_kept": 8.8,
   "verdicts": {
    "broken": 2,
-   "holding": 45,
-   "kept": 9,
+   "holding": 39,
+   "kept": 15,
    "restated": 3,
    "unmeasured": 45
   }
@@ -278,7 +278,7 @@ export const INTENT_YIELD = {
    "title": "The system knows what the owner does not",
    "date": "2026-11-14",
    "source": "agents/AGENTS.md:133",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 12.0,
    "probes": [
     "python3 -m foundation blindspots --check"
@@ -316,7 +316,7 @@ export const INTENT_YIELD = {
    "title": "One design language, many products; design is enforced and experimented, never left to chance",
    "date": "2026-11-14",
    "source": "agents/AGENTS.md:64",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 8.4,
    "probes": [
     "python3 -m foundation design --check"
@@ -342,7 +342,7 @@ export const INTENT_YIELD = {
    "title": "Analytics are a feedback loop, built on Cloudflare, never on an opt-in tag",
    "date": "2026-11-14",
    "source": "agents/AGENTS.md:48",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 13.2,
    "probes": [
     "python3 -m foundation insight --check"
@@ -356,7 +356,7 @@ export const INTENT_YIELD = {
    "title": "Meta content is a signal; the microphone is monitored",
    "date": "2026-11-14",
    "source": "agents/AGENTS.md:63",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 2.4,
    "probes": [
     "python3 -m foundation metasignal --check"
@@ -382,7 +382,7 @@ export const INTENT_YIELD = {
    "title": "Strategy and promotion are the system's job",
    "date": "2026-11-14",
    "source": "agents/AGENTS.md:131",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 10.4,
    "probes": [
     "python3 -m foundation promote --check"
@@ -432,7 +432,7 @@ export const INTENT_YIELD = {
    "title": "Drain to zero, fleetwide",
    "date": "2026-11-15",
    "source": "agents/AGENTS.md:36",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 9.6,
    "probes": [
     "python3 -m foundation lanewatch --check"
@@ -1517,6 +1517,11 @@ export const INTENT_YIELD = {
   },
   {
    "at": "2026-12-13T22:58:50Z",
+   "holding_share": 0.915,
+   "kept_share": 1.0
+  },
+  {
+   "at": "2026-12-15T03:55:09Z",
    "holding_share": 0.915,
    "kept_share": 1.0
   }
