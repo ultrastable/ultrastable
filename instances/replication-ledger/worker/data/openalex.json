@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-14T23:26:29.982Z",
+ "generated_at": "2026-12-16T01:33:01.101Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6694,
+   "cited_by_count": 6699,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -169,7 +169,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2187,
+   "cited_by_count": 2189,
    "works": [
     {
      "id": "https://openalex.org/W7250733457",
@@ -488,7 +488,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4072,
+   "cited_by_count": 4074,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -640,8 +640,21 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42507,
+   "cited_by_count": 42547,
    "works": [
+    {
+     "id": "https://openalex.org/W7252288889",
+     "doi": "https://doi.org/10.1017/dsj.2026.10100",
+     "title": "Unifying perspectives and open research directions to assess model confidence for complex engineering models",
+     "publication_year": 2026,
+     "authors": [
+      "Patrick T. Brewick",
+      "Jennifer A. Pazour",
+      "Ruijia Wang"
+     ],
+     "venue": "Design Science",
+     "abstract": "Complex engineering models support decision-making across engineering domains. Yet, as these models grow in scale and sophistication, determining how much confidence to place in them becomes increasingly challenging. Verification, validation and uncertainty quantification methods predominantly assess confidence through observation-based accuracy. Although broader frameworks have emerged, they remain fragmented across engineering and scientific communities and have received considerably less attention. This position paper advocates for a more holistic approach to assessing whether complex engineering models will perform as intended when deployed. We contend that complex engineering models are intentionally designed artifacts shaped by modeling assumptions and substantial human judgment. These human and design elements represent valuable sources of information that should be incorporated into confidence assessments. To advance this agenda, we synthesize concepts of model credibility and confidence from other fields and demonstrate how methodologies, such as credibility matrices and pedigree analysis, can be adapted to engineering contexts. We offer potential directions to synthesize and structure model confidence measures, including a model uncertainty, a model construction and a model meta-information approach. We end by outlining a research roadmap for developing structured and transparent frameworks to assess model confidence that is enhanced by leveraging the judgments and insights of experts and stakeholders."
+    },
     {
      "id": "https://openalex.org/W7250374093",
      "doi": "https://doi.org/10.3724/sp.j.1042.2027.0662",
@@ -780,19 +793,6 @@
      ],
      "venue": "Societies",
      "abstract": "Tourists increasingly consult large language models (LLMs) for heritage tourism decisions, making these systems new choice architects. This study audits four Claude models (Haiku 4.5, Sonnet 5.5, Opus 5.5, Fable 5.1) acting as travel advisors for framing, anchoring, and decoy effects. Market-calibrated scenarios on a heritage conservation donation in Cappadocia, a guided-tour price in Istanbul’s Historic Peninsula, and a tour-package choice in Nicosia were administered in two wording versions in independent sessions (N = 280), complemented by four supplementary experiments testing design confounds (N = 440). The loss frame did not increase donations but raised the share of rationales criticizing the message from 2.5% to 55%. The larger models’ price estimates shifted in both directions toward reference prices, even toward prices they explicitly rejected in their rationales. A decoy package raised the probability of recommending the community-based package by 22.5 percentage points in the main study and in a recalibrated replication; the effect was in the same direction when option order was counterbalanced and when the decoy carried a neutral name. The baseline obtained with the same prompt changed markedly within three weeks. The findings show that specific model versions respond systematically to specific choice architectures and that these responses vary by model, wording, and time; AI-mediated channels should therefore be audited regularly, with version and date records."
-    },
-    {
-     "id": "https://openalex.org/W7225915884",
-     "doi": "https://doi.org/10.3390/jrfm19110913",
-     "title": "Behavioural Biases in Conventional and Sustainable Investment Decisions in Emerging Markets: A Bibliometric and Systematic Review with a Research Agenda",
-     "publication_year": 2026,
-     "authors": [
-      "Bashar Yaser Almansour",
-      "Seyed Amirhossein Shojaei",
-      "Muna Mohammed"
-     ],
-     "venue": "Journal of risk and financial management",
-     "abstract": "This study maps and synthesises research on behavioural biases and investor decision-making in emerging markets, including sustainable investing, to identify the field’s structure, the consistency of its evidence and its gaps. Following PRISMA 2020, three Scopus search strings (2010–2026) returned 1037 unique records, which were screened against six pre-defined criteria, including a uniform requirement that the empirical setting be an emerging or developing market. The 399 eligible documents were analysed bibliometrically (performance analysis, construct co-occurrence and thematic mapping), and the 386 empirical studies among them were coded with a structured extraction form, appraised for methodological quality and synthesised without meta-analysis by vote counting of effect directions, with sign tests, sensitivity analyses and GRADE-adapted certainty ratings. Output grew by 27.1% a year (2011–2025) and is concentrated in India, China, Indonesia and Pakistan, while GCC markets are the setting of 4.3% of documents. Of 328 bias–outcome associations reported by 152 individual-investor studies, 62.5% use generic self-reported “investment decision” scales and 41.5% are reported without a direction of effect. The most consistent findings are that overconfidence is associated with more trading activity (10 of 10 studies reporting a direction; low certainty) and that market-wide herding is conditional on down markets and crises (unconditional in seven of 26 tests; moderate certainty). Mediation by risk perception rests on 17 cross-sectional surveys concentrated in South Asia (low certainty), herding is inconsistently related to individual decisions, and financial literacy is associated with fewer cognitive biases but not with less overconfidence. Research should prioritise behavioural outcome data, measures of decision quality and multi-country designs before these mechanisms are treated as established."
     }
    ]
   },
@@ -800,7 +800,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22732,
+   "cited_by_count": 22747,
    "works": [
     {
      "id": "https://openalex.org/W7247675154",
@@ -963,7 +963,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4186,
+   "cited_by_count": 4199,
    "works": [
     {
      "id": "https://openalex.org/W7249959682",
@@ -1302,8 +1302,20 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6523,
+   "cited_by_count": 6533,
    "works": [
+    {
+     "id": "https://openalex.org/W7251839079",
+     "doi": "https://doi.org/10.1007/s00221-026-07451-2",
+     "title": "Coercion dampens perceptual and neural processing of action-outcomes: a computer-based experimental approach",
+     "publication_year": 2026,
+     "authors": [
+      "Josi M. A. Driessen",
+      "Henk Aarts"
+     ],
+     "venue": "Experimental Brain Research",
+     "abstract": "The ability to make own choices plays a crucial role in how individuals experience their behavior during social interactions. Previous research has shown that coercion in a real-life obedience setting diminishes the perceived temporal association between actions (e.g., keypress) and its outcomes (e.g., auditory feedback associated with financially harming someone), implying a reduced connection between action and consequences. Interestingly, coercion also seems to decrease neural processing of auditory feedback, as reflected by the N100. The current study aims to replicate and extend this research by testing a full computer-based experiment that controls for several aspects that might challenge replication of real-life coercion effects. Participants received instructions from a pre-recorded voice and were either free or forced to take money or not take money away from another person presented on the screen. Taking money caused the person’s facial expression to shift from neutral to angry, whereas not taking money resulted in a happy expression. Changes in expression where accompanied by auditory feedback. Results showed that coercion reduced temporal binding between actions and outcomes, replicating earlier findings. Furthermore, ERP analyses showed that the N100 and the P200 was reduced when action was forced, suggesting neural dampening of outcomes. These findings indicate that the present experimental setup is capable of disclosing coercion effects on perceptual and neural markers of outcome processing."
+    },
     {
      "id": "https://openalex.org/W4399934621",
      "doi": "https://doi.org/10.1145/3861077",
@@ -1440,17 +1452,6 @@
      ],
      "venue": "ACM Computing Surveys",
      "abstract": "Traditional sociological research often relies on human participation, which, though effective, is expensive, challenging to scale, and with ethical concerns. Recent advancements in large language models (LLMs) highlight their potential to simulate human behavior, enabling the replication of individual responses and facilitating studies on many interdisciplinary studies. In this article, we conduct a comprehensive survey of this field, illustrating the recent progress in simulation driven by LLM-empowered agents. We categorize the simulations into three types: (1) Individual Simulation, which mimics specific individuals or demographic groups; (2) Scenario Simulation, where multiple agents collaborate to achieve goals within specific contexts; and (3) Society Simulation, which models interactions within agent societies to reflect the complexity and variety of real-world dynamics. These simulations follow a progression, ranging from detailed individual modeling to large-scale societal phenomena. We provide a detailed discussion of each simulation type, including the architecture or key components of the simulation, the classification of objectives or scenarios, and the evaluation method. Afterward, we summarize commonly used datasets, benchmarks and tools. Finally, we discuss the risks and challenges across these three types of simulation. A repository for the related sources is at https://github.com/FudanDISC/SocialAgent."
-    },
-    {
-     "id": "https://openalex.org/W7131620264",
-     "doi": "https://doi.org/10.3389/frwa.2026.1749745",
-     "title": "A perspective on using large language models for human data in human-water research: Why we should be cautious?",
-     "publication_year": 2026,
-     "authors": [
-      "Fredrik Schück"
-     ],
-     "venue": "Frontiers in Water",
-     "abstract": "The rise of human-water research in hydrology has increased the need for data on human behavior and decision-making. To address this demand, hydrologists have embraced methods from the social sciences, such as surveys, interviews, and agent-based modeling (ABM). However, collecting human data is expensive and time-consuming. Therefore, some social scientists have started evaluating whether Large Language Models (LLMs) could serve as a tool for generating human-like data for surveys and social simulations. This approach have the potential to transform human-water research by making access to human data faster and more affordable. Yet, human-water researchers should be cautious about adopting this method. The method has faced criticism in the social sciences, and similar caveats would apply to human-water research. While LLMs can provide responses based on different demographic personas, they fail to replicate human complexity and diversity. They also pose challenges to scientific rigor due to limited transparency and the risks of hallucinations. Most importantly, LLM-generated data fails to accurately represent marginalized groups, and undermines efforts to make human–water research more participatory, inclusive, and transformative."
     }
    ]
   },
@@ -1972,7 +1973,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7021,
+   "cited_by_count": 7024,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2162,7 +2163,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5554,
+   "cited_by_count": 5555,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2343,7 +2344,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11606,
+   "cited_by_count": 11611,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2528,7 +2529,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4400,
+   "cited_by_count": 4405,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2832,7 +2833,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2735,
+   "cited_by_count": 2737,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -3157,7 +3158,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17451,
+   "cited_by_count": 17466,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3315,7 +3316,7 @@
    "doi": "10.1038/nature12968",
    "openalex": "https://openalex.org/W2114648293",
    "is_retracted": true,
-   "cited_by_count": 321,
+   "cited_by_count": 322,
    "works": [
     {
      "id": "https://openalex.org/W7250367668",
@@ -3353,7 +3354,7 @@
       "Kathryn Grandfield",
       "Elisa Mele"
      ],
-     "venue": "Journal of the mechanical behavior of biomedical materials/Journal of mechanical behavior of biomedical materials",
+     "venue": "Journal of the Mechanical Behavior of Biomedical Materials",
      "abstract": ""
     },
     {
@@ -3610,8 +3611,22 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51521,
+   "cited_by_count": 51564,
    "works": [
+    {
+     "id": "https://openalex.org/W7251732619",
+     "doi": "https://doi.org/10.1128/spectrum.03168-26",
+     "title": "Psc2 interacts with the RAM pathway and the Cir1 iron regulatory network to modulate cryptococcal stress tolerance",
+     "publication_year": 2026,
+     "authors": [
+      "Edith Blackburn",
+      "Benjamin J Chadwick",
+      "Xiaofeng Xie",
+      "Xiaorong Lin"
+     ],
+     "venue": "Microbiology Spectrum",
+     "abstract": "Cryptococcus neoformans is an opportunistic fungal pathogen that causes lethal cryptococcal meningitis. For successful infection in mammalian hosts, C. neoformans must adapt to host physiological conditions, including host body temperature and high CO2. Prior work from our group has identified key pathways required for cryptococcal growth in CO2, including the RAM pathway. In this study, we sought to identify the downstream effectors of the RAM pathway terminal kinase Cbk1 by isolating suppressor mutants of cbk1Δ. Through forward genetics coupled with whole-genome sequencing, we identified a loss-of-function mutation in an uncharacterized basidiomycete-specific gene, PSC2, that largely rescued growth defects of the cbk1Δ mutant at high temperature or high CO2, and its aberrant cellular morphology. By integrating co-immunoprecipitation proteomics and transcriptomics, we identified the regulator of iron homeostasis Cir1 as another candidate Psc2-associated protein. Remarkably, deletion of PSC2 also largely restored cir1Δ's tolerance to high temperature, high CO2, and iron excess. Importantly, we show that this suppression is context-specific, as deletion of PSC2 does not rescue other stress-sensitive mutants such as sre1Δ, cna1Δ, or cdc50Δ. Therefore, our findings establish Psc2 as a negative regulator of stress tolerance in the RAM signaling cascade and the Cir1 iron homeostasis network. IMPORTANCE: Cryptococcus neoformans is a human fungal pathogen. Adaptation to high CO2 is a necessary virulence trait for C. neoformans to replicate and cause a lethal infection in a mammalian host. Building on this, we previously found that the RAM pathway is required for growth in high CO2. Here, we discovered that disruption of a unique protein, Psc2, can largely suppress severe growth defects of a RAM pathway mutant. Remarkably, deletion of the PSC2 gene can also circumvent the requirement for the iron-regulatory transcription factor Cir1 for growth at high temperature and CO2. These findings demonstrate Psc2 as a negative regulator of cryptococcal stress tolerance in these two established regulatory networks."
+    },
     {
      "id": "https://openalex.org/W7250399568",
      "doi": "https://doi.org/10.3389/fcimb.2026.2072888",
@@ -3624,23 +3639,6 @@
      ],
      "venue": "Frontiers in Cellular and Infection Microbiology",
      "abstract": "The genomic similarity index converted viral gene similarity based on several quantitative indexes into a reassortment risk to evaluate H7N9 reassortment. It flagged historically documented reassortment and ranked 581 spillover events by time and location. The host-directed workflow joined prior-knowledge inference, phenotypic screening, and paired transcriptomic and proteomic profiling to single out antiviral compounds, and rewired the host antiviral and inflammatory networks, highlighting the complexity of host response to virus infection. Spillover and host-adaptation dynamics also unfolded across environmental interfaces where mobile genetic elements and phages circulated, so the carrier-centric pipeline extended surveillance to the surrounding ecosystem, pairing metagenomic and metatranscriptomic sequencing with a deep-learning classifier of mobile genetic elements. In a constructed wetland, genomic antibiotic-resistance gene abundance fell by up to 98.5 percent while transcript-level activity rose, and phage-associated expression in sediment climbed from 4.0 to 92.5 percent. Raw counts, in other words, concealed a low-abundance, high-activity reservoir. The antibody redesign showed virus-host interaction at the molecular level, underlining a more fine-tuned viral adaptation to host and a strategic importance in antiviral antibody optimization via focusing on a twin-cysteine-stabilized H3 loop. Beyond the Topic studies, recent AI tools expanded structural and sequence modeling across viral proteins and genomes. AlphaFold established the accuracy ceiling of alignment-based folding, coupling a neural network to a multiple-sequence alignment to reach experimental-level precision (Jumper et al., 2021). ESMFold then removed the alignment: a 15-billion-parameter protein language model folded a single sequence into an atomic structure, trading a small margin of accuracy for an order-of-magnitude gain in speed (Lin et al., 2023). Viral foundation models extended this logic to the blind and incomplete inputs that defeated supervised systems. GIVAL was built on a viral protein language model trained across diverse viral protein sequences with semi-supervised label optimization, providing a general tool to predict host adaptation from viral gene inputs (Jiang et al., 2025). LucaVirus coupled nucleotide and protein representations in one model trained across nearly all catalogued viruses and matched far larger systems at a fraction of the parameters (Pan et al., 2026). Beyond residue-and sequence-level embeddings, viral foundation models also differed in the genomic unit they encoded. Protein Set Transformer treated a genome as a set of proteins and learned genome-level relationships without functional labels (Martin et al., 2025). ViraLM flagged viral contigs in metagenomic data and stayed accurate on short, fragmented sequences where homology tools failed (Peng et al., 2024). Reassortment needed a different treatment because the unit of interest was the segment combination rather than a single site. HAIRANGE built on an attention architecture and a non-pretrained Codon2Vec embedder that encoded each codon together with its residue context across the viral genome (Wei et al., 2025). It separated genuine segment compatibility from pre-existing sequence similarity, and laboratory assays tested its predictions against polymerase activity. Some tools did more than predict. A virtual laboratory coordinated scientist agents to design binding proteins end to end, from literature retrieval to an executed pipeline (Swanson et al., 2025). Deep mutational scanning with reverse genetics resolved escape mutations and the fitness trade-offs between binding and replication that single assays missed (Huang et al., 2025). ARNLE read spike sequences to track SARS-CoV-2 adaptation to humans and pinpoint the key mutations behind dominant variants (Liu et al., 2024). Together, these approaches linked molecular variation to receptor binding, immune evasi"
-    },
-    {
-     "id": "https://openalex.org/W7250244880",
-     "doi": "https://doi.org/10.1093/femsml/uqag043",
-     "title": "High-dimensional single cell phenotypic profiling of phage ORFan proteins in Pseudomonas aeruginosa",
-     "publication_year": 2026,
-     "authors": [
-      "Samiya Siddiqui",
-      "Hannelore Longin",
-      "Marie Van der Gucht",
-      "Jeroen Wagemans",
-      "Kaat Schroven",
-      "Hannelore Longin",
-      "Vera van Noort"
-     ],
-     "venue": "microLife",
-     "abstract": "Phage-encoded early proteins alter host physiology to support viral replication. Yet, most of these proteins remain functionally unannotated as “phage ORFans”. While their characterization has largely relied on bulk interaction mapping and population-level assays, their effects at single-cell resolution remain underexplored. Here, we combined high-dimensional single-cell microscopy with quantitative feature extraction and statistical analysis to systematically characterize the phenotypic effects of eight early phiKMV gene products when recombinantly expressed in Pseudomonas aeruginosa PAO1. Single-cell phenotyping identified a robust hierarchy of phenotypic disruption, with gp04 and gp05 producing the strongest effects on host-cell organization. Despite these pronounced phenotypes, the scaling relationship between cell size and nucleoid size remained preserved. Expression of gp04 induced filamentous growth accompanied by multi-nucleoid accumulation. In contrast, gp05 expression produced enlarged cells containing a single expanded nucleoid that remained proportionally coupled to cell size despite altered nucleoid organization. Biochemical characterization identified gp05 as a non-sequence-specific nucleic acid-binding protein that interacts with both phage and host DNA. Binding efficiency varied across the substrates tested, with preferential binding to supercoiled relative to linearized plasmid DNA. To our knowledge, this represents the first experimental characterization of this previously uncharacterized ORFan protein. Together, these results show that individual early phiKMV proteins can induce distinct cellular phenotypes in P. aeruginosa PAO1 and illustrate the value of quantitative single-cell phenotyping for investigating phage proteins that lack informative sequence- or structure-based annotations."
     },
     {
      "id": "https://openalex.org/W7247663900",
@@ -3790,7 +3788,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17600,
+   "cited_by_count": 17618,
    "works": [
     {
      "id": "https://openalex.org/W7249773048",
@@ -3989,7 +3987,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 459,
+   "cited_by_count": 460,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4374,7 +4372,7 @@
    "doi": "10.1017/s0007114520002688",
    "openalex": "https://openalex.org/W3049152847",
    "is_retracted": false,
-   "cited_by_count": 1355,
+   "cited_by_count": 1358,
    "works": [
     {
      "id": "https://openalex.org/W7204078080",
