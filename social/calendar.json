@@ -1553,6 +1553,42 @@
    "arm": "shipped",
    "kind": "event",
    "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-fdf8a9c8cca6",
+   "date": "2026-12-16",
+   "text": "Shipped by the system itself: Lane skips a pass when its API quota is spent. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-00306695ddfb",
+   "date": "2026-12-16",
+   "text": "Shipped by the system itself: Stop the test jobs timing out at their own duration. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-e0940f7adc1a",
+   "date": "2026-12-16",
+   "text": "Shipped by the system itself: A merge in one repository no longer invalidates every repository's cached changelog. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-22a2c4820132",
+   "date": "2026-12-16",
+   "text": "Shipped by the system itself: Full merge passes rotate through every open PR. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }
