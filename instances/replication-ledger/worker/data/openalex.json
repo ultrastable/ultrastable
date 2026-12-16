@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-16T01:33:01.101Z",
+ "generated_at": "2026-12-16T17:08:24.036Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6699,
+   "cited_by_count": 6703,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -169,7 +169,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2189,
+   "cited_by_count": 2193,
    "works": [
     {
      "id": "https://openalex.org/W7250733457",
@@ -326,7 +326,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1233,
+   "cited_by_count": 1234,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -488,7 +488,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4074,
+   "cited_by_count": 4077,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -640,7 +640,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42547,
+   "cited_by_count": 42600,
    "works": [
     {
      "id": "https://openalex.org/W7252288889",
@@ -744,6 +744,21 @@
      "abstract": "The development of behavioural economics has made it possible to identify consistent patterns of irrational behaviour arising during information processing and decision-making. In this context, price serves as a psychological signal that can shape subjective assessments of a product's value, fairness, and quality. This study aims to test the replicability of anchoring and framing effects on consumer decisions in the Armenian economy. The results revealed no statistically significant differences between the experimental conditions; consequently, there are insufficient grounds to conclude that how a price is presented influences the perceived value of an offer, the assessment of product quality, or the willingness to purchase. An additional result obtained from the data analysis is a strong correlation – consistent across all experimental conditions – between the perceived value of a deal and the expected quality of the product; this may indicate a halo effect in consumer behaviour in the context of the Armenian economy."
     },
     {
+     "id": "https://openalex.org/W7252493200",
+     "doi": "https://doi.org/10.2147/clep.s644996",
+     "title": "How Uncertainty Visualization Shapes Interpretation of Comparative Results: A Systematic Review and Meta-Analysis",
+     "publication_year": 2026,
+     "authors": [
+      "Łukasz Banaszek",
+      "Aurelia Balcer",
+      "Karolina Pastwa",
+      "Albert Stachura",
+      "Paweł Włodarski"
+     ],
+     "venue": "Clinical Epidemiology",
+     "abstract": "Purpose: To examine how visualizations of inferential uncertainty and outcome variability influence the interpretation and valuation of comparative scientific results. Methods: We searched MEDLINE, Embase, Scopus, Web of Science Core Collection, IEEE Xplore, and ACM Digital Library for empirical studies comparing uncertainty visualization formats and assessing their effects on interpretation or valuation. Comparable outcomes were meta-analyzed using three-level random-effects models to account for within-experiment dependence while other findings were synthesized narratively. Risk of bias was assessed using the Cochrane RoB 1 tool for randomized experiments and the revised Joanna Briggs Institute checklist for nonrandomized studies. Certainty of evidence was assessed using GRADE. Results: Thirteen studies met the inclusion criteria, of which two primary publications contributed to the meta-analyses, providing eight contrasts for perceived probability of superiority and six for willingness-to-pay. IU displays were associated with higher perceived probability of superiority when presenting comparative data than OV displays (MD = 15.18% points, 95% CI 9.64– 20.71; low-certainty evidence). Presenting data using IU displays led to ascribing a higher value to the superior intervention compared with OV-focused presentation (Hedges’ g = 0.38, 95% CI 0.07– 0.70; low-certainty evidence). Narrative evidence showed frequent misinterpretation of IU and suggested that the effects of visualization formats on interpretation and decision-making varied across tasks. Conclusion: Presenting comparative data using IU displays may increase perceived superiority and the value assigned to an intervention compared with OV displays. Common inferential uncertainty encodings are often misinterpreted. However, the quantitative evidence is limited to two primary publications, and its applicability to real-world clinical decisions remains uncertain. Greater attention to visualization format may therefore be needed when evidence is communicated for clinical, educational, or policy-related purposes."
+    },
+    {
      "id": "https://openalex.org/W7239360975",
      "doi": "https://doi.org/10.25115/056c1m75",
      "title": "Beyond Algorithmic Transparency: Behavioral Administrative Burdens, Contestability, and Citizen Trust in AI-Assisted Public Decisions",
@@ -781,18 +796,6 @@
      ],
      "venue": "arXiv",
      "abstract": "Agentic systems using retrieval-augmented generation (RAG) must repair their own answers by gathering more evidence, testing alternative policies and deciding if, when, and what repairs are needed. Yet how do we know if a system's repairs are working when metrics like accuracy can be misleading? We present RagHarnessDebugger, a framework that records every repair decision in a Jev-guided harness for contract inference and audits the record to facilitate complete debugging of all decisions taken during a RAG repair journey. RagHarnessDebugger checks that each trace is intact, that each validation applies to the candidate it is counted for, and which answers the acceptance rule can reach. We tested our approach on ContractNLI non-disclosure agreements with two reader models and a replication set of separate contracts. Our debugger's audit layer exposed failure patterns that were hidden under aggregate metrics, policies acceptance cost of repairs vs regressions and policy acceptance gap of 77% and 76% of available but unrealised repairs on development and replication sets. Our audit, together with a labeled error analysis and replay mechanism, allowed following the execution path all the way to the terminal decision - uncovering where missing repairs became lost. Our revised harness improved accuracy over the initial BM25-only baseline by 3.6 points on development contracts and 3.7 points on the replication set, and even improved our full contract access reference score by 1.1 on development and 2.4 on replication set. While our work here demonstrates how the debugger can conduct decision root-cause analysis for missed repairs, the true value lies with providing this debugger for judgment visibility serving continuous improvement of RAG decisions and their explainability. Keywords: agentic RAG, AI evidence repair, harness explainability, counterfactual replay, Jev, ContractNLI"
-    },
-    {
-     "id": "https://openalex.org/W7225897891",
-     "doi": "https://doi.org/10.3390/soc16110404",
-     "title": "Framing, Anchoring and Decoy Effects in AI-Mediated Heritage Tourism: A Behavioral Economics Audit of Large Language Models",
-     "publication_year": 2026,
-     "authors": [
-      "Cennet Arman Zengi",
-      "Emine KILIÇASLAN"
-     ],
-     "venue": "Societies",
-     "abstract": "Tourists increasingly consult large language models (LLMs) for heritage tourism decisions, making these systems new choice architects. This study audits four Claude models (Haiku 4.5, Sonnet 5.5, Opus 5.5, Fable 5.1) acting as travel advisors for framing, anchoring, and decoy effects. Market-calibrated scenarios on a heritage conservation donation in Cappadocia, a guided-tour price in Istanbul’s Historic Peninsula, and a tour-package choice in Nicosia were administered in two wording versions in independent sessions (N = 280), complemented by four supplementary experiments testing design confounds (N = 440). The loss frame did not increase donations but raised the share of rationales criticizing the message from 2.5% to 55%. The larger models’ price estimates shifted in both directions toward reference prices, even toward prices they explicitly rejected in their rationales. A decoy package raised the probability of recommending the community-based package by 22.5 percentage points in the main study and in a recalibrated replication; the effect was in the same direction when option order was counterbalanced and when the decoy carried a neutral name. The baseline obtained with the same prompt changed markedly within three weeks. The findings show that specific model versions respond systematically to specific choice architectures and that these responses vary by model, wording, and time; AI-mediated channels should therefore be audited regularly, with version and date records."
     }
    ]
   },
@@ -800,7 +803,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22747,
+   "cited_by_count": 22777,
    "works": [
     {
      "id": "https://openalex.org/W7247675154",
@@ -963,7 +966,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4199,
+   "cited_by_count": 4208,
    "works": [
     {
      "id": "https://openalex.org/W7249959682",
@@ -1136,7 +1139,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1579,
+   "cited_by_count": 1580,
    "works": [
     {
      "id": "https://openalex.org/W7216140169",
@@ -1302,7 +1305,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6533,
+   "cited_by_count": 6539,
    "works": [
     {
      "id": "https://openalex.org/W7251839079",
@@ -1314,7 +1317,7 @@
       "Henk Aarts"
      ],
      "venue": "Experimental Brain Research",
-     "abstract": "The ability to make own choices plays a crucial role in how individuals experience their behavior during social interactions. Previous research has shown that coercion in a real-life obedience setting diminishes the perceived temporal association between actions (e.g., keypress) and its outcomes (e.g., auditory feedback associated with financially harming someone), implying a reduced connection between action and consequences. Interestingly, coercion also seems to decrease neural processing of auditory feedback, as reflected by the N100. The current study aims to replicate and extend this research by testing a full computer-based experiment that controls for several aspects that might challenge replication of real-life coercion effects. Participants received instructions from a pre-recorded voice and were either free or forced to take money or not take money away from another person presented on the screen. Taking money caused the person’s facial expression to shift from neutral to angry, whereas not taking money resulted in a happy expression. Changes in expression where accompanied by auditory feedback. Results showed that coercion reduced temporal binding between actions and outcomes, replicating earlier findings. Furthermore, ERP analyses showed that the N100 and the P200 was reduced when action was forced, suggesting neural dampening of outcomes. These findings indicate that the present experimental setup is capable of disclosing coercion effects on perceptual and neural markers of outcome processing."
+     "abstract": "The ability to make own choices plays a crucial role in how individuals experience their behavior during social interactions. Previous research has shown that coercion in a real-life obedience setting diminishes the perceived temporal association between actions (e.g., keypress) and its outcomes (e.g., auditory feedback associated with financially harming someone), implying a reduced connection between action and consequences. Interestingly, coercion also seems to decrease neural processing of auditory feedback, as reflected by the N100. The current study aims to replicate and extend this research by testing a full computer-based experiment that controls for several aspects that might challenge replication of real-life coercion effects. Participants received instructions from a pre-recorded voice and were either free or forced to take money or not take money away from another person presented on the screen. Taking money caused the person's facial expression to shift from neutral to angry, whereas not taking money resulted in a happy expression. Changes in expression where accompanied by auditory feedback. Results showed that coercion reduced temporal binding between actions and outcomes, replicating earlier findings. Furthermore, ERP analyses showed that the N100 and the P200 was reduced when action was forced, suggesting neural dampening of outcomes. These findings indicate that the present experimental setup is capable of disclosing coercion effects on perceptual and neural markers of outcome processing."
     },
     {
      "id": "https://openalex.org/W4399934621",
@@ -1636,7 +1639,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1719,
+   "cited_by_count": 1720,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1973,7 +1976,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7024,
+   "cited_by_count": 7027,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2344,7 +2347,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11611,
+   "cited_by_count": 11621,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2529,7 +2532,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4405,
+   "cited_by_count": 4412,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2682,7 +2685,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2317,
+   "cited_by_count": 2318,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2833,7 +2836,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2737,
+   "cited_by_count": 2739,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -3158,7 +3161,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17466,
+   "cited_by_count": 17486,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3611,8 +3614,50 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51564,
+   "cited_by_count": 51635,
    "works": [
+    {
+     "id": "https://openalex.org/W7252459776",
+     "doi": "https://doi.org/10.5530/pres.20270216",
+     "title": "Integrated Structural and Physicochemical Profiling of Dengue Virus Type 2 NS1 Protein",
+     "publication_year": 2027,
+     "authors": [
+      "Ghadeer Bukhari",
+      "Afaf Salim Alwabli"
+     ],
+     "venue": "Pharmacognosy Research",
+     "abstract": "Background: Dengue virus Non-Structural Protein 1 (NS1) is a multifunctional glycoprotein and an important target for therapeutic and diagnostic research, as it participates in viral replication, immune evasion and pathogenesis. Objectives: The objective of this study was to characterize the structural and physicochemical properties of the Dengue Virus Serotype 2 (DENV-2) NS1 protein using an in silico approach. Materials and Methods: In silico analysis of the 380-residue NS1 sequence was performed to predict secondary structure, intrinsic disorder, membrane topology, signal peptide regions, solubility, charge distribution, fold propensity and surface physicochemical properties. Results: NS1 was predicted to adopt a β-sheet-rich architecture interspersed with α-helices and coil regions. A single N-terminal signal peptide and only limited intrinsically disordered regions were identified. Membrane topology analysis indicated a non-transmembrane protein. Solubility and electrostatic analyses identified a high predicted solubility together with discrete charged surface regions and localized hydrophobic patches that may support membrane interaction and oligomerization. Conclusion: DENV-2 NS1 is a largely ordered, membrane-associated protein whose structural features underpin its multiple biological functions. These findings provide molecular clues that may inform the future development of antiviral, vaccine and diagnostic products."
+    },
+    {
+     "id": "https://openalex.org/W7252412364",
+     "doi": "https://doi.org/10.3390/ijms272411391",
+     "title": "Predicted Effects of Alzheimer’s Disease GWAS Index Variants and Matched Local Variants on Chromatin Contacts and Accessibility",
+     "publication_year": 2026,
+     "authors": [
+      "Hui Li",
+      "Junyu Zhou",
+      "Xunbin Wei"
+     ],
+     "venue": "International Journal of Molecular Sciences",
+     "abstract": "We compared predicted chromatin effects for Alzheimer’s disease genome-wide association study index variants and five local frequency-matched comparators per locus. AlphaGenome HeLa-S3 full-row contact scores exceeded comparator medians at 6/12 development loci (prespecified one-sided exact p = 0.613). The exploratory eight-bin comparison gave 10/12 positive loci (nominal p = 0.019, seven-test Bonferroni sensitivity p = 0.135). With the window fixed, 18/40 additional indices from the same GWAS exceeded their local medians (45.0%, 95% confidence interval, 29.3–61.5%, p = 0.785). A separate 14-locus test of bulk cortical DNase predictions was inconclusive (p = 0.294). An exploratory relative-brain contrast (p = 0.0427) did not replicate at the same 40 held-out loci (p = 0.504). A locked comparison paired AlphaGenome HeLa-S3 and Akita human foreskin fibroblast predictions across 312 variants using matched contact geometry. The primary Akita six-bin test yielded 19/40 positive loci (p = 0.682, four-test Bonferroni p = 1.000). For full-row and short-range scores, the pooled cross-model Spearman correlations were 0.318 and 0.216, and the median post hoc within-locus correlations were 0.31 and 0.11, respectively. Locked tests did not confirm the exploratory signals. Pooled agreement did not establish consistent within-locus rankings. Accuracy in disease-relevant cell types remains untested."
+    },
+    {
+     "id": "https://openalex.org/W7252446161",
+     "doi": "https://doi.org/10.1128/jvi.01791-26",
+     "title": "Development of a replication-competent adeno-associated virus type 2 with HiBiT-tagged VP proteins for monitoring infectious virus dynamics and capsid conformational states",
+     "publication_year": 2026,
+     "authors": [
+      "Yasushi Hata",
+      "Kotaro Ishida",
+      "Koki Saito",
+      "Masashi Arakawa",
+      "Jun Arii",
+      "Yasuko Mori",
+      "Takafumi Noguchi"
+     ],
+     "venue": "Journal of Virology",
+     "abstract": "Adeno-associated virus type 2 (AAV2) is a promising gene therapy vector. However, its replication dynamics and interactions with helper viruses remain poorly understood. To enable simple and sensitive monitoring of AAV2 propagation, we aimed to engineer a replication-competent recombinant AAV2 carrying a HiBiT luminescent tag in the N-terminal region of the VP2 domain, a position shared with VP1, which avoids the overlapping reading frames of genes encoding membrane-associated accessory protein, and assembly-activating protein (AAV2-HiBiT). The tagged virus replicated and produced an infectious progeny in the presence of helper viruses, including adenovirus type 5 and herpes simplex virus type 1, as shown by HiBiT activity, quantitative PCR, Southern blotting, and western blotting. Comparison with a conventional trans -complementation vector system showed that the insertion reduced specific infectivity by approximately fivefold without detectably altering VP expression or particle sedimentation. Importantly, HiBiT activity of the intact particles was not a simple measure of capsid protein abundance—brief heating to 65°C increased the signal intensity up to 10-fold without changing VP content or infectivity, indicating that the tag was only partially accessible to LgBiT in native particles and that accessibility reflects the externalization state of the VP1/VP2 N-termini. Utilizing this property, dual-temperature measurements of sucrose gradient fractions resolved unassembled VP-derived materials, assembled capsids with poorly exposed N-termini, and genome-containing particles with highly exposed N-termini. Serial passaging confirmed stable reporter activity over five cycles. AAV2-HiBiT provides a sensitive, high-throughput, and compatible platform for studying AAV–helper virus interactions and probing capsid conformational states. IMPORTANCE Adeno-associated virus type 2 (AAV2) is used in several approved gene therapies and has recently been implicated in unexplained acute hepatitis in children. However, tools for studying productive multi-cycle AAV2 replication are limited. Conventional reporter vectors deliver a reporter gene in trans, which enables the detection of only a single round of transduction. Here, we describe a replication-competent AAV2 in which a HiBiT tag is embedded in the capsid gene itself, so that every round of replication regenerates the reporter. The tag also proved to be conformationally sensitive; its accessibility to LgBiT increased markedly upon mild heating, along with the thermally induced externalization of the VP1/VP2 N-termini. Therefore, measurement of HiBiT activity at these two temperatures can help distinguish capsid populations that differ in N-terminal exposure. This system offers a practical assay for studying AAV helper virus biology and a new approach for determining capsid heterogeneity."
+    },
     {
      "id": "https://openalex.org/W7251732619",
      "doi": "https://doi.org/10.1128/spectrum.03168-26",
@@ -3626,6 +3671,22 @@
      ],
      "venue": "Microbiology Spectrum",
      "abstract": "Cryptococcus neoformans is an opportunistic fungal pathogen that causes lethal cryptococcal meningitis. For successful infection in mammalian hosts, C. neoformans must adapt to host physiological conditions, including host body temperature and high CO2. Prior work from our group has identified key pathways required for cryptococcal growth in CO2, including the RAM pathway. In this study, we sought to identify the downstream effectors of the RAM pathway terminal kinase Cbk1 by isolating suppressor mutants of cbk1Δ. Through forward genetics coupled with whole-genome sequencing, we identified a loss-of-function mutation in an uncharacterized basidiomycete-specific gene, PSC2, that largely rescued growth defects of the cbk1Δ mutant at high temperature or high CO2, and its aberrant cellular morphology. By integrating co-immunoprecipitation proteomics and transcriptomics, we identified the regulator of iron homeostasis Cir1 as another candidate Psc2-associated protein. Remarkably, deletion of PSC2 also largely restored cir1Δ's tolerance to high temperature, high CO2, and iron excess. Importantly, we show that this suppression is context-specific, as deletion of PSC2 does not rescue other stress-sensitive mutants such as sre1Δ, cna1Δ, or cdc50Δ. Therefore, our findings establish Psc2 as a negative regulator of stress tolerance in the RAM signaling cascade and the Cir1 iron homeostasis network. IMPORTANCE: Cryptococcus neoformans is a human fungal pathogen. Adaptation to high CO2 is a necessary virulence trait for C. neoformans to replicate and cause a lethal infection in a mammalian host. Building on this, we previously found that the RAM pathway is required for growth in high CO2. Here, we discovered that disruption of a unique protein, Psc2, can largely suppress severe growth defects of a RAM pathway mutant. Remarkably, deletion of the PSC2 gene can also circumvent the requirement for the iron-regulatory transcription factor Cir1 for growth at high temperature and CO2. These findings demonstrate Psc2 as a negative regulator of cryptococcal stress tolerance in these two established regulatory networks."
+    },
+    {
+     "id": "https://openalex.org/W7250330986",
+     "doi": "https://doi.org/10.2991/978-94-6239-901-3_6",
+     "title": "Diabetes-Associated Brain Dysfunction: Hormone Receptor Signalling and Emerging Molecular Candidates",
+     "publication_year": 2026,
+     "authors": [
+      "Palak Choudhary",
+      "Varun Kumar Sharma",
+      "Zayera Naushad",
+      "Ruchi Jakhmola Mani",
+      "Saif Ahmad",
+      "Deepshikha Pande Katare"
+     ],
+     "venue": "Advances in Biological Sciences Research",
+     "abstract": "Diabetes mellitus is associated with cognitive impairment and disturbances in brain metabolic homeostasis through interacting endocrine, inflammatory and cellular processes. This review examines how hormone receptor-centred network biology, transcriptomics and structure-based approaches can inform the investigation of diabetes-associated brain dysfunction. It considers insulin, insulin-like growth factor 1, estrogen, glucocorticoid and leptin receptor signalling while distinguishing established biological functions from proposed disease mechanisms. Beyond these familiar receptors, published network analyses have highlighted candidates such as NSF, ADD2, RAC3 and TFRC, whereas network-guided investigations of NDRG2 and FCGR2B have progressed to functional testing in experimental models. These studies illustrate how computational analyses can reveal less-studied molecular relationships and prioritize testable hypotheses, although network connectivity and altered expression alone do not establish causality. The review evaluates how differential-expression analysis, co-expression networks, regulatory inference and cell-resolved transcriptomics contribute to candidate discovery, and how structural information may support subsequent target assessment and compound prioritization. Major limitations include tissue heterogeneity, confounding, uncertain regulatory relationships and the distinction between predicted binding and biological efficacy. An evidence-driven framework integrating independent replication, receptor-specific perturbation, target-engagement assays and disease-relevant functional studies is proposed. This approach connects computational discovery with experimental investigation while identifying the evidence needed to establish mechanistic and therapeutic relevance."
     },
     {
      "id": "https://openalex.org/W7250399568",
@@ -3726,61 +3787,6 @@
      ],
      "venue": "Nature Communications",
      "abstract": "Diel rhythms, driven by endogenous biological clocks, are fundamental to life on Earth, yet their influence on viral ecology remains largely unexplored. Here, using a bi-hourly time-series of cellular-fraction metagenomes and metatranscriptomes collected over a three-day period in Daya Bay, we characterize the rhythmic control of viral replication and activity, identifying 22,789 viral operational taxonomic units (predominantly assigned to Caudoviricetes ) and 414 giant-virus MAGs. We found significant diel fluctuations, with 14.23% of vOTUs exhibiting diel patterns in metagenomic abundance and 2.08% showing diel transcriptional activity. Beyond cyanophages, synchronous diel viral dynamics extended across major host lineages, including Pelagibacter , Marine Group II archaea, and eukaryotic protists, revealing that rhythmic viral entrainment is a widespread, multi-domain phenomenon. The transcriptional activities of diel viruses and their hosts were strongly positively correlated. Contrary to day-peaking cyanophages and pelagiphages, nucleocytoplasmic large DNA viruses showed nocturnal abundance, with transcription tightly coupled to their hosts. We further identified diel expression of viral auxiliary genes, including UV-endonuclease, peroxidase, chaperones, and early light-induced proteins, which expand the functional scope of virus-mediated diurnal adaptation. These results reveal that viruses across host domains synchronize with environmental cues to optimize replication, with implications for microbial succession and biogeochemical cycles."
-    },
-    {
-     "id": "https://openalex.org/W7138933256",
-     "doi": "https://doi.org/10.1186/s12915-026-02817-y",
-     "title": "High sequence-resolution mapping of novel ARID1A interactions using peptide arrays",
-     "publication_year": 2026,
-     "authors": [
-      "Mercedes Pardo",
-      "Chiara Marcozzi",
-      "Karen A. Lane",
-      "Fernando J. Sialana",
-      "Liudmila Shcherbakova",
-      "Zuza Kozik",
-      "Mandy S. M. Wan"
-     ],
-     "venue": "BMC Biology",
-     "abstract": "Background The canonical BRG1/BRM-associated factor (cBAF) SWItch/Sucrose Non-Fermentable (SWI/SNF) chromatin remodelling complex controls cell proliferation and fate determination by regulating chromatin accessibility and programs of gene expression, DNA damage response, replication, splicing, translation, and cell plasticity. This functional diversity stems from varied protein interactions. ARID1A is the most frequently mutated SWI/SNF subunit in cancer and scaffold of cBAF through the globular C-terminal domain. The rest of ARID1A mostly contains intrinsically disordered regions, key interaction surfaces that are notoriously difficult to study due to highly dynamic conformations. The molecular basis of ARID1A interactions remains obscure, and few have been explored functionally or mapped at an interface level. We perform a PRotein Interaction Screen on peptide MAtrix (PRISMA) to identify novel ARID1A interactions and map short linear motifs that mediate interactions at high sequence resolution. Results Our PRISMA assay recapitulates binding sites of cBAF subunits to ARID1A and detects previously described SLiM-mediated interactions. We reveal potential binding sites for direct interaction with transcriptional repressor SIN3A and confirm its role in SIN3A chromatin recruitment. We identify TOX4, CDK2 and CCNA2 as novel ARID1A interactors. Mutation of a cell cycle-regulated CDK2 phosphorylation site in ARID1A leads to altered gene expression of microtubule factors and reduced cell division. Conclusions Our study provides novel mechanistic insight into ARID1A functions and proposes a role for CDK2-dependent phosphorylation of ARID1A in the regulation of cell division, with important ramifications for cancer. Our data represents a valuable resource to further study ARID1A and SWI/SNF biology, and more broadly, to investigate sequence and structural features governing protein interactions."
-    },
-    {
-     "id": "https://openalex.org/W7242393736",
-     "doi": "https://doi.org/10.64898/2026.12.03.771072",
-     "title": "Two novel marafiviruses and a divergent waikavirus associated with yerba mate (Ilex paraguariensis)",
-     "publication_year": 2026,
-     "authors": [
-      "Andrés G. Jacquat",
-      "Cristobal Simioni",
-      "Patricia Mabel Aguilera",
-      "Nicolás Bejerman",
-      "Mauro Grabiele",
-      "Humberto Debat"
-     ],
-     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
-     "abstract": "Yerba mate (Ilex paraguariensis St. Hil.) is an economically and culturally important tree crop of southern South America whose virome is still poorly understood: only four viruses are known, and none has a positive-sense RNA genome. A metagenomic survey of yerba mate roots, yielded three novel positive-sense RNA viruses whose host is most parsimoniously I. paraguariensis. Two belong to the genus Marafivirus (family Tymoviridae): yerba mate-associated marafivirus 1 (YmaMV-1; 6,695 nt) and marafivirus 2 (YmaMV-2; 7,164 nt), each encoding a replication polyprotein with the canonical tymovirid domains, a 3′-proximal coat-protein cistron and a conserved marafibox. The third, yerba mate-associated waikavirus (YmaWV; 11,215 nt), is a highly divergent member of the genus Waikavirus (family Secoviridae) whose 3,516-aa polyprotein is predicted to yield a leader peptide, three coat proteins and the replication module. All three fall below the species demarcation criteria of their families. Conservation profiling identifies the RdRp as the most constrained domain in all three genomes, and the coat proteins adopt jelly-roll folds compatible with T=3 and pseudo-T=3 particles of approximately 32 nm. Both marafiviruses encode in-frame start codons specifying long and short carboxy-co-terminal coat proteins corresponding to CP1 and CP2. YmaWV was detected in ten public sequencing runs representing eight BioSamples, from two studies in two Argentine provinces two years apart, exclusively in I. paraguariensis; one library carried a mixed infection by all three viruses, with marafivirus field isolates segregating as intra-host populations under purifying selection. Together, these results expand the known I. paraguariensis virome to include positive-sense RNA viruses and establish a genomic baseline for downstream biological characterization and phytosanitary monitoring."
-    },
-    {
-     "id": "https://openalex.org/W7242409755",
-     "doi": "https://doi.org/10.64898/2026.12.02.770896",
-     "title": "Protein language models miss activating mutations at regulatory interfaces: a mechanism-resolved analysis of glioma driver genes",
-     "publication_year": 2026,
-     "authors": [
-      "Tahsien Al‐Quraishi"
-     ],
-     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
-     "abstract": "Protein language models (PLMs) are entering clinical variant-interpretation pipelines, but their accuracy is usually reported for all variants together. We tested whether PLMs detect gain-of-function (GoF) glioma drivers as well as loss-of-function (LoF) drivers, why they fail, and what this means under clinical evidence thresholds. Eleven predictors, five of them PLMs, were benchmarked on glioma drivers in six GoF and six LoF genes against gnomAD variants, with within-gene normalisation, clustered bootstraps, and replication in germline variants and independent cohorts. We compared PLM and AlphaMissense scores across 231,990 substitutions and related them to conservation, burial, solvent accessibility, and protein interfaces. Every predictor scored GoF drivers below LoF drivers (raw AUROC gap 0.10 for AlphaMissense to 0.34 for ESM-1v). Within genes, the gap vanished for AlphaMissense but persisted for ESM-1v (0.14) and ESM-2 150M (0.22). Compared with AlphaMissense, PLMs under-weighted conserved residues and over-weighted disordered regions. GoF drivers in non-catalytic regulatory domains were surface-exposed, enriched at the PIK3CA–p85 and EGFR dimer interfaces, and missed most often (ESM-1v median detection 0.71 vs 0.97 for active-site drivers). Enlarging ESM-2 from 150M to 650M parameters recovered active-site but not regulatory drivers. Under ClinGen-calibrated thresholds, ESM1b gave benign-supporting evidence to 19 per cent of regulatory drivers, against 3 per cent for AlphaMissense and REVEL. Zero-shot PLMs therefore under-call activating drivers at regulatory interfaces, and variant-interpretation pipelines should weigh PLM evidence by gene mechanism and treat low scores in oncogene regulatory domains as uninformative rather than benign."
-    },
-    {
-     "id": "https://openalex.org/W7242617603",
-     "doi": "https://doi.org/10.48550/arxiv.2612.05448",
-     "title": "Observable-Aligned Learning: Estimation Under Distributional and Dynamical Constraints",
-     "publication_year": 2026,
-     "authors": [
-      "Fu Li"
-     ],
-     "venue": "arXiv",
-     "abstract": "In complex systems, paired observations help predict costly responses from inexpensive descriptors. For disordered elastic chains, a scientist might use mean spring stiffness to estimate the fraction whose highest angular frequency is at or above a threshold. Observable-Aligned Learning (OAL) uses a given descriptor to construct a surrogate law on which to evaluate the observable. Generalized OAL compares a finite set of descriptors using historical source and target samples matched by environment, with individual links withheld. The surrogate describes configurations for a threshold probability and ordered paths for a relaxation curve. On red wine quality, descriptor selection improved distribution estimates over both choosing the sign of a fixed descriptor and using target history alone. Target history gave smaller errors in all five rolling tests on bike rentals. In simulated chains, screening for threshold probability gave smaller tail errors than screening for the full distribution. The study established no savings at the required full-distribution accuracy. In a switching process with a matching relaxation mode, covariance screening reduced held-out covariance loss from 0.17118 to 0.03620 relative to marginal screening, while its advantage over target history was inconclusive. At the shifted coordinate, the fixed descriptor beat covariance screening in all 24 replicates."
     }
    ]
   },
@@ -3788,7 +3794,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17618,
+   "cited_by_count": 17631,
    "works": [
     {
      "id": "https://openalex.org/W7249773048",
@@ -3910,7 +3916,7 @@
       "Bruno Dubois",
       "Marc Teichmann"
      ],
-     "venue": "Journal of Alzheimer s Disease Reports",
+     "venue": "Journal of Alzheimer's Disease Reports",
      "abstract": "Background Future-oriented cognition relies on prospective memory (PM), the ability to carry out intended actions, and episodic future thinking (EFT), the mental simulation of personal future events. How their breakdown relates to specific memory system failures in neurodegenerative diseases remains poorly understood. Objective To compare PM and EFT profiles, and their relationship as a function of temporal distance, in patients with Alzheimer's disease (AD) and semantic dementia (SD). Methods Ten patients with AD, ten with SD and 14 healthy controls completed an immersive virtual reality task assessing episodic memory and four PM conditions (time-based, semantically linked, non-linked and enacted event-based), and the Temporally Extended TEMPau task, assessing past and future episodic thinking at three temporal distances (one week, one year, five years). Results AD patients showed a generalized PM deficit and reduced EFT for near and intermediate timeframes, whereas distant EFT was relatively preserved. SD patients showed preserved time-based PM, a disproportionate failure for semantically linked event-based PM, milder impairment in non-linked conditions, and impaired EFT for intermediate and distant periods, with preserved near-future thinking. Although factual recall was preserved in SD, contextual binding and recognition were impaired. Neither group differed from controls on enacted PM. In the pooled sample, PM correlated with near-future EFT only, an association not replicated within groups. Conclusions Episodic and semantic memory appear to differentially support PM and EFT depending on temporal distance, with implications for the differential diagnosis and cognitive modeling of future-oriented processes in dementia."
     },
     {
@@ -3961,7 +3967,7 @@
       "Janhavi Pillai",
       "Eugenie Mamuyac"
      ],
-     "venue": "Alzheimer s & Dementia Diagnosis Assessment & Disease Monitoring",
+     "venue": "Alzheimer's & Dementia: Diagnosis, Assessment & Disease Monitoring",
      "abstract": "INTRODUCTION: Bilingualism may confer resilience through enhanced neural integrity. However, evidence for its neuroprotective effect is mixed, and studies across Alzheimer's disease (AD) variants are limited. This study examined gray matter volume (GMV) differences between bilinguals and monolinguals with amnestic AD and logopenic variant primary progressive aphasia (lvPPA). METHODS: In 125 amnestic AD and 78 lvPPA participants with neuropsychological assessments and structural magnetic resonance imaging, we analyzed GMV differences between monolinguals and bilinguals within each variant, adjusting for demographic covariates. RESULTS: In amnestic AD, bilinguals showed lower GMV than monolinguals in several regions, including bilateral fusiform and right occipital regions, after correction for multiple comparisons. In lvPPA, regional differences did not survive correction for multiple comparisons, although at the nominal threshold, bilinguals showed lower GMV in temporal and occipital regions and greater GMV in inferior parietal regions. Cognitive performance was comparable between monolinguals and bilinguals within each group. DISCUSSION: Comparable cognitive performance despite lower GMV is consistent with a potential role of bilingualism in cognitive reserve. The observed regional patterns in lvPPA are exploratory and require replication in a larger sample."
     },
     {
@@ -3978,7 +3984,7 @@
       "SangYun Kim",
       "Kwangsik T. Nho"
      ],
-     "venue": "Alzheimer s & Dementia",
+     "venue": "Alzheimer's & Dementia",
      "abstract": "INTRODUCTION: Lifestyle and environmental factors contributing to cardiovascular risk are components of the exposome, yet molecular signatures associated with cumulative cardiovascular risk in Alzheimer's disease (AD) remain incompletely understood. METHODS: We analyzed blood-based transcriptomics data from two independent cohorts: Seoul National University Bundang Hospital (SNUBH; N = 148, Korean) and Alzheimer's Disease Neuroimaging Initiative (ADNI; N = 743, predominantly European ancestry). Framingham cardiovascular risk score (FRS)-associated co-expression network modules were identified, followed by pathway-based enrichment, hub gene-based participant stratification, and bidirectional cross-cohort discovery-replication analyses. RESULTS: Two co-expression modules were associated with FRS in SNUBH, and six in ADNI. Bidirectional analyses identified two preserved modules with consistent module-FRS associations across cohorts, enriched in pathways implicated in cellular responses to exposure, including RNA-protein homeostasis, mitochondrial function, and hematopoietic processes. Hub genes in the two modules stratified participants into molecularly distinct subgroups concordant with clinical FRS categories. DISCUSSION: FRS-associated molecular pathways were identified and warrant further investigation as potential targets for risk modification."
     }
    ]
@@ -4099,7 +4105,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 860,
+   "cited_by_count": 861,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4269,7 +4275,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 506,
+   "cited_by_count": 509,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
@@ -4372,7 +4378,7 @@
    "doi": "10.1017/s0007114520002688",
    "openalex": "https://openalex.org/W3049152847",
    "is_retracted": false,
-   "cited_by_count": 1358,
+   "cited_by_count": 1361,
    "works": [
     {
      "id": "https://openalex.org/W7204078080",
