@@ -4895,3 +4895,4 @@
 {"age_days": 14.9, "at": "2026-12-16T22:15:07Z", "disposition": "shelved", "evidence": "open 358.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 0.3, "at": "2026-12-16T22:15:07Z", "disposition": "shelved", "evidence": "open 6.1 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-CIFAIL-practical-solutions-branch-sweep", "rule": "ttl", "status_before": "open"}
 {"age_days": 14.9, "at": "2026-12-16T22:25:45Z", "disposition": "shelved", "evidence": "open 358.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
+{"age_days": 15.0, "at": "2026-12-16T22:35:50Z", "disposition": "shelved", "evidence": "open 358.9 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
