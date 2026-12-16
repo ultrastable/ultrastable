@@ -1,6 +1,6 @@
 {
  "tenant": "practical-solutions",
- "at": "2026-12-15T01:33:48Z",
+ "at": "2026-12-16T02:19:04Z",
  "history_from": "2026-11-13",
  "window": {
   "recent_days": 3,
@@ -9,56 +9,15 @@
  },
  "areas": [
   {
-   "id": "worker",
-   "recent": 13,
-   "baseline": 117,
-   "baseline_days": 14,
-   "recent_rate": 4.33,
-   "baseline_rate": 8.36,
-   "last_active": "2026-12-14",
-   "total": 341,
-   "spark": [
-    42,
-    19,
-    13,
-    28,
-    16,
-    15,
-    9,
-    8,
-    31,
-    7,
-    8,
-    8,
-    7,
-    12,
-    31,
-    12,
-    4,
-    5,
-    6,
-    7,
-    8,
-    5,
-    4,
-    4,
-    4,
-    6,
-    4,
-    3
-   ]
-  },
-  {
    "id": "ledger",
-   "recent": 19,
-   "baseline": 167,
+   "recent": 17,
+   "baseline": 164,
    "baseline_days": 14,
-   "recent_rate": 6.33,
-   "baseline_rate": 11.93,
-   "last_active": "2026-12-14",
-   "total": 339,
+   "recent_rate": 5.67,
+   "baseline_rate": 11.71,
+   "last_active": "2026-12-16",
+   "total": 348,
    "spark": [
-    8,
     10,
     15,
     17,
@@ -85,20 +44,60 @@
     6,
     8,
     6,
-    5
+    5,
+    6
+   ]
+  },
+  {
+   "id": "worker",
+   "recent": 11,
+   "baseline": 115,
+   "baseline_days": 14,
+   "recent_rate": 3.67,
+   "baseline_rate": 8.21,
+   "last_active": "2026-12-16",
+   "total": 347,
+   "spark": [
+    19,
+    13,
+    28,
+    16,
+    15,
+    9,
+    8,
+    31,
+    7,
+    8,
+    8,
+    7,
+    12,
+    31,
+    12,
+    4,
+    5,
+    6,
+    7,
+    8,
+    5,
+    4,
+    4,
+    4,
+    6,
+    4,
+    3,
+    4
    ]
   },
   {
    "id": "tools",
    "recent": 0,
-   "baseline": 12,
+   "baseline": 9,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 0.86,
+   "baseline_rate": 0.64,
    "last_active": "2026-12-02",
    "total": 180,
    "spark": [
-    51,
     15,
     6,
     29,
@@ -125,6 +124,7 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
@@ -138,7 +138,6 @@
    "last_active": "2026-12-02",
    "total": 98,
    "spark": [
-    24,
     8,
     1,
     14,
@@ -165,20 +164,20 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "id": "ux",
    "recent": 0,
-   "baseline": 8,
+   "baseline": 7,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 0.57,
+   "baseline_rate": 0.5,
    "last_active": "2026-12-02",
    "total": 69,
    "spark": [
-    20,
     4,
     1,
     12,
@@ -205,20 +204,20 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "id": "data",
-   "recent": 1,
+   "recent": 0,
    "baseline": 34,
    "baseline_days": 14,
-   "recent_rate": 0.33,
+   "recent_rate": 0.0,
    "baseline_rate": 2.43,
    "last_active": "2026-12-12",
    "total": 52,
    "spark": [
-    7,
     1,
     1,
     1,
@@ -245,6 +244,7 @@
     0,
     1,
     0,
+    0,
     0
    ]
   },
@@ -258,7 +258,6 @@
    "last_active": "2026-12-02",
    "total": 45,
    "spark": [
-    2,
     8,
     1,
     8,
@@ -285,6 +284,7 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
@@ -298,11 +298,11 @@
    "last_active": "2026-11-21",
    "total": 12,
    "spark": [
-    3,
     0,
     1,
     5,
     1,
+    0,
     0,
     0,
     0,
@@ -341,13 +341,13 @@
     0,
     0,
     0,
-    0,
     1,
     0,
     0,
     0,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -385,10 +385,10 @@
     0,
     0,
     0,
-    0,
     2,
     0,
     1,
+    0,
     0,
     0,
     0,
@@ -466,8 +466,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -507,8 +507,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -547,8 +547,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -575,7 +575,6 @@
    "events": 26,
    "fails": 0,
    "spark": [
-    1,
     2,
     1,
     1,
@@ -590,6 +589,7 @@
     1,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -638,10 +638,9 @@
   },
   {
    "id": "ledger:releases:all",
-   "events": 26,
+   "events": 27,
    "fails": 0,
    "spark": [
-    0,
     2,
     1,
     1,
@@ -668,7 +667,8 @@
     1,
     2,
     1,
-    0
+    0,
+    1
    ],
    "fail_spark": [
     0,
@@ -700,7 +700,7 @@
     0,
     0
    ],
-   "last": "2026-12-13"
+   "last": "2026-12-15"
   }
  ],
  "entries": {
@@ -715,7 +715,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (25.6 d)",
+   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (26.6 d)",
    "prediction": "untouched briefs fall below 1 within 7 days",
    "files": [
     "ledger/briefs/child-survival-SLB.md",
@@ -725,8 +725,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-26T16:51:39Z",
-   "last_seen": "2026-12-15T01:33:48Z",
-   "runs": 18,
+   "last_seen": "2026-12-16T02:19:04Z",
+   "runs": 19,
    "item": "Q-TEMPORAL-3477ae4eee",
    "reopened": 0
   },
@@ -737,7 +737,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (24.4 d)",
+   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (25.5 d)",
    "prediction": "untouched candidate-problems fall below 0 within 7 days",
    "files": [
     "ledger/problem-bank.json"
@@ -745,8 +745,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-27T16:37:30Z",
-   "last_seen": "2026-12-15T01:33:48Z",
-   "runs": 17,
+   "last_seen": "2026-12-16T02:19:04Z",
+   "runs": 18,
    "item": "Q-TEMPORAL-932e9c4a09",
    "reopened": 0
   },
@@ -757,14 +757,14 @@
    "area": "data",
    "advocate": "product-manager",
    "severity": "act",
-   "evidence": "decay: 1 commits in 3 days after 34 in the 14 days before (2.4 a day)",
+   "evidence": "untouched: 0 commits in 3 days after 34 in the 14 days before (2.4 a day)",
    "prediction": "area data gets at least 4 commits in 3 days within 7 days",
    "files": [],
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-06T15:38:43Z",
-   "last_seen": "2026-12-15T01:33:48Z",
-   "runs": 9,
+   "last_seen": "2026-12-16T02:19:04Z",
+   "runs": 10,
    "item": "Q-TEMPORAL-63f101a225",
    "reopened": 0
   },
@@ -775,7 +775,7 @@
    "area": "ledger",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: last event 316 h ago, it used to arrive every 23.6 h (13.4 intervals)",
+   "evidence": "all: last event 341 h ago, it used to arrive every 23.6 h (14.4 intervals)",
    "prediction": "ledger:cycles:all records an event within 7 days",
    "files": [
     ".github/workflows/cycle.yml"
@@ -783,8 +783,8 @@
    "last_good": "77aafc02755e",
    "status": "open",
    "first_seen": "2026-12-06T15:38:43Z",
-   "last_seen": "2026-12-15T01:33:48Z",
-   "runs": 9,
+   "last_seen": "2026-12-16T02:19:04Z",
+   "runs": 10,
    "item": "Q-TEMPORAL-64a961a37f",
    "reopened": 0
   }
@@ -1164,6 +1164,16 @@
   },
   {
    "day": "2026-12-15",
+   "open": 4,
+   "settled": 28,
+   "hotspot": 0,
+   "neglect": 1,
+   "stale_entry": 2,
+   "stopped_loop": 1,
+   "repeated_failure": 0
+  },
+  {
+   "day": "2026-12-16",
    "open": 4,
    "settled": 28,
    "hotspot": 0,
