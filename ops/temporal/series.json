@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T02:19:06Z",
+ "at": "2026-12-16T17:13:09Z",
  "areas": [
   {
    "id": "site",
@@ -9,7 +9,7 @@
    "recent_rate": 147.67,
    "baseline_rate": 148.5,
    "last_active": "2026-12-16",
-   "total": 3802,
+   "total": 3892,
    "spark": [
     19,
     2,
@@ -329,7 +329,7 @@
    "recent_rate": 0.67,
    "baseline_rate": 1.43,
    "last_active": "2026-12-16",
-   "total": 172,
+   "total": 173,
    "spark": [
     6,
     2,
@@ -2215,7 +2215,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-agents",
-   "events": 293,
+   "events": 295,
    "fails": 0,
    "spark": [
     94,
@@ -2281,7 +2281,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-base-rates",
-   "events": 98,
+   "events": 100,
    "fails": 0,
    "spark": [
     0,
@@ -2347,7 +2347,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-dashboard",
-   "events": 310,
+   "events": 312,
    "fails": 0,
    "spark": [
     94,
@@ -2413,7 +2413,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-open-questions",
-   "events": 97,
+   "events": 99,
    "fails": 0,
    "spark": [
     0,
@@ -2479,7 +2479,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-replication-ledger",
-   "events": 143,
+   "events": 145,
    "fails": 0,
    "spark": [
     0,
@@ -2545,7 +2545,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-seed-second-tenant",
-   "events": 195,
+   "events": 197,
    "fails": 42,
    "spark": [
     0,
@@ -2611,7 +2611,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-site",
-   "events": 294,
+   "events": 296,
    "fails": 0,
    "spark": [
     94,
@@ -2677,7 +2677,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-spinoffs",
-   "events": 120,
+   "events": 122,
    "fails": 0,
    "spark": [
     0,
@@ -2743,7 +2743,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-tenants",
-   "events": 292,
+   "events": 294,
    "fails": 0,
    "spark": [
     94,
@@ -2809,7 +2809,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-tick",
-   "events": 322,
+   "events": 324,
    "fails": 0,
    "spark": [
     94,
@@ -2875,7 +2875,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-unlearn",
-   "events": 151,
+   "events": 153,
    "fails": 0,
    "spark": [
     0,
@@ -2941,7 +2941,7 @@
   },
   {
    "id": "ledger:deploys:ultrastable-what-works",
-   "events": 135,
+   "events": 137,
    "fails": 0,
    "spark": [
     0,
