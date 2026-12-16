@@ -16,3 +16,4 @@
 {"at": "2026-12-09T01:19:02Z", "id": "paper:perez-lopez-1974:3of7:2026-12-09", "paper": "perez-lopez-1974", "state": "3of7", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
 {"at": "2026-12-10T05:43:16Z", "id": "paper:ashby-journal:4of7:2026-12-10", "paper": "ashby-journal", "state": "4of7", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
 {"at": "2026-12-15T12:00:38Z", "id": "paper:ashby-1952:4of5:2026-12-15", "paper": "ashby-1952", "state": "4of5", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
+{"at": "2026-12-16T07:23:23Z", "id": "paper:ashby-journal:5of7:2026-12-16", "paper": "ashby-journal", "state": "5of7", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
