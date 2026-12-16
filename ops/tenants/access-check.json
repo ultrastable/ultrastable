@@ -1,9 +1,9 @@
 {
- "at": "2026-12-16T02:17:46Z",
+ "at": "2026-12-16T17:11:55Z",
  "claims_drift": null,
  "declared_metric": 0.0,
  "declared_target": 0.15,
  "slug": "access-check",
- "spend_vs_budget": 13.38,
+ "spend_vs_budget": 45.82,
  "uptime": 0.0
 }
