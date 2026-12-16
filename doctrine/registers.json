@@ -984,6 +984,30 @@
    "status": "open",
    "cadence_ticks": 144,
    "probe": "grep:foundation/failmine.py::def probe"
+  },
+  {
+   "id": "fm-discovered-1a178dbf2a",
+   "trigger": "d growth it breach ai neurons kind ai neurons neurons limit cost level of",
+   "symptom": "3 events of class quota-governor",
+   "blast_radius": "unknown until remediated",
+   "detection": "python3 -m foundation failmine --probe 1a178dbf2a",
+   "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
+   "remediation": "fix in seed/worker/src/budget.js soft throttle; the probe passes when the signature is quiet 7 days",
+   "status": "open",
+   "cadence_ticks": 144,
+   "probe": "grep:foundation/failmine.py::def probe"
+  },
+  {
+   "id": "fm-discovered-b8c05d241d",
+   "trigger": "cost runaway it breach ai neurons kind ai neurons neurons limit cost level of",
+   "symptom": "3 events of class quota-governor",
+   "blast_radius": "unknown until remediated",
+   "detection": "python3 -m foundation failmine --probe b8c05d241d",
+   "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
+   "remediation": "fix in seed/worker/src/budget.js soft throttle; the probe passes when the signature is quiet 7 days",
+   "status": "open",
+   "cadence_ticks": 144,
+   "probe": "grep:foundation/failmine.py::def probe"
   }
  ],
  "controls": [

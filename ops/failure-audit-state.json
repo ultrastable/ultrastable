@@ -44,7 +44,7 @@
  "canon-late": {
   "status": "fail",
   "signature": "d10b36aa74a5",
-  "streak": 10,
+  "streak": 11,
   "since": "2026-12-03T05:55:13Z"
  },
  "classes-complete": {
@@ -56,7 +56,7 @@
  "clock-measured": {
   "status": "fail",
   "signature": "4f323525c5e7",
-  "streak": 12,
+  "streak": 13,
   "since": "2026-11-26T16:03:02Z"
  },
  "code-agent-ladder": {
@@ -74,14 +74,14 @@
  "content-drift": {
   "status": "fail",
   "signature": "58095337930e",
-  "streak": 10,
+  "streak": 11,
   "since": "2026-11-26T16:03:01Z"
  },
  "cost-runaway": {
-  "status": "fail",
-  "signature": "d802d7a98395",
-  "streak": 1,
-  "since": "2026-11-26T16:03:00Z"
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
  },
  "credential-expiry": {
   "status": "pass",
@@ -90,10 +90,10 @@
   "since": ""
  },
  "d1-growth": {
-  "status": "fail",
-  "signature": "d802d7a98395",
-  "streak": 1,
-  "since": "2026-11-26T16:03:00Z"
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
  },
  "dependency-watch": {
   "status": "pass",
@@ -116,7 +116,7 @@
  "dg-built-live": {
   "status": "fail",
   "signature": "dbaecb2a2059",
-  "streak": 12,
+  "streak": 13,
   "since": "2026-11-25T21:07:45Z"
  },
  "dg-crons": {
@@ -155,6 +155,12 @@
   "streak": 0,
   "since": ""
  },
+ "discovered-1a178dbf2a": {
+  "status": "fail",
+  "signature": "aa66210fd53c",
+  "streak": 1,
+  "since": "2026-12-16T01:55:32Z"
+ },
  "discovered-20bcba4f37": {
   "status": "pass",
   "signature": "",
@@ -164,43 +170,49 @@
  "discovered-38f0e79cb0": {
   "status": "fail",
   "signature": "1d811a975a91",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-12-14T23:45:49Z"
  },
  "discovered-4cc1df62af": {
   "status": "fail",
-  "signature": "8776786e5c17",
+  "signature": "6e38a67099df",
   "streak": 1,
   "since": "2026-12-12T21:24:21Z"
  },
  "discovered-55856f7a43": {
   "status": "fail",
   "signature": "f26173aa4d14",
-  "streak": 8,
+  "streak": 9,
   "since": "2026-12-05T15:03:14Z"
  },
  "discovered-632e45ead5": {
   "status": "fail",
-  "signature": "e0ce5ff1f5b9",
-  "streak": 6,
+  "signature": "52b8b4515a1d",
+  "streak": 1,
   "since": "2026-12-08T17:33:02Z"
  },
  "discovered-af074f2249": {
   "status": "fail",
   "signature": "271164c2b630",
-  "streak": 2,
+  "streak": 3,
   "since": "2026-12-07T17:54:10Z"
  },
  "discovered-b84abf8b01": {
   "status": "fail",
   "signature": "2bcd20a44710",
-  "streak": 2,
+  "streak": 3,
   "since": "2026-12-07T17:54:11Z"
+ },
+ "discovered-b8c05d241d": {
+  "status": "fail",
+  "signature": "6bcd0606fa80",
+  "streak": 1,
+  "since": "2026-12-16T01:55:33Z"
  },
  "discovered-d9352b321a": {
   "status": "fail",
   "signature": "2bc5c008643f",
-  "streak": 9,
+  "streak": 10,
   "since": "2026-12-04T06:40:32Z"
  },
  "durable-facts": {
@@ -211,8 +223,8 @@
  },
  "fleet-contract": {
   "status": "fail",
-  "signature": "9bc3b9bf829b",
-  "streak": 6,
+  "signature": "a376d840fa00",
+  "streak": 1,
   "since": "2026-11-28T14:51:53Z"
  },
  "foreign-ci-item": {
@@ -224,7 +236,7 @@
  "foundation-tests": {
   "status": "fail",
   "signature": "f77d1bb58da8",
-  "streak": 14,
+  "streak": 15,
   "since": "2026-11-21T13:41:13Z"
  },
  "green-guard": {
@@ -254,7 +266,7 @@
  "live-verify": {
   "status": "fail",
   "signature": "3a77af090a37",
-  "streak": 16,
+  "streak": 17,
   "since": "2026-11-25T21:07:16Z"
  },
  "managers-live": {
@@ -320,7 +332,7 @@
  "repo-conform": {
   "status": "fail",
   "signature": "85bbc12e7b9b",
-  "streak": 10,
+  "streak": 11,
   "since": "2026-11-27T15:54:21Z"
  },
  "retry-spin": {
@@ -349,7 +361,7 @@
  },
  "seed-autonomous": {
   "status": "fail",
-  "signature": "f6edbe645b0b",
+  "signature": "a07cdf643358",
   "streak": 1,
   "since": "2026-11-24T16:27:15Z"
  },
@@ -385,14 +397,14 @@
  },
  "selftest-data": {
   "status": "fail",
-  "signature": "84fa74e2dfe5",
+  "signature": "fe2f4eea5959",
   "streak": 1,
   "since": "2026-12-10T21:38:36Z"
  },
  "selftest-workflows": {
   "status": "fail",
   "signature": "986b91098bb1",
-  "streak": 5,
+  "streak": 6,
   "since": "2026-11-25T21:07:12Z"
  },
  "silent-drop": {
@@ -416,7 +428,7 @@
  "sla-breach": {
   "status": "fail",
   "signature": "a5a4fbcfa97b",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-11-21T18:56:59Z"
  },
  "standards-live": {
@@ -434,31 +446,31 @@
  "static-content": {
   "status": "fail",
   "signature": "f0fcbaa7afd8",
-  "streak": 4,
+  "streak": 5,
   "since": "2026-12-10T21:38:36Z"
  },
  "stewardship-live": {
   "status": "fail",
-  "signature": "bb3d51313aca",
+  "signature": "ac7731f80508",
   "streak": 1,
   "since": "2026-12-14T23:45:35Z"
  },
  "temporal-drift": {
   "status": "fail",
-  "signature": "6156c207be6a",
+  "signature": "1f563b1de03f",
   "streak": 1,
   "since": "2026-11-21T13:41:18Z"
  },
  "tenant-flow": {
   "status": "fail",
-  "signature": "84aa3ef4e19c",
+  "signature": "286806866c13",
   "streak": 1,
   "since": "2026-11-28T14:52:22Z"
  },
  "tenant-health": {
   "status": "fail",
   "signature": "d10b36aa74a5",
-  "streak": 13,
+  "streak": 14,
   "since": "2026-11-28T14:46:32Z"
  },
  "vision": {
