@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-15T03:55:09Z",
+ "at": "2026-12-16T03:01:54Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
@@ -1522,6 +1522,11 @@ export const INTENT_YIELD = {
   },
   {
    "at": "2026-12-15T03:55:09Z",
+   "holding_share": 0.915,
+   "kept_share": 1.0
+  },
+  {
+   "at": "2026-12-16T03:01:54Z",
    "holding_share": 0.915,
    "kept_share": 1.0
   }
