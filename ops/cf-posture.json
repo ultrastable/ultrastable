@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T01:33:44Z",
+ "at": "2026-12-16T02:17:42Z",
  "account_id": "81e3a4efb4eb66e613529b87682911bb",
  "rules": [
   {
@@ -7,7 +7,7 @@
    "kind": "auto",
    "status": "unmeasured",
    "detail": [
-    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-seed-bootproof-12081938, ultrastable-seed-bootproof-12092236, ultrastable-seed-bootproof-12110024, ultrastable-seed-bootproof-12120039, ultrastable-seed-bootproof-12122314"
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-seed-bootproof-12072053, ultrastable-seed-bootproof-12081938, ultrastable-seed-bootproof-12092236, ultrastable-seed-bootproof-12110024, ultrastable-seed-bootproof-12120039"
    ]
   },
   {
@@ -15,7 +15,7 @@
    "kind": "auto",
    "status": "unmeasured",
    "detail": [
-    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-seed-bootproof-12081938, ultrastable-seed-bootproof-12092236, ultrastable-seed-bootproof-12110024, ultrastable-seed-bootproof-12120039, ultrastable-seed-bootproof-12122314"
+    "GET /accounts/81e3a4efb4eb66e613529b87682911bb/workers/scripts: HTTP 403; gateway: settings not read for ultrastable-seed-bootproof-12072053, ultrastable-seed-bootproof-12081938, ultrastable-seed-bootproof-12092236, ultrastable-seed-bootproof-12110024, ultrastable-seed-bootproof-12120039"
    ]
   },
   {
