@@ -2,7 +2,7 @@
  "results": {
   "ai-labels": "PASS",
   "backup-drill": "PASS",
-  "bluesky-feed": "PASS",
+  "bluesky-feed": "FAIL",
   "buffer-registration": "FAIL",
   "connect-buffer-link": "PASS",
   "connect-mastodon-link": "PASS",
