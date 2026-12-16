@@ -4722,3 +4722,4 @@
 {"age_days": 25.4, "at": "2026-12-16T02:34:56Z", "disposition": "shelved", "evidence": "open 608.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SMOKE-org-languages-live", "rule": "ttl", "status_before": "open"}
 {"age_days": 14.1, "at": "2026-12-16T02:44:54Z", "disposition": "shelved", "evidence": "open 339.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 20.4, "at": "2026-12-16T02:44:54Z", "disposition": "shelved", "evidence": "open 490.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-SYNC-DRIFT-practical-solutions", "rule": "ttl", "status_before": "open"}
+{"age_days": 14.1, "at": "2026-12-16T02:55:46Z", "disposition": "shelved", "evidence": "open 339.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
