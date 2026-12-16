@@ -33,7 +33,7 @@ Their findings are about firms. Ours are about one system, so the comparison is 
 4. Commits on main whose subject starts with Revert, per merged pull request in the window: 0.0 (limit <= 0.05, n = 381). Holds.
 5. Share of uploaded deploys proven live against their commit: 0.999 (limit >= 0.95, n = 1192). Holds.
 6. Share of merged pull requests opened by the system itself: 0.094 (limit >= 0.5, n = 381). Not yet; open item Q-RES-chen-stratton-2026-F6.
-7. Verified deploys the system originated and executed itself (latest criticality tick): 0 (limit >= 1, n = 93). Not yet; open item Q-RES-chen-stratton-2026-F7.
+7. Verified deploys the system originated and executed itself (latest criticality tick): 0 (limit >= 1, n = 62). Not yet; open item Q-RES-chen-stratton-2026-F7.
 
 ## Why these numbers prove less than they seem to
 
