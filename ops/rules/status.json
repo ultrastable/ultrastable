@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T01:09:34Z",
+ "at": "2026-12-17T11:41:37Z",
  "probes": {
   "closed-loops/closedloop": {
    "status": "ok",
@@ -213,7 +213,7 @@
   },
   "visible-progress/progress-live": {
    "status": "violated",
-   "detail": "progress: live reading 7 finding(s)",
+   "detail": "progress: live reading 8 finding(s)",
    "fixed": false,
    "item": "Q-RULE-visible-progress-progress-live"
   }
