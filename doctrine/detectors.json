@@ -1369,6 +1369,40 @@
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "operations",
    "remedy": "Remove the cause in seed/worker/src/budget.js soft throttle; seen in audit-cost-runaway-2026-12-09T19:47:29Z, audit-cost-runaway-2026-12-10T21:42:21Z, audit-cost-runaway-2026-12-14T23:44:40Z"
+  },
+  {
+   "id": "discovered-1e5e141e00",
+   "failure_mode": "fm-discovered-1e5e141e00",
+   "kind": "command",
+   "run": [
+    "python3",
+    "-m",
+    "foundation",
+    "failmine",
+    "--probe",
+    "1e5e141e00"
+   ],
+   "timeout": 60,
+   "root_cause": "unclassified recurring failure",
+   "owner": "operations",
+   "remedy": "Remove the cause in foundation/failmine.py; seen in audit-stewardship-live-2026-12-02T00:39:23Z, audit-stewardship-live-2026-12-11T22:46:10Z, audit-stewardship-live-2026-12-16T16:43:06Z"
+  },
+  {
+   "id": "discovered-b64fbedf1c",
+   "failure_mode": "fm-discovered-b64fbedf1c",
+   "kind": "command",
+   "run": [
+    "python3",
+    "-m",
+    "foundation",
+    "failmine",
+    "--probe",
+    "b64fbedf1c"
+   ],
+   "timeout": 60,
+   "root_cause": "unclassified recurring failure",
+   "owner": "operations",
+   "remedy": "Remove the cause in foundation/failmine.py; seen in audit-sla-breach-2026-12-12T21:18:16Z, audit-sla-breach-2026-12-14T23:37:42Z, audit-sla-breach-2026-12-16T16:35:30Z"
   }
  ]
 }
