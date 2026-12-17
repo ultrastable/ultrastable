@@ -1589,6 +1589,63 @@
    "arm": "shipped",
    "kind": "event",
    "tag": "EVENT"
+  },
+  {
+   "id": "paper:open-loops-2026:4of6:2026-12-17",
+   "date": "2026-12-17",
+   "text": "Merging, deploying and checking are loops. We tried to close each one in code and measured which ones held.\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/open-loops-2026",
+   "texts": {
+    "bluesky": "Merging, deploying and checking are loops. We tried to close each one in code and measured which ones held.\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/open-loops-2026",
+    "mastodon": "Field notes: three jobs people usually keep for themselves when shipping software are merging, deploying and checking that it worked. We tried to hand each to the system. Some held; the paper lists the ones that did not.\n\nUltrastable runs on Ultrastable: it writes, measures and republishes these papers from its own records. Practical Solutions is one system it runs. https://ultrastable.org\n\nhttps://ultrastable.io/research/open-loops-2026",
+    "linkedin": "Who merges, who deploys, who checks\n\nMerging a change, deploying it and checking it worked are usually left to a person. We tried to close each loop in code.\n\nMerging and deploy verification hold up in our records. The system starting its own work, and shipping its own deploys, do not yet, and the paper says so in the same table.\n\nMeasured in the system's own records: share of registered loops that declare a closing probe and a server-side owner = 1.0 (n = 122).\n\nWhy this is on my feed: Ultrastable runs on Ultrastable. Its fixes, deploys and these white papers are produced and checked by the system itself, from its own records. Practical Solutions is one example of a system it runs: a free, evidence-based catalogue of fixes for global problems that keeps its own evidence current. The subject is the example; the point is what a self-running system can do for your own work. https://ultrastable.org\n\nFull paper, method and limits: https://ultrastable.io/research/open-loops-2026"
+   },
+   "channels": [
+    "bluesky",
+    "mastodon",
+    "linkedin"
+   ],
+   "kind": "paper",
+   "arm": "paper",
+   "paper": "open-loops-2026",
+   "state": "4of6",
+   "source": "site/research-data.js",
+   "url": "https://ultrastable.io/research/open-loops-2026"
+  },
+  {
+   "id": "ev:pv-3bbc80b05582",
+   "date": "2026-12-17",
+   "text": "Shipped by the system itself: Give executor PRs the verify line their checks require. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-799426f6de2b",
+   "date": "2026-12-17",
+   "text": "Shipped by the system itself: a refused API read is retried, then fails closed. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-d34eca3d1b34",
+   "date": "2026-12-17",
+   "text": "Shipped by the system itself: Self-compliance: one audited figure per component, drifted tenants repaired. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-b006133f8c26",
+   "date": "2026-12-17",
+   "text": "Shipped by the system itself: the loops' own filers meet the spec gate at the source. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }
