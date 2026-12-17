@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-16T17:08:24.036Z",
+ "generated_at": "2026-12-17T11:55:10.734Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6703,
+   "cited_by_count": 6708,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -169,7 +169,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2193,
+   "cited_by_count": 2195,
    "works": [
     {
      "id": "https://openalex.org/W7250733457",
@@ -326,7 +326,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1234,
+   "cited_by_count": 1238,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -488,7 +488,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4077,
+   "cited_by_count": 4080,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -640,7 +640,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42600,
+   "cited_by_count": 42638,
    "works": [
     {
      "id": "https://openalex.org/W7252288889",
@@ -803,7 +803,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22777,
+   "cited_by_count": 22799,
    "works": [
     {
      "id": "https://openalex.org/W7247675154",
@@ -966,8 +966,19 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4208,
+   "cited_by_count": 4220,
    "works": [
+    {
+     "id": "https://openalex.org/W7252537186",
+     "doi": "https://doi.org/10.62838/amset-2026-0012",
+     "title": "Integrating Industry 5.0 Competences into Engineering Curricula: the Futureng Educator Guide and Roadmap",
+     "publication_year": 2026,
+     "authors": [
+      "Liviu Moldovan"
+     ],
+     "venue": "Acta Marisiensis Seria Technologica",
+     "abstract": "The transition to Industry 5.0 necessitates a shift in engineering education toward humancentric, sustainable, and resilient competencies. The FuturENG project provides a framework, including an Educator Guide and Roadmap, to integrate e-learning and challenge-based activities into curricula. Developed by seven European partners, this approach utilizes a five-module MOOC and WebQuests to bridge the skills gap, offering pathways for curriculum integration and micro-credentials aligned with European standards. Featuring an Open Badges system, the project delivers a practical, replicable model for modernizing engineering education."
+    },
     {
      "id": "https://openalex.org/W7249959682",
      "doi": "https://doi.org/10.2196/110601",
@@ -1116,22 +1127,6 @@
      ],
      "venue": "Memory",
      "abstract": "\"Desirable difficulties\" describe encoding conditions that enhance memory. Recently, this principle has been extended to perceptual difficulties, such as hard-to-read fonts. Although several studies report a memory benefit of disfluency, other findings fail to replicate this effect or even show reversals, consistent with a resource-sharing account. The present study examined whether processing demands moderate the disfluency effect. We hypothesised that under low processing demands, disfluent fonts engage additional encoding processes, whereas under high demands, cognitive resources are consumed by processing disfluency itself. Across three experiments, participants performed word classification tasks with easy-to-read or hard-to-read fonts followed by a free recall test. In Experiment 1, using a task-switching procedure, hard-to-read font did not significantly affect recall performance, although it was descriptively higher for easy-to-read font. In Experiment 2, a low-demanding single-task procedure revealed no effect of font. In Experiment 3, hard-to-read font benefited recall in a low-demanding two-option, but not in a high-demanding four-option task, suggesting that processing demands moderated the disfluency effect. Together, the results imply that under sufficiently low processing demands, a disfluent font can benefit memory, in line with the desirable difficulties account. However, the findings suggest that this benefit may be difficult to reliably elicit."
-    },
-    {
-     "id": "https://openalex.org/W7220850133",
-     "doi": "https://doi.org/10.3389/fpsyg.2026.1830674",
-     "title": "ADHD symptoms and efficient learning strategies in college students: the parallel mediating roles of motivation and mind-wandering",
-     "publication_year": 2026,
-     "authors": [
-      "Li Yang",
-      "Ximing Wang",
-      "Anni Liu",
-      "Xinni Li",
-      "Weiqi Peng",
-      "Cheer Muer"
-     ],
-     "venue": "Frontiers in Psychology",
-     "abstract": "A questionnaire survey was conducted among college students from a university in Sichuan Province to examine the relationship between ADHD symptoms and the use of efficient learning strategies, with a focus on the parallel mediating roles of learning motivation and mind-wandering. Of the 919 questionnaires distributed, 730 valid responses (N = 730) were retained for analysis. Structural equation modeling with bootstrap confidence intervals indicated that learning motivation and mind-wandering acted as parallel mediators in the relationship between ADHD symptoms and strategy use, with both learning motivation and mind-wandering showing negative indirect effects (learning motivation: β = -0.130, 95% CI [-0.196, -0.061]; mind-wandering: β = -0.107, 95% CI [-0.198, -0.027]). The direct effect of ADHD symptoms on strategy use was non-significant (β = -0.056, 95% CI [-0.160, 0.053]), whereas both indirect effects were statistically significant, albeit with small-to-moderate effect sizes. These findings contribute to understanding the associated mechanisms of academic difficulties in college students with elevated ADHD symptoms, particularly highlighting the dual pathways of motivation and mind-wandering. The study offers tentative theoretical implications and suggests directions for future intervention research (e.g., motivational reinforcement, attentional training); given the small-to-moderate absolute magnitudes of the indirect effects, these practical implications should be interpreted with caution pending replication."
     }
    ]
   },
@@ -1139,7 +1134,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1580,
+   "cited_by_count": 1581,
    "works": [
     {
      "id": "https://openalex.org/W7216140169",
@@ -1231,7 +1226,7 @@
       "Honggang Cai",
       "Yuichi Shoda"
      ],
-     "venue": "Collabra Psychology",
+     "venue": "Collabra: Psychology",
      "abstract": "Constraints on Generality statements (COGs, Simons, et al., 2017) address the boundary conditions of study findings, informing readers of the participant populations and methodological and social/cultural/historical contexts within which the reported phenomena are expected to occur. This in turn informs readers of the contexts in which additional studies are needed, facilitating cumulative science. Knowledge of boundary conditions is also crucial for conducting meaningful direct replications of findings (Simons, et al., 2018). In our review of 282 articles, we found that 6 included a separate COG subsection. The proportion of articles that contained any explicit COG statements anywhere in the discussion section ranged from 5% to 40% across the four journals we examined. This proportion was higher in journals whose editors publicly encouraged inclusion of COGs. We believe continued monitoring of the inclusion of COGs would be beneficial not only in psychology but also for other scientific disciplines."
     },
     {
@@ -1305,7 +1300,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6539,
+   "cited_by_count": 6548,
    "works": [
     {
      "id": "https://openalex.org/W7251839079",
@@ -1639,7 +1634,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1720,
+   "cited_by_count": 1721,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1800,7 +1795,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2178,
+   "cited_by_count": 2179,
    "works": [
     {
      "id": "https://openalex.org/W4407280144",
@@ -1976,7 +1971,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7027,
+   "cited_by_count": 7029,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2166,7 +2161,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5555,
+   "cited_by_count": 5556,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2347,7 +2342,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11621,
+   "cited_by_count": 11629,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2481,6 +2476,17 @@
      "abstract": ""
     },
     {
+     "id": "https://openalex.org/W7212224219",
+     "doi": "https://doi.org/10.1002/9781394326259.ch8",
+     "title": "Peptidomimetic SARS‐CoV ‐2 Main Protease Inhibitors",
+     "publication_year": 2026,
+     "authors": [
+      "Andrea Trabocchi"
+     ],
+     "venue": "Wiley eBooks",
+     "abstract": "COVID-19 has been a pandemic disease caused by severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) and responsible for about 700 million infections and 7 million deaths worldwide. Although the introduction of vaccines has made it possible to end the onset of serious cases among people infected, the implementation of therapies was required to complement vaccine strategies, especially for immunosuppressed or unvaccinated patients as a vulnerable target especially with respect to new variants of SARS-CoV-2 continuing to develop. In this context, the protease Mpro (or 3CLpro) is one of the best-studied drug targets among coronaviruses. This enzyme is essential for processing polyproteins translated by viral RNA; thus, the inhibition of the activity of this enzyme leads to the blocking of viral replication. Accordingly, a wide number of compounds were reported over the last few years as both covalent and non-covalent inhibitors, the former characterized by the use of “warheads” to bind to Cys145 of the catalytic dyad. This strategy proved a successful approach, as demonstrated by the approval of Paxlovid targeting Mpro with nirmatrelvir as a peptidomimetic protease inhibitor containing a nitrile group as the warhead. Efforts in developing novel inhibitors and degraders are ongoing with a particular focus on new variants of SARS-CoV-2."
+    },
+    {
      "id": "https://openalex.org/W7212137309",
      "doi": "https://doi.org/10.58407/bht.2.26.14",
      "title": "CEYLON CINNAMON (CINNAMOMUM VERUM J. PRESL) – MEDICINAL PROPERTIES, USES, AND THERAPEUTIC POTENTIAL",
@@ -2508,23 +2514,6 @@
      ],
      "venue": "Scientific Reports",
      "abstract": "Invasive pulmonary aspergillosis is a severe complication of viral pneumonia in critically ill patients. COVID-19–associated pulmonary aspergillosis (CAPA) and influenza-associated pulmonary aspergillosis (IAPA) are increasingly recognized as significant contributors to morbidity and mortality in intensive care units (ICUs). However, no study has systematically compared their prevalence, risk factor profiles, and attributable mortality within a single evidence synthesis. We therefore undertook an indirect comparative meta-analysis, in which CAPA and IAPA estimates were pooled separately and then contrasted indirectly, rather than compared head-to-head within the same patients. We searched PubMed/MEDLINE, Embase, Cochrane Library, Scopus, and Web of Science from inception to March 31, 2025. Eligible studies were observational cohort or case-control studies reporting on CAPA or IAPA in adult ICU patients. Pooled prevalence estimates were calculated using the Freeman–Tukey double arcsine transformation with DerSimonian–Laird random-effects models. Risk factors and attributable mortality were pooled as odds ratios (ORs) with 95% confidence intervals (CIs). All-cause mortality was the only mortality outcome analysed and is referred to as such throughout. CAPA and IAPA were not compared at the individual-patient level; instead, separately pooled estimates were contrasted indirectly using tests for subgroup differences, and 95% prediction intervals, together with the between-study variance τ², were derived for all pooled estimates. The study was registered with PROSPERO (CRD420261365038) and reported in accordance with the PRISMA 2020 and MOOSE guidelines. A total of 89 studies (68 CAPA, 21 IAPA) encompassing 19,482 critically ill patients were included. The pooled prevalence of CAPA in ICU patients was 10.2% (95% CI 8.1–12.6%; I² = 87%; τ² = 0.004; 95% prediction interval 3.7–19.6%), compared with 19.4% (95% CI 14.8–24.6%; I² = 83%; τ² = 0.004; 95% prediction interval 10.2–30.8%) for IAPA ( p < 0.001). Pooled all-cause mortality was 51.2% (95% CI 44.8–57.5%; 95% prediction interval 31.3–70.9%) for CAPA and 51.8% (95% CI 43.1–60.4%; 95% prediction interval 36.6–66.9%) for IAPA ( p = 0.92). Attributable mortality ORs were 2.65 (2.04–3.45) for CAPA and 2.44 (1.75–3.40) for IAPA ( p = 0.68). The separately pooled prevalence of IAPA was nearly two-fold higher than that of CAPA in ICU patients, yet both conditions were associated with all-cause mortality exceeding 50%. These findings underscore the need for routine fungal surveillance protocols in patients with severe influenza and COVID-19. Because the comparison between CAPA and IAPA was indirect and based on observational studies, the reported associations should be interpreted as hypothesis-generating rather than causal."
-    },
-    {
-     "id": "https://openalex.org/W7204474567",
-     "doi": "https://doi.org/10.23889/ijpds.v11i1.3201",
-     "title": "The Need for Fully-Effective Federated Analytics of Data Sources for Clinical Trials",
-     "publication_year": 2026,
-     "authors": [
-      "Stella M. Fabiane",
-      "Sharon Love",
-      "David J. Fisher",
-      "Ian R. White",
-      "Jayne F. Tierney",
-      "Catherine Dampney",
-      "Folkert Wouter Asselbergs"
-     ],
-     "venue": "International Journal for Population Data Science",
-     "abstract": "Introduction: Clinical trials are usually analysed in a single environment allowing for flexible analysis including adjustment or stratification by subgroup: 'one-stage' analysis of individual-level data. Health systems datasets, often distributed across geography and providers, can streamline clinical trials. Data are increasingly accessible in secure data environments (SDEs). Future trial analyses may involve working across multiple SDEs. Row-level data and identifiable data often cannot leave, requiring a 'two-stage approach', where summary data from each SDE are meta-analysed. Objective: To quantify the potential loss of precision and concomitant increases in required sample sizes, and to make recommendations for trial design and conduct, if clinical trial data are split across silos (e.g. SDEs). Methods: Simulations used data from clinical trials in breast cancer, tuberculosis and prostate cancer with time-to-event, binary and continuous outcome measures. Silos were mimicked by 1000 random partitions into 2, 4, 10 and 25 equal silos and 4 unequal silos proportionate to the UK nations. Data were analysed as if the data could be pooled ignoring silo, pooled accounting for silo (one-stage) or not pooled (two-stage). Estimates and standard errors were presented graphically. Results: For all three outcome measure types, standard errors increased while point estimates spread out as more silos were introduced. Small biases occurred for binary and time-to-event outcomes. This did not always appreciably reduce efficiency. However, in one example with time-to-event data and the largest number of silos, a near-doubling of sample size would have been required to pre-emptively offset the loss of efficiency. Conclusion: Any need to use a two-stage analysis approach has a negative effect compared to doing a one-stage analysis. Technical and data governance solutions to support one-stage analyses are recommended."
     }
    ]
   },
@@ -2532,7 +2521,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4412,
+   "cited_by_count": 4416,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -3001,7 +2990,7 @@
    "doi": "10.1016/0022-0728(89)80006-3",
    "openalex": "https://openalex.org/W2131132747",
    "is_retracted": false,
-   "cited_by_count": 1430,
+   "cited_by_count": 1431,
    "works": [
     {
      "id": "https://openalex.org/W7240081104",
@@ -3161,7 +3150,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17486,
+   "cited_by_count": 17501,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3614,7 +3603,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51635,
+   "cited_by_count": 51723,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3627,6 +3616,36 @@
      ],
      "venue": "Pharmacognosy Research",
      "abstract": "Background: Dengue virus Non-Structural Protein 1 (NS1) is a multifunctional glycoprotein and an important target for therapeutic and diagnostic research, as it participates in viral replication, immune evasion and pathogenesis. Objectives: The objective of this study was to characterize the structural and physicochemical properties of the Dengue Virus Serotype 2 (DENV-2) NS1 protein using an in silico approach. Materials and Methods: In silico analysis of the 380-residue NS1 sequence was performed to predict secondary structure, intrinsic disorder, membrane topology, signal peptide regions, solubility, charge distribution, fold propensity and surface physicochemical properties. Results: NS1 was predicted to adopt a β-sheet-rich architecture interspersed with α-helices and coil regions. A single N-terminal signal peptide and only limited intrinsically disordered regions were identified. Membrane topology analysis indicated a non-transmembrane protein. Solubility and electrostatic analyses identified a high predicted solubility together with discrete charged surface regions and localized hydrophobic patches that may support membrane interaction and oligomerization. Conclusion: DENV-2 NS1 is a largely ordered, membrane-associated protein whose structural features underpin its multiple biological functions. These findings provide molecular clues that may inform the future development of antiviral, vaccine and diagnostic products."
+    },
+    {
+     "id": "https://openalex.org/W7252543659",
+     "doi": "https://doi.org/10.1186/s40594-026-00661-8",
+     "title": "Students’ AI literacy and student–GenAI interaction patterns during GenAI-integrated scientific practices",
+     "publication_year": 2026,
+     "authors": [
+      "Joonhyeong Park",
+      "Guangji Yuan",
+      "Farhan Ali",
+      "Samuel Tan",
+      "Zhenyi Huang"
+     ],
+     "venue": "International Journal of STEM Education",
+     "abstract": "Generative artificial intelligence (GenAI) has increasingly been integrated into science classrooms, yet little is known about how students’ AI literacy relates to their engagement in GenAI-integrated science lessons. This study investigated pre–post differences in secondary students’ perceived AI literacy across three GenAI-integrated science lessons and examined how students interacted with a GenAI chatbot during their participation in scientific practices. The lessons were designed and implemented with three science teachers and their 65 secondary students. The first lesson focused on foundational AI literacy for science, followed by two lessons that engaged students in GenAI-integrated scientific practices. Students completed pre- and post-intervention surveys to examine changes in their perceived AI literacy. Student–GenAI chat logs were coded using a conceptual–epistemic–social (CES) framework at both object level cognition and metacognitive regulation. Frequency distributions across domains of the framework were analyzed, and epistemic network analysis (ENA) was employed to characterize students’ interaction patterns, examine their association with continuous group-level residualized gains in perceived AI literacy after accounting for class, and assess variation across inquiry designs and classroom contexts. Students’ overall perceived AI literacy scores were significantly higher after than before the three science lessons. Frequency analysis suggested that students engaged with GenAI primarily in epistemic practices at both the object and meta levels. Continuous group-mean residualized change in perceived AI literacy was not statistically reliably associated with the complete ENA network profile. Network profiles nevertheless differed across the observed inquiry-design and classroom conditions, suggesting that student–GenAI interaction may be context-sensitive. Two illustrative episodes showed how students evaluated, corrected, and incorporated GenAI contributions through peer discussion. The findings did not support a direct correspondence between group-mean residualized change in perceived overall AI literacy and group-level student–GenAI interaction profiles. Separately, student–GenAI collaboration can be understood as a context-sensitive distribution of object level scientific practices and meta level regulation among students, their peers, and GenAI. The CES–CM framework provides a theoretical lens for examining this distribution and may inform instructional scaffolds that help students evaluate and critically incorporate GenAI contributions while sustaining their agency. Given the methodological limitations of this study, these theoretically informed and exploratory implications require further examination."
+    },
+    {
+     "id": "https://openalex.org/W7252599189",
+     "doi": "https://doi.org/10.3389/fbinf.2026.2007893",
+     "title": "AI-guided structural modelling and dual docking: identifying potential TYLCV Rep inhibitors",
+     "publication_year": 2026,
+     "authors": [
+      "Somedutta Maity",
+      "Syed Nazia Shah",
+      "Md E.A. Raghib Khan",
+      "Ramesh Koduru",
+      "Dibakar Das"
+     ],
+     "venue": "Frontiers in Bioinformatics",
+     "abstract": "Introduction Tomato yellow leaf curl virus (TYLCV) causes substantial losses in tomato production. Its replication-associated protein (Rep) is required for viral DNA replication, including origin recognition and site-specific DNA processing, and is therefore a biologically relevant target for antiviral discovery. Although an experimentally determined full-length TYLCV Rep structure was not available for this study, an experimental N-terminal Rep–DNA structure has been reported. Materials 70 phytochemicals were computationally prioritised against an AlphaFold2-predicted 357-amino-acid Rep model (NCBI accession NP_658995.1). Five predicted structures were assessed using AlphaFold confidence metrics, stereochemical validation, and regional comparison with the experimental N-terminal domain (PDB 7VG8). Compounds were evaluated using AutoDock Vina, Schrödinger Glide Standard Precision (SP), Prime MM-GBSA, Uni-GBSA, and five pretrained DeepPurpose drug–target prediction models. Robust Rank Aggregation (RRA) was applied separately to four selected machine-learning rankings and four structure-based rankings; the two group-level rankings were combined with equal weight. MPNN-CNN predictions were retained for individual analysis but excluded from the primary machine-learning consensus because of their greater variability in this screening set. Borda aggregation and leave-one-model/method-out analyses were used as separate robustness assessments. Result Theaflavin was top in the final two-level consensus and the independent Borda ranking, but not consistently top in individual method rankings. The main screening results were an AutoDock Vina score of −8.7 kcal/mol (rank 6), Glide SP score of −7.7685 (rank 1), a Prime MM-GBSA estimate of −128.8502 kcal/mol (rank 1), and a Uni-GBSA estimate of −51.3164 kcal/mol (rank 4). Discussion These are method dependent quantities, not measured binding affinities. Consensus rank was correlated with molecular weight, therewith with the number of heavy atoms, which could play a role in prioritisation. No molecular dynamics simulations or binding, Rep-functional, selectivity, or toxicity or plant-efficacy studies were conducted. The results are thus an indication of candidates for further experimental testing, and not confirmed TYLCV Rep inhibitors."
     },
     {
      "id": "https://openalex.org/W7252412364",
@@ -3656,7 +3675,7 @@
       "Takafumi Noguchi"
      ],
      "venue": "Journal of Virology",
-     "abstract": "Adeno-associated virus type 2 (AAV2) is a promising gene therapy vector. However, its replication dynamics and interactions with helper viruses remain poorly understood. To enable simple and sensitive monitoring of AAV2 propagation, we aimed to engineer a replication-competent recombinant AAV2 carrying a HiBiT luminescent tag in the N-terminal region of the VP2 domain, a position shared with VP1, which avoids the overlapping reading frames of genes encoding membrane-associated accessory protein, and assembly-activating protein (AAV2-HiBiT). The tagged virus replicated and produced an infectious progeny in the presence of helper viruses, including adenovirus type 5 and herpes simplex virus type 1, as shown by HiBiT activity, quantitative PCR, Southern blotting, and western blotting. Comparison with a conventional trans -complementation vector system showed that the insertion reduced specific infectivity by approximately fivefold without detectably altering VP expression or particle sedimentation. Importantly, HiBiT activity of the intact particles was not a simple measure of capsid protein abundance—brief heating to 65°C increased the signal intensity up to 10-fold without changing VP content or infectivity, indicating that the tag was only partially accessible to LgBiT in native particles and that accessibility reflects the externalization state of the VP1/VP2 N-termini. Utilizing this property, dual-temperature measurements of sucrose gradient fractions resolved unassembled VP-derived materials, assembled capsids with poorly exposed N-termini, and genome-containing particles with highly exposed N-termini. Serial passaging confirmed stable reporter activity over five cycles. AAV2-HiBiT provides a sensitive, high-throughput, and compatible platform for studying AAV–helper virus interactions and probing capsid conformational states. IMPORTANCE Adeno-associated virus type 2 (AAV2) is used in several approved gene therapies and has recently been implicated in unexplained acute hepatitis in children. However, tools for studying productive multi-cycle AAV2 replication are limited. Conventional reporter vectors deliver a reporter gene in trans, which enables the detection of only a single round of transduction. Here, we describe a replication-competent AAV2 in which a HiBiT tag is embedded in the capsid gene itself, so that every round of replication regenerates the reporter. The tag also proved to be conformationally sensitive; its accessibility to LgBiT increased markedly upon mild heating, along with the thermally induced externalization of the VP1/VP2 N-termini. Therefore, measurement of HiBiT activity at these two temperatures can help distinguish capsid populations that differ in N-terminal exposure. This system offers a practical assay for studying AAV helper virus biology and a new approach for determining capsid heterogeneity."
+     "abstract": "Adeno-associated virus type 2 (AAV2) is a promising gene therapy vector. However, its replication dynamics and interactions with helper viruses remain poorly understood. To enable simple and sensitive monitoring of AAV2 propagation, we aimed to engineer a replication-competent recombinant AAV2 carrying a HiBiT luminescent tag in the N-terminal region of the VP2 domain, a position shared with VP1, which avoids the overlapping reading frames of genes encoding membrane-associated accessory protein, and assembly-activating protein (AAV2-HiBiT). The tagged virus replicated and produced an infectious progeny in the presence of helper viruses, including adenovirus type 5 and herpes simplex virus type 1, as shown by HiBiT activity, quantitative PCR, Southern blotting, and western blotting. Comparison with a conventional trans-complementation vector system showed that the insertion reduced specific infectivity by approximately fivefold without detectably altering VP expression or particle sedimentation. Importantly, HiBiT activity of the intact particles was not a simple measure of capsid protein abundance-brief heating to 65°C increased the signal intensity up to 10-fold without changing VP content or infectivity, indicating that the tag was only partially accessible to LgBiT in native particles and that accessibility reflects the externalization state of the VP1/VP2 N-termini. Utilizing this property, dual-temperature measurements of sucrose gradient fractions resolved unassembled VP-derived materials, assembled capsids with poorly exposed N-termini, and genome-containing particles with highly exposed N-termini. Serial passaging confirmed stable reporter activity over five cycles. AAV2-HiBiT provides a sensitive, high-throughput, and compatible platform for studying AAV-helper virus interactions and probing capsid conformational states. IMPORTANCE: Adeno-associated virus type 2 (AAV2) is used in several approved gene therapies and has recently been implicated in unexplained acute hepatitis in children. However, tools for studying productive multi-cycle AAV2 replication are limited. Conventional reporter vectors deliver a reporter gene in trans, which enables the detection of only a single round of transduction. Here, we describe a replication-competent AAV2 in which a HiBiT tag is embedded in the capsid gene itself, so that every round of replication regenerates the reporter. The tag also proved to be conformationally sensitive; its accessibility to LgBiT increased markedly upon mild heating, along with the thermally induced externalization of the VP1/VP2 N-termini. Therefore, measurement of HiBiT activity at these two temperatures can help distinguish capsid populations that differ in N-terminal exposure. This system offers a practical assay for studying AAV helper virus biology and a new approach for determining capsid heterogeneity."
     },
     {
      "id": "https://openalex.org/W7251732619",
@@ -3759,34 +3778,6 @@
      ],
      "venue": "Viruses",
      "abstract": "Infectious spleen and kidney necrosis virus (ISKNV) is a pathogen that induces significant economic losses in aquaculture; however, few researchers have examined the molecular pathogenesis of viral kinase. In our research, we examined the effects of the early expression of viral serine/threonine kinase (STK) via the shRNA knockdown approach on host cellular response in cell death and evaluated the potential of autophagy process signalling modulation to limit viral replication. We identified and screened the different locations of shRNA in an early expression gene STK for knockdown with viral infection. In ISKNV, we identified STK and found that it reduced the prevalence of the apoptotic marker Annexin V/PI at different time points. Next, regarding the molecular cell death mechanism, we found that STK knockdown suppressed the p53/Bax/Bak cell death pathway on day 3 when ISKNV infection was present in GF-1 cells. For stress autophagy signalling, we identified autophagic markers such as autophagosome via LysoTracker staining and observed that LC3-II conversion was also mitigated by blocking STK expression in the middle–late replication stage. Furthermore, we found that AKT/AMPK/mTOR-mediated autophagy signalling is involved in the form of ULK-1 during Serine 555 and Serine 757 phosphorylation, but autophagy regulation is indirect given the Co-IP negative results for autophagy-related signalling molecules. Interestingly, we found that STK can strongly phosphorylate Bcl-2 on Serine 70, and this was correlated with a balance between mitochondria-mediated cell death and the Becline-1-involved autophagy axis during the replication cycle. Taken together, our results suggest that the early viral expression protein, STK, can trigger multiple signals in the host p53/Bax/Bak-mediated and is indirectly involved in mTOR/AMPK/ULK-1 autophagic defence system. Thus, STK may serve as a potential antiviral target for controlling ISKNV infection in susceptible aquaculture species."
-    },
-    {
-     "id": "https://openalex.org/W7225913958",
-     "doi": "https://doi.org/10.3390/covid6120216",
-     "title": "Beyond Small Molecules: Computational and AI-Assisted Protein and Peptide Engineering Against the SARS-CoV-2 Nsp12–Nsp7–Nsp8 Replication Complex",
-     "publication_year": 2026,
-     "authors": [
-      "Bryan John J. Subong"
-     ],
-     "venue": "COVID",
-     "abstract": "Antiviral development against SARS-CoV-2 has focused largely on small-molecule inhibitors of the main protease and RNA-dependent RNA polymerase and on antibodies targeting the spike. Antigenic evolution has reduced the activity of many spike-directed antibodies, while resistance-associated substitutions have been identified for enzyme inhibitors. The nsp12–nsp7–nsp8 replication complex offers a complementary target: its subunit interfaces support assembly and processive RNA synthesis and may be accessible to engineered proteins and peptides. This review examines the structural and functional evidence for targeting these interfaces, the reported peptide and protein inhibitors, and the relevance of deep-learning-based binder design. The literature reviewed here reveals a methodological gap. Replication-complex inhibitors have predominantly been developed through molecular dynamics, interface analysis, docking, and structure-guided engineering, whereas contemporary generative design methods have been validated on other targets, including spike. These precedents support investigation of generative binders against the replication complex but do not establish their antiviral efficacy or resistance barrier. A proposed development framework integrates structural ensembles, interface energetics, sequence variation, and mechanistic validation. Intracellular delivery, target accessibility, proteolytic stability, and resistance remain important barriers to translation."
-    },
-    {
-     "id": "https://openalex.org/W4414911255",
-     "doi": "https://doi.org/10.1038/s41467-026-79724-x",
-     "title": "Diel rhythms shape marine viral community structure and activity across the host domains of life",
-     "publication_year": 2026,
-     "authors": [
-      "Muhammad Zain Ul Arifeen",
-      "Songze Chen",
-      "Xiaomeng Wang",
-      "Shuaishuai Xu",
-      "Jianchang Tao",
-      "Yanlin Zhao",
-      "Chuanlun Zhang"
-     ],
-     "venue": "Nature Communications",
-     "abstract": "Diel rhythms, driven by endogenous biological clocks, are fundamental to life on Earth, yet their influence on viral ecology remains largely unexplored. Here, using a bi-hourly time-series of cellular-fraction metagenomes and metatranscriptomes collected over a three-day period in Daya Bay, we characterize the rhythmic control of viral replication and activity, identifying 22,789 viral operational taxonomic units (predominantly assigned to Caudoviricetes ) and 414 giant-virus MAGs. We found significant diel fluctuations, with 14.23% of vOTUs exhibiting diel patterns in metagenomic abundance and 2.08% showing diel transcriptional activity. Beyond cyanophages, synchronous diel viral dynamics extended across major host lineages, including Pelagibacter , Marine Group II archaea, and eukaryotic protists, revealing that rhythmic viral entrainment is a widespread, multi-domain phenomenon. The transcriptional activities of diel viruses and their hosts were strongly positively correlated. Contrary to day-peaking cyanophages and pelagiphages, nucleocytoplasmic large DNA viruses showed nocturnal abundance, with transcription tightly coupled to their hosts. We further identified diel expression of viral auxiliary genes, including UV-endonuclease, peroxidase, chaperones, and early light-induced proteins, which expand the functional scope of virus-mediated diurnal adaptation. These results reveal that viruses across host domains synchronize with environmental cues to optimize replication, with implications for microbial succession and biogeochemical cycles."
     }
    ]
   },
@@ -3794,8 +3785,21 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17631,
+   "cited_by_count": 17650,
    "works": [
+    {
+     "id": "https://openalex.org/W7252607804",
+     "doi": "https://doi.org/10.1016/j.jamda.2026.106606",
+     "title": "Efficacy and Safety of Treatments for Agitation in Cognitive Impairment: A Network Meta-Analysis",
+     "publication_year": 2026,
+     "authors": [
+      "Yuhong Yin",
+      "Guanjia Qiao",
+      "Boru Jin"
+     ],
+     "venue": "Journal of the American Medical Directors Association",
+     "abstract": ""
+    },
     {
      "id": "https://openalex.org/W7249773048",
      "doi": "https://doi.org/10.64898/2026.12.07.26369791",
@@ -3969,23 +3973,6 @@
      ],
      "venue": "Alzheimer's & Dementia: Diagnosis, Assessment & Disease Monitoring",
      "abstract": "INTRODUCTION: Bilingualism may confer resilience through enhanced neural integrity. However, evidence for its neuroprotective effect is mixed, and studies across Alzheimer's disease (AD) variants are limited. This study examined gray matter volume (GMV) differences between bilinguals and monolinguals with amnestic AD and logopenic variant primary progressive aphasia (lvPPA). METHODS: In 125 amnestic AD and 78 lvPPA participants with neuropsychological assessments and structural magnetic resonance imaging, we analyzed GMV differences between monolinguals and bilinguals within each variant, adjusting for demographic covariates. RESULTS: In amnestic AD, bilinguals showed lower GMV than monolinguals in several regions, including bilateral fusiform and right occipital regions, after correction for multiple comparisons. In lvPPA, regional differences did not survive correction for multiple comparisons, although at the nominal threshold, bilinguals showed lower GMV in temporal and occipital regions and greater GMV in inferior parietal regions. Cognitive performance was comparable between monolinguals and bilinguals within each group. DISCUSSION: Comparable cognitive performance despite lower GMV is consistent with a potential role of bilingualism in cognitive reserve. The observed regional patterns in lvPPA are exploratory and require replication in a larger sample."
-    },
-    {
-     "id": "https://openalex.org/W7223558303",
-     "doi": "https://doi.org/10.1002/alz.71930",
-     "title": "Blood transcriptomic signatures of vascular risk in Alzheimer's disease",
-     "publication_year": 2026,
-     "authors": [
-      "Sang‐Won Han",
-      "Young Ho Park",
-      "Jung‐Min Pyun",
-      "Jiyun Hwang",
-      "Jeong Su Park",
-      "SangYun Kim",
-      "Kwangsik T. Nho"
-     ],
-     "venue": "Alzheimer's & Dementia",
-     "abstract": "INTRODUCTION: Lifestyle and environmental factors contributing to cardiovascular risk are components of the exposome, yet molecular signatures associated with cumulative cardiovascular risk in Alzheimer's disease (AD) remain incompletely understood. METHODS: We analyzed blood-based transcriptomics data from two independent cohorts: Seoul National University Bundang Hospital (SNUBH; N = 148, Korean) and Alzheimer's Disease Neuroimaging Initiative (ADNI; N = 743, predominantly European ancestry). Framingham cardiovascular risk score (FRS)-associated co-expression network modules were identified, followed by pathway-based enrichment, hub gene-based participant stratification, and bidirectional cross-cohort discovery-replication analyses. RESULTS: Two co-expression modules were associated with FRS in SNUBH, and six in ADNI. Bidirectional analyses identified two preserved modules with consistent module-FRS associations across cohorts, enriched in pathways implicated in cellular responses to exposure, including RNA-protein homeostasis, mitochondrial function, and hematopoietic processes. Hub genes in the two modules stratified participants into molecularly distinct subgroups concordant with clinical FRS categories. DISCUSSION: FRS-associated molecular pathways were identified and warrant further investigation as potential targets for risk modification."
     }
    ]
   },
@@ -4275,7 +4262,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 509,
+   "cited_by_count": 510,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
@@ -4378,7 +4365,7 @@
    "doi": "10.1017/s0007114520002688",
    "openalex": "https://openalex.org/W3049152847",
    "is_retracted": false,
-   "cited_by_count": 1361,
+   "cited_by_count": 1363,
    "works": [
     {
      "id": "https://openalex.org/W7204078080",
