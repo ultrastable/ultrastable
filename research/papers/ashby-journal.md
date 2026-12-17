@@ -27,7 +27,7 @@ A system that says it has taken in the journal should be able to say what it did
 
 The ones that fail are the reason this is a reading list and not a finished job.
 
-1. Share of the second loop's parameter steps in the last 7 days that changed a step-function another variable's trial already held (MULTISTABLE-1): 0.0 (limit <= 0, n = 21). Holds.
+1. Share of the second loop's parameter steps in the last 7 days that changed a step-function another variable's trial already held (MULTISTABLE-1): 0.0 (limit <= 0, n = 2). Holds.
 2. Share of settled actions (decisions, growth experiments, second-loop steps) that carry an efficiency verdict as well as an effectiveness verdict (foundation/freeadapt.py): 0.905 (limit >= 0.8, n = 263). Holds.
 3. Share of declared step-functions that can still move in a direction their steps declare (ops: doctrine files the ladders name): 1.0 (limit >= 0.8, n = 13). Holds.
 4. Share of second-order steps that brought the variable back inside its limits and were kept: 0.037 (limit >= 0.25, n = 216). Not yet; open item Q-RES-ashby-journal-J4.
