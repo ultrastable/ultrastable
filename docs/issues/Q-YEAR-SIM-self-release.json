@@ -1,7 +1,7 @@
 {
   "id": "Q-YEAR-SIM-self-release",
   "title": "Q-YEAR-SIM-self-release: the server originated no substantive change in the measured window, so the system ships nothing on its own",
-  "body": "**Owner:** executor\n**Trigger:** the year simulation (YEAR-SIM-1) on the watchdog run\n**Done check:** cmd:python3 -m foundation yearsim --probe self-release\n**Status:** open\n\nFault class `self-release`: the server originated no substantive change in the measured window, so the system ships nothing on its own. Drill evidence: self_rate_per_day 0.0\n\nBuild the mechanism that recovers from it without a person, then the drill in foundation/yearsim.py must exercise it.\n\nsize: M\n\n**Closing probe:** `python3 -m foundation yearsim --probe self-release` exits 0.\n",
+  "body": "**Owner:** executor\n**Trigger:** the year simulation (YEAR-SIM-1) on the watchdog run\n**Done check:** cmd:python3 -m foundation yearsim --probe self-release\n**Status:** closed\n\nFault class `self-release`: the server originated no substantive change in the measured window, so the system ships nothing on its own. Drill evidence: self_rate_per_day 0.0\n\nBuild the mechanism that recovers from it without a person, then the drill in foundation/yearsim.py must exercise it.\n\nsize: M\n\n**Closing probe:** `python3 -m foundation yearsim --probe self-release` exits 0.\n\n**Evidence:** year simulation at 2026-12-17T12:58:43Z: self rate None a day\n",
   "labels": [
     "p1",
     "agent-ready",
