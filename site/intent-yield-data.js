@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-16T18:10:17Z",
+ "at": "2026-12-17T14:30:31Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
-  "settled": 15,
-  "kept_share": 1.0,
+  "settled": 22,
+  "kept_share": 0.955,
   "holding_share": 0.915,
   "restated_share": 0.067,
-  "attention_s_per_kept": 8.8,
+  "attention_s_per_kept": 10.4,
   "verdicts": {
    "broken": 2,
-   "holding": 39,
-   "kept": 15,
+   "holding": 33,
+   "kept": 21,
    "restated": 3,
    "unmeasured": 45
   }
@@ -472,7 +472,7 @@ export const INTENT_YIELD = {
    "title": "Every action only the owner can take is one link",
    "date": "2026-11-17",
    "source": "agents/AGENTS.md:62",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 11.2,
    "probes": [
     "python3 -m foundation pointclick --check"
@@ -486,7 +486,7 @@ export const INTENT_YIELD = {
    "title": "Provenance is first-class: every input and change records where it came from and what it did",
    "date": "2026-11-17",
    "source": "agents/AGENTS.md:66",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 15.2,
    "probes": [
     "python3 -m foundation provenance --check"
@@ -512,7 +512,7 @@ export const INTENT_YIELD = {
    "title": "The UI/UX manager is a closed loop: the front end does not drift into a mishmash",
    "date": "2026-11-17",
    "source": "agents/AGENTS.md:70",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 18.4,
    "probes": [
     "python3 -m foundation uiux --check"
@@ -526,7 +526,7 @@ export const INTENT_YIELD = {
    "title": "Question what the system does not know; the solution space must keep growing",
    "date": "2026-11-17",
    "source": "agents/AGENTS.md:134",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 14.0,
    "probes": [
     "python3 -m foundation unknowns --check"
@@ -540,7 +540,7 @@ export const INTENT_YIELD = {
    "title": "The user does the idea; the system does the backend; one fix improves every system",
    "date": "2026-11-17",
    "source": "agents/AGENTS.md:67",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 13.6,
    "probes": [
     "python3 -m foundation userbackend --check"
@@ -554,7 +554,7 @@ export const INTENT_YIELD = {
    "title": "Words match code; code checks it",
    "date": "2026-11-17",
    "source": "agents/AGENTS.md:69",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 13.6,
    "probes": [
     "python3 -m foundation claimcode --check"
@@ -1534,6 +1534,11 @@ export const INTENT_YIELD = {
    "at": "2026-12-16T18:10:17Z",
    "holding_share": 0.915,
    "kept_share": 1.0
+  },
+  {
+   "at": "2026-12-17T14:30:31Z",
+   "holding_share": 0.915,
+   "kept_share": 0.955
   }
  ],
  "predictions": []
