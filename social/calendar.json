@@ -1646,6 +1646,63 @@
    "arm": "shipped",
    "kind": "event",
    "tag": "EVENT"
+  },
+  {
+   "id": "paper:conant-ashby-1970:2of3:2026-12-18",
+   "date": "2026-12-18",
+   "text": "Conant and Ashby: every good regulator must be a model of what it regulates. So where is the model?\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/conant-ashby-1970",
+   "texts": {
+    "bluesky": "Conant and Ashby: every good regulator must be a model of what it regulates. So where is the model?\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/conant-ashby-1970",
+    "mastodon": "A short theorem says good control needs a model of the thing controlled. We ask three questions of our own system: where is the model, what outcomes does it serve, and are our actions specific enough to map to a state.\n\nUltrastable runs on Ultrastable: it writes, measures and republishes these papers from its own records. Practical Solutions is one system it runs. https://ultrastable.org\n\nhttps://ultrastable.io/research/conant-ashby-1970",
+    "linkedin": "Show me the model\n\nThe common answer to 'does an AI agent need a model of what it manages' is that the model lives in the weights. Conant and Ashby's theorem asks for something you can point at.\n\nWe checked three places in our own system. Two hold. Our work items are still too vague in too many cases to map to a state.\n\nMeasured in the system's own records: share of systems in doctrine/knowledge-graph.json whose knowledge graph is built, not pending = 1.0 (n = 7).\n\nWhy this is on my feed: Ultrastable runs on Ultrastable. Its fixes, deploys and these white papers are produced and checked by the system itself, from its own records. Practical Solutions is one example of a system it runs: a free, evidence-based catalogue of fixes for global problems that keeps its own evidence current. The subject is the example; the point is what a self-running system can do for your own work. https://ultrastable.org\n\nFull paper, method and limits: https://ultrastable.io/research/conant-ashby-1970"
+   },
+   "channels": [
+    "bluesky",
+    "mastodon",
+    "linkedin"
+   ],
+   "kind": "paper",
+   "arm": "paper",
+   "paper": "conant-ashby-1970",
+   "state": "2of3",
+   "source": "site/research-data.js",
+   "url": "https://ultrastable.io/research/conant-ashby-1970"
+  },
+  {
+   "id": "ev:pv-ada9e613c09f",
+   "date": "2026-12-18",
+   "text": "Shipped by the system itself: authored essays, own index lines and posts (1/2, on top of #3113). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-4bbed55897df",
+   "date": "2026-12-18",
+   "text": "Shipped by the system itself: Close red PRs instead of clearing their timer. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-be2c684c5d35",
+   "date": "2026-12-18",
+   "text": "Shipped by the system itself: The AI governor decides on the measured account total, not its own over-count. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-6fe148db2eea",
+   "date": "2026-12-18",
+   "text": "Shipped by the system itself: Where a tenant runs follows the registries, so a move reaches every tenant repository. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }
