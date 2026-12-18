@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-17T14:30:31Z",
+ "at": "2026-12-18T14:10:26Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
-  "settled": 22,
-  "kept_share": 0.955,
+  "settled": 23,
+  "kept_share": 0.957,
   "holding_share": 0.915,
   "restated_share": 0.067,
   "attention_s_per_kept": 10.4,
   "verdicts": {
    "broken": 2,
-   "holding": 33,
-   "kept": 21,
+   "holding": 32,
+   "kept": 22,
    "restated": 3,
    "unmeasured": 45
   }
@@ -568,7 +568,7 @@ export const INTENT_YIELD = {
    "title": "Every decision is measured",
    "date": "2026-11-18",
    "source": "agents/AGENTS.md:87",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 3.6,
    "probes": [
     "python3 -m foundation decisions --check"
@@ -1539,6 +1539,11 @@ export const INTENT_YIELD = {
    "at": "2026-12-17T14:30:31Z",
    "holding_share": 0.915,
    "kept_share": 0.955
+  },
+  {
+   "at": "2026-12-18T14:10:26Z",
+   "holding_share": 0.915,
+   "kept_share": 0.957
   }
  ],
  "predictions": []
