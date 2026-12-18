@@ -16,6 +16,36 @@
  },
  "entries": [
   {
+   "id": "pv-a9a8d61e2d72",
+   "at": "2026-12-18T13:20:55Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #5077",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-62a2e67f67e8",
+   "at": "2026-12-18T13:20:52Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "pr",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "spinoff: portfolio tick (#5077)",
+   "affected": [
+    "ops",
+    "site",
+    "spinoffs"
+   ],
+   "effect": "kept"
+  },
+  {
    "id": "pv-20565b751467",
    "at": "2026-12-15T02:42:18Z",
    "tenant": "ultrastable",
@@ -3212,40 +3242,6 @@
    "affected": [
     "deploy",
     "doctrine"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-32b5791e8c1b",
-   "at": "2026-11-27T09:38:39Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(lane): a pull request carries no generator-owned files, so main moving under it cannot kill it (PR-NO-GENERATED-1) (#2694)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "scripts",
-    "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-eb086b96d99d",
-   "at": "2026-11-27T09:29:55Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(checks): workflow tokens read-only at the top, identities registered (ZHC-R4) (#2697)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "tests"
    ],
    "effect": "kept"
   }
