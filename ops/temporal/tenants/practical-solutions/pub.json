@@ -1,6 +1,6 @@
 {
  "tenant": "practical-solutions",
- "at": "2026-12-17T13:00:46Z",
+ "at": "2026-12-18T12:41:56Z",
  "history_from": "2026-11-13",
  "window": {
   "recent_days": 3,
@@ -10,15 +10,14 @@
  "areas": [
   {
    "id": "ledger",
-   "recent": 23,
-   "baseline": 159,
+   "recent": 33,
+   "baseline": 150,
    "baseline_days": 14,
-   "recent_rate": 7.67,
-   "baseline_rate": 11.36,
-   "last_active": "2026-12-17",
-   "total": 365,
+   "recent_rate": 11.0,
+   "baseline_rate": 10.71,
+   "last_active": "2026-12-18",
+   "total": 378,
    "spark": [
-    15,
     17,
     10,
     12,
@@ -45,20 +44,20 @@
     6,
     5,
     6,
-    12
+    12,
+    15
    ]
   },
   {
    "id": "worker",
-   "recent": 13,
-   "baseline": 112,
+   "recent": 18,
+   "baseline": 103,
    "baseline_days": 14,
-   "recent_rate": 4.33,
-   "baseline_rate": 8.0,
-   "last_active": "2026-12-17",
-   "total": 354,
+   "recent_rate": 6.0,
+   "baseline_rate": 7.36,
+   "last_active": "2026-12-18",
+   "total": 364,
    "spark": [
-    13,
     28,
     16,
     15,
@@ -85,7 +84,8 @@
     4,
     3,
     4,
-    6
+    6,
+    8
    ]
   },
   {
@@ -98,7 +98,6 @@
    "last_active": "2026-12-02",
    "total": 180,
    "spark": [
-    6,
     29,
     9,
     10,
@@ -125,6 +124,7 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
@@ -138,7 +138,6 @@
    "last_active": "2026-12-02",
    "total": 98,
    "spark": [
-    1,
     14,
     7,
     4,
@@ -165,6 +164,7 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
@@ -178,7 +178,6 @@
    "last_active": "2026-12-02",
    "total": 69,
    "spark": [
-    1,
     12,
     5,
     1,
@@ -205,20 +204,20 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "id": "data",
-   "recent": 1,
-   "baseline": 33,
+   "recent": 2,
+   "baseline": 32,
    "baseline_days": 14,
-   "recent_rate": 0.33,
-   "baseline_rate": 2.36,
-   "last_active": "2026-12-16",
-   "total": 53,
+   "recent_rate": 0.67,
+   "baseline_rate": 2.29,
+   "last_active": "2026-12-17",
+   "total": 54,
    "spark": [
-    1,
     1,
     1,
     1,
@@ -245,6 +244,7 @@
     0,
     0,
     0,
+    1,
     1
    ]
   },
@@ -258,7 +258,6 @@
    "last_active": "2026-12-02",
    "total": 45,
    "spark": [
-    1,
     8,
     5,
     4,
@@ -285,6 +284,7 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
@@ -298,9 +298,9 @@
    "last_active": "2026-11-21",
    "total": 12,
    "spark": [
-    1,
     5,
     1,
+    0,
     0,
     0,
     0,
@@ -339,13 +339,13 @@
    "total": 3,
    "spark": [
     0,
-    0,
     1,
     0,
     0,
     0,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -383,10 +383,10 @@
     0,
     0,
     0,
-    0,
     2,
     0,
     1,
+    0,
     0,
     0,
     0,
@@ -464,8 +464,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -505,8 +505,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -545,8 +545,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -577,7 +577,6 @@
    "spark": [
     1,
     1,
-    1,
     0,
     1,
     1,
@@ -588,6 +587,7 @@
     1,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -638,10 +638,9 @@
   },
   {
    "id": "ledger:releases:all",
-   "events": 29,
+   "events": 30,
    "fails": 0,
    "spark": [
-    1,
     1,
     1,
     1,
@@ -668,7 +667,8 @@
     1,
     0,
     1,
-    2
+    2,
+    1
    ],
    "fail_spark": [
     0,
@@ -700,7 +700,7 @@
     0,
     0
    ],
-   "last": "2026-12-16"
+   "last": "2026-12-17"
   }
  ],
  "entries": {
@@ -715,7 +715,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (28.1 d)",
+   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (29.0 d)",
    "prediction": "untouched briefs fall below 1 within 7 days",
    "files": [
     "ledger/briefs/child-survival-SLB.md",
@@ -725,8 +725,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-26T16:51:39Z",
-   "last_seen": "2026-12-17T13:00:46Z",
-   "runs": 21,
+   "last_seen": "2026-12-18T12:41:56Z",
+   "runs": 22,
    "item": "Q-TEMPORAL-3477ae4eee",
    "reopened": 0
   },
@@ -737,7 +737,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (26.9 d)",
+   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (27.9 d)",
    "prediction": "untouched candidate-problems fall below 0 within 7 days",
    "files": [
     "ledger/problem-bank.json"
@@ -745,27 +745,9 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-27T16:37:30Z",
-   "last_seen": "2026-12-17T13:00:46Z",
-   "runs": 20,
+   "last_seen": "2026-12-18T12:41:56Z",
+   "runs": 21,
    "item": "Q-TEMPORAL-932e9c4a09",
-   "reopened": 0
-  },
-  {
-   "id": "63f101a225",
-   "kind": "neglect",
-   "subject": "area:data",
-   "area": "data",
-   "advocate": "product-manager",
-   "severity": "act",
-   "evidence": "decay: 1 commits in 3 days after 33 in the 14 days before (2.4 a day)",
-   "prediction": "area data gets at least 4 commits in 3 days within 7 days",
-   "files": [],
-   "last_good": null,
-   "status": "open",
-   "first_seen": "2026-12-06T15:38:43Z",
-   "last_seen": "2026-12-17T13:00:46Z",
-   "runs": 12,
-   "item": "Q-TEMPORAL-63f101a225",
    "reopened": 0
   },
   {
@@ -775,7 +757,7 @@
    "area": "ledger",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: last event 376 h ago, it used to arrive every 23.6 h (15.9 intervals)",
+   "evidence": "all: last event 400 h ago, it used to arrive every 23.6 h (16.9 intervals)",
    "prediction": "ledger:cycles:all records an event within 7 days",
    "files": [
     ".github/workflows/cycle.yml"
@@ -783,8 +765,8 @@
    "last_good": "77aafc02755e",
    "status": "open",
    "first_seen": "2026-12-06T15:38:43Z",
-   "last_seen": "2026-12-17T13:00:46Z",
-   "runs": 12,
+   "last_seen": "2026-12-18T12:41:56Z",
+   "runs": 13,
    "item": "Q-TEMPORAL-64a961a37f",
    "reopened": 0
   },
@@ -795,7 +777,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "watch",
-   "evidence": "ledger/plans.json edited 11 times in 3 days (outside generated and ledger paths)",
+   "evidence": "ledger/plans.json edited 18 times in 3 days (outside generated and ledger paths)",
    "prediction": "ledger/plans.json is edited at most 5 times in 3 days within 7 days",
    "files": [
     "ledger/plans.json"
@@ -803,21 +785,33 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-17T13:00:46Z",
-   "last_seen": "2026-12-17T13:00:46Z",
-   "runs": 1,
+   "last_seen": "2026-12-18T12:41:56Z",
+   "runs": 2,
    "item": "Q-TEMPORAL-00ac02213d",
+   "reopened": 2
+  },
+  {
+   "id": "ff8f1fd5c0",
+   "kind": "hotspot",
+   "subject": "file:worker/src/links.gen.js",
+   "area": "worker",
+   "advocate": "operations",
+   "severity": "watch",
+   "evidence": "worker/src/links.gen.js edited 14 times in 3 days (outside generated and ledger paths)",
+   "prediction": "worker/src/links.gen.js is edited at most 5 times in 3 days within 7 days",
+   "files": [
+    "worker/src/links.gen.js"
+   ],
+   "last_good": null,
+   "status": "open",
+   "first_seen": "2026-12-18T12:41:56Z",
+   "last_seen": "2026-12-18T12:41:56Z",
+   "runs": 1,
+   "item": "Q-TEMPORAL-ff8f1fd5c0",
    "reopened": 2
   }
  ],
  "settled": [
-  {
-   "id": "4cc57de317",
-   "kind": "hotspot",
-   "subject": "file:ledger/grow.json",
-   "first_seen": "2026-11-26T16:51:39Z",
-   "settled_at": "2026-11-29T15:31:30Z",
-   "runs": 3
-  },
   {
    "id": "795b3d70a0",
    "kind": "hotspot",
@@ -969,6 +963,14 @@
    "first_seen": "2026-12-13T21:29:48Z",
    "settled_at": "2026-12-15T01:33:48Z",
    "runs": 1
+  },
+  {
+   "id": "63f101a225",
+   "kind": "neglect",
+   "subject": "area:data",
+   "first_seen": "2026-12-06T15:38:43Z",
+   "settled_at": "2026-12-18T12:41:56Z",
+   "runs": 12
   }
  ],
  "history": [
@@ -1208,6 +1210,16 @@
    "settled": 28,
    "hotspot": 1,
    "neglect": 1,
+   "stale_entry": 2,
+   "stopped_loop": 1,
+   "repeated_failure": 0
+  },
+  {
+   "day": "2026-12-18",
+   "open": 5,
+   "settled": 29,
+   "hotspot": 2,
+   "neglect": 0,
    "stale_entry": 2,
    "stopped_loop": 1,
    "repeated_failure": 0
