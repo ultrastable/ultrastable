@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-17T11:55:10.734Z",
+ "generated_at": "2026-12-18T11:36:58.053Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6708,
+   "cited_by_count": 6711,
    "works": [
     {
      "id": "https://openalex.org/W7238751062",
@@ -169,7 +169,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2195,
+   "cited_by_count": 2198,
    "works": [
     {
      "id": "https://openalex.org/W7250733457",
@@ -326,7 +326,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1238,
+   "cited_by_count": 1240,
    "works": [
     {
      "id": "https://openalex.org/W7239408936",
@@ -488,7 +488,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4080,
+   "cited_by_count": 4082,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -640,7 +640,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 42638,
+   "cited_by_count": 42674,
    "works": [
     {
      "id": "https://openalex.org/W7252288889",
@@ -784,18 +784,18 @@
     },
     {
      "id": "https://openalex.org/W7236424598",
-     "doi": "https://doi.org/10.48550/arxiv.2611.22991",
+     "doi": "https://doi.org/10.2139/ssrn.7832939",
      "title": "RagHarnessDebugger: Jev-Guided Agentic RAG in Contract Inference Repair Auditing",
      "publication_year": 2026,
      "authors": [
       "Moriya Dechtiar",
-      "Daniel Martin Katz",
+      "Daniel Katz",
       "Michael James Bommarito",
       "Hongming Wang",
       "Sylvain Jaume"
      ],
-     "venue": "arXiv",
-     "abstract": "Agentic systems using retrieval-augmented generation (RAG) must repair their own answers by gathering more evidence, testing alternative policies and deciding if, when, and what repairs are needed. Yet how do we know if a system's repairs are working when metrics like accuracy can be misleading? We present RagHarnessDebugger, a framework that records every repair decision in a Jev-guided harness for contract inference and audits the record to facilitate complete debugging of all decisions taken during a RAG repair journey. RagHarnessDebugger checks that each trace is intact, that each validation applies to the candidate it is counted for, and which answers the acceptance rule can reach. We tested our approach on ContractNLI non-disclosure agreements with two reader models and a replication set of separate contracts. Our debugger's audit layer exposed failure patterns that were hidden under aggregate metrics, policies acceptance cost of repairs vs regressions and policy acceptance gap of 77% and 76% of available but unrealised repairs on development and replication sets. Our audit, together with a labeled error analysis and replay mechanism, allowed following the execution path all the way to the terminal decision - uncovering where missing repairs became lost. Our revised harness improved accuracy over the initial BM25-only baseline by 3.6 points on development contracts and 3.7 points on the replication set, and even improved our full contract access reference score by 1.1 on development and 2.4 on replication set. While our work here demonstrates how the debugger can conduct decision root-cause analysis for missed repairs, the true value lies with providing this debugger for judgment visibility serving continuous improvement of RAG decisions and their explainability. Keywords: agentic RAG, AI evidence repair, harness explainability, counterfactual replay, Jev, ContractNLI"
+     "venue": "SSRN Electronic Journal",
+     "abstract": ""
     }
    ]
   },
@@ -803,7 +803,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 22799,
+   "cited_by_count": 22816,
    "works": [
     {
      "id": "https://openalex.org/W7247675154",
@@ -966,8 +966,19 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4220,
+   "cited_by_count": 4227,
    "works": [
+    {
+     "id": "https://openalex.org/W7252714128",
+     "doi": "https://doi.org/10.63468/pss.331",
+     "title": "From curiosity to scientific reasoning: teaching primary science through guided inquiry and STEAM: Conceptual framework and prospective evaluation protocol",
+     "publication_year": 2026,
+     "authors": [
+      "Ejaz Ahmed"
+     ],
+     "venue": "Perspectives in Social Sciences",
+     "abstract": "Primary science should help pupils to explain phenomena on the basis of evidence and not just facts. A framework of five stages of teaching cycle TRACE (Trigger, Represent, Act, Critique and Extend) is proposed, based on Pakistani New National Curriculum (NNCP 2026) for classes 4th to 5th grade, informed by documentary curriculum mapping and targeted narrative synthesis, that links selected Student Learning Outcomes (SLOs) with low-cost investigations, science, technology, engineering, arts and mathematics (STEAM), formative assessment and independent transfer. The teacher-mediated animation and artificial intelligence (AI) are used to help with visualization, prediction and feedback, but not as a replacement for physical investigations. The 9 figures show the structure of the curriculum and how data is represented and planned in the classroom, example values are synthetic. A prospective school-cluster randomized evaluation is defined to measure scientific reasoning, conceptual transfer, retention and fidelity of implementation. The TRACE provides a replicable teaching model for teacher staff development and classroom implementation. No pupil data have been gathered; effectiveness yet to be determined."
+    },
     {
      "id": "https://openalex.org/W7252537186",
      "doi": "https://doi.org/10.62838/amset-2026-0012",
@@ -1115,18 +1126,6 @@
      ],
      "venue": "Teaching Social Studies in the Peach State",
      "abstract": "This action research study evaluated the impact of three targeted instructional modifications designed to address a 9% decline in proficient and distinguished student performance on the Georgia Milestones End-of-Course (EOC) Assessment in High School U.S. History. Building upon district leadership initiatives, an instructional team implemented a triad of evidence-based interventions across 15 units: (a) transitioning from digital assessment platforms to traditional paper-and-pencil testing to protect academic integrity, (b) implementing \"Launching with Intent\" vocabulary bell-ringers utilizing Frayer models and interactive word walls, and (c) embedding weekly 10-item formative unit quizzes to leverage retrieval practice and memory reconsolidation. Comparative data analysis demonstrated a 10 percentage point increase across internal summative assessments compared to the prior cohort, a trajectory subsequently substantiated by official statewide comparative performance metrics. These findings suggest that pairing paper-based summative testing with structured vocabulary scaffolds and frequent retrieval practice offers a sustainable, highly replicable framework for elevating secondary social studies achievement on high-stakes state assessments."
-    },
-    {
-     "id": "https://openalex.org/W7220835406",
-     "doi": "https://doi.org/10.1080/09658211.2026.2742962",
-     "title": "The disfluency effect revisited: processing demands moderate memory performance",
-     "publication_year": 2026,
-     "authors": [
-      "Michèle C. Muhmenthaler",
-      "Beat Meier"
-     ],
-     "venue": "Memory",
-     "abstract": "\"Desirable difficulties\" describe encoding conditions that enhance memory. Recently, this principle has been extended to perceptual difficulties, such as hard-to-read fonts. Although several studies report a memory benefit of disfluency, other findings fail to replicate this effect or even show reversals, consistent with a resource-sharing account. The present study examined whether processing demands moderate the disfluency effect. We hypothesised that under low processing demands, disfluent fonts engage additional encoding processes, whereas under high demands, cognitive resources are consumed by processing disfluency itself. Across three experiments, participants performed word classification tasks with easy-to-read or hard-to-read fonts followed by a free recall test. In Experiment 1, using a task-switching procedure, hard-to-read font did not significantly affect recall performance, although it was descriptively higher for easy-to-read font. In Experiment 2, a low-demanding single-task procedure revealed no effect of font. In Experiment 3, hard-to-read font benefited recall in a low-demanding two-option, but not in a high-demanding four-option task, suggesting that processing demands moderated the disfluency effect. Together, the results imply that under sufficiently low processing demands, a disfluent font can benefit memory, in line with the desirable difficulties account. However, the findings suggest that this benefit may be difficult to reliably elicit."
     }
    ]
   },
@@ -1134,7 +1133,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1581,
+   "cited_by_count": 1583,
    "works": [
     {
      "id": "https://openalex.org/W7216140169",
@@ -1270,7 +1269,7 @@
      "title": "Null regions: a unified conceptual framework for statistical inference",
      "publication_year": 2023,
      "authors": [
-      "Adam H. Smiley",
+      "Adam Herschel Smiley",
       "Jessica J. Glazier",
       "Yuichi Shoda"
      ],
@@ -1300,7 +1299,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6548,
+   "cited_by_count": 6555,
    "works": [
     {
      "id": "https://openalex.org/W7251839079",
@@ -1325,7 +1324,7 @@
       "Daniel Holman",
       "Ghanghoon Paik",
       "Savanna Spazak",
-      "Gale Lucas",
+      "Gale M. Lucas",
       "Colin Holbrook"
      ],
      "venue": "ACM Transactions on Human-Robot Interaction",
@@ -1645,7 +1644,7 @@
       "Charles Chijioke Ojobor",
       "Gerard O’Brien",
       "Mario Siervo",
-      "Chibueze Ogbonnaya",
+      "Chibueze E. Ogbonnaya",
       "Kirsten Brandt"
      ],
      "venue": "Critical Reviews in Food Science and Nutrition",
@@ -1748,7 +1747,7 @@
       "Maria Kiagia",
       "Muhammad Wasif Saif",
       "Kyriakos N. Souliotis",
-      "Kostas Syrigos"
+      "Kostas N. Syrigos"
      ],
      "venue": "Clinical Lung Cancer",
      "abstract": ""
@@ -1784,7 +1783,7 @@
      "title": "Anticancer Vitamins du Jour--The ABCED's So Far",
      "publication_year": 2010,
      "authors": [
-      "T. Byers"
+      "Tim Byers"
      ],
      "venue": "American Journal of Epidemiology",
      "abstract": "It started 30 years ago with vitamin A: the idea that some cancers might be caused by vitamin deficiencies. Animal experimental models led us to the notion that cancer risk might be “materially” reduced by supplementation with beta-carotene, a retinol precursor (1). Although that idea was seductive, we were all disappointed when 2 large randomized controlled trials that began in 1985 in Finland and the United States reported an 18% increased risk of lung cancer caused by high-dose beta-carotene supplementation and a 28% increased lung cancer risk caused by a combination of beta-carotene and retinol (2, 3). The vitamin A era was over. Next came the B vitamins. Again, based on animal experimental evidence and supported by epidemiologic evidence of connections between diets low in B vitamins and increased cancer risk, a large randomized controlled trial was begun in 1985 in central China, where micronutrient deficiency was common and where rates of cancers of the stomach and esophagus were extraordinarily high. Nonetheless, several years of supplementation with a combination of riboflavin (vitamin B2) and niacin (vitamin B3) had no effect on incidence of upper gastrointestinal cancers (4). Interest in folic acid (vitamin B9) persisted, though, in part because of its striking effect on neural tube birth defects, coupled with speculation about possible benefits of food fortification for diseases such as colorectal cancer that were inversely associated with diets rich in folate-containing foods and supplements. However, a 7-year randomized controlled trial found that high-dose folic acid supplements actually increased risk of colorectal adenomas (5). The vitamin B era was over. Next came vitamin C, a popular charge led by none other than Linus Pauling, the brilliant and charismatic 2-time Nobel laureate. Of all the cancers thought to be related to vitamin C deficiency, gastric cancer led the way, and of all the places on Earth where a vitamin C deficiency correction trial might yield benefits for gastric cancer, Linxian, China, would be the best. Indeed, vitamin C was tested in the Linxian trial, but just as for the B vitamins, vitamin C produced no change in gastric cancer rates (6). Next, slightly out of alphabetical order, came vitamin E. In 1993, we launched headlong into a love affair with vitamin E fueled by compelling observations that those who chose to take vitamin E supplements were at lower risk of heart disease (7, 8). Vitamin E supplementation became the rage as several large, randomized controlled trials were mounted. When those results finally came in, the findings were again disappointing: vitamin E supplementation offered no benefit for heart disease, and it slightly increased overall mortality (9, 10). In the meantime, though, because of a secondary observation that prostate cancer incidence was lower in the vitamin E arm of the same Finnish trial that tested beta-carotene (vitamin E had also been included as a factor) (11), a large factorial trial of vitamin E (and selenium) was carried out for reducing prostate cancer incidence. Disappointment again: there was no effect of either selenium or vitamin E on incidence of prostate cancer (12). The vitamin E era ended in a whimper. Over 2 decades of searching for an anticancer vitamin, we had seemed to skip over vitamin D in its proper alphabetical sequence. In my role as a member of the World Cancer Research Fund Expert Panel that considered the evidence from commissioned meta-analyses of the world's literature on nutritional epidemiology, I remember feeling concern as we finished our work that we might have underestimated the importance of vitamin D because the bulk of the evidence available at that time was derived from ecologic studies (13). Subsequently, the International Agency for Research on Cancer conducted a comprehensive review of the evidence for vitamin D and cancer prevention, concluding that vitamin D may play a protective role in colorectal cancer, but "
@@ -1795,7 +1794,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2179,
+   "cited_by_count": 2180,
    "works": [
     {
      "id": "https://openalex.org/W4407280144",
@@ -1919,7 +1918,7 @@
       "Zvi Herzig"
      ],
      "venue": "Qeios",
-     "abstract": "Potential competing interests: I am an anti-smoking/tobacco harm-reduction advocate. Hackshaw and colleagues in their study titled \"Low cigarette consumption and risk of coronary heart disease and stroke: meta-analysis of 141 cohort studies in 55 study reports\", [1] plot a nonlinear dose-response curve for cigarette smoke and cardiovascular disease, associating one cigarette per day with half the risk of 20 cigarettes per day (CPD). However, this nonlinear curve is attributable to three basic oversights rather than a true effect:1. The curve represents brackets of cigarette consumption plotted by their midpoints. However, in normal distributions, prevalence is higher at values closer to the mean. Thus, within consumption brackets spanning below the mean, the distribution of smokers will be skewed upwards (towards the mean). Consequently, midpoints will understate exposure in below-mean brackets. The inverse is true for above-mean brackets: the distribution of smokers will be skewed downwards and concentrated below the bracket midpoint. Consequently, midpoints will exaggerate exposure within above-mean brackets. This will manifest in a trendline exaggerating outcomes at lower exposures and understating outcomes at higher exposures.2. Regression towards the mean: Light smoking tends to increase over the course of follow-up: Among 1-4 CPD smokers at baseline, continuing smokers mostly moved to higher consumption brackets within a decade.[2] Regression to the mean also entails that outlier smokers tend to have a history of smoking at levels that are closer to the mean than measured. While Hackshaw et al cite one study reporting a large cardiovascular disease risk for continuous <1 CPD smokers, that same study also shows an anomalous tenfold increase in lung cancer at the same dose, [3] contradicting the broad evidence for a linear relationship between smoking and lung cancer (or a quadratic curve climbing at a steeper rate with greater exposures).[4][5] Regression to the mean is less evident in relation to lung cancer because of the decades lag between smoking and resultant lung cancer.[6] 3. Compensatory inhalation: Light smokers inhale much more smoke per cigarette than do heavier smokers. The 2010 Surgeon General's Report on smoking states: [7]\"As use exceeds 10 to 15 cigarettes per day, a progressively smaller increment in serum cotinine for each increment in the number of cigarettes smoked per day is observed (Caraballo et al. 1998; O'Connor et al. 2006). This flattening of the relationship between exposure and cigarettes smoked per day was similar to flattening of Qeios, CC-BY 4."
+     "abstract": ""
     },
     {
      "id": "https://openalex.org/W3095869936",
@@ -1951,19 +1950,17 @@
      "abstract": "Observational studies have reported a cardioprotective effect of vitamin E whereas intervention trials failed to confirm its beneficial effects, and even some reported adverse effects of vitamin E supplements on coronary artery disease (CAD). To clarify, we conducted a two-sample mendelian randomization study to investigate causal association of vitamin E with the risk of CAD. Three single nucleotide polymorphisms (SNPs) identified in a genome-wide analysis study including 7781 individuals of European descent, rs964184, rs2108622, and rs11057830 were used as the genetic instruments for vitamin E. Data for CAD/myocardial infarction (MI) were available from Coronary ARtery DIsease Genome wide Replication and Meta-analysis (CARDIoGRAM) plus The Coronary Artery Disease (C4D) Genetics consortium. The effect of each SNP on CAD/myocardial infarction (MI) was weighted by its effect on serum vitamin E (mg/L), and results were pooled to give a summary estimates for the effect of increased vitamin E on risk of CAD/MI. Based on 3 SNPs each 1 mg/L increase in vitamin E was significantly associated with CAD (odds ratio (OR) 1.05, 95% confidence interval (CI) 1.03-1.06), MI (OR 1.04, 95% CI 1.03-1.05), elevated low-density lipoprotein cholesterol (0.021 standard deviations (SD), 95% CI 0.016, 0.027), triglycerides (0.026 SD, 95% CI 0.021, 0.031), and total cholesterol (0.043 SD, 95% CI 0.038, 0.048) and lower levels of high-density lipoprotein cholesterol (-0.019 SD 95% CI -0.024, -0.014). Our findings indicate that higher vitamin E may increase the risk of CAD/MI and the safety and efficacy of vitamin E supplementation use should be reevaluated."
     },
     {
-     "id": "https://openalex.org/W2910442069",
-     "doi": "https://doi.org/10.1017/s1368980018003725",
-     "title": "Dietary and circulating vitamin C, vitamin E, β-carotene and risk of total cardiovascular mortality: a systematic review and dose–response meta-analysis of prospective observational studies",
+     "id": "https://openalex.org/W7252703599",
+     "doi": "https://doi.org/10.54762/j.cdpr.019.dioa.n",
+     "title": "Dietary intake of antioxidant vitamins and mortality: a meta-analysis from large cohort studies",
      "publication_year": 2019,
      "authors": [
-      "Ahmad Jayedi",
-      "Ali Rashidy‐Pour",
-      "Mohammad Parohan",
-      "Mahdieh Sadat Zargar",
-      "Sakineh Shab‐Bidar"
+      "Yanyan Kang",
+      "Chongxiu Sun",
+      "Tianlin Gao"
      ],
-     "venue": "Public Health Nutrition",
-     "abstract": "OBJECTIVE: The present review aimed to quantify the association of dietary intake and circulating concentration of major dietary antioxidants with risk of total CVD mortality. DESIGN: Systematic review and meta-analysis. SETTING: Systematic search in PubMed and Scopus, up to October 2017. ParticipantsProspective observational studies reporting risk estimates of CVD mortality across three or more categories of dietary intakes and/or circulating concentrations of vitamin C, vitamin E and β-carotene were included. A random-effects meta-analysis was conducted. RESULTS: A total of fifteen prospective cohort studies and three prospective evaluations within interventional studies (320 548 participants and 16 974 cases) were analysed. The relative risks of CVD mortality for the highest v. the lowest category of antioxidant intakes were as follows: vitamin C, 0·79 (95 % CI 0·68, 0·89; I 2=46 %, n 10); vitamin E, 0·91 (95 % CI 0·79, 1·03; I 2=51 %, n 8); β-carotene, 0·89 (95 % CI 0·73, 1·05; I 2=34 %, n 4). The relative risks for circulating concentrations were: vitamin C, 0·60 (95 % CI 0·42, 0·78; I 2=65 %, n 6); α-tocopherol, 0·82 (95 % CI 0·76, 0·88; I 2=0 %, n 5); β-carotene, 0·68 (95 % CI 0·52, 0·83; I 2=50 %, n 6). Dose-response meta-analyses demonstrated that the circulating biomarkers of antioxidants were more strongly associated with risk of CVD mortality than dietary intakes. CONCLUSIONS: The present meta-analysis demonstrates that higher vitamin C intake and higher circulating concentrations of vitamin C, vitamin E and β-carotene are associated with a lower risk of CVD mortality."
+     "venue": "Chronic Diseases Prevention Review",
+     "abstract": "The aim of the study was to assess the relationships between dietary intakes of antioxidant vitamins C, E and Vitamin A active substances (carotenes) with mortality in large cohort studies. Relevant English-language studies were identified though Medline, EMBASE, and web of science database till February 2018. Multivariate-adjusted risk ratios (RRs) for mortality in the highest verses the bottom category of baseline intake of antioxidant vitamins C, E and Vitamin A active substances (carotenes) were pooled using a fixed-effects meta-analysis and reported as relative risk (RR) with 95% confidence intervals (CIs). Meta-regression was used to assess the effect of covariates across the trials. Over the follow-up ranging from 3 to 32 years, 51,277 mortality events occurred among 419,837 adults from 14 cohort studies. Pooled relative risks comparing extreme carotene categories (high versus low) were 0.85 (95%CI, 0.80-0.91; P<0.001; I2=45.2%; Pheterogeneity=0.044) for total mortality, 0.83 (95% CI, 0.78-0.91; P<0.001; I2=23.5%; Pheterogeneity=0.258) in Eerope. Pooled relative risks comparing extreme vitamin C categories (high versus low) were 0.88 (95% CI, 0.81-0.95; P<0.001), with significant heterogeneity detected among studies (I2=87.5%; Pheterogeneity=0.0001).Vitamin E intake have no beneficial health effects 0.94 (95% CI, 0.80-1.00; P<0.001; I2=45.4%; Pheterogeneity=0.050). The present finding suggests that increased intake of vitamin C and carotene in diet may benefit prevention of death, but we do not find the evidence for higher intake of vitamin E was associated with the risk of death."
     }
    ]
   },
@@ -1971,7 +1968,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7029,
+   "cited_by_count": 7030,
    "works": [
     {
      "id": "https://openalex.org/W7223688410",
@@ -2072,7 +2069,7 @@
      "authors": [
       "Christina A. Reith",
       "Lisa S. Blackwell",
-      "Jonathan Emberson",
+      "Jonathan R Emberson",
       "David Preiss",
       "Enti Spata",
       "Kelly Davies",
@@ -2161,7 +2158,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5556,
+   "cited_by_count": 5557,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2342,7 +2339,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11629,
+   "cited_by_count": 11633,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2521,7 +2518,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4416,
+   "cited_by_count": 4419,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2616,7 +2613,7 @@
      "title": "Globalization, Financial Development, and Economic Growth: An Intercontinental Meta-Analytical Perspective",
      "publication_year": 2025,
      "authors": [
-      "Amar Anwar",
+      "Amar Iqbal Anwar",
       "Ichiro Iwasaki"
      ],
      "venue": "SSRN Electronic Journal",
@@ -2674,7 +2671,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2318,
+   "cited_by_count": 2319,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2825,7 +2822,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2739,
+   "cited_by_count": 2741,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2990,7 +2987,7 @@
    "doi": "10.1016/0022-0728(89)80006-3",
    "openalex": "https://openalex.org/W2131132747",
    "is_retracted": false,
-   "cited_by_count": 1431,
+   "cited_by_count": 1433,
    "works": [
     {
      "id": "https://openalex.org/W7240081104",
@@ -3150,7 +3147,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 17501,
+   "cited_by_count": 17515,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3254,7 +3251,7 @@
       "Alfredo Aranda",
       "Francisco J. de Anda",
       "António P. Morais",
-      "Roman Pasechnik"
+      "Roman S. Pasechnik"
      ],
      "venue": "Nuclear Physics B",
      "abstract": "The construction and general implications of a model with complete supersymmetric unification of the Standard Model matter content, interactions and families' replication into a single E8 gauge superfield in ten dimensions is presented. The gauge and extended Poincaré symmetries are broken through compactification of the T6/(Z3×Z3) orbifold with Wilson lines, which reduces the original symmetry and matter content into those of the Standard Model plus additional heavier states. Proton decay can be suppressed automatically while the compactification scale may be as low as 109GeV, so that the corresponding GUT-scale physics may be potentially accessible and testable by future collider measurements."
@@ -3277,7 +3274,7 @@
      "publication_year": 2023,
      "authors": [
       "Mohamed Krab",
-      "M. Ouchemhou",
+      "Mohamed Ouchemhou",
       "Abdesslam Arhrib",
       "Rachid Benbrik",
       "B. Manaut",
@@ -3603,7 +3600,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 51723,
+   "cited_by_count": 51778,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3616,6 +3613,20 @@
      ],
      "venue": "Pharmacognosy Research",
      "abstract": "Background: Dengue virus Non-Structural Protein 1 (NS1) is a multifunctional glycoprotein and an important target for therapeutic and diagnostic research, as it participates in viral replication, immune evasion and pathogenesis. Objectives: The objective of this study was to characterize the structural and physicochemical properties of the Dengue Virus Serotype 2 (DENV-2) NS1 protein using an in silico approach. Materials and Methods: In silico analysis of the 380-residue NS1 sequence was performed to predict secondary structure, intrinsic disorder, membrane topology, signal peptide regions, solubility, charge distribution, fold propensity and surface physicochemical properties. Results: NS1 was predicted to adopt a β-sheet-rich architecture interspersed with α-helices and coil regions. A single N-terminal signal peptide and only limited intrinsically disordered regions were identified. Membrane topology analysis indicated a non-transmembrane protein. Solubility and electrostatic analyses identified a high predicted solubility together with discrete charged surface regions and localized hydrophobic patches that may support membrane interaction and oligomerization. Conclusion: DENV-2 NS1 is a largely ordered, membrane-associated protein whose structural features underpin its multiple biological functions. These findings provide molecular clues that may inform the future development of antiviral, vaccine and diagnostic products."
+    },
+    {
+     "id": "https://openalex.org/W7252686651",
+     "doi": "https://doi.org/10.1007/s00894-026-07085-9",
+     "title": "Molecular consequences of the missense mutation Ser919Pro of BRCA1-interacting protein C-terminal helicase 1 (BRIP1) in breast cancer: an in silico approach",
+     "publication_year": 2026,
+     "authors": [
+      "Mithila Kulkarni",
+      "Katheeja Muhseena N",
+      "Rajas Rao",
+      "Suparna Laha"
+     ],
+     "venue": "Journal of Molecular Modeling",
+     "abstract": ""
     },
     {
      "id": "https://openalex.org/W7252543659",
@@ -3761,23 +3772,10 @@
      "publication_year": 2026,
      "authors": [
       "Nicolás Bejerman",
-      "Humberto Debat"
+      "Humberto Julio Debat"
      ],
      "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
      "abstract": "The oriental rat flea Xenopsylla cheopis is the principal vector of Yersinia pestis, however its virome is undescribed for the species. We re-analysed an RNA-seq library prepared from X. cheopis collected off the Oriental house rat Rattus tanezumi in Yunnan, China, which led to the identification of ten RNA viruses, a chaq-like RNA and one endogenous viral element. The RNA viruses comprise five picorna-like viruses, a virga-like virus, a chuvi-like virus, a bunya-like virus, two orthomyxo-like viruses and a galbut-like partitivirus. The closest relatives of four of these viruses were themselves recovered from fleas in Australia, Europe and China, and none shows affinity with vertebrate-infecting lineages. Virus-derived sequence from three lineages occurs in the X. cheopis genome, which to our knowledge is the first paleovirological survey reported for the Siphonaptera. This work provides the first glimpse of the Xenopsylla cheopis virome, revealing a distinct, actively replicating insect-specific viral community in the principal plague vector."
-    },
-    {
-     "id": "https://openalex.org/W7167485129",
-     "doi": "https://doi.org/10.3390/v18121375",
-     "title": "Knockdown of ISKNV Serine/Threonine Kinase (STK) via the shRNA Approach Can Suppress p53/Bax/Bak-Mediated Apoptotic Cell Death and Indirectly Modulate AMPK/mTOR/ULK1-Mediated Autophagy Pathway in Fish Cells",
-     "publication_year": 2026,
-     "authors": [
-      "Ping-Hsin Wang",
-      "Seto Priyambodo",
-      "Jiann‐Ruey Hong"
-     ],
-     "venue": "Viruses",
-     "abstract": "Infectious spleen and kidney necrosis virus (ISKNV) is a pathogen that induces significant economic losses in aquaculture; however, few researchers have examined the molecular pathogenesis of viral kinase. In our research, we examined the effects of the early expression of viral serine/threonine kinase (STK) via the shRNA knockdown approach on host cellular response in cell death and evaluated the potential of autophagy process signalling modulation to limit viral replication. We identified and screened the different locations of shRNA in an early expression gene STK for knockdown with viral infection. In ISKNV, we identified STK and found that it reduced the prevalence of the apoptotic marker Annexin V/PI at different time points. Next, regarding the molecular cell death mechanism, we found that STK knockdown suppressed the p53/Bax/Bak cell death pathway on day 3 when ISKNV infection was present in GF-1 cells. For stress autophagy signalling, we identified autophagic markers such as autophagosome via LysoTracker staining and observed that LC3-II conversion was also mitigated by blocking STK expression in the middle–late replication stage. Furthermore, we found that AKT/AMPK/mTOR-mediated autophagy signalling is involved in the form of ULK-1 during Serine 555 and Serine 757 phosphorylation, but autophagy regulation is indirect given the Co-IP negative results for autophagy-related signalling molecules. Interestingly, we found that STK can strongly phosphorylate Bcl-2 on Serine 70, and this was correlated with a balance between mitochondria-mediated cell death and the Becline-1-involved autophagy axis during the replication cycle. Taken together, our results suggest that the early viral expression protein, STK, can trigger multiple signals in the host p53/Bax/Bak-mediated and is indirectly involved in mTOR/AMPK/ULK-1 autophagic defence system. Thus, STK may serve as a potential antiviral target for controlling ISKNV infection in susceptible aquaculture species."
     }
    ]
   },
@@ -3785,7 +3783,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17650,
+   "cited_by_count": 17663,
    "works": [
     {
      "id": "https://openalex.org/W7252607804",
@@ -3935,7 +3933,7 @@
       "Aigul Sharip",
       "Dinara Alzhanova",
       "Laura Yeszhanova",
-      "Leyla Djansugurova"
+      "Leyla B. Djansugurova"
      ],
      "venue": "Biomedicines",
      "abstract": "Background/Objectives: Alzheimer's disease (AD) has a substantial genetic component, yet Central Asian populations remain markedly underrepresented in genomic studies of the disease. Methods: to address this gap, we generated array-based genotype data using an immune-focused genotyping platform from a Kazakh AD case-control cohort and performed an exploratory association analysis. Following quality control, 180 individuals of Kazakh ancestry, including 92 individuals with AD and 88 cognitively normal controls, were analyzed. Population structure was assessed using principal component analysis, and association testing was performed using covariate-adjusted logistic regression under an additive model (primary analysis), with case-control tests under several genetic models as secondary analyses. Results: no variant reached study-wide significance; however, several exploratory association signals (p < 1 × 10-4) were identified, including variants on chromosome 9p24 and in ADARB2, MAST4, and ADAM23, which remained nominally associated after adjustment for sex, age, and principal components. In addition, APOE ε4 carrier status was evaluated in cases and controls. The proportion of APOE ε4 carriers was numerically higher among individuals with AD than among controls (40.7% vs. 26.6%), although the difference did not reach statistical significance (p = 0.074). These findings should be considered hypothesis-generating and require replication in larger independent cohorts. Conclusions: this study provides one of the first immune-focused array-based genotype datasets for AD in a Central Asian population. The publicly available genotype data and association results provide a foundation for future replication, meta-analysis, and comparative population-genetic studies of AD across diverse ancestry groups."
@@ -4100,12 +4098,12 @@
      "title": "Euclid preparation: CXII. Baryon acoustic oscillations extraction techniques: comparison and optimisation",
      "publication_year": 2026,
      "authors": [
-      "E Sarpa",
+      "Elena Sarpa",
       "A. Veropalumbo",
       "M. Bonici",
       "M. Kärcher",
-      "M. Crocce",
-      "E. Sefusatti",
+      "Martin Crocce",
+      "Emiliano Sefusatti",
       "Edoardo Maragliano"
      ],
      "venue": "Astronomy and Astrophysics",
@@ -4145,7 +4143,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 430,
+   "cited_by_count": 431,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
@@ -4262,7 +4260,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 510,
+   "cited_by_count": 511,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
@@ -4365,7 +4363,7 @@
    "doi": "10.1017/s0007114520002688",
    "openalex": "https://openalex.org/W3049152847",
    "is_retracted": false,
-   "cited_by_count": 1363,
+   "cited_by_count": 1367,
    "works": [
     {
      "id": "https://openalex.org/W7204078080",
