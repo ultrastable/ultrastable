@@ -1,8 +1,8 @@
 [
  {
-  "id": "Q-TEMPORAL-64a961a37f",
-  "title": "Q-TEMPORAL-64a961a37f: stopped loop: ledger:cycles:all",
-  "body": "Temporal loop finding (stopped_loop) in ledger: all: last event 142 h ago, it used to arrive every 23.6 h (6.0 intervals). Seen in 2 runs since 2026-12-06T15:38:43Z. Advocate: operations.\n\nRun the loop by hand, read why it stopped, fix the cause and make it fire again. `python3 -m foundation pathfinder --regress` lists the commits since it last worked.\n\nFiles: .github/workflows/cycle.yml.\n\nPrediction: ledger:cycles:all records an event within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 64a961a37f` recomputes it from the repository's own history).",
+  "id": "Q-TEMPORAL-00ac02213d-r2",
+  "title": "Q-TEMPORAL-00ac02213d-r2: hotspot: file:ledger/plans.json",
+  "body": "Temporal loop finding (hotspot) in ledger: ledger/plans.json edited 23 times in 3 days (outside generated and ledger paths). Seen in 3 runs since 2026-12-17T13:00:46Z. Advocate: research-publisher.\n\nFind why this keeps being edited (a flaky generator, an unstable spec, a loop that rewrites its own output) and fix the cause with a test or guard. Do not slow the work down; stop the churn.\n\nFiles: ledger/plans.json.\n\nPrediction: ledger/plans.json is edited at most 5 times in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 00ac02213d` recomputes it from the repository's own history).",
   "labels": [
    "temporal",
    "agent-task"
