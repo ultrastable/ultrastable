@@ -1,17 +1,17 @@
 {
  "schema": "ultrastable-failmine/1",
- "at": "2026-12-18T11:38:03Z",
- "events": 696,
- "open": 212,
- "signatures": 231,
- "recurrence_rate": 0.668,
- "mttr_hours_mean": 92.6,
- "mttr_hours_median": 26.0,
- "remediated": 484,
+ "at": "2026-12-19T11:02:39Z",
+ "events": 712,
+ "open": 225,
+ "signatures": 232,
+ "recurrence_rate": 0.674,
+ "mttr_hours_mean": 93.6,
+ "mttr_hours_median": 25.8,
+ "remediated": 487,
  "classes": [
   {
    "class": "pr-stuck",
-   "events": 186,
+   "events": 187,
    "open": 9,
    "signatures": 8,
    "root_cause": "nothing server-side owns the PR after the session that opened it ends",
@@ -20,9 +20,9 @@
   },
   {
    "class": "ci-red",
-   "events": 158,
-   "open": 51,
-   "signatures": 104,
+   "events": 164,
+   "open": 57,
+   "signatures": 102,
    "root_cause": "a change merged or main moved while a check was red",
    "owner": "foundation/redmain.py",
    "failure_mode": "fm-tests-red"
@@ -38,17 +38,26 @@
   },
   {
    "class": "other",
-   "events": 80,
-   "open": 79,
+   "events": 82,
+   "open": 81,
    "signatures": 52,
    "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
    "owner": "foundation/failmine.py",
    "failure_mode": null
   },
   {
+   "class": "loop-stalled",
+   "events": 41,
+   "open": 34,
+   "signatures": 26,
+   "root_cause": "a loop has one trigger and that trigger did not fire",
+   "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
+   "failure_mode": "fm-clock-silent"
+  },
+  {
    "class": "quota-governor",
-   "events": 38,
-   "open": 32,
+   "events": 40,
+   "open": 34,
    "signatures": 19,
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "seed/worker/src/budget.js soft throttle",
@@ -62,15 +71,6 @@
    "root_cause": "a merge path reads mergeable_state instead of a green full checks run",
    "owner": "foundation/mergeaudit.py, green guard",
    "failure_mode": "fm-merge-without-checks"
-  },
-  {
-   "class": "loop-stalled",
-   "events": 36,
-   "open": 31,
-   "signatures": 23,
-   "root_cause": "a loop has one trigger and that trigger did not fire",
-   "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
-   "failure_mode": "fm-clock-silent"
   },
   {
    "class": "credential",
@@ -106,7 +106,7 @@
    "class": "pr-stuck",
    "signature": "ol-pr land or supersede pull request ci",
    "count": 164,
-   "open": 1,
+   "open": 0,
    "last": "2026-12-18T11:20:03Z",
    "ids": [
     "OL-PR-3402",
@@ -173,16 +173,16 @@
    "sig": "a3ea1bd830",
    "class": "ci-red",
    "signature": "open last seen quiet means open and none in days",
-   "count": 13,
-   "open": 13,
-   "last": "2026-12-17T12:19:07Z",
+   "count": 16,
+   "open": 16,
+   "last": "2026-12-18T12:01:02Z",
    "ids": [
-    "audit-discovered-4cc1df62af-2026-12-16T01:55:29Z",
-    "audit-discovered-1a178dbf2a-2026-12-16T01:55:32Z",
-    "audit-discovered-4cc1df62af-2026-12-16T16:43:15Z",
     "audit-discovered-632e45ead5-2026-12-17T12:18:58Z",
     "audit-discovered-4cc1df62af-2026-12-17T12:18:59Z",
-    "audit-discovered-1e5e141e00-2026-12-17T12:19:07Z"
+    "audit-discovered-1e5e141e00-2026-12-17T12:19:07Z",
+    "audit-discovered-4cc1df62af-2026-12-18T12:00:53Z",
+    "audit-discovered-1a178dbf2a-2026-12-18T12:00:56Z",
+    "audit-discovered-4a8f4d803d-2026-12-18T12:01:02Z"
    ],
    "disposition": "incident"
   },
@@ -190,16 +190,16 @@
    "sig": "daccdc7e5a",
    "class": "ci-red",
    "signature": "discovered open last seen quiet means open and none in days",
-   "count": 13,
-   "open": 13,
-   "last": "2026-12-17T12:19:09Z",
+   "count": 15,
+   "open": 15,
+   "last": "2026-12-18T12:01:04Z",
    "ids": [
-    "audit-discovered-af074f2249-2026-12-12T21:24:17Z",
-    "audit-discovered-b84abf8b01-2026-12-12T21:24:18Z",
     "audit-discovered-b8c05d241d-2026-12-16T01:55:33Z",
     "audit-discovered-af074f2249-2026-12-17T12:18:54Z",
     "audit-discovered-b84abf8b01-2026-12-17T12:18:56Z",
-    "audit-discovered-b64fbedf1c-2026-12-17T12:19:09Z"
+    "audit-discovered-b64fbedf1c-2026-12-17T12:19:09Z",
+    "audit-discovered-b8c05d241d-2026-12-18T12:00:58Z",
+    "audit-discovered-b3028d8103-2026-12-18T12:01:04Z"
    ],
    "disposition": "incident"
   },
@@ -224,16 +224,16 @@
    "sig": "5585760d42",
    "class": "ci-red",
    "signature": "pr age bound open closable stale unmeasured",
-   "count": 10,
-   "open": 10,
-   "last": "2026-12-17T12:18:00Z",
+   "count": 11,
+   "open": 11,
+   "last": "2026-12-18T11:59:41Z",
    "ids": [
-    "audit-pr-age-bound-2026-12-05T15:02:44Z",
     "audit-pr-age-bound-2026-12-10T21:42:24Z",
     "audit-pr-age-bound-2026-12-11T22:45:28Z",
     "audit-pr-age-bound-2026-12-12T21:23:21Z",
     "audit-pr-age-bound-2026-12-16T16:42:10Z",
-    "audit-pr-age-bound-2026-12-17T12:18:00Z"
+    "audit-pr-age-bound-2026-12-17T12:18:00Z",
+    "audit-pr-age-bound-2026-12-18T11:59:41Z"
    ],
    "disposition": "incident"
   },
@@ -241,16 +241,16 @@
    "sig": "4cc1df62af",
    "class": "other",
    "signature": "selftest data site feed data js generated h ago limit h frozen its generator",
-   "count": 8,
-   "open": 8,
-   "last": "2026-12-17T12:14:30Z",
+   "count": 9,
+   "open": 9,
+   "last": "2026-12-18T11:56:05Z",
    "ids": [
-    "audit-selftest-data-2026-12-11T22:41:50Z",
     "audit-selftest-data-2026-12-12T21:20:04Z",
     "audit-selftest-data-2026-12-14T23:40:31Z",
     "audit-selftest-data-2026-12-16T01:50:43Z",
     "audit-selftest-data-2026-12-16T16:38:01Z",
-    "audit-selftest-data-2026-12-17T12:14:30Z"
+    "audit-selftest-data-2026-12-17T12:14:30Z",
+    "audit-selftest-data-2026-12-18T11:56:05Z"
    ],
    "disposition": "incident"
   },
@@ -323,6 +323,23 @@
    "disposition": "incident"
   },
   {
+   "sig": "e97143f988",
+   "class": "ci-red",
+   "signature": "q-audit-discovered failing fail remove the cause in",
+   "count": 7,
+   "open": 0,
+   "last": "2026-12-18T12:01:19Z",
+   "ids": [
+    "Q-AUDIT-discovered-55856f7a43",
+    "Q-AUDIT-discovered-632e45ead5",
+    "Q-AUDIT-discovered-4cc1df62af",
+    "Q-AUDIT-discovered-38f0e79cb0",
+    "Q-AUDIT-discovered-1e5e141e00",
+    "Q-AUDIT-discovered-4a8f4d803d"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "632e45ead5",
    "class": "other",
    "signature": "fleet contract uestions ultrastable org the registry reads the system at https open questions",
@@ -336,23 +353,6 @@
     "audit-fleet-contract-2026-12-08T17:32:03Z",
     "audit-fleet-contract-2026-12-16T01:54:26Z",
     "audit-fleet-contract-2026-12-17T12:17:54Z"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "e97143f988",
-   "class": "ci-red",
-   "signature": "q-audit-discovered failing fail remove the cause in",
-   "count": 6,
-   "open": 0,
-   "last": "2026-12-17T12:19:24Z",
-   "ids": [
-    "Q-AUDIT-discovered-20bcba4f37",
-    "Q-AUDIT-discovered-55856f7a43",
-    "Q-AUDIT-discovered-632e45ead5",
-    "Q-AUDIT-discovered-4cc1df62af",
-    "Q-AUDIT-discovered-38f0e79cb0",
-    "Q-AUDIT-discovered-1e5e141e00"
    ],
    "disposition": "incident"
   },
@@ -373,6 +373,36 @@
    "disposition": "incident"
   },
   {
+   "sig": "1a178dbf2a",
+   "class": "quota-governor",
+   "signature": "d growth it breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 4,
+   "open": 4,
+   "last": "2026-12-18T11:59:37Z",
+   "ids": [
+    "audit-d1-growth-2026-12-09T19:47:29Z",
+    "audit-d1-growth-2026-12-10T21:42:21Z",
+    "audit-d1-growth-2026-12-14T23:44:41Z",
+    "audit-d1-growth-2026-12-18T11:59:37Z"
+   ],
+   "disposition": "incident"
+  },
+  {
+   "sig": "4a8f4d803d",
+   "class": "other",
+   "signature": "temporal drift days after in the days before a day neglect area tests stood",
+   "count": 4,
+   "open": 4,
+   "last": "2026-12-18T11:53:38Z",
+   "ids": [
+    "audit-temporal-drift-2026-12-16T01:48:15Z",
+    "audit-temporal-drift-2026-12-16T16:35:26Z",
+    "audit-temporal-drift-2026-12-17T12:12:00Z",
+    "audit-temporal-drift-2026-12-18T11:53:38Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "95160dac44",
    "class": "loop-stalled",
    "signature": "selftest workflows last scheduled runs all failed silent loop stop ultrastable practical solutions github",
@@ -388,6 +418,36 @@
    "disposition": "incident"
   },
   {
+   "sig": "b8c05d241d",
+   "class": "quota-governor",
+   "signature": "cost runaway it breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 4,
+   "open": 4,
+   "last": "2026-12-18T11:59:37Z",
+   "ids": [
+    "audit-cost-runaway-2026-12-09T19:47:29Z",
+    "audit-cost-runaway-2026-12-10T21:42:21Z",
+    "audit-cost-runaway-2026-12-14T23:44:40Z",
+    "audit-cost-runaway-2026-12-18T11:59:37Z"
+   ],
+   "disposition": "incident"
+  },
+  {
+   "sig": "e658c3525e",
+   "class": "loop-stalled",
+   "signature": "managers live last dispatch beat h ago due every min at ticking late stopped",
+   "count": 4,
+   "open": 4,
+   "last": "2026-12-18T11:59:36Z",
+   "ids": [
+    "audit-managers-live-2026-11-30T17:46:29Z",
+    "audit-managers-live-2026-12-07T17:53:20Z",
+    "audit-managers-live-2026-12-16T16:42:05Z",
+    "audit-managers-live-2026-12-18T11:59:36Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "eceaaa3ff0",
    "class": "pr-stuck",
    "signature": "tenant flow tp ultrastable unlearn pull request open min limit not merged ultrastable what",
@@ -399,20 +459,6 @@
     "audit-tenant-flow-2026-12-14T23:45:32Z",
     "audit-tenant-flow-2026-12-16T01:55:18Z",
     "audit-tenant-flow-2026-12-16T16:43:05Z"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "1a178dbf2a",
-   "class": "quota-governor",
-   "signature": "d growth it breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 3,
-   "open": 3,
-   "last": "2026-12-14T23:44:41Z",
-   "ids": [
-    "audit-d1-growth-2026-12-09T19:47:29Z",
-    "audit-d1-growth-2026-12-10T21:42:21Z",
-    "audit-d1-growth-2026-12-14T23:44:41Z"
    ],
    "disposition": "incident"
   },
@@ -459,20 +505,6 @@
    "disposition": "incident"
   },
   {
-   "sig": "4a8f4d803d",
-   "class": "other",
-   "signature": "temporal drift days after in the days before a day neglect area tests stood",
-   "count": 3,
-   "open": 3,
-   "last": "2026-12-17T12:12:00Z",
-   "ids": [
-    "audit-temporal-drift-2026-12-16T01:48:15Z",
-    "audit-temporal-drift-2026-12-16T16:35:26Z",
-    "audit-temporal-drift-2026-12-17T12:12:00Z"
-   ],
-   "disposition": "incident"
-  },
-  {
    "sig": "55856f7a43",
    "class": "other",
    "signature": "temporal drift t file research papers md stood for runs research papers md edited",
@@ -515,20 +547,6 @@
    "disposition": "incident"
   },
   {
-   "sig": "b8c05d241d",
-   "class": "quota-governor",
-   "signature": "cost runaway it breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 3,
-   "open": 3,
-   "last": "2026-12-14T23:44:40Z",
-   "ids": [
-    "audit-cost-runaway-2026-12-09T19:47:29Z",
-    "audit-cost-runaway-2026-12-10T21:42:21Z",
-    "audit-cost-runaway-2026-12-14T23:44:40Z"
-   ],
-   "disposition": "incident"
-  },
-  {
    "sig": "d9352b321a",
    "class": "other",
    "signature": "content drift trastable org megaproject cost overrun text is characters https base rates ultrastable",
@@ -539,20 +557,6 @@
     "audit-content-drift-2026-11-28T14:51:57Z",
     "audit-content-drift-2026-11-30T17:46:32Z",
     "audit-content-drift-2026-12-03T05:55:05Z"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "e658c3525e",
-   "class": "loop-stalled",
-   "signature": "managers live last dispatch beat h ago due every min at ticking late stopped",
-   "count": 3,
-   "open": 3,
-   "last": "2026-12-16T16:42:05Z",
-   "ids": [
-    "audit-managers-live-2026-11-30T17:46:29Z",
-    "audit-managers-live-2026-12-07T17:53:20Z",
-    "audit-managers-live-2026-12-16T16:42:05Z"
    ],
    "disposition": "incident"
   },
@@ -570,6 +574,19 @@
    "disposition": "mutate"
   },
   {
+   "sig": "67e8767293",
+   "class": "ci-red",
+   "signature": "q-audit-discovered-b",
+   "count": 2,
+   "open": 0,
+   "last": "2026-12-18T12:01:19Z",
+   "ids": [
+    "Q-AUDIT-discovered-b64fbedf1c",
+    "Q-AUDIT-discovered-b3028d8103"
+   ],
+   "disposition": "mutate"
+  },
+  {
    "sig": "a64fae781f",
    "class": "quota-governor",
    "signature": "q-audit-discovered-b",
@@ -579,6 +596,19 @@
    "ids": [
     "Q-AUDIT-discovered-b84abf8b01",
     "Q-AUDIT-discovered-b8c05d241d"
+   ],
+   "disposition": "mutate"
+  },
+  {
+   "sig": "c2bfe43603",
+   "class": "pr-stuck",
+   "signature": "tenant flow p ultrastable unlearn pull request open min limit not merged ultrastable what",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-18T12:00:41Z",
+   "ids": [
+    "audit-tenant-flow-2026-12-17T12:18:46Z",
+    "audit-tenant-flow-2026-12-18T12:00:41Z"
    ],
    "disposition": "mutate"
   },
@@ -596,6 +626,19 @@
    "disposition": "mutate"
   },
   {
+   "sig": "cd933e10d6",
+   "class": "loop-stalled",
+   "signature": "seed autonomous g live changes failing substance failing redmain failing tenant deploy failing repo",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-18T11:53:59Z",
+   "ids": [
+    "audit-seed-autonomous-2026-12-17T12:12:21Z",
+    "audit-seed-autonomous-2026-12-18T11:53:59Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
    "sig": "e967431436",
    "class": "pr-stuck",
    "signature": "tenant flow repos ultrastable spinoffs issues state open per page gh not found http",
@@ -609,10 +652,7 @@
    "disposition": "mutate"
   }
  ],
- "discovered": [
-  "fm-discovered-4a8f4d803d",
-  "fm-discovered-b3028d8103"
- ],
+ "discovered": [],
  "escalated": [
   "Q-RECUR-5f8b2445f4",
   "Q-RECUR-a3ea1bd830",
@@ -622,24 +662,27 @@
   "Q-RECUR-af074f2249",
   "Q-RECUR-b84abf8b01",
   "Q-RECUR-e265c027dc",
-  "Q-RECUR-632e45ead5",
   "Q-RECUR-e97143f988",
-  "Q-RECUR-95160dac44",
-  "Q-RECUR-eceaaa3ff0",
+  "Q-RECUR-632e45ead5",
   "Q-RECUR-1a178dbf2a",
+  "Q-RECUR-4a8f4d803d",
+  "Q-RECUR-95160dac44",
+  "Q-RECUR-b8c05d241d",
+  "Q-RECUR-e658c3525e",
+  "Q-RECUR-eceaaa3ff0",
   "Q-RECUR-1e5e141e00",
   "Q-RECUR-38f0e79cb0",
   "Q-RECUR-3b7eef409f",
-  "Q-RECUR-4a8f4d803d",
   "Q-RECUR-55856f7a43",
   "Q-RECUR-b3028d8103",
   "Q-RECUR-b64fbedf1c",
-  "Q-RECUR-b8c05d241d",
   "Q-RECUR-d9352b321a",
-  "Q-RECUR-e658c3525e",
   "Q-RECUR-0ecea46bd1",
+  "Q-RECUR-67e8767293",
   "Q-RECUR-a64fae781f",
+  "Q-RECUR-c2bfe43603",
   "Q-RECUR-c706da2f45",
+  "Q-RECUR-cd933e10d6",
   "Q-RECUR-e967431436"
  ]
 }
