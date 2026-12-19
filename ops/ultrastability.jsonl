@@ -52119,3 +52119,44 @@
 {"at": "2026-12-19T11:59:40Z", "ev": "reading", "ok": false, "seq": 52118, "unmeasured": true, "value": null, "var": "portfolio-board:claims_drift"}
 {"at": "2026-12-19T11:59:40Z", "ev": "reading", "ok": false, "seq": 52119, "unmeasured": true, "value": null, "var": "portfolio-board:value"}
 {"after": 1, "at": "2026-12-19T11:59:40Z", "before": 3, "consulted": ["cost-guard", "tick-heartbeat"], "ev": "step", "id": "spend-s2-2026-12-19T11:59:40Z", "idx": 0, "kind": "param", "n": 1313, "prediction": "criticality.cost within bounds within 3 ticks", "search": true, "seq": 52120, "value": 1.824, "var": "spend", "what": "search: chain.max_runs_per_day = 1 (untried in this episode)"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52121, "value": 1.824, "var": "spend"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": true, "seq": 52122, "value": 1.0, "var": "deploy_health"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": true, "seq": 52123, "value": 0, "var": "claims_drift"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": true, "seq": 52124, "value": 27.412, "var": "value"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52125, "value": 6, "var": "stalled_clocks"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": true, "seq": 52126, "value": 0, "var": "ui_findings"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": true, "seq": 52127, "value": 1.0, "var": "happy_paths"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": true, "seq": 52128, "value": 703, "var": "unattended_horizon"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52129, "value": 0.0, "var": "self_shipping"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": true, "seq": 52130, "value": 0, "var": "owner_interventions"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": true, "seq": 52131, "value": 0.267, "var": "second_loop_keep_rate"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52132, "value": 0.455, "var": "spec_quality"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52133, "value": 0.655, "var": "research_in_code"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52134, "value": 0.769, "var": "lessons_enforced"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": true, "seq": 52135, "value": 3, "var": "survival_levels"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52136, "value": 36.48, "var": "access-check:spend"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52137, "unmeasured": true, "value": null, "var": "access-check:claims_drift"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52138, "value": 0.0, "var": "access-check:value"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52139, "value": 36.48, "var": "air-quality:spend"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52140, "unmeasured": true, "value": null, "var": "air-quality:claims_drift"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52141, "value": 0.0, "var": "air-quality:value"}
+{"at": "2026-12-19T12:29:40Z", "ev": "verdict", "seq": 52142, "step_id": "blindspot:spend-2-2026-12-19T11:59:40Z", "value": 1.824, "var": "blindspot:spend", "verdict": "reverted"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52143, "value": 1.824, "var": "blindspot:spend"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52144, "unmeasured": true, "value": null, "var": "blindspot:claims_drift"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": true, "seq": 52145, "value": 2.02, "var": "blindspot:value"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52146, "value": 36.48, "var": "country-snapshot:spend"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52147, "unmeasured": true, "value": null, "var": "country-snapshot:claims_drift"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52148, "value": 0.0, "var": "country-snapshot:value"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52149, "value": 36.48, "var": "free-tier-meter:spend"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52150, "unmeasured": true, "value": null, "var": "free-tier-meter:claims_drift"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52151, "unmeasured": true, "value": null, "var": "free-tier-meter:value"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52152, "unmeasured": true, "value": null, "var": "loop-ledger:spend"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52153, "unmeasured": true, "value": null, "var": "loop-ledger:claims_drift"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52154, "unmeasured": true, "value": null, "var": "loop-ledger:value"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52155, "value": 36.48, "var": "numbers-board:spend"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52156, "unmeasured": true, "value": null, "var": "numbers-board:claims_drift"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52157, "unmeasured": true, "value": null, "var": "numbers-board:value"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52158, "value": 36.48, "var": "portfolio-board:spend"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52159, "unmeasured": true, "value": null, "var": "portfolio-board:claims_drift"}
+{"at": "2026-12-19T12:29:40Z", "ev": "reading", "ok": false, "seq": 52160, "unmeasured": true, "value": null, "var": "portfolio-board:value"}
+{"after": 8000, "at": "2026-12-19T12:29:40Z", "before": 20000, "consulted": ["cost-guard"], "ev": "step", "id": "blindspot:spend-s3-2026-12-19T12:29:40Z", "idx": 0, "kind": "param", "n": 1209, "prediction": "tenant.spend_vs_budget within bounds within 3 ticks", "search": true, "seq": 52161, "value": 1.824, "var": "blindspot:spend", "what": "search: budget.max_requests_per_app_per_day = 8000 (untried in this episode)"}
