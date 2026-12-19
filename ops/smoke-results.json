@@ -33,7 +33,7 @@
   "org-privacy": "PASS",
   "org-ranking": "PASS",
   "org-trend-chart": "PASS",
-  "runway": "PASS",
+  "runway": "FAIL",
   "tenant-apps-not-on-org": "PASS"
  }
 }
