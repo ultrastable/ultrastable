@@ -15,33 +15,33 @@
  },
  "last": {
   "feed_entries": 40,
-  "at": "2026-12-18T19:46:01.710381+00:00",
+  "at": "2026-12-19T19:07:12.198344+00:00",
   "added": [
    {
-    "id": "ev:pv-ada9e613c09f",
+    "id": "ev:pv-bc6cbaea4010",
     "arm": "shipped"
    },
    {
-    "id": "ev:pv-4bbed55897df",
+    "id": "ev:pv-0aa462e49ce2",
     "arm": "shipped"
    },
    {
-    "id": "ev:pv-be2c684c5d35",
+    "id": "ev:pv-26cbf7d1c2c7",
     "arm": "shipped"
    },
    {
-    "id": "ev:pv-6fe148db2eea",
+    "id": "ev:pv-72148fc3e54b",
     "arm": "shipped"
    }
   ],
   "metrics_error": "HTTPError: HTTP Error 403: Forbidden",
   "metrics_route": "site",
   "metrics": {
-   "external_referrals_7d": 140,
+   "external_referrals_7d": 131,
    "social_referrals_7d": 0,
-   "search_referrals_7d": 92,
-   "feed_hits_7d": 84,
-   "ps_page_views_7d": 479,
+   "search_referrals_7d": 90,
+   "feed_hits_7d": 89,
+   "ps_page_views_7d": 492,
    "posts_published_7d": 0,
    "suggestions_7d": null
   },
