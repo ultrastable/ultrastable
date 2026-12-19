@@ -1,0 +1,11 @@
+{
+  "id": "ZOMBIE-agent-pm-2026120404",
+  "title": "ZOMBIE-agent-pm-2026120404: finish or retire agent/pm-2026120404",
+  "body": "**Owner:** operations\n**Trigger:** session idle 10.7 h (ttl 0.17 h)\n**Status:** open\n\nBranch `agent/pm-2026120404` at 10107e58f8 has work main lacks and no live session. Finish it, or supersede it with evidence. Closing probe: `git rev-list --count origin/main..parked/agent/pm-2026120404` is 0 or the work is merged. The reaper parked the branch as parked/agent/pm-2026120404; the sha above holds the work.",
+  "labels": [
+    "role:operations",
+    "ws:sessions"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}

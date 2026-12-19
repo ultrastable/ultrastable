@@ -1,7 +1,7 @@
 {
   "id": "Q-STALL-open-questions-beat",
   "title": "Q-STALL-open-questions-beat: clock open-questions-beat stopped and restarts did not take",
-  "body": "**Owner:** executor\n**Trigger:** clock `open-questions-beat` stopped (last beat age None s, expected every 604800 s) and 2 restarts did not take\n**Done check:** cmd:python3 -m foundation resilience --probe open-questions-beat\n**Prediction:** item_open <= 0 within 336 h\n**Status:** closed\n\nRESILIENCE-1: find why the clock stopped (disabled schedule, failing job, dead route), fix the cause, and add a second independent trigger so it cannot stop silently again. Escalated through the queue, never by email.\n\nsize: M\n\n**Closing probe:** `python3 -m foundation resilience --probe open-questions-beat` reports ticking.\n\n**Disposition:** shelved (ttl, 2026-12-01T23:43:22Z, DISPOSE-1)\n\n**Evidence:** open 88.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1). Its closing probe still runs on every fleet pass and records `fixed` when it passes; the executor retries it when its open queue is empty (every 30 days at most).\n",
+  "body": "**Owner:** executor\n**Trigger:** clock `open-questions-beat` stopped (last beat age None s, expected every 604800 s) and 2 restarts did not take\n**Done check:** cmd:python3 -m foundation resilience --probe open-questions-beat\n**Status:** open\n\nRESILIENCE-1: find why the clock stopped (disabled schedule, failing job, dead route), fix the cause, and add a second independent trigger so it cannot stop silently again. Escalated through the queue, never by email.\n\nsize: M\n\n**Closing probe:** `python3 -m foundation resilience --probe open-questions-beat` reports ticking.\n",
   "labels": [
     "p0",
     "agent-ready"

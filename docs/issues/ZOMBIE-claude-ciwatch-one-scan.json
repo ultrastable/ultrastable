@@ -1,0 +1,11 @@
+{
+  "id": "ZOMBIE-claude-ciwatch-one-scan",
+  "title": "ZOMBIE-claude-ciwatch-one-scan: finish or retire claude/ciwatch-one-scan",
+  "body": "**Owner:** operations\n**Trigger:** session idle 0.2 h (ttl 0.17 h)\n**Status:** open\n\nBranch `claude/ciwatch-one-scan` at f362daf58e has work main lacks and no live session. Finish it, or supersede it with evidence. Closing probe: `git rev-list --count origin/main..parked/claude/ciwatch-one-scan` is 0 or the work is merged. The reaper parked the branch as parked/claude/ciwatch-one-scan; the sha above holds the work.",
+  "labels": [
+    "role:operations",
+    "ws:sessions"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}

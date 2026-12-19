@@ -1,0 +1,11 @@
+{
+  "id": "ZOMBIE-ccr-466ea331-njqejz",
+  "title": "ZOMBIE-ccr-466ea331-njqejz: finish or retire ccr-466ea331-njqejz",
+  "body": "**Owner:** operations\n**Trigger:** session idle 17.0 h (ttl 0.17 h)\n**Status:** open\n\nBranch `ccr-466ea331-njqejz` at 3d97bcf627 has work main lacks and no live session. Finish it, or supersede it with evidence. Closing probe: `git rev-list --count origin/main..parked/ccr-466ea331-njqejz` is 0 or the work is merged. The reaper parked the branch as parked/ccr-466ea331-njqejz; the sha above holds the work.",
+  "labels": [
+    "role:operations",
+    "ws:sessions"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}
