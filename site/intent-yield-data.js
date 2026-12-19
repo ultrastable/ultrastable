@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-18T14:10:26Z",
+ "at": "2026-12-19T13:27:21Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
-  "settled": 23,
-  "kept_share": 0.957,
+  "settled": 24,
+  "kept_share": 0.958,
   "holding_share": 0.915,
   "restated_share": 0.067,
   "attention_s_per_kept": 10.4,
   "verdicts": {
    "broken": 2,
-   "holding": 32,
-   "kept": 22,
+   "holding": 31,
+   "kept": 23,
    "restated": 3,
    "unmeasured": 45
   }
@@ -606,7 +606,7 @@ export const INTENT_YIELD = {
    "title": "No open items, ever",
    "date": "2026-11-19",
    "source": "agents/AGENTS.md:206",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 14.4,
    "probes": [
     "python3 -m foundation openloops --check"
@@ -1544,6 +1544,11 @@ export const INTENT_YIELD = {
    "at": "2026-12-18T14:10:26Z",
    "holding_share": 0.915,
    "kept_share": 0.957
+  },
+  {
+   "at": "2026-12-19T13:27:21Z",
+   "holding_share": 0.915,
+   "kept_share": 0.958
   }
  ],
  "predictions": []
