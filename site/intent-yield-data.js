@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-19T13:27:21Z",
+ "at": "2026-12-20T13:36:33Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
-  "settled": 24,
-  "kept_share": 0.958,
+  "settled": 27,
+  "kept_share": 0.963,
   "holding_share": 0.915,
   "restated_share": 0.067,
-  "attention_s_per_kept": 10.4,
+  "attention_s_per_kept": 11.2,
   "verdicts": {
    "broken": 2,
-   "holding": 31,
-   "kept": 23,
+   "holding": 28,
+   "kept": 26,
    "restated": 3,
    "unmeasured": 45
   }
@@ -632,7 +632,7 @@ export const INTENT_YIELD = {
    "title": "Nothing sits in the queue; every item gets a coded disposition",
    "date": "2026-11-20",
    "source": "agents/AGENTS.md:205",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 14.4,
    "probes": [
     "python3 -m foundation dispose --check"
@@ -646,7 +646,7 @@ export const INTENT_YIELD = {
    "title": "Visible progress at every visit, for six months with no input",
    "date": "2026-11-20",
    "source": "agents/AGENTS.md:203",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 22.0,
    "probes": [
     "python3 -m foundation progress --check"
@@ -672,7 +672,7 @@ export const INTENT_YIELD = {
    "title": "One year unattended, server-side only",
    "date": "2026-11-20",
    "source": "agents/AGENTS.md:207",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 12.4,
    "probes": [
     "python3 -m foundation unattended --check"
@@ -1549,6 +1549,11 @@ export const INTENT_YIELD = {
    "at": "2026-12-19T13:27:21Z",
    "holding_share": 0.915,
    "kept_share": 0.958
+  },
+  {
+   "at": "2026-12-20T13:36:33Z",
+   "holding_share": 0.915,
+   "kept_share": 0.963
   }
  ],
  "predictions": []
