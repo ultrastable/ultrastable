@@ -1,17 +1,16 @@
 {
- "at": "2026-12-19T12:02:11Z",
+ "at": "2026-12-20T12:10:30Z",
  "areas": [
   {
    "id": "ledger",
-   "recent": 40,
-   "baseline": 113,
+   "recent": 44,
+   "baseline": 112,
    "baseline_days": 14,
-   "recent_rate": 13.33,
-   "baseline_rate": 8.07,
-   "last_active": "2026-12-19",
-   "total": 393,
+   "recent_rate": 14.67,
+   "baseline_rate": 8.0,
+   "last_active": "2026-12-20",
+   "total": 408,
    "spark": [
-    10,
     12,
     9,
     9,
@@ -38,20 +37,20 @@
     6,
     12,
     15,
-    13
+    13,
+    16
    ]
   },
   {
    "id": "worker",
-   "recent": 24,
-   "baseline": 76,
+   "recent": 28,
+   "baseline": 70,
    "baseline_days": 14,
-   "recent_rate": 8.0,
-   "baseline_rate": 5.43,
-   "last_active": "2026-12-19",
-   "total": 374,
+   "recent_rate": 9.33,
+   "baseline_rate": 5.0,
+   "last_active": "2026-12-20",
+   "total": 384,
    "spark": [
-    16,
     15,
     9,
     8,
@@ -78,20 +77,20 @@
     4,
     6,
     8,
+    10,
     10
    ]
   },
   {
    "id": "tools",
    "recent": 0,
-   "baseline": 1,
+   "baseline": 0,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 0.07,
+   "baseline_rate": 0.0,
    "last_active": "2026-12-02",
    "total": 180,
    "spark": [
-    9,
     10,
     0,
     0,
@@ -118,20 +117,20 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "id": "workflows",
    "recent": 0,
-   "baseline": 1,
+   "baseline": 0,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 0.07,
+   "baseline_rate": 0.0,
    "last_active": "2026-12-02",
    "total": 98,
    "spark": [
-    7,
     4,
     0,
     0,
@@ -158,20 +157,20 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "id": "ux",
    "recent": 0,
-   "baseline": 1,
+   "baseline": 0,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 0.07,
+   "baseline_rate": 0.0,
    "last_active": "2026-12-02",
    "total": 69,
    "spark": [
-    5,
     1,
     0,
     0,
@@ -198,20 +197,20 @@
     0,
     0,
     0,
+    0,
     0
    ]
   },
   {
    "id": "data",
-   "recent": 2,
-   "baseline": 8,
+   "recent": 1,
+   "baseline": 2,
    "baseline_days": 14,
-   "recent_rate": 0.67,
-   "baseline_rate": 0.57,
+   "recent_rate": 0.33,
+   "baseline_rate": 0.14,
    "last_active": "2026-12-17",
    "total": 54,
    "spark": [
-    1,
     1,
     1,
     1,
@@ -238,20 +237,20 @@
     0,
     1,
     1,
+    0,
     0
    ]
   },
   {
    "id": "root",
    "recent": 0,
-   "baseline": 1,
+   "baseline": 0,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 0.07,
+   "baseline_rate": 0.0,
    "last_active": "2026-12-02",
    "total": 45,
    "spark": [
-    5,
     4,
     0,
     0,
@@ -263,6 +262,7 @@
     0,
     2,
     1,
+    0,
     0,
     0,
     0,
@@ -291,7 +291,7 @@
    "last_active": "2026-11-21",
    "total": 12,
    "spark": [
-    1,
+    0,
     0,
     0,
     0,
@@ -331,12 +331,12 @@
    "last_active": "2026-11-26",
    "total": 3,
    "spark": [
-    1,
     0,
     0,
     0,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -374,10 +374,10 @@
     0,
     0,
     0,
-    0,
     2,
     0,
     1,
+    0,
     0,
     0,
     0,
@@ -455,8 +455,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -496,8 +496,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -536,8 +536,8 @@
     0,
     0,
     0,
-    0,
     1,
+    0,
     0,
     0,
     0,
@@ -568,7 +568,6 @@
    "events": 26,
    "fails": 0,
    "spark": [
-    1,
     0,
     1,
     1,
@@ -579,6 +578,7 @@
     1,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -631,7 +631,7 @@
   },
   {
    "id": "ledger:releases:all",
-   "events": 31,
+   "events": 32,
    "fails": 0,
    "spark": [
     1,
@@ -643,7 +643,6 @@
     1,
     1,
     1,
-    1,
     0,
     1,
     1,
@@ -660,6 +659,7 @@
     0,
     1,
     2,
+    1,
     1,
     1
    ],
@@ -693,7 +693,7 @@
     0,
     0
    ],
-   "last": "2026-12-18"
+   "last": "2026-12-19"
   }
  ]
 }
