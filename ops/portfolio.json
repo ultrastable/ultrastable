@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T12:33:17Z",
+ "at": "2026-12-20T12:38:56Z",
  "stalled_any": true,
  "tenants": {
   "base-rates": {
@@ -9,10 +9,10 @@
    "moving": 0
   },
   "open-questions": {
-   "failing": 2,
-   "failing_share": 1.0,
+   "failing": 1,
+   "failing_share": 0.5,
    "metrics": 2,
-   "moving": 0
+   "moving": 1
   },
   "ps": {
    "failing": 4,
