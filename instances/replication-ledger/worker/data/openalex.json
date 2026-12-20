@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-19T10:59:20.288Z",
+ "generated_at": "2026-12-20T11:09:00.097Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6852,
+   "cited_by_count": 6858,
    "works": [
     {
      "id": "https://openalex.org/W7251795075",
@@ -164,7 +164,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2220,
+   "cited_by_count": 2223,
    "works": [
     {
      "id": "https://openalex.org/W7250733457",
@@ -318,7 +318,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1263,
+   "cited_by_count": 1265,
    "works": [
     {
      "id": "https://openalex.org/W7252599165",
@@ -475,7 +475,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4111,
+   "cited_by_count": 4116,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -628,7 +628,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 43656,
+   "cited_by_count": 43691,
    "works": [
     {
      "id": "https://openalex.org/W7252288889",
@@ -780,7 +780,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 23149,
+   "cited_by_count": 23163,
    "works": [
     {
      "id": "https://openalex.org/W7251055732",
@@ -933,8 +933,19 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4476,
+   "cited_by_count": 4491,
    "works": [
+    {
+     "id": "https://openalex.org/W7252496631",
+     "doi": "https://doi.org/10.5281/zenodo.25388360",
+     "title": "Assessing a generative artificial intelligence-designed simulation tool for training arganiculture professional organisations in Morocco",
+     "publication_year": 2026,
+     "authors": [
+      "Noureddine IBNEZZYN"
+     ],
+     "venue": "Moroccan Journal of Agricultural Sciences",
+     "abstract": "Extension sessions for farmer associations often present abstract concepts, such as sustainable business models or the Water–Energy–Food–Ecosystems (WEFE) nexus, through slides. This proof-of-concept study documents how a field trainer without programming skills used a generative artificial intelligence (AI) assistant to build an offline, Arabic-language simulation tool on these concepts, and describes its first use with two arganiculture professional organisations, both rural associations, in Morocco (n = 22). The tool reached its final form after about 30 versions; the trainer’s corrections of local agronomic and social assumptions were decisive for its credibility. Within the two-hour session, self-rated understanding on an eight-item form rose from 19.7 to 30.3 and from 17.4 to 37.1 out of 40 (Wilcoxon, p ≤ 0.002), and participants proposed their own scenarios to simulate. Participants had attended a slide-based training on the same topics one week earlier with another trainer, and the same form was used three times, so these gains cannot be attributed to the format itself. The study shows that generative AI puts simulation-based training within reach of extension agents, provides a replicable design protocol, and specifies the design needed to test effectiveness."
+    },
     {
      "id": "https://openalex.org/W7252714128",
      "doi": "https://doi.org/10.63468/pss.331",
@@ -1077,22 +1088,6 @@
      ],
      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
      "abstract": "Practice that is too easy teaches little; practice that is too hard breaks down. This book uses the learning sciences, neuroscience and runnable models to ask where \"just hard enough\" lies: Wilson and colleagues' 2019 \"Eighty Five Percent Rule\" (for binary-classification learners that learn by gradient descent under Gaussian noise, learning per trial is fastest at a training error rate of ½ erfc(1/√2) ≈ 15.87 %; the optimum is flat and moves with the noise, about 18.4 % for Laplacian and 25 % for Cauchy noise), its assumptions, and why Vygotsky's zone of proximal development is an analogy rather than the same theorem; deliberate practice and \"10,000 hours\", meta-analyses in which deliberate practice explains on average about 12 % of individual differences (games 26 %, music 21 %, sports 18 %, education 4 %, professions under 1 %), the replication of the 1993 study and the dispute over definitions; Hebbian plasticity, long-term potentiation and activity-dependent myelination, why diffusion-imaging measures are not myelin, and the cable-theory relation between g-ratio and conduction velocity; forgetting curves, the spacing effect, retrieval practice (61 % against 40 % after a week), the ACT-R activation model and an SM-2 scheduler; interleaving, desirable difficulties and a cue-competition model; and the guidance hypothesis of feedback and the more than one third of feedback interventions that make performance worse. The chapters are read beside the Analects, the Record of Learning and Zhu Xi's \"advance step by step, read until familiar and reflect with care\", making clear that the classical authors were concerned with moral self-cultivation, not experiments. Corrections after checking: the optimal error rate is ½ erfc(1/√2), not ½(1 − 1/√2) (about 0.146); \"10,000 hours\" is not a rule from the 1993 paper; 0.77 is a theoretical, not measured, g-ratio; the \"six principles\" of Zhu Xi's method of reading were set out by Zhang Hong and Qi Xi on the basis of Fu Guang's earlier compilation, not by Fu Guang himself. The book ends with a four-step deliberate-practice checklist and a pre-registered randomised trial comparing \"adaptive difficulty at about 85 % plus interleaved retrieval practice\" with \"about 95 % accuracy plus blocked practice\" (adults learning an artificial symbolic rule system; primary outcome a transfer test after 14 days; 198 analysable and 233 recruited per arm, 466 in all; stated to be a combined intervention, with a 2 × 2 factorial variant). Marked boxes separate evidence, runnable Python calculations (15 programs), classical sources and the author's hypotheses. The book is not a guide to diagnosing or treating learning disabilities, ADHD or any condition; \"85 %\" is an optimum within a particular model, not a universal constant. 太简单学不会,太难会崩溃:最有效的练习落在「刚好够难」的地方。本书用学习科学、神经科学与可运行的模型考察这个「之间」在哪里:威尔逊等人 2019 年的「85% 法则」(用梯度下降学习的二分类学习者在高斯噪声下,训练错误率为 ½ erfc(1/√2) ≈ 15.87% 时每次试次的学习增益最大;最优区平坦,噪声不同则最优值不同,拉普拉斯约 18.4%、柯西 25%),它的前提,以及它与维果茨基最近发展区只是类比;刻意练习与「一万小时」,元分析中刻意练习平均解释约 12% 的个体差异(游戏 26%、音乐 21%、体育 18%、教育 4%、职业不到 1%),1993 年研究的重复与定义之争;赫布可塑性、长时程增强与活动依赖性髓鞘化,弥散成像指标不等于髓鞘,电缆理论中的 g 比与传导速度;遗忘曲线、间隔效应、检索练习(一周后 61% 对 40%)、ACT-R 激活模型与 SM-2 调度器;交错练习与「必要难度」及线索竞争模型;反馈的指导假说与三分之一以上使表现变差的反馈干预。 八章与《论语》「学而不思则罔」「不愤不启,不悱不发」、《礼记·学记》与朱熹「循序而渐进,熟读而精思」并读,并说明古人讲的是修身成德,不是认知心理学实验。经核对修正:最优错误率公式应为 ½ erfc(1/√2),而非 ½(1 − 1/√2)(约 0.146);「一万小时」不是 1993 年论文提出的规则;0.77 是理论而非实测的 g 比;「朱子读书法」六条由张洪、齐熙在辅广旧辑的基础上釐定,而非辅广归纳。最后给出四步刻意练习核查表与一项预注册随机对照试验方案:「约 85% 自适应难度 + 交错提取练习」对「约 95% 正确率 + 集中练习」,成年人学习人工符号推理规则,主要结局为 14 天后的迁移测验,每组 198 人可分析、招募 233 人,共 466 人;写明是组合干预并给出 2 × 2 析因变体的样本量。书中以标注框区分证据、可运行的 Python 计算(15 段程序)、原典与作者的假说。本书不是针对学习障碍、ADHD 或任何状况的诊断或治疗建议;「85%」是特定模型下的最优值,不是普适常数。 Disclosure. The author uses the works of 5D Library, including this book, as the methodological basis of his community courses, the 5D Ascension Cards (Dimensional Shift Card Decks) and the Yafu AI knowledge base, and therefore has a commercial interest in the subject of this book. The book promotes no course, "
-    },
-    {
-     "id": "https://openalex.org/W7223661955",
-     "doi": "https://doi.org/10.22610/imbr.v18i4(i).4955",
-     "title": "Designing a Gamified Tool: An ADDIE Approach to Capital Market Flashcard Development",
-     "publication_year": 2026,
-     "authors": [
-      "Nurhuda Nizar",
-      "Nura Lina Md Elias",
-      "Chua Mei Shan",
-      "Ahmad Danial Zainudin",
-      "Ali Albada",
-      "Mohd Lokman Tengah"
-     ],
-     "venue": "Information Management and Business Review",
-     "abstract": "Traditional, lecture-based finance courses frequently overwhelm undergraduate students with dense theoretical content, leading to poor knowledge retention, lower overall engagement, and a heavy reliance on last-minute cramming before major assessments. To address these persistent educational challenges, this study details the design, development, and implementation of a mobile-friendly digital flashcard game specifically tailored for an undergraduate Financial Markets and Institutions (FIN) course using the systematic ADDIE instructional design framework. By integrating active recall strategies, custom visual aids, and an algorithm-driven Spaced Repetition System (SRS), the platform transforms passive studying into a dynamic learning process that prompts students to systematically review challenging concepts based on their individual mastery levels. Subject-matter experts rigorously vetted the curriculum content for accuracy and practical relevance prior to deployment, while formative evaluations directly measured student usability, overall engagement, and conceptual comprehension during active coursework. Formative findings, including high expert ratings for content validity and evidence of adaptive scheduling from system logs, suggest that the tool has strong potential to support active recall. However, its effectiveness in improving long-term knowledge retention and reducing academic anxiety will be examined in a subsequent summative evaluation. Ultimately, by documenting the comprehensive analysis, design, and development phases, this study provides instructional designers and finance educators with a practical, replicable blueprint for implementing gamified, technology-enhanced active learning tools across complex capital markets curricula."
     }
    ]
   },
@@ -1100,7 +1095,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1595,
+   "cited_by_count": 1596,
    "works": [
     {
      "id": "https://openalex.org/W7223784508",
@@ -1261,7 +1256,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6710,
+   "cited_by_count": 6712,
    "works": [
     {
      "id": "https://openalex.org/W7251839079",
@@ -1588,7 +1583,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1726,
+   "cited_by_count": 1727,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -2110,7 +2105,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5601,
+   "cited_by_count": 5602,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2463,7 +2458,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4521,
+   "cited_by_count": 4525,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2614,7 +2609,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2372,
+   "cited_by_count": 2373,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -3085,7 +3080,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 18174,
+   "cited_by_count": 18192,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3522,7 +3517,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 52912,
+   "cited_by_count": 52975,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3535,6 +3530,39 @@
      ],
      "venue": "Pharmacognosy Research",
      "abstract": "Background: Dengue virus Non-Structural Protein 1 (NS1) is a multifunctional glycoprotein and an important target for therapeutic and diagnostic research, as it participates in viral replication, immune evasion and pathogenesis. Objectives: The objective of this study was to characterize the structural and physicochemical properties of the Dengue Virus Serotype 2 (DENV-2) NS1 protein using an in silico approach. Materials and Methods: In silico analysis of the 380-residue NS1 sequence was performed to predict secondary structure, intrinsic disorder, membrane topology, signal peptide regions, solubility, charge distribution, fold propensity and surface physicochemical properties. Results: NS1 was predicted to adopt a β-sheet-rich architecture interspersed with α-helices and coil regions. A single N-terminal signal peptide and only limited intrinsically disordered regions were identified. Membrane topology analysis indicated a non-transmembrane protein. Solubility and electrostatic analyses identified a high predicted solubility together with discrete charged surface regions and localized hydrophobic patches that may support membrane interaction and oligomerization. Conclusion: DENV-2 NS1 is a largely ordered, membrane-associated protein whose structural features underpin its multiple biological functions. These findings provide molecular clues that may inform the future development of antiviral, vaccine and diagnostic products."
+    },
+    {
+     "id": "https://openalex.org/W7169792371",
+     "doi": "https://doi.org/10.1016/j.foodchem.2026.152761",
+     "title": "Characterization of an Aquirhabdus parva lipase from sequence-network screening and ethyl ester profiles in milk and butter models",
+     "publication_year": 2026,
+     "authors": [
+      "Jae Woong Choi",
+      "Seong-Jin Jeong",
+      "Min Yoo",
+      "Jung-Ung An",
+      "Jang‐Eun Lee",
+      "Young Kyoung Rhee"
+     ],
+     "venue": "Food Chemistry",
+     "abstract": "Short- and medium-chain ethyl esters contribute fruity notes to dairy aroma, but enzymes modulating them are understudied. Of 22 accessible bacterial lipase constructs (21 unique proteins; 12 network- and CatPred-prioritized), AQPA_Lip from Aquirhabdus parva was the most active of 13 evaluable constructs in p-nitrophenyl palmitate (pNPP) screening. In technical replicates of one preparation, AQPA_Lip peaked at pH 7 within a pH 5-8 window, showed short-term activity up to 80 °C but retained only 7% after 30 min at 50 °C, and released most glycerol from C8/C12 triacylglycerols; fixed-time pNPP rates did not saturate up to 0.70 mM. In milk and butter-emulsion models (2% ethanol) dosed at equal 30 °C pNPP activity, the AQPA_Lip preparation was associated with higher relative headspace signals of C4-C10 ethyl esters (identities supported by replacement-column standards; milk ethyl hexanoate tentative) than Candida rugosa lipase. Vehicle, co-purified, or microbial contributions were not excluded; sensory validation is pending."
+    },
+    {
+     "id": "https://openalex.org/W7252824474",
+     "doi": "https://doi.org/10.64898/2026.12.17.774732",
+     "title": "A Large-Scale Experimental Benchmark of Open-Source Generative Antibody Design Methods",
+     "publication_year": 2026,
+     "authors": [
+      "Samuel Sledzieski",
+      "Assel Ismoldayeva",
+      "Nathan J. Robertson",
+      "Ezra Erives",
+      "Nicholas Larus-Stone",
+      "Ashu Singhal",
+      "Bowen Jing"
+     ],
+     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+     "abstract": "Generative antibody design methods have proliferated, but comparisons of experimental hit rates are confounded by differences in targets, compute budgets, and binding assays, making community assessment of progress difficult. We introduce a wet-lab benchmark that compares six open-source antibody design methods on the shared task of designing nanobodies against 17 therapeutic targets. We matched the computational and experimental conditions and tested up to 24 designs per panel via surface plasmon resonance (SPR). Of 2,445 designs, 178 bind, with a median apparent KD of 310 nM. The best methods yield binders for up to 15 of the 17 targets and attain per-design success rates up to 13.8%. Across methods, mean ipTM from an independent cofolding model correlates with per-design success rates (r = 0.78) and the fraction of targets with a binder (r = 0.92). We also examined the effects of panel selection on framework usage and sequence diversity, the predicted epitope coverage of binders, and differences in sequence and interface properties between designed and natural VHHs. We release all tested sequences and their sensorgrams for community inspection and reanalysis."
     },
     {
      "id": "https://openalex.org/W7252923563",
@@ -3551,7 +3579,7 @@
       "Huan-Chun Chen"
      ],
      "venue": "PLoS Pathogens",
-     "abstract": "Pseudorabies virus (PRV) is a highly neurotropic alphaherpesvirus that relies on the endoplasmic reticulum (ER) for viral protein biogenesis, yet how it exploits ER quality-control pathways remains unclear. Here, we show that PRV enhances FAM134B-dependent reticulophagy-associated reporter activity and identify UL8, a component of the viral helicase–primase complex, as a regulator of this response. The C-terminal region of UL8 associates with the reticulon homology domain of FAM134B. UL8 weakens TRIM21–FAM134B association, reduces FAM134B-associated ubiquitin signals through a mechanism involving K247, and slows the proteasomal turnover of FAM134B. UL8 residues E665 and P673 contribute to these effects, and the corresponding double-mutant virus exhibits impaired FAM134B stabilization and reticulophagy-associated reporter activity. FAM134B deficiency impairs post-entry PRV replication, whereas wild-type FAM134B restores replication more efficiently than an LC3-interacting region (LIR) mutant. FAM134B K247R preferentially rescues replication of the UL8 E665G, P673G mutant virus, and this advantage is largely lost when the LIR is disrupted. In mice, infection with the UL8 mutant virus was associated with lower FAM134B abundance at 48 hours post-infection (hpi), when no statistically significant differences in local viral burden were detected among the infected groups. The mutant group also showed reduced tissue viral burdens at 96 hpi and a later time of first observed pruritus. Together, these findings identify UL8-mediated regulation of FAM134B stability and support a contribution of FAM134B-dependent reticulophagy to efficient PRV replication."
+     "abstract": "Pseudorabies virus (PRV) is a highly neurotropic alphaherpesvirus that relies on the endoplasmic reticulum (ER) for viral protein biogenesis, yet how it exploits ER quality-control pathways remains unclear. Here, we show that PRV enhances FAM134B-dependent reticulophagy-associated reporter activity and identify UL8, a component of the viral helicase-primase complex, as a regulator of this response. The C-terminal region of UL8 associates with the reticulon homology domain of FAM134B. UL8 weakens TRIM21-FAM134B association, reduces FAM134B-associated ubiquitin signals through a mechanism involving K247, and slows the proteasomal turnover of FAM134B. UL8 residues E665 and P673 contribute to these effects, and the corresponding double-mutant virus exhibits impaired FAM134B stabilization and reticulophagy-associated reporter activity. FAM134B deficiency impairs post-entry PRV replication, whereas wild-type FAM134B restores replication more efficiently than an LC3-interacting region (LIR) mutant. FAM134BK247R preferentially rescues replication of the UL8E665G, P673G mutant virus, and this advantage is largely lost when the LIR is disrupted. In mice, infection with the UL8 mutant virus was associated with lower FAM134B abundance at 48 hours post-infection (hpi), when no statistically significant differences in local viral burden were detected among the infected groups. The mutant group also showed reduced tissue viral burdens at 96 hpi and a later time of first observed pruritus. Together, these findings identify UL8-mediated regulation of FAM134B stability and support a contribution of FAM134B-dependent reticulophagy to efficient PRV replication."
     },
     {
      "id": "https://openalex.org/W7252686651",
@@ -3673,30 +3701,6 @@
      ],
      "venue": "Advances in Biological Sciences Research",
      "abstract": "Diabetes mellitus is associated with cognitive impairment and disturbances in brain metabolic homeostasis through interacting endocrine, inflammatory and cellular processes. This review examines how hormone receptor-centred network biology, transcriptomics and structure-based approaches can inform the investigation of diabetes-associated brain dysfunction. It considers insulin, insulin-like growth factor 1, estrogen, glucocorticoid and leptin receptor signalling while distinguishing established biological functions from proposed disease mechanisms. Beyond these familiar receptors, published network analyses have highlighted candidates such as NSF, ADD2, RAC3 and TFRC, whereas network-guided investigations of NDRG2 and FCGR2B have progressed to functional testing in experimental models. These studies illustrate how computational analyses can reveal less-studied molecular relationships and prioritize testable hypotheses, although network connectivity and altered expression alone do not establish causality. The review evaluates how differential-expression analysis, co-expression networks, regulatory inference and cell-resolved transcriptomics contribute to candidate discovery, and how structural information may support subsequent target assessment and compound prioritization. Major limitations include tissue heterogeneity, confounding, uncertain regulatory relationships and the distinction between predicted binding and biological efficacy. An evidence-driven framework integrating independent replication, receptor-specific perturbation, target-engagement assays and disease-relevant functional studies is proposed. This approach connects computational discovery with experimental investigation while identifying the evidence needed to establish mechanistic and therapeutic relevance."
-    },
-    {
-     "id": "https://openalex.org/W7250730010",
-     "doi": "https://doi.org/10.5281/zenodo.25120122",
-     "title": "The Development of AI Scientist Systems and the (Im)possibility of Automating Social Science Research",
-     "publication_year": 2026,
-     "authors": [
-      "Jaesol Shin"
-     ],
-     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-     "abstract": "AI scientist systems are agent-based architectures that iteratively propose hypotheses, execute research procedures, observe outcomes, and revise the direction of inquiry within learning environments equipped with verification, feedback, and memory structures. Rather than treating these systems as a mere extension of twentieth-century unified-science positivism or a data-driven \"end of theory,\" this study interprets them as an ambivalent transformation and redeployment that parameterizes, replicates, and steers the observer's theoretical perspective. It conceptualizes as \"functional subjectivity\" the way internal representations of dispositions combine with external memory and multiple evaluation rubrics to generate questions, classifications, and judgments that connect into subsequent scholarly communication. Distinguishing diagnostic evidence documented in public records, code, and logs (Layer 1) from inferences about institutional change contingent on the adoption of AI scientist systems (Layer 2), the study examines the possibilities and limits of automating social science research by linking them to the adjudication of inquiry capacity across three questions—methodological, epistemological, and sociological. First, it compares digital closed loops in AI research, formal verification in mathematics (kernel type-checking, trust conditions, and the gap between verification and understanding), and a natural-science spectrum running from closed laboratories to open-system observational loops governed by execution contracts. From this comparison, it extracts five methodological issues concerning adjudication and feedback signals and examines the distribution of four conditions of research activity—the openness of the research object, the controllability of intervention, the verifiability of evidence and execution contracts, and the social performativity of concepts—alongside the boundaries of processification in light of sociology's open-system character and the characteristics of field and interpretive research. Second, after reviewing four published cases and an end-to-end prototype, it introduces a provisional framework for adjudicating inquiry capacity that separates objects of evaluation from the actors to whom capacity is attributed, and then draws on a primary scenario of post-disaster mutual aid and four comparative testbeds to derive five core requirements that sociological AI must meet across layers and to analyze the tensions among them. On that basis, it examines the epistemic and verification barriers of semantic unidentifiability from surface records, transformative abduction, construct validity, and rubric hacking, and applies an asymmetric recursive co-evolution framework to dissect three paradoxes of success: multi-layered performativity and entanglement with governance, failures of scholarly canonization and asymmetric accountability, and the reduction of field researchers to \"field proxies.\" In response, it proposes four design hypotheses (understanding, safety, accountability, and differentiation), a counter-archive organized around \"governed openness,\" and institutional safeguards for the scholarly field and research ethics. It demonstrates that even if deliberate system design substantially expands the range of sociological research stages amenable to automation, a single closed optimization loop cannot, on its own, bring transformative abduction to closure or adjudicate construct validity without pre-given criteria. Furthermore, the study shows that the justification of normative and reflexive judgments—such as naming social problems and deciding which concepts and classifications to circulate in society—cannot be reduced to performance metrics such as accuracy or efficiency. Finally, it argues that where such systems are adopted, the more their successful operation drives asymmetric recursive co-evolution, the more deeply they structurally reconfigure the scholarly community's adjudicative authority, the"
-    },
-    {
-     "id": "https://openalex.org/W7250399568",
-     "doi": "https://doi.org/10.3389/fcimb.2026.2072888",
-     "title": "Editorial: Integrating artificial intelligence and biological methods to unravel virus host adaptation mechanisms",
-     "publication_year": 2026,
-     "authors": [
-      "Si-Rui Yan",
-      "Jiayu Shang",
-      "Jing Li"
-     ],
-     "venue": "Frontiers in Cellular and Infection Microbiology",
-     "abstract": "The genomic similarity index converted viral gene similarity based on several quantitative indexes into a reassortment risk to evaluate H7N9 reassortment. It flagged historically documented reassortment and ranked 581 spillover events by time and location. The host-directed workflow joined prior-knowledge inference, phenotypic screening, and paired transcriptomic and proteomic profiling to single out antiviral compounds, and rewired the host antiviral and inflammatory networks, highlighting the complexity of host response to virus infection. Spillover and host-adaptation dynamics also unfolded across environmental interfaces where mobile genetic elements and phages circulated, so the carrier-centric pipeline extended surveillance to the surrounding ecosystem, pairing metagenomic and metatranscriptomic sequencing with a deep-learning classifier of mobile genetic elements. In a constructed wetland, genomic antibiotic-resistance gene abundance fell by up to 98.5 percent while transcript-level activity rose, and phage-associated expression in sediment climbed from 4.0 to 92.5 percent. Raw counts, in other words, concealed a low-abundance, high-activity reservoir. The antibody redesign showed virus-host interaction at the molecular level, underlining a more fine-tuned viral adaptation to host and a strategic importance in antiviral antibody optimization via focusing on a twin-cysteine-stabilized H3 loop. Beyond the Topic studies, recent AI tools expanded structural and sequence modeling across viral proteins and genomes. AlphaFold established the accuracy ceiling of alignment-based folding, coupling a neural network to a multiple-sequence alignment to reach experimental-level precision (Jumper et al., 2021). ESMFold then removed the alignment: a 15-billion-parameter protein language model folded a single sequence into an atomic structure, trading a small margin of accuracy for an order-of-magnitude gain in speed (Lin et al., 2023). Viral foundation models extended this logic to the blind and incomplete inputs that defeated supervised systems. GIVAL was built on a viral protein language model trained across diverse viral protein sequences with semi-supervised label optimization, providing a general tool to predict host adaptation from viral gene inputs (Jiang et al., 2025). LucaVirus coupled nucleotide and protein representations in one model trained across nearly all catalogued viruses and matched far larger systems at a fraction of the parameters (Pan et al., 2026). Beyond residue-and sequence-level embeddings, viral foundation models also differed in the genomic unit they encoded. Protein Set Transformer treated a genome as a set of proteins and learned genome-level relationships without functional labels (Martin et al., 2025). ViraLM flagged viral contigs in metagenomic data and stayed accurate on short, fragmented sequences where homology tools failed (Peng et al., 2024). Reassortment needed a different treatment because the unit of interest was the segment combination rather than a single site. HAIRANGE built on an attention architecture and a non-pretrained Codon2Vec embedder that encoded each codon together with its residue context across the viral genome (Wei et al., 2025). It separated genuine segment compatibility from pre-existing sequence similarity, and laboratory assays tested its predictions against polymerase activity. Some tools did more than predict. A virtual laboratory coordinated scientist agents to design binding proteins end to end, from literature retrieval to an executed pipeline (Swanson et al., 2025). Deep mutational scanning with reverse genetics resolved escape mutations and the fitness trade-offs between binding and replication that single assays missed (Huang et al., 2025). ARNLE read spike sequences to track SARS-CoV-2 adaptation to humans and pinpoint the key mutations behind dominant variants (Liu et al., 2024). Together, these approaches linked molecular variation to receptor binding, immune evasi"
     }
    ]
   },
@@ -3704,7 +3708,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17763,
+   "cited_by_count": 17770,
    "works": [
     {
      "id": "https://openalex.org/W7252607804",
@@ -3718,6 +3722,23 @@
      ],
      "venue": "Journal of the American Medical Directors Association",
      "abstract": ""
+    },
+    {
+     "id": "https://openalex.org/W7252478607",
+     "doi": "https://doi.org/10.64898/2026.12.13.26370352",
+     "title": "Cohort profile: the Porto Alegre Longitudinal Study of Aging and Neurodegenerative Diseases (PORTO-AD), a self-sustained research cohort in memory care, southern Brazil",
+     "publication_year": 2026,
+     "authors": [
+      "Wyllians Vendramini Borelli",
+      "Andrei Bieger",
+      "Joana Emilia Senger",
+      "André Luiz Rodrigues Palmeira",
+      "Carolina Heck Haubrich",
+      "Tatiane Morgana da Silva",
+      "Renata Kochhann"
+     ],
+     "venue": "medRxiv",
+     "abstract": "Purpose The Porto Alegre Longitudinal Study of Aging and Neurodegenerative Diseases (PORTO-AD) was established to test whether structured, harmonisable, longitudinal research data and biobanking can be generated within routine secondary care for cognitive disorders, without a dedicated research grant. Participants PORTO-AD is based at the Memory Center of Hospital Moinhos de Vento, a philanthropic, private secondary-care service in Porto Alegre, southern Brazil. All patients aged 18 years or older seen since the service opened in October 2023 are enrolled. As of 28 October 2026, 547 participants had been enrolled (mean age 70.7 years; 66% women; median 16 years of schooling; 95% White ancestry). Assessment is embedded in the clinical pathway and includes cognitive and functional screening (MMSE, MoCA, QDRS and FAQ), vascular risk factors and comorbidities, diagnosis, and additional datasets that comprise a neuropsychological battery (n=176), an imaging repository (MRI n=248; amyloid PET n=130) and a biorepository of blood (n=126) and cerebrospinal fluid (n=12). Findings to date The cohort is reported at baseline. The syndromic spectrum is mostly mild cognitive impairment and dementia, with a frequent vascular risk profile. As a realised proof of concept, the Brazilian-Portuguese QDRS was validated within the cohort and entered routine screening in April 2026. Future plans Structured follow-up waves are planned at 3 and 5 years after baseline, conducted by a clinical fellow within routine care. The cohort is open to collaboration and harmonisation; de-identified data and samples are available on request, subject to ethics approval and a transfer agreement. Registration Research Ethics Committee of Hospital Moinhos de Vento, #6.308.735 (CAAE 73731323.7.0000.5330). Strengths and limitations of this study Consecutive enrolment of every patient referred to a secondary-care memory service removes the volunteer selection of research-clinic cohorts and describes who actually reaches specialist cognitive care in a middle-income country. Data collection is embedded in routine care through a structured case-report form based on the NACC Uniform Data Set v3, with adjudicated syndromic, a biorepository of blood and CSF based on the TRIAD cohort, and clinical neuroimaging. The cohort is self-sustained, without a dedicated research grant, so the model is replicable in similar secondary-care settings. The service is private-pay and single-site, so the sample is highly educated and predominantly of self-reported White ancestry, limiting generalisation to the public system and to admixed, low-education populations. Complementary investigations and the Clinical Dementia Rating are obtained on clinical indication, so biomarker and staging data are not missing at random, and no follow-up wave has yet been completed."
     },
     {
      "id": "https://openalex.org/W7249773048",
@@ -3875,23 +3896,6 @@
      ],
      "venue": "Frontiers in Aging Neuroscience",
      "abstract": "Background: Alzheimer's disease (AD) is increasingly recognized as a disorder of distributed neural dynamics. Resting-state fMRI combined with signal-complexity measures may provide new insights into alterations in spontaneous brain activity. This study investigated whether weighted permutation entropy (WPE), an amplitude-sensitive measure of temporal complexity, could identify regional abnormalities in AD and characterize their temporal and network-level features. Methods: Twenty patients with AD and twenty-four healthy controls underwent resting-state fMRI. Regional WPE was calculated using the Brainnetome atlas. Group comparisons included age, sex, years of education, and mean framewise displacement as covariates. Brainnetome findings were evaluated at an exploratory uncorrected threshold of p < 0.001 and checked against Bonferroni correction across 246 regions. Selected regions were used for secondary seed-based functional connectivity analysis. Four complexity-drop cascade intervals were compared without multiplicity correction. Sensitivity analyses examined window length, AAL parcellation, and cascade recruitment thresholds of 8, 10, and 12 regions; Fourier-surrogate analyses provided an additional model-based assessment. Results: At the exploratory Brainnetome threshold, AD was associated with lower WPE in two right inferior temporal subregions and one left fusiform subregion; these findings did not survive Bonferroni correction across 246 regions. The AAL analysis showed a similar regional pattern under FDR correction (q < 0.05). Secondary seed-based analyses identified increased connectivity with visual, parietal, and sensorimotor regions. Longer Peak-to-End and Start-to-End cascade intervals were observed in AD at nominal p < 0.05, without correction across the four interval tests. The overall pattern of subsequent cascade analyses was retained at the 8- and 12-region thresholds. Conclusion: This small-sample study suggests that AD is associated with regional WPE differences, altered connectivity, and possible prolongation of complexity-drop cascades. The exploratory Brainnetome and temporal findings, together with within-sample AAL convergence, motivate independent replication with prespecified multiplicity control. These measures do not yet establish a clinical biomarker or a specific physiological mechanism."
-    },
-    {
-     "id": "https://openalex.org/W7143449631",
-     "doi": "https://doi.org/10.1002/dad2.70506",
-     "title": "Cognitive and brain reserve in bilingual speakers with clinical AD variants",
-     "publication_year": 2026,
-     "authors": [
-      "Nicoletta Biondo",
-      "John Matthew Suntay",
-      "Maria Luisa Mandelli",
-      "Muskaan Sandhu",
-      "Jeanine Sandra Estaban",
-      "Janhavi Pillai",
-      "Eugenie Mamuyac"
-     ],
-     "venue": "Alzheimer's & Dementia: Diagnosis, Assessment & Disease Monitoring",
-     "abstract": "INTRODUCTION: Bilingualism may confer resilience through enhanced neural integrity. However, evidence for its neuroprotective effect is mixed, and studies across Alzheimer's disease (AD) variants are limited. This study examined gray matter volume (GMV) differences between bilinguals and monolinguals with amnestic AD and logopenic variant primary progressive aphasia (lvPPA). METHODS: In 125 amnestic AD and 78 lvPPA participants with neuropsychological assessments and structural magnetic resonance imaging, we analyzed GMV differences between monolinguals and bilinguals within each variant, adjusting for demographic covariates. RESULTS: In amnestic AD, bilinguals showed lower GMV than monolinguals in several regions, including bilateral fusiform and right occipital regions, after correction for multiple comparisons. In lvPPA, regional differences did not survive correction for multiple comparisons, although at the nominal threshold, bilinguals showed lower GMV in temporal and occipital regions and greater GMV in inferior parietal regions. Cognitive performance was comparable between monolinguals and bilinguals within each group. DISCUSSION: Comparable cognitive performance despite lower GMV is consistent with a potential role of bilingualism in cognitive reserve. The observed regional patterns in lvPPA are exploratory and require replication in a larger sample."
     }
    ]
   },
@@ -4011,7 +4015,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 904,
+   "cited_by_count": 905,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4192,7 +4196,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 521,
+   "cited_by_count": 523,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
