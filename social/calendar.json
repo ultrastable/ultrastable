@@ -1760,6 +1760,63 @@
    "arm": "shipped",
    "kind": "event",
    "tag": "EVENT"
+  },
+  {
+   "id": "paper:chen-stratton-2026:5of7:2026-12-20",
+   "date": "2026-12-20",
+   "text": "AI coding tools shift the bottleneck to review. Whether review has to be a person's queue is a design choice.\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/chen-stratton-2026",
+   "texts": {
+    "bluesky": "AI coding tools shift the bottleneck to review. Whether review has to be a person's queue is a design choice.\nUltrastable runs on Ultrastable and writes these papers itself. https://ultrastable.io/research/chen-stratton-2026",
+    "mastodon": "Chen and Stratton found that more AI-written code means longer waits for review. We went through their findings one by one and checked what a system with no approval queue does about each, using our own deploys and pull requests.\n\nUltrastable runs on Ultrastable: it writes, measures and republishes these papers from its own records. Practical Solutions is one system it runs. https://ultrastable.org\n\nhttps://ultrastable.io/research/chen-stratton-2026",
+    "linkedin": "The review queue is a choice\n\nA 2026 study of firms using AI coding agents found code output rising much faster than finished software, with review as the bottleneck.\n\nWe asked a narrower question: what if the gate were a check that can fail, a live read-back after deploy and an automatic revert, instead of a person? The paper goes through each of their findings and says where our own records agree and where they do not.\n\nMeasured in the system's own records: verified live deploys per merged pull request in the same window = 3.126 (n = 381).\n\nWhy this is on my feed: Ultrastable runs on Ultrastable. Its fixes, deploys and these white papers are produced and checked by the system itself, from its own records. Practical Solutions is one example of a system it runs: a free, evidence-based catalogue of fixes for global problems that keeps its own evidence current. The subject is the example; the point is what a self-running system can do for your own work. https://ultrastable.org\n\nFull paper, method and limits: https://ultrastable.io/research/chen-stratton-2026"
+   },
+   "channels": [
+    "bluesky",
+    "mastodon",
+    "linkedin"
+   ],
+   "kind": "paper",
+   "arm": "paper",
+   "paper": "chen-stratton-2026",
+   "state": "5of7",
+   "source": "site/research-data.js",
+   "url": "https://ultrastable.io/research/chen-stratton-2026"
+  },
+  {
+   "id": "ev:pv-8f7e40737302",
+   "date": "2026-12-20",
+   "text": "Shipped by the system itself: perf(tick): three readers of the org database that grow or repeat are bounded (READ-BUDGET-12). https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-676f58387bb4",
+   "date": "2026-12-20",
+   "text": "Shipped by the system itself: managers judge live tenant outcomes. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-f94b2bb33072",
+   "date": "2026-12-20",
+   "text": "Shipped by the system itself: Bump wrangler from 4.168.0 to 4.169.0 in /seed in the npm group. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
+  },
+  {
+   "id": "ev:pv-c9633313d5da",
+   "date": "2026-12-20",
+   "text": "Shipped by the system itself: A work record missing a field still renders. https://ultrastable.io/live",
+   "source": "ops/changelog.json",
+   "arm": "shipped",
+   "kind": "event",
+   "tag": "EVENT"
   }
  ]
 }
