@@ -4,86 +4,86 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": false,
    "value": 0.769
   },
   "owner_interventions": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": true,
    "value": 0
   },
   "research_in_code": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": false,
    "value": 0.673
   },
   "second_loop_keep_rate": {
-   "at": "2026-12-20T12:09:35Z",
-   "ok": true,
-   "value": 0.267
+   "at": "2026-12-21T15:11:01Z",
+   "ok": false,
+   "value": 0.233
   },
   "self_shipping": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": false,
    "value": 0.0
   },
   "spec_quality": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": false,
-   "value": 0.667
+   "value": 0.333
   },
   "spend": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": false,
-   "value": 1.923
+   "value": 2.693
   },
   "stalled_clocks": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": false,
-   "value": 6
+   "value": null
   },
   "survival_levels": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": true,
    "value": 3
   },
   "ui_findings": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": true,
    "value": 730
   },
   "value": {
-   "at": "2026-12-20T12:09:35Z",
+   "at": "2026-12-21T15:11:01Z",
    "ok": true,
-   "value": 26.001
+   "value": 18.567
   }
  },
  "readiness": {
-  "bounds": 0.6,
+  "bounds": 0.533,
   "horizon": 1.0,
-  "learning": 0.633,
-  "score": 38
+  "learning": 0.617,
+  "score": 33
  },
  "scopes": {
   "platform": {

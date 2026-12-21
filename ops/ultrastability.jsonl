@@ -52282,3 +52282,43 @@
 {"at": "2026-12-20T12:09:35Z", "ev": "reading", "ok": false, "seq": 52281, "unmeasured": true, "value": null, "var": "portfolio-board:value"}
 {"after": 7, "at": "2026-12-20T12:09:35Z", "before": 1, "consulted": ["cost-guard", "tick-heartbeat"], "ev": "step", "id": "spend-s3-2026-12-20T12:09:35Z", "idx": 0, "kind": "param", "n": 1317, "prediction": "criticality.cost within bounds within 3 ticks", "search": true, "seq": 52282, "value": 1.923, "var": "spend", "what": "search: chain.max_runs_per_day = 7 (untried in this episode)"}
 {"at": "2026-12-20T12:09:35Z", "ev": "dispersed", "fn": "doctrine/spinoff.json::budget.max_requests_per_app_per_day", "held_by": "pending blindspot:spend-s3-2026-12-19T12:29:40Z", "seq": 52283, "var": "blindspot:spend"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52284, "value": 2.693, "var": "spend"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": true, "seq": 52285, "value": 1.0, "var": "deploy_health"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": true, "seq": 52286, "value": 0, "var": "claims_drift"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": true, "seq": 52287, "value": 18.567, "var": "value"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52288, "unmeasured": true, "value": null, "var": "stalled_clocks"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": true, "seq": 52289, "value": 0, "var": "ui_findings"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": true, "seq": 52290, "value": 1.0, "var": "happy_paths"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": true, "seq": 52291, "value": 730, "var": "unattended_horizon"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52292, "value": 0.0, "var": "self_shipping"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": true, "seq": 52293, "value": 0, "var": "owner_interventions"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52294, "value": 0.233, "var": "second_loop_keep_rate"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52295, "value": 0.333, "var": "spec_quality"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52296, "value": 0.673, "var": "research_in_code"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52297, "value": 0.769, "var": "lessons_enforced"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": true, "seq": 52298, "value": 3, "var": "survival_levels"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52299, "value": 53.86, "var": "access-check:spend"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52300, "unmeasured": true, "value": null, "var": "access-check:claims_drift"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52301, "value": 0.0, "var": "access-check:value"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52302, "value": 53.86, "var": "air-quality:spend"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52303, "unmeasured": true, "value": null, "var": "air-quality:claims_drift"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52304, "value": 0.0, "var": "air-quality:value"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52305, "value": 2.693, "var": "blindspot:spend"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52306, "unmeasured": true, "value": null, "var": "blindspot:claims_drift"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": true, "seq": 52307, "value": 2.02, "var": "blindspot:value"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52308, "value": 53.86, "var": "country-snapshot:spend"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52309, "unmeasured": true, "value": null, "var": "country-snapshot:claims_drift"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52310, "value": 0.0, "var": "country-snapshot:value"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52311, "value": 53.86, "var": "free-tier-meter:spend"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52312, "unmeasured": true, "value": null, "var": "free-tier-meter:claims_drift"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52313, "unmeasured": true, "value": null, "var": "free-tier-meter:value"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52314, "unmeasured": true, "value": null, "var": "loop-ledger:spend"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52315, "unmeasured": true, "value": null, "var": "loop-ledger:claims_drift"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52316, "unmeasured": true, "value": null, "var": "loop-ledger:value"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52317, "value": 53.86, "var": "numbers-board:spend"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52318, "unmeasured": true, "value": null, "var": "numbers-board:claims_drift"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52319, "unmeasured": true, "value": null, "var": "numbers-board:value"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52320, "value": 53.86, "var": "portfolio-board:spend"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52321, "unmeasured": true, "value": null, "var": "portfolio-board:claims_drift"}
+{"at": "2026-12-21T15:11:01Z", "ev": "reading", "ok": false, "seq": 52322, "unmeasured": true, "value": null, "var": "portfolio-board:value"}
+{"after": 12000, "at": "2026-12-21T15:11:01Z", "before": 20000, "consulted": ["cost-guard"], "ev": "step", "id": "blindspot:spend-s4-2026-12-21T15:11:01Z", "idx": 0, "kind": "param", "n": 1213, "prediction": "tenant.spend_vs_budget within bounds within 3 ticks", "search": true, "seq": 52323, "value": 2.693, "var": "blindspot:spend", "what": "search: budget.max_requests_per_app_per_day = 12000 (untried in this episode)"}
