@@ -7,7 +7,7 @@
   "ledger": "ops/ultrastability.jsonl",
   "item_prefix": "Q-ULTRA",
   "patience_ticks": 2,
-  "settle_ticks": 3,
+  "settle_ticks": 4,
   "scopes": {
     "platform": {
       "status": "running",
@@ -504,7 +504,7 @@
             "executor",
             "criticality-loop"
           ],
-          "why": "FREELY-ADAPTIVE-1 (Pérez López, Organizational Theory: A Cybernetic Approach, IESE WP 5, 1974): an organization survives only if it is effective, attractive and consistent at once; one level alone buys time until it needs more to motivate its members than it obtains. Read by foundation/freeadapt.py.",
+          "why": "FREELY-ADAPTIVE-1 (P\u00e9rez L\u00f3pez, Organizational Theory: A Cybernetic Approach, IESE WP 5, 1974): an organization survives only if it is effective, attractive and consistent at once; one level alone buys time until it needs more to motivate its members than it obtains. Read by foundation/freeadapt.py.",
           "ladder": [
             {
               "kind": "item",
