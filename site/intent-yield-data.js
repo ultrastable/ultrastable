@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-20T13:36:33Z",
+ "at": "2026-12-21T16:59:57Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
-  "settled": 27,
-  "kept_share": 0.963,
+  "settled": 36,
+  "kept_share": 0.972,
   "holding_share": 0.915,
   "restated_share": 0.067,
   "attention_s_per_kept": 11.2,
   "verdicts": {
    "broken": 2,
-   "holding": 28,
-   "kept": 26,
+   "holding": 19,
+   "kept": 35,
    "restated": 3,
    "unmeasured": 45
   }
@@ -686,7 +686,7 @@ export const INTENT_YIELD = {
    "title": "Every failure mode is audited and every finding is taken by the queue",
    "date": "2026-11-21",
    "source": "agents/AGENTS.md:55",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 8.0,
    "probes": [
     "python3 -m foundation failure_audit --check"
@@ -712,7 +712,7 @@ export const INTENT_YIELD = {
    "title": "The owner's words are the input; what stays true is the output",
    "date": "2026-11-21",
    "source": "agents/AGENTS.md:50",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 5.2,
    "probes": [
     "python3 -m foundation intentyield --check"
@@ -726,7 +726,7 @@ export const INTENT_YIELD = {
    "title": "Find another path before asking; the information is already held",
    "date": "2026-11-21",
    "source": "agents/AGENTS.md:211",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 9.6,
    "probes": [
     "python3 -m foundation pathfinder --check"
@@ -740,7 +740,7 @@ export const INTENT_YIELD = {
    "title": "Ultrastable runs its own R&D and publishes its own white papers; Ashby's mechanism is code",
    "date": "2026-11-21",
    "source": "agents/AGENTS.md:91",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 11.2,
    "probes": [
     "python3 -m foundation research --check"
@@ -778,7 +778,7 @@ export const INTENT_YIELD = {
    "title": "Only behaviour counts; no illusion of productivity",
    "date": "2026-11-21",
    "source": "agents/AGENTS.md:202",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 14.8,
    "probes": [
     "python3 -m foundation substance --check"
@@ -804,7 +804,7 @@ export const INTENT_YIELD = {
    "title": "The template is code only",
    "date": "2026-11-21",
    "source": "agents/AGENTS.md:24",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 12.0,
    "probes": [
     "python3 -m foundation template --check"
@@ -818,7 +818,7 @@ export const INTENT_YIELD = {
    "title": "Time and iteration are part of the system; a snapshot hides what a series shows",
    "date": "2026-11-21",
    "source": "agents/AGENTS.md:49",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 19.6,
    "probes": [
     "python3 -m foundation temporal --check"
@@ -832,7 +832,7 @@ export const INTENT_YIELD = {
    "title": "Thought leadership is a loop: every paper becomes posts that carry the hook",
    "date": "2026-11-21",
    "source": "agents/AGENTS.md:92",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 26.0,
    "probes": [
     "python3 -m foundation thought --check"
@@ -846,7 +846,7 @@ export const INTENT_YIELD = {
    "title": "A year unattended is simulated, not asserted; the system does what it says",
    "date": "2026-11-21",
    "source": "agents/AGENTS.md:95",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 16.8,
    "probes": [
     "python3 -m foundation saydo --check",
@@ -1554,6 +1554,11 @@ export const INTENT_YIELD = {
    "at": "2026-12-20T13:36:33Z",
    "holding_share": 0.915,
    "kept_share": 0.963
+  },
+  {
+   "at": "2026-12-21T16:59:57Z",
+   "holding_share": 0.915,
+   "kept_share": 0.972
   }
  ],
  "predictions": []
