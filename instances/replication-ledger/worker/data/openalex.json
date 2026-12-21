@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-20T11:09:00.097Z",
+ "generated_at": "2026-12-21T13:31:39.958Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6858,
+   "cited_by_count": 6860,
    "works": [
     {
      "id": "https://openalex.org/W7251795075",
@@ -318,7 +318,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1265,
+   "cited_by_count": 1267,
    "works": [
     {
      "id": "https://openalex.org/W7252599165",
@@ -475,7 +475,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4116,
+   "cited_by_count": 4118,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -628,7 +628,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 43691,
+   "cited_by_count": 43712,
    "works": [
     {
      "id": "https://openalex.org/W7252288889",
@@ -780,7 +780,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 23163,
+   "cited_by_count": 23171,
    "works": [
     {
      "id": "https://openalex.org/W7251055732",
@@ -933,7 +933,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4491,
+   "cited_by_count": 4498,
    "works": [
     {
      "id": "https://openalex.org/W7252496631",
@@ -1095,7 +1095,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1596,
+   "cited_by_count": 1597,
    "works": [
     {
      "id": "https://openalex.org/W7223784508",
@@ -1256,7 +1256,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6712,
+   "cited_by_count": 6715,
    "works": [
     {
      "id": "https://openalex.org/W7251839079",
@@ -1635,7 +1635,7 @@
       "Xinxin Liu",
       "Chunguang Qiu"
      ],
-     "venue": "PubMed",
+     "venue": "Asia Pacific Journal of Clinical Nutrition",
      "abstract": "BACKGROUND AND OBJECTIVES: Several epidemiological studies investigating the association between dietary vitamin E intake and the risk of lung cancer have demonstrated inconsistent results. Hence, a meta-analysis was conducted to summarise evidence of the association of dietary vitamin E intake with the risk of lung cancer. METHODS AND STUDY DESIGN: In this meta-analysis, a systematic literature search of PubMed and Web of Science was conducted to identify relevant studies published from 1955 to April 2015. If p<0.05 or I2 >50%, a random effect model was used to estimate overall relative risks (RRs) and 95% confidence intervals (CIs). Otherwise, a fixed effect model was applied. Publication bias was estimated using the funnel plot and Egger's test. The doseresponse relationship was assessed using the method of restricted cubic splines with 4 knots at percentiles 5, 35, 65, and 95 of the distribution. RESULTS: The pooled RR of lung cancer for the highest versus lowest categories of dietary vitamin E intake was 0.84 (95% CI=0.76-0.93). With every 2 mg/d increase in dietary vitamin E intake, the risk of lung cancer statistically decreased by 5% (RR=0.95, 95% CI =0.91-0.99, plinearity=0.0237). CONCLUSIONS: Our analysis suggests that higher dietary vitamin E intake exerts a protective effect against lung cancer."
     },
     {
@@ -1918,7 +1918,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7067,
+   "cited_by_count": 7071,
    "works": [
     {
      "id": "https://openalex.org/W7225778501",
@@ -2105,7 +2105,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5602,
+   "cited_by_count": 5603,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2286,7 +2286,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11707,
+   "cited_by_count": 11709,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2458,7 +2458,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4525,
+   "cited_by_count": 4526,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2760,7 +2760,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2778,
+   "cited_by_count": 2779,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2838,7 +2838,7 @@
      "title": "Cohort Profile: Kenya Life Panel Survey",
      "publication_year": 2026,
      "authors": [
-      "Hsu, Eric ; Miguel, Edward ; Ochieng, Eric ; Walker, Michael",
+      "Eric Hsu",
       "Edward A. Miguel",
       "Eric Ochieng",
       "Michael Walker"
@@ -3080,7 +3080,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 18192,
+   "cited_by_count": 18203,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3092,7 +3092,7 @@
       "Tanzilal Mustaqim",
       "Sri Hidayati"
      ],
-     "venue": "Statistics Optimization & Information Computing",
+     "venue": "Statistics, Optimization & Information Computing",
      "abstract": "High spatial variation is shown in East Java Open Unemployment Rates (OUR) variables, and there is a nonlinear relation with Regional Minimum Wages and Average Years of Schooling. However, two key features are often excluded from standard regression models, which are expressed policy thresholds and spatial dependency effects. They are excluded for a specific reason, namely that selecting knot locations jointly with the spatial parameter is a non-convex search that standard spatial packages do not implement, so that threshold locations in the regional policy literature are conventionally fixed at round numbers rather than estimated from the data. To address these challenges, this work introduces the Spatial Truncated Autoregressive Regression Spline (STARS) model that combines truncated spline flexibility to enable nonlinearities with a spatial autoregressive structure to measure regional dependence across regions. Knot locations are chosen using Generalized Cross Validation, but with the stipulation that candidate knots cannot occur in sufficiently sparse intervals, and parameters are estimated by concentrated Generalized Least Squares on the spatially filtered response. The analysis pools 2024 and 2025 data for the 38 regencies and cities of East Java into an estimation sample of 76 region year observations with a common year effect, and the spatial dependence is modeled by a row standardized weight matrix consisting of 5-nearest-neighbour. Two policy variables retain a threshold. The regional minimum wage bends upward at 20.2% above the provincial median, where the total effect of a wage increase rises from +0.44 to +2.12 percentage points, and average years of schooling bends at 7.97 years, where the total effect falls from +0.59 percentage points to a value indistinguishable from zero. The spatial autoregressive coefficient is ρ = 0.395 and indirect effects run at 0.604 of direct effects, so that roughly three eighths of the impact of a local policy is realized outside the jurisdiction that enacts it. STARS improves on a linear SAR benchmark in explanatory fit, in AICc and in leave one region out cross validation. A cluster bootstrap that re-runs the complete selection procedure in every replicate confirms that both thresholds are detected in a large majority of replicates, while showing that their locations are determined only within wide intervals, and we report both results."
     },
     {
@@ -3517,7 +3517,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 52975,
+   "cited_by_count": 53015,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3708,7 +3708,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17770,
+   "cited_by_count": 17774,
    "works": [
     {
      "id": "https://openalex.org/W7252607804",
@@ -3903,7 +3903,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 465,
+   "cited_by_count": 466,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4079,7 +4079,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 432,
+   "cited_by_count": 433,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
@@ -4118,7 +4118,7 @@
       "Maciej Karwowski",
       "Izabela Lebuda"
      ],
-     "venue": "Psychology of Aesthetics Creativity and the Arts",
+     "venue": "Psychology of Aesthetics, Creativity, and the Arts",
      "abstract": "This article reports a meta-analysis of the relationships between creative self-beliefs (CSBs)—a broad set of characteristics including creative self-efficacy, creative personal identity, and self-rated creativity—and the Big Five (openness, conscientiousness, extraversion, agreeableness, and neurot"
     },
     {
