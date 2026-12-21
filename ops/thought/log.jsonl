@@ -21,3 +21,4 @@
 {"at": "2026-12-18T19:46:01Z", "id": "paper:conant-ashby-1970:2of3:2026-12-18", "paper": "conant-ashby-1970", "state": "2of3", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
 {"at": "2026-12-19T19:07:12Z", "id": "paper:foerster-1974:1of2:2026-12-19", "paper": "foerster-1974", "state": "1of2", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
 {"at": "2026-12-20T19:20:28Z", "id": "paper:chen-stratton-2026:5of7:2026-12-20", "paper": "chen-stratton-2026", "state": "5of7", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
+{"at": "2026-12-21T22:38:33Z", "id": "paper:safety-by-limits-2026:4of6:2026-12-21", "paper": "safety-by-limits-2026", "state": "4of6", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
