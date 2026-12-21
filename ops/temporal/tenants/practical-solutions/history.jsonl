@@ -25,3 +25,4 @@
 {"day": "2026-12-18", "open": 5, "settled": 29, "hotspot": 2, "neglect": 0, "stale_entry": 2, "stopped_loop": 1, "repeated_failure": 0}
 {"day": "2026-12-19", "open": 6, "settled": 29, "hotspot": 3, "neglect": 0, "stale_entry": 2, "stopped_loop": 1, "repeated_failure": 0}
 {"day": "2026-12-20", "open": 8, "settled": 29, "hotspot": 5, "neglect": 0, "stale_entry": 2, "stopped_loop": 1, "repeated_failure": 0}
+{"day": "2026-12-21", "open": 8, "settled": 29, "hotspot": 5, "neglect": 0, "stale_entry": 2, "stopped_loop": 1, "repeated_failure": 0}

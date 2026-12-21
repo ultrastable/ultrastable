@@ -1,8 +1,8 @@
 [
  {
-  "id": "Q-TEMPORAL-ff8f1fd5c0-r2",
-  "title": "Q-TEMPORAL-ff8f1fd5c0-r2: hotspot: file:worker/src/links.gen.js",
-  "body": "Temporal loop finding (hotspot) in worker: worker/src/links.gen.js edited 24 times in 3 days (outside generated and ledger paths). Seen in 3 runs since 2026-12-18T12:41:56Z. Advocate: operations.\n\nFind why this keeps being edited (a flaky generator, an unstable spec, a loop that rewrites its own output) and fix the cause with a test or guard. Do not slow the work down; stop the churn.\n\nFiles: worker/src/links.gen.js.\n\nPrediction: worker/src/links.gen.js is edited at most 5 times in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled ff8f1fd5c0` recomputes it from the repository's own history).",
+  "id": "Q-TEMPORAL-ecbeb719db-r1",
+  "title": "Q-TEMPORAL-ecbeb719db-r1: hotspot: file:worker/src/content-dates.gen.js",
+  "body": "Temporal loop finding (hotspot) in worker: worker/src/content-dates.gen.js edited 10 times in 3 days (outside generated and ledger paths). Seen in 3 runs since 2026-12-19T12:02:11Z. Advocate: operations.\n\nFind why this keeps being edited (a flaky generator, an unstable spec, a loop that rewrites its own output) and fix the cause with a test or guard. Do not slow the work down; stop the churn.\n\nFiles: worker/src/content-dates.gen.js.\n\nPrediction: worker/src/content-dates.gen.js is edited at most 5 times in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled ecbeb719db` recomputes it from the repository's own history).",
   "labels": [
    "temporal",
    "agent-task"
