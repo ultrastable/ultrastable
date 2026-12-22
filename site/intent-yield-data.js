@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-21T16:59:57Z",
+ "at": "2026-12-22T15:09:50Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
-  "settled": 36,
-  "kept_share": 0.972,
+  "settled": 38,
+  "kept_share": 0.974,
   "holding_share": 0.915,
   "restated_share": 0.067,
   "attention_s_per_kept": 11.2,
   "verdicts": {
    "broken": 2,
-   "holding": 19,
-   "kept": 35,
+   "holding": 17,
+   "kept": 37,
    "restated": 3,
    "unmeasured": 45
   }
@@ -874,7 +874,7 @@ export const INTENT_YIELD = {
    "title": "Promotion is part of every app's and tenant's role",
    "date": "2026-11-22",
    "source": "agents/AGENTS.md:132",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 12.0,
    "probes": [
     "python3 -m foundation tenantpromo --check"
@@ -888,7 +888,7 @@ export const INTENT_YIELD = {
    "title": "Every tenant app lives in its own repository",
    "date": "2026-11-22",
    "source": "agents/AGENTS.md:72",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 4.8,
    "probes": [
     "python3 -m foundation tenantrepos --check"
@@ -1559,7 +1559,22 @@ export const INTENT_YIELD = {
    "at": "2026-12-21T16:59:57Z",
    "holding_share": 0.915,
    "kept_share": 0.972
+  },
+  {
+   "at": "2026-12-22T15:09:50Z",
+   "holding_share": 0.915,
+   "kept_share": 0.974
   }
  ],
- "predictions": []
+ "predictions": [
+  {
+   "metric": "kept_share",
+   "op": ">=",
+   "value": 0.6,
+   "within_h": 720,
+   "outcome": "hit",
+   "got": 0.974,
+   "made_at": "2026-11-21T20:53:04Z"
+  }
+ ]
 };
