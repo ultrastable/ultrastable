@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const TEMPORAL = {
  "marker": "TEMPORAL-1",
- "at": "2026-12-21T15:08:38Z",
+ "at": "2026-12-22T13:59:02Z",
  "tenant": "ultrastable",
  "history_from": "2026-11-10",
  "window": {
@@ -13,15 +13,14 @@ export const TEMPORAL = {
  "areas": [
   {
    "id": "site",
-   "recent": 442,
-   "baseline": 2179,
+   "recent": 445,
+   "baseline": 2145,
    "baseline_days": 14,
-   "recent_rate": 147.33,
-   "baseline_rate": 155.64,
-   "last_active": "2026-12-21",
-   "total": 4617,
+   "recent_rate": 148.33,
+   "baseline_rate": 153.21,
+   "last_active": "2026-12-22",
+   "total": 4760,
    "spark": [
-    84,
     57,
     128,
     299,
@@ -48,20 +47,20 @@ export const TEMPORAL = {
     148,
     146,
     149,
-    147
+    147,
+    149
    ]
   },
   {
    "id": "doctrine",
    "recent": 3,
-   "baseline": 9,
+   "baseline": 8,
    "baseline_days": 14,
    "recent_rate": 1.0,
-   "baseline_rate": 0.64,
-   "last_active": "2026-12-20",
-   "total": 1037,
+   "baseline_rate": 0.57,
+   "last_active": "2026-12-21",
+   "total": 1038,
    "spark": [
-    4,
     1,
     106,
     109,
@@ -88,6 +87,7 @@ export const TEMPORAL = {
     1,
     1,
     1,
+    1,
     1
    ]
   },
@@ -101,7 +101,6 @@ export const TEMPORAL = {
    "last_active": "2026-12-02",
    "total": 465,
    "spark": [
-    1,
     0,
     45,
     23,
@@ -111,6 +110,7 @@ export const TEMPORAL = {
     13,
     21,
     37,
+    0,
     0,
     0,
     0,
@@ -141,7 +141,6 @@ export const TEMPORAL = {
    "last_active": "2026-12-02",
    "total": 433,
    "spark": [
-    1,
     0,
     44,
     18,
@@ -151,6 +150,7 @@ export const TEMPORAL = {
     4,
     17,
     30,
+    0,
     0,
     0,
     0,
@@ -181,7 +181,6 @@ export const TEMPORAL = {
    "last_active": "2026-12-02",
    "total": 386,
    "spark": [
-    1,
     0,
     35,
     24,
@@ -191,6 +190,7 @@ export const TEMPORAL = {
     6,
     12,
     11,
+    0,
     0,
     0,
     0,
@@ -222,7 +222,6 @@ export const TEMPORAL = {
    "total": 285,
    "spark": [
     0,
-    0,
     34,
     9,
     21,
@@ -231,6 +230,7 @@ export const TEMPORAL = {
     1,
     7,
     4,
+    0,
     0,
     0,
     0,
@@ -262,7 +262,6 @@ export const TEMPORAL = {
    "total": 230,
    "spark": [
     0,
-    0,
     20,
     51,
     76,
@@ -288,6 +287,7 @@ export const TEMPORAL = {
     1,
     0,
     0,
+    0,
     0
    ]
   },
@@ -302,7 +302,6 @@ export const TEMPORAL = {
    "total": 197,
    "spark": [
     0,
-    0,
     19,
     3,
     13,
@@ -311,6 +310,7 @@ export const TEMPORAL = {
     7,
     5,
     6,
+    0,
     0,
     0,
     0,
@@ -338,10 +338,9 @@ export const TEMPORAL = {
    "baseline_days": 14,
    "recent_rate": 1.0,
    "baseline_rate": 1.0,
-   "last_active": "2026-12-21",
-   "total": 178,
+   "last_active": "2026-12-22",
+   "total": 179,
    "spark": [
-    0,
     0,
     21,
     9,
@@ -368,6 +367,7 @@ export const TEMPORAL = {
     1,
     1,
     1,
+    1,
     1
    ]
   },
@@ -381,7 +381,6 @@ export const TEMPORAL = {
    "last_active": "2026-12-01",
    "total": 134,
    "spark": [
-    1,
     0,
     20,
     8,
@@ -408,20 +407,60 @@ export const TEMPORAL = {
     0,
     0,
     0,
+    0,
     0
+   ]
+  },
+  {
+   "id": "docs",
+   "recent": 1,
+   "baseline": 2,
+   "baseline_days": 14,
+   "recent_rate": 0.33,
+   "baseline_rate": 0.14,
+   "last_active": "2026-12-21",
+   "total": 114,
+   "spark": [
+    0,
+    4,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
    ]
   },
   {
    "id": "root",
    "recent": 1,
-   "baseline": 9,
+   "baseline": 8,
    "baseline_days": 14,
    "recent_rate": 0.33,
-   "baseline_rate": 0.64,
+   "baseline_rate": 0.57,
    "last_active": "2026-12-19",
    "total": 114,
    "spark": [
-    1,
     0,
     5,
     4,
@@ -448,45 +487,6 @@ export const TEMPORAL = {
     0,
     0,
     1,
-    0
-   ]
-  },
-  {
-   "id": "docs",
-   "recent": 0,
-   "baseline": 2,
-   "baseline_days": 14,
-   "recent_rate": 0.0,
-   "baseline_rate": 0.14,
-   "last_active": "2026-12-15",
-   "total": 113,
-   "spark": [
-    0,
-    0,
-    4,
-    2,
-    1,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
-    0,
-    0,
     0,
     0
    ]
@@ -502,7 +502,6 @@ export const TEMPORAL = {
    "total": 91,
    "spark": [
     0,
-    0,
     10,
     1,
     3,
@@ -510,6 +509,7 @@ export const TEMPORAL = {
     0,
     0,
     1,
+    0,
     0,
     0,
     0,
@@ -542,11 +542,11 @@ export const TEMPORAL = {
    "total": 83,
    "spark": [
     0,
-    0,
     8,
     25,
     15,
     1,
+    0,
     0,
     0,
     0,
@@ -2159,10 +2159,9 @@ export const TEMPORAL = {
   },
   {
    "id": "ledger:clocks:all",
-   "events": 1299,
-   "fails": 1270,
+   "events": 1302,
+   "fails": 1273,
    "spark": [
-    80,
     55,
     62,
     143,
@@ -2189,10 +2188,10 @@ export const TEMPORAL = {
     1,
     0,
     3,
-    1
+    1,
+    2
    ],
    "fail_spark": [
-    80,
     55,
     62,
     143,
@@ -2219,16 +2218,16 @@ export const TEMPORAL = {
     1,
     0,
     3,
-    1
+    1,
+    2
    ],
-   "last": "2026-12-20"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-agents",
-   "events": 314,
+   "events": 318,
    "fails": 0,
    "spark": [
-    2,
     0,
     20,
     24,
@@ -2250,6 +2249,7 @@ export const TEMPORAL = {
     4,
     3,
     5,
+    4,
     4,
     4,
     4,
@@ -2287,14 +2287,13 @@ export const TEMPORAL = {
     0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-base-rates",
-   "events": 119,
+   "events": 123,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     12,
@@ -2321,6 +2320,7 @@ export const TEMPORAL = {
     4,
     4,
     4,
+    4,
     4
    ],
    "fail_spark": [
@@ -2353,14 +2353,13 @@ export const TEMPORAL = {
     0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-dashboard",
-   "events": 331,
+   "events": 335,
    "fails": 0,
    "spark": [
-    2,
     0,
     20,
     24,
@@ -2387,6 +2386,7 @@ export const TEMPORAL = {
     4,
     4,
     4,
+    4,
     4
    ],
    "fail_spark": [
@@ -2419,14 +2419,13 @@ export const TEMPORAL = {
     0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-open-questions",
-   "events": 118,
+   "events": 122,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     12,
@@ -2453,6 +2452,7 @@ export const TEMPORAL = {
     4,
     4,
     4,
+    4,
     4
    ],
    "fail_spark": [
@@ -2485,14 +2485,13 @@ export const TEMPORAL = {
     0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-replication-ledger",
-   "events": 171,
+   "events": 176,
    "fails": 0,
    "spark": [
-    0,
     0,
     18,
     26,
@@ -2517,6 +2516,7 @@ export const TEMPORAL = {
     4,
     6,
     6,
+    5,
     5,
     5,
     5
@@ -2551,14 +2551,13 @@ export const TEMPORAL = {
     0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-seed-second-tenant",
-   "events": 223,
+   "events": 228,
    "fails": 42,
    "spark": [
-    2,
     0,
     28,
     26,
@@ -2585,10 +2584,10 @@ export const TEMPORAL = {
     6,
     5,
     5,
+    5,
     5
    ],
    "fail_spark": [
-    0,
     0,
     0,
     22,
@@ -2615,16 +2614,16 @@ export const TEMPORAL = {
     0,
     0,
     0,
+    0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-site",
-   "events": 315,
+   "events": 319,
    "fails": 0,
    "spark": [
-    2,
     0,
     20,
     24,
@@ -2646,6 +2645,7 @@ export const TEMPORAL = {
     4,
     3,
     5,
+    4,
     4,
     4,
     4,
@@ -2683,14 +2683,13 @@ export const TEMPORAL = {
     0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-spinoffs",
-   "events": 141,
+   "events": 145,
    "fails": 0,
    "spark": [
-    0,
     0,
     17,
     24,
@@ -2717,6 +2716,7 @@ export const TEMPORAL = {
     4,
     4,
     4,
+    4,
     4
    ],
    "fail_spark": [
@@ -2749,14 +2749,13 @@ export const TEMPORAL = {
     0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-tenants",
-   "events": 313,
+   "events": 317,
    "fails": 0,
    "spark": [
-    2,
     0,
     20,
     24,
@@ -2783,6 +2782,7 @@ export const TEMPORAL = {
     4,
     4,
     4,
+    4,
     4
    ],
    "fail_spark": [
@@ -2815,14 +2815,13 @@ export const TEMPORAL = {
     0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-tick",
-   "events": 343,
+   "events": 347,
    "fails": 0,
    "spark": [
-    2,
     0,
     20,
     24,
@@ -2849,6 +2848,7 @@ export const TEMPORAL = {
     4,
     4,
     4,
+    4,
     4
    ],
    "fail_spark": [
@@ -2881,14 +2881,13 @@ export const TEMPORAL = {
     0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-unlearn",
-   "events": 172,
+   "events": 176,
    "fails": 0,
    "spark": [
-    2,
     0,
     23,
     24,
@@ -2915,6 +2914,7 @@ export const TEMPORAL = {
     4,
     4,
     4,
+    4,
     4
    ],
    "fail_spark": [
@@ -2947,14 +2947,13 @@ export const TEMPORAL = {
     0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:deploys:ultrastable-what-works",
-   "events": 156,
+   "events": 160,
    "fails": 0,
    "spark": [
-    0,
     0,
     26,
     24,
@@ -2981,6 +2980,7 @@ export const TEMPORAL = {
     4,
     4,
     4,
+    4,
     4
    ],
    "fail_spark": [
@@ -3013,7 +3013,7 @@ export const TEMPORAL = {
     0,
     0
    ],
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   {
    "id": "ledger:executor:claude-session",
@@ -3088,7 +3088,6 @@ export const TEMPORAL = {
    "spark": [
     0,
     0,
-    0,
     3,
     1,
     0,
@@ -3113,12 +3112,12 @@ export const TEMPORAL = {
     0,
     0,
     0,
+    0,
     0
    ],
    "fail_spark": [
     0,
     0,
-    0,
     1,
     0,
     0,
@@ -3126,6 +3125,7 @@ export const TEMPORAL = {
     0,
     0,
     1,
+    0,
     0,
     0,
     0,
@@ -3149,7 +3149,7 @@ export const TEMPORAL = {
   }
  ],
  "entries": {
-  "open-items": 3
+  "open-items": 4
  },
  "findings": [
   {
@@ -3159,7 +3159,7 @@ export const TEMPORAL = {
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: 1260 failures in a row, 4 in the last 3 days against 164 in the 14 before",
+   "evidence": "all: 1263 failures in a row, 6 in the last 3 days against 115 in the 14 before",
    "prediction": "ledger:clocks:all has no failure in its next 3 events within 7 days",
    "files": [
     "foundation/clock.py"
@@ -3167,8 +3167,8 @@ export const TEMPORAL = {
    "last_good": "add800e814fc",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 28,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 29,
    "item": "Q-TEMPORAL-67d6a95a40",
    "reopened": 0
   },
@@ -3179,7 +3179,7 @@ export const TEMPORAL = {
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "pr-outcome: last event 449 h ago, it used to arrive every 1.8 h (244.9 intervals)",
+   "evidence": "pr-outcome: last event 472 h ago, it used to arrive every 1.8 h (257.3 intervals)",
    "prediction": "ledger:executor:pr-outcome records an event within 7 days",
    "files": [
     "foundation/executor.py"
@@ -3187,30 +3187,10 @@ export const TEMPORAL = {
    "last_good": "03a93b09bd0a",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 28,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 29,
    "item": "Q-TEMPORAL-4f9b20023a",
    "reopened": 0
-  },
-  {
-   "id": "432324dde7",
-   "kind": "stopped_loop",
-   "subject": "ledger:clocks:all",
-   "area": "foundation",
-   "advocate": "operations",
-   "severity": "act",
-   "evidence": "all: last event 32 h ago, it used to arrive every 1.0 h (32.5 intervals)",
-   "prediction": "ledger:clocks:all records an event within 7 days",
-   "files": [
-    "foundation/clock.py"
-   ],
-   "last_good": "111c7337fac0",
-   "status": "open",
-   "first_seen": "2026-12-20T12:10:32Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 2,
-   "item": "Q-TEMPORAL-432324dde7-r6",
-   "reopened": 6
   },
   {
    "id": "bfbb87dc25",
@@ -3219,16 +3199,16 @@ export const TEMPORAL = {
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-agents: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-agents: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-agents records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
    "item": "Q-TEMPORAL-bfbb87dc25-r5",
    "reopened": 5
   },
@@ -3239,16 +3219,16 @@ export const TEMPORAL = {
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-dashboard: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-dashboard: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-dashboard records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
    "item": "Q-TEMPORAL-381e97ef1d-r5",
    "reopened": 5
   },
@@ -3259,16 +3239,16 @@ export const TEMPORAL = {
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-site: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-site: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-site records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
    "item": "Q-TEMPORAL-b2caf01433-r5",
    "reopened": 5
   },
@@ -3279,17 +3259,17 @@ export const TEMPORAL = {
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-tenants: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-tenants: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-tenants records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
-   "item": "Q-TEMPORAL-e127ef84b4-r4",
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
+   "item": "Q-TEMPORAL-e127ef84b4-r5",
    "reopened": 5
   },
   {
@@ -3299,17 +3279,17 @@ export const TEMPORAL = {
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-tick: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-tick: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-tick records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
-   "item": "Q-TEMPORAL-9a81e17b01-r4",
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
+   "item": "Q-TEMPORAL-9a81e17b01-r5",
    "reopened": 5
   },
   {
@@ -3319,38 +3299,18 @@ export const TEMPORAL = {
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-unlearn: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-unlearn: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-unlearn records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
-   "item": "Q-TEMPORAL-c9d655385f-r4",
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
+   "item": "Q-TEMPORAL-c9d655385f-r5",
    "reopened": 5
-  },
-  {
-   "id": "3b2c4e015c",
-   "kind": "stopped_loop",
-   "subject": "ledger:deploys:ultrastable-spinoffs",
-   "area": "workflows",
-   "advocate": "infrastructure-manager",
-   "severity": "act",
-   "evidence": "ultrastable-spinoffs: last event 6 h ago, it used to arrive every 1.0 h (5.4 intervals)",
-   "prediction": "ledger:deploys:ultrastable-spinoffs records an event within 7 days",
-   "files": [
-    "deploy/deploy-workers.mjs"
-   ],
-   "last_good": "47ae91bcf1d0",
-   "status": "open",
-   "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
-   "item": "Q-TEMPORAL-3b2c4e015c-r1",
-   "reopened": 4
   },
   {
    "id": "9619cff97e",
@@ -3359,16 +3319,16 @@ export const TEMPORAL = {
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-what-works: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-what-works: last event 4 h ago, it used to arrive every 1.0 h (4.0 intervals)",
    "prediction": "ledger:deploys:ultrastable-what-works records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
    "item": "Q-TEMPORAL-9619cff97e-r1",
    "reopened": 4
   },
@@ -3379,7 +3339,7 @@ export const TEMPORAL = {
    "area": "site",
    "advocate": "uiux-manager",
    "severity": "watch",
-   "evidence": "site/balance-data.js edited 433 times in 3 days (outside generated and ledger paths)",
+   "evidence": "site/balance-data.js edited 434 times in 3 days (outside generated and ledger paths)",
    "prediction": "site/balance-data.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "site/balance-data.js"
@@ -3387,29 +3347,13 @@ export const TEMPORAL = {
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-03T07:10:47Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 19,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 20,
    "item": "Q-TEMPORAL-3cb24e3833-r1",
    "reopened": 1
   }
  ],
  "settled": [
-  {
-   "id": "8cb349a8da",
-   "kind": "neglect",
-   "subject": "area:workers-core",
-   "first_seen": "2026-12-02T02:18:21Z",
-   "settled_at": "2026-12-15T01:33:50Z",
-   "runs": 12
-  },
-  {
-   "id": "01bb7480cb",
-   "kind": "neglect",
-   "subject": "area:workflows",
-   "first_seen": "2026-12-05T15:35:14Z",
-   "settled_at": "2026-12-15T01:33:50Z",
-   "runs": 9
-  },
   {
    "id": "1408ef2fde",
    "kind": "neglect",
@@ -3553,12 +3497,28 @@ export const TEMPORAL = {
    "first_seen": "2026-12-06T15:38:47Z",
    "settled_at": "2026-12-20T12:10:32Z",
    "runs": 14
+  },
+  {
+   "id": "3b2c4e015c",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-spinoffs",
+   "first_seen": "2026-12-21T15:08:38Z",
+   "settled_at": "2026-12-22T13:59:02Z",
+   "runs": 1
+  },
+  {
+   "id": "432324dde7",
+   "kind": "stopped_loop",
+   "subject": "ledger:clocks:all",
+   "first_seen": "2026-12-20T12:10:32Z",
+   "settled_at": "2026-12-22T13:59:02Z",
+   "runs": 2
   }
  ],
  "filed": [
-  "Q-TEMPORAL-bfbb87dc25-r5",
-  "Q-TEMPORAL-381e97ef1d-r5",
-  "Q-TEMPORAL-b2caf01433-r5"
+  "Q-TEMPORAL-e127ef84b4-r5",
+  "Q-TEMPORAL-9a81e17b01-r5",
+  "Q-TEMPORAL-c9d655385f-r5"
  ],
  "attention": {},
  "history": [
@@ -3841,13 +3801,23 @@ export const TEMPORAL = {
    "stale_entry": 0,
    "stopped_loop": 10,
    "repeated_failure": 1
+  },
+  {
+   "day": "2026-12-22",
+   "open": 10,
+   "settled": 105,
+   "hotspot": 1,
+   "neglect": 0,
+   "stale_entry": 0,
+   "stopped_loop": 8,
+   "repeated_failure": 1
   }
  ],
  "simulation": null,
  "tenants": [
   {
    "tenant": "practical-solutions",
-   "at": "2026-12-21T15:08:36Z",
+   "at": "2026-12-22T13:58:59Z",
    "history_from": "2026-11-13",
    "window": {
     "recent_days": 3,
@@ -3857,15 +3827,14 @@ export const TEMPORAL = {
    "areas": [
     {
      "id": "ledger",
-     "recent": 43,
-     "baseline": 121,
+     "recent": 42,
+     "baseline": 124,
      "baseline_days": 14,
-     "recent_rate": 14.33,
-     "baseline_rate": 8.64,
-     "last_active": "2026-12-21",
-     "total": 423,
+     "recent_rate": 14.0,
+     "baseline_rate": 8.86,
+     "last_active": "2026-12-22",
+     "total": 435,
      "spark": [
-      9,
       9,
       36,
       11,
@@ -3892,20 +3861,20 @@ export const TEMPORAL = {
       15,
       13,
       16,
-      14
+      14,
+      12
      ]
     },
     {
      "id": "worker",
-     "recent": 30,
-     "baseline": 74,
+     "recent": 27,
+     "baseline": 79,
      "baseline_days": 14,
-     "recent_rate": 10.0,
-     "baseline_rate": 5.29,
-     "last_active": "2026-12-21",
-     "total": 394,
+     "recent_rate": 9.0,
+     "baseline_rate": 5.64,
+     "last_active": "2026-12-22",
+     "total": 401,
      "spark": [
-      9,
       8,
       31,
       7,
@@ -3932,7 +3901,8 @@ export const TEMPORAL = {
       8,
       10,
       10,
-      10
+      10,
+      7
      ]
     },
     {
@@ -3946,7 +3916,6 @@ export const TEMPORAL = {
      "total": 180,
      "spark": [
       0,
-      0,
       30,
       0,
       0,
@@ -3955,6 +3924,7 @@ export const TEMPORAL = {
       0,
       8,
       1,
+      0,
       0,
       0,
       0,
@@ -3986,7 +3956,6 @@ export const TEMPORAL = {
      "total": 98,
      "spark": [
       0,
-      0,
       16,
       3,
       1,
@@ -3995,6 +3964,7 @@ export const TEMPORAL = {
       0,
       6,
       1,
+      0,
       0,
       0,
       0,
@@ -4026,7 +3996,6 @@ export const TEMPORAL = {
      "total": 69,
      "spark": [
       0,
-      0,
       5,
       0,
       0,
@@ -4035,6 +4004,7 @@ export const TEMPORAL = {
       0,
       6,
       1,
+      0,
       0,
       0,
       0,
@@ -4072,7 +4042,6 @@ export const TEMPORAL = {
       1,
       1,
       1,
-      1,
       24,
       7,
       0,
@@ -4092,6 +4061,7 @@ export const TEMPORAL = {
       1,
       0,
       0,
+      0,
       0
      ]
     },
@@ -4106,7 +4076,6 @@ export const TEMPORAL = {
      "total": 45,
      "spark": [
       0,
-      0,
       7,
       1,
       1,
@@ -4115,6 +4084,7 @@ export const TEMPORAL = {
       0,
       2,
       1,
+      0,
       0,
       0,
       0,
@@ -4186,9 +4156,9 @@ export const TEMPORAL = {
      "total": 3,
      "spark": [
       0,
+      1,
+      1,
       0,
-      1,
-      1,
       0,
       0,
       0,
@@ -4226,10 +4196,10 @@ export const TEMPORAL = {
      "total": 3,
      "spark": [
       0,
-      0,
       2,
       0,
       1,
+      0,
       0,
       0,
       0,
@@ -4307,8 +4277,8 @@ export const TEMPORAL = {
      "spark": [
       0,
       0,
-      0,
       1,
+      0,
       0,
       0,
       0,
@@ -4348,8 +4318,8 @@ export const TEMPORAL = {
       0,
       0,
       0,
-      0,
       1,
+      0,
       0,
       0,
       0,
@@ -4388,8 +4358,8 @@ export const TEMPORAL = {
       0,
       0,
       0,
-      0,
       1,
+      0,
       0,
       0,
       0,
@@ -4430,7 +4400,7 @@ export const TEMPORAL = {
       1,
       1,
       1,
-      1,
+      0,
       0,
       0,
       0,
@@ -4485,7 +4455,7 @@ export const TEMPORAL = {
     },
     {
      "id": "ledger:releases:all",
-     "events": 33,
+     "events": 34,
      "fails": 0,
      "spark": [
       1,
@@ -4495,7 +4465,6 @@ export const TEMPORAL = {
       1,
       1,
       1,
-      1,
       0,
       1,
       1,
@@ -4512,6 +4481,7 @@ export const TEMPORAL = {
       0,
       1,
       2,
+      1,
       1,
       1,
       1,
@@ -4547,7 +4517,7 @@ export const TEMPORAL = {
       0,
       0
      ],
-     "last": "2026-12-20"
+     "last": "2026-12-21"
     }
    ],
    "entries": {
@@ -4562,7 +4532,7 @@ export const TEMPORAL = {
      "area": "ledger",
      "advocate": "research-publisher",
      "severity": "act",
-     "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (32.1 d)",
+     "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (33.1 d)",
      "prediction": "untouched briefs fall below 1 within 7 days",
      "files": [
       "ledger/briefs/child-survival-SLB.md",
@@ -4572,8 +4542,8 @@ export const TEMPORAL = {
      "last_good": null,
      "status": "open",
      "first_seen": "2026-11-26T16:51:39Z",
-     "last_seen": "2026-12-21T15:08:36Z",
-     "runs": 25,
+     "last_seen": "2026-12-22T13:58:59Z",
+     "runs": 26,
      "item": "Q-TEMPORAL-3477ae4eee",
      "reopened": 0
     },
@@ -4584,7 +4554,7 @@ export const TEMPORAL = {
      "area": "ledger",
      "advocate": "research-publisher",
      "severity": "act",
-     "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (31.0 d)",
+     "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (32.0 d)",
      "prediction": "untouched candidate-problems fall below 0 within 7 days",
      "files": [
       "ledger/problem-bank.json"
@@ -4592,8 +4562,8 @@ export const TEMPORAL = {
      "last_good": null,
      "status": "open",
      "first_seen": "2026-11-27T16:37:30Z",
-     "last_seen": "2026-12-21T15:08:36Z",
-     "runs": 24,
+     "last_seen": "2026-12-22T13:58:59Z",
+     "runs": 25,
      "item": "Q-TEMPORAL-932e9c4a09",
      "reopened": 0
     },
@@ -4604,7 +4574,7 @@ export const TEMPORAL = {
      "area": "ledger",
      "advocate": "operations",
      "severity": "act",
-     "evidence": "all: last event 474 h ago, it used to arrive every 23.6 h (20.0 intervals)",
+     "evidence": "all: last event 497 h ago, it used to arrive every 23.6 h (21.0 intervals)",
      "prediction": "ledger:cycles:all records an event within 7 days",
      "files": [
       ".github/workflows/cycle.yml"
@@ -4612,8 +4582,8 @@ export const TEMPORAL = {
      "last_good": "77aafc02755e",
      "status": "open",
      "first_seen": "2026-12-06T15:38:43Z",
-     "last_seen": "2026-12-21T15:08:36Z",
-     "runs": 16,
+     "last_seen": "2026-12-22T13:58:59Z",
+     "runs": 17,
      "item": "Q-TEMPORAL-64a961a37f",
      "reopened": 0
     },
@@ -4624,7 +4594,7 @@ export const TEMPORAL = {
      "area": "ledger",
      "advocate": "research-publisher",
      "severity": "watch",
-     "evidence": "ledger/plans.json edited 26 times in 3 days (outside generated and ledger paths)",
+     "evidence": "ledger/plans.json edited 24 times in 3 days (outside generated and ledger paths)",
      "prediction": "ledger/plans.json is edited at most 5 times in 3 days within 7 days",
      "files": [
       "ledger/plans.json"
@@ -4632,8 +4602,8 @@ export const TEMPORAL = {
      "last_good": null,
      "status": "open",
      "first_seen": "2026-12-17T13:00:46Z",
-     "last_seen": "2026-12-21T15:08:36Z",
-     "runs": 5,
+     "last_seen": "2026-12-22T13:58:59Z",
+     "runs": 6,
      "item": "Q-TEMPORAL-00ac02213d-r2",
      "reopened": 2
     },
@@ -4644,7 +4614,7 @@ export const TEMPORAL = {
      "area": "worker",
      "advocate": "operations",
      "severity": "watch",
-     "evidence": "worker/src/links.gen.js edited 26 times in 3 days (outside generated and ledger paths)",
+     "evidence": "worker/src/links.gen.js edited 23 times in 3 days (outside generated and ledger paths)",
      "prediction": "worker/src/links.gen.js is edited at most 5 times in 3 days within 7 days",
      "files": [
       "worker/src/links.gen.js"
@@ -4652,30 +4622,10 @@ export const TEMPORAL = {
      "last_good": null,
      "status": "open",
      "first_seen": "2026-12-18T12:41:56Z",
-     "last_seen": "2026-12-21T15:08:36Z",
-     "runs": 4,
+     "last_seen": "2026-12-22T13:58:59Z",
+     "runs": 5,
      "item": "Q-TEMPORAL-ff8f1fd5c0-r2",
      "reopened": 2
-    },
-    {
-     "id": "ecbeb719db",
-     "kind": "hotspot",
-     "subject": "file:worker/src/content-dates.gen.js",
-     "area": "worker",
-     "advocate": "operations",
-     "severity": "watch",
-     "evidence": "worker/src/content-dates.gen.js edited 10 times in 3 days (outside generated and ledger paths)",
-     "prediction": "worker/src/content-dates.gen.js is edited at most 5 times in 3 days within 7 days",
-     "files": [
-      "worker/src/content-dates.gen.js"
-     ],
-     "last_good": null,
-     "status": "open",
-     "first_seen": "2026-12-19T12:02:11Z",
-     "last_seen": "2026-12-21T15:08:36Z",
-     "runs": 3,
-     "item": "Q-TEMPORAL-ecbeb719db-r1",
-     "reopened": 1
     },
     {
      "id": "795b3d70a0",
@@ -4692,9 +4642,9 @@ export const TEMPORAL = {
      "last_good": null,
      "status": "open",
      "first_seen": "2026-12-20T12:10:30Z",
-     "last_seen": "2026-12-21T15:08:36Z",
-     "runs": 2,
-     "item": "Q-TEMPORAL-795b3d70a0",
+     "last_seen": "2026-12-22T13:58:59Z",
+     "runs": 3,
+     "item": "Q-TEMPORAL-795b3d70a0-r1",
      "reopened": 1
     },
     {
@@ -4712,21 +4662,13 @@ export const TEMPORAL = {
      "last_good": null,
      "status": "open",
      "first_seen": "2026-12-20T12:10:30Z",
-     "last_seen": "2026-12-21T15:08:36Z",
-     "runs": 2,
-     "item": "Q-TEMPORAL-1df82563c8",
+     "last_seen": "2026-12-22T13:58:59Z",
+     "runs": 3,
+     "item": "Q-TEMPORAL-1df82563c8-r1",
      "reopened": 1
     }
    ],
    "settled": [
-    {
-     "id": "795b3d70a0",
-     "kind": "hotspot",
-     "subject": "file:ledger/impact.json",
-     "first_seen": "2026-11-26T16:51:39Z",
-     "settled_at": "2026-11-29T15:31:30Z",
-     "runs": 3
-    },
     {
      "id": "1df82563c8",
      "kind": "hotspot",
@@ -4878,6 +4820,14 @@ export const TEMPORAL = {
      "first_seen": "2026-12-06T15:38:43Z",
      "settled_at": "2026-12-18T12:41:56Z",
      "runs": 12
+    },
+    {
+     "id": "ecbeb719db",
+     "kind": "hotspot",
+     "subject": "file:worker/src/content-dates.gen.js",
+     "first_seen": "2026-12-19T12:02:11Z",
+     "settled_at": "2026-12-22T13:58:59Z",
+     "runs": 3
     }
    ],
    "history": [
@@ -5156,6 +5106,16 @@ export const TEMPORAL = {
      "open": 8,
      "settled": 29,
      "hotspot": 5,
+     "neglect": 0,
+     "stale_entry": 2,
+     "stopped_loop": 1,
+     "repeated_failure": 0
+    },
+    {
+     "day": "2026-12-22",
+     "open": 7,
+     "settled": 30,
+     "hotspot": 4,
      "neglect": 0,
      "stale_entry": 2,
      "stopped_loop": 1,

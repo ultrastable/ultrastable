@@ -1,8 +1,17 @@
 [
  {
-  "id": "Q-TEMPORAL-ecbeb719db-r1",
-  "title": "Q-TEMPORAL-ecbeb719db-r1: hotspot: file:worker/src/content-dates.gen.js",
-  "body": "Temporal loop finding (hotspot) in worker: worker/src/content-dates.gen.js edited 10 times in 3 days (outside generated and ledger paths). Seen in 3 runs since 2026-12-19T12:02:11Z. Advocate: operations.\n\nFind why this keeps being edited (a flaky generator, an unstable spec, a loop that rewrites its own output) and fix the cause with a test or guard. Do not slow the work down; stop the churn.\n\nFiles: worker/src/content-dates.gen.js.\n\nPrediction: worker/src/content-dates.gen.js is edited at most 5 times in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled ecbeb719db` recomputes it from the repository's own history).",
+  "id": "Q-TEMPORAL-795b3d70a0-r1",
+  "title": "Q-TEMPORAL-795b3d70a0-r1: hotspot: file:ledger/impact.json",
+  "body": "Temporal loop finding (hotspot) in ledger: ledger/impact.json edited 11 times in 3 days (outside generated and ledger paths). Seen in 3 runs since 2026-12-20T12:10:30Z. Advocate: research-publisher.\n\nFind why this keeps being edited (a flaky generator, an unstable spec, a loop that rewrites its own output) and fix the cause with a test or guard. Do not slow the work down; stop the churn.\n\nFiles: ledger/impact.json.\n\nPrediction: ledger/impact.json is edited at most 5 times in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 795b3d70a0` recomputes it from the repository's own history).",
+  "labels": [
+   "temporal",
+   "agent-task"
+  ]
+ },
+ {
+  "id": "Q-TEMPORAL-1df82563c8-r1",
+  "title": "Q-TEMPORAL-1df82563c8-r1: hotspot: file:ledger/impl-evidence.json",
+  "body": "Temporal loop finding (hotspot) in ledger: ledger/impl-evidence.json edited 11 times in 3 days (outside generated and ledger paths). Seen in 3 runs since 2026-12-20T12:10:30Z. Advocate: research-publisher.\n\nFind why this keeps being edited (a flaky generator, an unstable spec, a loop that rewrites its own output) and fix the cause with a test or guard. Do not slow the work down; stop the churn.\n\nFiles: ledger/impl-evidence.json.\n\nPrediction: ledger/impl-evidence.json is edited at most 5 times in 3 days within 7 days.\n\nThis item closes when the finding no longer holds (`python3 -m foundation temporal --settled 1df82563c8` recomputes it from the repository's own history).",
   "labels": [
    "temporal",
    "agent-task"

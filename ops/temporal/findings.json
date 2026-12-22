@@ -211,7 +211,7 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: 1260 failures in a row, 4 in the last 3 days against 164 in the 14 before",
+   "evidence": "all: 1263 failures in a row, 6 in the last 3 days against 115 in the 14 before",
    "prediction": "ledger:clocks:all has no failure in its next 3 events within 7 days",
    "files": [
     "foundation/clock.py"
@@ -219,8 +219,8 @@
    "last_good": "add800e814fc",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 28,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 29,
    "item": "Q-TEMPORAL-67d6a95a40",
    "reopened": 0
   },
@@ -231,7 +231,7 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "pr-outcome: last event 449 h ago, it used to arrive every 1.8 h (244.9 intervals)",
+   "evidence": "pr-outcome: last event 472 h ago, it used to arrive every 1.8 h (257.3 intervals)",
    "prediction": "ledger:executor:pr-outcome records an event within 7 days",
    "files": [
     "foundation/executor.py"
@@ -239,8 +239,8 @@
    "last_good": "03a93b09bd0a",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 28,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 29,
    "item": "Q-TEMPORAL-4f9b20023a",
    "reopened": 0
   },
@@ -375,16 +375,16 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-agents: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-agents: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-agents records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
    "item": "Q-TEMPORAL-bfbb87dc25-r5",
    "reopened": 5
   },
@@ -395,16 +395,16 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-dashboard: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-dashboard: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-dashboard records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
    "item": "Q-TEMPORAL-381e97ef1d-r5",
    "reopened": 5
   },
@@ -436,16 +436,16 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-site: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-site: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-site records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
    "item": "Q-TEMPORAL-b2caf01433-r5",
    "reopened": 5
   },
@@ -456,17 +456,17 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-tenants: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-tenants: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-tenants records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
-   "item": "Q-TEMPORAL-e127ef84b4-r4",
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
+   "item": "Q-TEMPORAL-e127ef84b4-r5",
    "reopened": 5
   },
   "9a81e17b01": {
@@ -476,17 +476,17 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-tick: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-tick: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-tick records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
-   "item": "Q-TEMPORAL-9a81e17b01-r4",
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
+   "item": "Q-TEMPORAL-9a81e17b01-r5",
    "reopened": 5
   },
   "c9d655385f": {
@@ -496,17 +496,17 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-unlearn: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-unlearn: last event 4 h ago, it used to arrive every 1.0 h (4.2 intervals)",
    "prediction": "ledger:deploys:ultrastable-unlearn records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
-   "item": "Q-TEMPORAL-c9d655385f-r4",
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
+   "item": "Q-TEMPORAL-c9d655385f-r5",
    "reopened": 5
   },
   "8fd50318d7": {
@@ -697,7 +697,7 @@
    "area": "site",
    "advocate": "uiux-manager",
    "severity": "watch",
-   "evidence": "site/balance-data.js edited 433 times in 3 days (outside generated and ledger paths)",
+   "evidence": "site/balance-data.js edited 434 times in 3 days (outside generated and ledger paths)",
    "prediction": "site/balance-data.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "site/balance-data.js"
@@ -705,8 +705,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-03T07:10:47Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 19,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 20,
    "item": "Q-TEMPORAL-3cb24e3833-r1",
    "reopened": 1
   },
@@ -803,12 +803,13 @@
     "deploy/deploy-workers.mjs"
    ],
    "last_good": "47ae91bcf1d0",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-21T15:08:38Z",
    "last_seen": "2026-12-21T15:08:38Z",
    "runs": 1,
    "item": "Q-TEMPORAL-3b2c4e015c-r1",
-   "reopened": 4
+   "reopened": 4,
+   "settled_at": "2026-12-22T13:59:02Z"
   },
   "25d570cacc": {
    "id": "25d570cacc",
@@ -880,16 +881,16 @@
    "area": "workflows",
    "advocate": "infrastructure-manager",
    "severity": "act",
-   "evidence": "ultrastable-what-works: last event 6 h ago, it used to arrive every 1.0 h (5.7 intervals)",
+   "evidence": "ultrastable-what-works: last event 4 h ago, it used to arrive every 1.0 h (4.0 intervals)",
    "prediction": "ledger:deploys:ultrastable-what-works records an event within 7 days",
    "files": [
     "deploy/deploy-workers.mjs"
    ],
-   "last_good": "47ae91bcf1d0",
+   "last_good": "4abc6c37b99d",
    "status": "open",
    "first_seen": "2026-12-21T15:08:38Z",
-   "last_seen": "2026-12-21T15:08:38Z",
-   "runs": 1,
+   "last_seen": "2026-12-22T13:59:02Z",
+   "runs": 2,
    "item": "Q-TEMPORAL-9619cff97e-r1",
    "reopened": 4
   },
@@ -1043,12 +1044,13 @@
     "foundation/clock.py"
    ],
    "last_good": "111c7337fac0",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-20T12:10:32Z",
    "last_seen": "2026-12-21T15:08:38Z",
    "runs": 2,
    "item": "Q-TEMPORAL-432324dde7-r6",
-   "reopened": 6
+   "reopened": 6,
+   "settled_at": "2026-12-22T13:59:02Z"
   },
   "565954a861": {
    "id": "565954a861",
@@ -2029,6 +2031,22 @@
    "first_seen": "2026-12-06T15:38:47Z",
    "settled_at": "2026-12-20T12:10:32Z",
    "runs": 14
+  },
+  {
+   "id": "3b2c4e015c",
+   "kind": "stopped_loop",
+   "subject": "ledger:deploys:ultrastable-spinoffs",
+   "first_seen": "2026-12-21T15:08:38Z",
+   "settled_at": "2026-12-22T13:59:02Z",
+   "runs": 1
+  },
+  {
+   "id": "432324dde7",
+   "kind": "stopped_loop",
+   "subject": "ledger:clocks:all",
+   "first_seen": "2026-12-20T12:10:32Z",
+   "settled_at": "2026-12-22T13:59:02Z",
+   "runs": 2
   }
  ]
 }
