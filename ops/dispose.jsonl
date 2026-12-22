@@ -6017,3 +6017,4 @@
 {"age_days": 30.0, "at": "2026-12-22T13:36:05Z", "disposition": "shelved", "evidence": "open 719.9 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ROOT-runway-shortfall", "rule": "ttl", "status_before": "open"}
 {"age_days": 30.8, "at": "2026-12-22T13:36:05Z", "disposition": "shelved", "evidence": "open 738.6 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-ROOT-unclassified", "rule": "ttl", "status_before": "open"}
 {"age_days": 20.6, "at": "2026-12-22T13:44:55Z", "disposition": "shelved", "evidence": "open 494.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
+{"age_days": 20.6, "at": "2026-12-22T13:54:45Z", "disposition": "shelved", "evidence": "open 494.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
