@@ -1,0 +1,15 @@
+{
+  "id": "Q-IMPROVE-embed",
+  "title": "Q-IMPROVE-embed: Offer an /embed card of live status that other sites can drop in, linking back",
+  "body": "**Owner:** marketing-manager\n**Trigger:** improve --run\n**Done check:** grep:site/worker.js::/embed\n**Prediction:** external_referrals_7d > 126 within 168 h\n**Status:** open\n\nKind: reach. Baseline external_referrals_7d = 126. Settled 7 days after it closes: kept if external_referrals_7d moved the right way, else replaced.\n\n**Closing probe:** grep:site/worker.js::/embed\n",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "role:marketing-manager",
+    "growth",
+    "improve",
+    "reach"
+  ],
+  "milestone": "Now",
+  "workstream": "Growth"
+}
