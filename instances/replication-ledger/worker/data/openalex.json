@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-21T13:31:39.958Z",
+ "generated_at": "2026-12-22T12:57:48.530Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6860,
+   "cited_by_count": 6865,
    "works": [
     {
      "id": "https://openalex.org/W7251795075",
@@ -157,160 +157,6 @@
      ],
      "venue": "International Journal of Mental Health and Addiction",
      "abstract": ""
-    }
-   ]
-  },
-  "facial-feedback-pen": {
-   "doi": "10.1037/0022-3514.54.5.768",
-   "openalex": "https://openalex.org/W2169284121",
-   "is_retracted": false,
-   "cited_by_count": 2223,
-   "works": [
-    {
-     "id": "https://openalex.org/W7250733457",
-     "doi": "https://doi.org/10.66556/2786-586x.60.slobodianyk-v",
-     "title": "From the James–Lange Theory to Contemporary Neuroscience: The Evolution of Ideas about the Brain Mechanisms of Emotion",
-     "publication_year": 2026,
-     "authors": [
-      "Володимир СЛОБОДЯНИК",
-      "З. Романець",
-      "O. V. Lazarenko"
-     ],
-     "venue": "Academic Visions",
-     "abstract": "Ideas about how the brain and the body generate emotions run through general, experimental and historical psychology as well as neuroscience, yet in teaching and research literature the classical theories of emotion are usually presented as a sequence of “refutations” without being compared with the results of current experimental and neuroscientific research. The aim of the article is to identify the main stages in the evolution of ideas about the brain mechanisms of emotion, from the James–Lange theory to contemporary neuroscientific models, and to substantiate a set of criteria for comparing theories of emotion. The article is theoretical and historical: historical-psychological analysis, a narrative review of the primary sources of classical theories and of recent meta-analyses, reviews and experimental studies retrieved from Crossref, OpenAlex and Europe PMC, and a comparative analysis of theories against six criteria were applied. A five-stage periodisation is proposed – peripheral, central (thalamic and limbic), cognitive, neurobiological and integrative network-interoceptive – and each stage is shown to have relied on its own methods of measuring emotion. The results of experimental tests of classical claims are summarised: meta-analyses have not found consistent autonomic “fingerprints” of discrete emotions, the facial feedback effect has proved small and dependent on the procedure, whereas experimentally increasing the heart rate of animals enhanced anxiety-like behaviour only in a risky context. The brain mechanisms of emotion are described as interactions of the amygdala and the insular, anterior cingulate and ventromedial prefrontal cortices within distributed networks rather than as the work of a single “emotion centre”; atypical interoception is considered a probable transdiagnostic factor in disorders of emotion regulation. The novelty of the study lies in the further development of the historical periodisation of theories of emotion, supplemented with an analysis of how the methods of measuring and experimentally testing emotion changed, and in an improved criterion-based approach to comparing the theories. The comparative tables can be used in teaching general, experimental and historical psychology, psychodiagnostics, anatomy and physiology of the central nervous system and pathopsychology."
-    },
-    {
-     "id": "https://openalex.org/W7223784508",
-     "doi": "https://doi.org/10.5281/zenodo.23688460",
-     "title": "Which famous brain and intelligence findings held up?",
-     "publication_year": 2026,
-     "authors": [
-      "Leon Falkner",
-      "Mahesh Bhosale"
-     ],
-     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-     "abstract": "Full interactive study, all charts and the latest version: https://iqmetrics.org/research/replication-scorecard/ Only 24 of 56 famous brain and intelligence findings (43%) held up when large, independent teams repeated them. We matched each finding, cited 404 to 18,624 times, with its biggest replication (1999 to 2024; 90,018 participants in total): 26 failed and 6 came back weaker. The typical replication effect was 62% smaller than the original. Data as of October 2026. A replication scorecard: 56 famous lab findings about memory, attention, self-control and decisions, each matched with its largest independent replication. What held up, how much the effects shrank, and whether science stopped citing the ones that failed. Key findings: 43% held up (24 of 56); 6 came back weaker and 26 failed (46%). Replications were typically 62% smaller: the median replication effect was 0.38 times the original (42 findings on a comparable scale). Failed findings kept being cited. In the 3 years after a failed replication, citations of the original changed by a median +18%, against +8% for findings that held up. The most-cited failed finding is the claim that growth mindset predicts better grades, from Blackwell et al. (2007), cited 3,780 times. Small studies failed more often. 50% of findings from originals with under 100 participants failed, against 32% from larger originals. Files: the report (PDF), the data (replication-scorecard-iqmetrics.csv) and a README with the column list. Method: https://iqmetrics.org/research/methods/ Licence: CC BY 4.0. Credit \"IQ Metrics Research, Replication scorecard of famous brain findings 2026\" with a link to https://iqmetrics.org/research/replication-scorecard/"
-    },
-    {
-     "id": "https://openalex.org/W7222897309",
-     "doi": "https://doi.org/10.58830/ozgur.pub1549.c6277",
-     "title": "Bilimsel Kriterler Işığında İki Psikoloji: Klasik Dönem Psikolojisi ile Modern Psikoloji (1800–1960) Arasındaki Metodolojik, Epistemolojik ve Tekrarlanabilirlik Karşılaştırması",
-     "publication_year": 2026,
-     "authors": [
-      "Fikret Gülaçtı"
-     ],
-     "venue": "Özgür Yayınları eBooks",
-     "abstract": "Bu çalışma, milattan önce 4. yüzyıldan milat sonra 17. yüzyıla uzanan klasik dönem psikolojisi ile 1800-1960 yılları arasında kurumlaşan modern Batı psikolojisini; tekrarlanabilirlik, yanlışlanabilirlik, veri toplama yöntemleri, örneklem geçerliliği, epistemolojik çerçeve ve etik standartlar gibi bilimsel kriterler açısından sistematik biçimde karşılaştırmaktadır. Çalışma; modern psikolojinin kendini bilimsel olarak diğer dönemlerden üstün konumlandırma iddiasını, replikasyon krizi ve WEIRD örneklem sorunu gibi bulgular ışığında eleştirel biçimde değerlendirmektedir. Klasik dönemin metodolojik sınırlılıklarını teslim ederken, modern dönemin de yapısal sorunlarını göz ardı etmediğini; her iki dönemin de insana ilişkin bilgiye farklı ama eşit derecede meşru kanallardan ulaştığını savunmaktadır. Karşılaştırmalı tablo analizleri, vaka örnekleri ve 2015 replikasyon krizinin bulguları bu savı desteklemek için kullanılmaktadır."
-    },
-    {
-     "id": "https://openalex.org/W4417079167",
-     "doi": "https://doi.org/10.1007/s00426-026-02382-7",
-     "title": "Studies reporting bodily feedback effects on motivation have poor evidentiary value: a critical review and z-curve analysis",
-     "publication_year": 2026,
-     "authors": [
-      "Shaheed Azaad"
-     ],
-     "venue": "Psychological Research",
-     "abstract": "The embodied view of cognition holds that cognitive and emotional processes are grounded in our bodily experiences and physical interactions with the world. In line with this view, embodied motivation studies have purported to show that enacting motivation-related postures, expressions, and actions can elicit or modulate their corresponding motivational states. While theory-building reviews on the topic have accepted these studies' conclusions at face value, a closer reading of key articles reveals several statistical issues that call their veracity into question. The present review shows that evidence for bodily feedback effects on motivation relies on: (1) studies using multiple measures of motivation, and dismissing results from those that do not support hypotheses, (2) analytical degrees of freedom inflating the false positive rate, and (3) reviews on the topic interpreting non-significant hypothesis tests as if they were significant. Supporting this analysis of the literature, a z-curve of 51 significant results reported across 18 articles indicated little evidentiary value, with an estimated replicability rate of just 0.21 (95% CI = [0.13, 0.25]). In sum, there is little credible evidence that bodily postures modulate motivational states."
-    },
-    {
-     "id": "https://openalex.org/W7164295726",
-     "doi": "https://doi.org/10.3390/jtaer21060187",
-     "title": "The Relationship Between Influencer Authenticity and Customer Experience: Evidence from a Meta-Analysis",
-     "publication_year": 2026,
-     "authors": [
-      "Ying Xie",
-      "Dan Zhou",
-      "Tingting Wang",
-      "Hanyu Sun"
-     ],
-     "venue": "Journal of theoretical and applied electronic commerce research",
-     "abstract": "With frequent exposures of influencer false advertising and persona fabrication, “authenticity” has become an increasingly critical consumer demand. However, existing research employs inconsistent perspectives on “authenticity” (encompassing both consumer-perceived authenticity and influencer strategic authenticity) and remains fragmented, focusing narrowly on specific experiential dimensions such as positive emotions and social identity without systematic integration across the full customer journey. Therefore, this study adopts meta-analysis, systematically searching Chinese and English databases including Web of Science, Google Scholar and CNKI (2015–2026), and incorporates 170 effect sizes from 56 studies with 63 samples (n = 22,563) to systematically examine the effects of strategic authenticity (SA) and perceived authenticity (PA) on the customer experience journey (affective experience, cognitive experience, physical experience, and social-identity experience). Publication bias tests (fail-safe N > 5k + 10) indicated no significant bias. The results reveal that affective experience is more driven by strategic authenticity (ρ = 0.535), whereas cognitive experience (ρ = 0.591), physical experience (ρ = 0.355), and social-identity experience (ρ = 0.515) are more significantly influenced by perceived authenticity. Regarding influencer type moderation, virtual influencer SA exerts a stronger effect on social-identity experience (ρ = 0.574) than human influencer SA (ρ = 0.170, QB = 3.980, p = 0.046); conversely, human influencer PA shows a stronger effect on social-identity experience (ρ = 0.571) than virtual influencer PA (ρ = 0.016, QB = 8.189, p = 0.004). Regarding cultural differences, individualistic cultures exhibit stronger PA effects on physical experience (ρ = 0.419) and social-identity experience (ρ = 0.742); long-term orientation cultures show stronger SA effects on social-identity experience (ρ = 0.574). These findings contribute to the authenticity literature and offer actionable insights for influencer marketing practices."
-    },
-    {
-     "id": "https://openalex.org/W7133219654",
-     "doi": "https://doi.org/10.5281/zenodo.18808378",
-     "title": "How to find a replication target",
-     "publication_year": 2026,
-     "authors": [
-      "Lukas Wallrich"
-     ],
-     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-     "abstract": "'Finding Your Replication Target' for Love Replications Week (4 March 2026). The talk covers four lenses for choosing a replication target: Replication Value (and the Meta-Psychology surrounding it), Personal Motivation, Feasibility, and Prior Replications. It is built in reveal.js; the animated version can be found at https://lukaswallrich.github.io/love-replications-finding-target/"
-    },
-    {
-     "id": "https://openalex.org/W7126399833",
-     "doi": "https://doi.org/10.1007/978-3-032-12271-1_5",
-     "title": "Enclothed Cognition: How Clothing Shapes Our Thoughts, Feelings, and Behaviour",
-     "publication_year": 2026,
-     "authors": [
-      "Robert Gruber Baitz",
-      "Jekaterina Rogaten"
-     ],
-     "venue": "Springer eBooks",
-     "abstract": ""
-    },
-    {
-     "id": "https://openalex.org/W4417432648",
-     "doi": "https://doi.org/10.1016/j.jsp.2025.101492",
-     "title": "Challenges in experimentally demonstrating racial bias in school discipline: Insights from a multi-study replication",
-     "publication_year": 2025,
-     "authors": [
-      "Tory L. Ash",
-      "Megan Bruun",
-      "Nicole Huth",
-      "Joshua C. Felver"
-     ],
-     "venue": "Journal of School Psychology",
-     "abstract": ""
-    },
-    {
-     "id": "https://openalex.org/W4414330806",
-     "doi": "https://doi.org/10.1111/bmsp.70011",
-     "title": "A Bayes factor framework for unified parameter estimation and hypothesis testing",
-     "publication_year": 2025,
-     "authors": [
-      "Samuel Pawel"
-     ],
-     "venue": "British Journal of Mathematical and Statistical Psychology",
-     "abstract": "The Bayes factor, the data-based updating factor of the prior to posterior odds of two hypotheses, is a natural measure of statistical evidence for one hypothesis over the other. We show how Bayes factors can also be used for parameter estimation. The key idea is to consider the Bayes factor as a function of the parameter value under the null hypothesis. This 'support curve' is inverted to obtain point estimates ('maximum evidence estimates') and interval estimates ('support intervals'), similar to how p-value functions are inverted to obtain point estimates and confidence intervals. This provides data analysts with a unified inference framework as Bayes factors (for any tested parameter value), support intervals (at any level), and point estimates can be easily read off from a plot of the support curve. This approach shares similarities but is also distinct from conventional Bayesian and frequentist approaches: It uses the Bayesian evidence calculus, but without synthesizing data and prior, and it defines statistical evidence in terms of (integrated) likelihood ratios, but also includes a natural way for dealing with nuisance parameters. Applications to meta-analysis, replication studies and logistic regression illustrate how our framework is of practical value for making quantitative inferences."
-    },
-    {
-     "id": "https://openalex.org/W4411926868",
-     "doi": "https://doi.org/10.1007/978-3-031-88415-3_2",
-     "title": "Replications in Judgment and Decision Making: A Critical Review and Future Pathways",
-     "publication_year": 2025,
-     "authors": [
-      "Agata Sobków",
-      "Kacper Jurewicz",
-      "Jakub Traczyk"
-     ],
-     "venue": "Integrated science",
-     "abstract": ""
-    },
-    {
-     "id": "https://openalex.org/W4405656521",
-     "doi": "https://doi.org/10.1080/02699931.2024.2443016",
-     "title": "Credibility of results in emotion science: a Z -curve analysis of results in the journals Cognition & Emotion and Emotion",
-     "publication_year": 2024,
-     "authors": [
-      "Maria D. Soto",
-      "Ulrich Schimmack"
-     ],
-     "venue": "Cognition & Emotion",
-     "abstract": "Failed replication attempts have raised concerns over the prevalence of publication bias and false positive results in the psychological literature. Using a sample of 65,970 test statistics from Cognition & Emotion and Emotion, this article assesses the credibility of results in emotional research. All test statistics were converted to z-scores and analysed with Z-curve. A Z-curve analysis provides information about the amount of selection bias, the expected replication rate and the false positive risk. Lastly, Z-curve is used to determine an alpha level that lessens the false positive risk without unnecessary loss of power. The results show evidence of selection bias in emotional research, but trend analyses showed a decrease over time. Based on the z-curve estimates, we predict a 15% and 70% success rate in replication studies. Therefore, replication studies should increase sample sizes to avoid type-II errors. The risk of false positives with the traditional alpha level of 5% is between 5% and 33%. Lowering alpha to 1% is sufficient to reduce the false positive risk to less than 5%. In sum, our findings may alleviate concerns about high false positive rates among emotional researchers. However, selection bias and low power remain challenges to be addressed."
-    },
-    {
-     "id": "https://openalex.org/W4405268259",
-     "doi": "https://doi.org/10.1017/9781009170123.004",
-     "title": "Replication in Social and Personality Psychology",
-     "publication_year": 2024,
-     "authors": [
-      "Klaus Fiedler",
-      "Florian K. G. Ermark"
-     ],
-     "venue": "Cambridge University Press eBooks",
-     "abstract": "Without doubt the validity of scientific theories and their usability for solving societal, economic, ecological, and health-related problems are contingent on the existence of robust and replicable empirical findings. However, a review of the recently published replication literature portrays a rather pessimistic picture of the replicability of even very prominent empirical results, as is evident both from large-scale meta-analytic replication projects and from distinct attempts to replicate selected examples of well-established key findings of personality and social psychology. The present chapter offers a twofold explanation for this undesirable state of affairs. On one hand, the widespread evidence on replication failures reflects to a considerable extent the neglect of logical and methodological standards in replication studies, which sorely ignore such essential issues as manipulation checks, reliability control, regressive shrinkage, and intricacies of multi-causality. On the other hand, however, the community of behavioral scientists must blame themselves for an intrinsic weakness of their corporate identity and their incentive and publication system, namely the tendency to mistake sexy and unexpected findings for original insights and neglect of the assets of cumulative science and theoretical constraints."
     }
    ]
   },
@@ -475,7 +321,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4118,
+   "cited_by_count": 4121,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -628,7 +474,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 43712,
+   "cited_by_count": 43744,
    "works": [
     {
      "id": "https://openalex.org/W7252288889",
@@ -780,7 +626,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 23171,
+   "cited_by_count": 23182,
    "works": [
     {
      "id": "https://openalex.org/W7251055732",
@@ -933,7 +779,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4498,
+   "cited_by_count": 4514,
    "works": [
     {
      "id": "https://openalex.org/W7252496631",
@@ -1095,7 +941,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1597,
+   "cited_by_count": 1600,
    "works": [
     {
      "id": "https://openalex.org/W7223784508",
@@ -1256,7 +1102,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6715,
+   "cited_by_count": 6717,
    "works": [
     {
      "id": "https://openalex.org/W7251839079",
@@ -1673,7 +1519,7 @@
       "William J. Blot",
       "Robert E. Tarone"
      ],
-     "venue": "JNCI Journal of the National Cancer Institute",
+     "venue": "JNCI: Journal of the National Cancer Institute",
      "abstract": "In late 1980, Sir Richard Doll and his colleague Richard Peto (now also Sir Richard) at Oxford University submitted a landmark review of factors known at the time to affect cancer risk ( 1 ). The report had been commissioned by the US Congress Office of Technology Assessment to help determine the percentage of cancer because of avoidable causes, and the 117-page document was published in the Journal of the National Cancer Institute in June 1981. The article became a reference standard when estimates were made of the relative roles of lifestyle vs environmental vs host factors as causes of cancer in the US population. Herein we review the estimates Doll and Peto provided, what new knowledge has accumulated since, and how the proportions of cancer estimated to be attributable to tobacco, diet, occupation, and infection compare now vs then. The Doll-Peto article is one of the few, if only, reports in the Journal’s 75 years that was generated by Congressional request. At the time there was considerable controversy over the burden of cancer associated with exposures to various chemicals in the workplace, air and water, in part because of a report by 10 National Institutes of Health researchers submitted to the Occupational Safety and Health Administration (hereafter referred to as the OSHA report) claiming that a minimum of 20% of all cancer deaths in the United States were because of occupational exposures, with up to 18% of all cancers arising because of asbestos exposure alone ( 2 ). Questions for one of us (WJB) following a seminar on geographic patterns of cancer with Doll’s group in Oxford in the summer of 1979 were not so much on the specific topic presented as on this OSHA report, its authors, and its evidence basis. Doll was the world’s leading epidemiologist of the day, having designed and led some of the original epidemiologic research studies documenting that smoking was the dominant cause of lung cancer and that groups heavily occupationally exposed to asbestos also were at elevated risk of this cancer, but the OSHA report projections seemed too high to the Oxford group. The issue of attribution of risks remained topical, and thus Doll and Peto were invited by congressional representatives to prepare a comprehensive report on the known causes of cancer and the amount of cancer in the United States because of tobacco, occupation, and other known etiologic factors. Below we comment on the specific cancer risk factors described in the Doll-Peto article and the evidence regarding the causes of cancer incidence and mortality then and now. We focus on four major exposures leading to cancer covered by Doll and Peto, namely tobacco (the most important), diet and nutrition (the most uncertain), occupation (at the time the most controversial), and infection (possibly the most looming [3]). We also comment on the role of chance, or bad luck, in the attribution of cancer causes, including the recent report that about two-thirds of a large group of cancers may be because of uncontrollable and naturally occurring random DNA replication errors during cell division ( 4 ). Doll and Peto listed cigarette smoking as the major single preventable cause of cancer in the United States, estimating that cigarette smoking accounted for about 30% of all cancer deaths in 1978. The overall estimate took into account estimated smoking attributions for specific cancers, eg, that 91% of the 71000 lung cancer deaths among men and 77% of the 24000 lung cancer deaths among women were attributable to smoking, and then added the numbers across cancer sites yielding estimates that 43% of all cancer deaths among men and 15% among women (and 30% overall) were because of tobacco smoking. Smoking prevalence in the United States had peaked in the 1960s, but data from the National Health Interview Survey (NHIS) show that approximately 42% of men and 34% of women age 35 to 64 years were smokers in the late 1970s ( 5 ). Smoking rates have since declined, with NHIS"
     },
     {
@@ -2105,7 +1951,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5603,
+   "cited_by_count": 5604,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2115,7 +1961,7 @@
      "authors": [
       "Maria Kokudeva",
       "Tsvetelina Veselinova Velikova",
-      "Георги Момеков"
+      "Georgi Momekov"
      ],
      "venue": "Pharmacia",
      "abstract": "The COVID-19 pandemic precipitated unprecedented global efforts to repurpose existing pharmacotherapeutic agents, yet the translation of emerging evidence into clinical practice revealed critical systemic failures. This study presents a living systematic review and network meta-analysis of randomized controlled trials evaluating hydroxychloroquine, chloroquine, ivermectin, azithromycin, and doxycycline through December 2022 using the COVID-NMA database. Pooled analyses demonstrated no statistically significant efficacy for any evaluated drug across outpatient and inpatient settings. Hydroxychloroquine showed no mortality benefit (risk ratio 1.08, 95% confidence interval 0.97–1.19; 16 trials, N = 15,000). Ivermectin demonstrated no effect on hospitalization (risk ratio 0.90, 95% confidence interval 0.70–1.16). Azithromycin showed no benefit in clinical improvement (risk ratio 1.02, 95% confidence interval 0.99–1.05). International guidelines converged on strong recommendations against these agents by late 2021. In contrast, Bulgaria—a critical case study with the European Union’s highest COVID-19 mortality, lowest healthcare spending, and profound institutional distrust—exhibited persistent evidence–practice gaps: 70% of patients received unnecessary antibiotics, antimicrobial consumption surged by 27%, and carbapenem resistance in Klebsiella pneumoniae reached 40.6%. The failure of drug repurposing strategies stemmed not from insufficient scientific evidence but from systemic breakdowns in evidence translation mechanisms. These findings underscore the necessity of pre-positioned platform trials, embedded antimicrobial stewardship, and trust-building infrastructure for future pandemic preparedness."
@@ -2286,7 +2132,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11709,
+   "cited_by_count": 11712,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2458,7 +2304,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4526,
+   "cited_by_count": 4532,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2609,7 +2455,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2373,
+   "cited_by_count": 2375,
    "works": [
     {
      "id": "https://openalex.org/W7166876262",
@@ -2760,7 +2606,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2779,
+   "cited_by_count": 2780,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2780,7 +2626,7 @@
      "title": "Community policing forums and vigilante accountability in Kenya: a difference-in-differences analysis of police-post devolution and political violence",
      "publication_year": 2026,
      "authors": [
-      "Otieno Kipchumba Barasa",
+      "Otieno Wekesa Barasa",
       "Omondi Ochieng"
      ],
      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
@@ -3080,7 +2926,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 18203,
+   "cited_by_count": 18221,
    "works": [
     {
      "id": "https://openalex.org/W7118561163",
@@ -3517,7 +3363,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 53015,
+   "cited_by_count": 53089,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3530,6 +3376,34 @@
      ],
      "venue": "Pharmacognosy Research",
      "abstract": "Background: Dengue virus Non-Structural Protein 1 (NS1) is a multifunctional glycoprotein and an important target for therapeutic and diagnostic research, as it participates in viral replication, immune evasion and pathogenesis. Objectives: The objective of this study was to characterize the structural and physicochemical properties of the Dengue Virus Serotype 2 (DENV-2) NS1 protein using an in silico approach. Materials and Methods: In silico analysis of the 380-residue NS1 sequence was performed to predict secondary structure, intrinsic disorder, membrane topology, signal peptide regions, solubility, charge distribution, fold propensity and surface physicochemical properties. Results: NS1 was predicted to adopt a β-sheet-rich architecture interspersed with α-helices and coil regions. A single N-terminal signal peptide and only limited intrinsically disordered regions were identified. Membrane topology analysis indicated a non-transmembrane protein. Solubility and electrostatic analyses identified a high predicted solubility together with discrete charged surface regions and localized hydrophobic patches that may support membrane interaction and oligomerization. Conclusion: DENV-2 NS1 is a largely ordered, membrane-associated protein whose structural features underpin its multiple biological functions. These findings provide molecular clues that may inform the future development of antiviral, vaccine and diagnostic products."
+    },
+    {
+     "id": "https://openalex.org/W7253883859",
+     "doi": "https://doi.org/10.1038/s41594-026-01976-4",
+     "title": "A sequential handoff mechanism regulating MCM double hexamer activation",
+     "publication_year": 2026,
+     "authors": [
+      "Daqi Yu",
+      "Qiongdan Zhang",
+      "Yunjing Huo",
+      "Philip Yuk Kwong Yung",
+      "Ningning Li",
+      "Yingyi Zhang",
+      "Zhan Yin"
+     ],
+     "venue": "Nature Structural & Molecular Biology",
+     "abstract": ""
+    },
+    {
+     "id": "https://openalex.org/W7253158044",
+     "doi": "https://doi.org/10.5281/zenodo.25441308",
+     "title": "ALIENARIUM Luminissance, Alien Mathematics, and the Transformation of the Human Observer",
+     "publication_year": 2026,
+     "authors": [
+      "Anton Kleschev"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "This paper develops Alienarium around a central idea: what appears to be “alien mathematics” in an artificial system may arise because the system selects, stabilises, and organises a different set of structures from the same underlying domain of reality. The key concept is Luminissance: a process of soft spectral selection through which a cognitive or computational system gives effective salience to some modes, relations, and invariants while leaving others in the background. In the Absolibrium framework, Luminissance links the ontic postulate of Superposition Everything (SE) to observer- relative representations. Here it is made the central explanatory mechanism of representational plurality. The paper distinguishes three levels that must not be conflated: the mathematical operations implemented by a neural network; the internal representational regime formed by those operations; and the stronger ontological interpretation that different observers may illuminate different aspects of a shared substrate. A model’s latent organisation can be unfamiliar without being non-mathematical, and predictive success does not by itself establish a new physical law. Nevertheless, machine-native representations may expose stable relations that are difficult to formulate in current human concepts. When such relations survive causal intervention, independent measurement, and replication, they can become candidates for new mathematical objects, effective laws, or physical theories. The central extension is reflexive: discovery does not leave the human observer unchanged. A validated machine-native invariant can alter the human basis of description, the questions considered meaningful, the variables treated as fundamental, and ultimately the human Luminissance operator itself. Thus, the emergence of new mathematics and physics is also a transformation of the observer and of the collective worldview. A formal scheme for soft spectral selection, cross-regime overlap, translation difficulty, and observer update is proposed, together with a research programme and explicit limits. The framework remains a combination of formal constructions and ontological hypotheses; its claims require operational definitions and empirical tests."
     },
     {
      "id": "https://openalex.org/W7169792371",
@@ -3626,6 +3500,19 @@
      "abstract": "Introduction Tomato yellow leaf curl virus (TYLCV) causes substantial losses in tomato production. Its replication-associated protein (Rep) is required for viral DNA replication, including origin recognition and site-specific DNA processing, and is therefore a biologically relevant target for antiviral discovery. Although an experimentally determined full-length TYLCV Rep structure was not available for this study, an experimental N-terminal Rep–DNA structure has been reported. Materials 70 phytochemicals were computationally prioritised against an AlphaFold2-predicted 357-amino-acid Rep model (NCBI accession NP_658995.1). Five predicted structures were assessed using AlphaFold confidence metrics, stereochemical validation, and regional comparison with the experimental N-terminal domain (PDB 7VG8). Compounds were evaluated using AutoDock Vina, Schrödinger Glide Standard Precision (SP), Prime MM-GBSA, Uni-GBSA, and five pretrained DeepPurpose drug–target prediction models. Robust Rank Aggregation (RRA) was applied separately to four selected machine-learning rankings and four structure-based rankings; the two group-level rankings were combined with equal weight. MPNN-CNN predictions were retained for individual analysis but excluded from the primary machine-learning consensus because of their greater variability in this screening set. Borda aggregation and leave-one-model/method-out analyses were used as separate robustness assessments. Result Theaflavin was top in the final two-level consensus and the independent Borda ranking, but not consistently top in individual method rankings. The main screening results were an AutoDock Vina score of −8.7 kcal/mol (rank 6), Glide SP score of −7.7685 (rank 1), a Prime MM-GBSA estimate of −128.8502 kcal/mol (rank 1), and a Uni-GBSA estimate of −51.3164 kcal/mol (rank 4). Discussion These are method dependent quantities, not measured binding affinities. Consensus rank was correlated with molecular weight, therewith with the number of heavy atoms, which could play a role in prioritisation. No molecular dynamics simulations or binding, Rep-functional, selectivity, or toxicity or plant-efficacy studies were conducted. The results are thus an indication of candidates for further experimental testing, and not confirmed TYLCV Rep inhibitors."
     },
     {
+     "id": "https://openalex.org/W7166724106",
+     "doi": "https://doi.org/10.1242/jcs.265154",
+     "title": "AlphaFold-Multimer reveals diverse cyclin–CDK substrate docking interactions",
+     "publication_year": 2026,
+     "authors": [
+      "Sarah Willich",
+      "Nitin Kapadia",
+      "Paul M. Nurse"
+     ],
+     "venue": "Journal of Cell Science",
+     "abstract": "Cyclin-dependent kinases (CDKs) control eukaryotic cell cycle progression by phosphorylating specific substrates, with substrate recognition often involving cyclin-specific docking interactions. However, in minimal cell cycle control systems driven by a single cyclin-CDK complex, how docking interactions contribute to the differential timing of substrate phosphorylation remains unclear. Here, we used AlphaFold-Multimer to systematically predict interactions between the fission yeast mitotic cyclin-CDK fusion protein Cdc13-L-Cdc2 and its known in vivo CDK substrates. We found that many substrates are predicted to interact with the cyclin hydrophobic patch and identified a previously uncharacterised docking motif, [FVIPWGLAM](x)xER[LMV] (ERL motif), with features consistent with an atypical RxL motif. We show that ERL motifs can functionally substitute for canonical RxL motifs to promote phosphorylation of a model CDK substrate by Cdc13-Cdc2, whereas the S-phase cyclin-CDK complex Cig2-Cdc2 was found to preferentially phosphorylate substrates containing canonical RxL motifs. Interestingly, Cdc13-L-Cdc2 was not predicted to bind DNA replication substrates preferentially over mitotic substrates, suggesting that other mechanisms underlie the temporal ordering of CDK substrate phosphorylation. These results reveal that cyclin-CDK substrate interactions are more diverse than previously thought."
+    },
+    {
      "id": "https://openalex.org/W7252412364",
      "doi": "https://doi.org/10.3390/ijms272411391",
      "title": "Predicted Effects of Alzheimer’s Disease GWAS Index Variants and Matched Local Variants on Chromatin Contacts and Accessibility",
@@ -3654,53 +3541,6 @@
      ],
      "venue": "Journal of Virology",
      "abstract": "Adeno-associated virus type 2 (AAV2) is a promising gene therapy vector. However, its replication dynamics and interactions with helper viruses remain poorly understood. To enable simple and sensitive monitoring of AAV2 propagation, we aimed to engineer a replication-competent recombinant AAV2 carrying a HiBiT luminescent tag in the N-terminal region of the VP2 domain, a position shared with VP1, which avoids the overlapping reading frames of genes encoding membrane-associated accessory protein, and assembly-activating protein (AAV2-HiBiT). The tagged virus replicated and produced an infectious progeny in the presence of helper viruses, including adenovirus type 5 and herpes simplex virus type 1, as shown by HiBiT activity, quantitative PCR, Southern blotting, and western blotting. Comparison with a conventional trans-complementation vector system showed that the insertion reduced specific infectivity by approximately fivefold without detectably altering VP expression or particle sedimentation. Importantly, HiBiT activity of the intact particles was not a simple measure of capsid protein abundance-brief heating to 65°C increased the signal intensity up to 10-fold without changing VP content or infectivity, indicating that the tag was only partially accessible to LgBiT in native particles and that accessibility reflects the externalization state of the VP1/VP2 N-termini. Utilizing this property, dual-temperature measurements of sucrose gradient fractions resolved unassembled VP-derived materials, assembled capsids with poorly exposed N-termini, and genome-containing particles with highly exposed N-termini. Serial passaging confirmed stable reporter activity over five cycles. AAV2-HiBiT provides a sensitive, high-throughput, and compatible platform for studying AAV-helper virus interactions and probing capsid conformational states. IMPORTANCE: Adeno-associated virus type 2 (AAV2) is used in several approved gene therapies and has recently been implicated in unexplained acute hepatitis in children. However, tools for studying productive multi-cycle AAV2 replication are limited. Conventional reporter vectors deliver a reporter gene in trans, which enables the detection of only a single round of transduction. Here, we describe a replication-competent AAV2 in which a HiBiT tag is embedded in the capsid gene itself, so that every round of replication regenerates the reporter. The tag also proved to be conformationally sensitive; its accessibility to LgBiT increased markedly upon mild heating, along with the thermally induced externalization of the VP1/VP2 N-termini. Therefore, measurement of HiBiT activity at these two temperatures can help distinguish capsid populations that differ in N-terminal exposure. This system offers a practical assay for studying AAV helper virus biology and a new approach for determining capsid heterogeneity."
-    },
-    {
-     "id": "https://openalex.org/W7252850957",
-     "doi": "https://doi.org/10.64898/2026.12.12.773531",
-     "title": "π-UltraProt: a multimodal foundation model with run-adaptive rescoring for proteomics mass spectrometry",
-     "publication_year": 2026,
-     "authors": [
-      "Pan Liu",
-      "Tianze Ling",
-      "Yifan Li",
-      "Zikun Wang",
-      "Chenming Xu",
-      "Yunhua Zhong",
-      "Jingbo Zhou"
-     ],
-     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
-     "abstract": "Comprehensive, scalable interpretation of tandem mass spectra across diverse tissues, species and acquisition regimes is essential for characterizing proteome diversity and uncovering disease mechanisms. Although public repositories such as MassIVE-KB and ProteomeTools have amassed vast collections of annotated spectra, modeling these heterogeneous spectra within a unified architecture remains a fundamental challenge. Existing pipelines instead assemble fragmented, task-specific models with disjoint representations that leave closely competing candidate sequences difficult to resolve. Here we present π -UltraProt (hereafter UltraProt), a 266-million-parameter multimodal foundation model designed to learn the shared language linking peptide sequences and tandem mass spectra through large-scale pretraining on 136 million annotated peptide–spectrum matches. By jointly optimizing spectrum–sequence alignment, autoregressive sequence reconstruction and peak-level fragment annotation, UltraProt learns transferable representations supporting database search, de novo sequencing and spectral clustering without further training, as well as fragment-ion intensity, retention-time and collision-cross-section prediction after task-specific fine-tuning. Across multi-species and multi-protease benchmarks, these unified representations consistently deliver leading sequence recall, candidate ranking accuracy, property-prediction fidelity and spectral clustering purity. Building on this fixed pretrained backbone, we further introduce UltraProt+, a run-adaptive rescoring workflow that leverages within-run consensus between native search and teacher-forced decoder scoring to calibrate identification and property evidence without target or decoy labels, adapting directly to spectral variation across acquisition conditions and sample types. Applied to human leukocyte antigen class I immunopeptidomes across genetic perturbations of antigen processing, UltraProt+ substantially expands reproducible, structurally plausible ligand recovery and integrates with quantitative measurements to reveal widespread within-protein ligand remodeling hidden beneath stable source-protein abundance, including pronounced rebalancing of a differentially antibody-recognized NDC80 epitope pair replicated across ERAP1 allotypes in melanoma cells. Deployed on human gastric mucosa and paired gastric cancer cohorts, the framework pushes identification and quantification into the low-signal regime and increases protein sequence coverage. Tracking proteins across paired tissues with protein-specific peptides resolves seven neutrophil-associated proteins at the extreme upper tail of tumor enrichment, backed by residue-level peptide support and orthogonal replication across independent antibody-based and mass-spectrometry cohorts. Together, UltraProt and UltraProt+ establish a generalizable framework for multimodal spectral interpretation and adaptive discovery, empowering deep exploration of complex, low-abundance proteomes and unspecifically cleaved peptidomes."
-    },
-    {
-     "id": "https://openalex.org/W7251732619",
-     "doi": "https://doi.org/10.1128/spectrum.03168-26",
-     "title": "Psc2 interacts with the RAM pathway and the Cir1 iron regulatory network to modulate cryptococcal stress tolerance",
-     "publication_year": 2026,
-     "authors": [
-      "Edith Blackburn",
-      "Benjamin J Chadwick",
-      "Xiaofeng Xie",
-      "Xiaorong Lin"
-     ],
-     "venue": "Microbiology Spectrum",
-     "abstract": "Cryptococcus neoformans is an opportunistic fungal pathogen that causes lethal cryptococcal meningitis. For successful infection in mammalian hosts, C. neoformans must adapt to host physiological conditions, including host body temperature and high CO2. Prior work from our group has identified key pathways required for cryptococcal growth in CO2, including the RAM pathway. In this study, we sought to identify the downstream effectors of the RAM pathway terminal kinase Cbk1 by isolating suppressor mutants of cbk1Δ. Through forward genetics coupled with whole-genome sequencing, we identified a loss-of-function mutation in an uncharacterized basidiomycete-specific gene, PSC2, that largely rescued growth defects of the cbk1Δ mutant at high temperature or high CO2, and its aberrant cellular morphology. By integrating co-immunoprecipitation proteomics and transcriptomics, we identified the regulator of iron homeostasis Cir1 as another candidate Psc2-associated protein. Remarkably, deletion of PSC2 also largely restored cir1Δ's tolerance to high temperature, high CO2, and iron excess. Importantly, we show that this suppression is context-specific, as deletion of PSC2 does not rescue other stress-sensitive mutants such as sre1Δ, cna1Δ, or cdc50Δ. Therefore, our findings establish Psc2 as a negative regulator of stress tolerance in the RAM signaling cascade and the Cir1 iron homeostasis network. IMPORTANCE: Cryptococcus neoformans is a human fungal pathogen. Adaptation to high CO2 is a necessary virulence trait for C. neoformans to replicate and cause a lethal infection in a mammalian host. Building on this, we previously found that the RAM pathway is required for growth in high CO2. Here, we discovered that disruption of a unique protein, Psc2, can largely suppress severe growth defects of a RAM pathway mutant. Remarkably, deletion of the PSC2 gene can also circumvent the requirement for the iron-regulatory transcription factor Cir1 for growth at high temperature and CO2. These findings demonstrate Psc2 as a negative regulator of cryptococcal stress tolerance in these two established regulatory networks."
-    },
-    {
-     "id": "https://openalex.org/W7250330986",
-     "doi": "https://doi.org/10.2991/978-94-6239-901-3_6",
-     "title": "Diabetes-Associated Brain Dysfunction: Hormone Receptor Signalling and Emerging Molecular Candidates",
-     "publication_year": 2026,
-     "authors": [
-      "Palak Choudhary",
-      "Varun Kumar Sharma",
-      "Zayera Naushad",
-      "Ruchi Jakhmola Mani",
-      "Saif Ahmad",
-      "Deepshikha Pande Katare"
-     ],
-     "venue": "Advances in Biological Sciences Research",
-     "abstract": "Diabetes mellitus is associated with cognitive impairment and disturbances in brain metabolic homeostasis through interacting endocrine, inflammatory and cellular processes. This review examines how hormone receptor-centred network biology, transcriptomics and structure-based approaches can inform the investigation of diabetes-associated brain dysfunction. It considers insulin, insulin-like growth factor 1, estrogen, glucocorticoid and leptin receptor signalling while distinguishing established biological functions from proposed disease mechanisms. Beyond these familiar receptors, published network analyses have highlighted candidates such as NSF, ADD2, RAC3 and TFRC, whereas network-guided investigations of NDRG2 and FCGR2B have progressed to functional testing in experimental models. These studies illustrate how computational analyses can reveal less-studied molecular relationships and prioritize testable hypotheses, although network connectivity and altered expression alone do not establish causality. The review evaluates how differential-expression analysis, co-expression networks, regulatory inference and cell-resolved transcriptomics contribute to candidate discovery, and how structural information may support subsequent target assessment and compound prioritization. Major limitations include tissue heterogeneity, confounding, uncertain regulatory relationships and the distinction between predicted binding and biological efficacy. An evidence-driven framework integrating independent replication, receptor-specific perturbation, target-engagement assays and disease-relevant functional studies is proposed. This approach connects computational discovery with experimental investigation while identifying the evidence needed to establish mechanistic and therapeutic relevance."
     }
    ]
   },
@@ -3708,8 +3548,25 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17774,
+   "cited_by_count": 17784,
    "works": [
+    {
+     "id": "https://openalex.org/W7253878614",
+     "doi": "https://doi.org/10.3389/fneur.2026.1995884",
+     "title": "Dysphagia risk in Alzheimer’s disease and behavioral variant frontotemporal dementia: a preliminary MRI study",
+     "publication_year": 2026,
+     "authors": [
+      "Carlo Asteggiano",
+      "Matteo Cotta-Ramusino",
+      "Eduardo Caverzasi",
+      "Chiara Pullega",
+      "Lisa Maria Farina",
+      "Elena Ballante",
+      "Chiara Bonizzoni"
+     ],
+     "venue": "Frontiers in Neurology",
+     "abstract": "Objective Dysphagia is a clinically relevant complication of neurodegenerative disorders, but its neuroanatomical substrates in Alzheimer’s disease (AD) and frontotemporal dementia (FTD) remain poorly understood. This exploratory study aimed to investigate associations between diffusion-derived microstructural measures and swallowing-related difficulties. Methods We included 21 patients with typical AD, 16 with the behavioral variant of FTD (bvFTD), and 11 healthy controls. Swallowing function was assessed with the Eating Assessment Tool-10 (EAT-10) and the swallowing subscale of the Appetite and Eating Habits Questionnaire (APEHQ). The MRI protocol included T1-weighted imaging and diffusion tensor imaging. Cortical, subcortical, and brainstem regions of the swallowing network were segmented and co-registered to mean diffusivity (MD) maps; source-based morphometry (SBM) was applied to identify patterns of gray matter covariance. Multivariable linear regression models assessed associations between swallowing scores and regional MD, adjusting for clinical diagnosis, and between swallowing scores and SBM components. Robustness was assessed with Elastic Net regression adjusted for diagnosis, age, and sex, using repeated nested cross-validation and 500 bootstrap resamples. Results In backward-selection models, regional MD was associated with EAT-10 scores (in-sample R2 = 0.717) and APEHQ swallowing scores (in-sample R2 = 0.512), with nominal associations in frontal, cingulate, parietal, insular, limbic, and brainstem regions. In Elastic Net sensitivity analyses adjusted for diagnosis, age, and sex, cross-validated performance was limited (R2 = 0.085 for EAT-10 and 0.195 for APEHQ), and no region was selected in more than 66.2% of 500 bootstrap resamples; the medulla was the most frequently selected region for both scales (66.2% and 66.0%). SBM components showed no significant association with either swallowing scale. Conclusion Swallowing-related difficulties in AD and bvFTD showed exploratory associations with regional MD within the swallowing network, but region-level associations depended on model specification and were not stable in penalized regression with bootstrap resampling. These exploratory, hypothesis-generating findings warrant replication in larger, longitudinal cohorts using prespecified analyses."
+    },
     {
      "id": "https://openalex.org/W7252607804",
      "doi": "https://doi.org/10.1016/j.jamda.2026.106606",
@@ -3879,23 +3736,6 @@
      ],
      "venue": "Biomedicines",
      "abstract": "Background/Objectives: Alzheimer's disease (AD) has a substantial genetic component, yet Central Asian populations remain markedly underrepresented in genomic studies of the disease. Methods: to address this gap, we generated array-based genotype data using an immune-focused genotyping platform from a Kazakh AD case-control cohort and performed an exploratory association analysis. Following quality control, 180 individuals of Kazakh ancestry, including 92 individuals with AD and 88 cognitively normal controls, were analyzed. Population structure was assessed using principal component analysis, and association testing was performed using covariate-adjusted logistic regression under an additive model (primary analysis), with case-control tests under several genetic models as secondary analyses. Results: no variant reached study-wide significance; however, several exploratory association signals (p < 1 × 10-4) were identified, including variants on chromosome 9p24 and in ADARB2, MAST4, and ADAM23, which remained nominally associated after adjustment for sex, age, and principal components. In addition, APOE ε4 carrier status was evaluated in cases and controls. The proportion of APOE ε4 carriers was numerically higher among individuals with AD than among controls (40.7% vs. 26.6%), although the difference did not reach statistical significance (p = 0.074). These findings should be considered hypothesis-generating and require replication in larger independent cohorts. Conclusions: this study provides one of the first immune-focused array-based genotype datasets for AD in a Central Asian population. The publicly available genotype data and association results provide a foundation for future replication, meta-analysis, and comparative population-genetic studies of AD across diverse ancestry groups."
-    },
-    {
-     "id": "https://openalex.org/W7223182043",
-     "doi": "https://doi.org/10.3389/fnagi.2026.1921894",
-     "title": "Reduced weighted permutation entropy in visual-temporal cortex and altered resting-state brain dynamics in Alzheimer’s disease",
-     "publication_year": 2026,
-     "authors": [
-      "Wenjing Zhao",
-      "Yuhong Huang",
-      "Hongyi Li",
-      "Wei Jian",
-      "Ziqi Wang",
-      "Tingting Wang",
-      "Xue Qiu"
-     ],
-     "venue": "Frontiers in Aging Neuroscience",
-     "abstract": "Background: Alzheimer's disease (AD) is increasingly recognized as a disorder of distributed neural dynamics. Resting-state fMRI combined with signal-complexity measures may provide new insights into alterations in spontaneous brain activity. This study investigated whether weighted permutation entropy (WPE), an amplitude-sensitive measure of temporal complexity, could identify regional abnormalities in AD and characterize their temporal and network-level features. Methods: Twenty patients with AD and twenty-four healthy controls underwent resting-state fMRI. Regional WPE was calculated using the Brainnetome atlas. Group comparisons included age, sex, years of education, and mean framewise displacement as covariates. Brainnetome findings were evaluated at an exploratory uncorrected threshold of p < 0.001 and checked against Bonferroni correction across 246 regions. Selected regions were used for secondary seed-based functional connectivity analysis. Four complexity-drop cascade intervals were compared without multiplicity correction. Sensitivity analyses examined window length, AAL parcellation, and cascade recruitment thresholds of 8, 10, and 12 regions; Fourier-surrogate analyses provided an additional model-based assessment. Results: At the exploratory Brainnetome threshold, AD was associated with lower WPE in two right inferior temporal subregions and one left fusiform subregion; these findings did not survive Bonferroni correction across 246 regions. The AAL analysis showed a similar regional pattern under FDR correction (q < 0.05). Secondary seed-based analyses identified increased connectivity with visual, parietal, and sensorimotor regions. Longer Peak-to-End and Start-to-End cascade intervals were observed in AD at nominal p < 0.05, without correction across the four interval tests. The overall pattern of subsequent cascade analyses was retained at the 8- and 12-region thresholds. Conclusion: This small-sample study suggests that AD is associated with regional WPE differences, altered connectivity, and possible prolongation of complexity-drop cascades. The exploratory Brainnetome and temporal findings, together with within-sample AAL convergence, motivate independent replication with prespecified multiplicity control. These measures do not yet establish a clinical biomarker or a specific physiological mechanism."
     }
    ]
   },
@@ -4015,7 +3855,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 905,
+   "cited_by_count": 906,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4299,7 +4139,7 @@
    "doi": "10.1017/s0007114520002688",
    "openalex": "https://openalex.org/W3049152847",
    "is_retracted": false,
-   "cited_by_count": 1389,
+   "cited_by_count": 1391,
    "works": [
     {
      "id": "https://openalex.org/W7204078080",
@@ -4494,5 +4334,7 @@
   }
  },
  "discovered": [],
- "errors": []
+ "errors": [
+  "facial-feedback-pen: openalex 429: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under"
+ ]
 }
