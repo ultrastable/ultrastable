@@ -10,38 +10,26 @@
   "social_referrals_7d": 0,
   "search_referrals_7d": 0,
   "feed_hits_7d": 0,
-  "ps_page_views_7d": 0,
+  "ps_page_views_7d": 1,
   "posts_published_7d": 0
  },
  "last": {
   "feed_entries": 40,
-  "at": "2026-12-21T22:38:33.714722+00:00",
+  "at": "2026-12-22T20:51:53.371069+00:00",
   "added": [
    {
-    "id": "ev:evd-2026-w52",
-    "arm": "evidence"
-   },
-   {
-    "id": "ev:pv-9a92b124c69d",
-    "arm": "shipped"
-   },
-   {
-    "id": "ev:pv-a886445384fe",
-    "arm": "shipped"
-   },
-   {
-    "id": "ev:pv-f3be047cf088",
+    "id": "ev:ev-app-blindspot-1",
     "arm": "shipped"
    }
   ],
   "metrics_error": "HTTPError: HTTP Error 403: Forbidden",
   "metrics_route": "site",
   "metrics": {
-   "external_referrals_7d": 126,
+   "external_referrals_7d": 122,
    "social_referrals_7d": 0,
-   "search_referrals_7d": 94,
-   "feed_hits_7d": 107,
-   "ps_page_views_7d": 549,
+   "search_referrals_7d": 89,
+   "feed_hits_7d": 109,
+   "ps_page_views_7d": 664,
    "posts_published_7d": 0,
    "suggestions_7d": null
   },
@@ -49,14 +37,14 @@
    "external_referrals_7d",
    "social_referrals_7d",
    "search_referrals_7d",
-   "ps_page_views_7d",
+   "feed_hits_7d",
    "posts_published_7d"
   ],
   "filed": [
    "Q-REACH-external_referrals_7d",
    "Q-REACH-social_referrals_7d",
    "Q-REACH-search_referrals_7d",
-   "Q-REACH-ps_page_views_7d",
+   "Q-REACH-feed_hits_7d",
    "Q-REACH-posts_published_7d"
   ],
   "channels": {
