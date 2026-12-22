@@ -1,22 +1,22 @@
 {
- "at": "2026-12-21T16:17:33Z",
+ "at": "2026-12-22T14:41:56Z",
  "total": 310,
  "monitored": 303,
  "coverage": 0.9774,
- "healthy": 226,
- "failing": 77,
+ "healthy": 220,
+ "failing": 83,
  "unprobed": 7,
  "unmeasured": 0,
  "kinds": {
   "loop": {
    "total": 122,
    "monitored": 121,
-   "healthy": 107
+   "healthy": 104
   },
   "manager": {
    "total": 18,
    "monitored": 18,
-   "healthy": 10
+   "healthy": 9
   },
   "repo": {
    "total": 11,
@@ -41,7 +41,7 @@
   "workflow": {
    "total": 132,
    "monitored": 132,
-   "healthy": 86
+   "healthy": 84
   }
  },
  "components": [
@@ -49,13 +49,13 @@
    "kind": "workflow",
    "id": "ultrastable/.github/agent-files.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T13:36:26Z"
+   "why": "last run failure at 2026-12-22T12:59:42Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/.github/branch-cleanup.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T11:48:51Z"
+   "why": "last run success at 2026-12-22T11:36:26Z"
   },
   {
    "kind": "workflow",
@@ -67,13 +67,13 @@
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/agent.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T16:05:03Z"
+   "why": "last run success at 2026-12-22T12:40:41Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/audit-anchor.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-20T13:45:07Z"
+   "why": "last run success at 2026-12-21T17:11:13Z"
   },
   {
    "kind": "workflow",
@@ -91,61 +91,61 @@
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/branch-cleanup.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T11:46:38Z"
+   "why": "last run success at 2026-12-22T11:33:30Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/branch-sweep.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T13:10:36Z"
+   "why": "last run failure at 2026-12-22T12:48:55Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/changes-watch.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T15:16:50Z"
+   "why": "last run success at 2026-12-22T13:58:40Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/ci.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T13:08:38Z"
+   "why": "last run failure at 2026-12-22T12:46:55Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/connections.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T13:02:34Z"
+   "why": "last run failure at 2026-12-22T13:58:51Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/context.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T09:15:46Z"
+   "why": "last run failure at 2026-12-22T09:14:34Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/count-claims.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T15:39:24Z"
+   "why": "last run success at 2026-12-22T14:15:02Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/cycle.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T10:34:20Z"
+   "why": "last run failure at 2026-12-22T13:58:56Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/deploy-backend.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T13:28:21Z"
+   "why": "last run failure at 2026-12-22T12:56:14Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/deploy-lag.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T08:17:45Z"
+   "why": "last run success at 2026-12-22T07:14:05Z"
   },
   {
    "kind": "workflow",
@@ -157,19 +157,19 @@
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/deploy-tenant.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T16:08:53Z"
+   "why": "last run failure at 2026-12-22T12:40:18Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/discover.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T12:00:58Z"
+   "why": "last run failure at 2026-12-22T12:40:43Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/ensemble.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T12:55:42Z"
+   "why": "last run success at 2026-12-22T12:39:31Z"
   },
   {
    "kind": "workflow",
@@ -181,19 +181,19 @@
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/host-sync.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T13:28:08Z"
+   "why": "last run success at 2026-12-22T12:55:47Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/impact-loop.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T16:04:40Z"
+   "why": "last run success at 2026-12-22T10:42:36Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/indexnow.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T15:11:35Z"
+   "why": "last run success at 2026-12-22T13:56:54Z"
   },
   {
    "kind": "workflow",
@@ -205,13 +205,13 @@
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/pipeline.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T05:38:27Z"
+   "why": "last run failure at 2026-12-22T13:58:54Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/plans.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T16:05:01Z"
+   "why": "last run failure at 2026-12-22T10:42:52Z"
   },
   {
    "kind": "workflow",
@@ -229,7 +229,7 @@
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/redteam.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T12:18:53Z"
+   "why": "last run success at 2026-12-22T12:03:22Z"
   },
   {
    "kind": "workflow",
@@ -241,25 +241,25 @@
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/release.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T16:07:11Z"
+   "why": "last run failure at 2026-12-22T14:33:55Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/synth.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T11:07:51Z"
+   "why": "last run failure at 2026-12-22T13:58:53Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/translate.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T12:22:55Z"
+   "why": "last run failure at 2026-12-22T12:08:58Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/practical-solutions/vendor-seed.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T12:55:11Z"
+   "why": "last run failure at 2026-12-22T12:38:30Z"
   },
   {
    "kind": "workflow",
@@ -271,13 +271,13 @@
    "kind": "workflow",
    "id": "ultrastable/replication-ledger/automerge.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T09:45:07Z"
+   "why": "last run failure at 2026-12-22T09:34:07Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/replication-ledger/branch-cleanup.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T11:48:19Z"
+   "why": "last run success at 2026-12-22T11:36:01Z"
   },
   {
    "kind": "workflow",
@@ -289,7 +289,7 @@
    "kind": "workflow",
    "id": "ultrastable/replication-ledger/vendor-sync.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T13:24:53Z"
+   "why": "last run success at 2026-12-22T12:53:31Z"
   },
   {
    "kind": "workflow",
@@ -301,19 +301,19 @@
    "kind": "workflow",
    "id": "ultrastable/second-tenant/branch-cleanup.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T11:46:40Z"
+   "why": "last run success at 2026-12-22T11:32:57Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/second-tenant/funding-maintenance.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-15T02:57:43Z"
+   "why": "last run failure at 2026-12-21T16:25:18Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/second-tenant/improve.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T15:50:46Z"
+   "why": "last run failure at 2026-12-22T14:24:09Z"
   },
   {
    "kind": "workflow",
@@ -349,37 +349,37 @@
    "kind": "workflow",
    "id": "ultrastable/seed/balance.yml",
    "state": "healthy",
-   "why": "last run skipped at 2026-12-21T12:59:26Z"
+   "why": "last run skipped at 2026-12-22T12:42:23Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/seed/bootstrap.yml",
    "state": "healthy",
-   "why": "last run skipped at 2026-12-21T13:03:26Z"
+   "why": "last run skipped at 2026-12-22T12:44:29Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/seed/branch-cleanup.yml",
    "state": "healthy",
-   "why": "last run skipped at 2026-12-21T11:44:35Z"
+   "why": "last run skipped at 2026-12-22T11:29:35Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/seed/funding-maintenance.yml",
    "state": "healthy",
-   "why": "last run skipped at 2026-12-15T02:59:16Z"
+   "why": "last run skipped at 2026-12-21T16:27:27Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/seed/improve.yml",
    "state": "healthy",
-   "why": "last run skipped at 2026-12-21T15:50:22Z"
+   "why": "last run skipped at 2026-12-22T14:23:51Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/seed/kit-sync.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T13:30:08Z"
+   "why": "last run success at 2026-12-22T12:57:19Z"
   },
   {
    "kind": "workflow",
@@ -391,7 +391,7 @@
    "kind": "workflow",
    "id": "ultrastable/seed/org-init.yml",
    "state": "healthy",
-   "why": "last run skipped at 2026-12-21T13:03:30Z"
+   "why": "last run skipped at 2026-12-22T12:44:38Z"
   },
   {
    "kind": "workflow",
@@ -415,7 +415,7 @@
    "kind": "workflow",
    "id": "ultrastable/seed/redteam.yml",
    "state": "healthy",
-   "why": "last run skipped at 2026-12-21T16:07:40Z"
+   "why": "last run skipped at 2026-12-22T14:34:08Z"
   },
   {
    "kind": "workflow",
@@ -439,7 +439,7 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/branchsweep.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T13:28:33Z"
+   "why": "last run failure at 2026-12-22T12:56:04Z"
   },
   {
    "kind": "workflow",
@@ -451,37 +451,37 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/checks.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T15:57:03Z"
+   "why": "last run failure at 2026-12-22T12:59:39Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/ciwatch.yml",
    "state": "healthy",
-   "why": "last run skipped at 2026-12-21T16:16:36Z"
+   "why": "last run success at 2026-12-22T14:36:13Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/claims.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T16:12:29Z"
+   "why": "last run failure at 2026-12-22T14:36:38Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/cleanroom.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T16:16:48Z"
+   "why": "last run success at 2026-12-22T14:38:57Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/cost-guard.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T15:09:54Z"
+   "why": "last run success at 2026-12-22T13:56:14Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/coverage.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-20T12:51:54Z"
+   "why": "last run success at 2026-12-21T16:13:11Z"
   },
   {
    "kind": "workflow",
@@ -511,7 +511,7 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/deploy-ultrastable.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T15:30:53Z"
+   "why": "last run success at 2026-12-22T12:58:47Z"
   },
   {
    "kind": "workflow",
@@ -522,20 +522,20 @@
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/executor.yml",
-   "state": "healthy",
-   "why": "last run success at 2026-12-21T16:11:33Z"
+   "state": "failing",
+   "why": "last run failure at 2026-12-22T14:30:59Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/failure-audit.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T13:28:38Z"
+   "why": "last run success at 2026-12-22T12:56:08Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/findable.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-20T13:44:30Z"
+   "why": "last run success at 2026-12-21T17:10:13Z"
   },
   {
    "kind": "workflow",
@@ -547,19 +547,19 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/fleet.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T16:11:33Z"
+   "why": "last run failure at 2026-12-22T14:30:59Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/funding-maintenance.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-15T03:18:44Z"
+   "why": "last run success at 2026-12-21T16:41:54Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/host-sync.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T12:57:46Z"
+   "why": "last run success at 2026-12-22T12:41:09Z"
   },
   {
    "kind": "workflow",
@@ -571,31 +571,31 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/intent-yield.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-20T13:36:23Z"
+   "why": "last run success at 2026-12-21T16:59:44Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/issueloop.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-20T13:20:38Z"
+   "why": "last run success at 2026-12-21T16:52:52Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/issues.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T14:54:11Z"
+   "why": "last run success at 2026-12-22T13:50:45Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/lane.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T16:08:23Z"
+   "why": "last run success at 2026-12-22T12:59:39Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/ledger-openalex.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T13:31:29Z"
+   "why": "last run success at 2026-12-22T12:57:40Z"
   },
   {
    "kind": "workflow",
@@ -613,7 +613,7 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/openstd.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T13:29:17Z"
+   "why": "last run success at 2026-12-22T12:57:08Z"
   },
   {
    "kind": "workflow",
@@ -631,13 +631,13 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/org-settings.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T12:55:29Z"
+   "why": "last run success at 2026-12-22T12:38:55Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/outcome-watch.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T15:45:00Z"
+   "why": "last run success at 2026-12-22T14:19:32Z"
   },
   {
    "kind": "workflow",
@@ -649,7 +649,7 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/owner-links-audit.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T16:11:32Z"
+   "why": "last run success at 2026-12-22T14:36:48Z"
   },
   {
    "kind": "workflow",
@@ -667,7 +667,7 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/product-manager.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T15:51:20Z"
+   "why": "last run success at 2026-12-22T10:10:42Z"
   },
   {
    "kind": "workflow",
@@ -685,37 +685,37 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/scout.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T16:09:11Z"
+   "why": "last run failure at 2026-12-22T14:22:09Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/seed-launch.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-20T13:34:32Z"
+   "why": "last run success at 2026-12-21T16:58:28Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/sessions.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-20T12:36:36Z"
+   "why": "last run success at 2026-12-22T14:20:38Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/smoke-live.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T15:40:52Z"
+   "why": "last run failure at 2026-12-22T14:16:26Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/social-post.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-20T19:20:15Z"
+   "why": "last run success at 2026-12-21T22:38:24Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/spinoff.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T16:04:39Z"
+   "why": "last run success at 2026-12-22T14:31:42Z"
   },
   {
    "kind": "workflow",
@@ -727,31 +727,31 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/template-publish.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T12:18:24Z"
+   "why": "last run success at 2026-12-22T12:02:47Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/temporal.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T15:05:59Z"
+   "why": "last run success at 2026-12-22T13:55:33Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/tenant-repos.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T13:17:07Z"
+   "why": "last run failure at 2026-12-22T12:50:36Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/tenant-sync.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T15:53:08Z"
+   "why": "last run success at 2026-12-22T14:26:07Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/transparency.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T13:11:46Z"
+   "why": "last run success at 2026-12-22T12:48:14Z"
   },
   {
    "kind": "workflow",
@@ -768,8 +768,8 @@
   {
    "kind": "workflow",
    "id": "ultrastable/ultrastable/watchdog.yml",
-   "state": "healthy",
-   "why": "last run skipped at 2026-12-21T16:16:36Z"
+   "state": "failing",
+   "why": "no completed run yet for a scheduled workflow"
   },
   {
    "kind": "workflow",
@@ -781,49 +781,49 @@
    "kind": "workflow",
    "id": "ultrastable/ultrastable/worklog.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T16:11:33Z"
+   "why": "last run success at 2026-12-22T14:41:54Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/unlearn/automerge.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T13:51:41Z"
+   "why": "last run failure at 2026-12-22T14:11:07Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/unlearn/branch-cleanup.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T11:57:21Z"
+   "why": "last run success at 2026-12-22T11:44:18Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/unlearn/ci.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T13:51:25Z"
+   "why": "last run failure at 2026-12-22T14:10:47Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/unlearn/vendor-sync.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T13:51:23Z"
+   "why": "last run success at 2026-12-22T14:10:45Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/what-works/automerge.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T13:51:42Z"
+   "why": "last run failure at 2026-12-22T14:11:12Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/what-works/branch-cleanup.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T11:43:48Z"
+   "why": "last run success at 2026-12-22T11:28:25Z"
   },
   {
    "kind": "workflow",
    "id": "ultrastable/what-works/ci.yml",
    "state": "failing",
-   "why": "last run failure at 2026-12-21T13:51:28Z"
+   "why": "last run failure at 2026-12-22T14:10:49Z"
   },
   {
    "kind": "workflow",
@@ -835,7 +835,7 @@
    "kind": "workflow",
    "id": "ultrastable/what-works/vendor-sync.yml",
    "state": "healthy",
-   "why": "last run success at 2026-12-21T13:30:13Z"
+   "why": "last run success at 2026-12-22T12:57:08Z"
   },
   {
    "kind": "site",
@@ -1003,67 +1003,67 @@
    "kind": "loop",
    "id": "tick-heartbeat",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-portfolio-manager",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-project-manager",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-product-manager",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-staff",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-reviewer",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-operations",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-funding-manager",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-outreach-manager",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-outreach-coordinator",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "planning-roadmap",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1135,7 +1135,7 @@
    "kind": "loop",
    "id": "outreach-send",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1147,73 +1147,73 @@
    "kind": "loop",
    "id": "plussing",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "predict-verify",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "trust-ledger",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "memory-fresh",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "write-back",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "loop-registry",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "glossary",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "doctrine-check",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "recognition-lint",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "doctrine-amendment",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "gap-register",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "dashboard-snapshot",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1225,43 +1225,43 @@
    "kind": "loop",
    "id": "guiding-directive",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "durable-facts",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "agent-executor",
-   "state": "healthy",
-   "why": "2 workflow(s) healthy"
+   "state": "failing",
+   "why": "failing workflows: executor.yml"
   },
   {
    "kind": "loop",
    "id": "executor-session",
-   "state": "healthy",
-   "why": "1 workflow(s) healthy"
+   "state": "failing",
+   "why": "failing workflows: executor.yml"
   },
   {
    "kind": "loop",
    "id": "doc-consumption",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "liveness",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "server-side-only",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1279,19 +1279,19 @@
    "kind": "loop",
    "id": "orphan-artifacts",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "containment-boundary",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "session-reaper",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1303,67 +1303,67 @@
    "kind": "loop",
    "id": "market-gaps",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "strange-loop-hygiene",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-research-publisher",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-marketing-manager",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-legal-ip-manager",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-customer-success",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-org-designer",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "triggers",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "qnfo-sauce",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "lifecycle",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "components",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1381,19 +1381,19 @@
    "kind": "loop",
    "id": "agent-interop",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "terms-crosswalk",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "code-agents",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1441,19 +1441,19 @@
    "kind": "loop",
    "id": "role-program-manager",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-infrastructure-manager",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "open-loop-sweeper",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1471,13 +1471,13 @@
    "kind": "loop",
    "id": "role-design-manager",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "role-uiux-manager",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1489,13 +1489,13 @@
    "kind": "loop",
    "id": "blindspots",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "unknowns",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1507,7 +1507,7 @@
    "kind": "loop",
    "id": "ultrastability-loop",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1519,13 +1519,13 @@
    "kind": "loop",
    "id": "loop-proof",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
    "id": "ignition-ladder",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1578,8 +1578,8 @@
   {
    "kind": "loop",
    "id": "resilience",
-   "state": "healthy",
-   "why": "1 workflow(s) healthy"
+   "state": "failing",
+   "why": "failing workflows: watchdog.yml"
   },
   {
    "kind": "loop",
@@ -1609,7 +1609,7 @@
    "kind": "loop",
    "id": "hosts",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1681,7 +1681,7 @@
    "kind": "loop",
    "id": "improve",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1699,7 +1699,7 @@
    "kind": "loop",
    "id": "managers",
    "state": "healthy",
-   "why": "last tick 419 s ago (limit 1800 s)"
+   "why": "last tick 82 s ago (limit 1800 s)"
   },
   {
    "kind": "loop",
@@ -1758,8 +1758,8 @@
   {
    "kind": "manager",
    "id": "staff",
-   "state": "healthy",
-   "why": "4 of 4 owned loops healthy"
+   "state": "failing",
+   "why": "3 of 4 owned loops healthy"
   },
   {
    "kind": "manager",
@@ -1771,7 +1771,7 @@
    "kind": "manager",
    "id": "operations",
    "state": "failing",
-   "why": "42 of 50 owned loops healthy"
+   "why": "40 of 50 owned loops healthy"
   },
   {
    "kind": "manager",
@@ -1891,7 +1891,7 @@
    "kind": "repo",
    "id": "ultrastable/ultrastable",
    "state": "failing",
-   "why": "50 of 68 components healthy"
+   "why": "48 of 68 components healthy"
   },
   {
    "kind": "repo",
