@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-22T15:09:50Z",
+ "at": "2026-12-23T15:00:31Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
   "settled": 38,
-  "kept_share": 0.974,
-  "holding_share": 0.915,
+  "kept_share": 0.947,
+  "holding_share": 0.881,
   "restated_share": 0.067,
   "attention_s_per_kept": 11.2,
   "verdicts": {
-   "broken": 2,
-   "holding": 17,
-   "kept": 37,
+   "broken": 4,
+   "holding": 16,
+   "kept": 36,
    "restated": 3,
    "unmeasured": 45
   }
@@ -554,14 +554,14 @@ export const INTENT_YIELD = {
    "title": "Words match code; code checks it",
    "date": "2026-11-17",
    "source": "agents/AGENTS.md:69",
-   "verdict": "kept",
+   "verdict": "broken",
    "attention_s": 13.6,
    "probes": [
     "python3 -m foundation claimcode --check"
    ],
    "restatements": 0,
    "restates": "CLAIMS-1",
-   "item": null
+   "item": "Q-YIELD-b1c8495a8b"
   },
   {
    "id": "DECISIONS-1",
@@ -1141,14 +1141,14 @@ export const INTENT_YIELD = {
    "title": "No made-up numbers",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:124",
-   "verdict": "holding",
+   "verdict": "broken",
    "attention_s": 6.4,
    "probes": [
     "python3 -m foundation claimcode --check"
    ],
    "restatements": 0,
    "restates": null,
-   "item": null
+   "item": "Q-YIELD-2f77512340"
   },
   {
    "id": "OPEN-STANDARDS-1",
@@ -1564,17 +1564,31 @@ export const INTENT_YIELD = {
    "at": "2026-12-22T15:09:50Z",
    "holding_share": 0.915,
    "kept_share": 0.974
+  },
+  {
+   "at": "2026-12-23T15:00:31Z",
+   "holding_share": 0.881,
+   "kept_share": 0.947
   }
  ],
  "predictions": [
+  {
+   "got": 0.974,
+   "metric": "kept_share",
+   "op": ">=",
+   "outcome": "hit",
+   "value": 0.6,
+   "within_h": 720,
+   "made_at": "2026-11-21T20:53:04Z"
+  },
   {
    "metric": "kept_share",
    "op": ">=",
    "value": 0.6,
    "within_h": 720,
    "outcome": "hit",
-   "got": 0.974,
-   "made_at": "2026-11-21T20:53:04Z"
+   "got": 0.947,
+   "made_at": "2026-11-21T20:57:25Z"
   }
  ]
 };

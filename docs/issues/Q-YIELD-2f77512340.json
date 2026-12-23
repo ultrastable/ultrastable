@@ -1,0 +1,12 @@
+{
+  "id": "Q-YIELD-2f77512340",
+  "title": "Q-YIELD-2f77512340: directive NO-FABRICATION-1 is not holding",
+  "body": "**Owner:** operations\n**Trigger:** executor tick, driver order\n**Done check:** cmd:python3 -m foundation claimcode --check\n**Status:** open\n\nIntent Yield: the owner's directive NO-FABRICATION-1 (No made-up numbers, 2026-11-25, agents/AGENTS.md:124) is not holding: its own probe `python3 -m foundation claimcode --check` fails (claimcode: 1 problems).\n\nThe owner said it once; the system makes it true again so it is never said twice. Fix the cause, not the probe. Prediction: the probe passes within 168 h.\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation claimcode --check.",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "intent-yield"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}
