@@ -1,40 +1,40 @@
 {
- "at": "2026-12-23T14:56:12Z",
+ "at": "2026-12-23T15:07:06Z",
  "windows": {
   "day": {
    "days": 1,
-   "filed": 4,
-   "superseded": 0,
-   "net_inflow": 4,
+   "filed": 14,
+   "superseded": 11,
+   "net_inflow": 3,
    "closed": 98,
-   "balance": 94,
+   "balance": 95,
    "ok": true
   },
   "week": {
    "days": 7,
-   "filed": 80,
-   "superseded": 8,
+   "filed": 91,
+   "superseded": 19,
    "net_inflow": 72,
    "closed": 207,
    "balance": 135,
    "ok": true
   }
  },
- "open": 6,
+ "open": 7,
  "sla": {
-  "within": 3,
+  "within": 4,
   "breached": 3,
-  "compliance": 0.5,
-  "oldest_days": 24.9,
+  "compliance": 0.571,
+  "oldest_days": 25.0,
   "worst": [
    {
     "id": "Q-ISSUE--github-19",
-    "age_days": 24.9,
+    "age_days": 25.0,
     "sla_days": 14
    },
    {
     "id": "Q-ISSUE-seed-31",
-    "age_days": 24.9,
+    "age_days": 25.0,
     "sla_days": 14
    },
    {
@@ -48,7 +48,7 @@
  "throttle": {
   "on": true,
   "daily_quota": 29,
-  "quota_left": 25
+  "quota_left": 26
  },
  "closure_boost": 3,
  "actions": {
@@ -58,28 +58,6 @@
  },
  "filed": null,
  "history": [
-  {
-   "at": "2026-12-23T07:48:55Z",
-   "day_in": 5,
-   "day_out": 95,
-   "week_in": 69,
-   "week_out": 210,
-   "week_balance": 141,
-   "open": 3,
-   "sla": 0.333,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-23T07:49:03Z",
-   "day_in": 5,
-   "day_out": 95,
-   "week_in": 69,
-   "week_out": 210,
-   "week_balance": 141,
-   "open": 4,
-   "sla": 0.25,
-   "tipped": true
-  },
   {
    "at": "2026-12-23T07:57:42Z",
    "day_in": 5,
@@ -1046,6 +1024,28 @@
    "week_balance": 135,
    "open": 6,
    "sla": 0.5,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-23T15:06:56Z",
+   "day_in": 3,
+   "day_out": 98,
+   "week_in": 72,
+   "week_out": 207,
+   "week_balance": 135,
+   "open": 6,
+   "sla": 0.667,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-23T15:07:06Z",
+   "day_in": 3,
+   "day_out": 98,
+   "week_in": 72,
+   "week_out": 207,
+   "week_balance": 135,
+   "open": 7,
+   "sla": 0.571,
    "tipped": true
   }
  ]
