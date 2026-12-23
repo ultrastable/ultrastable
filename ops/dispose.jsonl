@@ -6253,3 +6253,6 @@
 {"age_days": 21.8, "at": "2026-12-23T18:35:39Z", "disposition": "shelved", "evidence": "open 522.9 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 21.8, "at": "2026-12-23T18:45:29Z", "disposition": "shelved", "evidence": "open 523.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 21.8, "at": "2026-12-23T18:54:56Z", "disposition": "shelved", "evidence": "open 523.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
+{"age_days": 21.8, "at": "2026-12-23T19:06:08Z", "disposition": "shelved", "evidence": "open 523.4 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.3, "at": "2026-12-23T19:06:08Z", "disposition": "shelved", "evidence": "open 6.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-RECUR-0137509de0", "rule": "ttl", "status_before": "open"}
+{"age_days": 0.3, "at": "2026-12-23T19:06:08Z", "disposition": "shelved", "evidence": "open 6.0 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-RECUR-34ed1c8619", "rule": "ttl", "status_before": "open"}
