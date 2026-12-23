@@ -1,0 +1,14 @@
+{
+  "id": "Q-RECUR-0137509de0",
+  "title": "Q-RECUR-0137509de0: loop-stalled recurred 2x: selftest workflows l last scheduled runs all failed silent loop stop ultrastable",
+  "body": "**Owner:** executor\n**Trigger:** the failure miner files it after every merge and daily\n**Done check:** cmd:python3 -m foundation failmine --probe 0137509de0\n**Closing probe:** cmd:python3 -m foundation failmine --probe 0137509de0\n**Prediction:** item_open <= 0 within 168 h\n**Out of scope:** closing the events without removing their cause; other failure classes\n**Status:** open\n\nRecurring failure, class `loop-stalled`, seen 2 times (open 2, last 2026-12-22T13:18:56Z).\nSignature: selftest workflows l last scheduled runs all failed silent loop stop ultrastable open questions\nEvents: audit-selftest-workflows-2026-12-09T19:45:31Z, audit-selftest-workflows-2026-12-22T13:18:56Z\nRoot cause (5 whys): a loop has one trigger and that trigger did not fire\nOwning mechanism: foundation/resilience.py, seed/worker/src/pulse.js\nSeen twice: the last fix did not hold. Change the approach, do not repeat the fix.\n\n**Closing probe:** cmd:python3 -m foundation failmine --probe 0137509de0\n",
+  "labels": [
+    "audit",
+    "mutate",
+    "agent-ready",
+    "p1",
+    "raises-self"
+  ],
+  "milestone": "Now",
+  "workstream": "Failure modes"
+}
