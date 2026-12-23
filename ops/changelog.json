@@ -16,6 +16,36 @@
  },
  "entries": [
   {
+   "id": "pv-0954555542fd",
+   "at": "2026-12-23T14:21:05Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #5464",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-f77a1ec4b990",
+   "at": "2026-12-23T14:21:03Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "pr",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "spinoff: portfolio tick (#5464)",
+   "affected": [
+    "ops",
+    "site",
+    "spinoffs"
+   ],
+   "effect": "kept"
+  },
+  {
    "id": "pv-a9a8d61e2d72",
    "at": "2026-12-18T13:20:55Z",
    "tenant": "ultrastable",
@@ -3208,40 +3238,6 @@
     "scripts",
     "seed",
     "test"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e82f40ab7c96",
-   "at": "2026-11-27T10:02:03Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(agents): one short entry file; standing rules fetched by path (AGENT-ENTRY-1) (#2686)",
-   "affected": [
-    "AGENTS.md",
-    "CLAUDE.md",
-    "agents",
-    "docs",
-    "doctrine",
-    "foundation"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e68f6e85e7dc",
-   "at": "2026-11-27T09:56:33Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(deploy): roll back drifted Worker deploys (R6) (#2701)",
-   "affected": [
-    "deploy",
-    "doctrine"
    ],
    "effect": "kept"
   }

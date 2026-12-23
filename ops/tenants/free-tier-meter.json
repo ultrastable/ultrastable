@@ -1,9 +1,9 @@
 {
- "at": "2026-12-22T13:57:05Z",
+ "at": "2026-12-23T13:44:26Z",
  "claims_drift": null,
  "declared_metric": null,
  "declared_target": null,
  "slug": "free-tier-meter",
- "spend_vs_budget": 57.64,
+ "spend_vs_budget": 130.04,
  "uptime": 0.0
 }
