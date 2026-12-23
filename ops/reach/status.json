@@ -1,7 +1,7 @@
 {
  "targets": {
   "external_referrals_7d": 148,
-  "ps_page_views_7d": 581,
+  "ps_page_views_7d": 726,
   "feed_hits_7d": 118,
   "search_referrals_7d": 98
  },
@@ -10,26 +10,21 @@
   "social_referrals_7d": 0,
   "search_referrals_7d": 0,
   "feed_hits_7d": 0,
-  "ps_page_views_7d": 1,
+  "ps_page_views_7d": 0,
   "posts_published_7d": 0
  },
  "last": {
   "feed_entries": 40,
-  "at": "2026-12-22T20:51:53.371069+00:00",
-  "added": [
-   {
-    "id": "ev:ev-app-blindspot-1",
-    "arm": "shipped"
-   }
-  ],
+  "at": "2026-12-23T20:43:09.196170+00:00",
+  "added": [],
   "metrics_error": "HTTPError: HTTP Error 403: Forbidden",
   "metrics_route": "site",
   "metrics": {
-   "external_referrals_7d": 122,
+   "external_referrals_7d": 113,
    "social_referrals_7d": 0,
-   "search_referrals_7d": 89,
-   "feed_hits_7d": 109,
-   "ps_page_views_7d": 664,
+   "search_referrals_7d": 85,
+   "feed_hits_7d": 112,
+   "ps_page_views_7d": 742,
    "posts_published_7d": 0,
    "suggestions_7d": null
   },
