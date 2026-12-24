@@ -1,9 +1,165 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-23T12:41:02.597Z",
+ "generated_at": "2026-12-24T12:47:26.042Z",
  "route": "github-actions",
  "findings": {
+  "ego-depletion": {
+   "doi": "10.1037/0022-3514.74.5.1252",
+   "openalex": "https://openalex.org/W2123817056",
+   "is_retracted": false,
+   "cited_by_count": 6869,
+   "works": [
+    {
+     "id": "https://openalex.org/W7251795075",
+     "doi": "https://doi.org/10.5281/zenodo.25189141",
+     "title": "Mindset Evidence Check: Which Popular Ideas about Mental Performance Hold Up",
+     "publication_year": 2026,
+     "authors": [
+      "Philipp Gandolfi"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "This structured review examines seven popular ideas about mental performance against meta-analyses, preregistered replications and studies with athletes, as of 14 December 2026. The core formula turns effect sizes into the probability that a person using a method does better than a person without it. Five findings stand out. First, no idea reaches the highest grade; power posing, ego depletion and the 10,000-hour rule are not confirmed in large replications or meta-analyses. Second, growth mindset interventions lie at 51 to 54%, close to a coin toss, and grit overlaps strongly with conscientiousness. Third, mental practice of movements has a small to medium effect (62%) and mental contrasting a small one (57 to 59%); positive fantasizing is not supported. Fourth, process goals show the largest advantage in a recent meta-analysis (83%), but on a narrow base; goal setting works less well for experienced performers than for novices, and in elite golfers the type of goal made no difference. Fifth, elite sport is hardly studied. The companion essay's statements on goal-setting research agree with these findings; its central thesis on judging decisions rests on research on outcome bias, which this paper does not examine. Core formula. P = Φ(d/√2): the probability of superiority P that a randomly chosen person using a method reaches a higher value than a randomly chosen person without it, for a standardized mean difference d between two groups with normally distributed values of equal spread (Equation 1). 50% is a coin toss. In the worked example, an early meta-analysis of ego depletion reported d = 0.62, so P = 66.9%; the preregistered multi-lab study of 2021 found d = 0.06, so P = 51.7%, barely more than a coin toss (MODEL). None of the seven ideas reaches the highest grade. Power posing, ego depletion and the 10,000-hour rule are not confirmed (PROPOSAL based on SOURCED). By Equation (1), growth mindset interventions lie at 51 to 54%, ego depletion in the multi-lab studies at 51 to 52%, mental practice in sport at 62% and process goals at 83% (MODEL). Goal setting works less well for experienced performers than for novices (57 versus 69%). In 16 elite golfers, process, performance and outcome goals did not change putting performance (MODEL, SOURCED). Files. English version (GI-WP-2026-24_MindsetEvidenceCheck_v1.0_EN.pdf) and German version (GI-WP-2026-24_MindsetEvidenceCheck_v1.0_DE.pdf, Evidenz-Check Mindset: Was die Forschung zu populären Ideen der mentalen Leistung trägt). Both versions have the same content; if they differ, the English version prevails. The script GI-WP-2026-24_figures_v1.0.py recalculates every conversion with Equation (1) in the text, in Table 1 and in Table A2 and draws the two figures (Python, Apache 2.0). The paper collects no data of its own; all effect sizes come from the cited publications. Gandolfi Insight Working Paper 2026/24, Version 1.0. Independent working paper without peer review. It presents a structured literature review and a model calculation. No institutional affiliation, review or endorsement is claimed. The paper does not replace support from qualified sport psychologists or medical professionals. It gives no individual, medical or therapeutic recommendations. JEL: D91, I21, J24, M53, Z20 Suggested citation. Gandolfi, P. (2026). Mindset evidence check: Which popular ideas about mental performance hold up (Gandolfi Insight Working Paper 2026/24, Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.25189142"
+    },
+    {
+     "id": "https://openalex.org/W7238751062",
+     "doi": "https://doi.org/10.12973/eu-jer.16.1.227",
+     "title": "Comparative Reliability of ChatGPT and Gemini in Scoring Grammatical Range and Accuracy in College Essays",
+     "publication_year": 2026,
+     "authors": [
+      "Ulaş Kayapınar",
+      "Sarp Erkir"
+     ],
+     "venue": "European Journal of Educational Research",
+     "abstract": "Evaluating student writing remains a cognitively demanding and time-intensive challenge in language pedagogy, frequently introducing vulnerabilities to grading consistency due to rater error. Automated Essay Scoring (AES) has emerged as a scalability solution, yet the comparative dependability of widely used generative artificial intelligence (AI) models as text raters remains under-researched. This study investigates the inter-model and intra-model scoring reliability of OpenAI’s ChatGPT (GPT-5) and Google’s Gemini (Gemini 3 Flash) when evaluating the specific construct of Grammatical Range and Accuracy. Utilizing a sample of 29 college students' essays evaluated against normalized IELTS Task 2 band descriptors across five distinct grading cycles, the study analyzed a total of 290 scoring instances. Considering the inter-rater reliability results, it seems the primary psychometric threat to the model assessments lies in the strong Model x Essay interaction, leading to some differences. ChatGPT achieved identical scorings across at least four consecutive rounds for approximately 10.3% of the essays. In contrast, Gemini demonstrated 1 instance of identical score replication across two of the rounds. ChatGPT demonstrated higher internal stability, yielding identical scores for several essays and maintaining a lower variation threshold compared to Gemini. Furthermore, a Bland-Altman plot revealed a systematic severity bias, with Gemini scoring consistently more leniently than ChatGPT, with critical individual essay score fluctuations. The findings suggest that their systemic discrepancies and individual scoring variances necessitate careful prompt configuration and human oversight before they can be dependably deployed in educational settings."
+    },
+    {
+     "id": "https://openalex.org/W7224114897",
+     "doi": "https://doi.org/10.5281/zenodo.23738773",
+     "title": "行动的经典与统计力学:心理惯性、静摩擦阈值、双势阱克莱默斯逃逸率与习惯相变的数学模型及东方工夫论并读 | Classical and Statistical Mechanics of Human Action: Psychological Inertia, Static Friction Thresholds, Kramers Escape Rate in Double-Well Potentials and Habit Phase Transitions, Read Beside East Asian Philosophy of Practice",
+     "publication_year": 2026,
+     "authors": [
+      "Yafu Fan"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "Why is starting harder than continuing? Why do short bursts rarely bring lasting change? Why does giving up halfway slide us back? This book uses the equations of classical and statistical mechanics to think about these questions, always keeping the conclusions of physics itself apart from their use on people as cross-disciplinary analogies or simplified models. The chapters examine in turn: the evidence on status quo bias and defaults, with a damped restoring model (only a sustained force moves the resting point) and a switching-cost model; Coulomb static and kinetic friction, stick-slip motion, contact aging and wheel traction — showing, after checking, that moving forward needs grip, not resistance, and that the Coulomb model has no \"moderate\" optimum of friction; the overdamped Langevin equation and Kramers' escape rate in a double well, where simulation shows that lowering the barrier speeds both leaving and relapse, while a steady outside pull shortens leaving and lengthens relapse but fails as soon as it is removed; the saddle-node bifurcation, hysteresis and critical slowing down of the cusp model; the evidence on learning by teaching (effect sizes g of about 0.35–0.56) and network models of complex contagion, with a proof that \"tutor two classmates until they pass before unlocking\" must jam a closed class, that only a version counted by tutoring sessions is workable, and that a closed class cannot spread exponentially; and the near-disappearance of ego depletion in large pre-registered replications, with explanations based on motivational reallocation and opportunity cost. The eight chapters are read beside the Book of Changes (\"Heaven moves vigorously\"), Wang Yangming's Instructions for Practical Living (\"a person must be polished in affairs\") and the Blue Cliff Record case of \"the one who has died the great death coming back to life\", with the limits of each analogy, and end with a four-step barrier audit (start-up friction, barrier height, outside ratchet, feedback delay) and a pre-registered randomised controlled trial comparing solo study with a rule requiring two peer-tutoring sessions to unlock each stage (30-day completion and a blind-marked test score as co-primary outcomes, 469 per arm, with the decision rule written as code). Marked boxes separate published evidence, runnable Python calculations (15 programs, all run and checked), classical sources and the author's hypotheses. This book is not psychotherapy or medical advice and makes no diagnostic or therapeutic claim. 为什么开始比继续难?为什么短促的爆发很少带来持久的改变?为什么半途而废会滑回原处?本书借用经典力学与统计力学的方程思考这些问题,并始终把物理本身的结论与把它们用于人时的跨学科类比或简化模型分开。各章依次考察:维持原状偏差与默认选项的证据,以及一个阻尼回复模型(只有持续的力才移动平衡点)和一个切换成本模型;库仑静摩擦与动摩擦、粘滑运动与接触老化,以及车轮牵引——核对后指出前进需要的是「抓地力」而不是「阻力」,库仑模型中也不存在「适度」的最佳摩擦;双势阱中的过阻尼朗之万方程与克莱默斯逃逸率,模拟显示降低势垒会同时加速出发与复发,而持续外力能缩短出发、延长复发,但撤掉即失效;尖点模型中的鞍结分岔、滞后与临界慢化;为教而学的证据(效应量 g 约 0.35–0.56)与复杂传染的网络模型,并证明「辅导两名同伴达标才能解锁」在封闭班级里必然阻塞,只有以辅导时段计数的版本可行,且封闭班级中不存在指数级传播;自我损耗效应在大规模预注册重复中几乎消失,以及动机重分配与机会成本的解释。 八章与《周易》「天行健」、王阳明《传习录》「人须在事上磨」和《碧岩录》「大死底人却活」公案并读,并说明类比的限度;最后给出一份四步势垒核查表(启动摩擦、势垒高度、外部棘轮、反馈延迟),以及一项比较独自学习与「完成两次同伴辅导才能解锁」的预注册随机对照试验方案(30 天完课率与盲评测验成绩为共同主要结局,每组 469 人,判定规则写成代码)。书中以标注框区分已发表的证据、可运行的 Python 计算(15 段程序,全部运行核对)、原典与作者的假说。本书不是心理治疗或医疗建议,不作任何诊断或疗效声称。 Disclosure. The author uses this book as the methodological basis of his community cognition courses, 5D Ascension Cards (Dimensional Shift Card Decks) and the Yafu AI knowledge base, and so has a direct commercial interest in its subject and in the result of the Chapter 8 trial. The book promotes no course, card deck or product and makes no health or therapeutic claim; the trial is designed to be run and analysed by researchers independent of the author's business; all the code and the study protocol are published openly for anyone to check. Note on writing. The text, boxes and code were drafted with an AI writing tool from the author's title, framework and notes; the author is responsible for reviewing and revising them and for checking every source. SHA-256 ch"
+    },
+    {
+     "id": "https://openalex.org/W7223449774",
+     "doi": "https://doi.org/10.5281/zenodo.23610363",
+     "title": "GADGETS, INFORMATION OVERLOAD AND HUMAN ATTENTION: A NARRATIVE REVIEW OF THE PSYCHOLOGICAL EVIDENCE",
+     "publication_year": 2026,
+     "authors": [
+      "Gofurova Vaziraxon Odiljon qizi",
+      "Worldly Knowledge Publishing Centre"
+     ],
+     "venue": "International journal of technology and academic research",
+     "abstract": "Notifications, feeds and constant connectivity are widely said to fragment attention, impair memory and mood, and even change brain structure. Some of these claims are well supported, others rest on single studies or on correlations. This narrative review examines experimental studies, meta-analyses, registered replications and key neuroimaging and sleep studies. Each claim in an earlier draft was traced to its primary source and graded by the strength of the evidence behind it. The best-supported findings are that notifications and interruptions disrupt ongoing tasks, that returning to interrupted work takes long (about 23 to 25 minutes in one field study, although that interval includes time spent on other work), and that reading informational text on screen yields a small comprehension disadvantage (g = −0.21). Evidence is mixed for the effects of heavy media multitasking and of a phone’s mere presence, and weak for brain-structure and adolescent well-being claims (at most 0.4% of variance in well-being). Mindfulness training shows small to moderate cognitive benefits, digital detox results are inconsistent. Attentional fragmentation is a real but narrower problem than popular accounts suggest. Practical advice should rest on interruption control and sleep protection rather than on claims of neural decline."
+    },
+    {
+     "id": "https://openalex.org/W7222970510",
+     "doi": "https://doi.org/10.1177/17456916261479287",
+     "title": "Toward a Psychology of Science: A Dynamic Cognitive Model of the Evolution of Scientific Theories",
+     "publication_year": 2026,
+     "authors": [
+      "Benjamin Aubert-Teillaud",
+      "Kenzo Nera",
+      "Aurélien Brest",
+      "Olivier Klein"
+     ],
+     "venue": "Perspectives on Psychological Science",
+     "abstract": "Responding to a recent call for the development of a psychology of science, we examine how scientists manage empirical anomalies, a routine yet consequential challenge in scientific practice, and how their responses shape theory development. We argue that defensive anomaly-reduction strategies, which allow researchers to preserve an initial theoretical claim, can generate important secondary benefits. During the emergence phase of a theory, they foster auxiliary revisions that may reduce underfitting and place a fragile theory on a growth trajectory. During the exploitation phase of established theories, they help sustain attention to problems derived from the theory and support cumulative research. However, their accumulation may also increase the risk of overfitting, reduce predictive power, and set the theory on a degenerative trajectory. We illustrate these dynamics primarily through examples drawn from psychological theories, with a focus on responses to replication failures. Last, we derive several implications for peer review aimed at fostering scientific innovation. In particular, we propose shifting evaluation away from the consistency of findings, which may penalize emerging research programs and hinder innovation, and toward how inconsistencies are managed, thereby fostering growth trajectories, including for mature programs confronted with anomalies."
+    },
+    {
+     "id": "https://openalex.org/W7222897309",
+     "doi": "https://doi.org/10.58830/ozgur.pub1549.c6277",
+     "title": "Bilimsel Kriterler Işığında İki Psikoloji: Klasik Dönem Psikolojisi ile Modern Psikoloji (1800–1960) Arasındaki Metodolojik, Epistemolojik ve Tekrarlanabilirlik Karşılaştırması",
+     "publication_year": 2026,
+     "authors": [
+      "Fikret Gülaçtı"
+     ],
+     "venue": "Özgür Yayınları eBooks",
+     "abstract": "Bu çalışma, milattan önce 4. yüzyıldan milat sonra 17. yüzyıla uzanan klasik dönem psikolojisi ile 1800-1960 yılları arasında kurumlaşan modern Batı psikolojisini; tekrarlanabilirlik, yanlışlanabilirlik, veri toplama yöntemleri, örneklem geçerliliği, epistemolojik çerçeve ve etik standartlar gibi bilimsel kriterler açısından sistematik biçimde karşılaştırmaktadır. Çalışma; modern psikolojinin kendini bilimsel olarak diğer dönemlerden üstün konumlandırma iddiasını, replikasyon krizi ve WEIRD örneklem sorunu gibi bulgular ışığında eleştirel biçimde değerlendirmektedir. Klasik dönemin metodolojik sınırlılıklarını teslim ederken, modern dönemin de yapısal sorunlarını göz ardı etmediğini; her iki dönemin de insana ilişkin bilgiye farklı ama eşit derecede meşru kanallardan ulaştığını savunmaktadır. Karşılaştırmalı tablo analizleri, vaka örnekleri ve 2015 replikasyon krizinin bulguları bu savı desteklemek için kullanılmaktadır."
+    },
+    {
+     "id": "https://openalex.org/W7222828518",
+     "doi": "https://doi.org/10.1186/s13054-026-06249-6",
+     "title": "Decision volume and temporal workload structure as dissociable correlates of fatigue and mood in intensive care physicians: a real-time observational study",
+     "publication_year": 2026,
+     "authors": [
+      "Felix Hieber",
+      "Lorenz Schiessl",
+      "Anne Herrmann",
+      "Cynthia Kohl",
+      "Moritz Lux",
+      "Sebastian Blecha",
+      "Dirk Lunz"
+     ],
+     "venue": "Critical Care",
+     "abstract": "BACKGROUND: Intensive care physicians make hundreds of decisions per shift under sustained cognitive and emotional demands. Decision fatigue, the tendency towards less effortful choices as cumulative decision load increases, may affect clinician wellbeing and decision processes. However, the associations of decision volume and temporal workload structure with within-shift fatigue and mood in intensive care unit (ICU) physicians remain unclear. This study explored whether decision volume and temporal clustering show distinct associations with fatigue, sleepiness, mood, and post-shift decision responses. METHODS: Five physicians (two residents, three consultants) at a surgical ICU of a German university hospital were shadowed during 38 twelve-hour shifts (456 hours) between October and December 2025. Clinical decisions were classified by severity using a study-specific, non-validated Decision Severity Score. Because recruitment was feasibility-based and involved only five physicians, all analyses were considered exploratory and hypothesis-generating. Psychometric assessments of decision fatigue, sleepiness, and mood (Decision Fatigue Scale, Karolinska Sleepiness Scale, Profile of Mood States - Short Form) were administered at morning, midday, and shift end. Following each shift, physicians completed a standardised scenario task requiring three binary treatment decisions. Temporal workload structure was quantified using the burstiness metric; shifts were classified into four types by median split of decision density and burstiness (quiet-smooth, quiet-clustered, busy-smooth, busy-clustered). Linear and binomial mixed-effects models with physician as random intercept were used throughout. RESULTS: Across 17,953 recorded decisions (median 474 per shift; range 366-589), a higher mean decision rate was associated with greater end-of-shift decision fatigue: an increase of 0.5 decisions per 5-minute interval corresponded to a 2.1-point higher decision-fatigue score (95 % CI 0.6 to 3.6). Higher burstiness was associated with less mood disturbance, with a 0.10 increase in burstiness corresponding to a 6.3-point lower mood score (95% CI -10.2 to -2.3). Averaged across all shifts, changes between morning and evening were small and not statistically significant for any of the three scores. Within-shift trajectories differed by shift type, however, with mood disturbance increasing over the shift in quiet-smooth shifts only, a difference already apparent at midday. Quiet-smooth shifts, the least objectively demanding, showed the least favourable psychometric values. Response certainty in the post-shift scenario task was lower after shifts with more task interruptions, with each ten additional interruptions corresponding to a 0.29-point lower certainty score (p = 0.012), whilst a descriptive trend towards more conservative scenario responses was observed in busy-clustered shifts (odds ratio 2.25, p = 0.555). CONCLUSIONS: Decision volume and temporal workload structure showed different associations with psychometric outcomes: higher decision rates were associated with greater end-of-shift decision fatigue, whereas greater temporal clustering was associated with lower mood disturbance, already apparent from midday onwards. That more quiet, uniformly paced shifts showed the least favourable psychometric values suggests that reducing decision volume alone may not improve physician wellbeing; this observation requires replication. Mitigation strategies may therefore need to extend beyond reducing decision volume to protecting concentrated, meaningful clinical activity and minimising hindrance stressors such as interruptions. Future multicentre studies should determine whether these associations are reproducible and whether temporal workload structure is related to objective decision quality or patient-safety outcomes. TRIAL REGISTRATION: German Clinical Trials Register, DRKS00037564. Registered 27th August 2025."
+    },
+    {
+     "id": "https://openalex.org/W7221602356",
+     "doi": "https://doi.org/10.3390/jintelligence14100258",
+     "title": "Does Intelligence Buffer or Amplify Personality Effects? An Experimental Test in a Brief Frustration-Induction Paradigm",
+     "publication_year": 2026,
+     "authors": [
+      "Pei‐Chun Shih",
+      "D. Peña",
+      "Daniel Wazne",
+      "Luis F. García",
+      "Mediss Tavakkoli"
+     ],
+     "venue": "Journal of Intelligence",
+     "abstract": "Progress on the intelligence-personality interface increasingly depends on studying the processes through which the two combine. One such process is whether intelligence buffers or amplifies personality expression under stress. Applied research reports such buffering for neuroticism on performance and conscientiousness on safety behavior, but not whether it extends to brief experimental contexts. We tested it with a mirror-tracing frustration paradigm with error-contingent penalties. Psychology undergraduates (N = 420 recruited; analytic n = 334-378) completed intelligence measures, personality inventories (NEO-FFI, BIS/BAS), and the PANAS pre- and post-task. The induction increased negative affect (d = 0.78). Neither hypothesis was supported, but the nulls are inconclusive: the design could detect only moderation well above the target magnitude, and equivalence tests could not exclude smaller effects. An exploratory analysis suggested, however, that intelligence may moderate a process rather than a trait: errors committed during frustration predicted affective change at higher levels of ability. This interaction held after residualizing errors on ability but did not survive Bonferroni correction and requires confirmatory replication. The buffering-amplifying question appears underspecified as posed; we propose an agenda specifying context, process, outcome, and required sample sizes."
+    },
+    {
+     "id": "https://openalex.org/W7215108259",
+     "doi": "https://doi.org/10.51952/9781529244618.ch006",
+     "title": "6 Behavioural Science Will Replicate",
+     "publication_year": 2026,
+     "authors": [],
+     "venue": "Bristol University Press eBooks",
+     "abstract": ""
+    },
+    {
+     "id": "https://openalex.org/W7214955812",
+     "doi": "https://doi.org/10.5281/zenodo.23065961",
+     "title": "Automating the Morning Outfit Decision: A Cognitive-Load Framework for Product Experience Design in Everyday Dress",
+     "publication_year": 2026,
+     "authors": [
+      "Maria Emelianova"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "Choosing what to wear is one of the first and most frequently repeated decisions of the day, yet product design treats it either as a matter of taste or as a pretext for selling new garments. This paper argues that the morning outfit decision is a well-specified product experience problem: a bundle of interdependent micro-decisions performed under time pressure, over a large and poorly indexed choice set, with consequences for how the wearer feels and performs. The argument is built on three literatures and is explicit about the strength of each. First, the decision-fatigue literature, whose strong \"limited resource\" account remains contested after large preregistered replications (Hagger et al., 2016; Vohs et al., 2021; Dang et al., 2025), but whose weaker behavioural claim — that accumulating effortful decisions pushes people towards less effortful, more conservative choices — is consistently reported across domains (Maier et al., 2025; Choudhury & Saravanan, 2026). Second, the choice-overload literature, whose meta-analytic moderators — choice-set complexity, decision-task difficulty, preference uncertainty and decision goal (Chernev et al., 2015) — map closely onto the structure of a personal wardrobe. Third, research on dress as embodied practice and on enclothed cognition, including the 2025 meta-analysis that supports post-2015 effects while questioning earlier ones (Horton et al., 2025). On this basis the paper (a) decomposes the dressing decision into a taxonomy of seven operations; (b) maps each operation onto an implementable product mechanism and a level of delegation; (c) proposes a \"Constrain–Curate–Confirm\" interaction model that reduces cognitive load while preserving the choice autonomy that consumers demonstrably value (Husairi & Rossi, 2024; Wertenbroch et al., 2020); and (d) specifies a measurement framework and a preregistrable field-experiment design. Market developments of 2025–2026, including the rapid adoption of generative AI in fashion discovery, are reviewed as context rather than as evidence of effectiveness."
+    },
+    {
+     "id": "https://openalex.org/W7213451905",
+     "doi": "https://doi.org/10.21203/rs.3.rs-10689899/v1",
+     "title": "Self-compassion and self-regulation: A multilevel meta-analysis at composite, component, and individual subscale levels",
+     "publication_year": 2026,
+     "authors": [
+      "Lin Guo",
+      "Yu Wu"
+     ],
+     "venue": "Research Square",
+     "abstract": "Background. Despite accumulating evidence linking self-compassion to well-being and adaptive coping, how it relates to self-regulation remains largely examined at the meta-analytic level. Objectives. This meta-analysis examined associations between self-compassion and self-regulation dimensions at the composite, component, and individual subscale levels while testing three moderators: clinical status, mean age, and percentage of female participants. Method. A systematic search of PsycINFO, ERIC, and Web of Science identified 107 studies (N = 49,189). Multilevel random-effects meta-analysis with robust variance estimation was applied. Results. Composite self-compassion showed moderate-to-large associations with adaptive (r = .37) and maladaptive (r = − .48) self-regulation. Self-control (r = .38) and emotion regulation (r = .36) showed the strongest dimension-level effects, followed by goal pursuit (r = .21); self-reflection did not reach significance (r = .18, p = .083). Emotion dysregulation showed the largest single effect (r = − .47). At the component level, both positive and negative components significantly predicted self-regulation, with the negative component–maladaptive regulation association being strongest (r = .39). At the subscale level, all three positive components were significant whereas all three negative components were not. Higher female representation predicted stronger maladaptive associations but weaker self-control associations. Age moderated the negative component–adaptive regulation association. Clinical status did not meaningfully moderate any association. Conclusions. Each positive self-compassion component predicts self-regulation, representing unique regulatory resources, whereas negative components predict self-regulation only collectively, functioning as a unified uncompassionate orientation. Registration. This meta-analysis was pre-registered on PROSPERO (CRD1133033)."
+    },
+    {
+     "id": "https://openalex.org/W7203457469",
+     "doi": "https://doi.org/10.1007/s11469-026-01713-4",
+     "title": "A Meta-Analysis of the Association Between Parental Internet Monitoring and Problematic Internet Use Among Children and Adolescents",
+     "publication_year": 2026,
+     "authors": [
+      "Cancan Li",
+      "Jiayi Lu",
+      "Yali Zhang"
+     ],
+     "venue": "International Journal of Mental Health and Addiction",
+     "abstract": ""
+    }
+   ]
+  },
   "facial-feedback-pen": {
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
@@ -129,7 +285,7 @@
       "Kacper Jurewicz",
       "Jakub Traczyk"
      ],
-     "venue": "Integrated science",
+     "venue": "Integrated Science",
      "abstract": ""
     },
     {
@@ -282,7 +438,7 @@
       "Lukas Vermeer",
       "Fabrice Boisseranc",
       "Joachim Furuseth",
-      "Andrew Gelman",
+      "Andrew E. Gelman",
       "Guido W. Imbens"
      ],
      "venue": "arXiv",
@@ -310,7 +466,7 @@
       "Kacper Jurewicz",
       "Jakub Traczyk"
      ],
-     "venue": "Integrated science",
+     "venue": "Integrated Science",
      "abstract": ""
     }
    ]
@@ -319,7 +475,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4122,
+   "cited_by_count": 4123,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -472,7 +628,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 43800,
+   "cited_by_count": 43827,
    "works": [
     {
      "id": "https://openalex.org/W7252288889",
@@ -624,8 +780,19 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 23194,
+   "cited_by_count": 23197,
    "works": [
+    {
+     "id": "https://openalex.org/W7254013674",
+     "doi": "https://doi.org/10.1016/j.actpsy.2026.108389",
+     "title": "A meta-analytic investigation of cognitive ability and decision style as correlates of framing effect strength",
+     "publication_year": 2026,
+     "authors": [
+      "Marc Wyszynski"
+     ],
+     "venue": "Acta Psychologica",
+     "abstract": "This meta-analytic study investigates whether individual differences in cognitive ability and decision style are associated with susceptibility to the framing effect. The analysis synthesizes results from 25 empirical studies comprising 50 samples (n = 8,438). Separate random-effects meta-analyses were conducted for cognitive ability, deliberative-rational decision style, and intuitive-experiential decision style. Results indicate a small but significant negative correlation between cognitive ability and framing effect strength (r = -.12), suggesting that individuals with higher cognitive ability are less prone to framing biases. A similar but weaker association was found for deliberative-rational decision style (r = -.06). In contrast, no significant relationship emerged between intuitive-experiential decision style and framing susceptibility (r = -.02). Moderator analyses revealed that methodological and conceptual differences between the study designs, such as the psychometric instruments used, framing type, sample composition, and framing effect interpretations substantially contributed to heterogeneity across studies. These findings emphasize both the important role of individual differences as moderators of framing effect strength and the methodological challenges when experimentally investigating this relationship. The present study contributes to the literature by consolidating existing findings and highlighting the need for more theory-driven measures, clearer distinctions between framing types, and broader sampling. It supports a more integrative and methodologically consistent agenda in judgment and decision-making research."
+    },
     {
      "id": "https://openalex.org/W7251055732",
      "doi": "https://doi.org/10.5281/zenodo.25153764",
@@ -758,18 +925,6 @@
      ],
      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
      "abstract": "Do more options sell more or less? How far can a struck-through price raise what a customer is willing to pay? Does an unattractive option placed next to the middle of three tiers make the middle tier sell better? This book presents mathematical models for teaching and research; it is not marketing, legal or compliance advice. It covers the evidence on choice overload and its limits (in the jam study 2.8 % against 29.8 % of those who stopped bought, 1.7 % against 11.9 % of those who passed; a meta-analysis found a mean effect near zero with large heterogeneity, and a later one identified four moderators), and how the publication filter inflates nudge effects (with a true effect of 1.4 percentage points and about 240 people per arm, significant results average about 8.7); the credibility ceiling of struck-through and reference prices (in the author's model the gain in willingness to pay is bounded and an exaggerated reference price can backfire) and the US and EU price-indication rules (the EU defines the \"prior price\" as the lowest price applied in at least the 30 days before a reduction); the value and probability-weighting functions of cumulative prospect theory (Tversky and Kahneman's 1992 weighting function and Prelec's 1998 function are different forms, and 0.65 is only an illustrative value of the latter; weighting each probability separately violates stochastic dominance, cumulative weights do not); how the loss-aversion coefficient depends on the model and the stakes (one fictitious decision-maker's simulated choices at small, medium and large stakes, fitted with the same linear-value model, give 1.43, 1.13 and 0.88 against a true 1.5), and why prospect theory does not by itself yield a checkout conversion rate: it needs a link function whose scale parameter sets the size of any \"framing gap\"; the IIA property of the multinomial logit and the regularity theorem (in no random utility model can adding an option raise the choice probability of an existing one, so the decoy effect violates every random utility model), how Tversky and Simonson's context-dependent model and multialternative decision field theory produce the attraction effect, and how that effect often vanishes with perceptual or experienced attributes; and quasi-hyperbolic discounting, naive and sophisticated procrastination, and the author's model of multi-step forms (with 3 to 14 steps the naive person waits until the last day and completes with probability 0.488). Chapter 7 reads these beside \"goods that are plentiful are cheap, scarce dear; dispersed light, concentrated heavy\" in the \"Guo xu\" chapter of the Guanzi (located, after checking, in \"Guo xu\" rather than \"Qingzhong jia\"), \"the balance has no fixed number\" in \"Qingzhong yi\", and Jiran's \"no higher than eighty, no lower than thirty\" in the \"Biographies of the Money-Makers\" of the Shiji, as statements about state price management and price bands rather than a modern theory of price anchoring. Chapter 8 gives a four-step checklist (options, reference prices, decoys, friction and defaults) and a pre-registered online randomised experiment: on a three-tier pricing page for a fictitious product, run by independent researchers, it compares the share choosing the target tier with and without an asymmetrically dominated decoy (single primary outcome, smallest effect of interest 5 percentage points, 90 % power with 1,842 analysable and 2,200 recruited per arm, decision rule written as code). The three-tier example prices of US$9.99, 49.90 and 149.00 match 5D Library's own prices; this is stated in the disclosure, and nothing in the book validates those prices. Marked boxes separate published evidence, runnable Python calculations (16 programs), classical sources and the author's models and hypotheses; all data in the book are fictional or simulated. 选项多一些会卖得更好还是更差?划掉一个原价能把顾客愿意支付的价格抬多高?三档定价中间那一档旁边放一个「不划算」的选项,会不会让中间档卖得更多?本书是教学与研究用的数学模型,不是营销、法律或合规建议。它依次讨论:选择过载的证据与边界(果酱研究中购买的是停留者的 2.8% 对 29.8%,按路过者计算为 1.7% 对 1"
-    },
-    {
-     "id": "https://openalex.org/W7223784508",
-     "doi": "https://doi.org/10.5281/zenodo.23688460",
-     "title": "Which famous brain and intelligence findings held up?",
-     "publication_year": 2026,
-     "authors": [
-      "Leon Falkner",
-      "Mahesh Bhosale"
-     ],
-     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-     "abstract": "Full interactive study, all charts and the latest version: https://iqmetrics.org/research/replication-scorecard/ Only 24 of 56 famous brain and intelligence findings (43%) held up when large, independent teams repeated them. We matched each finding, cited 404 to 18,624 times, with its biggest replication (1999 to 2024; 90,018 participants in total): 26 failed and 6 came back weaker. The typical replication effect was 62% smaller than the original. Data as of October 2026. A replication scorecard: 56 famous lab findings about memory, attention, self-control and decisions, each matched with its largest independent replication. What held up, how much the effects shrank, and whether science stopped citing the ones that failed. Key findings: 43% held up (24 of 56); 6 came back weaker and 26 failed (46%). Replications were typically 62% smaller: the median replication effect was 0.38 times the original (42 findings on a comparable scale). Failed findings kept being cited. In the 3 years after a failed replication, citations of the original changed by a median +18%, against +8% for findings that held up. The most-cited failed finding is the claim that growth mindset predicts better grades, from Blackwell et al. (2007), cited 3,780 times. Small studies failed more often. 50% of findings from originals with under 100 participants failed, against 32% from larger originals. Files: the report (PDF), the data (replication-scorecard-iqmetrics.csv) and a README with the column list. Method: https://iqmetrics.org/research/methods/ Licence: CC BY 4.0. Credit \"IQ Metrics Research, Replication scorecard of famous brain findings 2026\" with a link to https://iqmetrics.org/research/replication-scorecard/"
     }
    ]
   },
@@ -777,7 +932,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4524,
+   "cited_by_count": 4537,
    "works": [
     {
      "id": "https://openalex.org/W7252496631",
@@ -1250,7 +1405,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2209,
+   "cited_by_count": 2208,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1588,7 +1743,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2185,
+   "cited_by_count": 2186,
    "works": [
     {
      "id": "https://openalex.org/W4407280144",
@@ -1762,7 +1917,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7071,
+   "cited_by_count": 7070,
    "works": [
     {
      "id": "https://openalex.org/W7225778501",
@@ -2130,7 +2285,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11715,
+   "cited_by_count": 11719,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2302,7 +2457,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4538,
+   "cited_by_count": 4548,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2453,7 +2608,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2377,
+   "cited_by_count": 2380,
    "works": [
     {
      "id": "https://openalex.org/W7253979603",
@@ -2496,7 +2651,7 @@
      "title": "IMPACT OF POVERTY REDUCTION THROUGH MICRO-CREDIT-A RESEARCH ON BANGLADESH PERSPECTIVE",
      "publication_year": 2025,
      "authors": [
-      "Arafat Shahriar"
+      "Ashraf Shahriar"
      ],
      "venue": "International Journal Of Trendy Research In Engineering And Technology",
      "abstract": "Microcredit has emerged as an innovative tool for poverty reduction in developing countries, and Bangladesh is often considered a global leader in its adoption. This study explores the impact of microcredit initiatives on poverty reduction in Bangladesh, focusing on how small, unsecured loans empower marginalized people, particularly rural women. Through case studies, field studies, and analysis of secondary data, the study investigates how access to microcredit promotes entrepreneurship, improves household incomes, and enhances social welfare. The results show that microcredit programs, primarily implemented by institutions such as Grameen Bank, BRAC, ASA, and Palli Sanchay Bank, have been successful in reducing poverty by creating income opportunities and promoting selfemployment. Additionally, they also contribute to improvements in health, education, and gender equality. However, it also highlights challenges such as excessive debt, high interest rates, and limited scalability, which can hinder long-term gains. This study emphasizes that while microcredit is not the only solution to poverty, it is an important part of a holistic approach to sustainable development. Bangladesh's experience offers valuable lessons for other countries seeking to replicate successful poverty reduction strategies."
@@ -2573,7 +2728,7 @@
      "authors": [
       "Yue Li"
      ],
-     "venue": "Highlights in Business Economics and Management",
+     "venue": "Highlights in Business, Economics and Management",
      "abstract": "In the rapid development of modern society, microfinance companies are an inevitable product of the economic market demand, and microfinance companies are bound by the relevant laws of China and enjoy the policy support of the state. As an effective supplement to traditional banking financial institutions, microfinance companies, with their flexible mechanisms and efficient services, are increasingly becoming an important force in achieving the goal of financial inclusion. However, due to the lack of supervision, shortage of capital, and excessive risks, microfinance companies have also been deviating from the original purpose of inclusive financial services, such as \"non-farming\" and \"centralization\" of loans. The emergence of the Grameen Bank in the 19th century - a \"bank for the poor\" - broke the original concept. It will be the case study for analysis in this paper. Using the case of Grameen Bank, this paper aims to explore the characteristics and advantages of small lending institutions, analyze whether they are replicable, sustainable and the social significance their existence brings, and make recommendations and prospects for promoting a greater role of microfinance companies in financial inclusion."
     },
     {
@@ -2604,7 +2759,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2782,
+   "cited_by_count": 2783,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2924,8 +3079,22 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 18239,
+   "cited_by_count": 18258,
    "works": [
+    {
+     "id": "https://openalex.org/W7254183307",
+     "doi": "https://doi.org/10.48550/arxiv.2612.37336",
+     "title": "Photon Pair Production at Hadron Colliders at NNLO QCD with Realistic Photon Isolation",
+     "publication_year": 2026,
+     "authors": [
+      "Thomas Gehrmann",
+      "Marius Höfer",
+      "Alexander Huss",
+      "Giovanni Stagnitto"
+     ],
+     "venue": "arXiv",
+     "abstract": "The application of a fixed-size isolation cone to define isolated photons at hadron colliders admits contributions from collinear photon radiation off QCD partons and from parton-to-photon fragmentation processes. We compute the NNLO QCD corrections to the production of a pair of isolated photons, including these two contributions. Our results allow us to derive theory predictions for photon pair observables that replicate the photon isolation prescription used in experimental analyses, which we demonstrate in a detailed phenomenological comparison to ATLAS di-photon data."
+    },
     {
      "id": "https://openalex.org/W7118561163",
      "doi": "https://doi.org/10.19139/soic-2310-5070-4553",
@@ -3048,17 +3217,6 @@
      ],
      "venue": "Research Square",
      "abstract": "We present the Unified Emergent Field Equation (UEFE), a covariant gravitational framework autonomously derived by the NEXUS symbolic-discovery engine through a constrained search over the space of mathematically wellposed, physically admissible field equations. UEFE extends the Einstein Field Equations by incorporating a fractional, nonlocal curvature operator Mμν (α) of order α, embedding history dependence and scale coupling directly into the spacetime geometry. This operator is derived from a variational principle subject to general covariance, local energy– momentum conservation, and exact recovery of known physics: (i) the Einstein equations in the classical, low-energy limit, (ii) the Klein–Gordon and Dirac equations in flat spacetime, and (iii) the Friedmann equations for homogeneous, isotropic cosmologies. We establish the well-posedness of the linearized UEFE via functional analytic methods, guaranteeing existence and uniqueness of solutions in the appropriate Sobolev spaces. In cosmological contexts, the fractional term acts as an evolving effective fluid with a dynamical equation of state, enabling late-time acceleration without a finely tuned cosmological constant and offering a natural resolution to the H0 and S8 tensions. Numerical simulations of gravitational wave propagation, black hole shadow formation, and cosmological evolution reveal testable deviations from GR predictions, with signatures accessible to LIGO/Virgo/KAGRA, LISA, SKA, CMB-S4, and the Event Horizon Telescope within the next decade. By unifying the domains of GR and QFT while introducing experimentally falsifiable nonlocal modifications, UEFE offers a mathematically rigorous, physically motivated, and data-accessible step toward quantum gravity. Its AI-driven discovery by NEXUS demonstrates that machine intelligence can not only replicate but expand the frontier of fundamental physics, producing a candidate theory whose first decisive tests are imminently within reach. Cover blurb: NEXUS is an AI framework that autonomously discovers physically valid, experimentally verified equations — including a new field equation uniting gravitation with quantum-scale nonlocality — marking a shift from human-led theory-making to algorithmic exploration of nature’s foundations."
-    },
-    {
-     "id": "https://openalex.org/W7236973882",
-     "doi": null,
-     "title": "From Aristotle to Algorithms. A Comparative Study of Argumentation in Human-Written and Machine-Generated Nonfiction Texts on Science and Digital Media Metaphors.",
-     "publication_year": 2025,
-     "authors": [
-      "Petter D. Brønstad"
-     ],
-     "venue": "NVA (Nasjonalt vitenarkiv)",
-     "abstract": "This thesis is a comparative analysis of argumentation in human-written and machine-generated nonfiction texts on science and digital media metaphors. The rapid development of generative artificial intelligence (AI) technologies is undoubtedly interesting. This is why I have chosen to focus on the argumentation of human writers and large-language models (LLMs) like ChatGPT-4o and DeepSeek-R1 in this project. The thesis investigates how these models produce verbal language arguments compared to how human authors do the same. Two human-written texts are subject to analysis: One peer-reviewed academic work in the form of a recently published book chapter, and one science journalism piece. They represent differing perspectives on the validity of the “filter bubble” metaphor. The argumentation in them was compared to the argumentation in two AI-generated texts. The analysis of the AI-generated texts highlights limitations in their ability to construct effective, persuasive and authentic arguments and their ability to effectively utilize the Aristotelian rhetorical appeals ethos, pathos, and logos. The findings reveal that while human writers demonstrate superior contextual understanding, understanding of human emotions, and understanding of metaphors, LLMs produce arguments that often lack depth, emotional engagement, and interconnectedness between the arguments. The rhetorical finesse is of higher quality in the human-written texts. Furthermore, the findings point toward the conclusion that texts that are written by humans have a stronger perceived authenticity, that they have a stronger perceived persuasiveness, and that they are more effective in achieving their implied goals, which are likely to be e.g. to gain acceptance for the claims put forward. This suggests that while AI can be a valuable aid for certain writing tasks, it currently falls short in replicating some of the complexities of human argumentation."
     }
    ]
   },
@@ -3308,7 +3466,7 @@
      "authors": [
       "Matthew A. Pasek"
      ],
-     "venue": "Nucleic acids and molecular biology",
+     "venue": "Nucleic Acids and Molecular Biology",
      "abstract": ""
     },
     {
@@ -3361,7 +3519,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 53142,
+   "cited_by_count": 53195,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3374,6 +3532,17 @@
      ],
      "venue": "Pharmacognosy Research",
      "abstract": "Background: Dengue virus Non-Structural Protein 1 (NS1) is a multifunctional glycoprotein and an important target for therapeutic and diagnostic research, as it participates in viral replication, immune evasion and pathogenesis. Objectives: The objective of this study was to characterize the structural and physicochemical properties of the Dengue Virus Serotype 2 (DENV-2) NS1 protein using an in silico approach. Materials and Methods: In silico analysis of the 380-residue NS1 sequence was performed to predict secondary structure, intrinsic disorder, membrane topology, signal peptide regions, solubility, charge distribution, fold propensity and surface physicochemical properties. Results: NS1 was predicted to adopt a β-sheet-rich architecture interspersed with α-helices and coil regions. A single N-terminal signal peptide and only limited intrinsically disordered regions were identified. Membrane topology analysis indicated a non-transmembrane protein. Solubility and electrostatic analyses identified a high predicted solubility together with discrete charged surface regions and localized hydrophobic patches that may support membrane interaction and oligomerization. Conclusion: DENV-2 NS1 is a largely ordered, membrane-associated protein whose structural features underpin its multiple biological functions. These findings provide molecular clues that may inform the future development of antiviral, vaccine and diagnostic products."
+    },
+    {
+     "id": "https://openalex.org/W7254156722",
+     "doi": "https://doi.org/10.1080/14789450.2026.2785053",
+     "title": "Separating glycoform change from protein abundance in lung adenocarcinoma: a site-level glycoproteomic reanalysis of the CPTAC cohort",
+     "publication_year": 2026,
+     "authors": [
+      "Anish Kiran Balasundar"
+     ],
+     "venue": "Expert Review of Proteomics",
+     "abstract": "BACKGROUND: Glycoproteomic markers of lung adenocarcinoma (LUAD) are often chosen from glycopeptides that differ between tumor and adjacent lung, yet a bulk-tissue glycopeptide also tracks the amount of its protein. RESEARCH DESIGN AND METHODS: Site-level glycopeptide data of the Clinical Proteomic Tumor Analysis Consortium LUAD cohort (110 tumors, 101 matched normal lungs) were reanalyzed, adjusting every glycoform for its protein in the same sample. Labels, controls and equivalence margins were pre-specified. An AlphaFold-derived structural ranking of glycosites was compared with an abundance ranking. RESULTS: Of 2,718 glycoforms changed at least 1.5-fold before protein adjustment, 424 kept their direction after it and 88 reversed; 723 changed only after it, 453 also without per-sample centering. Protein change explained 81% of gene-level variance. Proteins discriminated tumor from adjacent lung better than single glycoforms, although the glycoform added to its protein for 38% of protein-adjusted changes. Building-step types and traits shifted under 1.25-fold. Structural ranking did not outperform abundance (area under the curve 0.543 vs 0.666). CONCLUSIONS: A glycoform marker or target is better supported when its change holds after protein, within-site and tissue-composition adjustment and adds to its protein. The findings come from one cohort without independent or experimental validation."
     },
     {
      "id": "https://openalex.org/W7253883859",
@@ -3407,7 +3576,7 @@
     {
      "id": "https://openalex.org/W7253158044",
      "doi": "https://doi.org/10.5281/zenodo.25441308",
-     "title": "ALIENARIUM Luminissance, Alien Mathematics, and the Transformation of the Human Observer",
+     "title": "ALIENARIUM: Luminissance, Alien Mathematics, and the Transformation of the Human Observer",
      "publication_year": 2026,
      "authors": [
       "Anton Kleschev"
@@ -3521,19 +3690,6 @@
      ],
      "venue": "Journal of Cell Science",
      "abstract": "Cyclin-dependent kinases (CDKs) control eukaryotic cell cycle progression by phosphorylating specific substrates, with substrate recognition often involving cyclin-specific docking interactions. However, in minimal cell cycle control systems driven by a single cyclin-CDK complex, how docking interactions contribute to the differential timing of substrate phosphorylation remains unclear. Here, we used AlphaFold-Multimer to systematically predict interactions between the fission yeast mitotic cyclin-CDK fusion protein Cdc13-L-Cdc2 and its known in vivo CDK substrates. We found that many substrates are predicted to interact with the cyclin hydrophobic patch and identified a previously uncharacterised docking motif, [FVIPWGLAM](x)xER[LMV] (ERL motif), with features consistent with an atypical RxL motif. We show that ERL motifs can functionally substitute for canonical RxL motifs to promote phosphorylation of a model CDK substrate by Cdc13-Cdc2, whereas the S-phase cyclin-CDK complex Cig2-Cdc2 was found to preferentially phosphorylate substrates containing canonical RxL motifs. Interestingly, Cdc13-L-Cdc2 was not predicted to bind DNA replication substrates preferentially over mitotic substrates, suggesting that other mechanisms underlie the temporal ordering of CDK substrate phosphorylation. These results reveal that cyclin-CDK substrate interactions are more diverse than previously thought."
-    },
-    {
-     "id": "https://openalex.org/W7252412364",
-     "doi": "https://doi.org/10.3390/ijms272411391",
-     "title": "Predicted Effects of Alzheimer’s Disease GWAS Index Variants and Matched Local Variants on Chromatin Contacts and Accessibility",
-     "publication_year": 2026,
-     "authors": [
-      "Hui Li",
-      "Junyu Zhou",
-      "Xunbin Wei"
-     ],
-     "venue": "International Journal of Molecular Sciences",
-     "abstract": "We compared predicted chromatin effects for Alzheimer’s disease genome-wide association study index variants and five local frequency-matched comparators per locus. AlphaGenome HeLa-S3 full-row contact scores exceeded comparator medians at 6/12 development loci (prespecified one-sided exact p = 0.613). The exploratory eight-bin comparison gave 10/12 positive loci (nominal p = 0.019, seven-test Bonferroni sensitivity p = 0.135). With the window fixed, 18/40 additional indices from the same GWAS exceeded their local medians (45.0%, 95% confidence interval, 29.3–61.5%, p = 0.785). A separate 14-locus test of bulk cortical DNase predictions was inconclusive (p = 0.294). An exploratory relative-brain contrast (p = 0.0427) did not replicate at the same 40 held-out loci (p = 0.504). A locked comparison paired AlphaGenome HeLa-S3 and Akita human foreskin fibroblast predictions across 312 variants using matched contact geometry. The primary Akita six-bin test yielded 19/40 positive loci (p = 0.682, four-test Bonferroni p = 1.000). For full-row and short-range scores, the pooled cross-model Spearman correlations were 0.318 and 0.216, and the median post hoc within-locus correlations were 0.31 and 0.11, respectively. Locked tests did not confirm the exploratory signals. Pooled agreement did not establish consistent within-locus rankings. Accuracy in disease-relevant cell types remains untested."
     }
    ]
   },
@@ -3541,7 +3697,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17791,
+   "cited_by_count": 17797,
    "works": [
     {
      "id": "https://openalex.org/W7253878614",
@@ -4132,7 +4288,7 @@
    "doi": "10.1017/s0007114520002688",
    "openalex": "https://openalex.org/W3049152847",
    "is_retracted": false,
-   "cited_by_count": 1391,
+   "cited_by_count": 1393,
    "works": [
     {
      "id": "https://openalex.org/W7204078080",
@@ -4327,7 +4483,5 @@
   }
  },
  "discovered": [],
- "errors": [
-  "ego-depletion: openalex 503: {\"error\":\"Service busy\",\"message\":\"The API is overloaded and couldn't start this request in time. Wait a moment and try "
- ]
+ "errors": []
 }
