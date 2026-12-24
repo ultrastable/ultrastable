@@ -4,79 +4,79 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": false,
    "value": 0.769
   },
   "owner_interventions": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": true,
    "value": 0
   },
   "research_in_code": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": false,
-   "value": 0.673
+   "value": 0.655
   },
   "second_loop_keep_rate": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": false,
    "value": 0.233
   },
   "self_shipping": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": false,
    "value": 0.0
   },
   "spec_quality": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": false,
-   "value": 0.833
+   "value": 0.75
   },
   "spend": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": false,
-   "value": 6.502
+   "value": 2.518
   },
   "stalled_clocks": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": false,
    "value": null
   },
   "survival_levels": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": true,
    "value": 3
   },
   "ui_findings": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": true,
    "value": 730
   },
   "value": {
-   "at": "2026-12-23T13:44:29Z",
+   "at": "2026-12-24T13:48:59Z",
    "ok": true,
-   "value": 7.69
+   "value": 19.857
   }
  },
  "readiness": {
