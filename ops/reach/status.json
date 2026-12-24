@@ -10,21 +10,21 @@
   "social_referrals_7d": 0,
   "search_referrals_7d": 0,
   "feed_hits_7d": 0,
-  "ps_page_views_7d": 0,
+  "ps_page_views_7d": 1,
   "posts_published_7d": 0
  },
  "last": {
   "feed_entries": 40,
-  "at": "2026-12-23T20:43:09.196170+00:00",
+  "at": "2026-12-24T20:40:16.282366+00:00",
   "added": [],
   "metrics_error": "HTTPError: HTTP Error 403: Forbidden",
   "metrics_route": "site",
   "metrics": {
-   "external_referrals_7d": 113,
+   "external_referrals_7d": 104,
    "social_referrals_7d": 0,
-   "search_referrals_7d": 85,
-   "feed_hits_7d": 112,
-   "ps_page_views_7d": 742,
+   "search_referrals_7d": 80,
+   "feed_hits_7d": 113,
+   "ps_page_views_7d": 738,
    "posts_published_7d": 0,
    "suggestions_7d": null
   },
