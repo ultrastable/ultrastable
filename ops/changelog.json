@@ -9,12 +9,42 @@
   "external": "a signal from outside (scout finding, funder reply, competitor change)"
  },
  "counts_by_origin": {
-  "agent": 135,
-  "loop": 17,
+  "agent": 136,
+  "loop": 16,
   "owner": 45,
   "system": 3
  },
  "entries": [
+  {
+   "id": "pv-de4162eb3147",
+   "at": "2026-12-24T14:21:19Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #5547",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-34fdfb013391",
+   "at": "2026-12-24T14:21:17Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "pr",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "spinoff: portfolio tick (#5547)",
+   "affected": [
+    "ops",
+    "site",
+    "spinoffs"
+   ],
+   "effect": "kept"
+  },
   {
    "id": "pv-0954555542fd",
    "at": "2026-12-23T14:21:05Z",
@@ -3202,42 +3232,6 @@
     "foundation",
     "sbom.cdx.json",
     "seed"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-697d2525db2e",
-   "at": "2026-11-27T10:11:57Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "fix(lane): the closer times a conflict from when it began, not from when the pull request opened (PR-BOUND-3) (#2704)",
-   "affected": [
-    "docs",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-add914b10e47",
-   "at": "2026-11-27T10:03:15Z",
-   "tenant": "ultrastable",
-   "origin": "loop",
-   "channel": "pr",
-   "actor": "executor",
-   "kind": "change",
-   "summary": "fix(checks): a skipped required check no longer counts as passed (SKIPPED-NOT-GREEN-1) (#2664)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "scripts",
-    "seed",
-    "test"
    ],
    "effect": "kept"
   }
