@@ -1437,6 +1437,23 @@
    "root_cause": "unclassified recurring failure",
    "owner": "operations",
    "remedy": "Remove the cause in foundation/failmine.py; seen in audit-stewardship-live-2026-12-03T05:55:44Z, audit-stewardship-live-2026-12-07T17:54:07Z, audit-stewardship-live-2026-12-17T12:18:48Z"
+  },
+  {
+   "id": "discovered-34ed1c8619",
+   "failure_mode": "fm-discovered-34ed1c8619",
+   "kind": "command",
+   "run": [
+    "python3",
+    "-m",
+    "foundation",
+    "failmine",
+    "--probe",
+    "34ed1c8619"
+   ],
+   "timeout": 60,
+   "root_cause": "unclassified recurring failure",
+   "owner": "operations",
+   "remedy": "Remove the cause in foundation/failmine.py; seen in audit-temporal-drift-2026-12-21T13:47:32Z, audit-temporal-drift-2026-12-22T13:14:15Z, audit-temporal-drift-2026-12-23T12:57:43Z"
   }
  ]
 }
