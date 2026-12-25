@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-24T14:58:28Z",
+ "at": "2026-12-25T14:57:48Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
-  "settled": 38,
-  "kept_share": 0.947,
-  "holding_share": 0.881,
+  "settled": 57,
+  "kept_share": 0.86,
+  "holding_share": 0.864,
   "restated_share": 0.067,
   "attention_s_per_kept": 11.2,
   "verdicts": {
-   "broken": 4,
-   "holding": 16,
-   "kept": 36,
+   "broken": 5,
+   "holding": 2,
+   "kept": 49,
    "restated": 3,
    "unmeasured": 45
   }
@@ -606,14 +606,14 @@ export const INTENT_YIELD = {
    "title": "No open items, ever",
    "date": "2026-11-19",
    "source": "agents/AGENTS.md:206",
-   "verdict": "kept",
+   "verdict": "broken",
    "attention_s": 14.4,
    "probes": [
     "python3 -m foundation openloops --check"
    ],
    "restatements": 0,
    "restates": null,
-   "item": null
+   "item": "Q-YIELD-1c8fc41880"
   },
   {
    "id": "CONNECT-1",
@@ -962,7 +962,7 @@ export const INTENT_YIELD = {
    "title": "A fresh seed proves the whole; no surface contradicts the axiom",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:111",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 10.0,
    "probes": [
     "python3 -m foundation coherence --check"
@@ -976,7 +976,7 @@ export const INTENT_YIELD = {
    "title": "Both start paths are user stories that run",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:81",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 14.8,
    "probes": [
     "python3 -m foundation pointclick --check"
@@ -1004,7 +1004,7 @@ export const INTENT_YIELD = {
    "title": "Today's failures are guarded in code, not remembered",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:104",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 6.8,
    "probes": [
     "python3 -m foundation collisions --check"
@@ -1018,7 +1018,7 @@ export const INTENT_YIELD = {
    "title": "Every system keeps a knowledge graph of all its data, built and maintained automatically",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:90",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 14.8,
    "probes": [
     "python3 -m foundation datagraph --check"
@@ -1044,7 +1044,7 @@ export const INTENT_YIELD = {
    "title": "One contract for every system; statements hold front to back and back to front",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:86",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 13.6,
    "probes": [
     "python3 -m foundation fleetcontract --check"
@@ -1058,7 +1058,7 @@ export const INTENT_YIELD = {
    "title": "One map, one manifest, no hand-copied mirrors",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:80",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 17.6,
    "probes": [
     "python3 -m foundation fleetmap --check"
@@ -1072,7 +1072,7 @@ export const INTENT_YIELD = {
    "title": "Every system deploys itself in full: repo, back end and a public web UI",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:75",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 6.4,
    "probes": [
     "python3 -m foundation fullstack --check",
@@ -1087,7 +1087,7 @@ export const INTENT_YIELD = {
    "title": "Automate back-end and front-end development; improve on its own",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:100",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 7.2,
    "probes": [
     "python3 -m foundation improve --check"
@@ -1113,7 +1113,7 @@ export const INTENT_YIELD = {
    "title": "Every repository says where its code runs",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:85",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 11.2,
    "probes": [
     "python3 -m foundation livelinks --check"
@@ -1127,7 +1127,7 @@ export const INTENT_YIELD = {
    "title": "Every manager is a running loop that owns code",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:79",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 12.0,
    "probes": [
     "python3 -m foundation managers --check"
@@ -1181,7 +1181,7 @@ export const INTENT_YIELD = {
    "title": "One repository standard, applied at creation and every day",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:78",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 18.8,
    "probes": [
     "python3 -m foundation repostd --check"
@@ -1209,7 +1209,7 @@ export const INTENT_YIELD = {
    "title": "Work items an agent cannot misread; done means proven live",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:125",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 10.8,
    "probes": [
     "python3 -m foundation specgate --check"
@@ -1238,7 +1238,7 @@ export const INTENT_YIELD = {
    "title": "Standards are measured, with a decision per standard",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:83",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 11.2,
    "probes": [
     "python3 -m foundation configschema --check",
@@ -1289,7 +1289,7 @@ export const INTENT_YIELD = {
    "title": "One standard for every tenant repository; one scaffold writes it, one check reads it",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:84",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 16.0,
    "probes": [
     "python3 -m foundation tenantstd --check"
@@ -1574,6 +1574,11 @@ export const INTENT_YIELD = {
    "at": "2026-12-24T14:58:28Z",
    "holding_share": 0.881,
    "kept_share": 0.947
+  },
+  {
+   "at": "2026-12-25T14:57:48Z",
+   "holding_share": 0.864,
+   "kept_share": 0.86
   }
  ],
  "predictions": [
@@ -1596,13 +1601,22 @@ export const INTENT_YIELD = {
    "made_at": "2026-11-21T20:57:25Z"
   },
   {
+   "got": 0.947,
+   "metric": "kept_share",
+   "op": ">=",
+   "outcome": "hit",
+   "value": 0.6,
+   "within_h": 720,
+   "made_at": "2026-11-21T21:41:13Z"
+  },
+  {
    "metric": "kept_share",
    "op": ">=",
    "value": 0.6,
    "within_h": 720,
    "outcome": "hit",
-   "got": 0.947,
-   "made_at": "2026-11-21T21:41:13Z"
+   "got": 0.86,
+   "made_at": "2026-11-22T15:29:32Z"
   }
  ]
 };
