@@ -1,7 +1,7 @@
 {
   "id": "Q-YIELD-1c8fc41880",
   "title": "Q-YIELD-1c8fc41880: directive NO-OPEN-ITEMS-1 is not holding",
-  "body": "**Owner:** operations\n**Trigger:** executor tick, driver order\n**Done check:** cmd:python3 -m foundation openloops --check\n**Status:** open\n\nIntent Yield: the owner's directive NO-OPEN-ITEMS-1 (No open items, ever, 2026-11-19, agents/AGENTS.md:206) is not holding: its own probe `python3 -m foundation openloops --check` fails (seedlife: ultrastable/what-works/worker/grade.test.mjs unreadable: HTTP Error 503: Backend.max_conn reached).\n\nThe owner said it once; the system makes it true again so it is never said twice. Fix the cause, not the probe. Prediction: the probe passes within 168 h.\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation openloops --check.",
+  "body": "**Owner:** operations\n**Trigger:** executor tick, driver order\n**Done check:** cmd:python3 -m foundation openloops --check\n**Status:** open\n\nIntent Yield: the owner's directive NO-OPEN-ITEMS-1 (No open items, ever, 2026-11-19, agents/AGENTS.md:206) is not holding: its own probe `python3 -m foundation openloops --check` fails (seedlife: ultrastable/what-works/worker/grade.test.mjs unreadable: HTTP Error 503: Backend.max_conn reached).\n\nThe owner said it once; the system makes it true again so it is never said twice. Fix the cause, not the probe. Prediction: the probe passes within 168 h.\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation openloops --check.\n\n**Vacuous:** 2026-12-25T15:05:25Z vacuous: the probe was never recorded failing on this item, so its pass cannot show the defect is gone; rewrite the probe so it fails while the defect exists\n",
   "labels": [
     "p1",
     "agent-ready",

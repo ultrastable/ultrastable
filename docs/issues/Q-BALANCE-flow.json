@@ -1,7 +1,7 @@
 {
   "id": "Q-BALANCE-flow",
   "title": "Q-BALANCE-flow: issue inflow exceeds closures or items are past SLA",
-  "body": "**Owner:** executor\n**Trigger:** FLOW-BALANCE-1 tipped at 2026-12-25T14:56:18Z\n**Done check:** cmd:python3 -m foundation balance --probe\n**Status:** open\n\nDay: 7 filed (net) vs 103 closed. Week: 41 vs 183. SLA: 2 of 8 open items past their SLA, oldest 26.9 days.\n\nClose the oldest SLA breaches first (fix, or an honest disposition with evidence), and remove the cause of the busiest filing family.\n\nsize: M\n\n**Closing probe:** `python3 -m foundation balance --probe` exits 0.\n",
+  "body": "**Owner:** executor\n**Trigger:** FLOW-BALANCE-1 tipped at 2026-12-25T15:06:44Z\n**Done check:** cmd:python3 -m foundation balance --probe\n**Status:** open\n\nDay: 8 filed (net) vs 103 closed. Week: 42 vs 183. SLA: 2 of 9 open items past their SLA, oldest 27.0 days.\n\nClose the oldest SLA breaches first (fix, or an honest disposition with evidence), and remove the cause of the busiest filing family.\n\nsize: M\n\n**Closing probe:** `python3 -m foundation balance --probe` exits 0.\n",
   "labels": [
     "p0",
     "agent-ready"
