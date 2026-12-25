@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T00:55:10Z",
+ "at": "2026-12-25T01:05:05Z",
  "windows": {
   "day": {
    "days": 1,
@@ -39,7 +39,7 @@
    },
    {
     "id": "Q-BALANCE-flow",
-    "age_days": 23.0,
+    "age_days": 23.1,
     "sla_days": 2
    }
   ]
@@ -58,28 +58,6 @@
  },
  "filed": null,
  "history": [
-  {
-   "at": "2026-12-24T17:35:13Z",
-   "day_in": 2,
-   "day_out": 81,
-   "week_in": 56,
-   "week_out": 188,
-   "week_balance": 132,
-   "open": 4,
-   "sla": 0.5,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-24T17:35:22Z",
-   "day_in": 2,
-   "day_out": 81,
-   "week_in": 56,
-   "week_out": 188,
-   "week_balance": 132,
-   "open": 5,
-   "sla": 0.4,
-   "tipped": true
-  },
   {
    "at": "2026-12-24T17:44:43Z",
    "day_in": 2,
@@ -1039,6 +1017,28 @@
   },
   {
    "at": "2026-12-25T00:55:10Z",
+   "day_in": 2,
+   "day_out": 77,
+   "week_in": 56,
+   "week_out": 191,
+   "week_balance": 135,
+   "open": 3,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-25T01:04:58Z",
+   "day_in": 2,
+   "day_out": 77,
+   "week_in": 56,
+   "week_out": 191,
+   "week_balance": 135,
+   "open": 2,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-25T01:05:05Z",
    "day_in": 2,
    "day_out": 77,
    "week_in": 56,
