@@ -44,7 +44,7 @@
  "canon-late": {
   "status": "fail",
   "signature": "d10b36aa74a5",
-  "streak": 19,
+  "streak": 20,
   "since": "2026-12-03T05:55:13Z"
  },
  "classes-complete": {
@@ -56,7 +56,7 @@
  "clock-measured": {
   "status": "fail",
   "signature": "4f323525c5e7",
-  "streak": 21,
+  "streak": 22,
   "since": "2026-11-26T16:03:02Z"
  },
  "code-agent-ladder": {
@@ -74,12 +74,12 @@
  "content-drift": {
   "status": "fail",
   "signature": "58095337930e",
-  "streak": 19,
+  "streak": 20,
   "since": "2026-11-26T16:03:01Z"
  },
  "cost-runaway": {
   "status": "fail",
-  "signature": "ccd78b0bfc33",
+  "signature": "1f6e4447b59a",
   "streak": 1,
   "since": "2026-12-17T12:17:58Z"
  },
@@ -91,7 +91,7 @@
  },
  "d1-growth": {
   "status": "fail",
-  "signature": "ccd78b0bfc33",
+  "signature": "1f6e4447b59a",
   "streak": 1,
   "since": "2026-12-17T12:17:58Z"
  },
@@ -116,7 +116,7 @@
  "dg-built-live": {
   "status": "fail",
   "signature": "dbaecb2a2059",
-  "streak": 21,
+  "streak": 22,
   "since": "2026-11-25T21:07:45Z"
  },
  "dg-crons": {
@@ -158,13 +158,13 @@
  "discovered-1a178dbf2a": {
   "status": "fail",
   "signature": "601471daf72a",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-12-16T01:55:32Z"
  },
  "discovered-1e5e141e00": {
   "status": "fail",
   "signature": "a1f97ada9a6f",
-  "streak": 7,
+  "streak": 8,
   "since": "2026-12-17T12:19:07Z"
  },
  "discovered-20bcba4f37": {
@@ -175,74 +175,74 @@
  },
  "discovered-34ed1c8619": {
   "status": "fail",
-  "signature": "7dc59359b0b4",
+  "signature": "404b015c91e8",
   "streak": 1,
   "since": "2026-12-24T13:12:52Z"
  },
  "discovered-38f0e79cb0": {
   "status": "fail",
   "signature": "1d811a975a91",
-  "streak": 10,
+  "streak": 11,
   "since": "2026-12-14T23:45:49Z"
  },
  "discovered-4a8f4d803d": {
   "status": "fail",
   "signature": "e6edd486a3b3",
-  "streak": 5,
+  "streak": 6,
   "since": "2026-12-18T12:01:02Z"
  },
  "discovered-4cc1df62af": {
   "status": "fail",
   "signature": "731a53294fdf",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-12-12T21:24:21Z"
  },
  "discovered-55856f7a43": {
   "status": "fail",
   "signature": "f26173aa4d14",
-  "streak": 17,
+  "streak": 18,
   "since": "2026-12-05T15:03:14Z"
  },
  "discovered-632e45ead5": {
   "status": "fail",
   "signature": "7e43bdec6985",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-12-08T17:33:02Z"
  },
  "discovered-af074f2249": {
   "status": "fail",
   "signature": "d7b157e12c2d",
-  "streak": 7,
+  "streak": 8,
   "since": "2026-12-07T17:54:10Z"
  },
  "discovered-b3028d8103": {
   "status": "fail",
   "signature": "adfd9973d848",
-  "streak": 5,
+  "streak": 6,
   "since": "2026-12-18T12:01:04Z"
  },
  "discovered-b64fbedf1c": {
   "status": "fail",
   "signature": "63d6d6a8fb56",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-12-17T12:19:09Z"
  },
  "discovered-b84abf8b01": {
   "status": "fail",
   "signature": "8a94fab6479a",
-  "streak": 7,
+  "streak": 8,
   "since": "2026-12-07T17:54:11Z"
  },
  "discovered-b8c05d241d": {
   "status": "fail",
   "signature": "eb16dbdf172c",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-12-16T01:55:33Z"
  },
  "discovered-d9352b321a": {
   "status": "fail",
   "signature": "2bc5c008643f",
-  "streak": 18,
+  "streak": 19,
   "since": "2026-12-04T06:40:32Z"
  },
  "durable-facts": {
@@ -254,7 +254,7 @@
  "fleet-contract": {
   "status": "fail",
   "signature": "a376d840fa00",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-11-28T14:51:53Z"
  },
  "foreign-ci-item": {
@@ -266,7 +266,7 @@
  "foundation-tests": {
   "status": "fail",
   "signature": "f77d1bb58da8",
-  "streak": 23,
+  "streak": 24,
   "since": "2026-11-21T13:41:13Z"
  },
  "green-guard": {
@@ -296,14 +296,14 @@
  "live-verify": {
   "status": "fail",
   "signature": "3a77af090a37",
-  "streak": 25,
+  "streak": 26,
   "since": "2026-11-25T21:07:16Z"
  },
  "managers-live": {
-  "status": "fail",
-  "signature": "e4ddc95a47a5",
-  "streak": 1,
-  "since": "2026-12-23T13:02:37Z"
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
  },
  "merge-bypass": {
   "status": "pass",
@@ -336,10 +336,10 @@
   "since": ""
  },
  "pr-age-bound": {
-  "status": "fail",
-  "signature": "3d3c154ee8c6",
-  "streak": 1,
-  "since": "2026-12-23T13:02:43Z"
+  "status": "pass",
+  "signature": "",
+  "streak": 0,
+  "since": ""
  },
  "pr-lost": {
   "status": "pass",
@@ -362,7 +362,7 @@
  "repo-conform": {
   "status": "fail",
   "signature": "85bbc12e7b9b",
-  "streak": 19,
+  "streak": 20,
   "since": "2026-11-27T15:54:21Z"
  },
  "retry-spin": {
@@ -391,7 +391,7 @@
  },
  "seed-autonomous": {
   "status": "fail",
-  "signature": "b449099afc62",
+  "signature": "4be894369c9b",
   "streak": 1,
   "since": "2026-11-24T16:27:15Z"
  },
@@ -427,14 +427,14 @@
  },
  "selftest-data": {
   "status": "fail",
-  "signature": "711b45ed2e18",
+  "signature": "5ce06704e0a7",
   "streak": 1,
   "since": "2026-12-10T21:38:36Z"
  },
  "selftest-workflows": {
   "status": "fail",
   "signature": "986b91098bb1",
-  "streak": 3,
+  "streak": 4,
   "since": "2026-11-25T21:07:12Z"
  },
  "silent-drop": {
@@ -458,7 +458,7 @@
  "sla-breach": {
   "status": "fail",
   "signature": "5bb17ea68d74",
-  "streak": 1,
+  "streak": 2,
   "since": "2026-11-21T18:56:59Z"
  },
  "standards-live": {
@@ -476,31 +476,31 @@
  "static-content": {
   "status": "fail",
   "signature": "f0fcbaa7afd8",
-  "streak": 13,
+  "streak": 14,
   "since": "2026-12-10T21:38:36Z"
  },
  "stewardship-live": {
   "status": "fail",
-  "signature": "968876d3e1d6",
+  "signature": "4b89825c8e3c",
   "streak": 1,
   "since": "2026-12-14T23:45:35Z"
  },
  "temporal-drift": {
   "status": "fail",
-  "signature": "6d7d5f19f97e",
+  "signature": "941d25306940",
   "streak": 1,
   "since": "2026-11-21T13:41:18Z"
  },
  "tenant-flow": {
   "status": "fail",
-  "signature": "d9b6738c7cc7",
+  "signature": "4de8a6fe9135",
   "streak": 1,
   "since": "2026-11-28T14:52:22Z"
  },
  "tenant-health": {
   "status": "fail",
   "signature": "d10b36aa74a5",
-  "streak": 22,
+  "streak": 23,
   "since": "2026-11-28T14:46:32Z"
  },
  "vision": {
