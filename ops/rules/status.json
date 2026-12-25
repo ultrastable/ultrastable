@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T12:43:21Z",
+ "at": "2026-12-25T12:14:14Z",
  "probes": {
   "closed-loops/closedloop": {
    "status": "ok",
@@ -38,10 +38,10 @@
    "item": null
   },
   "front-end-matches-back-end/claimcode": {
-   "status": "ok",
-   "detail": "claimcode ok",
+   "status": "violated",
+   "detail": "claimcode: 1 problems",
    "fixed": false,
-   "item": null
+   "item": "Q-RULE-front-end-matches-back-end-claimcode"
   },
   "front-end-matches-back-end/pages-live": {
    "status": "unmeasured",
@@ -235,7 +235,7 @@
    "statement": "No decision, question or step is handed to the owner; agents decide, deploy and verify (GUIDING-DIRECTIVE, CODE-ONLY-ORDER)."
   },
   "front-end-matches-back-end": {
-   "status": "unmeasured",
+   "status": "violated",
    "ci": 2,
    "probes": 4,
    "gaps": [
