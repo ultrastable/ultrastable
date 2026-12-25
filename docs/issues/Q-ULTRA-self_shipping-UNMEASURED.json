@@ -1,0 +1,11 @@
+{
+  "id": "Q-ULTRA-self_shipping-UNMEASURED",
+  "title": "Q-ULTRA-self_shipping-UNMEASURED: essential variable self_shipping cannot be read",
+  "body": "**Owner:** executor\n**Trigger:** `self_shipping` has no fresh reading (source yearsim.self_rate)\n**Done check:** cmd:python3 -m foundation ultrastability --status\n**Status:** open\n\nAn unmeasured variable is never in bounds and never a reason to change the system. Make the reading (probe, writer or fresh ledger row) so the loop can judge it.\n\nsize: S\n\n**Closing probe:** `python3 -m foundation ultrastability --status` shows `self_shipping` with a value.\n",
+  "labels": [
+    "p1",
+    "agent-ready"
+  ],
+  "milestone": "Now",
+  "workstream": "Ultrastability"
+}
