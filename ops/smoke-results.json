@@ -2,7 +2,7 @@
  "results": {
   "ai-labels": "PASS",
   "backup-drill": "PASS",
-  "bluesky-feed": "FAIL",
+  "bluesky-feed": "PASS",
   "buffer-registration": "FAIL",
   "connect-buffer-link": "PASS",
   "connect-mastodon-link": "PASS",
@@ -33,7 +33,7 @@
   "org-privacy": "PASS",
   "org-ranking": "PASS",
   "org-trend-chart": "PASS",
-  "runway": "FAIL",
+  "runway": "PASS",
   "tenant-apps-not-on-org": "PASS"
  }
 }

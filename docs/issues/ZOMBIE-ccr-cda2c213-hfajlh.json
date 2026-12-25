@@ -1,0 +1,11 @@
+{
+  "id": "ZOMBIE-ccr-cda2c213-hfajlh",
+  "title": "ZOMBIE-ccr-cda2c213-hfajlh: finish or retire ccr-cda2c213-hfajlh",
+  "body": "**Owner:** operations\n**Trigger:** session idle 100.9 h (ttl 0.17 h)\n**Status:** open\n\nBranch `ccr-cda2c213-hfajlh` at 55a1683a34 has work main lacks and no live session. Finish it, or supersede it with evidence. Closing probe: `git rev-list --count origin/main..parked/ccr-cda2c213-hfajlh` is 0 or the work is merged. The reaper parked the branch as parked/ccr-cda2c213-hfajlh; the sha above holds the work.",
+  "labels": [
+    "role:operations",
+    "ws:sessions"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}

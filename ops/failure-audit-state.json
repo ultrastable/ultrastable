@@ -1,22 +1,4 @@
 {
- "actions-stuck": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "app-big-questions-health": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "app-good-news-health": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
  "audit-loop": {
   "status": "pass",
   "signature": "",
@@ -29,233 +11,17 @@
   "streak": 0,
   "since": ""
  },
- "boot-accept": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "bootproof": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "canon-late": {
-  "status": "fail",
-  "signature": "d10b36aa74a5",
-  "streak": 20,
-  "since": "2026-12-03T05:55:13Z"
- },
- "classes-complete": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "clock-measured": {
-  "status": "fail",
-  "signature": "4f323525c5e7",
-  "streak": 22,
-  "since": "2026-11-26T16:03:02Z"
- },
- "code-agent-ladder": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "constitution": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "content-drift": {
-  "status": "fail",
-  "signature": "58095337930e",
-  "streak": 20,
-  "since": "2026-11-26T16:03:01Z"
- },
- "cost-runaway": {
-  "status": "fail",
-  "signature": "1f6e4447b59a",
-  "streak": 1,
-  "since": "2026-12-17T12:17:58Z"
- },
- "credential-expiry": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "d1-growth": {
-  "status": "fail",
-  "signature": "1f6e4447b59a",
-  "streak": 1,
-  "since": "2026-12-17T12:17:58Z"
- },
  "dependency-watch": {
   "status": "pass",
   "signature": "",
   "streak": 0,
   "since": ""
  },
- "dg-accounts": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "dg-baseline-roll": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "dg-built-live": {
-  "status": "fail",
-  "signature": "dbaecb2a2059",
-  "streak": 22,
-  "since": "2026-11-25T21:07:45Z"
- },
- "dg-crons": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "dg-empty-commits": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "dg-handoff-lint": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "dg-lane-closed": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "dg-triggers": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "dg-visibility": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "discovered-1a178dbf2a": {
-  "status": "fail",
-  "signature": "601471daf72a",
-  "streak": 2,
-  "since": "2026-12-16T01:55:32Z"
- },
- "discovered-1e5e141e00": {
-  "status": "fail",
-  "signature": "a1f97ada9a6f",
-  "streak": 8,
-  "since": "2026-12-17T12:19:07Z"
- },
- "discovered-20bcba4f37": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "discovered-34ed1c8619": {
-  "status": "fail",
-  "signature": "404b015c91e8",
-  "streak": 1,
-  "since": "2026-12-24T13:12:52Z"
- },
- "discovered-38f0e79cb0": {
-  "status": "fail",
-  "signature": "1d811a975a91",
-  "streak": 11,
-  "since": "2026-12-14T23:45:49Z"
- },
- "discovered-4a8f4d803d": {
-  "status": "fail",
-  "signature": "e6edd486a3b3",
-  "streak": 6,
-  "since": "2026-12-18T12:01:02Z"
- },
- "discovered-4cc1df62af": {
-  "status": "fail",
-  "signature": "731a53294fdf",
-  "streak": 2,
-  "since": "2026-12-12T21:24:21Z"
- },
- "discovered-55856f7a43": {
-  "status": "fail",
-  "signature": "f26173aa4d14",
-  "streak": 18,
-  "since": "2026-12-05T15:03:14Z"
- },
- "discovered-632e45ead5": {
-  "status": "fail",
-  "signature": "7e43bdec6985",
-  "streak": 2,
-  "since": "2026-12-08T17:33:02Z"
- },
- "discovered-af074f2249": {
-  "status": "fail",
-  "signature": "d7b157e12c2d",
-  "streak": 8,
-  "since": "2026-12-07T17:54:10Z"
- },
- "discovered-b3028d8103": {
-  "status": "fail",
-  "signature": "adfd9973d848",
-  "streak": 6,
-  "since": "2026-12-18T12:01:04Z"
- },
- "discovered-b64fbedf1c": {
-  "status": "fail",
-  "signature": "63d6d6a8fb56",
-  "streak": 2,
-  "since": "2026-12-17T12:19:09Z"
- },
- "discovered-b84abf8b01": {
-  "status": "fail",
-  "signature": "8a94fab6479a",
-  "streak": 8,
-  "since": "2026-12-07T17:54:11Z"
- },
- "discovered-b8c05d241d": {
-  "status": "fail",
-  "signature": "eb16dbdf172c",
-  "streak": 2,
-  "since": "2026-12-16T01:55:33Z"
- },
- "discovered-d9352b321a": {
-  "status": "fail",
-  "signature": "2bc5c008643f",
-  "streak": 19,
-  "since": "2026-12-04T06:40:32Z"
- },
  "durable-facts": {
   "status": "pass",
   "signature": "",
   "streak": 0,
   "since": ""
- },
- "fleet-contract": {
-  "status": "fail",
-  "signature": "a376d840fa00",
-  "streak": 2,
-  "since": "2026-11-28T14:51:53Z"
  },
  "foreign-ci-item": {
   "status": "pass",
@@ -265,8 +31,8 @@
  },
  "foundation-tests": {
   "status": "fail",
-  "signature": "f77d1bb58da8",
-  "streak": 24,
+  "signature": "93c9aaba2be8",
+  "streak": 1,
   "since": "2026-11-21T13:41:13Z"
  },
  "green-guard": {
@@ -287,37 +53,7 @@
   "streak": 0,
   "since": ""
  },
- "ledger-stale": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "live-verify": {
-  "status": "fail",
-  "signature": "3a77af090a37",
-  "streak": 26,
-  "since": "2026-11-25T21:07:16Z"
- },
- "managers-live": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
  "merge-bypass": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "model-routes": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "module-overlap": {
   "status": "pass",
   "signature": "",
   "streak": 0,
@@ -335,35 +71,11 @@
   "streak": 0,
   "since": ""
  },
- "pr-age-bound": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "pr-lost": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
  "regen-push": {
   "status": "pass",
   "signature": "",
   "streak": 0,
   "since": ""
- },
- "replication-ledger-citations": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "repo-conform": {
-  "status": "fail",
-  "signature": "85bbc12e7b9b",
-  "streak": 20,
-  "since": "2026-11-27T15:54:21Z"
  },
  "retry-spin": {
   "status": "pass",
@@ -391,7 +103,7 @@
  },
  "seed-autonomous": {
   "status": "fail",
-  "signature": "4be894369c9b",
+  "signature": "bffae65cc559",
   "streak": 1,
   "since": "2026-11-24T16:27:15Z"
  },
@@ -425,18 +137,6 @@
   "streak": 0,
   "since": ""
  },
- "selftest-data": {
-  "status": "fail",
-  "signature": "5ce06704e0a7",
-  "streak": 1,
-  "since": "2026-12-10T21:38:36Z"
- },
- "selftest-workflows": {
-  "status": "fail",
-  "signature": "986b91098bb1",
-  "streak": 4,
-  "since": "2026-11-25T21:07:12Z"
- },
  "silent-drop": {
   "status": "pass",
   "signature": "",
@@ -457,51 +157,15 @@
  },
  "sla-breach": {
   "status": "fail",
-  "signature": "5bb17ea68d74",
-  "streak": 2,
-  "since": "2026-11-21T18:56:59Z"
- },
- "standards-live": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "standards-register": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "static-content": {
-  "status": "fail",
-  "signature": "f0fcbaa7afd8",
-  "streak": 14,
-  "since": "2026-12-10T21:38:36Z"
- },
- "stewardship-live": {
-  "status": "fail",
-  "signature": "4b89825c8e3c",
+  "signature": "05e04c30c8c9",
   "streak": 1,
-  "since": "2026-12-14T23:45:35Z"
+  "since": "2026-11-21T18:56:59Z"
  },
  "temporal-drift": {
   "status": "fail",
-  "signature": "941d25306940",
+  "signature": "f5fb09925e0b",
   "streak": 1,
   "since": "2026-11-21T13:41:18Z"
- },
- "tenant-flow": {
-  "status": "fail",
-  "signature": "4de8a6fe9135",
-  "streak": 1,
-  "since": "2026-11-28T14:52:22Z"
- },
- "tenant-health": {
-  "status": "fail",
-  "signature": "d10b36aa74a5",
-  "streak": 23,
-  "since": "2026-11-28T14:46:32Z"
  },
  "vision": {
   "status": "pass",
@@ -510,12 +174,6 @@
   "since": ""
  },
  "waiting-on-person": {
-  "status": "pass",
-  "signature": "",
-  "streak": 0,
-  "since": ""
- },
- "worker-bundle": {
   "status": "pass",
   "signature": "",
   "streak": 0,
