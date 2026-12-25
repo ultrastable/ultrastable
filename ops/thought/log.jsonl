@@ -24,3 +24,4 @@
 {"at": "2026-12-21T22:38:33Z", "id": "paper:safety-by-limits-2026:4of6:2026-12-21", "paper": "safety-by-limits-2026", "state": "4of6", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
 {"at": "2026-12-22T20:51:53Z", "id": "paper:knowledge-graph-2026:1of1:2026-12-22", "paper": "knowledge-graph-2026", "state": "1of1", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
 {"at": "2026-12-23T20:43:09Z", "id": "paper:ashby-1956:3of3:2026-12-23", "paper": "ashby-1956", "state": "3of3", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
+{"at": "2026-12-25T20:34:27Z", "id": "paper:beer-vsm-1972:3of3:2026-12-25", "paper": "beer-vsm-1972", "state": "3of3", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}

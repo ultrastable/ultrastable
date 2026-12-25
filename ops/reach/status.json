@@ -1,7 +1,7 @@
 {
  "targets": {
   "external_referrals_7d": 148,
-  "ps_page_views_7d": 726,
+  "ps_page_views_7d": 908,
   "feed_hits_7d": 118,
   "search_referrals_7d": 98
  },
@@ -10,12 +10,12 @@
   "social_referrals_7d": 0,
   "search_referrals_7d": 0,
   "feed_hits_7d": 0,
-  "ps_page_views_7d": 1,
+  "ps_page_views_7d": 0,
   "posts_published_7d": 0
  },
  "last": {
   "feed_entries": 40,
-  "at": "2026-12-24T20:40:16.282366+00:00",
+  "at": "2026-12-25T20:34:27.188540+00:00",
   "added": [],
   "metrics_error": "HTTPError: HTTP Error 403: Forbidden",
   "metrics_route": "site",
@@ -23,8 +23,8 @@
    "external_referrals_7d": 104,
    "social_referrals_7d": 0,
    "search_referrals_7d": 80,
-   "feed_hits_7d": 113,
-   "ps_page_views_7d": 738,
+   "feed_hits_7d": 115,
+   "ps_page_views_7d": 801,
    "posts_published_7d": 0,
    "suggestions_7d": null
   },
