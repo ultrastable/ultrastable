@@ -211,7 +211,7 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: 1263 failures in a row, 1 in the last 3 days against 60 in the 14 before",
+   "evidence": "all: 1264 failures in a row, 0 in the last 3 days against 52 in the 14 before",
    "prediction": "ledger:clocks:all has no failure in its next 3 events within 7 days",
    "files": [
     "foundation/clock.py"
@@ -219,8 +219,8 @@
    "last_good": "add800e814fc",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-12-25T13:44:59Z",
-   "runs": 32,
+   "last_seen": "2026-12-26T13:00:22Z",
+   "runs": 33,
    "item": "Q-TEMPORAL-67d6a95a40",
    "reopened": 0
   },
@@ -231,7 +231,7 @@
    "area": "foundation",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "pr-outcome: last event 544 h ago, it used to arrive every 1.8 h (296.4 intervals)",
+   "evidence": "pr-outcome: last event 567 h ago, it used to arrive every 1.8 h (309.1 intervals)",
    "prediction": "ledger:executor:pr-outcome records an event within 7 days",
    "files": [
     "foundation/executor.py"
@@ -239,8 +239,8 @@
    "last_good": "03a93b09bd0a",
    "status": "open",
    "first_seen": "2026-11-22T14:31:06Z",
-   "last_seen": "2026-12-25T13:44:59Z",
-   "runs": 32,
+   "last_seen": "2026-12-26T13:00:22Z",
+   "runs": 33,
    "item": "Q-TEMPORAL-4f9b20023a",
    "reopened": 0
   },
@@ -703,7 +703,7 @@
    "area": "site",
    "advocate": "uiux-manager",
    "severity": "watch",
-   "evidence": "site/balance-data.js edited 434 times in 3 days (outside generated and ledger paths)",
+   "evidence": "site/balance-data.js edited 432 times in 3 days (outside generated and ledger paths)",
    "prediction": "site/balance-data.js is edited at most 5 times in 3 days within 7 days",
    "files": [
     "site/balance-data.js"
@@ -711,8 +711,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-03T07:10:47Z",
-   "last_seen": "2026-12-25T13:44:59Z",
-   "runs": 23,
+   "last_seen": "2026-12-26T13:00:22Z",
+   "runs": 24,
    "item": "Q-TEMPORAL-3cb24e3833-r1",
    "reopened": 1
   },
@@ -1051,12 +1051,13 @@
     "foundation/clock.py"
    ],
    "last_good": "8d6fdae94c74",
-   "status": "open",
+   "status": "settled",
    "first_seen": "2026-12-23T13:43:48Z",
    "last_seen": "2026-12-25T13:44:59Z",
    "runs": 3,
    "item": "Q-TEMPORAL-432324dde7-r7",
-   "reopened": 7
+   "reopened": 7,
+   "settled_at": "2026-12-26T13:00:22Z"
   },
   "565954a861": {
    "id": "565954a861",
@@ -2109,6 +2110,14 @@
    "first_seen": "2026-12-21T15:08:38Z",
    "settled_at": "2026-12-23T13:43:48Z",
    "runs": 2
+  },
+  {
+   "id": "432324dde7",
+   "kind": "stopped_loop",
+   "subject": "ledger:clocks:all",
+   "first_seen": "2026-12-23T13:43:48Z",
+   "settled_at": "2026-12-26T13:00:22Z",
+   "runs": 3
   }
  ]
 }
