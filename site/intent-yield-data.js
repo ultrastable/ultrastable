@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-25T14:57:48Z",
+ "at": "2026-12-26T14:20:45Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
-  "settled": 57,
-  "kept_share": 0.86,
-  "holding_share": 0.864,
+  "settled": 58,
+  "kept_share": 0.879,
+  "holding_share": 0.881,
   "restated_share": 0.067,
   "attention_s_per_kept": 11.2,
   "verdicts": {
-   "broken": 5,
-   "holding": 2,
-   "kept": 49,
+   "broken": 4,
+   "holding": 1,
+   "kept": 51,
    "restated": 3,
    "unmeasured": 45
   }
@@ -606,7 +606,7 @@ export const INTENT_YIELD = {
    "title": "No open items, ever",
    "date": "2026-11-19",
    "source": "agents/AGENTS.md:206",
-   "verdict": "broken",
+   "verdict": "kept",
    "attention_s": 14.4,
    "probes": [
     "python3 -m foundation openloops --check"
@@ -1327,7 +1327,7 @@ export const INTENT_YIELD = {
    "title": "Large change is phased: audit, coverage, implement, verify, fix, integrate, final gate",
    "date": "2026-11-26",
    "source": "agents/AGENTS.md:114",
-   "verdict": "holding",
+   "verdict": "kept",
    "attention_s": 16.0,
    "probes": [
     "python3 -m foundation phasework --check"
@@ -1579,6 +1579,11 @@ export const INTENT_YIELD = {
    "at": "2026-12-25T14:57:48Z",
    "holding_share": 0.864,
    "kept_share": 0.86
+  },
+  {
+   "at": "2026-12-26T14:20:45Z",
+   "holding_share": 0.881,
+   "kept_share": 0.879
   }
  ],
  "predictions": [
@@ -1610,13 +1615,22 @@ export const INTENT_YIELD = {
    "made_at": "2026-11-21T21:41:13Z"
   },
   {
+   "got": 0.86,
+   "metric": "kept_share",
+   "op": ">=",
+   "outcome": "hit",
+   "value": 0.6,
+   "within_h": 720,
+   "made_at": "2026-11-22T15:29:32Z"
+  },
+  {
    "metric": "kept_share",
    "op": ">=",
    "value": 0.6,
    "within_h": 720,
    "outcome": "hit",
-   "got": 0.86,
-   "made_at": "2026-11-22T15:29:32Z"
+   "got": 0.879,
+   "made_at": "2026-11-23T19:23:00Z"
   }
  ]
 };
