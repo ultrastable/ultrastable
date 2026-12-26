@@ -2,19 +2,19 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const FAILMINE = {
  "schema": "ultrastable-failmine/1",
- "at": "2026-12-25T12:37:33Z",
- "events": 787,
- "open": 299,
- "signatures": 240,
- "recurrence_rate": 0.695,
- "mttr_hours_mean": 103.5,
+ "at": "2026-12-26T11:57:32Z",
+ "events": 796,
+ "open": 308,
+ "signatures": 242,
+ "recurrence_rate": 0.696,
+ "mttr_hours_mean": 105.1,
  "mttr_hours_median": 26.1,
  "remediated": 488,
  "classes": [
   {
    "class": "pr-stuck",
-   "events": 192,
-   "open": 14,
+   "events": 194,
+   "open": 16,
    "signatures": 9,
    "root_cause": "nothing server-side owns the PR after the session that opened it ends",
    "owner": "seed/worker/src/sweeper.js lane",
@@ -22,9 +22,9 @@ export const FAILMINE = {
   },
   {
    "class": "ci-red",
-   "events": 192,
-   "open": 85,
-   "signatures": 101,
+   "events": 194,
+   "open": 86,
+   "signatures": 102,
    "root_cause": "a change merged or main moved while a check was red",
    "owner": "foundation/redmain.py",
    "failure_mode": "fm-tests-red"
@@ -40,26 +40,26 @@ export const FAILMINE = {
   },
   {
    "class": "other",
-   "events": 100,
-   "open": 99,
-   "signatures": 54,
+   "events": 103,
+   "open": 102,
+   "signatures": 56,
    "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
    "owner": "foundation/failmine.py",
    "failure_mode": null
   },
   {
    "class": "loop-stalled",
-   "events": 54,
+   "events": 53,
    "open": 46,
-   "signatures": 31,
+   "signatures": 30,
    "root_cause": "a loop has one trigger and that trigger did not fire",
    "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
    "failure_mode": "fm-clock-silent"
   },
   {
    "class": "quota-governor",
-   "events": 50,
-   "open": 44,
+   "events": 52,
+   "open": 46,
    "signatures": 19,
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "seed/worker/src/budget.js soft throttle",
@@ -94,8 +94,8 @@ export const FAILMINE = {
   },
   {
    "class": "trivial-change",
-   "events": 3,
-   "open": 3,
+   "events": 4,
+   "open": 4,
    "signatures": 3,
    "root_cause": "a generator or bot commits volatile values instead of behaviour",
    "owner": "foundation/substance.py",
@@ -107,16 +107,16 @@ export const FAILMINE = {
    "sig": "5f8b2445f4",
    "class": "pr-stuck",
    "signature": "ol-pr land or supersede pull request ci",
-   "count": 164,
-   "open": 0,
-   "last": "2026-12-18T11:20:03Z",
+   "count": 165,
+   "open": 1,
+   "last": "2026-12-26T11:48:03Z",
    "ids": [
-    "OL-PR-3402",
     "OL-PR-4091",
     "OL-PR-4605",
     "OL-PR-4677",
     "OL-PR-4981",
-    "OL-PR-5060"
+    "OL-PR-5060",
+    "OL-PR-5694"
    ],
    "disposition": "incident"
   },
@@ -158,16 +158,16 @@ export const FAILMINE = {
    "sig": "a3ea1bd830",
    "class": "ci-red",
    "signature": "open last seen quiet means open and none in days",
-   "count": 31,
-   "open": 31,
-   "last": "2026-12-24T13:12:52Z",
+   "count": 32,
+   "open": 32,
+   "last": "2026-12-25T13:00:45Z",
    "ids": [
-    "audit-discovered-4cc1df62af-2026-12-23T13:03:42Z",
     "audit-discovered-1a178dbf2a-2026-12-23T13:03:48Z",
     "audit-discovered-632e45ead5-2026-12-24T13:12:22Z",
     "audit-discovered-4cc1df62af-2026-12-24T13:12:26Z",
     "audit-discovered-1a178dbf2a-2026-12-24T13:12:32Z",
-    "audit-discovered-34ed1c8619-2026-12-24T13:12:52Z"
+    "audit-discovered-34ed1c8619-2026-12-24T13:12:52Z",
+    "audit-discovered-34ed1c8619-2026-12-25T13:00:45Z"
    ],
    "disposition": "incident"
   },
@@ -410,6 +410,23 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
+   "sig": "2f5a6c3772",
+   "class": "pr-stuck",
+   "signature": "tenant flow ultrastable unlearn pull request open min limit not merged ultrastable what works",
+   "count": 6,
+   "open": 6,
+   "last": "2026-12-25T13:00:14Z",
+   "ids": [
+    "audit-tenant-flow-2026-12-19T11:25:36Z",
+    "audit-tenant-flow-2026-12-21T13:54:27Z",
+    "audit-tenant-flow-2026-12-22T13:21:46Z",
+    "audit-tenant-flow-2026-12-23T13:03:26Z",
+    "audit-tenant-flow-2026-12-24T13:12:04Z",
+    "audit-tenant-flow-2026-12-25T13:00:14Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "b64fbedf1c",
    "class": "other",
    "signature": "sla breach ultrastable github pr open min limit state unstable slawatch ultrastable github issue",
@@ -444,18 +461,18 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
-   "sig": "2f5a6c3772",
-   "class": "pr-stuck",
-   "signature": "tenant flow ultrastable unlearn pull request open min limit not merged ultrastable what works",
+   "sig": "34ed1c8619",
+   "class": "other",
+   "signature": "temporal drift h intervals hotspot file site balance data js stood for runs site",
    "count": 5,
    "open": 5,
-   "last": "2026-12-24T13:12:04Z",
+   "last": "2026-12-25T12:53:08Z",
    "ids": [
-    "audit-tenant-flow-2026-12-19T11:25:36Z",
-    "audit-tenant-flow-2026-12-21T13:54:27Z",
-    "audit-tenant-flow-2026-12-22T13:21:46Z",
-    "audit-tenant-flow-2026-12-23T13:03:26Z",
-    "audit-tenant-flow-2026-12-24T13:12:04Z"
+    "audit-temporal-drift-2026-12-21T13:47:32Z",
+    "audit-temporal-drift-2026-12-22T13:14:15Z",
+    "audit-temporal-drift-2026-12-23T12:57:43Z",
+    "audit-temporal-drift-2026-12-24T13:06:02Z",
+    "audit-temporal-drift-2026-12-25T12:53:08Z"
    ],
    "disposition": "incident"
   },
@@ -488,21 +505,6 @@ export const FAILMINE = {
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T15",
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T16",
     "NC-PLUS-TICKFAIL-criticality-2026-11-13T18"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "34ed1c8619",
-   "class": "other",
-   "signature": "temporal drift h intervals hotspot file site balance data js stood for runs site",
-   "count": 4,
-   "open": 4,
-   "last": "2026-12-24T13:06:02Z",
-   "ids": [
-    "audit-temporal-drift-2026-12-21T13:47:32Z",
-    "audit-temporal-drift-2026-12-22T13:14:15Z",
-    "audit-temporal-drift-2026-12-23T12:57:43Z",
-    "audit-temporal-drift-2026-12-24T13:06:02Z"
    ],
    "disposition": "incident"
   },
@@ -648,6 +650,19 @@ export const FAILMINE = {
    "disposition": "mutate"
   },
   {
+   "sig": "366c8741c0",
+   "class": "quota-governor",
+   "signature": "cost runaway imit breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-25T12:59:22Z",
+   "ids": [
+    "audit-cost-runaway-2026-11-30T17:46:30Z",
+    "audit-cost-runaway-2026-12-25T12:59:22Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
    "sig": "67e8767293",
    "class": "ci-red",
    "signature": "q-audit-discovered-b",
@@ -700,21 +715,22 @@ export const FAILMINE = {
    "disposition": "mutate"
   },
   {
-   "sig": "e967431436",
-   "class": "pr-stuck",
-   "signature": "tenant flow repos ultrastable spinoffs issues state open per page gh not found http",
+   "sig": "dbda48d9a0",
+   "class": "quota-governor",
+   "signature": "d growth imit breach ai neurons kind ai neurons neurons limit cost level of",
    "count": 2,
    "open": 2,
-   "last": "2026-12-11T22:46:09Z",
+   "last": "2026-12-25T12:59:22Z",
    "ids": [
-    "audit-tenant-flow-2026-12-10T21:43:03Z",
-    "audit-tenant-flow-2026-12-11T22:46:09Z"
+    "audit-d1-growth-2026-11-30T17:46:30Z",
+    "audit-d1-growth-2026-12-25T12:59:22Z"
    ],
    "disposition": "mutate"
   }
  ],
  "discovered": [],
  "escalated": [
+  "Q-RECUR-5f8b2445f4",
   "Q-RECUR-a3ea1bd830",
   "Q-RECUR-daccdc7e5a",
   "Q-RECUR-5585760d42",
@@ -727,11 +743,11 @@ export const FAILMINE = {
   "Q-RECUR-e97143f988",
   "Q-RECUR-e265c027dc",
   "Q-RECUR-e658c3525e",
+  "Q-RECUR-2f5a6c3772",
   "Q-RECUR-b64fbedf1c",
   "Q-RECUR-cd933e10d6",
-  "Q-RECUR-2f5a6c3772",
-  "Q-RECUR-4a8f4d803d",
   "Q-RECUR-34ed1c8619",
+  "Q-RECUR-4a8f4d803d",
   "Q-RECUR-95160dac44",
   "Q-RECUR-b3028d8103",
   "Q-RECUR-eceaaa3ff0",
@@ -742,8 +758,9 @@ export const FAILMINE = {
   "Q-RECUR-d9352b321a",
   "Q-RECUR-0137509de0",
   "Q-RECUR-0ecea46bd1",
+  "Q-RECUR-366c8741c0",
   "Q-RECUR-c2bfe43603",
   "Q-RECUR-c706da2f45",
-  "Q-RECUR-e967431436"
+  "Q-RECUR-dbda48d9a0"
  ]
 };
