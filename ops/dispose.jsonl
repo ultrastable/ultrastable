@@ -6848,3 +6848,4 @@
 {"age_days": 24.8, "at": "2026-12-26T19:06:16Z", "disposition": "shelved", "evidence": "open 595.4 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 24.8, "at": "2026-12-26T19:15:45Z", "disposition": "shelved", "evidence": "open 595.5 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
 {"age_days": 24.8, "at": "2026-12-26T19:24:18Z", "disposition": "shelved", "evidence": "open 595.7 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
+{"age_days": 24.8, "at": "2026-12-26T19:35:56Z", "disposition": "shelved", "evidence": "open 595.9 hours (limit 6 hours) and no loop closed it (SLA-8H-1).", "id": "Q-BALANCE-flow", "rule": "ttl", "status_before": "open"}
