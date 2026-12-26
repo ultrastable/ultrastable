@@ -1595,3 +1595,8 @@
 {"age_s": null, "at": "2026-12-22T10:26:59Z", "clock": "what-works-beat", "detail": "ultrastable-what-works.ultrastable.workers.dev=200", "kind": "restart", "ok": true, "route": "http", "seq": 1593}
 {"age_s": null, "at": "2026-12-22T10:26:59Z", "clock": "replication-ledger-beat", "detail": "ultrastable-replication-ledger.ultrastable.workers.dev=200", "kind": "restart", "ok": true, "route": "http", "seq": 1594}
 {"at": "2026-12-22T10:26:59Z", "clocks": 51, "kind": "beat", "seq": 1595, "stalled": 6, "stalled_ids": ["scout", "unlearn-beat", "what-works-beat", "replication-ledger-beat", "open-questions-beat", "base-rates-beat"], "unmeasured": 0}
+{"age_s": null, "at": "2026-12-26T09:08:42Z", "clock": "scout", "detail": "https://github.com/ultrastable/ultrastable/actions/runs/51926136963", "kind": "restart", "ok": true, "route": "workflow_dispatch", "seq": 1596}
+{"age_s": null, "at": "2026-12-26T09:08:42Z", "clock": "unlearn-beat", "detail": "ultrastable-unlearn.ultrastable.workers.dev=200", "kind": "restart", "ok": true, "route": "http", "seq": 1597}
+{"age_s": null, "at": "2026-12-26T09:08:42Z", "clock": "what-works-beat", "detail": "ultrastable-what-works.ultrastable.workers.dev=200", "kind": "restart", "ok": true, "route": "http", "seq": 1598}
+{"age_s": null, "at": "2026-12-26T09:08:42Z", "clock": "replication-ledger-beat", "detail": "ultrastable-replication-ledger.ultrastable.workers.dev=200", "kind": "restart", "ok": true, "route": "http", "seq": 1599}
+{"at": "2026-12-26T09:08:42Z", "clocks": 51, "kind": "beat", "seq": 1600, "stalled": 6, "stalled_ids": ["scout", "unlearn-beat", "what-works-beat", "replication-ledger-beat", "open-questions-beat", "base-rates-beat"], "unmeasured": 0}
