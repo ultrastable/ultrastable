@@ -1,7 +1,7 @@
 {
   "id": "Q-SMOKE-bluesky-feed",
   "title": "Q-SMOKE-bluesky-feed: production does not match the claim (bluesky-feed)",
-  "body": "**Owner:** executor\n**Trigger:** smoke-live (daily)\n**Done check:** cmd:python3 scripts/smoke_issues.py --passed bluesky-feed\n**Status:** open\n\nSMOKE-LIVE-1: Bluesky posts about problems/solutions are on the public feed within 14 days\n\nLive evidence: `@qnfo.org (Rowan Brad Quni-Gudzinas): 0 posts in 14 days, 0 about Practical Solutions; recent: `\n\nFix the code or the words so production does what is claimed, deploy, and smoke-live closes this.\n\nsize: S\n\n**Closing probe:** workflow smoke-live, check `bluesky-feed` = PASS.\n",
+  "body": "**Owner:** executor\n**Trigger:** smoke-live (daily)\n**Done check:** cmd:python3 scripts/smoke_issues.py --passed bluesky-feed\n**Status:** closed\n\nSMOKE-LIVE-1: Bluesky posts about problems/solutions are on the public feed within 14 days\n\nLive evidence: `@qnfo.org (Rowan Brad Quni-Gudzinas): 0 posts in 14 days, 0 about Practical Solutions; recent: `\n\nFix the code or the words so production does what is claimed, deploy, and smoke-live closes this.\n\nsize: S\n\n**Closing probe:** workflow smoke-live, check `bluesky-feed` = PASS.\n\n**Disposition:** shelved (ttl, 2026-12-26T13:36:44Z, DISPOSE-1)\n\n**Evidence:** open 251.2 hours (limit 6 hours) and no loop closed it (SLA-8H-1). Its closing probe still runs on every fleet pass and records `fixed` when it passes; the executor retries it when its open queue is empty (every 30 days at most).\n",
   "labels": [
     "p1",
     "agent-ready"
