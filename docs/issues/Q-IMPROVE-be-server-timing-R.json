@@ -1,0 +1,15 @@
+{
+  "id": "Q-IMPROVE-be-server-timing-R",
+  "title": "Q-IMPROVE-be-server-timing-R: Q-IMPROVE-be-server-timing did not move uiux:findings_total; revert or replace it",
+  "body": "**Owner:** product-manager\n**Trigger:** improve --run\n**Done check:** cmd:python3 -m foundation improve --probe kept:Q-IMPROVE-be-server-timing\n**Prediction:** uiux:findings_total > 0.0 within 168 h\n**Status:** open\n\nuiux:findings_total was 0.0 at filing and 0 a week after close. Revert the change if it costs anything to keep; otherwise ship the next idea for this metric.\n\n**Closing probe:** cmd:python3 -m foundation improve --probe kept:Q-IMPROVE-be-server-timing\n",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "role:product-manager",
+    "growth",
+    "improve",
+    "replace"
+  ],
+  "milestone": "Now",
+  "workstream": "Growth"
+}
