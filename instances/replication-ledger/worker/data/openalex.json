@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-26T11:55:54.503Z",
+ "generated_at": "2026-12-27T12:04:38.471Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6874,
+   "cited_by_count": 6879,
    "works": [
     {
      "id": "https://openalex.org/W7251795075",
@@ -164,7 +164,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2226,
+   "cited_by_count": 2225,
    "works": [
     {
      "id": "https://openalex.org/W7250733457",
@@ -475,7 +475,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4123,
+   "cited_by_count": 4125,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -628,7 +628,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 43881,
+   "cited_by_count": 43904,
    "works": [
     {
      "id": "https://openalex.org/W7254456706",
@@ -732,17 +732,6 @@
      "abstract": "People often update beliefs from several signals at once. These may conflict and differ in how easy they are to understand. In our model, individuals weigh each signal by how well they understand it and the other signals. Adding an easier signal takes weight from a harder one. Depending on which signal is easier, beliefs underreact or overreact, and conflicting signals can produce misreaction: beliefs move opposite to the Bayesian update. Three preregistered experiments and a reanalysis of independent data support these predictions. Information moves beliefs not only through its content but also through the difficulty of everything alongside it."
     },
     {
-     "id": "https://openalex.org/W7248849605",
-     "doi": "https://doi.org/10.5281/zenodo.24961100",
-     "title": "The Mathematical Principles of Natural Metaphysics: A Structural Explanation of Unobservable Correlations, with a Corpus of 120 Systems and the Dissolution of 100 Puzzles",
-     "publication_year": 2026,
-     "authors": [
-      "Yuntian Cong"
-     ],
-     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-     "abstract": "(English). When the transmission between cause and effect cannot be observed, can claims about retribution, resonance, and efficacy be rewritten as discussable, discriminable, and refutable propositions? This paper proposes a structural framework: eight stipulative definitions, five axioms (four summarising established physical laws, one explicitly marked as empirically open), one lemma, twelve propositions, and five criteria. The framework is applied to a corpus of 120 metaphysical systems from nine traditions and to a set of 100 \"unsolved mysteries\". No system in the corpus reaches the level of replicated or single-controlled evidence; 39 reach structural correspondence, 79 metaphorical correspondence, and 2 are refuted. Of the 100 puzzles, 97 receive executable discriminants and 39 register residuals; the remaining items are downgraded to archival residuals or adjudicated as undecidable. A consciousness-only field model is then developed to address the problem of continuity: the self is formalised as a soliton, rebirth as re-excitation, and continuity as the conservation of a topological charge rather than the migration of a substance. We distinguish confirmation from dissolution: only the latter is claimed. 摘要(中文). 当因果之间的传递过程不可观测时,关于\"报应\"\"感应\"\"灵验\"的断言能否被写成可讨论、可判别、可反驳的形式?本文提出一个结构框架回答此问:八条规定性定义、五条公理(四条为既有物理定律的结构摘要,一条标注为经验未决的桥接公理)、十条命题与五条判据。据此对一百二十个玄学体系编码、对一百则\"未解之谜\"作机制归类;并以唯识场论给出意识与轮回的形式模型,说明\"无我而相续\"如何可能。本文区分证实论与消解论两种\"解决\":前者须交由实验,后者可由结构分析完成;本文只主张后者。 Keywords: natural metaphysics; structural explanation; response function; typology; theoretical dissolution; consciousness-only field theory. 关键词:玄学;结构解释;响应函数;类型学;理论消解。 The record contains the Chinese full version (35 pp.), Chinese short version (19 pp.), English short version (14 pp.), and English extended version with appendices. A separate Zenodo record contains the coding manual, datasets, replication script, and audit record."
-    },
-    {
      "id": "https://openalex.org/W7248862872",
      "doi": "https://doi.org/10.17613/016c8-84220",
      "title": "The Mathematical Principles of Natural Metaphysics: A Structural Explanation of Unobservable Correlations, with a Corpus of 120 Systems and the Dissolution of 100 Puzzles",
@@ -775,6 +764,18 @@
      ],
      "venue": "Revista de Gestão e Projetos",
      "abstract": "Managers frequently persist in underperforming new product development (NPD) projects despite negative performance signals, a phenomenon commonly explained by escalation of commitment. This study replicates and extends Schmidt and Calantone (1998) by examining perceived project risk as a countervailing signal that may constrain escalation in stage-gate systems. Using a controlled, online scenario-based experiment with 78 project management students and professionals in Brazil, we examine how risk level influences (i) perceived probability of failure, (ii) psychological commitment, and (iii) continuation decisions across three project gates. Higher perceived risk increased failure expectations and reduced psychological commitment at all gates, whereas its effect on continuation decisions emerged only later. At Gate 1, continuation did not differ significantly between risk conditions. The findings are consistent with a temporal decoupling between cognition and behavior: risk is incorporated into evaluations before it is clearly reflected in action. However, because Risk × Gate interactions were nonsignificant, evidence that the risk effect itself strengthens across gates remains suggestive rather than conclusive. The study identifies perceived risk as a potential boundary condition on escalation and shows how negative signals shape sequential decisions in NPD."
+    },
+    {
+     "id": "https://openalex.org/W7242268508",
+     "doi": "https://doi.org/10.3390/realestate3040026",
+     "title": "Beyond the Headline Price: Towards a Theory of Total Negotiated Value in Commercial Real Estate Transactions",
+     "publication_year": 2026,
+     "authors": [
+      "Alfonso Valero",
+      "Carlos Torrejon"
+     ],
+     "venue": "Real Estate",
+     "abstract": "Background: Real estate scholarship and valuation practice treat transaction price or contractual rent as the principal observable outcome of bargaining. Counterparties, however, rarely choose between offers differing only in price; they choose between multidimensional packages containing different payment dates, financing conditions, deposits, due-diligence rights, warranties, capital commitments, risk allocations, completion probabilities and contractual options. Methods: This conceptual article applies an integrative theory-development method, combining bargaining theory, behavioural decision research, transaction-cost economics, incomplete-contract theory, real-options reasoning and property economics, through a source-identification strategy described in the article, whose replication limitations are expressly acknowledged. Results: The article develops Total Negotiated Value (TNV), defined as the time-adjusted, risk-adjusted and option-adjusted economic value created, allocated and preserved through the complete configuration of a real estate agreement. TNV is specified as a conceptual accounting identity across five interdependent domains—monetary consideration, execution certainty, allocated risk, contractual optionality and relational-governance conditions—and elaborated through ten testable propositions and six analytical illustrations. A worked certainty-adjusted comparison demonstrates conditions under which a nominally inferior price represents the superior economic agreement. Conclusions: Headline price becomes a progressively weaker proxy for negotiated value as contractual heterogeneity and execution uncertainty increase. The article specifies what must be measured before certainty premia can be estimated and sets out a staged empirical agenda."
     }
    ]
   },
@@ -782,7 +783,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 23226,
+   "cited_by_count": 23229,
    "works": [
     {
      "id": "https://openalex.org/W7254013674",
@@ -934,8 +935,24 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4560,
+   "cited_by_count": 4567,
    "works": [
+    {
+     "id": "https://openalex.org/W7254787266",
+     "doi": "https://doi.org/10.1177/10870547261513621",
+     "title": "Self-Reported Adult ADHD Symptom Severity and Saccade Dynamics in an Augmented Virtuality Classroom Lecture",
+     "publication_year": 2026,
+     "authors": [
+      "Andrés E. Carrasco",
+      "Leah C. A. Scott",
+      "Andre M. Escarzaga",
+      "Andrew Rosenfelder",
+      "Exodus Anthony Rodriguez",
+      "Kelly Carrasco"
+     ],
+     "venue": "Journal of Attention Disorders",
+     "abstract": "OBJECTIVE: Oculomotor irregularities have been reported in adults with attention-deficit/hyperactivity disorder (ADHD), primarily in task-specific laboratory paradigms, such as prosaccade and antisaccade tasks. The present study examined whether self-reported ADHD symptom severity relates to saccade dynamics during a naturalistic augmented virtuality classroom lecture. METHOD: Eighty-four university students viewed a 15-min prerecorded 360° lecture in a head-mounted display with binocular eye and head tracking at 200 Hz. Symptom severity was measured continuously with the Adult ADHD Self-Report Scale (ASRS v1.1), and no participant was clinically diagnosed. Saccades were detected within contiguous intervals of valid tracking, and detected events reproduced established saccadic kinematics (R2 = .57 for duration and .49 for peak velocity as functions of amplitude). Gaze reorientation in a 360° environment can combine eye and head rotation, so all metrics were computed in both world-referenced and eye-in-head coordinates. RESULTS: Head rotation contributed only 6.0% of gaze displacement within individual saccades, and the two coordinate frames gave equivalent results. None of the five prespecified saccade metrics was significantly associated with ASRS total score after correction for multiple comparisons. All five point estimates were nevertheless consistent in direction with the study hypothesis (|ρ| = .18-.26). The lecture produced a reliable gain in immediate recall, and individual differences in that gain were unrelated to any saccade metric. CONCLUSION: Full effect-size estimates and data-quality benchmarks are reported to support an adequately powered replication in a clinically characterized sample."
+    },
     {
      "id": "https://openalex.org/W7252496631",
      "doi": "https://doi.org/10.5281/zenodo.25388360",
@@ -1078,17 +1095,6 @@
      ],
      "venue": "Educational Psychology Review",
      "abstract": "While retrieval practice, distributed practice, and interleaved practice are considered three promising strategies for how, when, and in what sequence to practice after initial instruction or self-study, little is known about the average effects of these strategies in authentic classrooms in primary and secondary education and their moderators. Therefore, in the present study, we investigated the effectiveness and boundary conditions of retrieval, distributed, and interleaved practice in such classrooms. We did this using a three-level meta-analysis comprising 233 effect sizes from 53 studies (published 2006–2024) including 7,303 participants. We found (a) an average testing effect of g = 0.37, moderated by type of knowledge, posttest format, format matching between practice and test phase, and type of learning outcome, (b) an average spacing effect of g = 0.20, moderated by type of comparison condition, retention interval, the ISI/RI ratio (i.e., the interstudy interval expressed as proportion of the retention interval), and posttest format, and (c) an average interleaving effect of g = 0.40, moderated by provision and timing of feedback. Average effects suggest that the effectiveness of the three strategies extends to authentic school classrooms. Observed moderator patterns suggest that the testing, spacing, and interleaving effects only occur reliably if their underlying cognitive processes are elicited during practice. This, in turn, implies that we need to shift from a one-size-fits-all instructional approach to a context-dependent instructional approach."
-    },
-    {
-     "id": "https://openalex.org/W7224261331",
-     "doi": "https://doi.org/10.5281/zenodo.23761338",
-     "title": "学习的85%最优错误率定律、髓鞘化动力学与刻意练习:从随机梯度下降、维果茨基最近发展区到间隔重复的认知神经科学及古典学思观并读 | The 85% Rule for Optimal Learning, Myelination Kinetics and Deliberate Practice: From Stochastic Gradient Descent and the Zone of Proximal Development to Spaced Repetition, Read Beside Classical Chinese Learning Theory",
-     "publication_year": 2026,
-     "authors": [
-      "Yafu Fan"
-     ],
-     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-     "abstract": "Practice that is too easy teaches little; practice that is too hard breaks down. This book uses the learning sciences, neuroscience and runnable models to ask where \"just hard enough\" lies: Wilson and colleagues' 2019 \"Eighty Five Percent Rule\" (for binary-classification learners that learn by gradient descent under Gaussian noise, learning per trial is fastest at a training error rate of ½ erfc(1/√2) ≈ 15.87 %; the optimum is flat and moves with the noise, about 18.4 % for Laplacian and 25 % for Cauchy noise), its assumptions, and why Vygotsky's zone of proximal development is an analogy rather than the same theorem; deliberate practice and \"10,000 hours\", meta-analyses in which deliberate practice explains on average about 12 % of individual differences (games 26 %, music 21 %, sports 18 %, education 4 %, professions under 1 %), the replication of the 1993 study and the dispute over definitions; Hebbian plasticity, long-term potentiation and activity-dependent myelination, why diffusion-imaging measures are not myelin, and the cable-theory relation between g-ratio and conduction velocity; forgetting curves, the spacing effect, retrieval practice (61 % against 40 % after a week), the ACT-R activation model and an SM-2 scheduler; interleaving, desirable difficulties and a cue-competition model; and the guidance hypothesis of feedback and the more than one third of feedback interventions that make performance worse. The chapters are read beside the Analects, the Record of Learning and Zhu Xi's \"advance step by step, read until familiar and reflect with care\", making clear that the classical authors were concerned with moral self-cultivation, not experiments. Corrections after checking: the optimal error rate is ½ erfc(1/√2), not ½(1 − 1/√2) (about 0.146); \"10,000 hours\" is not a rule from the 1993 paper; 0.77 is a theoretical, not measured, g-ratio; the \"six principles\" of Zhu Xi's method of reading were set out by Zhang Hong and Qi Xi on the basis of Fu Guang's earlier compilation, not by Fu Guang himself. The book ends with a four-step deliberate-practice checklist and a pre-registered randomised trial comparing \"adaptive difficulty at about 85 % plus interleaved retrieval practice\" with \"about 95 % accuracy plus blocked practice\" (adults learning an artificial symbolic rule system; primary outcome a transfer test after 14 days; 198 analysable and 233 recruited per arm, 466 in all; stated to be a combined intervention, with a 2 × 2 factorial variant). Marked boxes separate evidence, runnable Python calculations (15 programs), classical sources and the author's hypotheses. The book is not a guide to diagnosing or treating learning disabilities, ADHD or any condition; \"85 %\" is an optimum within a particular model, not a universal constant. 太简单学不会,太难会崩溃:最有效的练习落在「刚好够难」的地方。本书用学习科学、神经科学与可运行的模型考察这个「之间」在哪里:威尔逊等人 2019 年的「85% 法则」(用梯度下降学习的二分类学习者在高斯噪声下,训练错误率为 ½ erfc(1/√2) ≈ 15.87% 时每次试次的学习增益最大;最优区平坦,噪声不同则最优值不同,拉普拉斯约 18.4%、柯西 25%),它的前提,以及它与维果茨基最近发展区只是类比;刻意练习与「一万小时」,元分析中刻意练习平均解释约 12% 的个体差异(游戏 26%、音乐 21%、体育 18%、教育 4%、职业不到 1%),1993 年研究的重复与定义之争;赫布可塑性、长时程增强与活动依赖性髓鞘化,弥散成像指标不等于髓鞘,电缆理论中的 g 比与传导速度;遗忘曲线、间隔效应、检索练习(一周后 61% 对 40%)、ACT-R 激活模型与 SM-2 调度器;交错练习与「必要难度」及线索竞争模型;反馈的指导假说与三分之一以上使表现变差的反馈干预。 八章与《论语》「学而不思则罔」「不愤不启,不悱不发」、《礼记·学记》与朱熹「循序而渐进,熟读而精思」并读,并说明古人讲的是修身成德,不是认知心理学实验。经核对修正:最优错误率公式应为 ½ erfc(1/√2),而非 ½(1 − 1/√2)(约 0.146);「一万小时」不是 1993 年论文提出的规则;0.77 是理论而非实测的 g 比;「朱子读书法」六条由张洪、齐熙在辅广旧辑的基础上釐定,而非辅广归纳。最后给出四步刻意练习核查表与一项预注册随机对照试验方案:「约 85% 自适应难度 + 交错提取练习」对「约 95% 正确率 + 集中练习」,成年人学习人工符号推理规则,主要结局为 14 天后的迁移测验,每组 198 人可分析、招募 233 人,共 466 人;写明是组合干预并给出 2 × 2 析因变体的样本量。书中以标注框区分证据、可运行的 Python 计算(15 段程序)、原典与作者的假说。本书不是针对学习障碍、ADHD 或任何状况的诊断或治疗建议;「85%」是特定模型下的最优值,不是普适常数。 Disclosure. The author uses the works of 5D Library, including this book, as the methodological basis of his community courses, the 5D Ascension Cards (Dimensional Shift Card Decks) and the Yafu AI knowledge base, and therefore has a commercial interest in the subject of this book. The book promotes no course, "
     }
    ]
   },
@@ -1257,7 +1263,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6735,
+   "cited_by_count": 6736,
    "works": [
     {
      "id": "https://openalex.org/W7251839079",
@@ -1764,7 +1770,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2186,
+   "cited_by_count": 2188,
    "works": [
     {
      "id": "https://openalex.org/W4390577244",
@@ -1941,7 +1947,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7077,
+   "cited_by_count": 7078,
    "works": [
     {
      "id": "https://openalex.org/W7225778501",
@@ -1979,7 +1985,7 @@
      "authors": [
       "Natasha Ghalib",
       "Meenakshi Tyagi",
-      "Salim Virani",
+      "Salim S. Virani",
       "Kevin Carl Maki",
       "Laurence S. Sperling",
       "Maciej Banach",
@@ -2128,7 +2134,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5611,
+   "cited_by_count": 5613,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2309,7 +2315,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11728,
+   "cited_by_count": 11732,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2481,7 +2487,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4558,
+   "cited_by_count": 4561,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2632,7 +2638,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2384,
+   "cited_by_count": 2385,
    "works": [
     {
      "id": "https://openalex.org/W7253979603",
@@ -3103,7 +3109,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 18276,
+   "cited_by_count": 18284,
    "works": [
     {
      "id": "https://openalex.org/W7254183307",
@@ -3397,7 +3403,7 @@
    "doi": "10.1126/science.1197258",
    "openalex": "https://openalex.org/W2135819747",
    "is_retracted": true,
-   "cited_by_count": 536,
+   "cited_by_count": 537,
    "works": [
     {
      "id": "https://openalex.org/W7220441062",
@@ -3543,7 +3549,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 53288,
+   "cited_by_count": 53316,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3717,7 +3723,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17813,
+   "cited_by_count": 17819,
    "works": [
     {
      "id": "https://openalex.org/W7254580421",
@@ -3910,7 +3916,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 468,
+   "cited_by_count": 469,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4010,7 +4016,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 907,
+   "cited_by_count": 908,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4294,7 +4300,7 @@
    "doi": "10.1017/s0007114520002688",
    "openalex": "https://openalex.org/W3049152847",
    "is_retracted": false,
-   "cited_by_count": 1405,
+   "cited_by_count": 1406,
    "works": [
     {
      "id": "https://openalex.org/W7204078080",
