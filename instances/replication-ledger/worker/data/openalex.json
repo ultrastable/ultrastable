@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-27T12:04:38.471Z",
+ "generated_at": "2026-12-28T14:50:14.443Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6879,
+   "cited_by_count": 6882,
    "works": [
     {
      "id": "https://openalex.org/W7251795075",
@@ -164,7 +164,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2225,
+   "cited_by_count": 2227,
    "works": [
     {
      "id": "https://openalex.org/W7250733457",
@@ -475,7 +475,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4125,
+   "cited_by_count": 4126,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -628,7 +628,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 43904,
+   "cited_by_count": 43925,
    "works": [
     {
      "id": "https://openalex.org/W7254456706",
@@ -783,7 +783,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 23229,
+   "cited_by_count": 23239,
    "works": [
     {
      "id": "https://openalex.org/W7254013674",
@@ -935,7 +935,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4567,
+   "cited_by_count": 4576,
    "works": [
     {
      "id": "https://openalex.org/W7254787266",
@@ -1413,7 +1413,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2209,
+   "cited_by_count": 2211,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1947,7 +1947,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7078,
+   "cited_by_count": 7079,
    "works": [
     {
      "id": "https://openalex.org/W7225778501",
@@ -2134,7 +2134,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5613,
+   "cited_by_count": 5614,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2315,7 +2315,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11732,
+   "cited_by_count": 11735,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2487,7 +2487,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4561,
+   "cited_by_count": 4563,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2789,7 +2789,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2783,
+   "cited_by_count": 2784,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -3109,7 +3109,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 18284,
+   "cited_by_count": 18296,
    "works": [
     {
      "id": "https://openalex.org/W7254183307",
@@ -3549,7 +3549,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 53316,
+   "cited_by_count": 53333,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3723,7 +3723,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17819,
+   "cited_by_count": 17827,
    "works": [
     {
      "id": "https://openalex.org/W7254580421",
@@ -4080,7 +4080,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 433,
+   "cited_by_count": 434,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
@@ -4300,7 +4300,7 @@
    "doi": "10.1017/s0007114520002688",
    "openalex": "https://openalex.org/W3049152847",
    "is_retracted": false,
-   "cited_by_count": 1406,
+   "cited_by_count": 1407,
    "works": [
     {
      "id": "https://openalex.org/W7204078080",
