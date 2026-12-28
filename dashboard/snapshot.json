@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21",
- "commit": "d009b0c",
+ "generated": "2026-12-28",
+ "commit": "675c87b",
  "problems": [],
  "panels": [
   {
@@ -547,7 +547,7 @@
     ],
     [
      "front-end-matches-back-end",
-     "unmeasured; 2 CI check(s), 4 runtime probe(s); gap: Practical Solutions *.gen.js bundles do not yet report freshness",
+     "violated; 2 CI check(s), 4 runtime probe(s); gap: Practical Solutions *.gen.js bundles do not yet report freshness",
      "warn"
     ],
     [
@@ -607,8 +607,8 @@
     ],
     [
      "no-open-items",
-     "enforced; 1 CI check(s), 3 runtime probe(s)",
-     "ok"
+     "violated; 1 CI check(s), 3 runtime probe(s)",
+     "warn"
     ],
     [
      "held-out-rescoring",
@@ -632,7 +632,7 @@
     ],
     [
      "last run",
-     "2026-12-21T12:58:46Z",
+     "2026-12-28T14:14:23Z; filed Q-RULE-no-open-items-openloops",
      "info"
     ]
    ]
