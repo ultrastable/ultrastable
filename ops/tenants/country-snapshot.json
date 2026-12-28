@@ -1,9 +1,9 @@
 {
- "at": "2026-12-27T13:11:26Z",
+ "at": "2026-12-28T16:33:01Z",
  "claims_drift": null,
  "declared_metric": 0.0,
  "declared_target": 0.15,
  "slug": "country-snapshot",
- "spend_vs_budget": 68.56,
+ "spend_vs_budget": 72.06,
  "uptime": 0.0
 }
