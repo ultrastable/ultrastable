@@ -173,7 +173,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (38.1 d)",
+   "evidence": "4 of 4 briefs untouched for 7+ days; oldest ledger/briefs/child-survival-SLB.md (39.2 d)",
    "prediction": "untouched briefs fall below 1 within 7 days",
    "files": [
     "ledger/briefs/child-survival-SLB.md",
@@ -183,8 +183,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-26T16:51:39Z",
-   "last_seen": "2026-12-27T13:22:57Z",
-   "runs": 31,
+   "last_seen": "2026-12-28T16:33:01Z",
+   "runs": 32,
    "item": "Q-TEMPORAL-3477ae4eee",
    "reopened": 0
   },
@@ -224,8 +224,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-27T13:22:57Z",
-   "last_seen": "2026-12-27T13:22:57Z",
-   "runs": 1,
+   "last_seen": "2026-12-28T16:33:01Z",
+   "runs": 2,
    "item": "Q-TEMPORAL-795b3d70a0-r1",
    "reopened": 2
   },
@@ -244,8 +244,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-27T13:22:57Z",
-   "last_seen": "2026-12-27T13:22:57Z",
-   "runs": 1,
+   "last_seen": "2026-12-28T16:33:01Z",
+   "runs": 2,
    "item": "Q-TEMPORAL-1df82563c8-r1",
    "reopened": 2
   },
@@ -277,7 +277,7 @@
    "area": "ledger",
    "advocate": "research-publisher",
    "severity": "act",
-   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (36.9 d)",
+   "evidence": "1 of 1 candidate-problems untouched for 7+ days; oldest ledger/problem-bank.json (38.1 d)",
    "prediction": "untouched candidate-problems fall below 0 within 7 days",
    "files": [
     "ledger/problem-bank.json"
@@ -285,8 +285,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-11-27T16:37:30Z",
-   "last_seen": "2026-12-27T13:22:57Z",
-   "runs": 30,
+   "last_seen": "2026-12-28T16:33:01Z",
+   "runs": 31,
    "item": "Q-TEMPORAL-932e9c4a09",
    "reopened": 0
   },
@@ -423,8 +423,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-17T13:00:46Z",
-   "last_seen": "2026-12-27T13:22:57Z",
-   "runs": 11,
+   "last_seen": "2026-12-28T16:33:01Z",
+   "runs": 12,
    "item": "Q-TEMPORAL-00ac02213d-r2",
    "reopened": 2
   },
@@ -464,8 +464,8 @@
    "last_good": null,
    "status": "open",
    "first_seen": "2026-12-18T12:41:56Z",
-   "last_seen": "2026-12-27T13:22:57Z",
-   "runs": 10,
+   "last_seen": "2026-12-28T16:33:01Z",
+   "runs": 11,
    "item": "Q-TEMPORAL-ff8f1fd5c0-r2",
    "reopened": 2
   },
@@ -514,7 +514,7 @@
    "area": "ledger",
    "advocate": "operations",
    "severity": "act",
-   "evidence": "all: last event 616 h ago, it used to arrive every 23.6 h (26.1 intervals)",
+   "evidence": "all: last event 643 h ago, it used to arrive every 23.6 h (27.2 intervals)",
    "prediction": "ledger:cycles:all records an event within 7 days",
    "files": [
     ".github/workflows/cycle.yml"
@@ -522,8 +522,8 @@
    "last_good": "77aafc02755e",
    "status": "open",
    "first_seen": "2026-12-06T15:38:43Z",
-   "last_seen": "2026-12-27T13:22:57Z",
-   "runs": 22,
+   "last_seen": "2026-12-28T16:33:01Z",
+   "runs": 23,
    "item": "Q-TEMPORAL-64a961a37f",
    "reopened": 0
   }
