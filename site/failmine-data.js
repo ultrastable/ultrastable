@@ -2,19 +2,19 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const FAILMINE = {
  "schema": "ultrastable-failmine/1",
- "at": "2026-12-28T14:52:22Z",
- "events": 812,
- "open": 322,
+ "at": "2026-12-29T14:00:21Z",
+ "events": 825,
+ "open": 335,
  "signatures": 244,
- "recurrence_rate": 0.7,
- "mttr_hours_mean": 106.4,
+ "recurrence_rate": 0.704,
+ "mttr_hours_mean": 109.7,
  "mttr_hours_median": 26.1,
  "remediated": 490,
  "classes": [
   {
    "class": "ci-red",
-   "events": 199,
-   "open": 91,
+   "events": 204,
+   "open": 96,
    "signatures": 102,
    "root_cause": "a change merged or main moved while a check was red",
    "owner": "foundation/redmain.py",
@@ -22,8 +22,8 @@ export const FAILMINE = {
   },
   {
    "class": "pr-stuck",
-   "events": 196,
-   "open": 16,
+   "events": 197,
+   "open": 17,
    "signatures": 9,
    "root_cause": "nothing server-side owns the PR after the session that opened it ends",
    "owner": "seed/worker/src/sweeper.js lane",
@@ -40,8 +40,8 @@ export const FAILMINE = {
   },
   {
    "class": "other",
-   "events": 106,
-   "open": 105,
+   "events": 109,
+   "open": 108,
    "signatures": 56,
    "root_cause": "unclassified: register a class in foundation/failmine.py ROOT_CAUSES",
    "owner": "foundation/failmine.py",
@@ -49,8 +49,8 @@ export const FAILMINE = {
   },
   {
    "class": "loop-stalled",
-   "events": 56,
-   "open": 49,
+   "events": 57,
+   "open": 50,
    "signatures": 32,
    "root_cause": "a loop has one trigger and that trigger did not fire",
    "owner": "foundation/resilience.py, seed/worker/src/pulse.js",
@@ -58,8 +58,8 @@ export const FAILMINE = {
   },
   {
    "class": "quota-governor",
-   "events": 54,
-   "open": 48,
+   "events": 56,
+   "open": 50,
    "signatures": 19,
    "root_cause": "a fixed cap refuses work instead of throttling against measured spend",
    "owner": "seed/worker/src/budget.js soft throttle",
@@ -76,8 +76,8 @@ export const FAILMINE = {
   },
   {
    "class": "credential",
-   "events": 15,
-   "open": 8,
+   "events": 16,
+   "open": 9,
    "signatures": 14,
    "root_cause": "a credential lapses with no renewal probe ahead of expiry",
    "owner": "foundation/credwatch.py, seed/worker/src/auth/",
@@ -138,6 +138,23 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
+   "sig": "a3ea1bd830",
+   "class": "ci-red",
+   "signature": "open last seen quiet means open and none in days",
+   "count": 38,
+   "open": 38,
+   "last": "2026-12-28T15:15:02Z",
+   "ids": [
+    "audit-discovered-4cc1df62af-2026-12-26T12:19:18Z",
+    "audit-discovered-34ed1c8619-2026-12-26T12:19:35Z",
+    "audit-discovered-632e45ead5-2026-12-28T15:14:29Z",
+    "audit-discovered-4cc1df62af-2026-12-28T15:14:33Z",
+    "audit-discovered-1a178dbf2a-2026-12-28T15:14:40Z",
+    "audit-discovered-34ed1c8619-2026-12-28T15:15:02Z"
+   ],
+   "disposition": "incident"
+  },
+  {
    "sig": "7f3c1db956",
    "class": "gate-skipped",
    "signature": "q-cifail-mergeaudit pr merged without a green checks",
@@ -155,36 +172,19 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
-   "sig": "a3ea1bd830",
-   "class": "ci-red",
-   "signature": "open last seen quiet means open and none in days",
-   "count": 34,
-   "open": 34,
-   "last": "2026-12-26T12:19:35Z",
-   "ids": [
-    "audit-discovered-4cc1df62af-2026-12-24T13:12:26Z",
-    "audit-discovered-1a178dbf2a-2026-12-24T13:12:32Z",
-    "audit-discovered-34ed1c8619-2026-12-24T13:12:52Z",
-    "audit-discovered-34ed1c8619-2026-12-25T13:00:45Z",
-    "audit-discovered-4cc1df62af-2026-12-26T12:19:18Z",
-    "audit-discovered-34ed1c8619-2026-12-26T12:19:35Z"
-   ],
-   "disposition": "incident"
-  },
-  {
    "sig": "daccdc7e5a",
    "class": "ci-red",
    "signature": "discovered open last seen quiet means open and none in days",
-   "count": 27,
-   "open": 27,
-   "last": "2026-12-26T12:19:28Z",
+   "count": 28,
+   "open": 28,
+   "last": "2026-12-28T15:14:43Z",
    "ids": [
-    "audit-discovered-b64fbedf1c-2026-12-23T13:03:55Z",
     "audit-discovered-b8c05d241d-2026-12-24T13:12:36Z",
     "audit-discovered-b64fbedf1c-2026-12-24T13:12:42Z",
     "audit-discovered-af074f2249-2026-12-26T12:19:12Z",
     "audit-discovered-b84abf8b01-2026-12-26T12:19:14Z",
-    "audit-discovered-b64fbedf1c-2026-12-26T12:19:28Z"
+    "audit-discovered-b64fbedf1c-2026-12-26T12:19:28Z",
+    "audit-discovered-b8c05d241d-2026-12-28T15:14:43Z"
    ],
    "disposition": "incident"
   },
@@ -209,16 +209,16 @@ export const FAILMINE = {
    "sig": "4cc1df62af",
    "class": "other",
    "signature": "selftest data site feed data js generated h ago limit h frozen its generator",
-   "count": 15,
-   "open": 15,
-   "last": "2026-12-26T12:14:57Z",
+   "count": 16,
+   "open": 16,
+   "last": "2026-12-28T15:10:15Z",
    "ids": [
-    "audit-selftest-data-2026-12-19T11:20:48Z",
     "audit-selftest-data-2026-12-21T13:49:54Z",
     "audit-selftest-data-2026-12-22T13:16:54Z",
     "audit-selftest-data-2026-12-23T12:59:38Z",
     "audit-selftest-data-2026-12-24T13:08:00Z",
-    "audit-selftest-data-2026-12-26T12:14:57Z"
+    "audit-selftest-data-2026-12-26T12:14:57Z",
+    "audit-selftest-data-2026-12-28T15:10:15Z"
    ],
    "disposition": "incident"
   },
@@ -260,16 +260,16 @@ export const FAILMINE = {
    "sig": "1a178dbf2a",
    "class": "quota-governor",
    "signature": "d growth it breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 9,
-   "open": 9,
-   "last": "2026-12-24T13:11:10Z",
+   "count": 10,
+   "open": 10,
+   "last": "2026-12-28T15:13:21Z",
    "ids": [
-    "audit-d1-growth-2026-12-18T11:59:37Z",
     "audit-d1-growth-2026-12-19T11:24:38Z",
     "audit-d1-growth-2026-12-21T13:53:36Z",
     "audit-d1-growth-2026-12-22T13:20:56Z",
     "audit-d1-growth-2026-12-23T13:02:38Z",
-    "audit-d1-growth-2026-12-24T13:11:10Z"
+    "audit-d1-growth-2026-12-24T13:11:10Z",
+    "audit-d1-growth-2026-12-28T15:13:21Z"
    ],
    "disposition": "incident"
   },
@@ -277,16 +277,33 @@ export const FAILMINE = {
    "sig": "632e45ead5",
    "class": "other",
    "signature": "fleet contract uestions ultrastable org the registry reads the system at https open questions",
-   "count": 9,
-   "open": 9,
-   "last": "2026-12-24T13:11:07Z",
+   "count": 10,
+   "open": 10,
+   "last": "2026-12-28T15:13:18Z",
    "ids": [
-    "audit-fleet-contract-2026-12-08T17:32:03Z",
     "audit-fleet-contract-2026-12-16T01:54:26Z",
     "audit-fleet-contract-2026-12-17T12:17:54Z",
     "audit-fleet-contract-2026-12-19T11:24:35Z",
     "audit-fleet-contract-2026-12-21T13:53:33Z",
-    "audit-fleet-contract-2026-12-24T13:11:07Z"
+    "audit-fleet-contract-2026-12-24T13:11:07Z",
+    "audit-fleet-contract-2026-12-28T15:13:18Z"
+   ],
+   "disposition": "incident"
+  },
+  {
+   "sig": "b8c05d241d",
+   "class": "quota-governor",
+   "signature": "cost runaway it breach ai neurons kind ai neurons neurons limit cost level of",
+   "count": 10,
+   "open": 10,
+   "last": "2026-12-28T15:13:21Z",
+   "ids": [
+    "audit-cost-runaway-2026-12-19T11:24:38Z",
+    "audit-cost-runaway-2026-12-21T13:53:36Z",
+    "audit-cost-runaway-2026-12-22T13:20:56Z",
+    "audit-cost-runaway-2026-12-23T13:02:38Z",
+    "audit-cost-runaway-2026-12-24T13:11:10Z",
+    "audit-cost-runaway-2026-12-28T15:13:21Z"
    ],
    "disposition": "incident"
   },
@@ -325,19 +342,19 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
-   "sig": "b8c05d241d",
-   "class": "quota-governor",
-   "signature": "cost runaway it breach ai neurons kind ai neurons neurons limit cost level of",
-   "count": 9,
-   "open": 9,
-   "last": "2026-12-24T13:11:10Z",
+   "sig": "2f5a6c3772",
+   "class": "pr-stuck",
+   "signature": "tenant flow ultrastable unlearn pull request open min limit not merged ultrastable what works",
+   "count": 8,
+   "open": 8,
+   "last": "2026-12-28T15:14:08Z",
    "ids": [
-    "audit-cost-runaway-2026-12-18T11:59:37Z",
-    "audit-cost-runaway-2026-12-19T11:24:38Z",
-    "audit-cost-runaway-2026-12-21T13:53:36Z",
-    "audit-cost-runaway-2026-12-22T13:20:56Z",
-    "audit-cost-runaway-2026-12-23T13:02:38Z",
-    "audit-cost-runaway-2026-12-24T13:11:10Z"
+    "audit-tenant-flow-2026-12-22T13:21:46Z",
+    "audit-tenant-flow-2026-12-23T13:03:26Z",
+    "audit-tenant-flow-2026-12-24T13:12:04Z",
+    "audit-tenant-flow-2026-12-25T13:00:14Z",
+    "audit-tenant-flow-2026-12-26T12:19:04Z",
+    "audit-tenant-flow-2026-12-28T15:14:08Z"
    ],
    "disposition": "incident"
   },
@@ -359,19 +376,19 @@ export const FAILMINE = {
    "disposition": "incident"
   },
   {
-   "sig": "2f5a6c3772",
-   "class": "pr-stuck",
-   "signature": "tenant flow ultrastable unlearn pull request open min limit not merged ultrastable what works",
+   "sig": "34ed1c8619",
+   "class": "other",
+   "signature": "temporal drift h intervals hotspot file site balance data js stood for runs site",
    "count": 7,
    "open": 7,
-   "last": "2026-12-26T12:19:04Z",
+   "last": "2026-12-28T15:08:02Z",
    "ids": [
-    "audit-tenant-flow-2026-12-21T13:54:27Z",
-    "audit-tenant-flow-2026-12-22T13:21:46Z",
-    "audit-tenant-flow-2026-12-23T13:03:26Z",
-    "audit-tenant-flow-2026-12-24T13:12:04Z",
-    "audit-tenant-flow-2026-12-25T13:00:14Z",
-    "audit-tenant-flow-2026-12-26T12:19:04Z"
+    "audit-temporal-drift-2026-12-22T13:14:15Z",
+    "audit-temporal-drift-2026-12-23T12:57:43Z",
+    "audit-temporal-drift-2026-12-24T13:06:02Z",
+    "audit-temporal-drift-2026-12-25T12:53:08Z",
+    "audit-temporal-drift-2026-12-26T12:13:06Z",
+    "audit-temporal-drift-2026-12-28T15:08:02Z"
    ],
    "disposition": "incident"
   },
@@ -457,23 +474,6 @@ export const FAILMINE = {
     "audit-managers-live-2026-12-21T13:53:35Z",
     "audit-managers-live-2026-12-23T13:02:37Z",
     "audit-managers-live-2026-12-24T13:11:08Z"
-   ],
-   "disposition": "incident"
-  },
-  {
-   "sig": "34ed1c8619",
-   "class": "other",
-   "signature": "temporal drift h intervals hotspot file site balance data js stood for runs site",
-   "count": 6,
-   "open": 6,
-   "last": "2026-12-26T12:13:06Z",
-   "ids": [
-    "audit-temporal-drift-2026-12-21T13:47:32Z",
-    "audit-temporal-drift-2026-12-22T13:14:15Z",
-    "audit-temporal-drift-2026-12-23T12:57:43Z",
-    "audit-temporal-drift-2026-12-24T13:06:02Z",
-    "audit-temporal-drift-2026-12-25T12:53:08Z",
-    "audit-temporal-drift-2026-12-26T12:13:06Z"
    ],
    "disposition": "incident"
   },
@@ -677,6 +677,19 @@ export const FAILMINE = {
    "disposition": "mutate"
   },
   {
+   "sig": "68f32d5b3e",
+   "class": "credential",
+   "signature": "clock measured cloudflare api token on this host and no health route declared base",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-28T15:13:42Z",
+   "ids": [
+    "audit-clock-measured-2026-11-30T17:46:38Z",
+    "audit-clock-measured-2026-12-28T15:13:42Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
    "sig": "81e4ddedd7",
    "class": "credential",
    "signature": "clock measured ed no cloudflare api token on this host and no health route",
@@ -686,6 +699,19 @@ export const FAILMINE = {
    "ids": [
     "audit-clock-measured-2026-11-26T16:03:02Z",
     "audit-clock-measured-2026-12-26T12:18:37Z"
+   ],
+   "disposition": "mutate"
+  },
+  {
+   "sig": "8cc2c5b7a2",
+   "class": "loop-stalled",
+   "signature": "seed autonomous second tenant deployed h ago and at stage seeded below looping complete",
+   "count": 2,
+   "open": 2,
+   "last": "2026-12-28T15:08:27Z",
+   "ids": [
+    "audit-seed-autonomous-2026-12-07T17:47:18Z",
+    "audit-seed-autonomous-2026-12-28T15:08:27Z"
    ],
    "disposition": "mutate"
   },
@@ -701,32 +727,6 @@ export const FAILMINE = {
     "Q-AUDIT-discovered-b8c05d241d"
    ],
    "disposition": "mutate"
-  },
-  {
-   "sig": "c2bfe43603",
-   "class": "pr-stuck",
-   "signature": "tenant flow p ultrastable unlearn pull request open min limit not merged ultrastable what",
-   "count": 2,
-   "open": 2,
-   "last": "2026-12-18T12:00:41Z",
-   "ids": [
-    "audit-tenant-flow-2026-12-17T12:18:46Z",
-    "audit-tenant-flow-2026-12-18T12:00:41Z"
-   ],
-   "disposition": "mutate"
-  },
-  {
-   "sig": "c706da2f45",
-   "class": "other",
-   "signature": "temporal drift eline of a day x hotspot file site saydo data js stood",
-   "count": 2,
-   "open": 2,
-   "last": "2026-11-28T14:46:08Z",
-   "ids": [
-    "audit-temporal-drift-2026-11-27T15:49:00Z",
-    "audit-temporal-drift-2026-11-28T14:46:08Z"
-   ],
-   "disposition": "mutate"
   }
  ],
  "discovered": [],
@@ -738,16 +738,16 @@ export const FAILMINE = {
   "Q-RECUR-5585760d42",
   "Q-RECUR-1a178dbf2a",
   "Q-RECUR-632e45ead5",
+  "Q-RECUR-b8c05d241d",
   "Q-RECUR-af074f2249",
   "Q-RECUR-b84abf8b01",
-  "Q-RECUR-b8c05d241d",
-  "Q-RECUR-e97143f988",
   "Q-RECUR-2f5a6c3772",
+  "Q-RECUR-e97143f988",
+  "Q-RECUR-34ed1c8619",
   "Q-RECUR-b64fbedf1c",
   "Q-RECUR-cd933e10d6",
   "Q-RECUR-e265c027dc",
   "Q-RECUR-e658c3525e",
-  "Q-RECUR-34ed1c8619",
   "Q-RECUR-4a8f4d803d",
   "Q-RECUR-95160dac44",
   "Q-RECUR-b3028d8103",
@@ -760,8 +760,8 @@ export const FAILMINE = {
   "Q-RECUR-0137509de0",
   "Q-RECUR-0ecea46bd1",
   "Q-RECUR-366c8741c0",
+  "Q-RECUR-68f32d5b3e",
   "Q-RECUR-81e4ddedd7",
-  "Q-RECUR-c2bfe43603",
-  "Q-RECUR-c706da2f45"
+  "Q-RECUR-8cc2c5b7a2"
  ]
 };
