@@ -1,9 +1,9 @@
 {
- "at": "2026-12-28T16:33:01Z",
+ "at": "2026-12-29T14:58:55Z",
  "claims_drift": null,
  "declared_metric": null,
  "declared_target": null,
  "slug": "portfolio-board",
- "spend_vs_budget": 72.06,
+ "spend_vs_budget": 64.16,
  "uptime": 0.0
 }
