@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-28T17:59:27Z",
+ "at": "2026-12-29T15:53:19Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
@@ -1593,6 +1593,11 @@ export const INTENT_YIELD = {
    "at": "2026-12-28T17:59:27Z",
    "holding_share": 0.881,
    "kept_share": 0.881
+  },
+  {
+   "at": "2026-12-29T15:53:19Z",
+   "holding_share": 0.881,
+   "kept_share": 0.881
   }
  ],
  "predictions": [
@@ -1651,13 +1656,22 @@ export const INTENT_YIELD = {
    "made_at": "2026-11-24T18:59:03Z"
   },
   {
+   "got": 0.881,
+   "metric": "kept_share",
+   "op": ">=",
+   "outcome": "hit",
+   "value": 0.6,
+   "within_h": 720,
+   "made_at": "2026-11-25T18:04:29Z"
+  },
+  {
    "metric": "kept_share",
    "op": ">=",
    "value": 0.6,
    "within_h": 720,
    "outcome": "hit",
    "got": 0.881,
-   "made_at": "2026-11-25T18:04:29Z"
+   "made_at": "2026-11-26T17:49:38Z"
   }
  ]
 };
