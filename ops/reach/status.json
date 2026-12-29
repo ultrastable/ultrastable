@@ -15,21 +15,16 @@
  },
  "last": {
   "feed_entries": 40,
-  "at": "2026-12-29T00:12:41.265711+00:00",
-  "added": [
-   {
-    "id": "ev:evd-2026-w53",
-    "arm": "evidence"
-   }
-  ],
+  "at": "2026-12-29T21:50:12.078885+00:00",
+  "added": [],
   "metrics_error": "HTTPError: HTTP Error 403: Forbidden",
   "metrics_route": "site",
   "metrics": {
-   "external_referrals_7d": 97,
+   "external_referrals_7d": 94,
    "social_referrals_7d": 0,
-   "search_referrals_7d": 75,
+   "search_referrals_7d": 72,
    "feed_hits_7d": 121,
-   "ps_page_views_7d": 818,
+   "ps_page_views_7d": 809,
    "posts_published_7d": 0,
    "suggestions_7d": null
   },
