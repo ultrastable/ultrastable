@@ -33,7 +33,7 @@ jobs:
           # the checkout's own token is sent as a header on every github.com push and wins over the token in the URL,
           # so a push to a new tenant repository went as github-actions[bot] and was refused (run 45669381614)
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: {node-version: 24}
       - name: Create each missing tenant repository from its folder's history
         env:
