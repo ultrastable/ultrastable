@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T14:14:23Z",
+ "at": "2026-12-29T13:34:48Z",
  "probes": {
   "closed-loops/closedloop": {
    "status": "ok",
@@ -164,10 +164,10 @@
    "item": null
   },
   "no-open-items/openloops": {
-   "status": "violated",
-   "detail": "seedlife: ultrastable/unlearn/worker/site.js unreadable: HTTP Error 503: Backend.max_conn reached",
+   "status": "ok",
+   "detail": "openloops ok",
    "fixed": false,
-   "item": "Q-RULE-no-open-items-openloops"
+   "item": null
   },
   "no-open-items/modelwatch": {
    "status": "ok",
@@ -218,9 +218,7 @@
    "item": "Q-RULE-visible-progress-progress-live"
   }
  },
- "filed": [
-  "Q-RULE-no-open-items-openloops"
- ],
+ "filed": [],
  "rules": {
   "closed-loops": {
    "status": "enforced",
@@ -323,7 +321,7 @@
    "statement": "Every goal Ultrastable works toward has a measured variable, a target, a deadline and at least one knob the controller may turn; a goal with no knob is listed in a shrink-only baseline and filed as a backlog item (GOALS-1)."
   },
   "no-open-items": {
-   "status": "violated",
+   "status": "enforced",
    "ci": 1,
    "probes": 3,
    "gaps": [],
