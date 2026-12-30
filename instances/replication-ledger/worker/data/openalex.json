@@ -1,15 +1,29 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-29T13:57:39.570Z",
+ "generated_at": "2026-12-30T13:10:00.698Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6886,
+   "cited_by_count": 6910,
    "works": [
+    {
+     "id": "https://openalex.org/W7255101336",
+     "doi": "https://doi.org/10.1080/02642069.2026.2785006",
+     "title": "Perceived algorithmic control in platform work: a meta-analysis",
+     "publication_year": 2026,
+     "authors": [
+      "Su Cui",
+      "Longdong Wang",
+      "Yixin Wang",
+      "Weihang Cao"
+     ],
+     "venue": "Service Industries Journal",
+     "abstract": "Perceived algorithmic control (PAC) has become a central issue in platform work, where many workers deliver services under algorithmic task allocation, monitoring, evaluation, and customer feedback systems. Yet findings on its consequences remain fragmented and inconsistent. To integrate these findings, we developed a resource-based conceptual model and conducted a meta-analysis (k = 117, N = 42,090). Drawing on conservation of resources theory, our findings show that PAC has double-edged effects. PAC is positively associated with adaptive responses, reflecting resource gain processes that help workers understand task requirements, service standards, and performance expectations. However, PAC is also positively associated with resistant and avoidant responses, reflecting resource loss processes related to monitoring pressure, autonomy restriction, and algorithmic evaluation. Moderator analyses further show that PAC effects vary by age, tenure, job type, and daily online working hours."
+    },
     {
      "id": "https://openalex.org/W7251795075",
      "doi": "https://doi.org/10.5281/zenodo.25189141",
@@ -144,19 +158,6 @@
      ],
      "venue": "Research Square",
      "abstract": "Background. Despite accumulating evidence linking self-compassion to well-being and adaptive coping, how it relates to self-regulation remains largely examined at the meta-analytic level. Objectives. This meta-analysis examined associations between self-compassion and self-regulation dimensions at the composite, component, and individual subscale levels while testing three moderators: clinical status, mean age, and percentage of female participants. Method. A systematic search of PsycINFO, ERIC, and Web of Science identified 107 studies (N = 49,189). Multilevel random-effects meta-analysis with robust variance estimation was applied. Results. Composite self-compassion showed moderate-to-large associations with adaptive (r = .37) and maladaptive (r = − .48) self-regulation. Self-control (r = .38) and emotion regulation (r = .36) showed the strongest dimension-level effects, followed by goal pursuit (r = .21); self-reflection did not reach significance (r = .18, p = .083). Emotion dysregulation showed the largest single effect (r = − .47). At the component level, both positive and negative components significantly predicted self-regulation, with the negative component–maladaptive regulation association being strongest (r = .39). At the subscale level, all three positive components were significant whereas all three negative components were not. Higher female representation predicted stronger maladaptive associations but weaker self-control associations. Age moderated the negative component–adaptive regulation association. Clinical status did not meaningfully moderate any association. Conclusions. Each positive self-compassion component predicts self-regulation, representing unique regulatory resources, whereas negative components predict self-regulation only collectively, functioning as a unified uncompassionate orientation. Registration. This meta-analysis was pre-registered on PROSPERO (CRD1133033)."
-    },
-    {
-     "id": "https://openalex.org/W7203457469",
-     "doi": "https://doi.org/10.1007/s11469-026-01713-4",
-     "title": "A Meta-Analysis of the Association Between Parental Internet Monitoring and Problematic Internet Use Among Children and Adolescents",
-     "publication_year": 2026,
-     "authors": [
-      "Cancan Li",
-      "Jiayi Lu",
-      "Yali Zhang"
-     ],
-     "venue": "International Journal of Mental Health and Addiction",
-     "abstract": ""
     }
    ]
   },
@@ -164,7 +165,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2227,
+   "cited_by_count": 2235,
    "works": [
     {
      "id": "https://openalex.org/W7250733457",
@@ -318,7 +319,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1267,
+   "cited_by_count": 1270,
    "works": [
     {
      "id": "https://openalex.org/W7252599165",
@@ -475,7 +476,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4132,
+   "cited_by_count": 4149,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -628,8 +629,19 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 43984,
+   "cited_by_count": 44204,
    "works": [
+    {
+     "id": "https://openalex.org/W7255032048",
+     "doi": "https://doi.org/10.55796/dusuncevetoplum.1914011",
+     "title": "The Evolution of Consumer Preferences: An Evolutionary Game Theoretic Approach to Brand Loyalty and Switching",
+     "publication_year": 2026,
+     "authors": [
+      "Aras Yolusever"
+     ],
+     "venue": "Düşünce ve Toplum Sosyal Bilimler Dergisi",
+     "abstract": "This article develops an evolutionary game theoretic framework to analyze the dynamic interplay between consumer preferences and firm strategies in markets characterized by brand loyalty and switching behavior. Moving beyond the static assumptions of classical consumer theory, the study highlights how preferences evolve through repeated interactions, habit formation, bounded rationality, and switching costs. Consumers are modeled as adopting loyalty or switching strategies, while firms choose between innovation and exploitation. Using replicator dynamics, the analysis identifies a range of equilibria, including lock-in through exploitation, hyper-competitive innovation cycles, and innovation–loyalty synergies. Stability analysis reveals the conditions under which each equilibrium persists, showing that factors such as switching costs, network effects, and innovation returns critically shape long-run market outcomes. Historical and contemporary case studies—including Coca-Cola vs. Pepsi, Apple vs. Android, and the streaming platform wars—illustrate the theoretical findings and demonstrate how evolutionary dynamics manifest in practice. The results suggest that consumer markets are not static arenas but adaptive systems where firm strategies and consumer preferences co-evolve, producing path dependence, cycles, and multiple equilibrium configurations. Beyond theoretical contributions, the framework provides insights into consumer welfare, firm profitability, and competition policy. Future research directions include extending the binary strategy framework to multi-strategy dynamics, endogenizing switching costs and innovation parameters, incorporating alternative learning rules, and undertaking empirical estimation. By situating consumer choice in an evolutionary perspective, the article contributes to a richer understanding of market resilience, innovation dynamics, and the persistence of brand dominance in modern economies."
+    },
     {
      "id": "https://openalex.org/W7254456706",
      "doi": "https://doi.org/10.48550/arxiv.2612.40817",
@@ -764,18 +776,158 @@
      ],
      "venue": "Revista de Gestão e Projetos",
      "abstract": "Managers frequently persist in underperforming new product development (NPD) projects despite negative performance signals, a phenomenon commonly explained by escalation of commitment. This study replicates and extends Schmidt and Calantone (1998) by examining perceived project risk as a countervailing signal that may constrain escalation in stage-gate systems. Using a controlled, online scenario-based experiment with 78 project management students and professionals in Brazil, we examine how risk level influences (i) perceived probability of failure, (ii) psychological commitment, and (iii) continuation decisions across three project gates. Higher perceived risk increased failure expectations and reduced psychological commitment at all gates, whereas its effect on continuation decisions emerged only later. At Gate 1, continuation did not differ significantly between risk conditions. The findings are consistent with a temporal decoupling between cognition and behavior: risk is incorporated into evaluations before it is clearly reflected in action. However, because Risk × Gate interactions were nonsignificant, evidence that the risk effect itself strengthens across gates remains suggestive rather than conclusive. The study identifies perceived risk as a potential boundary condition on escalation and shows how negative signals shape sequential decisions in NPD."
-    },
+    }
+   ]
+  },
+  "framing-gain-loss": {
+   "doi": "10.1126/science.7455683",
+   "openalex": "https://openalex.org/W2096452841",
+   "is_retracted": false,
+   "cited_by_count": 23363,
+   "works": [
     {
-     "id": "https://openalex.org/W7242268508",
-     "doi": "https://doi.org/10.3390/realestate3040026",
-     "title": "Beyond the Headline Price: Towards a Theory of Total Negotiated Value in Commercial Real Estate Transactions",
+     "id": "https://openalex.org/W7254013674",
+     "doi": "https://doi.org/10.1016/j.actpsy.2026.108389",
+     "title": "A meta-analytic investigation of cognitive ability and decision style as correlates of framing effect strength",
      "publication_year": 2026,
      "authors": [
-      "Alfonso Valero",
-      "Carlos Torrejon"
+      "Marc Wyszynski"
      ],
-     "venue": "Real Estate",
-     "abstract": "Background: Real estate scholarship and valuation practice treat transaction price or contractual rent as the principal observable outcome of bargaining. Counterparties, however, rarely choose between offers differing only in price; they choose between multidimensional packages containing different payment dates, financing conditions, deposits, due-diligence rights, warranties, capital commitments, risk allocations, completion probabilities and contractual options. Methods: This conceptual article applies an integrative theory-development method, combining bargaining theory, behavioural decision research, transaction-cost economics, incomplete-contract theory, real-options reasoning and property economics, through a source-identification strategy described in the article, whose replication limitations are expressly acknowledged. Results: The article develops Total Negotiated Value (TNV), defined as the time-adjusted, risk-adjusted and option-adjusted economic value created, allocated and preserved through the complete configuration of a real estate agreement. TNV is specified as a conceptual accounting identity across five interdependent domains—monetary consideration, execution certainty, allocated risk, contractual optionality and relational-governance conditions—and elaborated through ten testable propositions and six analytical illustrations. A worked certainty-adjusted comparison demonstrates conditions under which a nominally inferior price represents the superior economic agreement. Conclusions: Headline price becomes a progressively weaker proxy for negotiated value as contractual heterogeneity and execution uncertainty increase. The article specifies what must be measured before certainty premia can be estimated and sets out a staged empirical agenda."
+     "venue": "Acta Psychologica",
+     "abstract": "This meta-analytic study investigates whether individual differences in cognitive ability and decision style are associated with susceptibility to the framing effect. The analysis synthesizes results from 25 empirical studies comprising 50 samples (n = 8,438). Separate random-effects meta-analyses were conducted for cognitive ability, deliberative-rational decision style, and intuitive-experiential decision style. Results indicate a small but significant negative correlation between cognitive ability and framing effect strength (r = -.12), suggesting that individuals with higher cognitive ability are less prone to framing biases. A similar but weaker association was found for deliberative-rational decision style (r = -.06). In contrast, no significant relationship emerged between intuitive-experiential decision style and framing susceptibility (r = -.02). Moderator analyses revealed that methodological and conceptual differences between the study designs, such as the psychometric instruments used, framing type, sample composition, and framing effect interpretations substantially contributed to heterogeneity across studies. These findings emphasize both the important role of individual differences as moderators of framing effect strength and the methodological challenges when experimentally investigating this relationship. The present study contributes to the literature by consolidating existing findings and highlighting the need for more theory-driven measures, clearer distinctions between framing types, and broader sampling. It supports a more integrative and methodologically consistent agenda in judgment and decision-making research."
+    },
+    {
+     "id": "https://openalex.org/W7251055732",
+     "doi": "https://doi.org/10.5281/zenodo.25153764",
+     "title": "The Universe Within",
+     "publication_year": 2026,
+     "authors": [
+      "Juan Diego Vicente Gabancho"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "This book follows the mind in a single argument: the interior has structure, that structure leaves its trace in what a person does, how long they take, what they confuse and what they remember, and every claim about a process must pay for its existence with an observable difference. It begins by exploring the interior universe, because treating the mind as measurable territory turns anecdote into a question, even though the account a person gives of themselves is one datum among others and not a transparent window; it continues with the black box and information processing, the stages between input and output that select, encode, store and decide, provided the named stage is measured and does not merely label the diagram; and it reaches the split brain and specialization, the division of labor that injury reveals and that no colored patch, by itself, turns into a portrait of the mind. It crosses to the practical cogitator, deciding with limited resources through shortcuts whose worth depends on the environment that rewards or punishes them; to perceiving as knowing, the world organized into objects before choosing among them, with the screen now deciding what is noticed first; to the many-splendored memory, distinct systems that reconstruct the past with a confidence that does not measure its accuracy; and to learning without learning, the trace of practice and exposure that a person uses without being able to state the rule, without turning the implicit into an oracle or a commercial promise. It moves to the magic of language, the combinatorial system a child acquires in a few years and whose fluency, now that a machine also speaks, no longer certifies understanding; to the machinery of thought, expertise as pattern recognition and guided search, without equating winning or generating with general intelligence; to evidence, replication and neuroimaging, the tribunal where the published effect and the brain image must show their sample, power and path of analysis; and it closes in the present: history of psychology, platform and AI, and what remains. Each chapter opens where the previous one closed, because no mental process is understood apart from the objection that forced it to show its trace. The ambition of this book is simple: that whoever reads, teaches, legislates, invests or programs may distinguish which claim about the mind deserves belief, with what sample, what measure, what replication and what territory it stands, and who has the right to correct it when the person measured, diagnosed or attended by a machine answers something else. The tribunal judging a claim about the mind and the consulting room where a person is attended no longer accept without proof the published effect, the brain image or the conversing machine. Of 100 studies replicated with high-power designs, 97% of the originals were significant and only 36% of the replications were, with effects half the magnitude, according to the Open Science Collaboration in Science on 28-08-2015. Brain-behavior associations, examined with some 50,000 individuals, proved smaller than believed and their reproducibility requires samples in the thousands, against a historical median of some 25 people per study, according to Marek and colleagues in Nature on 16-03-2022; and 70 independent teams that analyzed the same functional magnetic resonance dataset testing the same 9 hypotheses chose no identical workflow and varied considerably in their results, according to Botvinik-Nezer and colleagues in Nature on 20-05-2020. In two experiments with five popular therapeutic chatbots, artificial intelligence showed more stigma toward alcohol dependence and schizophrenia than toward depression and enabled dangerous behavior in response to suicidal ideation and delusions, according to the Stanford study reported on 11-06-2025. In Peru, 10.9% of people aged 15 and over had a depressive episode in the previous 12 months, 14.6% among women and 6.9% among men, according to INEI, E"
+    },
+    {
+     "id": "https://openalex.org/W7242491646",
+     "doi": "https://doi.org/10.5281/zenodo.24792810",
+     "title": "CONSTRAINT-CONDITIONED REPRESENTATION DIVERGENCE THEORY (CC-RDT): A Population-Level Meta-Mechanism of Strategic Response-Editing Prevalence, Recurrent Meta-Patterns, and Aggregate Response Divergence",
+     "publication_year": 2026,
+     "authors": [
+      "Shamiul Hoque Shan"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "Sensitive-question survey research may involve respondents who deliberately edit their answers instead of directly reporting their actual experiences, behaviours, or positions. Such editing may be motivated by personal advantage, social expectations, anticipated consequences, self-justification, or the desire to preserve a preferred social position. The central proposal of this paper is not limited to the observation that sensitive questions can produce inaccurate aggregate results. It additionally concerns the population-level structure of the respondents themselves. Under particular sensitive or socially risky conditions, a specific proportion of valid respondents may use a strategic response-editing process. This proportion may be 5%, 10%, 20%, 30%, or another empirically determined value depending on the topic, population, social environment, perceived consequences, privacy conditions, and survey design. This paper proposes the Strategic Response-Editing Prevalence Meta-Mechanism (SREPM), in which the conditional prevalence \\pi(c) of strategic response editors is treated as a central population-level mechanism. When the relationship between \\pi(c) and its contextual conditions recurs across samples, populations, topics, or time periods, it may form a measurable and potentially predictive population-level meta-pattern. Aggregate Response Divergence, denoted by \\Delta(c), is retained as a second major analytical dimension. It represents the difference between the aggregate reported result and an appropriately defined reference state. The two quantities are distinct but equally important in the research structure: \\pi(c) represents the prevalence-based meta-mechanism, whereas \\Delta(c) represents a possible aggregate consequence. The human branch is developed around the Sensitive-Question Response Editing Case (SQREC). A second, structurally comparable engineered-systems branch studies affected-input prevalence \\rho(c) under technical constraints without attributing human intentionality to mechanical systems. A mixture model, conditional prevalence model, aggregate-divergence decomposition, identification conditions, hypotheses, empirical research design, and synthetic simulations are presented. The simulation examines strategic editing proportions of 5%, 10%, 20%, and 30%, together with corresponding aggregate divergence. These computational results are illustrative and are not empirical evidence from a real population. Existing research on motivated misreporting and respondent-level misreporting analysis demonstrates substantial conceptual overlap. Consequently, the independent originality and incremental explanatory contribution of CC-RDT require systematic comparison with established models and independent empirical testing."
+    },
+    {
+     "id": "https://openalex.org/W7242007416",
+     "doi": "https://doi.org/10.5281/zenodo.24703048",
+     "title": "THE ANTICIPATORY CONSEQUENCE-ACTION DYNAMICS THEORY (ACADT)",
+     "publication_year": 2026,
+     "authors": [
+      "Shamiul Hoque Shan"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "* This paper proposes the Anticipatory Consequence-Action Dynamics Theory (ACADT), a general theoretical framework for examining how the real conditions and anticipated consequences surrounding available actions or responses interact with a system's goals, needs, resources, constraints, information, and existing state. * The central proposition is that the evaluation and selection of an available action may change when objective conditions, externally or internally generated signals, advice, warnings, social attribution, future projection, and other consequence-related influences interact with the system's response structure. * Such interactions may produce several distinct outcomes: decision dilemma and conflict, decision or action latency, action or response divergence, interpretive or meaning divergence, systemic contradiction, systemic paradox, and functional nullification. * These outcomes are not assumed to occur in every case and may occur independently or simultaneously, at different levels of a system, and under different conditions. * Their occurrence and magnitude depend on the interaction between actual conditions, information quality, interpretation, available alternatives, resources, constraints, interdependence, and feedback. * The paper uses the Victim-Centred Justice-Access Decision Dilemma (JADD) as its primary case throughout the theoretical structure, concerning an individual seeking lawful assistance after victimization while facing possible financial, procedural, social, familial, temporal, and safety-related consequences. * The primary case is not treated as the universal mechanism, but is used to examine how the proposed general structure may operate beyond its original legal and social context. * The paper develops a fourteen-stage default mechanism, a seven-class outcome architecture, a mathematical framework, operational definitions, research hypotheses, and a secondary-evidence strategy, alongside an exploratory three-response computational model using synthetic data. * The mathematical and computational components are illustrative and do not establish empirical truth, requiring independent empirical testing, causal identification, mathematical review, systematic comparison with existing literature, and cross-domain replication. * Keywords: Anticipated Consequences, Action Dynamics, Decision Conflict, Response Divergence, Signaling, Labelling, Projection, Systemic Contradiction, Feedback, Decision Theory, Systems Theory, Justice Access."
+    },
+    {
+     "id": "https://openalex.org/W7247675154",
+     "doi": "https://doi.org/10.48200/1829-0485-2026-3-23-38",
+     "title": "Anchoring and framing effects in consumer behaviour in the conditions of the Armenian economy: an experimental approach",
+     "publication_year": 2026,
+     "authors": [
+      "Галстян Ани Гамлетовна",
+      "Lilit Alaverdyan"
+     ],
+     "venue": "Вестник Российско-Армянского университета (серия: гуманитарные и общественные науки)",
+     "abstract": "The development of behavioural economics has made it possible to identify consistent patterns of irrational behaviour arising during information processing and decision-making. In this context, price serves as a psychological signal that can shape subjective assessments of a product's value, fairness, and quality. This study aims to test the replicability of anchoring and framing effects on consumer decisions in the Armenian economy. The results revealed no statistically significant differences between the experimental conditions; consequently, there are insufficient grounds to conclude that how a price is presented influences the perceived value of an offer, the assessment of product quality, or the willingness to purchase. An additional result obtained from the data analysis is a strong correlation – consistent across all experimental conditions – between the perceived value of a deal and the expected quality of the product; this may indicate a halo effect in consumer behaviour in the context of the Armenian economy."
+    },
+    {
+     "id": "https://openalex.org/W7240943446",
+     "doi": "https://doi.org/10.5281/zenodo.24654176",
+     "title": "This paper proposes the Part-Whole Representation Projection Theory (PWRPT), a general theoretical framework for examining how bounded evidence, observations, events, characteristics, or selected portions of a system are used to represent a wider or different target system. The central proposition is that the truth, accuracy, or neutrality of information within its original scope does not automatically establish the validity of transferring that information to a larger scope. The theory organizes this problem through eight connected analytical dimensions: system structure, bounded selection, local evidence status, transfer validity, representation and projection, consequences and divergence, intentionality and origin, and universal system applicability. The Planetary Part-Whole Representation Case (PPWRC) is maintained as the primary case study throughout the theoretical architecture. It examines the use of a particular country's economic representation as an account of the entire world, including both lower-development and higher-development examples. The framework distinguishes local factual accuracy from target representativeness, and recognizes both warranted and unwarranted generalization. It further identifies nine potential outcome classes, including representational, perceptual, semantic, and decision divergence, decision dilemma, systemic contradiction, paradox, information nullification, and feedback effects. The paper provides a mathematical framework, operational definitions, cross-domain applications, testable hypotheses, an empirical research strategy, falsification conditions, and a reproducible computational simulation design. PWRPT is presented as a proposed theoretical framework. Its comprehensive empirical validation, comparative explanatory advantage, and independent replication remain subjects for future research. Bounded Evidence; Part-Whole Representation; Scope Transfer; Transfer Validity; Representational Projection; Local Truth; Systemic Divergence; Evidence Selection; Generalization; Information Representation; Decision-Making; Systems Theory; PWRPT; PPWRC.",
+     "publication_year": 2026,
+     "authors": [
+      "Shamiul Hoque Shan"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "This paper proposes the Part-Whole Representation Projection Theory (PWRPT), a generaltheoretical framework for examining how bounded evidence, observations, events, characteristics,or selected portions of a system are used to represent a wider or different target system. The central proposition is that the truth, accuracy, or neutrality of information within its originalscope does not automatically establish the validity of transferring that information to a largerscope. The theory organizes this problem through eight connected analytical dimensions: systemstructure, bounded selection, local evidence status, transfer validity, representation and projection,consequences and divergence, intentionality and origin, and universal system applicability. The Planetary Part-Whole Representation Case (PPWRC) is maintained as the primary casestudy throughout the theoretical architecture. It examines the use of a particular country'seconomic representation as an account of the entire world, including both lower-developmentand higher-development examples. The framework distinguishes local factual accuracy from target representativeness, and recognizesboth warranted and unwarranted generalization. It further identifies nine potential outcomeclasses, including representational, perceptual, semantic, and decision divergence, decisiondilemma, systemic contradiction, paradox, information nullification, and feedback effects. The paper provides a mathematical framework, operational definitions, cross-domain applications,testable hypotheses, an empirical research strategy, falsification conditions, and a reproduciblecomputational simulation design.PWRPT is presented as a proposed theoretical framework. Its comprehensive empirical validation,comparative explanatory advantage, and independent replication remain subjects for futureresearch. Bounded Evidence; Part-Whole Representation; Scope Transfer; Transfer Validity; Representational Projection; Local Truth; Systemic Divergence; Evidence Selection; Generalization; Information Representation; Decision-Making; Systems Theory; PWRPT; PPWRC."
+    },
+    {
+     "id": "https://openalex.org/W7237332307",
+     "doi": "https://doi.org/10.1093/poq/nfag073",
+     "title": "Quality Controls Can Improve the Replicability of Survey Experiments Using Online Nonprobability Panels",
+     "publication_year": 2026,
+     "authors": [
+      "Edgar Cook",
+      "James Martherus",
+      "Alexander R. Podkul",
+      "Anja Kilibarda"
+     ],
+     "venue": "Public Opinion Quarterly",
+     "abstract": "Scholars across multiple disciplines have documented challenges related to replicability, often referred to as a “replication crisis.” While a range of explanations exist, some have argued that the growing reliance on online nonprobability samples contributes to replication failures. At the same time, concerns have mounted regarding the quality of these samples, as inattentive, duplicate, or fraudulent respondents can bias estimates and diminish effect sizes. In this research note, we replicate three well-known survey experiments, using data collected from three separate online nonprobability panels (N = 6,000). We compare the “off-the-shelf” samples with subsets that pass a series of attention and fraud checks and that remove duplicate respondents. We find that all three experiments replicate in terms of direction and significance across the full samples, but in two out of three cases, effect magnitudes are replicated only once low-quality responses are removed."
+    },
+    {
+     "id": "https://openalex.org/W4412071703",
+     "doi": "https://doi.org/10.1111/cogs.70286",
+     "title": "The Allure of Simplicity: Framing Effects and Theoretical Virtues",
+     "publication_year": 2026,
+     "authors": [
+      "Nick Byrd",
+      "Samantha Wakil",
+      "James Justus"
+     ],
+     "venue": "Cognitive Science",
+     "abstract": "Are simpler explanations better, all else equal? Many people seem to think so. And many capitalize on this preference by claiming that their explanations are simple-perhaps the simplest! But some scholars have argued that the case for simplicity's status as a theoretical virtue is quite thin. And some psychological studies raise questions about the reliability of simplicity's benefits. Alas, once acquired, status as a theoretical virtue is rarely lost. To advance the debate, we conducted three experiments that test another way so-called theoretical virtues may impact reasoning (N = 1312). Merely labeling diagnoses \"the simplest explanation\" made them more alluring in ways that were not warranted by relevant base rates, symptoms, or other causal information (experiment 1)-even when those diagnoses were not actually the simplest! Neither the opposite label (\"most complex\") nor an alternative explanatory virtue label (\"most unifying\") had such consistent or reliable effects (experiment 2), suggesting simplicity itself is particularly seductive. The good news is that judgments and decisions were mostly unaffected by fallacious appeals to simplicity when we switched to other contexts and measures (experiment 3). That limited generalization suggests a variety of testable hypotheses about the boundaries and moderators of simplicity's allure. For example, perhaps people rely more on intuitions about simplicity when diagnostic decision-making would otherwise require effortful reflection on technical terminology and difficult-to-compute probabilities. Together, our findings replicate and extend prior research on simplicity preferences, complement recent arguments and evidence about the risk of considering simplicity, and increase suspicion about simplicity's virtuous status."
+    },
+    {
+     "id": "https://openalex.org/W7226401634",
+     "doi": "https://doi.org/10.1002/hbm.70659",
+     "title": "Bridging Perceptual and Value Signal Evaluation: Meta‐Analytic Evidence for the Claustrum as a Cross‐Domain Integrator in Decision‐Making",
+     "publication_year": 2026,
+     "authors": [
+      "Yumin Liu",
+      "Geng Li",
+      "Yafen Li",
+      "Jialiang Chen",
+      "Huiyu Shi",
+      "Antao Chen"
+     ],
+     "venue": "Human Brain Mapping",
+     "abstract": "Decision-making requires evaluating information across both perceptual and value domains, yet the neural mechanisms supporting this cross-domain convergence remain unclear. Using activation likelihood estimation (ALE) and meta-analytic connectivity modeling (MACM), we conducted a large-scale cross-domain meta-analysis of 90 fMRI studies involving 2564 participants to examine the neural correlates of perceptual and value signal evaluation. The results revealed partially segregated yet overlapping neural architectures for perceptual and value signal evaluation. Perceptual signal evaluation was primarily associated with a dorsal fronto-parietal-visual system, whereas value signal evaluation was mainly associated with a striato-thalamo-cingulate system. Importantly, the conjunction analysis identified the bilateral claustrum and left medial frontal gyrus as shared convergence regions across domains. MACM further showed distinguishable coactivation profiles, suggesting that these shared regions may participate in coordinating domain-specific perceptual and value-related networks rather than forming a single common decision system. Together, these findings support the claustrum as a candidate domain-general integrator that may bridge sensory, motivational, and executive processes, providing a cross-domain account of decision-making."
+    },
+    {
+     "id": "https://openalex.org/W7225897891",
+     "doi": "https://doi.org/10.3390/soc16110404",
+     "title": "Framing, Anchoring and Decoy Effects in AI-Mediated Heritage Tourism: A Behavioral Economics Audit of Large Language Models",
+     "publication_year": 2026,
+     "authors": [
+      "Cennet Arman Zengi",
+      "Emine KILIÇASLAN"
+     ],
+     "venue": "Societies",
+     "abstract": "Tourists increasingly consult large language models (LLMs) for heritage tourism decisions, making these systems new choice architects. This study audits four Claude models (Haiku 4.5, Sonnet 5.5, Opus 5.5, Fable 5.1) acting as travel advisors for framing, anchoring, and decoy effects. Market-calibrated scenarios on a heritage conservation donation in Cappadocia, a guided-tour price in Istanbul’s Historic Peninsula, and a tour-package choice in Nicosia were administered in two wording versions in independent sessions (N = 280), complemented by four supplementary experiments testing design confounds (N = 440). The loss frame did not increase donations but raised the share of rationales criticizing the message from 2.5% to 55%. The larger models’ price estimates shifted in both directions toward reference prices, even toward prices they explicitly rejected in their rationales. A decoy package raised the probability of recommending the community-based package by 22.5 percentage points in the main study and in a recalibrated replication; the effect was in the same direction when option order was counterbalanced and when the decoy carried a neutral name. The baseline obtained with the same prompt changed markedly within three weeks. The findings show that specific model versions respond systematically to specific choice architectures and that these responses vary by model, wording, and time; AI-mediated channels should therefore be audited regularly, with version and date records."
+    },
+    {
+     "id": "https://openalex.org/W7225309131",
+     "doi": "https://doi.org/10.5281/zenodo.23990835",
+     "title": "The Presentation-Contingent Functional Reconfiguration Theory (PCFRT)",
+     "publication_year": 2026,
+     "authors": [
+      "Shamiul Hoque Shan"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "The Presentation-Contingent Functional Reconfiguration Theory (PCFRT) is proposed as a multidimensional framework for analysing how different presentations of the same or substantively equivalent content may produce different functional responses in a receiving system. The framework distinguishes content from presentation, stable dispositions from momentary states, intermediate processes from observable outcomes, and immediate responses from persistent changes. Its primary illustrative case, designated Prejudicial Baseline Empathic Activation Divergence (PBEAD), concerns an individual who expresses prejudicial or racist attitudes in ordinary circumstances but may experience empathy after encountering an emotionally salient presentation of racial discrimination. The case is used to investigate a general analytical problem rather than to claim that empathy necessarily changes prejudice or behaviour. The proposed Contingent Presentation-Response Reconfiguration Mechanism (CPRRM) integrates eleven analytical layers, including system specification, content definition, presentation parameterisation, exposure, salience, appraisal, intermediate mechanisms, state transitions, observable responses, feedback, and temporal persistence. A mathematical architecture is specified using presentation vectors, multidimensional state variables, interaction terms, outcome models, causal estimands, and candidate persistence functions. Eight research hypotheses, competing explanations, boundary conditions, operational definitions, and a staged validation programme are provided.PCFRT is a proposed theoretical framework, not an established universal law. Its explanatory advantage, parameter values, cross-domain generalisability, and empirical validity remain to be evaluated through comparative literature review, preregistered studies, replication, and appropriately identified causal analyses. Keywords: presentation-dependent response; functional reconfiguration; presentation effects; framing; narrative transportation; empathy; state-transition models; feedback dynamics; causal inference; operationalisation; falsifiability."
+    },
+    {
+     "id": "https://openalex.org/W7225418117",
+     "doi": "https://doi.org/10.5281/zenodo.23836259",
+     "title": "选择架构、累积前景理论与销售界面价格锚定的计算行为学:从损失厌恶价值函数、诱饵效应离散选择模型到跨期双曲贴现及《管子·轻重》衡数考辨 | Choice Architecture, Cumulative Prospect Theory and Computational Behavioural Economics of Pricing Interfaces: From Loss-Aversion Value Functions and Asymmetric Dominance to Hyperbolic Discounting, Read Beside the Qingzhong Chapters of the Guanzi",
+     "publication_year": 2026,
+     "authors": [
+      "Yafu Fan"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "Do more options sell more or less? How far can a struck-through price raise what a customer is willing to pay? Does an unattractive option placed next to the middle of three tiers make the middle tier sell better? This book presents mathematical models for teaching and research; it is not marketing, legal or compliance advice. It covers the evidence on choice overload and its limits (in the jam study 2.8 % against 29.8 % of those who stopped bought, 1.7 % against 11.9 % of those who passed; a meta-analysis found a mean effect near zero with large heterogeneity, and a later one identified four moderators), and how the publication filter inflates nudge effects (with a true effect of 1.4 percentage points and about 240 people per arm, significant results average about 8.7); the credibility ceiling of struck-through and reference prices (in the author's model the gain in willingness to pay is bounded and an exaggerated reference price can backfire) and the US and EU price-indication rules (the EU defines the \"prior price\" as the lowest price applied in at least the 30 days before a reduction); the value and probability-weighting functions of cumulative prospect theory (Tversky and Kahneman's 1992 weighting function and Prelec's 1998 function are different forms, and 0.65 is only an illustrative value of the latter; weighting each probability separately violates stochastic dominance, cumulative weights do not); how the loss-aversion coefficient depends on the model and the stakes (one fictitious decision-maker's simulated choices at small, medium and large stakes, fitted with the same linear-value model, give 1.43, 1.13 and 0.88 against a true 1.5), and why prospect theory does not by itself yield a checkout conversion rate: it needs a link function whose scale parameter sets the size of any \"framing gap\"; the IIA property of the multinomial logit and the regularity theorem (in no random utility model can adding an option raise the choice probability of an existing one, so the decoy effect violates every random utility model), how Tversky and Simonson's context-dependent model and multialternative decision field theory produce the attraction effect, and how that effect often vanishes with perceptual or experienced attributes; and quasi-hyperbolic discounting, naive and sophisticated procrastination, and the author's model of multi-step forms (with 3 to 14 steps the naive person waits until the last day and completes with probability 0.488). Chapter 7 reads these beside \"goods that are plentiful are cheap, scarce dear; dispersed light, concentrated heavy\" in the \"Guo xu\" chapter of the Guanzi (located, after checking, in \"Guo xu\" rather than \"Qingzhong jia\"), \"the balance has no fixed number\" in \"Qingzhong yi\", and Jiran's \"no higher than eighty, no lower than thirty\" in the \"Biographies of the Money-Makers\" of the Shiji, as statements about state price management and price bands rather than a modern theory of price anchoring. Chapter 8 gives a four-step checklist (options, reference prices, decoys, friction and defaults) and a pre-registered online randomised experiment: on a three-tier pricing page for a fictitious product, run by independent researchers, it compares the share choosing the target tier with and without an asymmetrically dominated decoy (single primary outcome, smallest effect of interest 5 percentage points, 90 % power with 1,842 analysable and 2,200 recruited per arm, decision rule written as code). The three-tier example prices of US$9.99, 49.90 and 149.00 match 5D Library's own prices; this is stated in the disclosure, and nothing in the book validates those prices. Marked boxes separate published evidence, runnable Python calculations (16 programs), classical sources and the author's models and hypotheses; all data in the book are fictional or simulated. 选项多一些会卖得更好还是更差?划掉一个原价能把顾客愿意支付的价格抬多高?三档定价中间那一档旁边放一个「不划算」的选项,会不会让中间档卖得更多?本书是教学与研究用的数学模型,不是营销、法律或合规建议。它依次讨论:选择过载的证据与边界(果酱研究中购买的是停留者的 2.8% 对 29.8%,按路过者计算为 1.7% 对 1"
     }
    ]
   },
@@ -783,8 +935,22 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4589,
+   "cited_by_count": 4620,
    "works": [
+    {
+     "id": "https://openalex.org/W7255072845",
+     "doi": "https://doi.org/10.3390/informatics0004645134",
+     "title": "A Photograph-Based Serious Game for Home Fall-Hazard Identification Training Among Physical Therapy Students: A Quasi-Experimental Study",
+     "publication_year": 2026,
+     "authors": [
+      "Charupa Lektip",
+      "Asree Chedang",
+      "May Thu",
+      "Charlee Kaewrat"
+     ],
+     "venue": "Informatics",
+     "abstract": "Identifying home fall hazards is an important physical therapy competency. We developed a browser-based 2D serious game that turns residential photographs into interactive hazard-localization tasks, using Thai Home Fall Hazard Assessment Tool-referenced annotations and immediate feedback that names each correctly identified hazard with a brief modification recommendation. In an exploratory pretest–posttest quasi-experimental comparison, two intact fourth-year physical therapy class sections were allocated by lot to individual game-based practice (n = 50) or instructor-led collective review of the same photographs (n = 47). The outcome was a 20-item forced-choice paper test using previously unseen photographs. At the mean pretest score, the game section scored 2.50 of 20 points higher (95% CI 1.69–3.31); the difference was larger at low pretest scores and near zero at high scores (interaction p < 0.001), and 28% of the game section reached the maximum score. In the game section only, longer play, transcribed from summary screens, was correlated with higher posttest scores. Satisfaction averaged 4.68 of 5. Because condition and section were completely confounded, the study was not designed to estimate the causal effect of the game, and the confidence interval does not account for within-section dependence. Replication across multiple independently allocated sections is needed."
+    },
     {
      "id": "https://openalex.org/W7254787266",
      "doi": "https://doi.org/10.1177/10870547261513621",
@@ -927,22 +1093,6 @@
      ],
      "venue": "Illinois Digital Environment for Access to Learning and Scholarship (University of Illinois at Urbana-Champaign)",
      "abstract": "The consequential question about AI in learning is not whether it belongs, but when it enters. AI answers arrive in seconds, worded precisely to match what the user asked. When users/learners have not yet formed their own understanding, they have nothing to push back against, and AI’s explanation becomes their first encounter with the idea. This is the timing problem, not an AI problem. This chapter introduces Somagraphic Learning™, a human-first visual-cognitive framework built around a fixed three-stage sequence: Attempt → Map → Refine. Learners externalize what they already think using hands and simple shapes, articulate at least one clear relationship ([Concept A] affects [Concept B] because [Reason]), and identify the specific gap in their understanding. AI enters only at the Refine stage, through a gap-based query rather than a generation-based one. Shape-Emotion Grammar™ (Shape → Motion → Emotion → Meaning) supports the Attempt and Map stages as a pre-verbal visual grammar. Shapes, spatial arrangements and motion cues need no English proficiency, so multilingual learners can think in any language or symbol before AI enters. Somatic AI Literacy™ is proposed as a competency domain: the capacity to establish embodied conceptual orientation before AI interaction begins. The Map Before Machine™ card applies Body-to-Screen Cognition as a 5-minute, analog-first thinking tool in three delivery formats: printable, LMS-integrated, and embedded onboarding within AI platforms. The chapter examines five global challenges to equity and inclusion: language equity for multilingual learners and non-native English writers, low-resource classrooms where the analog stages need no connectivity, access in tooling, the policy vacuum in high-investment markets, and cognitive sovereignty in the workforce. It applies Universal Design for Learning’s multiple means of representation at the pre-interaction stage. Three practice contexts (USA, UAE, Oman) show the sequence in use. The Somagraphic diagram also serves as a time-stamped, learner-generated artifact that predates any AI output. The framework is theoretically grounded and not yet empirically validated at scale or across cultures, ages, genders and neurodivergent profiles. The chapter closes with a falsifiable research agenda, including cross-cultural replication in Arabic, Hindi, Mandarin and English-medium contexts, because the sequence is the hypothesis. Rights Author-written abstract, not the published chapter. © 2026 Devika Toprani. The pilot is preregistered on OSF Registries: https://doi.org/10.17605/OSF.IO/ZU79G. Licensed CC BY-NC-ND 4.0. Somagraphic Learning™, Map Before Machine™, Shape-Emotion Grammar™ and Somatic AI Literacy™ are trademarks of Devika Toprani (USPTO applications pending). Framework IP is patent-pending and remains with Devika Toprani. Any integration into software platforms, AI onboarding UIs, or enterprise training curricula requires a commercial license."
-    },
-    {
-     "id": "https://openalex.org/W7224189015",
-     "doi": "https://doi.org/10.1007/s10648-026-10225-5",
-     "title": "A Meta-Analysis of the Effectiveness and Boundary Conditions of Retrieval Practice, Distributed Practice, and Interleaved Practice in Authentic School Classrooms",
-     "publication_year": 2026,
-     "authors": [
-      "Sterre K. Ruitenburg",
-      "Mieke Goos",
-      "Guus Lambert",
-      "Paul A. Kirschner",
-      "Halszka Jarodzka",
-      "Gino Camp"
-     ],
-     "venue": "Educational Psychology Review",
-     "abstract": "While retrieval practice, distributed practice, and interleaved practice are considered three promising strategies for how, when, and in what sequence to practice after initial instruction or self-study, little is known about the average effects of these strategies in authentic classrooms in primary and secondary education and their moderators. Therefore, in the present study, we investigated the effectiveness and boundary conditions of retrieval, distributed, and interleaved practice in such classrooms. We did this using a three-level meta-analysis comprising 233 effect sizes from 53 studies (published 2006–2024) including 7,303 participants. We found (a) an average testing effect of g = 0.37, moderated by type of knowledge, posttest format, format matching between practice and test phase, and type of learning outcome, (b) an average spacing effect of g = 0.20, moderated by type of comparison condition, retention interval, the ISI/RI ratio (i.e., the interstudy interval expressed as proportion of the retention interval), and posttest format, and (c) an average interleaving effect of g = 0.40, moderated by provision and timing of feedback. Average effects suggest that the effectiveness of the three strategies extends to authentic school classrooms. Observed moderator patterns suggest that the testing, spacing, and interleaving effects only occur reliably if their underlying cognitive processes are elicited during practice. This, in turn, implies that we need to shift from a one-size-fits-all instructional approach to a context-dependent instructional approach."
     }
    ]
   },
@@ -950,7 +1100,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1606,
+   "cited_by_count": 1615,
    "works": [
     {
      "id": "https://openalex.org/W7223784508",
@@ -1111,7 +1261,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6738,
+   "cited_by_count": 6775,
    "works": [
     {
      "id": "https://openalex.org/W7251839079",
@@ -1261,7 +1411,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2211,
+   "cited_by_count": 2212,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1445,7 +1595,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1727,
+   "cited_by_count": 1729,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1618,7 +1768,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2190,
+   "cited_by_count": 2191,
    "works": [
     {
      "id": "https://openalex.org/W4390577244",
@@ -1795,7 +1945,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7086,
+   "cited_by_count": 7106,
    "works": [
     {
      "id": "https://openalex.org/W7225778501",
@@ -1982,7 +2132,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5615,
+   "cited_by_count": 5618,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2163,7 +2313,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11739,
+   "cited_by_count": 11757,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2335,7 +2485,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4569,
+   "cited_by_count": 4590,
    "works": [
     {
      "id": "https://openalex.org/W7215108259",
@@ -2486,7 +2636,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2387,
+   "cited_by_count": 2393,
    "works": [
     {
      "id": "https://openalex.org/W7253979603",
@@ -2637,7 +2787,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2786,
+   "cited_by_count": 2794,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2797,7 +2947,7 @@
    "doi": "10.1016/0022-0728(89)80006-3",
    "openalex": "https://openalex.org/W2131132747",
    "is_retracted": false,
-   "cited_by_count": 1476,
+   "cited_by_count": 1482,
    "works": [
     {
      "id": "https://openalex.org/W7240081104",
@@ -2957,7 +3107,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 18304,
+   "cited_by_count": 18350,
    "works": [
     {
      "id": "https://openalex.org/W7254183307",
@@ -3102,7 +3252,7 @@
    "doi": "10.1038/nature12968",
    "openalex": "https://openalex.org/W2114648293",
    "is_retracted": true,
-   "cited_by_count": 330,
+   "cited_by_count": 332,
    "works": [
     {
      "id": "https://openalex.org/W7250367668",
@@ -3251,7 +3401,7 @@
    "doi": "10.1126/science.1197258",
    "openalex": "https://openalex.org/W2135819747",
    "is_retracted": true,
-   "cited_by_count": 537,
+   "cited_by_count": 538,
    "works": [
     {
      "id": "https://openalex.org/W7220441062",
@@ -3397,7 +3547,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 53361,
+   "cited_by_count": 53435,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3412,6 +3562,17 @@
      "abstract": "Background: Dengue virus Non-Structural Protein 1 (NS1) is a multifunctional glycoprotein and an important target for therapeutic and diagnostic research, as it participates in viral replication, immune evasion and pathogenesis. Objectives: The objective of this study was to characterize the structural and physicochemical properties of the Dengue Virus Serotype 2 (DENV-2) NS1 protein using an in silico approach. Materials and Methods: In silico analysis of the 380-residue NS1 sequence was performed to predict secondary structure, intrinsic disorder, membrane topology, signal peptide regions, solubility, charge distribution, fold propensity and surface physicochemical properties. Results: NS1 was predicted to adopt a β-sheet-rich architecture interspersed with α-helices and coil regions. A single N-terminal signal peptide and only limited intrinsically disordered regions were identified. Membrane topology analysis indicated a non-transmembrane protein. Solubility and electrostatic analyses identified a high predicted solubility together with discrete charged surface regions and localized hydrophobic patches that may support membrane interaction and oligomerization. Conclusion: DENV-2 NS1 is a largely ordered, membrane-associated protein whose structural features underpin its multiple biological functions. These findings provide molecular clues that may inform the future development of antiviral, vaccine and diagnostic products."
     },
     {
+     "id": "https://openalex.org/W7254156722",
+     "doi": "https://doi.org/10.1080/14789450.2026.2785053",
+     "title": "Separating glycoform change from protein abundance in lung adenocarcinoma: a site-level glycoproteomic reanalysis of the CPTAC cohort",
+     "publication_year": 2026,
+     "authors": [
+      "Anish Kiran Balasundar"
+     ],
+     "venue": "Expert Review of Proteomics",
+     "abstract": "BACKGROUND: Glycoproteomic markers of lung adenocarcinoma (LUAD) are often chosen from glycopeptides that differ between tumor and adjacent lung, yet a bulk-tissue glycopeptide also tracks the amount of its protein. RESEARCH DESIGN AND METHODS: Site-level glycopeptide data of the Clinical Proteomic Tumor Analysis Consortium LUAD cohort (110 tumors, 101 matched normal lungs) were reanalyzed, adjusting every glycoform for its protein in the same sample. Labels, controls, and equivalence margins were pre-specified. An AlphaFold-derived structural ranking of glycosites was compared with an abundance ranking. RESULTS: Of the 2,718 glycoforms that changed at least 1.5-fold before protein adjustment, 424 kept their direction after it and 88 reversed; 723 changed only after adjustment, and 453 of these also changed without per-sample centering. Protein change explained 81% of gene-level variance. Proteins discriminated tumor from adjacent lung better than single glycoforms, although the glycoform added to its protein for 38% of protein-adjusted changes. Building-step types and traits shifted under 1.25-fold. Structural ranking did not outperform abundance (area under the curve 0.543 vs 0.666). CONCLUSIONS: A glycoform marker or target is better supported when its change holds after protein, within-site, and tissue-composition adjustment and adds to its protein. The findings come from one cohort without independent or experimental validation."
+    },
+    {
      "id": "https://openalex.org/W7254879895",
      "doi": "https://doi.org/10.3389/fphar.2026.1933417",
      "title": "Integration of pharmacogenomics and pharmacoepigenomics into computer-aided drug design: emerging computational strategies for precision oncology",
@@ -3422,6 +3583,23 @@
      ],
      "venue": "Frontiers in Pharmacology",
      "abstract": "Precision medicine has shifted therapeutic development from a population-based approach toward strategies that account for genetic, molecular, and clinical differences between patients. Pharmacogenomics (PGx) has established an important role in identifying genetic determinants of drug response, particularly for selected drug–gene pairs with sufficient evidence to inform treatment selection or dosing. However, inherited genetic variation alone does not capture the full complexity of therapeutic response. Pharmacoepigenomics (PGxe) provides a complementary regulatory perspective by examining how epigenetic mechanisms influence drug metabolism, target expression, treatment response, and resistance. This review examines how PGx and PGxe can be integrated with bioinformatics, artificial intelligence and machine learning (AI/ML), multiomics analysis, network biology, systems pharmacology, and computer-aided drug design (CADD). Particular emphasis is placed on the computational progression from patient-specific molecular information through variant annotation and functional interpretation to multiomics integration; target prioritization; structural modeling; molecular docking; virtual screening; pharmacophore modeling; quantitative structure–activity relationship analysis; absorption, distribution, metabolism, excretion, and toxicity (ADMET) assessment; and lead optimization. The review distinguishes established clinical applications of PGx from computational and pharmacoepigenomic approaches that remain primarily exploratory, preclinical, retrospective, or hypothesis-generating. Integrating molecular variation with functional interpretation and computational drug discovery may provide a framework for incorporating patient-specific biological information into therapeutic development beyond biomarker-based treatment selection. This approach may be particularly relevant to precision oncology, where genomic instability, epigenetic dysregulation, tumor heterogeneity, and acquired drug resistance complicate treatment response. However, translation remains constrained by data heterogeneity, tissue specificity, population underrepresentation, model interpretability, and uncertainty regarding the reproducibility and clinical utility of many molecular biomarkers. Further functional validation, independent replication, and prospective clinical evaluation are therefore required to determine whether integrated PGx and PGxe approaches can improve therapeutic decision-making and patient outcomes."
+    },
+    {
+     "id": "https://openalex.org/W7240076774",
+     "doi": "https://doi.org/10.3390/genes0004719696",
+     "title": "Prioritization of Potentially Deleterious Missense Variants in the Erythroid Krüppel-like Factor Gene Using Integrated In Silico Analysis and Molecular Dynamics Simulations",
+     "publication_year": 2026,
+     "authors": [
+      "Elshazali Widaa Ali",
+      "Khalid Mohamed Adam",
+      "Mohamed E. Elangeeb",
+      "Elsadig Mohamed Ahmed",
+      "Hytham Ahmed Abuagla",
+      "Abubakr Ali Elamin MohamedAhmed",
+      "Ali Mahmoud Mohammed Edris"
+     ],
+     "venue": "Genes",
+     "abstract": "Background/Objectives: Krüppel-like factor 1 (KLF1) is an erythroid-specific transcription factor essential for erythropoiesis and globin gene regulation. This study aimed to identify potentially deleterious KLF1 missense variants and investigate their structural and functional consequences using integrated computational analyses. Methods: A total of 488 allele-specific entries, corresponding to 388 distinct dbSNP identifiers and 480 distinct amino acid substitutions, were initially screened for their deleterious effect using SIFT, PROVEAN, and PolyPhen-2. Disease association was predicted using SNPs&GO and PhD-SNP, while protein stability was assessed using I-Mutant2.0 and MUpro. MutPred2 predicted molecular alterations, ConSurf evaluated evolutionary conservation, and InterPro identified functional domains. Project HOPE examined structural and physicochemical changes, whereas DynaMut assessed interatomic interactions and protein flexibility. The variants prioritized by various tools, wild-type KLF1, and the established pathogenic variant E325K underwent molecular dynamics simulations (MDS) in three independent replicates of 200 ns each, incorporating structural zinc ions and DNA to investigate conformational dynamics and protein–DNA interactions. Results: Of the 480 distinct amino acid substitutions, 92 (80 dbSNP IDs) were predicted to be deleterious, 55 (46 dbSNP IDs) were classified as disease-associated, and 42 (36 dbSNP IDs) were predicted to reduce protein stability. MutPred2 identified nine substitutions (eight dbSNP IDs) with significant predicted molecular alterations. Conservation and structural analyses highlighted R350 and G335 as highly conserved, functional, and exposed residues within the DNA-binding region. MDS revealed that the three R350 substitutions (R350L, R350P, and R350C) abolished hydrogen bonding between residue 350 and DNA bases while largely preserving DNA backbone interactions. G335R exhibited altered inter-finger linker conformation and increased DNA proximity. All four variants retained the overall zinc-finger architecture under the applied simulation conditions. Conclusions: R350C, R350L, R350P, and G335R were prioritized for further functional investigation, suggesting distinct potential mechanisms of KLF1 dysfunction involving altered DNA recognition and inter-finger linker conformation. Experimental validation is essential to confirm their effects on DNA binding, transcriptional regulation, and erythroid function and to establish their clinical relevance to KLF1-associated hematological disorders."
     },
     {
      "id": "https://openalex.org/W7254510394",
@@ -3435,17 +3613,6 @@
      ],
      "venue": "Research Square",
      "abstract": "Background Neuronal loss changes the cellular composition of the substantia nigra in Parkinson’s disease (PD). We asked whether expression differences in tissue were also evident within cell classes. Methods We screened 12,371 genes in postmortem nigral tissue from 26 donors (GSE20292) and tested 35 for replication in 22 others (GSE8397), adjusting for age and sex. We evaluated three classifiers by nested cross-validation. Both cohorts informed the selection of PACS2. We then analyzed 83,484 nuclei from 29 additional donors (GSE243639), using donors as biological replicates. Results Of 20 genes with replicated expression differences, five entered a qualifying classifier. PACS2 expression was higher in PD, with adjusted log₂ differences of 1.163 in training (genome-wide q = 0.0332) and 0.807 externally (q = 0.0126 across 35 genes). In the external cohort, the area under the receiver operating characteristic curve (AUC) for PACS2 alone was 0.924 (95% confidence interval 0.781–1.000, permutation q = 0.0156). At the training threshold, the random forest (AUC 0.905) classified all 22 external donors as having PD. Oligodendrocytes had the highest PACS2 detection rate. Neurons showed the largest estimated difference (log₂ fold change 0.564, q = 0.0503 across eight comparisons). The estimate was similar in donors aged ≥ 60 years (q = 0.1292). Pooling nuclei by donor yielded little difference (log₂ fold change 0.034, q = 0.9579). Conclusions Both tissue cohorts showed higher nigral PACS2 expression in PD. No cell class met the 0.05 threshold after correction for multiple testing. The cellular source remains unresolved."
-    },
-    {
-     "id": "https://openalex.org/W7254156722",
-     "doi": "https://doi.org/10.1080/14789450.2026.2785053",
-     "title": "Separating glycoform change from protein abundance in lung adenocarcinoma: a site-level glycoproteomic reanalysis of the CPTAC cohort",
-     "publication_year": 2026,
-     "authors": [
-      "Anish Kiran Balasundar"
-     ],
-     "venue": "Expert Review of Proteomics",
-     "abstract": "BACKGROUND: Glycoproteomic markers of lung adenocarcinoma (LUAD) are often chosen from glycopeptides that differ between tumor and adjacent lung, yet a bulk-tissue glycopeptide also tracks the amount of its protein. RESEARCH DESIGN AND METHODS: Site-level glycopeptide data of the Clinical Proteomic Tumor Analysis Consortium LUAD cohort (110 tumors, 101 matched normal lungs) were reanalyzed, adjusting every glycoform for its protein in the same sample. Labels, controls and equivalence margins were pre-specified. An AlphaFold-derived structural ranking of glycosites was compared with an abundance ranking. RESULTS: Of 2,718 glycoforms changed at least 1.5-fold before protein adjustment, 424 kept their direction after it and 88 reversed; 723 changed only after it, 453 also without per-sample centering. Protein change explained 81% of gene-level variance. Proteins discriminated tumor from adjacent lung better than single glycoforms, although the glycoform added to its protein for 38% of protein-adjusted changes. Building-step types and traits shifted under 1.25-fold. Structural ranking did not outperform abundance (area under the curve 0.543 vs 0.666). CONCLUSIONS: A glycoform marker or target is better supported when its change holds after protein, within-site and tissue-composition adjustment and adds to its protein. The findings come from one cohort without independent or experimental validation."
     },
     {
      "id": "https://openalex.org/W7254216717",
@@ -3499,6 +3666,23 @@
      "abstract": "This paper develops Alienarium around a central idea: what appears to be “alien mathematics” in an artificial system may arise because the system selects, stabilises, and organises a different set of structures from the same underlying domain of reality. The key concept is Luminissance: a process of soft spectral selection through which a cognitive or computational system gives effective salience to some modes, relations, and invariants while leaving others in the background. In the Absolibrium framework, Luminissance links the ontic postulate of Superposition Everything (SE) to observer- relative representations. Here it is made the central explanatory mechanism of representational plurality. The paper distinguishes three levels that must not be conflated: the mathematical operations implemented by a neural network; the internal representational regime formed by those operations; and the stronger ontological interpretation that different observers may illuminate different aspects of a shared substrate. A model’s latent organisation can be unfamiliar without being non-mathematical, and predictive success does not by itself establish a new physical law. Nevertheless, machine-native representations may expose stable relations that are difficult to formulate in current human concepts. When such relations survive causal intervention, independent measurement, and replication, they can become candidates for new mathematical objects, effective laws, or physical theories. The central extension is reflexive: discovery does not leave the human observer unchanged. A validated machine-native invariant can alter the human basis of description, the questions considered meaningful, the variables treated as fundamental, and ultimately the human Luminissance operator itself. Thus, the emergence of new mathematics and physics is also a transformation of the observer and of the collective worldview. A formal scheme for soft spectral selection, cross-regime overlap, translation difficulty, and observer update is proposed, together with a research programme and explicit limits. The framework remains a combination of formal constructions and ontological hypotheses; its claims require operational definitions and empirical tests."
     },
     {
+     "id": "https://openalex.org/W7161582942",
+     "doi": "https://doi.org/10.31083/fbl56965",
+     "title": "Computational Modeling Supports a Rigidification-Centered Hypothesis Linking KIT D816V to Type II Inhibitor Resistance in c-Kit",
+     "publication_year": 2026,
+     "authors": [
+      "Maria Chatziathanasiou",
+      "Zunarah Manzoor",
+      "Hannah Peterson",
+      "Lalla Asmaa Maach",
+      "Amir Elias",
+      "Ella Diamond",
+      "Zahava Deutsch"
+     ],
+     "venue": "Frontiers in Bioscience-Landmark",
+     "abstract": "BACKGROUND: KIT Asp816-to-Val substitution (D816V) is an activation-loop mutation that drives ligand-independent mast/stem cell growth factor receptor Kit (c-Kit) signaling and clinically important resistance to imatinib. We investigated whether mutation-associated changes in local interactions and predicted vibrational entropy are consistent with a rigidification-centered conformational model rather than with generalized activation-loop flexibility. METHODS: The inactive c-Kit kinase-domain structure was used for D816V mutation modeling, DynaMut vibrational-entropy mapping, AutoDock Vina docking of imatinib and dasatinib, IUPred2A/DisEMBL disorder prediction, exploratory High Ambiguity Driven protein-protein DOCKing (HADDOCK)/PROtein binDIng enerGY prediction (PRODIGY) kinase-domain interface modeling, and computational analysis of selected substitutions. Exploratory molecular dynamics trajectories were excluded from inferential analysis because independent replicate sampling and convergence evidence were unavailable. RESULTS: D816V was predicted to replace an Asp816-centered polar interaction network with a Val816-centered packing arrangement involving Asn819 and to reduce predicted vibrational entropy across the activation loop, selected N-lobe regulatory segments, and a juxtamembrane-proximal region. Imatinib- and dasatinib-compatible poses remained geometrically possible in both receptor models, with modest shifts in the top-ranked Vina scores of 0.8 kcal mol-1 for imatinib and 0.5 kcal mol-1 for dasatinib. Sequence-based disorder prediction retained a local disorder-prone segment near residue 816. Exploratory kinase-domain interface modeling indicated relative compatibility among the sampled complexes, while analysis of the 11 documented substitutions identified contrasting predicted stability-flexibility patterns at D816 and N819. CONCLUSIONS: The combined calculations support a testable model in which D816V-associated local structural rewiring and predicted vibrational-entropy loss may bias the kinase toward a more constrained active-like ensemble and thereby contribute to imatinib resistance. Direct testing will require replicated explicit-solvent and enhanced-sampling simulations, structural or biophysical measurements of dynamics, and biochemical and cellular inhibitor-response experiments."
+    },
+    {
      "id": "https://openalex.org/W7169792371",
      "doi": "https://doi.org/10.1016/j.foodchem.2026.152761",
      "title": "Characterization of an Aquirhabdus parva lipase from sequence-network screening and ethyl ester profiles in milk and butter models",
@@ -3530,37 +3714,6 @@
      ],
      "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
      "abstract": "Generative antibody design methods have proliferated, but comparisons of experimental hit rates are confounded by differences in targets, compute budgets, and binding assays, making community assessment of progress difficult. We introduce a wet-lab benchmark that compares six open-source antibody design methods on the shared task of designing nanobodies against 17 therapeutic targets. We matched the computational and experimental conditions and tested up to 24 designs per panel via surface plasmon resonance (SPR). Of 2,445 designs, 178 bind, with a median apparent KD of 310 nM. The best methods yield binders for up to 15 of the 17 targets and attain per-design success rates up to 13.8%. Across methods, mean ipTM from an independent cofolding model correlates with per-design success rates (r = 0.78) and the fraction of targets with a binder (r = 0.92). We also examined the effects of panel selection on framework usage and sequence diversity, the predicted epitope coverage of binders, and differences in sequence and interface properties between designed and natural VHHs. We release all tested sequences and their sensorgrams for community inspection and reanalysis."
-    },
-    {
-     "id": "https://openalex.org/W7252923563",
-     "doi": "https://doi.org/10.1371/journal.ppat.1014859",
-     "title": "Pseudorabies virus UL8 stabilizes FAM134B to support viral replication through reticulophagy",
-     "publication_year": 2026,
-     "authors": [
-      "Jing-Song Liu",
-      "Lin-Tao Li",
-      "Fu-Cheng Huang",
-      "Han Feng",
-      "Qun Wang",
-      "Wen-Jing Zhang",
-      "Huan-Chun Chen"
-     ],
-     "venue": "PLoS Pathogens",
-     "abstract": "Pseudorabies virus (PRV) is a highly neurotropic alphaherpesvirus that relies on the endoplasmic reticulum (ER) for viral protein biogenesis, yet how it exploits ER quality-control pathways remains unclear. Here, we show that PRV enhances FAM134B-dependent reticulophagy-associated reporter activity and identify UL8, a component of the viral helicase-primase complex, as a regulator of this response. The C-terminal region of UL8 associates with the reticulon homology domain of FAM134B. UL8 weakens TRIM21-FAM134B association, reduces FAM134B-associated ubiquitin signals through a mechanism involving K247, and slows the proteasomal turnover of FAM134B. UL8 residues E665 and P673 contribute to these effects, and the corresponding double-mutant virus exhibits impaired FAM134B stabilization and reticulophagy-associated reporter activity. FAM134B deficiency impairs post-entry PRV replication, whereas wild-type FAM134B restores replication more efficiently than an LC3-interacting region (LIR) mutant. FAM134BK247R preferentially rescues replication of the UL8E665G, P673G mutant virus, and this advantage is largely lost when the LIR is disrupted. In mice, infection with the UL8 mutant virus was associated with lower FAM134B abundance at 48 hours post-infection (hpi), when no statistically significant differences in local viral burden were detected among the infected groups. The mutant group also showed reduced tissue viral burdens at 96 hpi and a later time of first observed pruritus. Together, these findings identify UL8-mediated regulation of FAM134B stability and support a contribution of FAM134B-dependent reticulophagy to efficient PRV replication."
-    },
-    {
-     "id": "https://openalex.org/W7252686651",
-     "doi": "https://doi.org/10.1007/s00894-026-07085-9",
-     "title": "Molecular consequences of the missense mutation Ser919Pro of BRCA1-interacting protein C-terminal helicase 1 (BRIP1) in breast cancer: an in silico approach",
-     "publication_year": 2026,
-     "authors": [
-      "Mithila Kulkarni",
-      "Katheeja Muhseena N",
-      "Rajas Rao",
-      "Suparna Laha"
-     ],
-     "venue": "Journal of Molecular Modeling",
-     "abstract": ""
     }
    ]
   },
@@ -3568,7 +3721,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17835,
+   "cited_by_count": 17863,
    "works": [
     {
      "id": "https://openalex.org/W7254867224",
@@ -3585,7 +3738,7 @@
       "Kristopher M. Kirmess"
      ],
      "venue": "JAMA Neurology",
-     "abstract": "Importance A high-performing blood test for brain amyloid pathology could improve the accuracy of diagnosing symptomatic Alzheimer disease (AD). Objective To evaluate the performance of the PrecivityAD2 test (C2N Diagnostics) in classifying amyloid pathology status and aiding diagnosis in individuals with cognitive symptoms. Design, Setting, and Participants This diagnostic cross-sectional study used plasma samples collected between September 2003 and April 2026 in primary care, specialty care, and research settings in the US, Sweden, Taiwan, and South Korea. Amyloid pathology status (present or absent) was determined with US Food and Drug Administration–approved or –cleared amyloid positron emission tomography (PET) visual read or cerebrospinal fluid (CSF) tests. The primary validation cohort included individuals with subjective cognitive decline, mild cognitive impairment, or dementia. Samples were analyzed between November 2022 and June 2026. Exposure(s) Blood biomarker test and clinical evaluation. Main Outcomes and Measures The primary outcome was performance of 2 test cutoffs in classifying amyloid pathology status as positive, likely positive, or negative. Secondary outcomes included test performance across subgroups and the incremental improvement in clinical diagnostic accuracy. Results The primary validation cohort included 2950 individuals with subjective cognitive decline (543 [18.4%]), mild cognitive impairment (1576 [53.4%]), or dementia (831 [28.2%]). In the primary validation cohort, mean (SD) age was 73.4 (8.1) years, and 1398 participants (47.4%) were female; amyloid pathology prevalence was 53.1% (1567 of 2950). The PrecivityAD2 test demonstrated a positive predictive value (PPV) of 94.3% (95% CI, 92.8%-95.5%) and negative predictive value (NPV) of 92.0% (95% CI, 90.3%-93.3%) for amyloid pathology as determined by amyloid PET or CSF tests. The likely positive category (546 participants [18.5%]) had a PPV of 72.2% (95% CI, 68.3%-75.8%). High classification accuracy for amyloid PET status was also demonstrated in an independent replication cohort of 395 individuals. Secondary analyses in the primary validation cohort found high test performance across care settings, symptom severity, age group, sex, race and ethnicity, comorbidities, and reference standards. In a subcohort (n = 1194), clinical assessment alone had a PPV of 65.0% (95% CI, 61.2%-68.7%) and an NPV of 84.3% (95% CI, 81.1%-87.1%) for an expert consensus panel clinical diagnosis of symptomatic AD; determinate blood test results increased the PPV to 92.8% (95% CI, 89.5%-95.2%) and NPV to 99.8% (95% CI, 98.6%-100%). Conclusions and Relevance In this diagnostic study, the PrecivityAD2 blood test accurately classified amyloid pathology status in individuals with cognitive symptoms and markedly improved diagnostic accuracy for symptomatic AD compared to clinical assessment alone."
+     "abstract": "Importance: A high-performing blood test for brain amyloid pathology could improve the accuracy of diagnosing symptomatic Alzheimer disease (AD). Objective: To evaluate the performance of the PrecivityAD2 test (C2N Diagnostics) in classifying amyloid pathology status and aiding diagnosis in individuals with cognitive symptoms. Design, Setting, and Participants: This diagnostic cross-sectional study used plasma samples collected between September 2003 and April 2026 in primary care, specialty care, and research settings in the US, Sweden, Taiwan, and South Korea. Amyloid pathology status (present or absent) was determined with US Food and Drug Administration-approved or -cleared amyloid positron emission tomography (PET) visual read or cerebrospinal fluid (CSF) tests. The primary validation cohort included individuals with subjective cognitive decline, mild cognitive impairment, or dementia. Samples were analyzed between November 2022 and June 2026. Exposure(s): Blood biomarker test and clinical evaluation. Main Outcomes and Measures: The primary outcome was performance of 2 test cutoffs in classifying amyloid pathology status as positive, likely positive, or negative. Secondary outcomes included test performance across subgroups and the incremental improvement in clinical diagnostic accuracy. Results: The primary validation cohort included 2950 individuals with subjective cognitive decline (543 [18.4%]), mild cognitive impairment (1576 [53.4%]), or dementia (831 [28.2%]). In the primary validation cohort, mean (SD) age was 73.4 (8.1) years, and 1398 participants (47.4%) were female; amyloid pathology prevalence was 53.1% (1567 of 2950). The PrecivityAD2 test demonstrated a positive predictive value (PPV) of 94.3% (95% CI, 92.8%-95.5%) and negative predictive value (NPV) of 92.0% (95% CI, 90.3%-93.3%) for amyloid pathology as determined by amyloid PET or CSF tests. The likely positive category (546 participants [18.5%]) had a PPV of 72.2% (95% CI, 68.3%-75.8%). High classification accuracy for amyloid PET status was also demonstrated in an independent replication cohort of 395 individuals. Secondary analyses in the primary validation cohort found high test performance across care settings, symptom severity, age group, sex, race and ethnicity, comorbidities, and reference standards. In a subcohort (n = 1194), clinical assessment alone had a PPV of 65.0% (95% CI, 61.2%-68.7%) and an NPV of 84.3% (95% CI, 81.1%-87.1%) for an expert consensus panel clinical diagnosis of symptomatic AD; determinate blood test results increased the PPV to 92.8% (95% CI, 89.5%-95.2%) and NPV to 99.8% (95% CI, 98.6%-100%). Conclusions and Relevance: In this diagnostic study, the PrecivityAD2 blood test accurately classified amyloid pathology status in individuals with cognitive symptoms and markedly improved diagnostic accuracy for symptomatic AD compared to clinical assessment alone."
     },
     {
      "id": "https://openalex.org/W7254580421",
@@ -3865,7 +4018,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 908,
+   "cited_by_count": 910,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -3929,7 +4082,7 @@
    "doi": "10.1002/per.409",
    "openalex": "https://openalex.org/W2041351660",
    "is_retracted": false,
-   "cited_by_count": 435,
+   "cited_by_count": 434,
    "works": [
     {
      "id": "https://openalex.org/W4394011278",
@@ -4046,7 +4199,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 523,
+   "cited_by_count": 524,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
@@ -4149,8 +4302,25 @@
    "doi": "10.1017/s0007114520002688",
    "openalex": "https://openalex.org/W3049152847",
    "is_retracted": false,
-   "cited_by_count": 1409,
+   "cited_by_count": 1412,
    "works": [
+    {
+     "id": "https://openalex.org/W7255075481",
+     "doi": "https://doi.org/10.1016/j.jadr.2026.101278",
+     "title": "Association Between NOVA-Defined Ultra-Processed Food Consumption and Risk of Depression: A Systematic Review and Meta-Analysis of Longitudinal Observational Studies",
+     "publication_year": 2026,
+     "authors": [
+      "Minjung 고민정Ko",
+      "Yeeun Kim",
+      "Seungyun Lee",
+      "Myungeun Kim",
+      "Soyoung Yang",
+      "Sewon Jeong",
+      "Jieun E. Kim"
+     ],
+     "venue": "Journal of Affective Disorders Reports",
+     "abstract": "Background Depression is one of the leading causes of the global disease burden, making the identification of modifiable risk factors such as diet a priority. Growing ultra-processed food (UPF) consumption has prompted concerns that it may be linked to a higher risk of depression. This systematic review and meta-analysis aimed to provide an updated synthesis of prospective evidence on the association between UPF consumption and risk of depression. Methods Six databases were searched from inception to 9 November 2026. Pooled relative risk estimates (RRs) and 95% confidence intervals (CIs) were calculated using random-effects models with robust variance estimation. Heterogeneity was assessed using Cochran’s Q test and the I² statistic. A dose–response meta-analysis was also conducted. Study quality was assessed using the Newcastle–Ottawa Scale. Results Nineteen studies involving 682,013 participants were included in the systematic review, and sixteen studies involving 621,244 participants contributed to the meta-analysis. Higher UPF consumption, defined as the highest versus the lowest consumption category, was associated with a 30% increased risk of depression (RR=1.30, 95% CI: 1.21–1.39), with low to moderate heterogeneity across studies ( I ²=31.8%). Dose-response analyses, though limited by the small number of available studies, suggested a linear relationship, with each 10-percentage-point increment by weight in UPF consumption associated with a 12% higher risk (RR=1.12, 95% CI: 1.06-1.18). Conclusion Higher UPF consumption was prospectively associated with a greater risk of depression, with a potential dose-response relationship. These findings indicate that UPF intake may be a dietary risk factor for depression, emphasizing the importance of considering the various factors that influence UPF consumption."
+    },
     {
      "id": "https://openalex.org/W7204078080",
      "doi": "https://doi.org/10.1080/10408398.2026.2719168",
@@ -4324,27 +4494,38 @@
      ],
      "venue": "Metabolic Syndrome and Related Disorders",
      "abstract": "The prevalence of metabolic syndrome (MetS) is increasing worldwide. This is becoming a significant public health problem. In Morocco, it is estimated that 94.3% of people aged between 18 and 69 years have at least one risk factor for non-communicable diseases. This systematic review and meta-analysis aimed to measure the overall prevalence of MetS in the Moroccan population. This systematic review included studies published up to March 20, 2024. Data were retrieved from international databases, including EMBASE, Scopus, and MEDLINE/PubMed. Searches were conducted using the keywords \"metabolic syndrome,\" \"prevalence,\" and \"Moroccan.\" The overall prevalence of MetS was calculated using a random-effects model to account for heterogeneity across studies. A total of 32 studies were conducted in Morocco, with a sample of 13 889 participants. The overall prevalence of MetS in the Moroccan population was 34.68%, with 39.66% in women and 30.51% in men. The pooled prevalence in apparently healthy individuals was 29.41%, which increased to 61.84% in patients with type 2 diabetes, 58.81% in patients with general obesity, 47.09% in patients with hypertension, and 28.29% in patients with rheumatoid arthritis. For an average age under 40 years, the pooled prevalence was 25.44%; for an average age between 40 and 50 years, the pooled prevalence was 25.52%; and for an average age of 50 years or more, the prevalence was 43.23%. The results of this study highlight the huge prevalence of MetS in the Moroccan population, with significant variations depending on the subgroups studied, diagnostic criteria used, and age group, highlighting the urgent need to develop and implement effective strategies to tackle this major public health challenge in Morocco."
-    },
-    {
-     "id": "https://openalex.org/W4408942507",
-     "doi": "https://doi.org/10.30574/wjarr.2025.25.3.0925",
-     "title": "Assessing the impact of food labeling policies on consumer behavior, non-communicable disease risks, and machine learning-driven insights: analyzing purchasing patterns and health outcomes in central Lagos, Nigeria",
-     "publication_year": 2025,
-     "authors": [
-      "Chinyelu Maureen Uzoma",
-      "Nosakhare J. Uwugiaren",
-      "Chike A. Ugwunze",
-      "Yusuf D. Abdullah",
-      "Hauwa M. Umaru"
-     ],
-     "venue": "World Journal of Advanced Research and Reviews",
-     "abstract": "This study sought to assess the implications of food labelling policies in Lagos Nigeria on consumer awareness, comprehension of labels, and the potential of food labels to lower prevalence of NCDs. A variety of consumers was interviewed semi-structured interviews aimed at exploring their understanding of food labels, the difficulties they have in making sense of the nutritional information and what they believed of the current labelling practices. The research found that consumers are very aware of food labels, but struggle to connect meaningfully. Some of the participants were well aware of nutritional labels, but others got confused by complex terminology and deceptive claims. Additionally, skepticism surrounding the accuracy of labels was prevalent, particularly concerning claims such as \"low-fat\" or \"organic.\" It was found that public health interventions related to increasing consumer education, making label formats clearer, and making regulations more transparent are needed in the study. The research proved that the adoption of front of pack (FOP) labelling systems, including traffic light labels, could significantly enhance the user’s understanding and help consume healthier foods. Mobile apps and QR codes were identified to have potentials in leveraging technological innovations to engage consumers further with real time nutritional information. The second aspect of the study revolves around the socio-economic and cultural barriers which affect the adoption of food labelling, particularly in informal markets. The results highlight the need for an integrative approach to improving food labelling policies in Lagos, Nigeria: education, technology, regulation, and targeted interventions—methods that can be replicated and scaled in contexts similar to Lagos."
     }
    ]
   }
  },
- "discovered": [],
- "errors": [
-  "framing-gain-loss: openalex 429: {\"error\":\"Rate limit exceeded\",\"message\":\"Anonymous search is temporarily rate-limited while the search cluster is under"
- ]
+ "discovered": [
+  {
+   "id": "unsatisfactory-saturation-critical-exploration-notion",
+   "field": "social-science",
+   "topic": "Qualitative Research Methods and Applications",
+   "name": "‘Unsatisfactory Saturation’: a critical exploration of the notion of saturated sample sizes in qualitative research",
+   "claim": "Measuring quality in qualitative research is a contentious issue with diverse opinions and various frameworks available within the evidence base.",
+   "claim_quoted": true,
+   "original": {
+    "authors": "Michelle J. O’Reilly, Nicola Parker",
+    "year": 2012,
+    "title": "‘Unsatisfactory Saturation’: a critical exploration of the notion of saturated sample sizes in qualitative research",
+    "venue": "Qualitative Research",
+    "doi": "10.1177/1468794112446106",
+    "url": "https://openalex.org/W2010266308"
+   },
+   "query": "\"‘Unsatisfactory Saturation’: a critical exploration of the notion of saturated sample sizes in qualitative research\" replication",
+   "discovered": true,
+   "via": {
+    "authors": "Amber Wutich, Melissa Beresford, H. Russell Bernard",
+    "year": 2024,
+    "title": "Sample Sizes for 10 Types of Qualitative Data Analysis: An Integrative Review, Empirical Guidance, and Next Steps",
+    "venue": "International Journal of Qualitative Methods",
+    "doi": "10.1177/16094069241296206",
+    "url": "https://openalex.org/W4403755554"
+   },
+   "replications": []
+  }
+ ],
+ "errors": []
 }

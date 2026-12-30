@@ -1,30 +1,30 @@
 {
- "at": "2026-12-30T12:49:16Z",
+ "at": "2026-12-30T14:58:00Z",
  "windows": {
   "day": {
    "days": 1,
-   "filed": 5,
+   "filed": 4,
    "superseded": 0,
-   "net_inflow": 5,
-   "closed": 89,
+   "net_inflow": 4,
+   "closed": 88,
    "balance": 84,
    "ok": true
   },
   "week": {
    "days": 7,
-   "filed": 63,
-   "superseded": 9,
-   "net_inflow": 54,
+   "filed": 50,
+   "superseded": 1,
+   "net_inflow": 49,
    "closed": 191,
-   "balance": 137,
+   "balance": 142,
    "ok": true
   }
  },
- "open": 3,
+ "open": 4,
  "sla": {
-  "within": 0,
+  "within": 1,
   "breached": 3,
-  "compliance": 0.0,
+  "compliance": 0.25,
   "oldest_days": 31.9,
   "worst": [
    {
@@ -39,7 +39,7 @@
    },
    {
     "id": "Q-BALANCE-flow",
-    "age_days": 28.5,
+    "age_days": 28.6,
     "sla_days": 2
    }
   ]
@@ -48,7 +48,7 @@
  "throttle": {
   "on": true,
   "daily_quota": 27,
-  "quota_left": 22
+  "quota_left": 23
  },
  "closure_boost": 3,
  "actions": {
@@ -58,314 +58,6 @@
  },
  "filed": null,
  "history": [
-  {
-   "at": "2026-12-30T05:10:00Z",
-   "day_in": 5,
-   "day_out": 103,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T05:10:11Z",
-   "day_in": 5,
-   "day_out": 103,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T05:17:01Z",
-   "day_in": 5,
-   "day_out": 104,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T05:17:09Z",
-   "day_in": 5,
-   "day_out": 104,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T05:28:08Z",
-   "day_in": 5,
-   "day_out": 105,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T05:28:19Z",
-   "day_in": 5,
-   "day_out": 105,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:01:46Z",
-   "day_in": 5,
-   "day_out": 104,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:01:55Z",
-   "day_in": 5,
-   "day_out": 104,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:12:05Z",
-   "day_in": 5,
-   "day_out": 103,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:12:13Z",
-   "day_in": 5,
-   "day_out": 103,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:22:27Z",
-   "day_in": 5,
-   "day_out": 99,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:22:37Z",
-   "day_in": 5,
-   "day_out": 99,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:32:41Z",
-   "day_in": 5,
-   "day_out": 96,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:32:50Z",
-   "day_in": 5,
-   "day_out": 96,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:42:27Z",
-   "day_in": 5,
-   "day_out": 95,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:42:35Z",
-   "day_in": 5,
-   "day_out": 95,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:52:50Z",
-   "day_in": 5,
-   "day_out": 95,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:52:58Z",
-   "day_in": 5,
-   "day_out": 95,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:59:15Z",
-   "day_in": 5,
-   "day_out": 95,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T06:59:24Z",
-   "day_in": 5,
-   "day_out": 95,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T07:07:59Z",
-   "day_in": 5,
-   "day_out": 96,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T07:08:10Z",
-   "day_in": 5,
-   "day_out": 96,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T07:14:35Z",
-   "day_in": 5,
-   "day_out": 96,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T07:14:44Z",
-   "day_in": 5,
-   "day_out": 96,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T07:27:47Z",
-   "day_in": 5,
-   "day_out": 92,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T07:27:58Z",
-   "day_in": 5,
-   "day_out": 92,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T07:36:16Z",
-   "day_in": 5,
-   "day_out": 91,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 2,
-   "sla": 0.0,
-   "tipped": true
-  },
-  {
-   "at": "2026-12-30T07:36:24Z",
-   "day_in": 5,
-   "day_out": 91,
-   "week_in": 54,
-   "week_out": 190,
-   "week_balance": 136,
-   "open": 3,
-   "sla": 0.0,
-   "tipped": true
-  },
   {
    "at": "2026-12-30T07:44:24Z",
    "day_in": 5,
@@ -1046,6 +738,314 @@
    "week_balance": 137,
    "open": 3,
    "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T12:58:29Z",
+   "day_in": 5,
+   "day_out": 89,
+   "week_in": 54,
+   "week_out": 191,
+   "week_balance": 137,
+   "open": 2,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T12:58:38Z",
+   "day_in": 5,
+   "day_out": 89,
+   "week_in": 54,
+   "week_out": 191,
+   "week_balance": 137,
+   "open": 3,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:06:36Z",
+   "day_in": 5,
+   "day_out": 89,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 2,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:06:46Z",
+   "day_in": 5,
+   "day_out": 89,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 3,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:16:13Z",
+   "day_in": 5,
+   "day_out": 89,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 2,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:16:22Z",
+   "day_in": 5,
+   "day_out": 89,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 3,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:26:33Z",
+   "day_in": 5,
+   "day_out": 89,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 2,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:26:43Z",
+   "day_in": 5,
+   "day_out": 89,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 3,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:34:11Z",
+   "day_in": 5,
+   "day_out": 89,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 2,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:34:20Z",
+   "day_in": 5,
+   "day_out": 89,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 3,
+   "sla": 0.0,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:41:19Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 53,
+   "week_out": 192,
+   "week_balance": 139,
+   "open": 3,
+   "sla": 0.333,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:41:28Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 53,
+   "week_out": 192,
+   "week_balance": 139,
+   "open": 4,
+   "sla": 0.25,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:49:40Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 52,
+   "week_out": 192,
+   "week_balance": 140,
+   "open": 3,
+   "sla": 0.333,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:49:50Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 52,
+   "week_out": 192,
+   "week_balance": 140,
+   "open": 4,
+   "sla": 0.25,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:57:52Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 52,
+   "week_out": 192,
+   "week_balance": 140,
+   "open": 3,
+   "sla": 0.333,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T13:58:02Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 52,
+   "week_out": 192,
+   "week_balance": 140,
+   "open": 4,
+   "sla": 0.25,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:05:45Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 52,
+   "week_out": 192,
+   "week_balance": 140,
+   "open": 3,
+   "sla": 0.333,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:06:02Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 52,
+   "week_out": 192,
+   "week_balance": 140,
+   "open": 4,
+   "sla": 0.25,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:18:08Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 52,
+   "week_out": 192,
+   "week_balance": 140,
+   "open": 3,
+   "sla": 0.333,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:18:19Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 52,
+   "week_out": 192,
+   "week_balance": 140,
+   "open": 4,
+   "sla": 0.25,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:24:29Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 52,
+   "week_out": 192,
+   "week_balance": 140,
+   "open": 3,
+   "sla": 0.333,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:24:38Z",
+   "day_in": 6,
+   "day_out": 91,
+   "week_in": 52,
+   "week_out": 192,
+   "week_balance": 140,
+   "open": 4,
+   "sla": 0.25,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:36:57Z",
+   "day_in": 4,
+   "day_out": 92,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 3,
+   "sla": 0.333,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:37:09Z",
+   "day_in": 4,
+   "day_out": 92,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 4,
+   "sla": 0.25,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:46:53Z",
+   "day_in": 4,
+   "day_out": 88,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 3,
+   "sla": 0.333,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:47:03Z",
+   "day_in": 4,
+   "day_out": 88,
+   "week_in": 52,
+   "week_out": 191,
+   "week_balance": 139,
+   "open": 4,
+   "sla": 0.25,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:57:50Z",
+   "day_in": 4,
+   "day_out": 88,
+   "week_in": 49,
+   "week_out": 191,
+   "week_balance": 142,
+   "open": 3,
+   "sla": 0.333,
+   "tipped": true
+  },
+  {
+   "at": "2026-12-30T14:58:00Z",
+   "day_in": 4,
+   "day_out": 88,
+   "week_in": 49,
+   "week_out": 191,
+   "week_balance": 142,
+   "open": 4,
+   "sla": 0.25,
    "tipped": true
   }
  ]
