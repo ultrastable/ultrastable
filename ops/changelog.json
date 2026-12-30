@@ -9,12 +9,42 @@
   "external": "a signal from outside (scout finding, funder reply, competitor change)"
  },
  "counts_by_origin": {
-  "agent": 136,
+  "agent": 137,
   "loop": 16,
   "owner": 45,
-  "system": 3
+  "system": 2
  },
  "entries": [
+  {
+   "id": "pv-33a2e9262558",
+   "at": "2026-12-30T15:40:59Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "commit",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "ZERO-MINUTES-1: worker merged #5983",
+   "affected": [
+    "ops"
+   ],
+   "effect": "kept"
+  },
+  {
+   "id": "pv-cb15a854ecff",
+   "at": "2026-12-30T15:40:56Z",
+   "tenant": "ultrastable",
+   "origin": "agent",
+   "channel": "pr",
+   "actor": "claude-code",
+   "kind": "change",
+   "summary": "UI/UX manager pass: 1 front-end fix item(s) filed (#5983)",
+   "affected": [
+    "docs",
+    "doctrine",
+    "ops"
+   ],
+   "effect": "kept"
+  },
   {
    "id": "pv-de4162eb3147",
    "at": "2026-12-24T14:21:19Z",
@@ -3196,42 +3226,6 @@
     "doctrine",
     "foundation",
     "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-d7284547a69d",
-   "at": "2026-11-27T10:16:14Z",
-   "tenant": "ultrastable",
-   "origin": "agent",
-   "channel": "pr",
-   "actor": "claude-code",
-   "kind": "change",
-   "summary": "feat(deploy): read live Workers against main (R6) (#2706)",
-   "affected": [
-    ".github",
-    "doctrine",
-    "foundation",
-    "tests"
-   ],
-   "effect": "kept"
-  },
-  {
-   "id": "pv-e6a75d4771ed",
-   "at": "2026-11-27T10:12:24Z",
-   "tenant": "ultrastable",
-   "origin": "system",
-   "channel": "pr",
-   "actor": "bootstrap",
-   "kind": "change",
-   "summary": "feat(kit): render every identity file from one manifest; deploy button builds from the repo root (REPO-CONFORM-2 1/3) (#2702)",
-   "affected": [
-    ".github",
-    "docs",
-    "doctrine",
-    "foundation",
-    "sbom.cdx.json",
-    "seed"
    ],
    "effect": "kept"
   }
