@@ -27,3 +27,4 @@
 {"at": "2026-12-25T20:34:27Z", "id": "paper:beer-vsm-1972:3of3:2026-12-25", "paper": "beer-vsm-1972", "state": "3of3", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
 {"at": "2026-12-26T19:25:59Z", "id": "paper:powers-1973:1of2:2026-12-26", "paper": "powers-1973", "state": "1of2", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
 {"at": "2026-12-29T00:12:41Z", "id": "paper:second-loop-2026:2of5:2026-12-29", "paper": "second-loop-2026", "state": "2of5", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
+{"at": "2026-12-30T21:25:22Z", "id": "paper:perez-lopez-1974:3of7:2026-12-30", "paper": "perez-lopez-1974", "state": "3of7", "channels": ["bluesky", "mastodon", "linkedin"], "prediction": "social_referrals_7d >= 1 within 168 h"}
