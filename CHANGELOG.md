@@ -6,6 +6,13 @@ All notable changes, in the Keep a Changelog 1.1 format; versions follow Semanti
 
 ## [Unreleased]
 
+## [0.5.14] - 2026-12-31
+
+### Changed
+
+- ZERO-MINUTES-1: worker merged #5983
+- UI/UX manager pass: 1 front-end fix item(s) filed (#5983)
+
 ## [0.5.13] - 2026-12-25
 
 ### Changed
