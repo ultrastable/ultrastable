@@ -1,1 +1,6 @@
-{}
+{
+ "funding-manager": 1.25,
+ "operations": 1.25,
+ "project-manager": 1.25,
+ "uiux-manager": 0.75
+}

@@ -1,6 +1,6 @@
 {
  "rule": "FLEET-MAP-1",
- "at": "2026-12-03T07:58:49Z",
+ "at": "2026-11-26T16:51:45Z",
  "repos": {
   "ultrastable/ultrastable": {
    "status": "not-a-copy",
@@ -21,8 +21,8 @@
   "ultrastable/second-tenant": {
    "status": "drifted",
    "how": "github",
-   "differ": 135,
-   "missing": 164,
+   "differ": 80,
+   "missing": 111,
    "extra": 0,
    "notes": [
     "ultrastable.lock.json is missing: the kernel sync treats every changed file as a local edit and updates nothing"
@@ -47,24 +47,20 @@
    "notes": []
   },
   "ultrastable/practical-solutions": {
-   "status": "drifted",
+   "status": "equal",
    "how": "github",
    "differ": 0,
    "missing": 0,
    "extra": 0,
-   "notes": [
-    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
-   ]
+   "notes": []
   },
   "ultrastable/unlearn": {
    "status": "drifted",
    "how": "github",
-   "differ": 2,
+   "differ": 1,
    "missing": 0,
    "extra": 0,
-   "notes": [
-    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
-   ]
+   "notes": []
   },
   "ultrastable/what-works": {
    "status": "drifted",
@@ -72,9 +68,7 @@
    "differ": 1,
    "missing": 0,
    "extra": 0,
-   "notes": [
-    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
-   ]
+   "notes": []
   },
   "ultrastable/replication-ledger": {
    "status": "drifted",
@@ -82,9 +76,7 @@
    "differ": 1,
    "missing": 0,
    "extra": 0,
-   "notes": [
-    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
-   ]
+   "notes": []
   },
   "ultrastable/base-rates": {
    "status": "drifted",
@@ -92,9 +84,7 @@
    "differ": 1,
    "missing": 0,
    "extra": 0,
-   "notes": [
-    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
-   ]
+   "notes": []
   },
   "ultrastable/did-it-work": {
    "status": "drifted",
@@ -102,9 +92,7 @@
    "differ": 1,
    "missing": 0,
    "extra": 0,
-   "notes": [
-    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
-   ]
+   "notes": []
   },
   "ultrastable/open-questions": {
    "status": "drifted",
@@ -112,9 +100,7 @@
    "differ": 1,
    "missing": 0,
    "extra": 0,
-   "notes": [
-    "the manifest's identity differs from the map's row; run fleetmap --gen --apply"
-   ]
+   "notes": []
   }
  }
 }

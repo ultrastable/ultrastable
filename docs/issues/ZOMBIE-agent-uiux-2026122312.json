@@ -1,0 +1,11 @@
+{
+  "id": "ZOMBIE-agent-uiux-2026122312",
+  "title": "ZOMBIE-agent-uiux-2026122312: finish or retire agent/uiux-2026122312",
+  "body": "**Owner:** operations\n**Trigger:** session idle 1.5 h (ttl 0.17 h)\n**Status:** open\n\nBranch `agent/uiux-2026122312` at 8733ddf3a2 has work main lacks and no live session. Finish it, or supersede it with evidence. Closing probe: `git rev-list --count origin/main..parked/agent/uiux-2026122312` is 0 or the work is merged. The reaper parked the branch as parked/agent/uiux-2026122312; the sha above holds the work.",
+  "labels": [
+    "role:operations",
+    "ws:sessions"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}

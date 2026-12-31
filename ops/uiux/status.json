@@ -1,19 +1,16 @@
 {
- "at": "2026-12-30T13:05:15Z",
- "audit_at": "2026-12-30T13:04:58.702Z",
+ "at": "2026-11-21T15:19:35Z",
+ "audit_at": "2026-11-17T18:46:57.420Z",
  "audit_fresh": true,
  "audit_mode": "offline",
- "by_kind": {
-  "performance": 1,
-  "visual-drift": 52
- },
+ "by_kind": {},
  "experiments": [],
  "findings_blocking": 0,
- "findings_total": 53,
+ "findings_total": 0,
  "happy_path_pass_share": 1.0,
- "pages": 26,
+ "pages": 22,
  "paths": {},
  "unmeasured": [
-  "analytics: no CLOUDFLARE_API_TOKEN, funnels and experiments not read"
+  "analytics: HTTPError HTTP Error 403: Forbidden"
  ]
 }

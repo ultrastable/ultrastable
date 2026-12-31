@@ -1,0 +1,11 @@
+{
+  "id": "ZOMBIE-agent-q-recur-af074f2249-q-recur-af074f2249-quot",
+  "title": "ZOMBIE-agent-q-recur-af074f2249-q-recur-af074f2249-quot: finish or retire agent/Q-RECUR-af074f2249-q-recur-af074f2249-quota-governor-recurr",
+  "body": "**Owner:** operations\n**Trigger:** session idle 0.9 h (ttl 0.17 h)\n**Status:** open\n\nBranch `agent/Q-RECUR-af074f2249-q-recur-af074f2249-quota-governor-recurr` at 7019c2d46f has work main lacks and no live session. Finish it, or supersede it with evidence. Closing probe: `git rev-list --count origin/main..parked/agent/Q-RECUR-af074f2249-q-recur-af074f2249-quota-governor-recurr` is 0 or the work is merged. The reaper parked the branch as parked/agent/Q-RECUR-af074f2249-q-recur-af074f2249-quota-governor-recurr; the sha above holds the work.",
+  "labels": [
+    "role:operations",
+    "ws:sessions"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}
