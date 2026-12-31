@@ -1068,6 +1068,18 @@
    "status": "open",
    "cadence_ticks": 144,
    "probe": "grep:foundation/failmine.py::def probe"
+  },
+  {
+   "id": "fm-discovered-81e4ddedd7",
+   "trigger": "clock measured ed no cloudflare api token on this host and no health route",
+   "symptom": "3 events of class credential",
+   "blast_radius": "unknown until remediated",
+   "detection": "python3 -m foundation failmine --probe 81e4ddedd7",
+   "root_cause": "a credential lapses with no renewal probe ahead of expiry",
+   "remediation": "fix in foundation/credwatch.py, seed/worker/src/auth/; the probe passes when the signature is quiet 7 days",
+   "status": "open",
+   "cadence_ticks": 144,
+   "probe": "grep:foundation/failmine.py::def probe"
   }
  ],
  "controls": [

@@ -1454,6 +1454,23 @@
    "root_cause": "unclassified recurring failure",
    "owner": "operations",
    "remedy": "Remove the cause in foundation/failmine.py; seen in audit-temporal-drift-2026-12-21T13:47:32Z, audit-temporal-drift-2026-12-22T13:14:15Z, audit-temporal-drift-2026-12-23T12:57:43Z"
+  },
+  {
+   "id": "discovered-81e4ddedd7",
+   "failure_mode": "fm-discovered-81e4ddedd7",
+   "kind": "command",
+   "run": [
+    "python3",
+    "-m",
+    "foundation",
+    "failmine",
+    "--probe",
+    "81e4ddedd7"
+   ],
+   "timeout": 60,
+   "root_cause": "a credential lapses with no renewal probe ahead of expiry",
+   "owner": "operations",
+   "remedy": "Remove the cause in foundation/credwatch.py, seed/worker/src/auth/; seen in audit-clock-measured-2026-11-26T16:03:02Z, audit-clock-measured-2026-12-26T12:18:37Z, audit-clock-measured-2026-12-30T13:33:22Z"
   }
  ]
 }
