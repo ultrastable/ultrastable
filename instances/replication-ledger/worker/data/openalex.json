@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-30T13:10:00.698Z",
+ "generated_at": "2026-12-31T13:28:39.874Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6910,
+   "cited_by_count": 6918,
    "works": [
     {
      "id": "https://openalex.org/W7255101336",
@@ -165,7 +165,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2235,
+   "cited_by_count": 2236,
    "works": [
     {
      "id": "https://openalex.org/W7250733457",
@@ -629,7 +629,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 44204,
+   "cited_by_count": 44253,
    "works": [
     {
      "id": "https://openalex.org/W7255032048",
@@ -783,7 +783,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 23363,
+   "cited_by_count": 23384,
    "works": [
     {
      "id": "https://openalex.org/W7254013674",
@@ -935,7 +935,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4620,
+   "cited_by_count": 4638,
    "works": [
     {
      "id": "https://openalex.org/W7255072845",
@@ -1100,7 +1100,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1615,
+   "cited_by_count": 1616,
    "works": [
     {
      "id": "https://openalex.org/W7223784508",
@@ -1165,6 +1165,20 @@
      ],
      "venue": "Economics Letters",
      "abstract": "This paper examines whether children’s time preferences independently predict academic achievement using matched incentivized measures for parents and children linked to standardized mathematics performance. Reduced-form regressions replicate prior findings that more patient children perform better academically. However, once parental time preferences are included, children’s patience no longer predicts achievement, while parental patience remains strongly significant across specifications. These results suggest that previously documented links between children’s time preferences and academic performance may reflect intergenerational behavioral transmission or household inputs rather than child-specific traits. The findings highlight the importance of jointly modeling parent and child characteristics when studying non-cognitive skill formation."
+    },
+    {
+     "id": "https://openalex.org/W7255339682",
+     "doi": null,
+     "title": "Predicting University Dropouts: Evidence on the Value of Student Expectations and Motivation",
+     "publication_year": 2026,
+     "authors": [
+      "Thomas Frank Epper",
+      "Kristoffer Ibsen",
+      "Alexander K. Koch",
+      "Julia Nafziger"
+     ],
+     "venue": "RePEc: Research Papers in Economics",
+     "abstract": "University dropout is costly, making it a policy priority to identify factors that predict dropout. Using a survey experiment with incoming first-year students linked to long-run administrative outcomes, we assess which information improves dropout prediction beyond standard university records. A small number of targeted, study-specific survey items - especially motivation and expectations about degree completion - substantially improve predictive performance. By contrast, widely used measures of general preferences and traits (such as grit and self-control) add little incremental value - a result that we qualitatively replicate in a large population. Our findings suggest inexpensive, scalable ways to improve dropout predictions."
     },
     {
      "id": "https://openalex.org/W7214842462",
@@ -1241,19 +1255,6 @@
      ],
      "venue": "Routledge eBooks",
      "abstract": "The phrase “What Works in Character Education” has a hallowed place in the history of the science of character education. The first report using the phrase appeared in 2005, summarizing the first large-scale effort to evaluate the efficacy of character education programs. Its primacy afforded it an outsized role in subsequent work. It suggested guidelines for defining the boundaries of character education research; and identified a set of features that were common among effective programs, providing the basis for the PRIMED model discussed elsewhere in this text. After a description of that original project, we summarize systematic reviews and meta-analyses inspired by What Works, though we note that the focus has shifted to “Does character education work?” This is in keeping with the growing popularity of meta-analysis as a synthetic strategy in the years since What Works. Stronger research on this question consistently suggests a significant, though small effect, consistent with prior reviews of social-emotional skills training programs. Unfortunately, these reviews have not added much to the original report in terms of clear identification of factors that contribute to success. In part, this may be due to the infrequency of replication studies in this literature."
-    },
-    {
-     "id": "https://openalex.org/W4388914280",
-     "doi": "https://doi.org/10.1098/rsos.221328",
-     "title": "Null regions: a unified conceptual framework for statistical inference",
-     "publication_year": 2023,
-     "authors": [
-      "Adam Herschel Smiley",
-      "Jessica J. Glazier",
-      "Yuichi Shoda"
-     ],
-     "venue": "Royal Society Open Science",
-     "abstract": "Ruling out the possibility that there is absolutely no effect or association between variables may be a good first step, but it is rarely the ultimate goal of science. Yet that is the only inference provided by traditional null hypothesis significance testing (NHST), which has been a mainstay of many scientific fields. Reliance on NHST also makes it difficult to define what it means to replicate a finding, and leads to an uncomfortable quandary in which increasing precision in data reduces researchers' ability to perform theory falsification. To solve these problems, in recent years several alternatives to traditional NHST have been proposed. However, each new test is described using its own terminology and practiced in different fields. We describe a simple, unified framework for conceptualizing all these tests so that it is not necessary to learn them separately. Moreover, the framework allows researchers to conduct any of these tests by asking just one question: is the confidence interval entirely outside the null region(s)? This framework may also help researchers choose the test(s) that best answers their research question when simply ruling out 'no effect at all' is not enough."
     }
    ]
   },
@@ -1261,7 +1262,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6775,
+   "cited_by_count": 6777,
    "works": [
     {
      "id": "https://openalex.org/W7251839079",
@@ -1595,7 +1596,7 @@
    "doi": "10.1038/290201a0",
    "openalex": "https://openalex.org/W2004794022",
    "is_retracted": false,
-   "cited_by_count": 1729,
+   "cited_by_count": 1730,
    "works": [
     {
      "id": "https://openalex.org/W4389861075",
@@ -1945,7 +1946,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7106,
+   "cited_by_count": 7107,
    "works": [
     {
      "id": "https://openalex.org/W7225778501",
@@ -2132,7 +2133,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5618,
+   "cited_by_count": 5620,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2313,7 +2314,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11757,
+   "cited_by_count": 11761,
    "works": [
     {
      "id": "https://openalex.org/W7124280456",
@@ -2348,6 +2349,23 @@
      ],
      "venue": "Acta Clinica Belgica",
      "abstract": "BACKGROUND: Oseltamivir is the most widely prescribed antiviral for influenza and, during the COVID-19 pandemic, was administered empirically to very large numbers of patients with undifferentiated viral pneumonia. Its effect on hard clinical outcomes in severe disease remains contested, because the randomised evidence base was generated almost entirely in ambulatory, uncomplicated illness while the severe-disease evidence is dominated by observational data vulnerable to confounding by indication and time-dependent bias. OBJECTIVES: To systematically appraise the evidence published over the last two decades on the effect of oseltamivir on mortality, need for and duration of organ support, length of stay, and time to clinical improvement in adults and children with severe viral pneumonia caused by influenza virus or SARS-CoV-2, and to determine whether the observed effects reach thresholds of clinical, rather than merely statistical, significance. METHODS: A systematic review was conducted according to PRISMA 2020. MEDLINE was searched through PubMed from 2006 to October 2026 using three complementary strategies, including a controlled-vocabulary sensitivity search added at revision, and ClinicalTrials.gov was searched for registered trials. Randomised controlled trials, systematic reviews, meta-analyses, network meta-analyses and large multicentre cohorts were prioritised. Risk of bias was assessed independently by two authors with the Cochrane RoB 2 tool for randomised trials and ROBINS-I for non-randomised studies. Certainty of evidence was rated using GRADE. Evidence was summarised separately for patients hospitalised with influenza, those with confirmed pneumonia and those who were critically ill. Clinical significance was interpreted against outcome-specific minimal clinically important difference thresholds expressed in natural units. RESULTS: A total of 129 reports were included: 75 from the original searches and 54 from the revision search. Randomised evidence in hospitalised, severely ill patients remains sparse: eight trials totalling approximately 1400 participants underpin the most recent network meta-analysis, and no adequately powered placebo-controlled trial of oseltamivir has ever been completed in influenza pneumonia requiring organ support. A pragmatic open-label trial in 1107 adults hospitalised with lower respiratory tract infection found no reduction in clinical failure when oseltamivir was started a median of six days after illness onset. Against placebo or standard care, oseltamivir may shorten hospitalisation in severe seasonal influenza, but effects on mortality are very uncertain. Doubling or tripling the dose confers no additional clinical or virological benefit. Large individual-participant-data meta-analyses of hospitalised patients report a mortality reduction associated with neuraminidase inhibitor treatment, with the largest signal when treatment begins within 48 hours of symptom onset. Analyses that model treatment as a time-dependent exposure, or that emulate a target trial, give smaller estimates, ranging from no effect to an absolute reduction of 1.8 percentage points. Certainty is therefore low for a small mortality benefit and very low for the body of observational evidence as a whole. Shorter hospital stay, by roughly one to three days, is consistent across meta-analysis and competing-risk analyses (low certainty). Benefit appears smaller, or absent, for influenza B. In COVID-19, there is no evidence of a survival benefit - which is not the same as evidence of no benefit - and no biologically plausible antiviral mechanism against SARS-CoV-2; its widespread empirical use represents avoidable polypharmacy except where influenza co-infection is plausible. CONCLUSIONS: Early oseltamivir remains a reasonable, low-cost, guideline-supported component of care in suspected or confirmed severe influenza, but the most credible estimate of its effect on mortality is small and close to the threshold o"
+    },
+    {
+     "id": "https://openalex.org/W7255244588",
+     "doi": "https://doi.org/10.1016/j.antiviral.2026.106603",
+     "title": "Cinacalcet Is an Orally Available Broad-Spectrum Inhibitor of Coronaviruses",
+     "publication_year": 2026,
+     "authors": [
+      "Tiefeng Xu",
+      "Yanxi Ji",
+      "Siyao Huang",
+      "Cuishan Zhong",
+      "Sidi Yang",
+      "Kun Li",
+      "Yingmei Wang"
+     ],
+     "venue": "Antiviral Research",
+     "abstract": ""
     },
     {
      "id": "https://openalex.org/W7171489707",
@@ -2467,17 +2485,6 @@
      ],
      "venue": "Elsevier eBooks",
      "abstract": ""
-    },
-    {
-     "id": "https://openalex.org/W7212224219",
-     "doi": "https://doi.org/10.1002/9781394326259.ch8",
-     "title": "Peptidomimetic SARS‐CoV ‐2 Main Protease Inhibitors",
-     "publication_year": 2026,
-     "authors": [
-      "Andrea Trabocchi"
-     ],
-     "venue": "Wiley eBooks",
-     "abstract": "COVID-19 has been a pandemic disease caused by severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) and responsible for about 700 million infections and 7 million deaths worldwide. Although the introduction of vaccines has made it possible to end the onset of serious cases among people infected, the implementation of therapies was required to complement vaccine strategies, especially for immunosuppressed or unvaccinated patients as a vulnerable target especially with respect to new variants of SARS-CoV-2 continuing to develop. In this context, the protease Mpro (or 3CLpro) is one of the best-studied drug targets among coronaviruses. This enzyme is essential for processing polyproteins translated by viral RNA; thus, the inhibition of the activity of this enzyme leads to the blocking of viral replication. Accordingly, a wide number of compounds were reported over the last few years as both covalent and non-covalent inhibitors, the former characterized by the use of “warheads” to bind to Cys145 of the catalytic dyad. This strategy proved a successful approach, as demonstrated by the approval of Paxlovid targeting Mpro with nirmatrelvir as a peptidomimetic protease inhibitor containing a nitrile group as the warhead. Efforts in developing novel inhibitors and degraders are ongoing with a particular focus on new variants of SARS-CoV-2."
     }
    ]
   },
@@ -2485,8 +2492,19 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4590,
+   "cited_by_count": 4596,
    "works": [
+    {
+     "id": "https://openalex.org/W7255044734",
+     "doi": "https://doi.org/10.5281/zenodo.25747276",
+     "title": "Does a low debt ratio mean fiscal discipline? Fiscal reaction functions and sovereign debt sustainability in Vietnam and the Philippines, 1996–2024",
+     "publication_year": 2026,
+     "authors": [
+      "Junchen Li"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "Vietnam's general government debt stood at 33 per cent of GDP in 2024 against 57 per cent in the Philippines, and the standard reading of this gap is that Vietnamese fiscal policy has been the more prudent of the two. This paper tests that reading rather than restating it. Using annual data from 1996 to 2024, a nine-country Asian panel and a Monte Carlo power analysis, I show that the conventional test cannot support the inference: with 24 to 29 annual observations the reaction coefficient is detectable only above 0.11 to 0.14, several times the values the literature reports. A conditional error-correction framework does separate the cases, but the contrast is one of identification as much as of behaviour. Across sixteen specifications the Philippine debt term is significant in every one and implies a long-run coefficient between 0.19 and 0.42; the Vietnamese term is no smaller, but its long-run coefficient ranges from −0.80 to +1.09 with a standard error of up to 3.5, so the data identify a Philippine reaction and cannot bound a Vietnamese one. The Philippine reaction has also weakened since 2013. A debt-dynamics decomposition explains the Vietnamese outcome: the interest-growth differential contributed −3.2 percentage points of GDP a year against primary deficits of 1.2, whereas the Philippines ran surpluses of 0.9 against a differential of −1.5. Over 5,000 simulated paths, the probability that Philippine debt exceeds 70 per cent of GDP by 2035 is 16 per cent, against 0.3 per cent. Vietnam's fiscal space is real but conditional: it rests on a growth dividend that is already narrowing, not on demonstrated fiscal discipline. Files: the paper (PDF, 30 pp.) and the replication package (replication_package.zip, 11 files), containing the data build, the estimation and robustness scripts, the two data snapshots and a README. The data-and-code note in the paper cites this record."
+    },
     {
      "id": "https://openalex.org/W7215108259",
      "doi": "https://doi.org/10.51952/9781529244618.ch006",
@@ -2618,17 +2636,6 @@
      ],
      "venue": "Journal of Economic Studies",
      "abstract": "Purpose The research questions to be answered by this meta-analysis are as follows: What is the average effect in the literature of an increase in debt on a country’s economic growth? Is the direction of this link positive, negative or zero? Is there, and to what extent, a certain degree of heterogeneity in the results of the studies analyzed? If heterogeneity exists, what influences it? Is there publication bias in this area of research? If so, in which direction? Design/methodology/approach The methodology employed in the development of a meta-analysis of the literature regarding the debt–growth relationship is based on the seminal paper by Stanley and Jarrell (2005). In this research, we endeavor to adhere as closely as possible to the reporting guidelines established by the Meta-Analysis of Economics Research Network (MAER-Net) (Stanley et al. (2013)), which have been recently updated by Havránek et al. (2020). Therefore, we will first define the effect size and describe the coding phase of the studies. Subsequently, we will present the forest plot and analyze publication bias. The theoretical model adopted will be introduced, and the results concerning the analysis with fixed effects, random effects and the moderator analysis will be shown. Finally, several meta-regressions will be estimated. Additional material can be found in online Appendix. Findings First, with regard to publication bias, the analysis indicated a positive asymmetry of the funnel plot, which led to an over-representation of studies with positive effect sizes. The estimated average effect size, as determined by this analysis, is situated between −0.5 and −0.9. Additionally, the substantial prevalence of p-values below 0.05, as evidenced by the three-parameter selection model and the p-curve analysis, indicates the presence of publication bias. Statistically significant results at the 95% level are more likely to be published than results with p-values exceeding the 0.05 threshold. The mean effect size is −0.2 in the multi-level analysis, while it is slightly larger in absolute terms in the analysis of the entire sample and zero in the reduced sample (where the average PCC for each study is considered). Heterogeneity is a prominent feature of the data, with differences observed both within and between studies. The within-study variability is more pronounced than the between-study variability. Heterogeneity persists when moderators are analyzed. Among these, the moderators that lower the level of heterogeneity and thus explain the different estimates across studies are region, income and development level, the variables used as proxies and the methodology used. Originality/value First, the paper sets out to quantify the debt–growth nexus, using all the relevant literature. In the most recent crises, policymakers have taken expansive fiscal policy measures to stimulate the economy. Many academics concur with this approach. Given the limited spending capacity of some economies, new debt instruments have been adopted, for example, in Europe, to finance NRRPs. It is therefore of great interest to ascertain the extent to which new debt issuance is correlated with higher economic growth and to examine how this correlation varies over time and across different geographical locations. The meta-analysis by Heimberger (2023) primarily focuses on the nonlinearities of this relationship, which we do not rule out characterizing. In contrast, here we propose the first comprehensive meta-analysis on the linear relationship between public debt and growth. Furthermore, this study introduces the use of the partial correlation coefficient (PCC) as an effect size. This is the inaugural study of this coefficient in the context of the debt–growth relationship, and it offers several advantages. Indeed, the variable employed is unitless, thereby facilitating the comparison of studies conducted with disparate methodologies, samples and numbers of regressors. Nevertheless, our est"
-    },
-    {
-     "id": "https://openalex.org/W4391908533",
-     "doi": "https://doi.org/10.1162/posc_a_00627",
-     "title": "Conflicting Results and Statistical Malleability: Embracing Pluralism of Empirical Results",
-     "publication_year": 2024,
-     "authors": [
-      "Mariusz Maziarz"
-     ],
-     "venue": "Perspectives on Science",
-     "abstract": "Conflicting results undermine making inferences from the empirical literature. So far, the replication crisis is mainly seen as resulting from honest errors and questionable research practices such as p-hacking or the base-rate fallacy. I discuss the malleability (researcher degrees of freedom) of quantitative research and argue that conflicting results can emerge from two studies using different but plausible designs (e.g., eligibility criteria, operationalization of concepts, outcome measures) and statistical methods. I also explore how the choices regarding study design and statistical techniques bias results in a way that makes them more or less relevant for a given policy or clinical question."
     }
    ]
   },
@@ -2636,7 +2643,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2393,
+   "cited_by_count": 2396,
    "works": [
     {
      "id": "https://openalex.org/W7253979603",
@@ -2787,7 +2794,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2794,
+   "cited_by_count": 2795,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2947,7 +2954,7 @@
    "doi": "10.1016/0022-0728(89)80006-3",
    "openalex": "https://openalex.org/W2131132747",
    "is_retracted": false,
-   "cited_by_count": 1482,
+   "cited_by_count": 1484,
    "works": [
     {
      "id": "https://openalex.org/W7240081104",
@@ -3107,7 +3114,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 18350,
+   "cited_by_count": 18356,
    "works": [
     {
      "id": "https://openalex.org/W7254183307",
@@ -3547,7 +3554,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 53435,
+   "cited_by_count": 53497,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3560,6 +3567,40 @@
      ],
      "venue": "Pharmacognosy Research",
      "abstract": "Background: Dengue virus Non-Structural Protein 1 (NS1) is a multifunctional glycoprotein and an important target for therapeutic and diagnostic research, as it participates in viral replication, immune evasion and pathogenesis. Objectives: The objective of this study was to characterize the structural and physicochemical properties of the Dengue Virus Serotype 2 (DENV-2) NS1 protein using an in silico approach. Materials and Methods: In silico analysis of the 380-residue NS1 sequence was performed to predict secondary structure, intrinsic disorder, membrane topology, signal peptide regions, solubility, charge distribution, fold propensity and surface physicochemical properties. Results: NS1 was predicted to adopt a β-sheet-rich architecture interspersed with α-helices and coil regions. A single N-terminal signal peptide and only limited intrinsically disordered regions were identified. Membrane topology analysis indicated a non-transmembrane protein. Solubility and electrostatic analyses identified a high predicted solubility together with discrete charged surface regions and localized hydrophobic patches that may support membrane interaction and oligomerization. Conclusion: DENV-2 NS1 is a largely ordered, membrane-associated protein whose structural features underpin its multiple biological functions. These findings provide molecular clues that may inform the future development of antiviral, vaccine and diagnostic products."
+    },
+    {
+     "id": "https://openalex.org/W4414911255",
+     "doi": "https://doi.org/10.1038/s41467-026-79724-x",
+     "title": "Diel rhythms shape marine viral community structure and activity across the host domains of life",
+     "publication_year": 2026,
+     "authors": [
+      "Muhammad Zain Ul Arifeen",
+      "Songze Chen",
+      "Xiaomeng Wang",
+      "Shuaishuai Xu",
+      "Jianchang Tao",
+      "Yanlin Zhao",
+      "Chuanlun L. Zhang"
+     ],
+     "venue": "Nature Communications",
+     "abstract": "Diel rhythms, driven by endogenous biological clocks, are fundamental to life on Earth, yet their influence on viral ecology remains largely unexplored. Here, using a bi-hourly time-series of cellular-fraction metagenomes and metatranscriptomes collected over a three-day period in Daya Bay, we characterize the rhythmic control of viral replication and activity, identifying 22,789 viral operational taxonomic units (predominantly assigned to Caudoviricetes ) and 414 giant-virus MAGs. We found significant diel fluctuations, with 14.23% of vOTUs exhibiting diel patterns in metagenomic abundance and 2.08% showing diel transcriptional activity. Beyond cyanophages, synchronous diel viral dynamics extended across major host lineages, including Pelagibacter , Marine Group II archaea, and eukaryotic protists, revealing that rhythmic viral entrainment is a widespread, multi-domain phenomenon. The transcriptional activities of diel viruses and their hosts were strongly positively correlated. Contrary to day-peaking cyanophages and pelagiphages, nucleocytoplasmic large DNA viruses showed nocturnal abundance, with transcription tightly coupled to their hosts. We further identified diel expression of viral auxiliary genes, including UV-endonuclease, peroxidase, chaperones, and early light-induced proteins, which expand the functional scope of virus-mediated diurnal adaptation. These results reveal that viruses across host domains synchronize with environmental cues to optimize replication, with implications for microbial succession and biogeochemical cycles."
+    },
+    {
+     "id": "https://openalex.org/W7138933256",
+     "doi": "https://doi.org/10.1186/s12915-026-02817-y",
+     "title": "High sequence-resolution mapping of novel ARID1A interactions using peptide arrays",
+     "publication_year": 2026,
+     "authors": [
+      "Mercedes Pardo",
+      "Chiara Marcozzi",
+      "Karen A. Lane",
+      "Fernando J. Sialana",
+      "Liudmila Shcherbakova",
+      "Zuza Kozik",
+      "Mandy S. M. Wan"
+     ],
+     "venue": "BMC Biology",
+     "abstract": "Background The canonical BRG1/BRM-associated factor (cBAF) SWItch/Sucrose Non-Fermentable (SWI/SNF) chromatin remodelling complex controls cell proliferation and fate determination by regulating chromatin accessibility and programs of gene expression, DNA damage response, replication, splicing, translation, and cell plasticity. This functional diversity stems from varied protein interactions. ARID1A is the most frequently mutated SWI/SNF subunit in cancer and scaffold of cBAF through the globular C-terminal domain. The rest of ARID1A mostly contains intrinsically disordered regions, key interaction surfaces that are notoriously difficult to study due to highly dynamic conformations. The molecular basis of ARID1A interactions remains obscure, and few have been explored functionally or mapped at an interface level. We perform a PRotein Interaction Screen on peptide MAtrix (PRISMA) to identify novel ARID1A interactions and map short linear motifs that mediate interactions at high sequence resolution. Results Our PRISMA assay recapitulates binding sites of cBAF subunits to ARID1A and detects previously described SLiM-mediated interactions. We reveal potential binding sites for direct interaction with transcriptional repressor SIN3A and confirm its role in SIN3A chromatin recruitment. We identify TOX4, CDK2 and CCNA2 as novel ARID1A interactors. Mutation of a cell cycle-regulated CDK2 phosphorylation site in ARID1A leads to altered gene expression of microtubule factors and reduced cell division. Conclusions Our study provides novel mechanistic insight into ARID1A functions and proposes a role for CDK2-dependent phosphorylation of ARID1A in the regulation of cell division, with important ramifications for cancer. Our data represents a valuable resource to further study ARID1A and SWI/SNF biology, and more broadly, to investigate sequence and structural features governing protein interactions."
     },
     {
      "id": "https://openalex.org/W7254156722",
@@ -3681,39 +3722,6 @@
      ],
      "venue": "Frontiers in Bioscience-Landmark",
      "abstract": "BACKGROUND: KIT Asp816-to-Val substitution (D816V) is an activation-loop mutation that drives ligand-independent mast/stem cell growth factor receptor Kit (c-Kit) signaling and clinically important resistance to imatinib. We investigated whether mutation-associated changes in local interactions and predicted vibrational entropy are consistent with a rigidification-centered conformational model rather than with generalized activation-loop flexibility. METHODS: The inactive c-Kit kinase-domain structure was used for D816V mutation modeling, DynaMut vibrational-entropy mapping, AutoDock Vina docking of imatinib and dasatinib, IUPred2A/DisEMBL disorder prediction, exploratory High Ambiguity Driven protein-protein DOCKing (HADDOCK)/PROtein binDIng enerGY prediction (PRODIGY) kinase-domain interface modeling, and computational analysis of selected substitutions. Exploratory molecular dynamics trajectories were excluded from inferential analysis because independent replicate sampling and convergence evidence were unavailable. RESULTS: D816V was predicted to replace an Asp816-centered polar interaction network with a Val816-centered packing arrangement involving Asn819 and to reduce predicted vibrational entropy across the activation loop, selected N-lobe regulatory segments, and a juxtamembrane-proximal region. Imatinib- and dasatinib-compatible poses remained geometrically possible in both receptor models, with modest shifts in the top-ranked Vina scores of 0.8 kcal mol-1 for imatinib and 0.5 kcal mol-1 for dasatinib. Sequence-based disorder prediction retained a local disorder-prone segment near residue 816. Exploratory kinase-domain interface modeling indicated relative compatibility among the sampled complexes, while analysis of the 11 documented substitutions identified contrasting predicted stability-flexibility patterns at D816 and N819. CONCLUSIONS: The combined calculations support a testable model in which D816V-associated local structural rewiring and predicted vibrational-entropy loss may bias the kinase toward a more constrained active-like ensemble and thereby contribute to imatinib resistance. Direct testing will require replicated explicit-solvent and enhanced-sampling simulations, structural or biophysical measurements of dynamics, and biochemical and cellular inhibitor-response experiments."
-    },
-    {
-     "id": "https://openalex.org/W7169792371",
-     "doi": "https://doi.org/10.1016/j.foodchem.2026.152761",
-     "title": "Characterization of an Aquirhabdus parva lipase from sequence-network screening and ethyl ester profiles in milk and butter models",
-     "publication_year": 2026,
-     "authors": [
-      "Jae Woong Choi",
-      "Seong-Jin Jeong",
-      "Min Yoo",
-      "Jung-Ung An",
-      "Jang‐Eun Lee",
-      "Young Kyoung Rhee"
-     ],
-     "venue": "Food Chemistry",
-     "abstract": "Short- and medium-chain ethyl esters contribute fruity notes to dairy aroma, but enzymes modulating them are understudied. Of 22 accessible bacterial lipase constructs (21 unique proteins; 12 network- and CatPred-prioritized), AQPA_Lip from Aquirhabdus parva was the most active of 13 evaluable constructs in p-nitrophenyl palmitate (pNPP) screening. In technical replicates of one preparation, AQPA_Lip peaked at pH 7 within a pH 5-8 window, showed short-term activity up to 80 °C but retained only 7% after 30 min at 50 °C, and released most glycerol from C8/C12 triacylglycerols; fixed-time pNPP rates did not saturate up to 0.70 mM. In milk and butter-emulsion models (2% ethanol) dosed at equal 30 °C pNPP activity, the AQPA_Lip preparation was associated with higher relative headspace signals of C4-C10 ethyl esters (identities supported by replacement-column standards; milk ethyl hexanoate tentative) than Candida rugosa lipase. Vehicle, co-purified, or microbial contributions were not excluded; sensory validation is pending."
-    },
-    {
-     "id": "https://openalex.org/W7252824474",
-     "doi": "https://doi.org/10.64898/2026.12.17.774732",
-     "title": "A Large-Scale Experimental Benchmark of Open-Source Generative Antibody Design Methods",
-     "publication_year": 2026,
-     "authors": [
-      "Samuel Sledzieski",
-      "Assel Ismoldayeva",
-      "Nathan J. Robertson",
-      "Ezra Erives",
-      "Nicholas Larus-Stone",
-      "Ashu Singhal",
-      "Bowen Jing"
-     ],
-     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
-     "abstract": "Generative antibody design methods have proliferated, but comparisons of experimental hit rates are confounded by differences in targets, compute budgets, and binding assays, making community assessment of progress difficult. We introduce a wet-lab benchmark that compares six open-source antibody design methods on the shared task of designing nanobodies against 17 therapeutic targets. We matched the computational and experimental conditions and tested up to 24 designs per panel via surface plasmon resonance (SPR). Of 2,445 designs, 178 bind, with a median apparent KD of 310 nM. The best methods yield binders for up to 15 of the 17 targets and attain per-design success rates up to 13.8%. Across methods, mean ipTM from an independent cofolding model correlates with per-design success rates (r = 0.78) and the fraction of targets with a binder (r = 0.92). We also examined the effects of panel selection on framework usage and sequence diversity, the predicted epitope coverage of binders, and differences in sequence and interface properties between designed and natural VHHs. We release all tested sequences and their sensorgrams for community inspection and reanalysis."
     }
    ]
   },
@@ -3721,7 +3729,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17863,
+   "cited_by_count": 17875,
    "works": [
     {
      "id": "https://openalex.org/W7254867224",
@@ -4018,7 +4026,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 910,
+   "cited_by_count": 912,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4199,7 +4207,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 524,
+   "cited_by_count": 525,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
@@ -4307,7 +4315,7 @@
     {
      "id": "https://openalex.org/W7255075481",
      "doi": "https://doi.org/10.1016/j.jadr.2026.101278",
-     "title": "Association Between NOVA-Defined Ultra-Processed Food Consumption and Risk of Depression: A Systematic Review and Meta-Analysis of Longitudinal Observational Studies",
+     "title": "Association between NOVA-defined ultra-processed food consumption and risk of depression: a systematic review and meta-analysis of longitudinal observational studies",
      "publication_year": 2026,
      "authors": [
       "Minjung 고민정Ko",
@@ -4496,36 +4504,174 @@
      "abstract": "The prevalence of metabolic syndrome (MetS) is increasing worldwide. This is becoming a significant public health problem. In Morocco, it is estimated that 94.3% of people aged between 18 and 69 years have at least one risk factor for non-communicable diseases. This systematic review and meta-analysis aimed to measure the overall prevalence of MetS in the Moroccan population. This systematic review included studies published up to March 20, 2024. Data were retrieved from international databases, including EMBASE, Scopus, and MEDLINE/PubMed. Searches were conducted using the keywords \"metabolic syndrome,\" \"prevalence,\" and \"Moroccan.\" The overall prevalence of MetS was calculated using a random-effects model to account for heterogeneity across studies. A total of 32 studies were conducted in Morocco, with a sample of 13 889 participants. The overall prevalence of MetS in the Moroccan population was 34.68%, with 39.66% in women and 30.51% in men. The pooled prevalence in apparently healthy individuals was 29.41%, which increased to 61.84% in patients with type 2 diabetes, 58.81% in patients with general obesity, 47.09% in patients with hypertension, and 28.29% in patients with rheumatoid arthritis. For an average age under 40 years, the pooled prevalence was 25.44%; for an average age between 40 and 50 years, the pooled prevalence was 25.52%; and for an average age of 50 years or more, the prevalence was 43.23%. The results of this study highlight the huge prevalence of MetS in the Moroccan population, with significant variations depending on the subgroups studied, diagnostic criteria used, and age group, highlighting the urgent need to develop and implement effective strategies to tackle this major public health challenge in Morocco."
     }
    ]
+  },
+  "unsatisfactory-saturation-critical-exploration-notion": {
+   "doi": "10.1177/1468794112446106",
+   "openalex": "https://openalex.org/W2010266308",
+   "is_retracted": false,
+   "cited_by_count": 3610,
+   "works": [
+    {
+     "id": "https://openalex.org/W7225892689",
+     "doi": "https://doi.org/10.1145/3830454.3846559",
+     "title": "\"It Scams In The Family:\" GenAI Voice Cloning Scams among Sighted and Families with Blind or Low Vision Members",
+     "publication_year": 2026,
+     "authors": [
+      "Filipo Sharevski",
+      "Jennifer Vander Loop"
+     ],
+     "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+     "abstract": "The usual victim in phone scams is an individual at risk of being defrauded or whose identity might be stolen. But a new scamming scheme has emerged, targeting families as victims instead - an individual at risk of being defrauded through an emergency request, voiced by a clone of a related individual whose voice identity has been non-consensually sampled. As these scams are harmful both to the well-being and individuals' true identity (voice), in addition to financial loss, we set to ''conceptually replicate'' an early exploration done by Sharevski et al. (2025) through naturalistically resembling experiences with n1=10 families involving sighted and n2=10 involving a blind or a low vision member (pairs of a 'caller' and 'callee', n=40 total). Our thematic analysis uncovered an overarching attitude of ''self-preparedness'' to withstand these scams, based on both 'intrinsic' motivation to ward off pressure to act on an emotional impulse and 'extrinsic' motivation to avoid immediate and long-term victimization. Expanding the original study's findings with the experiences of a population reliant on voice both as a medium and as an access, we draw on the resilience themes to sketch out 'user-sensitive' accessible designs against GenAI scams."
+    },
+    {
+     "id": "https://openalex.org/W3113243026",
+     "doi": "https://doi.org/10.83056/mmu.32477790",
+     "title": "On the Persuasive Power of Videogame avatars on Health-related behaviours",
+     "publication_year": 2026,
+     "authors": [
+      "Oliver James Clark"
+     ],
+     "venue": "e-space (Manchester Metropolitan University)",
+     "abstract": "Background: Avatars are representations of the self in a virtual environment. They have been used to influence behaviour and may represent a promising avenue for designing interventions to promote health-related behaviour change. Aim: To determine the extent to which a representation of the self in a videogame influences health-related behaviours. Method: In addressing the aim of the thesis, a mixed methods approach was adopted. This started with a systematic review investigating the effectiveness of various attempts at health persuasion using avatar appearance manipulation. Next, a qualitative study investigating gamers’ avatar design preferences and experiences of playing an exergame with an idealised, self-similar avatar was conducted. The quantitative phase of the thesis involved three quantitative studies investigating the existence, ambivalence, and variance of stereotypes associated with plus-sized and athletic physiques over three modalities (text, image, video); and a replication-extension of an exergame-based Proteus Effect study involving larger-bodied and ‘average’ avatars. In this latter study, a bespoke exergame was developed that used the stimuli developed in the previous studies as avatars. Results: The systematic review (Chapter 4) revealed that a small number of studies had investigated using avatars to promote health related behaviour, and a common finding was that using larger-bodied (compared with athletic) avatars in exergames resulted in reduced physical-activity. Since this was explained in terms of stereotypical behaviours, such as laziness, being assimilated into the players’ behaviour, the qualitative study (Chapter 5) explored participants’ accounts of being restricted to an athletic avatar and found that this was not always a positive experience. To explore this further, Chapter 6 investigated the stereotype structures of plus-sized and athletic bodies were both found to suggest ambivalence. Text descriptions of prototypical ‘athletic’ groups (Chapter 6), and images of virtual humans with athletic bodies (Chapter 7) were rated as more competent, more arrogant, and less friendly compared with larger-bodied examples. Negative stereotypes, such as laziness, were reflected in evaluations of larger bodied representations, but so was the potentially positive trait of affability. In Chapter 8, larger-bodied exemplars that were animated with counter-stereotypical information (running on the spot) were rated less negatively than those that were stationary. When the exemplars were used as avatars, there was no evidence for behaviour change as a function of avatar-physique in the experimental replication study (Chapter 9). Conclusion: By using methods derived from existing social psychological theories, it is possible to create representations of larger bodies that are evaluated more positively. Further, there may be negative consequences to relying on athletic-bodied avatars to encourage exercise. Although there was no strong evidence that participants behaviour was affected by the type of avatar used, an argument can be made for allowing users to explore a broader range of physiques and presenting larger-bodied characters positively as competent agents."
+    },
+    {
+     "id": "https://openalex.org/W7220796886",
+     "doi": null,
+     "title": "Toward a Methodological Framework for Analyzing Talk Show Discourse: Qualitative Analytical Model: https://doi.org/10.5281/zenodo.20712234",
+     "publication_year": 2026,
+     "authors": [
+      "Sobia Ilyas"
+     ],
+     "venue": "Annual Methodological Archive Research Review",
+     "abstract": "This paper proposes a structured and replicable methodological framework for analyzing talk show discourse, focusing on female marginalization in celebrity-centered media interactions. Althoug contemporary talk shows are marked by informality and apparent inclusivity, they function as structured environments in which power operates through subtle interactional practices. Addressing a methodological gap, the study integrates Conversation Analysis, Feminist Critical Discourse Analysis, and Co-Cultural Theory to examine both interactional organization and underlying ideological processes. The framework is demonstrated through audiovisual data from American and Pakistani talk shows, using systematic procedures of data selection, transcription, coding, and interpretation. Attention to multimodal features, including verbal and paralinguistic elements, reveals patterns of silencing, asymmetry, and representational bias. By outlining a stepwise analytical pathway, the paper offers a transferable model for examining mediated discourse and contributes to methodological development by providing tools for identifying subtle forms of gendered power in contemporary media interactions."
+    },
+    {
+     "id": "https://openalex.org/W4416170065",
+     "doi": "https://doi.org/10.2196/80721",
+     "title": "Adapted Virtual Reality Exergaming Using Off-the-Shelf Supplies for Poststroke Hemiparetic Arm Rehabilitation: Case Study",
+     "publication_year": 2025,
+     "authors": [
+      "Sadie Hare",
+      "Jason E. Vice",
+      "Mary H. Bowman",
+      "Ashley Wright",
+      "Raven Young",
+      "Mahmoud Ahmad",
+      "Maggie Logan"
+     ],
+     "venue": "JMIR Formative Research",
+     "abstract": "BACKGROUND: Virtual reality (VR) can supplement exercise therapy for poststroke upper-arm hemiparesis, but treatments have been largely limited by specialized or costly equipment, hindering replicability and generalizability. OBJECTIVE: This study examined the feasibility of using a commercially available bundle of VR supplies to improve hemiparetic arm function before and after an exergaming program in an individual post stroke. METHODS: We conducted a pre-post case study (male, aged 72 years, chronic stroke) of a 20-day VR exergaming program (1-hour session per day) using a head-mounted display (Meta Quest 2), with adaptive software (WalkinVR) to boost and adjust in-game movements. Measures of upper-arm function were performed at preintervention (day 0), midintervention (day 10), and postintervention (day 21) and included the Wolf Motor Function Test (WMFT) and Disabilities of the Arm, Shoulder, and Hand Questionnaire (DASH). Data were descriptively analyzed. RESULTS: The participant demonstrated improvement in the mean time to complete tasks of the WMFT by 70.5% (δ=11.73 s; preintervention mean time 16.63, SD 31 s; effect size=0.54) from preintervention to midintervention and 78% (δ=12.96 s; effect size=0.59) from preintervention to postintervention. WMFT mean functional ability score demonstrated an improvement of 18% (δ=0.46 points; preintervention mean score 2.67, SD 0.87 points; effect size=0.59) from preintervention to midintervention and 23% (δ=0.6 points; effect size=0.79) from preintervention to postintervention. Range of motion improved in all joints by an average of 35.64% (SD 20%) from preintervention to postintervention. DASH scores demonstrated minimal improvements across the intervention. CONCLUSIONS: VR exergaming with adaptive software could be an easy-to-adopt method for improving the functional ability of the hemiparetic arm among people post stroke. Improvements were potentially meaningful but warrant confirmation in more rigorous study designs."
+    },
+    {
+     "id": "https://openalex.org/W7126039195",
+     "doi": "https://doi.org/10.1145/3774761.3774918",
+     "title": "\"You Creep! It Really Worked!\": An Empirical Study of Telephone Scams with Cloned Familiar Voices and Trusted Caller IDs",
+     "publication_year": 2025,
+     "authors": [
+      "Filipo Sharevski",
+      "Jennifer Vander Loop",
+      "Bill Evans",
+      "Alexander Ponticello"
+     ],
+     "venue": "New Security Paradigms Workshop",
+     "abstract": "Telephone scams often attempt to defraud or steal the identity of individuals by eliciting a response to a pressing request for payments or submission of information such as social security numbers. These calls usually come from numbers that individuals have not encountered before, and the request is passed through as a pre-recorded message with a generic voice. But AI-enabled voice cloning and the ability to spoof Caller IDs have given scammers the opportunity to run schemes targeted individuals with a cloned familiar voice coming from trusted numbers. This paper reports the findings from an empirical study that replicates this scenario with 14 participants (7 pairs of family relatives of friends) to capture the experiences of receiving such a scam call and responses to it. The results of our thematic analysis show that the familiar voice, coming from a trusted number of a family relative or a friend, is highly persuasive towards deceiving the call receiver (i.e., callee) to indeed follow through with the scammer’s request. The callee, together with the caller or the participants who volunteered their voices for cloning, saw this scam working particularly in the context of family emergencies, as real-world reports have surfaced about children held for ransom, grandchildren under arrest, or relatives in car accidents. The callers and callees saw no immediate way to fend off these “family emergency scams” than for families and friends to work on “family/friend codewords” that are hard to be inferred by the scammers (and thus cloned). We discuss our findings towards the development of user-centered interventions that would facilitate the detection of a wide range of AI-enabled voice cloning scams, in addition to the suggested personal ways of scam detection."
+    },
+    {
+     "id": "https://openalex.org/W7202422072",
+     "doi": null,
+     "title": "Psychedelics in the wild: The self-administration of psychedelic substances for health and wellbeing in Aotearoa New Zealand",
+     "publication_year": 2025,
+     "authors": [
+      "Christopher Arnison"
+     ],
+     "venue": "Otago University Research Archive (University of Otago)",
+     "abstract": "Clinical trials combining psychedelic substances with psychotherapy or psychological support have shown early promise treating a number of psychological disorders. Yet the mechanisms behind this treatment are still not well understood. Meanwhile, some laypeople, spurred in part by reports of successful clinical outcomes, are self-administering these substances in uncontrolled settings with the intention of addressing health or wellbeing issues. Although this practice raises potential public health concerns, little is currently known regarding its occurrence in Aotearoa New Zealand. The aim of this thesis is twofold: to describe self-administration practices involving psychedelics in Aotearoa New Zealand, and to identify ways in which clinical models of psychedelic-assisted therapy might be enhanced or optimised. To accomplish this aim, I have taken a qualitative exploratory approach. I have interviewed individuals in Aotearoa New Zealand (n = 34) who have self-administered psychedelics for health or wellbeing reasons, and I have used these data to perform three separate analyses. In the first analysis, I generate themes from the data that map this emerging public health phenomenon. I provide a description of this practice, identifying patterns and highlighting differences in the various and diverse ways individuals hoping to improve their health or wellbeing are self-administering psychedelics in Aotearoa New Zealand. I conclude that public health responses would benefit by shifting their focus from individual decision-making to the legislative, economic, and social forces that influence and shape individual motivations and behaviour. In the second analysis, I present themes representing experiences and outcomes associated with self-administration practices that participants identified as being therapeutically salient. I argue that psychological mechanisms related to the subjective psychedelic experience may be in part responsible for positive therapeutic outcomes and that these experiences, shaped by contextual factors, are highly individualised. I identify a common characteristic underlying the majority of participants' reported experiences: their deeply personal nature, which gives the impression that the treatment is uniquely tailored to each individual. I argue that this personalisation may help explain why such diverse experiences can lead to positive therapeutic outcomes, contrasting sharply with the impersonal, standardised approaches of conventional treatments that many participants had previously rejected. I conclude that clinical models of psychedelic-assisted therapy could be optimised by leveraging relevant contextual factors to foster experiences that are closely aligned with patients’ personal understandings and experiences of illness. These contextual factors are the focus of my third and final analysis. Here, I generate themes from the data representing common extra-pharmacological factors associated with psychedelic self-administration practices. I discuss how psychological, social, cultural, environmental, and spiritual factors may shape the subjective psychedelic experience. I suggest these factors may confer additional therapeutic benefits via separate mechanisms that are enhanced by the pharmacological properties of psychedelics. I argue that self-administered psychedelic therapy, rather than being a replication of clinical psychedelic treatment approaches, aligns more closely with traditional healing approaches, being a holistic practice where pharmacological and extra-pharmacological factors work synergistically to address subjective experiences of illness. I conclude this chapter by proposing a modular approach to psychedelic clinical treatment, where a standardised therapeutic model serves as a foundation, with additional components added collaboratively with the patient to create a personalised treatment that ensures safety while optimising efficacy."
+    },
+    {
+     "id": "https://openalex.org/W4412149015",
+     "doi": "https://doi.org/10.1027/1016-9040/a000554",
+     "title": "Systematic Self-Enquiry in Higher Education: Evaluating a Guideline for Assisted First-Person Research in Psychology Students",
+     "publication_year": 2025,
+     "authors": [
+      "Jonas Göken",
+      "Ulrich W. Weger"
+     ],
+     "venue": "European Psychologist",
+     "abstract": "The formulation of a scholarly hypothesis is not only informed by the state of the literature in the respective field of research but also by a scientist’s personal agenda (e.g., individual expertise, preferences, perspectives, motivation, previous publication or funding success, the ensuing prioritizing of certain questions over others). The latter realm, however, is rarely acknowledged in the documented work – it is something of a blind spot that jeopardizes the neutrality of the scholarly process. It also contributes to the difficulty to replicate research because such hidden variables cannot be controlled. In the current article, we seek to import the approach of systematic self-enquiry – already common practice in the training of psychotherapists – into the educational curriculum of psychology students. We introduce and evaluate a guideline for supervised systematic self-enquiry – assisted first-person research (AFPR) – to motivate more critical self-reflection among students. A Thematic Analysis of interview data with n = 18 psychology students revealed outcome-oriented themes about the general impact of AFPR (Positive effects, Negative effects) as well as process-oriented themes about participants’ experiences with AFPR (e.g., Challenges, Universal relevance). We present the latest version of our recommended guideline for AFPR and discuss the results of the evaluation in detail. The AFPR guideline can be used to train psychology students or other interested people in first-person research."
+    },
+    {
+     "id": "https://openalex.org/W4399391780",
+     "doi": "https://doi.org/10.1016/j.jval.2024.05.014",
+     "title": "Attribute Development in Health-Related Discrete Choice Experiments: A Systematic Review of Qualitative Methods and Techniques to Inform Quantitative Instruments",
+     "publication_year": 2024,
+     "authors": [
+      "Natalia Gonzalez Bohorquez",
+      "Christina Amelia Rosa Malatzky",
+      "Steven McPhail",
+      "Remai Mitchell",
+      "Megumi Hui Ai Lim",
+      "Sanjeewa Kularatna"
+     ],
+     "venue": "Value in Health",
+     "abstract": "OBJECTIVES: This review sought to identify the qualitative methods and techniques that researchers have used in the past decade to develop attributes and inform health-related discrete choice experiments (DCEs) surveys from a patient perspective. METHODS: The review followed the Preferred Reporting Items for Systematic Reviews and Meta-Analyses guidelines for reporting systematic reviews. An adapted appraisal tool following guidelines for reporting qualitative research for quantitative instruments and criteria for attribute development in DCEs was applied for quality assessment and data extraction. A narrative approach was used to synthesize data. This examination included consideration of issues pertaining to sampling, data collection, data analysis, attribute list reduction, wording, methodological adaptations to capture patient preferences, and testing the pre-experimental design decisions of the DCE survey. RESULTS: Of 8505 articles identified for abstract screening, 680 were included for full-text screening, 36 of which met the inclusion criteria. Practices to improve methodological robustness included pre-data collection materials to inform instruments, data collection methods specific for decision-making scenarios, purposeful selection of data analysis methods to address the research question, and participants' involvement in reducing the list of attributes. Examples of methodological adaptations for patients were noted. CONCLUSIONS: DCEs have the potential to become a mixed-method approach in which the qualitative phase informs a reduced list of attributes for a survey, serves the predesign decisions of the experiment by testing trade-offs, overlapping, understandability, face, and content validity and provides explanations of the quantitative results. Establishing guidelines for using qualitative methods for DCE attribute development may help to broadly enhance the methodological robustness of DCEs."
+    },
+    {
+     "id": "https://openalex.org/W4393545009",
+     "doi": "https://doi.org/10.1007/s00246-024-03469-x",
+     "title": "Twinning International Pediatric Cardiology Fellowship Programs: A Transformative Educational Experience for Trainees with Potential for Global Adoption",
+     "publication_year": 2024,
+     "authors": [
+      "Sean T Kelleher",
+      "William B. Kyle",
+      "Daniel J. Penny",
+      "Jillian Olsen",
+      "Lars Nölke",
+      "Hugh D. Allen",
+      "Colin Joseph McMahon"
+     ],
+     "venue": "Pediatric Cardiology",
+     "abstract": "Over the last decade, having endured the COVID-19 pandemic, education and training in pediatric cardiology have undergone a profound disruptive transformation. Trainees experience considerable stress achieving all the competencies required to become a competent pediatric cardiologist. Often the quality of the training experienced by trainees, the approach to patients, and potential institutional preference in management strategy is heavily influenced by the center in which they train. We developed an online live twin program of education between Texas Children's Hospital, Houston, Texas and Children's Health at Crumlin Dublin Ireland in 2019. We explored using grounded theory whether a regular scheduled shared teaching program improved fellow education and training between both centers. Trainees were surveyed to evaluate the benefits and disadvantages of such a twin program. The majority (93%) found the sessions helpful from an educational standpoint with many trainees reporting it to be a transformative experience. Three important learning themes emerged: practice variation between centers, managing uncertainty in clinical practice and cognitive overload. This pedagogical model could be replicated across multiple international pediatric cardiology units and facilitate \"collaborative learning\" among centers across the globe. Furthermore, this novel educational model could also be adopted by other medical specialties."
+    },
+    {
+     "id": "https://openalex.org/W4388280746",
+     "doi": "https://doi.org/10.1037/pst0000511",
+     "title": "Facilitating children’s in-session involvement in child and family therapies: A dynamic framework of clinical practices.",
+     "publication_year": 2024,
+     "authors": [
+      "Kristina Edman",
+      "Anna W Gustafsson",
+      "Carin Björngren Cuadra"
+     ],
+     "venue": "Psychotherapy",
+     "abstract": "Children's in-session involvement in child and family therapies correlates with both positive and negative treatment outcomes. Thus, it is important to gain a better understanding of the clinical practices that facilitate children's involvement in therapy sessions so that practitioners can employ them with greater precision. To address this need, we conducted a study to answer the following question: What clinical practices facilitate children's in-session involvement in child and family therapies? The data consisted of 16 extant audiovisual recordings of child and family therapy sessions and 24 stimulated-recall interviews with the participants in the recordings. Following constructivist grounded theory and incorporating storyline as an additional analytical technique, we have constructed a framework consisting of four involvement-enhancing practices: managing time, staying relevant, adjusting intensity, and facilitating inclusion. Furthermore, by detailing some of the complex processes that practitioners navigate when they facilitate children's involvement, our study adds a multilayered and dynamic dimension to the list of already established involvement facilitators. It may be used to moderate an overstandardized work culture that continues to characterize services that address children's needs. The results may be applied to other institutional encounters, providing resonance beyond the analyzed therapy sessions. Clinical Impact StatementQuestion: What clinical practices facilitate children's in-session involvement in child and family therapies? Results: Based on the extant recordings of therapy sessions and stimulated-recall interviews with the participants in the recordings, we present four clinical practices that facilitate children's insession involvement in child and family therapies: (a) managing time, (b) staying relevant, (c) adjusting intensity, and (d) facilitating inclusion. Meaning: The four practices may be used to facilitate children's in-session involvement in a wide range of therapeutic approaches and treatment modalities. Next Steps: To further secure the practices' usefulness, researchers may replicate the analytic procedure while expanding the inclusion criteria and incorporate more exhaustive forms of membership validation."
+    },
+    {
+     "id": "https://openalex.org/W4392301156",
+     "doi": "https://doi.org/10.1016/j.leaqua.2024.101783",
+     "title": "New ways of seeing: Four ways you have not thought about Registered Reports yet",
+     "publication_year": 2024,
+     "authors": [
+      "Fabiola Heike Gerpott",
+      "Roman Briker",
+      "George Christopher Banks"
+     ],
+     "venue": "The Leadership Quarterly",
+     "abstract": ""
+    },
+    {
+     "id": "https://openalex.org/W4392234508",
+     "doi": "https://doi.org/10.26686/wgtn.25303966",
+     "title": "Evaluation of a Two-Tiered Coaching Programme for Parents of Young Autistic Children",
+     "publication_year": 2024,
+     "authors": [
+      "Lauren E. van Noorden"
+     ],
+     "venue": "Open Access Victoria University of Wellington | Te Herenga Waka (Figshare)",
+     "abstract": "Autism is a form of neurodivergence characterised by differences in social communication, the presence of passionate interests, and a preference for predictable activities and routines. Early support programmes can enhance the development of Autistic children and can lead to improvements in areas such as communication, play skills, cognition, and social engagement. Naturalistic developmental behavioural interventions (NDBIs) are a promising early support approach. Parent-mediated programmes, including parent-mediated NDBIs, are also a promising approach for supporting the learning and development of Autistic children. The rationale for parent-mediated supports includes the possibility that parents are well-placed to deliver teaching and learning opportunities throughout their children’s every-day routines, which may lead to greater consistency of learning and thus improved child outcomes. There may also be benefits for parents who participate in these programmes including improving parental stress and self-efficacy, as well as parent sense of competence and family cohesion. Additionally, parent-mediated approaches are a time and cost-effective alternative to intensive clinician-implemented supports. Despite the theoretical rationale for such approaches however, parent and child outcomes from individual parent-mediated NDBIs are variable. Therefore, more research is needed to understand the impact of parent-mediated NDBIs, and to evaluate adaptations that may improve the fit between parent and child needs, and the models that aim to support them. Tiered programmes or “stepped care” approaches may be an appropriate way to individualise the supports that families receive, while prioritising efficient service delivery. In a multi-tiered approach, individuals receive low-intensity support in initial tiers, and can then step up to higher levels of support if needed. This thesis consists of three main components. The first component was a systematic literature review of single-case evaluations of parent-mediated NDBIs. That review reports on study quality, participants, programme characteristics, aims, and outcomes across 17 studies published in the last 10 years (2014-2013). The second component was an original empirical study using a single-case multiple baseline design. The aim was to evaluate the efficacy of a two-tiered parent-coaching programme based on the Early Start Denver Model (ESDM) – a comprehensive NDBI – for seven Autistic boys (aged 36-52 months) and their parents (5 mothers, 2 fathers). After a 10-week group coaching programme (Tier 1), all parents had increased their use of ESDM strategies. Changes in parent fidelity during the additional individual coaching (Tier 2) were mixed, but all parents maintained higher than baseline levels of fidelity. There were positive changes in parent stress levels pre- post-coaching. Across the two-tiers, positive results were found for most children’s levels of engagement, imitation, and communication. There were significant positive relationships between parent fidelity and both child engagement and child functional utterances. The third component was a qualitative study involving reflexive thematic analysis to analyse parents’ perceptions of participating in the two-tiered support programme. Four key themes and 13 subthemes were developed. The themes centred on (a) programme accessibility and participation, (b) experience of the two-tiered coaching process, (c) commitment and perseverance, and (d) outcomes. Several parents described barriers to accessing this programme including cultural considerations. Parents described many benefits of the two-tiered coaching design, and both strengths and challenges regarding the programme content, duration, process, coaching approach, and child experience. Parents reported both barriers and facilitators to implementing the programme strategies at home. Overall, parents were mostly satisfied with the programme outcomes, citing improvements for "
+    }
+   ]
   }
  },
- "discovered": [
-  {
-   "id": "unsatisfactory-saturation-critical-exploration-notion",
-   "field": "social-science",
-   "topic": "Qualitative Research Methods and Applications",
-   "name": "‘Unsatisfactory Saturation’: a critical exploration of the notion of saturated sample sizes in qualitative research",
-   "claim": "Measuring quality in qualitative research is a contentious issue with diverse opinions and various frameworks available within the evidence base.",
-   "claim_quoted": true,
-   "original": {
-    "authors": "Michelle J. O’Reilly, Nicola Parker",
-    "year": 2012,
-    "title": "‘Unsatisfactory Saturation’: a critical exploration of the notion of saturated sample sizes in qualitative research",
-    "venue": "Qualitative Research",
-    "doi": "10.1177/1468794112446106",
-    "url": "https://openalex.org/W2010266308"
-   },
-   "query": "\"‘Unsatisfactory Saturation’: a critical exploration of the notion of saturated sample sizes in qualitative research\" replication",
-   "discovered": true,
-   "via": {
-    "authors": "Amber Wutich, Melissa Beresford, H. Russell Bernard",
-    "year": 2024,
-    "title": "Sample Sizes for 10 Types of Qualitative Data Analysis: An Integrative Review, Empirical Guidance, and Next Steps",
-    "venue": "International Journal of Qualitative Methods",
-    "doi": "10.1177/16094069241296206",
-    "url": "https://openalex.org/W4403755554"
-   },
-   "replications": []
-  }
- ],
+ "discovered": [],
  "errors": []
 }
