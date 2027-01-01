@@ -1,12 +1,12 @@
 {
- "at": "2026-12-31T14:48:27Z",
+ "at": "2027-01-01T15:13:43Z",
  "stalled_any": true,
  "tenants": {
   "base-rates": {
-   "failing": 3,
-   "failing_share": 1.0,
+   "failing": 2,
+   "failing_share": 0.667,
    "metrics": 3,
-   "moving": 0
+   "moving": 1
   },
   "open-questions": {
    "failing": 2,
