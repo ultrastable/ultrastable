@@ -1,8 +1,8 @@
 {
  "https://base-rates.ultrastable.app/": {
   "first_seen": "2026-11-30",
-  "hash": "a97d6da4f8a4a4a5",
-  "last_changed": "2026-12-31"
+  "hash": "a510f4dc55bba849",
+  "last_changed": "2027-01-01"
  },
  "https://base-rates.ultrastable.org/": {
   "first_seen": "2026-11-28",
@@ -21,8 +21,8 @@
  },
  "https://replication-ledger.ultrastable.app/": {
   "first_seen": "2026-11-30",
-  "hash": "a318907b72685c84",
-  "last_changed": "2026-12-31"
+  "hash": "7685a217bb19d682",
+  "last_changed": "2027-01-01"
  },
  "https://replication-ledger.ultrastable.org/": {
   "first_seen": "2026-11-26",
@@ -36,218 +36,218 @@
  },
  "https://ultrastable.io/": {
   "first_seen": "2026-11-25",
-  "hash": "0c0092e0e9b36498",
-  "last_changed": "2026-12-31"
+  "hash": "f8cced879ff1946f",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/claims": {
   "first_seen": "2026-11-25",
-  "hash": "89d905b1176e1730",
-  "last_changed": "2026-12-31"
+  "hash": "761e1cc6a0cc124b",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/contact": {
   "first_seen": "2026-11-25",
-  "hash": "e7ffa39645c1e534",
-  "last_changed": "2026-12-31"
+  "hash": "902a4141a019c25b",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/decisions": {
   "first_seen": "2026-11-25",
-  "hash": "bda4a3e9e5de136b",
-  "last_changed": "2026-12-31"
+  "hash": "3b1fd10ad751ef31",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/directory": {
   "first_seen": "2026-11-25",
-  "hash": "26a7569b7c652bbd",
-  "last_changed": "2026-12-31"
+  "hash": "ffdfcdb4e170b4fb",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/engineers": {
   "first_seen": "2026-11-25",
-  "hash": "58bd4b594946de30",
-  "last_changed": "2026-12-31"
+  "hash": "7ca0371315fe043c",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/faq": {
   "first_seen": "2026-11-25",
-  "hash": "65b5fcc1c00c7d00",
-  "last_changed": "2026-12-31"
+  "hash": "87da0d6c2eac5fb7",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/for": {
   "first_seen": "2026-11-25",
-  "hash": "4a754a64e4bf7cdc",
-  "last_changed": "2026-12-31"
+  "hash": "5c48e88592e45359",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/for/communities": {
   "first_seen": "2026-11-25",
-  "hash": "f0b98655ecf19fa7",
-  "last_changed": "2026-12-31"
+  "hash": "a13280f03c19d319",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/for/developers": {
   "first_seen": "2026-11-25",
-  "hash": "cd287e710e54e9cc",
-  "last_changed": "2026-12-31"
+  "hash": "0a19a1f1ad56baa6",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/for/founders": {
   "first_seen": "2026-11-25",
-  "hash": "57190b0ce23c4e07",
-  "last_changed": "2026-12-31"
+  "hash": "5cbbaae0b2e66fcd",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/for/funders": {
   "first_seen": "2026-11-25",
-  "hash": "d5f274a39cb32473",
-  "last_changed": "2026-12-31"
+  "hash": "dbfc8c70ce96f122",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/for/partners": {
   "first_seen": "2026-11-25",
-  "hash": "227536d9668c17b2",
-  "last_changed": "2026-12-31"
+  "hash": "92c0f75ac863bdb3",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/goals": {
   "first_seen": "2026-11-25",
-  "hash": "beae14a0788ce396",
-  "last_changed": "2026-12-31"
+  "hash": "dbd98cbdd5efa791",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/how": {
   "first_seen": "2026-11-25",
-  "hash": "bc57b22cd3fb9a81",
-  "last_changed": "2026-12-31"
+  "hash": "e8238dbbea3c69dc",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/left-alone": {
   "first_seen": "2026-11-25",
-  "hash": "65cb4826f1090795",
-  "last_changed": "2026-12-31"
+  "hash": "0c2d0a66ad2bb2e7",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/ops": {
   "first_seen": "2026-11-25",
-  "hash": "4f74a4ab25d4e464",
-  "last_changed": "2026-12-31"
+  "hash": "cdcd39b0116bb639",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/org": {
   "first_seen": "2026-11-25",
-  "hash": "7e5e95d94b30e73b",
-  "last_changed": "2026-12-31"
+  "hash": "160b2b45201415f3",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/pilot": {
   "first_seen": "2026-11-25",
-  "hash": "ace9103998196885",
-  "last_changed": "2026-12-31"
+  "hash": "6b20558c1afa5603",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/product": {
   "first_seen": "2026-11-25",
-  "hash": "98f6e3d5af56c06e",
-  "last_changed": "2026-12-31"
+  "hash": "5fb81173563810d1",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/progress": {
   "first_seen": "2026-11-25",
-  "hash": "fe534ec9c778c3b6",
-  "last_changed": "2026-12-31"
+  "hash": "c68c86c792410739",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research": {
   "first_seen": "2026-11-25",
-  "hash": "632d97af0f70591f",
-  "last_changed": "2026-12-31"
+  "hash": "95b0b2b1be16b9cf",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/ashby-1952": {
   "first_seen": "2026-11-25",
-  "hash": "ab03d4183fd459a2",
-  "last_changed": "2026-12-31"
+  "hash": "af2ea955040ec65f",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/ashby-1956": {
   "first_seen": "2026-11-27",
-  "hash": "1fcf8f4384253b64",
-  "last_changed": "2026-12-31"
+  "hash": "d0e57e8c47807c6f",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/ashby-journal": {
   "first_seen": "2026-11-27",
-  "hash": "15d865883fbc5158",
-  "last_changed": "2026-12-31"
+  "hash": "f5d98cd990bdac86",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/beer-vsm-1972": {
   "first_seen": "2026-11-27",
-  "hash": "daf1642a86b14c9f",
-  "last_changed": "2026-12-31"
+  "hash": "1cc14d22ccc87abb",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/chen-stratton-2026": {
   "first_seen": "2026-11-25",
-  "hash": "2039d2aff7b973d4",
-  "last_changed": "2026-12-31"
+  "hash": "25c6a867cb802ca3",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/conant-ashby-1970": {
   "first_seen": "2026-11-27",
-  "hash": "988c55d690673492",
-  "last_changed": "2026-12-31"
+  "hash": "52f8cd2b0419ffda",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/foerster-1974": {
   "first_seen": "2026-11-27",
-  "hash": "1485f396b188398a",
-  "last_changed": "2026-12-31"
+  "hash": "2f4044e7aed994d9",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/knowledge-graph-2026": {
   "first_seen": "2026-11-25",
-  "hash": "ed86ad83c2981254",
-  "last_changed": "2026-12-31"
+  "hash": "8c5509b62aa360ff",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/open-loops-2026": {
   "first_seen": "2026-11-25",
-  "hash": "a53f9c0a72a32430",
-  "last_changed": "2026-12-31"
+  "hash": "160b08c75ebba499",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/perez-lopez-1974": {
   "first_seen": "2026-11-27",
-  "hash": "012179b0a53dafce",
-  "last_changed": "2026-12-31"
+  "hash": "3da0891433f49ba6",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/powers-1973": {
   "first_seen": "2026-11-27",
-  "hash": "19006f1233cda7b2",
-  "last_changed": "2026-12-31"
+  "hash": "76690739e05c1526",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/safety-by-limits-2026": {
   "first_seen": "2026-11-25",
-  "hash": "a48056ce42c5df5b",
-  "last_changed": "2026-12-31"
+  "hash": "60ed9554370b3258",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/research/second-loop-2026": {
   "first_seen": "2026-11-25",
-  "hash": "2f8a30e9300ee652",
-  "last_changed": "2026-12-31"
+  "hash": "d8f84187a77e1bf9",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/roadmap": {
   "first_seen": "2026-11-25",
-  "hash": "7d50492c438e48d7",
-  "last_changed": "2026-12-31"
+  "hash": "29c87b3a1d7c8ea0",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/setup": {
   "first_seen": "2026-11-25",
-  "hash": "600ea919e7e8c05c",
-  "last_changed": "2026-12-31"
+  "hash": "6cde56eb081791cb",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/showcase": {
   "first_seen": "2026-11-25",
-  "hash": "2c3c5744f8397b2d",
-  "last_changed": "2026-12-31"
+  "hash": "10ff15007b563eaf",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/showcase/practical-solutions": {
   "first_seen": "2026-11-25",
-  "hash": "001bc3c00e7870f5",
-  "last_changed": "2026-12-31"
+  "hash": "2f221d45870f3c5d",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/showcase/qnfo": {
   "first_seen": "2026-11-25",
-  "hash": "1f9dfc414f1e03a4",
-  "last_changed": "2026-12-31"
+  "hash": "78811339ae6de597",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/start": {
   "first_seen": "2026-11-25",
-  "hash": "aa52e59f6f7f69a6",
-  "last_changed": "2026-12-31"
+  "hash": "2a440f7a6c325e07",
+  "last_changed": "2027-01-01"
  },
  "https://ultrastable.io/team": {
   "first_seen": "2026-11-25",
-  "hash": "72f90366ed20907c",
-  "last_changed": "2026-12-31"
+  "hash": "7313b79196876b5c",
+  "last_changed": "2027-01-01"
  },
  "https://unlearn.ultrastable.app/": {
   "first_seen": "2026-11-30",
-  "hash": "75f4fcffe0f78b4a",
-  "last_changed": "2026-12-31"
+  "hash": "a92611c800449f11",
+  "last_changed": "2027-01-01"
  },
  "https://unlearn.ultrastable.app/change": {
   "first_seen": "2026-11-30",
@@ -849,6 +849,26 @@
   "hash": "e9894b210d5212f1",
   "last_changed": "2026-12-31"
  },
+ "https://unlearn.ultrastable.app/d/2777": {
+  "first_seen": "2027-01-01",
+  "hash": "fde63ce1bd3842ae",
+  "last_changed": "2027-01-01"
+ },
+ "https://unlearn.ultrastable.app/d/2783": {
+  "first_seen": "2027-01-01",
+  "hash": "dfa642a21ced9c39",
+  "last_changed": "2027-01-01"
+ },
+ "https://unlearn.ultrastable.app/d/2789": {
+  "first_seen": "2027-01-01",
+  "hash": "b1186888fcd9b8b7",
+  "last_changed": "2027-01-01"
+ },
+ "https://unlearn.ultrastable.app/d/2792": {
+  "first_seen": "2027-01-01",
+  "hash": "d5dd86536e4961a5",
+  "last_changed": "2027-01-01"
+ },
  "https://unlearn.ultrastable.app/d/28": {
   "first_seen": "2026-11-30",
   "hash": "932a68dd69ad7d01",
@@ -858,6 +878,16 @@
   "first_seen": "2026-11-30",
   "hash": "889f8d0de16bca10",
   "last_changed": "2026-11-30"
+ },
+ "https://unlearn.ultrastable.app/d/2829": {
+  "first_seen": "2027-01-01",
+  "hash": "d6c2f6e8565310d6",
+  "last_changed": "2027-01-01"
+ },
+ "https://unlearn.ultrastable.app/d/2830": {
+  "first_seen": "2027-01-01",
+  "hash": "125565c81ff2599c",
+  "last_changed": "2027-01-01"
  },
  "https://unlearn.ultrastable.app/d/30": {
   "first_seen": "2026-11-30",
@@ -1191,18 +1221,18 @@
  },
  "https://unlearn.ultrastable.app/graph": {
   "first_seen": "2026-11-30",
-  "hash": "2aa98cafb4dfe155",
-  "last_changed": "2026-12-31"
+  "hash": "04d342d6ce944083",
+  "last_changed": "2027-01-01"
  },
  "https://unlearn.ultrastable.app/how": {
   "first_seen": "2026-11-30",
-  "hash": "e0b581029794f2a5",
-  "last_changed": "2026-12-31"
+  "hash": "173a32d5af3a886e",
+  "last_changed": "2027-01-01"
  },
  "https://unlearn.ultrastable.app/lab": {
   "first_seen": "2026-11-30",
-  "hash": "c4d9e1c94569ed87",
-  "last_changed": "2026-12-31"
+  "hash": "bcbaca23e0d8be9a",
+  "last_changed": "2027-01-01"
  },
  "https://unlearn.ultrastable.app/plan": {
   "first_seen": "2026-11-30",
@@ -1626,8 +1656,8 @@
  },
  "https://what-works.ultrastable.app/": {
   "first_seen": "2026-11-30",
-  "hash": "8342d2b13734e58a",
-  "last_changed": "2026-12-30"
+  "hash": "5d2d3771eaf9ba03",
+  "last_changed": "2027-01-01"
  },
  "https://what-works.ultrastable.app/area/children": {
   "first_seen": "2026-11-30",
@@ -1696,8 +1726,8 @@
  },
  "https://what-works.ultrastable.app/connections": {
   "first_seen": "2026-11-30",
-  "hash": "0799961a6c75ec3c",
-  "last_changed": "2026-12-31"
+  "hash": "6e9cb55f9a9413b0",
+  "last_changed": "2027-01-01"
  },
  "https://what-works.ultrastable.app/p/becoming-a-man": {
   "first_seen": "2026-11-30",
