@@ -1,0 +1,12 @@
+{
+  "id": "Q-YIELD-448278d79d",
+  "title": "Q-YIELD-448278d79d: directive TENANT-STANDARD-1 is not holding",
+  "body": "**Owner:** operations\n**Trigger:** executor tick, driver order\n**Done check:** cmd:python3 -m foundation tenantstd --check\n**Status:** open\n\nIntent Yield: the owner's directive TENANT-STANDARD-1 (One standard for every tenant repository; one scaffold writes it, one check reads it, 2026-11-25, agents/AGENTS.md:84) is not holding: its own probe `python3 -m foundation tenantstd --check` fails (tenantstd: 1 problem(s)).\n\nThe owner said it once; the system makes it true again so it is never said twice. Fix the cause, not the probe. Prediction: the probe passes within 168 h.\n\nsize: M\n\n**Closing probe:** cmd:python3 -m foundation tenantstd --check.",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "intent-yield"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations"
+}

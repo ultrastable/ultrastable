@@ -2,20 +2,20 @@
 // SPDX-License-Identifier: LicenseRef-Ultrastable-USL-1.0
 export const INTENT_YIELD = {
  "marker": "INTENT-YIELD-1",
- "at": "2026-12-31T15:32:48Z",
+ "at": "2027-01-01T15:56:37Z",
  "settle_days": 30,
  "target_kept_share": 0.8,
  "summary": {
   "intents": 104,
   "measured": 59,
   "settled": 59,
-  "kept_share": 0.881,
-  "holding_share": 0.881,
+  "kept_share": 0.864,
+  "holding_share": 0.864,
   "restated_share": 0.067,
   "attention_s_per_kept": 11.2,
   "verdicts": {
-   "broken": 4,
-   "kept": 52,
+   "broken": 5,
+   "kept": 51,
    "restated": 3,
    "unmeasured": 45
   }
@@ -1288,14 +1288,14 @@ export const INTENT_YIELD = {
    "title": "One standard for every tenant repository; one scaffold writes it, one check reads it",
    "date": "2026-11-25",
    "source": "agents/AGENTS.md:84",
-   "verdict": "kept",
+   "verdict": "broken",
    "attention_s": 16.0,
    "probes": [
     "python3 -m foundation tenantstd --check"
    ],
    "restatements": 0,
    "restates": null,
-   "item": null
+   "item": "Q-YIELD-448278d79d"
   },
   {
    "id": "WORK-NOT-PULSE-1",
@@ -1608,6 +1608,11 @@ export const INTENT_YIELD = {
    "at": "2026-12-31T15:32:48Z",
    "holding_share": 0.881,
    "kept_share": 0.881
+  },
+  {
+   "at": "2027-01-01T15:56:37Z",
+   "holding_share": 0.864,
+   "kept_share": 0.864
   }
  ],
  "predictions": [
@@ -1693,13 +1698,22 @@ export const INTENT_YIELD = {
    "made_at": "2026-11-27T17:34:18Z"
   },
   {
+   "got": 0.881,
+   "metric": "kept_share",
+   "op": ">=",
+   "outcome": "hit",
+   "value": 0.6,
+   "within_h": 720,
+   "made_at": "2026-11-28T16:18:16Z"
+  },
+  {
    "metric": "kept_share",
    "op": ">=",
    "value": 0.6,
    "within_h": 720,
    "outcome": "hit",
-   "got": 0.881,
-   "made_at": "2026-11-28T16:18:16Z"
+   "got": 0.864,
+   "made_at": "2026-11-29T16:25:12Z"
   }
  ]
 };
