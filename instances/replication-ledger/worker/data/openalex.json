@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2026-12-31T13:28:39.874Z",
+ "generated_at": "2027-01-01T13:57:13.286Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6918,
+   "cited_by_count": 6924,
    "works": [
     {
      "id": "https://openalex.org/W7255101336",
@@ -165,7 +165,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2236,
+   "cited_by_count": 2237,
    "works": [
     {
      "id": "https://openalex.org/W7250733457",
@@ -476,7 +476,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4149,
+   "cited_by_count": 4150,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -629,7 +629,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 44253,
+   "cited_by_count": 44311,
    "works": [
     {
      "id": "https://openalex.org/W7255032048",
@@ -783,7 +783,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 23384,
+   "cited_by_count": 23407,
    "works": [
     {
      "id": "https://openalex.org/W7254013674",
@@ -935,7 +935,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4638,
+   "cited_by_count": 4668,
    "works": [
     {
      "id": "https://openalex.org/W7255072845",
@@ -950,6 +950,18 @@
      ],
      "venue": "Informatics",
      "abstract": "Identifying home fall hazards is an important physical therapy competency. We developed a browser-based 2D serious game that turns residential photographs into interactive hazard-localization tasks, using Thai Home Fall Hazard Assessment Tool-referenced annotations and immediate feedback that names each correctly identified hazard with a brief modification recommendation. In an exploratory pretest–posttest quasi-experimental comparison, two intact fourth-year physical therapy class sections were allocated by lot to individual game-based practice (n = 50) or instructor-led collective review of the same photographs (n = 47). The outcome was a 20-item forced-choice paper test using previously unseen photographs. At the mean pretest score, the game section scored 2.50 of 20 points higher (95% CI 1.69–3.31); the difference was larger at low pretest scores and near zero at high scores (interaction p < 0.001), and 28% of the game section reached the maximum score. In the game section only, longer play, transcribed from summary screens, was correlated with higher posttest scores. Satisfaction averaged 4.68 of 5. Because condition and section were completely confounded, the study was not designed to estimate the causal effect of the game, and the confidence interval does not account for within-section dependence. Replication across multiple independently allocated sections is needed."
+    },
+    {
+     "id": "https://openalex.org/W7255348012",
+     "doi": null,
+     "title": "Designing Game-based Learning Activities Using Augmented Reality to Improve Chinese Vocabulary Learning in Junior High School",
+     "publication_year": 2026,
+     "authors": [
+      "Leilei Zhu",
+      "Jirapipat Thanyaphongphat"
+     ],
+     "venue": "Journal of Digital Education and Learning Engineering",
+     "abstract": "This study designed and evaluated an augmented-reality-supported game-based learning intervention for Chinese vocabulary learning among Thai junior high school students. Sixty-seven first-year secondary students in two existing classes participated in a pretest–post-test comparison: 35 received the AR-supported activities and 32 received teacher-led vocabulary instruction with Kahoot! review. Both groups improved, but the experimental group achieved a larger gain (mean gain difference = 1.24 points, 95% CI [0.59, 1.89], Hedges’ g = 0.92). The experimental group also reported moderately positive post-intervention motivation. Because motivation was measured only after the intervention and only in the experimental group, these findings describe students’ perceptions and do not establish motivational improvement. The intervention combined contextual AR representations of Chinese characters, Pinyin, pronunciation, and meaning with retrieval-oriented games and immediate feedback. The study contributes context-specific evidence and a replicable design rationale while acknowledging that the separate effects of AR, game mechanics, and other instructional components cannot be isolated."
     },
     {
      "id": "https://openalex.org/W7254787266",
@@ -1082,17 +1094,6 @@
      ],
      "venue": "SoftwareX",
      "abstract": "Apache Cassandra is a widely adopted distributed NoSQL database whose internal mechanisms, including partitioning, replication, consistency management, and fault tolerance, can be difficult for students to understand using conventional learning resources. This paper presents CassLab , an interactive web-based educational simulator that enables learners to explore Cassandra’s distributed architecture without installing software, deploying servers or running a database cluster. Implemented as a client-side application, CassLab allows users to configure distributed clusters, analyze CQL table definitions, visualize partitioning and replica placement, simulate read and write execution paths, and explore virtual nodes, failure scenarios, consistency evaluation, and cluster rebalancing through interactive animations. The simulation engine was validated against a physical Apache Cassandra 5.0 cluster: tokens, replica sets, primary replicas and consistency outcomes under failure conditions agreed in all test cases for the deterministic mechanisms it covers. In a matched pre/post classroom study with 51 engineering students, the mean score on an objective knowledge test rose from 4.73 to 7.24 out of 12 between a conventional lecture and the end of a one-week period that included access to CassLab and one guided laboratory session, and students rated its usability highly (mean SUS score 81.7). Without a control group, this gain cannot be attributed to CassLab alone: repeated testing and other learning activities may have contributed. Perceived difficulty also increased, potentially because students had initially overestimated their understanding. These findings suggest that CassLab can be used as a complementary instructional resource alongside documentation and database administration tools for teaching Apache Cassandra."
-    },
-    {
-     "id": "https://openalex.org/W7225236925",
-     "doi": "https://doi.org/10.5281/zenodo.23955591",
-     "title": "Pre-AI Sensemaking Before Scale: How Somagraphic Learning™ Puts Human Cognition Back in the Driver's Seat",
-     "publication_year": 2026,
-     "authors": [
-      "Devika Toprani"
-     ],
-     "venue": "Illinois Digital Environment for Access to Learning and Scholarship (University of Illinois at Urbana-Champaign)",
-     "abstract": "The consequential question about AI in learning is not whether it belongs, but when it enters. AI answers arrive in seconds, worded precisely to match what the user asked. When users/learners have not yet formed their own understanding, they have nothing to push back against, and AI’s explanation becomes their first encounter with the idea. This is the timing problem, not an AI problem. This chapter introduces Somagraphic Learning™, a human-first visual-cognitive framework built around a fixed three-stage sequence: Attempt → Map → Refine. Learners externalize what they already think using hands and simple shapes, articulate at least one clear relationship ([Concept A] affects [Concept B] because [Reason]), and identify the specific gap in their understanding. AI enters only at the Refine stage, through a gap-based query rather than a generation-based one. Shape-Emotion Grammar™ (Shape → Motion → Emotion → Meaning) supports the Attempt and Map stages as a pre-verbal visual grammar. Shapes, spatial arrangements and motion cues need no English proficiency, so multilingual learners can think in any language or symbol before AI enters. Somatic AI Literacy™ is proposed as a competency domain: the capacity to establish embodied conceptual orientation before AI interaction begins. The Map Before Machine™ card applies Body-to-Screen Cognition as a 5-minute, analog-first thinking tool in three delivery formats: printable, LMS-integrated, and embedded onboarding within AI platforms. The chapter examines five global challenges to equity and inclusion: language equity for multilingual learners and non-native English writers, low-resource classrooms where the analog stages need no connectivity, access in tooling, the policy vacuum in high-investment markets, and cognitive sovereignty in the workforce. It applies Universal Design for Learning’s multiple means of representation at the pre-interaction stage. Three practice contexts (USA, UAE, Oman) show the sequence in use. The Somagraphic diagram also serves as a time-stamped, learner-generated artifact that predates any AI output. The framework is theoretically grounded and not yet empirically validated at scale or across cultures, ages, genders and neurodivergent profiles. The chapter closes with a falsifiable research agenda, including cross-cultural replication in Arabic, Hindi, Mandarin and English-medium contexts, because the sequence is the hypothesis. Rights Author-written abstract, not the published chapter. © 2026 Devika Toprani. The pilot is preregistered on OSF Registries: https://doi.org/10.17605/OSF.IO/ZU79G. Licensed CC BY-NC-ND 4.0. Somagraphic Learning™, Map Before Machine™, Shape-Emotion Grammar™ and Somatic AI Literacy™ are trademarks of Devika Toprani (USPTO applications pending). Framework IP is patent-pending and remains with Devika Toprani. Any integration into software platforms, AI onboarding UIs, or enterprise training curricula requires a commercial license."
     }
    ]
   },
@@ -1100,7 +1101,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1616,
+   "cited_by_count": 1617,
    "works": [
     {
      "id": "https://openalex.org/W7223784508",
@@ -1262,7 +1263,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6777,
+   "cited_by_count": 6786,
    "works": [
     {
      "id": "https://openalex.org/W7251839079",
@@ -1769,7 +1770,7 @@
    "doi": "10.1056/NEJM199305203282003",
    "openalex": "https://openalex.org/W2334903440",
    "is_retracted": false,
-   "cited_by_count": 2191,
+   "cited_by_count": 2192,
    "works": [
     {
      "id": "https://openalex.org/W4390577244",
@@ -1895,7 +1896,7 @@
       "Chin Yik Ooi",
       "Deik Roy Chuan",
       "Irene Looi",
-      "Yuen Kah Hay"
+      "Kah Hay Yuen"
      ],
      "venue": "Stroke and Vascular Neurology",
      "abstract": "There are several previous studies on the association of vitamin E with prevention of stroke but the findings remain controversial. We have conducted a systematic review, meta-analysis together with trial sequential analysis of randomised controlled trials to evaluate the effect of vitamin E supplementation versus placebo/no vitamin E on the risk reduction of total, fatal, non-fatal, haemorrhagic and ischaemic stroke. Relevant studies were identified by searching online databases through Medline, PubMed and Cochrane Central Register of Controlled Trials. A total of 18 studies with 148 016 participants were included in the analysis. There was no significant difference in the prevention of total stroke (RR (relative risk)=0.98, 95% CI 0.92-1.04, p=0.57), fatal stroke (RR=0.96, 95% CI 0.77-1.20, p=0.73) and non-fatal stroke (RR=0.96, 95% CI 0.88-1.05, p=0.35). Subgroup analyses were performed under each category (total stroke, fatal stroke and non-fatal stroke) and included the following subgroups (types of prevention, source and dosage of vitamin E and vitamin E alone vs control). The findings in all subgroup analyses were statistically insignificant. In stroke subtypes analysis, vitamin E showed significant risk reduction in ischaemic stroke (RR=0.92, 95% CI 0.85-0.99, p=0.04) but not in haemorrhagic stroke (RR=1.17, 95% CI 0.98-1.39, p=0.08). However, the trial sequential analysis demonstrated that more studies were needed to control random errors. Limitations of this study include the following: trials design may not have provided sufficient power to detect a change in stroke outcomes, participants may have had different lifestyles or health issues, there were a limited number of studies available for subgroup analysis, studies were mostly done in developed countries, and the total sample size for all included studies was insufficient to obtain a meaningful result from meta-analysis. In conclusion, there is still a lack of statistically significant evidence of the effects of vitamin E on the risk reduction of stroke. Nevertheless, vitamin E may offer some benefits in the prevention of ischaemic stroke and additional well-designed randomised controlled trials are needed to arrive at a definitive finding. PROSPERO registration number: CRD42020167827."
@@ -1946,8 +1947,25 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7107,
+   "cited_by_count": 7111,
    "works": [
+    {
+     "id": "https://openalex.org/W7251876679",
+     "doi": "https://doi.org/10.3389/fcvm.2026.2030908",
+     "title": "Beyond low-density lipoprotein cholesterol: multidomain plaque stabilization and regression in coronary artery disease—contemporary evidence and an Indian perspective",
+     "publication_year": 2026,
+     "authors": [
+      "Kunal Mahajan",
+      "Deep Dutta",
+      "Nitin Mahajan",
+      "Rajeev Agarwala",
+      "Jai Bharat Sharma",
+      "Surender Himral",
+      "Saurabh Singhal"
+     ],
+     "venue": "Frontiers in Cardiovascular Medicine",
+     "abstract": "Coronary artery disease (CAD) in India is characterized by early onset, diffuse atherosclerotic burden, and high rates of recurrent cardiovascular events. Many recurrent events arise from biologically vulnerable non-culprit plaques, and residual risk persists despite therapy focused on low-density lipoprotein cholesterol (LDL-C). This narrative review, informed by a structured literature search, appraises the evidence for multidomain plaque-directed therapy in CAD, with particular emphasis on Indian patients, and explicitly distinguishes three levels of evidence: mechanistic data, imaging evidence of plaque regression or stabilization (surrogate outcomes), and reduction in clinical events in outcome trials. Intensive lowering of LDL-C has the most extensive and consistent support across all three levels, replicated with several drug classes and graded by the magnitude of LDL-C reduction: high-intensity statins, ezetimibe, proprotein convertase subtilisin/kexin type 9 monoclonal antibodies, and, in statin intolerance, bempedoic acid reduce events, and several also induce measurable regression; inclisiran lowers LDL-C, but its outcome and plaque-imaging trials have not yet reported. Beyond LDL-C, evidence is less consistent. Colchicine reduced events in chronic coronary disease and in one trial after recent myocardial infarction but was neutral in a larger trial of patients with myocardial infarction treated with percutaneous coronary intervention; icosapent ethyl reduced events and low-attenuation plaque volume, although the comparator in its outcome trial remains debated; interleukin-6 inhibition with ziltivekimab and lipoprotein(a) lowering with pelacarsen were neutral despite large biomarker reductions. Sodium-glucose cotransporter-2 inhibitors and glucagon-like peptide-1 receptor agonists have outcome benefits in defined populations, but their effects on coronary plaque are unproven. Coronary computed tomography angiography and intravascular imaging characterize plaque biology, but imaging-guided escalation of therapy has not been tested against clinical outcomes, and routine serial imaging is not recommended. In India, where premature CAD, diabetes, elevated lipoprotein(a), delayed presentation, limited access to reperfusion, and suboptimal adherence are common, early combination lipid-lowering therapy, expanded access to timely reperfusion, cardiac rehabilitation, and adherence support are pragmatic priorities. Because Indian outcome data are sparse, we label each element of the proposed roadmap by its evidence source and status (established, selective, or emerging) and identify the research needed to validate it."
+    },
     {
      "id": "https://openalex.org/W7225778501",
      "doi": "https://doi.org/10.5281/zenodo.24124587",
@@ -2114,18 +2132,6 @@
      ],
      "venue": "Circulation Reports",
      "abstract": "Background: Hypercholesterolemia is a major risk factor for cardiovascular disorders. Evolocumab is efficacious and safe for the management of low-density lipoprotein cholesterol (LDL-C); however, evidence supporting the utility of evolocumab in Japanese patients is lacking. To fill this evidence gap, we conducted this systematic review and meta-analysis. Methods and Results: PubMed, EMBASE, Web of Science, and the Cochrane Library from inception to October 2023 were searched for relevant publications. The primary outcomes were LDL-C levels and coronary artery plaque regression or stabilization. The secondary outcome was the incidence of adverse events. Nine studies were included: 6 randomized control trials (RCTs) and 3 cohort studies. The meta-analysis showed that evolocumab significantly reduced LDL-C levels in RCTs in the short (≤1 month), medium (≤3 months), and long (1 year) term, with a mean difference (MD) relative to placebo/standard of care (SOC) of -52.06% (95% confidence interval [CI] -59.32%, -44.79%), -69.12% (95% CI -71.45%, -66.79%), and -78.08% (95% CI -82.98%, -73.18%), respectively, and in the mid- to long (≤6 months) term in a cohort study, with an MD of -57.81% (95% CI -74.37%, -41.25%). Evolocumab also increased fibrous cap thickness and reduced macrophage grade. Adverse events were rare across included studies. Conclusions: Evolocumab seems to be effective and safe in reducing the LDL-C levels and leading to plaque regression/stabilization in Japanese patients."
-    },
-    {
-     "id": "https://openalex.org/W7241490459",
-     "doi": null,
-     "title": "Investigation of the Propagation Potential of the Beylik Olive (Olea europaea L.) Cultivar by Cuttings",
-     "publication_year": 2025,
-     "authors": [
-      "Sabriye Atmaca",
-      "Halil İbrahim YOLCU"
-     ],
-     "venue": "Akdeniz University - AVESIS",
-     "abstract": "This study aimed to determine the rooting ability of semi-hardwood cuttings of the Beylik olive (Olea europaea L.) cultivar, which was registered in 2020. The experiment was conducted at the Ilıca Campus of the Organic Agriculture Program, Manavgat Vocational School. Different concentrations of Indole-3-Butyric Acid (IBA) (1000 ppm, 2000 ppm, 4000 ppm, 6000 ppm, 8000 ppm) and Naphthalene Acetic Acid (NAA) (1000 ppm, 2000 ppm, 4000 ppm, 6000 ppm, 8000 ppm) were applied in the study. Each treatment was arranged in three replications, with five cuttings per replication, totaling 165 semi-hardwood olive cuttings. At the end of the study, the cuttings were removed from the rooting medium, and rooting percentage (%), number of roots (no), root length (cm), number of shoots (no), and number of leaves (no) were recorded. According to the results, it was determined that the propagation of the Beylik olive cultivar by cuttings is difficult."
     }
    ]
   },
@@ -2314,8 +2320,19 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11761,
+   "cited_by_count": 11767,
    "works": [
+    {
+     "id": "https://openalex.org/W7255214186",
+     "doi": "https://doi.org/10.5281/zenodo.25790913",
+     "title": "COVID-19: VIROLOGY, PATHOGENESIS, CLINICAL SPECTRUM, DIAGNOSTICS, PHARMACOLOGICAL MANAGEMENT, VACCINES AND POST-COVID CONDITION",
+     "publication_year": 2026,
+     "authors": [
+      "Avinash Kumar"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "Coronavirus disease 2019 (COVID-19), caused by severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), has reshaped infectious-disease practice and global public health. Although vaccination, accumulated population immunity and improved clinical management have reduced the risk of severe outcomes for many people, SARS-CoV-2 continues to circulate and evolve. This narrative review summarizes current foundational knowledge of viral structure and replication, transmission, host-pathogen interactions, clinical manifestations, laboratory diagnosis, pharmacological management, vaccination and post-acute sequelae. SARS-CoV-2 is an enveloped, positive-sense single-stranded RNA virus. Its spike glycoprotein mediates attachment to angiotensin-converting enzyme 2 (ACE2), followed by host-protease-dependent entry. Clinical disease ranges from asymptomatic infection to pneumonia, acute respiratory distress syndrome and multisystem complications. Severe disease is associated with a complex interaction among viral replication, innate and adaptive immune responses, endothelial activation, coagulation and host risk factors. Nucleic-acid amplification tests and antigen assays are central diagnostic tools, while serology has a limited role in acute diagnosis. Management is risk- and severity-dependent: supportive care is fundamental; selected high-risk patients may benefit from early antiviral treatment; and systemic corticosteroids are indicated in patients requiring supplemental oxygen but should not be used routinely in those who do not require oxygen. Vaccination remains important for reducing severe disease, with schedules and formulations guided by current national recommendations. Post-COVID condition can affect multiple organ systems and warrants individualized assessment. Continued surveillance, rational antimicrobial stewardship, equitable access to prevention and therapeutics, and research into long-term sequelae remain priorities."
+    },
     {
      "id": "https://openalex.org/W7124280456",
      "doi": "https://doi.org/10.1172/jci.insight.204733",
@@ -2471,20 +2488,6 @@
      ],
      "venue": "Respiratory Medicine",
      "abstract": "BACKGROUND: The Coronavirus disease (COVID-19) pandemic caused significant mortality, predominantly among patients with comorbidities. Management of critically ill patients relies mainly on supportive care. SARS-CoV-2 influences the renin-angiotensin system, a potential therapeutic target. The aim was to evaluate whether losartan and spironolactone, added to standard care, improve organ failure and other clinical outcomes in patients with severe COVID-19 admitted to intensive care units. We designed a randomized, open-label, parallel-group trial, in five intensive care units in Marseille, France, from September 2020 to September 2021. METHODS: Adults with COVID-19-related respiratory distress were randomized. The experimental group received standard care plus losartan and conditional addition of spironolactone for 10 days while the control group received standard care alone. The primary endpoint was the SOFA-score on day 7. Secondary endpoints included SOFA scores at other time points, intubation rates, mechanical ventilation duration, 90-day mortality, viral replication, and safety. RESULTS: 78 patients were randomized (39 in the control group, 39 in the experimental group); the primary outcome was analysed in 73 patients (the modified intention-to-treat population comprised 74; one experimental patient died on day 6). We found no significant difference in median SOFA-score on day 7 between the groups (3 vs 2; p = 0.5). There were no significant differences in intubation rates, mechanical ventilation duration, 90-day mortality, or adverse events. Viral replication and oxygenation parameters were also similar. CONCLUSION: This trial did not detect a statistically significant treatment effect of losartan, with spironolactone added in a minority of patients, on clinical outcomes in COVID-19 ICU patients. However, the trial was underpowered due to early termination."
-    },
-    {
-     "id": "https://openalex.org/W7214379537",
-     "doi": "https://doi.org/10.1016/b978-0-443-23636-5.00002-2",
-     "title": "Breaches in antifungal immunity and viral-associated aspergillosis",
-     "publication_year": 2026,
-     "authors": [
-      "Simon Feys",
-      "Laura Seldeslachts",
-      "Greetje Vande Velde",
-      "Joost Wauters"
-     ],
-     "venue": "Elsevier eBooks",
-     "abstract": ""
     }
    ]
   },
@@ -2492,7 +2495,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4596,
+   "cited_by_count": 4610,
    "works": [
     {
      "id": "https://openalex.org/W7255044734",
@@ -2643,7 +2646,7 @@
    "doi": "10.1086/250037",
    "openalex": "https://openalex.org/W2152534713",
    "is_retracted": false,
-   "cited_by_count": 2396,
+   "cited_by_count": 2399,
    "works": [
     {
      "id": "https://openalex.org/W7253979603",
@@ -2794,7 +2797,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2795,
+   "cited_by_count": 2796,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -2954,7 +2957,7 @@
    "doi": "10.1016/0022-0728(89)80006-3",
    "openalex": "https://openalex.org/W2131132747",
    "is_retracted": false,
-   "cited_by_count": 1484,
+   "cited_by_count": 1487,
    "works": [
     {
      "id": "https://openalex.org/W7240081104",
@@ -3114,7 +3117,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 18356,
+   "cited_by_count": 18362,
    "works": [
     {
      "id": "https://openalex.org/W7254183307",
@@ -3554,7 +3557,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 53497,
+   "cited_by_count": 53634,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3603,6 +3606,21 @@
      "abstract": "Background The canonical BRG1/BRM-associated factor (cBAF) SWItch/Sucrose Non-Fermentable (SWI/SNF) chromatin remodelling complex controls cell proliferation and fate determination by regulating chromatin accessibility and programs of gene expression, DNA damage response, replication, splicing, translation, and cell plasticity. This functional diversity stems from varied protein interactions. ARID1A is the most frequently mutated SWI/SNF subunit in cancer and scaffold of cBAF through the globular C-terminal domain. The rest of ARID1A mostly contains intrinsically disordered regions, key interaction surfaces that are notoriously difficult to study due to highly dynamic conformations. The molecular basis of ARID1A interactions remains obscure, and few have been explored functionally or mapped at an interface level. We perform a PRotein Interaction Screen on peptide MAtrix (PRISMA) to identify novel ARID1A interactions and map short linear motifs that mediate interactions at high sequence resolution. Results Our PRISMA assay recapitulates binding sites of cBAF subunits to ARID1A and detects previously described SLiM-mediated interactions. We reveal potential binding sites for direct interaction with transcriptional repressor SIN3A and confirm its role in SIN3A chromatin recruitment. We identify TOX4, CDK2 and CCNA2 as novel ARID1A interactors. Mutation of a cell cycle-regulated CDK2 phosphorylation site in ARID1A leads to altered gene expression of microtubule factors and reduced cell division. Conclusions Our study provides novel mechanistic insight into ARID1A functions and proposes a role for CDK2-dependent phosphorylation of ARID1A in the regulation of cell division, with important ramifications for cancer. Our data represents a valuable resource to further study ARID1A and SWI/SNF biology, and more broadly, to investigate sequence and structural features governing protein interactions."
     },
     {
+     "id": "https://openalex.org/W7255278943",
+     "doi": "https://doi.org/10.64898/2026.12.29.771786",
+     "title": "Dynamic Subunit Rewiring Drives DNA Loading and Activation of the Human SMC5/6 Complex",
+     "publication_year": 2026,
+     "authors": [
+      "Jialu Li",
+      "Wei Huang",
+      "Jiaxuan Yang",
+      "Yuan Shi",
+      "Zhubing Shi"
+     ],
+     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+     "abstract": "Structural maintenance of chromosomes (SMC) 5/6 complex is essential for DNA replication and repair, and its dysfunction is linked to developmental disorders and cancers. However, how SMC5/6 complex functions in these fundamental DNA processes remains elusive. Here, we present cryogenic electron microscopy structures of the human SMC5/6 complex in three distinct functional states: resting, primed, and DNA-clamped. The SMC5/6 complex transitions from the resting to primed state through rewiring of interactions between the NSMCE4A-tethered NSMCE1–NSMCE3 heterodimer and the SMC5–SMC6 ATPase heads, poising the complex for DNA loading. In the DNA-clamped state, asymmetric ATP hydrolysis is coordinated with opening of the interface between the SMC5 coiled-coil arm and the NSMCE1–NSMCE3 heterodimer, potentially facilitating DNA sliding. Disrupting either conformational state of the SMC5/6 complex abolishes its DNA-stimulated ATPase activity and causes chromosome segregation defects. Together, our work provides a mechanistic model for DNA loading and activation of the SMC5/6 complex, which is essential for genome maintenance."
+    },
+    {
      "id": "https://openalex.org/W7254156722",
      "doi": "https://doi.org/10.1080/14789450.2026.2785053",
      "title": "Separating glycoform change from protein abundance in lung adenocarcinoma: a site-level glycoproteomic reanalysis of the CPTAC cohort",
@@ -3624,6 +3642,23 @@
      ],
      "venue": "Frontiers in Pharmacology",
      "abstract": "Precision medicine has shifted therapeutic development from a population-based approach toward strategies that account for genetic, molecular, and clinical differences between patients. Pharmacogenomics (PGx) has established an important role in identifying genetic determinants of drug response, particularly for selected drug–gene pairs with sufficient evidence to inform treatment selection or dosing. However, inherited genetic variation alone does not capture the full complexity of therapeutic response. Pharmacoepigenomics (PGxe) provides a complementary regulatory perspective by examining how epigenetic mechanisms influence drug metabolism, target expression, treatment response, and resistance. This review examines how PGx and PGxe can be integrated with bioinformatics, artificial intelligence and machine learning (AI/ML), multiomics analysis, network biology, systems pharmacology, and computer-aided drug design (CADD). Particular emphasis is placed on the computational progression from patient-specific molecular information through variant annotation and functional interpretation to multiomics integration; target prioritization; structural modeling; molecular docking; virtual screening; pharmacophore modeling; quantitative structure–activity relationship analysis; absorption, distribution, metabolism, excretion, and toxicity (ADMET) assessment; and lead optimization. The review distinguishes established clinical applications of PGx from computational and pharmacoepigenomic approaches that remain primarily exploratory, preclinical, retrospective, or hypothesis-generating. Integrating molecular variation with functional interpretation and computational drug discovery may provide a framework for incorporating patient-specific biological information into therapeutic development beyond biomarker-based treatment selection. This approach may be particularly relevant to precision oncology, where genomic instability, epigenetic dysregulation, tumor heterogeneity, and acquired drug resistance complicate treatment response. However, translation remains constrained by data heterogeneity, tissue specificity, population underrepresentation, model interpretability, and uncertainty regarding the reproducibility and clinical utility of many molecular biomarkers. Further functional validation, independent replication, and prospective clinical evaluation are therefore required to determine whether integrated PGx and PGxe approaches can improve therapeutic decision-making and patient outcomes."
+    },
+    {
+     "id": "https://openalex.org/W7255257305",
+     "doi": "https://doi.org/10.64898/2026.12.23.776444",
+     "title": "Targeted proteomics and chemical barcoding enable in vivo pharmacokinetic measurement of designed miniproteins.",
+     "publication_year": 2026,
+     "authors": [
+      "Valerie N Lynch",
+      "Veronika A. Glukhova",
+      "Xavier Michelet",
+      "Arturo Vera Rodriguez",
+      "Daniel J. Echelman",
+      "Maria E. Ilases",
+      "James W. Bowman"
+     ],
+     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+     "abstract": "Small, computationally-designed proteins represent a new therapeutic modality for a wide range of human diseases. Owing to the computational design process, these 'miniprotein' sequences are often changed rapidly throughout development, meaning that implementation of canonical internal standard-guided methods for quantitation of those proteins fail to scale. To overcome this challenge, we sought to enable quantitative measurement of designed miniproteins in primary mammalian tissues with a cost-effective and flexible pipeline. We established this pipeline using an optimized ion mobility scheme and parallel reaction monitoring coupled with chemical barcoding to obviate the synthesis of heavy-isotope-labelled internal standards. We show that targeted quantitative measurements of designed miniproteins can be readily implemented for pharmacokinetic measurements in murine brain, spleen, liver, and plasma. Targeted miniprotein assays produced robust and consistent measurements across technical and biological replicates and increased sensitivity compared to canonical immunoassays."
     },
     {
      "id": "https://openalex.org/W7240076774",
@@ -3667,6 +3702,18 @@
      "abstract": "This paper reads biology from delta>0 and the 3D datum. Textbook models write exact copies, exact static structures, exact fixed setpoints, and exact equilibrium proportions, and those exact forms stay useful mathematics on the print side. On the physical side, living cells, molecules, and organisms do not settle at exact zero difference: genetic variation, protein conformational ensembles, homeostasis and allostasis, and cellular noise are read from the current local state. It places biology under the foundational unification of Paper 10. Includes the 11-page PDF and companion Lean 4 logic check (BiologyDatum_v2_0.lean, 32 verified Lean 4 theorems, 0 sorry). Version 2.0 notes: Major Version 2.0 revision after six Round 1/cold audits and Round 2 re-vetting across Claude, Gemini, and ChatGPT: explicitly separated discrete exact biological invariants (base identity, integer copy counts, covalent marks) from continuous physical states; corrected Lynch's drift-barrier hypothesis vs. physiological cost-of-fidelity limits, Lestas et al. (2010) signalling-event bounds, kinetic proofreading binding free-energy limits, open nonequilibrium systems (including steady-state regimes), B-factor/Anfinsen/cryo-EM nuances, and Drake/Jónsson/Sun citations; strengthened the print-side steel man and two-route admissible-target falsification bar; and expanded the Lean 4 companion to 32 machine-checked theorems with zero errors/warnings/sorry. Includes CHANGELOG_v1_0_to_v2_0.md."
     },
     {
+     "id": "https://openalex.org/W7255242794",
+     "doi": "https://doi.org/10.64898/2026.12.20.775549",
+     "title": "Three copies of one pentapeptide, one disease domain: position distinguishes the copies and burial the deposits in TGFBI corneal dystrophy",
+     "publication_year": 2026,
+     "authors": [
+      "Yevheniia Kuznietsova",
+      "Konstantin V. Pervushin"
+     ],
+     "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+     "abstract": "Transforming growth factor β-induced protein contains four fasciclin-1 (FAS1) domains. The pentapeptide ATNGV occurs at structurally equivalent positions in three of them. Across the four aligned five-residue windows, all eight curated dystrophy-associated variants mapped to FAS1-4. We asked which structural features the three copies share and how their contacts with neighbouring domains differ. In both crystal chains, the asparagine in each copy contacted three backbone groups within its own domain, and the invariant glycine adopted a positive φ angle. Gln201 and Arg464 contacted the first alanine of ATNGV in FAS1-2 and FAS1-4, respectively. The FAS1-4 ATNGV window was the least accessible of the three in both crystal chains. With all other coordinates fixed, omitting the Arg464 side-chain atoms beyond Cβ restored 44.6% and 49.9% of the ATNGV surface area buried by FAS1-3 in chains A and B, respectively. Reanalysis of published nuclear magnetic resonance assignments revealed backbone amide chemical-shift perturbations at A620 - G623 in the FAS1-3/FAS1-4 tandem relative to isolated FAS1-4. The corresponding arginine in periostin contacted the first four residues of TTNGV. Among 44 variants with curated deposit phenotypes, relative solvent accessibility at the wild-type residue was below 0.10 for 25 of 34 variants associated with amyloid deposits and 1 of 10 associated with granular deposits. The association persisted within FAS1-4, after excluding variants in residues 611 - 633, and after recalculating accessibility for computationally excised domains. Whether the FAS1-3/FAS1-4 contact modulates proteolysis near residues 615 - 624 and subsequent aggregation remains open."
+    },
+    {
      "id": "https://openalex.org/W7253883859",
      "doi": "https://doi.org/10.1038/s41594-026-01976-4",
      "title": "A sequential handoff mechanism regulating MCM double hexamer activation",
@@ -3682,46 +3729,6 @@
      ],
      "venue": "Nature Structural & Molecular Biology",
      "abstract": ""
-    },
-    {
-     "id": "https://openalex.org/W7253964884",
-     "doi": "https://doi.org/10.48550/arxiv.2612.34982",
-     "title": "From Data to Physics to Emergence: A Three-Tier Taxonomy of Artificial Intelligence",
-     "publication_year": 2026,
-     "authors": [
-      "Feng Gao",
-      "Yuelong Zhu"
-     ],
-     "venue": "arXiv",
-     "abstract": "Contemporary artificial intelligence (AI) spans distinct paradigms -- large language models learning statistical patterns from data, physics-guided systems embedding natural laws, and whole-brain emulations replicating biological neural architecture -- yet existing taxonomies classify systems by capability, mechanism, or domain, overlooking the ontological source of intelligence. We propose a three-tier taxonomy by epistemic foundation: Data Intelligence (statistical correlation), Physical Intelligence (causal laws), and Emergent Intelligence (structural construction from biologically faithful architecture). We formulate the testable hypothesis that Tiers 1 and 2 share a paradigm-bound ceiling: Data Intelligence exhibits strong probabilistic bias toward its training distribution, while Physical Intelligence, even when discovering equations within a predefined operator space, remains bounded by its encoded theoretical vocabulary rather than originating paradigm-level frameworks. Tier 3 is exemplified by a digital Drosophila brain emulation built on the FlyWire connectome. Without synaptic weight training in the brain model, it matches 91% of 164 empirically tested sensorimotor circuit predictions; coupled to a biomechanical body with pre-trained locomotion controllers, it produces walking, grooming, and feeding without task-specific brain reinforcement learning. These results show that functional circuit competence can emerge from biological architecture rather than task-specific brain programming. Independent embodied graph-controller benchmarks confirm that the intact connectome markedly outperforms degree-preserving rewired and random graphs, verifying that specific wiring topology carries functional information. This taxonomy provides a conceptual foundation for understanding AI limitations and convergence pathways toward artificial general intelligence."
-    },
-    {
-     "id": "https://openalex.org/W7253158044",
-     "doi": "https://doi.org/10.5281/zenodo.25441308",
-     "title": "ALIENARIUM: Luminissance, Alien Mathematics, and the Transformation of the Human Observer",
-     "publication_year": 2026,
-     "authors": [
-      "Anton Kleschev"
-     ],
-     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-     "abstract": "This paper develops Alienarium around a central idea: what appears to be “alien mathematics” in an artificial system may arise because the system selects, stabilises, and organises a different set of structures from the same underlying domain of reality. The key concept is Luminissance: a process of soft spectral selection through which a cognitive or computational system gives effective salience to some modes, relations, and invariants while leaving others in the background. In the Absolibrium framework, Luminissance links the ontic postulate of Superposition Everything (SE) to observer- relative representations. Here it is made the central explanatory mechanism of representational plurality. The paper distinguishes three levels that must not be conflated: the mathematical operations implemented by a neural network; the internal representational regime formed by those operations; and the stronger ontological interpretation that different observers may illuminate different aspects of a shared substrate. A model’s latent organisation can be unfamiliar without being non-mathematical, and predictive success does not by itself establish a new physical law. Nevertheless, machine-native representations may expose stable relations that are difficult to formulate in current human concepts. When such relations survive causal intervention, independent measurement, and replication, they can become candidates for new mathematical objects, effective laws, or physical theories. The central extension is reflexive: discovery does not leave the human observer unchanged. A validated machine-native invariant can alter the human basis of description, the questions considered meaningful, the variables treated as fundamental, and ultimately the human Luminissance operator itself. Thus, the emergence of new mathematics and physics is also a transformation of the observer and of the collective worldview. A formal scheme for soft spectral selection, cross-regime overlap, translation difficulty, and observer update is proposed, together with a research programme and explicit limits. The framework remains a combination of formal constructions and ontological hypotheses; its claims require operational definitions and empirical tests."
-    },
-    {
-     "id": "https://openalex.org/W7161582942",
-     "doi": "https://doi.org/10.31083/fbl56965",
-     "title": "Computational Modeling Supports a Rigidification-Centered Hypothesis Linking KIT D816V to Type II Inhibitor Resistance in c-Kit",
-     "publication_year": 2026,
-     "authors": [
-      "Maria Chatziathanasiou",
-      "Zunarah Manzoor",
-      "Hannah Peterson",
-      "Lalla Asmaa Maach",
-      "Amir Elias",
-      "Ella Diamond",
-      "Zahava Deutsch"
-     ],
-     "venue": "Frontiers in Bioscience-Landmark",
-     "abstract": "BACKGROUND: KIT Asp816-to-Val substitution (D816V) is an activation-loop mutation that drives ligand-independent mast/stem cell growth factor receptor Kit (c-Kit) signaling and clinically important resistance to imatinib. We investigated whether mutation-associated changes in local interactions and predicted vibrational entropy are consistent with a rigidification-centered conformational model rather than with generalized activation-loop flexibility. METHODS: The inactive c-Kit kinase-domain structure was used for D816V mutation modeling, DynaMut vibrational-entropy mapping, AutoDock Vina docking of imatinib and dasatinib, IUPred2A/DisEMBL disorder prediction, exploratory High Ambiguity Driven protein-protein DOCKing (HADDOCK)/PROtein binDIng enerGY prediction (PRODIGY) kinase-domain interface modeling, and computational analysis of selected substitutions. Exploratory molecular dynamics trajectories were excluded from inferential analysis because independent replicate sampling and convergence evidence were unavailable. RESULTS: D816V was predicted to replace an Asp816-centered polar interaction network with a Val816-centered packing arrangement involving Asn819 and to reduce predicted vibrational entropy across the activation loop, selected N-lobe regulatory segments, and a juxtamembrane-proximal region. Imatinib- and dasatinib-compatible poses remained geometrically possible in both receptor models, with modest shifts in the top-ranked Vina scores of 0.8 kcal mol-1 for imatinib and 0.5 kcal mol-1 for dasatinib. Sequence-based disorder prediction retained a local disorder-prone segment near residue 816. Exploratory kinase-domain interface modeling indicated relative compatibility among the sampled complexes, while analysis of the 11 documented substitutions identified contrasting predicted stability-flexibility patterns at D816 and N819. CONCLUSIONS: The combined calculations support a testable model in which D816V-associated local structural rewiring and predicted vibrational-entropy loss may bias the kinase toward a more constrained active-like ensemble and thereby contribute to imatinib resistance. Direct testing will require replicated explicit-solvent and enhanced-sampling simulations, structural or biophysical measurements of dynamics, and biochemical and cellular inhibitor-response experiments."
     }
    ]
   },
@@ -3729,7 +3736,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17875,
+   "cited_by_count": 17881,
    "works": [
     {
      "id": "https://openalex.org/W7254867224",
@@ -3825,7 +3832,7 @@
       "Clifford R. Jack"
      ],
      "venue": "medRxiv",
-     "abstract": "BACKGROUND Longitudinal imaging pipelines may process each scan independently or incorporate information across multiple serial examinations to reduce visit-by-visit variability. Such a distinction may be important for FDG-PET, where longitudinal changes could be small relative to between-participant differences and may be sensitive to variation introduced throughout the preprocessing pipeline. Here, we compared cross-sectional and longitudinal pipelines of FreeSurfer and the Mayo Clinic Adult Lifespan Template (MCALT) Pipeline for regional FDG-PET quantification. METHODS The cohort included 396 participants across cognitively unimpaired (CU), prodromal, and dementia stages of Alzheimer’s disease (AD) and dementia with Lewy bodies (DLB). Serial MRI and FDG-PET examinations were processed using cross-sectional and longitudinal FreeSurfer and MCALT pipelines. MCALT Longitudinal uses participant-specific MRI and PET templates, whereas FreeSurfer Longitudinal stabilizes the anatomical reconstruction while registering PET independently to each visit. Pons-normalized SUVRs were quantified across 74 regions from the Desikan-Killiany-Tourville atlas. Within the CU group, we evaluated cross-pipeline agreement in regional SUVRs and estimated longitudinal variance components and relative sample-size requirements using linear mixed-effects models (LMEs) with 1,000 participant-level bootstrap replicates. Cross-pipeline consistency of longitudinal effects was evaluated in the AD and DLB spectra using region-wise LMEs of group-by-time interactions with false discovery rate (FDR) correction. RESULTS Regional SUVRs were highly correlated across all six pipeline pairs (pooled r = 0.975–0.999), and subject-specific regional slopes were also strongly correlated (median ROI-level r = 0.915–0.989). MCALT Longitudinal had the lowest residual variance (9.0–16.1% lower than the other three pipelines), with the other pipelines estimated to require 9.2–19.3% more participants for a three-visit, 24-month design. In contrast, FreeSurfer Longitudinal and Cross-sectional had similar precision metrics. Patterns of disease-related group-by-time effects were strongly concordant across pipelines, particularly in the AD spectrum (66/74 regions FDR q<0.05 with all four pipelines; Jaccard index = 0.968). Pipeline differences were more apparent for weaker contrasts such as the DLB spectrum (28–36/74 regions, FDR q<0.05; Jaccard index = 0.730) and MCI-LB (0–3/74 regions; Jaccard index = 0.389), though the underlying regional effect estimates remained strongly correlated. DISCUSSION All pipelines produced highly concordant regional FDG measurements at both the regional SUVR and participant-specific slope levels, and our choice of pipeline had little impact on detecting robust and widespread FDG decline such as those seen in the AD spectrum. MCALT Longitudinal pipeline produced lower measurement variability and correspondingly lower estimated sample-size requirements than the other three pipelines, whereas FreeSurfer Longitudinal showed no clear precision advantage over FreeSurfer Cross-sectional in this implementation. Pipeline-related differences were more consequential for subtler, more spatially restricted effects such as those in DLB and MCI-LB."
+     "abstract": "BACKGROUND: Longitudinal imaging pipelines may process each scan independently or incorporate information across multiple serial examinations to reduce visit-by-visit variability. Such a distinction may be important for FDG-PET, where longitudinal changes could be small relative to between-participant differences and may be sensitive to variation introduced throughout the preprocessing pipeline. Here, we compared cross-sectional and longitudinal pipelines of FreeSurfer and the Mayo Clinic Adult Lifespan Template (MCALT) Pipeline for regional FDG-PET quantification. METHODS: The cohort included 396 participants across cognitively unimpaired (CU), prodromal, and dementia stages of Alzheimer's disease (AD) and dementia with Lewy bodies (DLB). Serial MRI and FDG-PET examinations were processed using cross-sectional and longitudinal FreeSurfer and MCALT pipelines. MCALT Longitudinal uses participant-specific MRI and PET templates, whereas FreeSurfer Longitudinal stabilizes the anatomical reconstruction while registering PET independently to each visit. Pons-normalized SUVRs were quantified across 74 regions from the Desikan-Killiany-Tourville atlas. Within the CU group, we evaluated cross-pipeline agreement in regional SUVRs and estimated longitudinal variance components and relative sample-size requirements using linear mixed-effects models (LMEs) with 1,000 participant-level bootstrap replicates. Cross-pipeline consistency of longitudinal effects was evaluated in the AD and DLB spectra using region-wise LMEs of group-by-time interactions with false discovery rate (FDR) correction. RESULTS: Regional SUVRs were highly correlated across all six pipeline pairs (pooled r = 0.975-0.999), and subject-specific regional slopes were also strongly correlated (median ROI-level r = 0.915-0.989). MCALT Longitudinal had the lowest residual variance (9.0-16.1% lower than the other three pipelines), with the other pipelines estimated to require 9.2-19.3% more participants for a three-visit, 24-month design. In contrast, FreeSurfer Longitudinal and Cross-sectional had similar precision metrics. Patterns of disease-related group-by-time effects were strongly concordant across pipelines, particularly in the AD spectrum (66/74 regions FDR q<0.05 with all four pipelines; Jaccard index = 0.968). Pipeline differences were more apparent for weaker contrasts such as the DLB spectrum (28-36/74 regions, FDR q<0.05; Jaccard index = 0.730) and MCI-LB (0-3/74 regions; Jaccard index = 0.389), though the underlying regional effect estimates remained strongly correlated. DISCUSSION: All pipelines produced highly concordant regional FDG measurements at both the regional SUVR and participant-specific slope levels, and our choice of pipeline had little impact on detecting robust and widespread FDG decline such as those seen in the AD spectrum. MCALT Longitudinal pipeline produced lower measurement variability and correspondingly lower estimated sample-size requirements than the other three pipelines, whereas FreeSurfer Longitudinal showed no clear precision advantage over FreeSurfer Cross-sectional in this implementation. Pipeline-related differences were more consequential for subtler, more spatially restricted effects such as those in DLB and MCI-LB."
     },
     {
      "id": "https://openalex.org/W7168261849",
@@ -3926,7 +3933,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 469,
+   "cited_by_count": 470,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4026,7 +4033,7 @@
    "doi": "10.1103/physrevd.92.123516",
    "openalex": "https://openalex.org/W1819346083",
    "is_retracted": false,
-   "cited_by_count": 912,
+   "cited_by_count": 913,
    "works": [
     {
      "id": "https://openalex.org/W7162268638",
@@ -4310,7 +4317,7 @@
    "doi": "10.1017/s0007114520002688",
    "openalex": "https://openalex.org/W3049152847",
    "is_retracted": false,
-   "cited_by_count": 1412,
+   "cited_by_count": 1413,
    "works": [
     {
      "id": "https://openalex.org/W7255075481",
@@ -4509,7 +4516,7 @@
    "doi": "10.1177/1468794112446106",
    "openalex": "https://openalex.org/W2010266308",
    "is_retracted": false,
-   "cited_by_count": 3610,
+   "cited_by_count": 3611,
    "works": [
     {
      "id": "https://openalex.org/W7225892689",
