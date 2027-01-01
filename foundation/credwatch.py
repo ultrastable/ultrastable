@@ -45,6 +45,8 @@ def _date(s: str | None) -> dt.date | None:
 
 
 def probe(cred: dict, env=os.environ, http=_http) -> dict:
+    if 'kind' not in cred:
+        return {'status': 'unbound', 'message': 'Credential kind is missing'}
     """{'state': ok|invalid|unbound|unmeasured, 'expires': ISO date or None}; never raises and never returns the value."""
     if cred["kind"] == "cloudflare-worker-token":  # CF-ROUTE-1: the credential is the site Worker's; the check is whether it can read the account, through the OIDC route
         from . import workerroute

@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "decision-2027-01-01-executor-closed-q-audit-discovered-68f32d5b3e-add-a-check-fo",
+  "kind": "decision",
+  "date": "2027-01-01",
+  "title": "Executor closed Q-AUDIT-discovered-68f32d5b3e: Add a check for the 'kind' key in the credwatch probe function to prevent KeyError.",
+  "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: tests/foundation/test_credwatch_renewal.py, foundation/credwatch.py.",
+  "probe": "file:tests/foundation/test_credwatch_renewal.py"
+ },
+ "kind": "decision",
+ "title": "Executor closed Q-AUDIT-discovered-68f32d5b3e: Add a check for the 'kind' key in the credwatch probe function to prevent KeyError.",
+ "session": ""
+}
