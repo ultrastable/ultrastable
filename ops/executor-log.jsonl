@@ -6185,3 +6185,4 @@
 {"schema": "ultrastable-executor/1", "at": "2027-01-01T12:45:01Z", "host": "github-actions:repository_dispatch", "result": "idle", "detail": "no open issue the executor may take", "prediction": "open_issues_takeable <= 0 within 24 h"}
 {"schema": "ultrastable-executor/1", "at": "2027-01-01T12:58:06Z", "host": "github-actions:repository_dispatch", "result": "idle", "detail": "no open issue the executor may take", "prediction": "open_issues_takeable <= 0 within 24 h"}
 {"schema": "ultrastable-executor/1", "at": "2027-01-01T13:07:42Z", "host": "github-actions:repository_dispatch", "result": "idle", "detail": "no open issue the executor may take", "prediction": "open_issues_takeable <= 0 within 24 h"}
+{"schema": "ultrastable-executor/1", "at": "2027-01-01T13:13:24Z", "host": "github-actions:workflow_dispatch", "result": "idle", "detail": "no open issue the executor may take", "prediction": "open_issues_takeable <= 0 within 24 h"}
