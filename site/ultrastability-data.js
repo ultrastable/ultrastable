@@ -4,83 +4,83 @@ export default {
  "credit": "W. Ross Ashby, Design for a Brain (1952)",
  "now": {
   "claims_drift": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": true,
    "value": 0
   },
   "deploy_health": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": true,
    "value": 1.0
   },
   "happy_paths": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": true,
    "value": 1.0
   },
   "lessons_enforced": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": false,
    "value": 0.769
   },
   "owner_interventions": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": true,
    "value": 0
   },
   "research_in_code": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": false,
-   "value": 0.673
+   "value": 0.655
   },
   "second_loop_keep_rate": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": true,
    "value": 0.267
   },
   "self_shipping": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": false,
    "value": null
   },
   "spec_quality": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": false,
    "value": 0.8
   },
   "spend": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": false,
-   "value": 7.089
+   "value": 4.762
   },
   "stalled_clocks": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": false,
    "value": null
   },
   "survival_levels": {
-   "at": "2027-01-01T14:55:31Z",
-   "ok": true,
-   "value": 3
+   "at": "2027-01-02T13:39:07Z",
+   "ok": false,
+   "value": 1
   },
   "ui_findings": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": true,
    "value": 0
   },
   "unattended_horizon": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": false,
    "value": null
   },
   "value": {
-   "at": "2027-01-01T14:55:31Z",
+   "at": "2027-01-02T13:39:07Z",
    "ok": true,
-   "value": 7.053
+   "value": 10.92
   }
  },
  "readiness": {
-  "bounds": 0.533,
+  "bounds": 0.467,
   "horizon": 0.0,
   "learning": 0.633,
   "score": 0
@@ -407,7 +407,7 @@ export default {
    "before": 7,
    "reading": 3.208,
    "var": "spend",
-   "verdict": "pending",
+   "verdict": "reverted",
    "what": "search: chain.max_runs_per_day = 4 (untried in this episode)"
   },
   {
