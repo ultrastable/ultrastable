@@ -1,0 +1,14 @@
+{
+  "id": "Q-SELF-untested-function-foundation-handlers-py",
+  "title": "Q-SELF-untested-function-foundation-handlers-py: untested function in foundation/handlers.py",
+  "body": "**Owner:** code-agent\n**Trigger:** signal untested_function fires for foundation/handlers.py\n**Done check:** cmd:python3 -m foundation selfcode --probe untested_function foundation/handlers.py\n**Status:** open\n\nSELFCODE-1 signal `untested_function` on `foundation/handlers.py` (7 finding(s)).\n\nAdd tests for the listed functions in tests/foundation/test_<module>.py (create the file when it does not exist): import the module, call each function with small real inputs and assert what it returns. Change no code under foundation/; a test that only names a function without asserting its result is rejected.\n\nFindings:\n- line 19: filing_plan() has no test that calls it\n- line 26: portal_probe() has no test that calls it\n- line 35: entity_deferral() has no test that calls it\n- line 41: brand_checklist() has no test that calls it\n- line 47: no_account_channels() has no test that calls it\n- line 58: outreach_dry_run() has no test that calls it\n- line 63: email_alias() has no test that calls it\n\nScope: only foundation/, scripts/, tests/, products/, site/, seed/ and docs/issues/. A change that does not make the done check pass is reverted.",
+  "labels": [
+    "role:code-agent",
+    "ws:self",
+    "p6",
+    "raises-deploys",
+    "raises-self"
+  ],
+  "milestone": "Now",
+  "workstream": "Self"
+}
