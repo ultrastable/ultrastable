@@ -1,0 +1,15 @@
+{
+  "id": "Q-IMPROVE-rel-me-R",
+  "title": "Q-IMPROVE-rel-me-R: Q-IMPROVE-rel-me did not move social_referrals_7d; revert or replace it",
+  "body": "**Owner:** product-manager\n**Trigger:** improve --run\n**Done check:** cmd:python3 -m foundation improve --probe kept:Q-IMPROVE-rel-me\n**Prediction:** social_referrals_7d > 0.0 within 168 h\n**Status:** open\n\nsocial_referrals_7d was 0.0 at filing and 0 a week after close. Revert the change if it costs anything to keep; otherwise ship the next idea for this metric.\n\n**Closing probe:** cmd:python3 -m foundation improve --probe kept:Q-IMPROVE-rel-me\n",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "role:product-manager",
+    "growth",
+    "improve",
+    "replace"
+  ],
+  "milestone": "Now",
+  "workstream": "Growth"
+}
