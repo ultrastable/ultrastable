@@ -1,0 +1,14 @@
+{
+  "id": "Q-SELF-silent-catch-site-worker-js",
+  "title": "Q-SELF-silent-catch-site-worker-js: silent catch in site/worker.js",
+  "body": "**Owner:** code-agent\n**Trigger:** signal silent_catch fires for site/worker.js\n**Done check:** cmd:python3 -m foundation selfcode --probe silent_catch site/worker.js\n**Status:** open\n\nSELFCODE-1 signal `silent_catch` on `site/worker.js` (2 finding(s)).\n\nEach listed catch block is empty, so a failure in deployed code leaves no trace. Change only those blocks: log the error with console.error and a few words of context, keeping the same return value or fallback. Copy FIND lines exactly; change nothing else in the file.\n\nFindings:\n- line 950: empty catch block hides the failure (log it with console.error and a short context, or narrow what it catches)\n- line 952: empty catch block hides the failure (log it with console.error and a short context, or narrow what it catches)\n\nScope: only foundation/, scripts/, tests/, products/, site/, seed/ and docs/issues/. A change that does not make the done check pass is reverted.",
+  "labels": [
+    "role:code-agent",
+    "ws:self",
+    "p6",
+    "raises-deploys",
+    "raises-self"
+  ],
+  "milestone": "Now",
+  "workstream": "Self"
+}
