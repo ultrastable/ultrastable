@@ -1,17 +1,16 @@
 {
- "at": "2027-01-01T15:00:14Z",
+ "at": "2027-01-02T13:42:52Z",
  "areas": [
   {
    "id": "site",
-   "recent": 438,
-   "baseline": 2051,
+   "recent": 436,
+   "baseline": 2052,
    "baseline_days": 14,
-   "recent_rate": 146.0,
-   "baseline_rate": 146.5,
-   "last_active": "2027-01-01",
-   "total": 6219,
+   "recent_rate": 145.33,
+   "baseline_rate": 146.57,
+   "last_active": "2027-01-02",
+   "total": 6357,
    "spark": [
-    180,
     168,
     169,
     148,
@@ -38,20 +37,20 @@
     144,
     146,
     145,
-    147
+    147,
+    144
    ]
   },
   {
    "id": "doctrine",
    "recent": 3,
-   "baseline": 11,
+   "baseline": 12,
    "baseline_days": 14,
    "recent_rate": 1.0,
-   "baseline_rate": 0.79,
-   "last_active": "2027-01-01",
-   "total": 1047,
+   "baseline_rate": 0.86,
+   "last_active": "2027-01-02",
+   "total": 1048,
    "spark": [
-    2,
     1,
     0,
     1,
@@ -76,6 +75,7 @@
     1,
     0,
     0,
+    1,
     1,
     1,
     1
@@ -262,7 +262,6 @@
     0,
     0,
     0,
-    0,
     1,
     1,
     0,
@@ -275,6 +274,7 @@
     0,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -324,14 +324,13 @@
   {
    "id": "instances",
    "recent": 3,
-   "baseline": 14,
+   "baseline": 15,
    "baseline_days": 14,
    "recent_rate": 1.0,
-   "baseline_rate": 1.0,
-   "last_active": "2027-01-01",
-   "total": 189,
+   "baseline_rate": 1.07,
+   "last_active": "2027-01-02",
+   "total": 190,
    "spark": [
-    1,
     1,
     1,
     1,
@@ -344,6 +343,7 @@
     1,
     0,
     2,
+    1,
     1,
     1,
     1,
@@ -413,7 +413,6 @@
    "spark": [
     1,
     1,
-    1,
     0,
     1,
     1,
@@ -438,22 +437,22 @@
     0,
     0,
     0,
-    1
+    1,
+    0
    ]
   },
   {
    "id": "docs",
    "recent": 0,
-   "baseline": 3,
+   "baseline": 2,
    "baseline_days": 14,
    "recent_rate": 0.0,
-   "baseline_rate": 0.21,
+   "baseline_rate": 0.14,
    "last_active": "2026-12-28",
    "total": 115,
    "spark": [
     0,
     0,
-    0,
     1,
     0,
     0,
@@ -476,6 +475,7 @@
     0,
     0,
     1,
+    0,
     0,
     0,
     0
@@ -2152,7 +2152,6 @@
    "events": 1303,
    "fails": 1274,
    "spark": [
-    49,
     34,
     23,
     4,
@@ -2175,6 +2174,7 @@
     0,
     0,
     1,
+    0,
     0,
     0,
     0,
@@ -2182,7 +2182,6 @@
     0
    ],
    "fail_spark": [
-    49,
     34,
     23,
     4,
@@ -2205,6 +2204,7 @@
     0,
     0,
     1,
+    0,
     0,
     0,
     0,
@@ -2215,10 +2215,9 @@
   },
   {
    "id": "ledger:deploys:ultrastable-agents",
-   "events": 358,
+   "events": 361,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -2242,6 +2241,7 @@
     4,
     4,
     3,
+    4,
     4,
     4,
     4,
@@ -2277,14 +2277,13 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:deploys:ultrastable-base-rates",
-   "events": 163,
+   "events": 166,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -2308,6 +2307,7 @@
     4,
     4,
     3,
+    4,
     4,
     4,
     4,
@@ -2343,14 +2343,13 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:deploys:ultrastable-dashboard",
-   "events": 375,
+   "events": 378,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -2374,6 +2373,7 @@
     4,
     4,
     3,
+    4,
     4,
     4,
     4,
@@ -2409,14 +2409,13 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:deploys:ultrastable-open-questions",
-   "events": 162,
+   "events": 165,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -2440,6 +2439,7 @@
     4,
     4,
     3,
+    4,
     4,
     4,
     4,
@@ -2475,14 +2475,13 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:deploys:ultrastable-replication-ledger",
-   "events": 228,
+   "events": 232,
    "fails": 0,
    "spark": [
-    1,
     1,
     1,
     1,
@@ -2505,6 +2504,7 @@
     5,
     5,
     6,
+    5,
     5,
     5,
     5,
@@ -2541,18 +2541,17 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:deploys:ultrastable-seed-second-tenant",
-   "events": 280,
+   "events": 284,
    "fails": 42,
    "spark": [
     1,
     1,
     1,
     1,
-    1,
     2,
     5,
     5,
@@ -2571,6 +2570,7 @@
     5,
     5,
     6,
+    5,
     5,
     5,
     5,
@@ -2607,14 +2607,13 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:deploys:ultrastable-site",
-   "events": 359,
+   "events": 362,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -2638,6 +2637,7 @@
     4,
     4,
     3,
+    4,
     4,
     4,
     4,
@@ -2673,14 +2673,13 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:deploys:ultrastable-spinoffs",
-   "events": 185,
+   "events": 188,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -2704,6 +2703,7 @@
     4,
     4,
     3,
+    4,
     4,
     4,
     4,
@@ -2739,14 +2739,13 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:deploys:ultrastable-tenants",
-   "events": 357,
+   "events": 360,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -2770,6 +2769,7 @@
     4,
     4,
     3,
+    4,
     4,
     4,
     4,
@@ -2805,14 +2805,13 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:deploys:ultrastable-tick",
-   "events": 387,
+   "events": 390,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -2836,6 +2835,7 @@
     4,
     4,
     3,
+    4,
     4,
     4,
     4,
@@ -2871,14 +2871,13 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:deploys:ultrastable-unlearn",
-   "events": 216,
+   "events": 219,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -2902,6 +2901,7 @@
     4,
     4,
     3,
+    4,
     4,
     4,
     4,
@@ -2937,14 +2937,13 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:deploys:ultrastable-what-works",
-   "events": 200,
+   "events": 203,
    "fails": 0,
    "spark": [
-    0,
     0,
     0,
     0,
@@ -2968,6 +2967,7 @@
     4,
     4,
     3,
+    4,
     4,
     4,
     4,
@@ -3003,7 +3003,7 @@
     0,
     0
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   {
    "id": "ledger:executor:claude-session",

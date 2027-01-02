@@ -1,17 +1,16 @@
 {
- "at": "2027-01-01T15:00:12Z",
+ "at": "2027-01-02T13:42:50Z",
  "areas": [
   {
    "id": "ledger",
-   "recent": 34,
-   "baseline": 174,
+   "recent": 32,
+   "baseline": 180,
    "baseline_days": 14,
-   "recent_rate": 11.33,
-   "baseline_rate": 12.43,
-   "last_active": "2027-01-01",
-   "total": 553,
+   "recent_rate": 10.67,
+   "baseline_rate": 12.86,
+   "last_active": "2027-01-02",
+   "total": 564,
    "spark": [
-    10,
     9,
     11,
     12,
@@ -38,20 +37,20 @@
     12,
     12,
     10,
-    12
+    12,
+    10
    ]
   },
   {
    "id": "worker",
-   "recent": 22,
-   "baseline": 112,
+   "recent": 21,
+   "baseline": 116,
    "baseline_days": 14,
-   "recent_rate": 7.33,
-   "baseline_rate": 8.0,
-   "last_active": "2027-01-01",
-   "total": 479,
+   "recent_rate": 7.0,
+   "baseline_rate": 8.29,
+   "last_active": "2027-01-02",
+   "total": 486,
    "spark": [
-    5,
     6,
     7,
     8,
@@ -78,7 +77,8 @@
     8,
     8,
     6,
-    8
+    8,
+    7
    ]
   },
   {
@@ -218,13 +218,13 @@
     0,
     0,
     0,
-    0,
     1,
     0,
     0,
     0,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -631,7 +631,7 @@
   },
   {
    "id": "ledger:releases:all",
-   "events": 44,
+   "events": 45,
    "fails": 0,
    "spark": [
     1,
@@ -639,7 +639,6 @@
     1,
     1,
     1,
-    1,
     0,
     1,
     2,
@@ -647,6 +646,7 @@
     0,
     1,
     2,
+    1,
     1,
     1,
     1,
@@ -693,7 +693,7 @@
     0,
     0
    ],
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   }
  ]
 }
