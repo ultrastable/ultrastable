@@ -5389,3 +5389,4 @@
 {"at": "2027-01-02T15:29:03Z", "day_in": 12, "day_out": 102, "week_in": 46, "week_out": 186, "week_balance": 140, "open": 7, "sla": 0.714, "tipped": true}
 {"at": "2027-01-02T15:37:38Z", "day_in": 12, "day_out": 102, "week_in": 46, "week_out": 186, "week_balance": 140, "open": 6, "sla": 0.667, "tipped": true}
 {"at": "2027-01-02T15:47:24Z", "day_in": 12, "day_out": 103, "week_in": 46, "week_out": 187, "week_balance": 141, "open": 6, "sla": 0.667, "tipped": true}
+{"at": "2027-01-02T15:58:51Z", "day_in": 10, "day_out": 103, "week_in": 46, "week_out": 187, "week_balance": 141, "open": 6, "sla": 0.667, "tipped": true}
