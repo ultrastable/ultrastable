@@ -1,0 +1,30 @@
+{
+  "id": "BATCH-Q-ISSUE-20270102",
+  "title": "BATCH-Q-ISSUE-20270102: 16 Q-ISSUE findings batched into one fix",
+  "body": "**Owner:** executor\n**Trigger:** FLOW-BALANCE-1: family Q-ISSUE filed 16 open items in one day while inflow exceeded closures\n**Done check:** cmd:python3 -m foundation balance --batch-probe BATCH-Q-ISSUE-20270102\n**Status:** open\n\nOne item for one flood: fix the shared cause once. Members (each keeps its own closing probe and turns fixed when it passes):\n\n- Q-ISSUE-practical-solutions-387\n- Q-ISSUE-practical-solutions-388\n- Q-ISSUE-practical-solutions-389\n- Q-ISSUE-practical-solutions-390\n- Q-ISSUE-practical-solutions-391\n- Q-ISSUE-practical-solutions-392\n- Q-ISSUE-practical-solutions-393\n- Q-ISSUE-practical-solutions-394\n- Q-ISSUE-practical-solutions-395\n- Q-ISSUE-practical-solutions-396\n- Q-ISSUE-practical-solutions-397\n- Q-ISSUE-practical-solutions-398\n- Q-ISSUE-seed-35\n- Q-ISSUE-ultrastable-6222\n- Q-ISSUE-ultrastable-6228\n- Q-ISSUE-ultrastable-6229\n\nsize: M\n\n**Closing probe:** every member's own probe has passed (its file shows Disposition fixed or Status closed with no superseded disposition).\n",
+  "labels": [
+    "p1",
+    "agent-ready",
+    "batch"
+  ],
+  "milestone": "Now",
+  "workstream": "Operations",
+  "members": [
+    "Q-ISSUE-practical-solutions-387",
+    "Q-ISSUE-practical-solutions-388",
+    "Q-ISSUE-practical-solutions-389",
+    "Q-ISSUE-practical-solutions-390",
+    "Q-ISSUE-practical-solutions-391",
+    "Q-ISSUE-practical-solutions-392",
+    "Q-ISSUE-practical-solutions-393",
+    "Q-ISSUE-practical-solutions-394",
+    "Q-ISSUE-practical-solutions-395",
+    "Q-ISSUE-practical-solutions-396",
+    "Q-ISSUE-practical-solutions-397",
+    "Q-ISSUE-practical-solutions-398",
+    "Q-ISSUE-seed-35",
+    "Q-ISSUE-ultrastable-6222",
+    "Q-ISSUE-ultrastable-6228",
+    "Q-ISSUE-ultrastable-6229"
+  ]
+}
