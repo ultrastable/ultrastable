@@ -1,0 +1,13 @@
+{
+ "row": {
+  "id": "decision-2027-01-02-executor-closed-q-temporal-381e97ef1d-r7-fix-stopped-loop-by",
+  "kind": "decision",
+  "date": "2027-01-02",
+  "title": "Executor closed Q-TEMPORAL-381e97ef1d-r7: Fix stopped loop by updating deploy script to include ultrastable-dashboard",
+  "body": "Measured: checks passed before the PR (python3 scripts/lint_workflows.py, python3 -m unittest discover -s tests/foundation); files changed: docs/fix-stopped-loop.md, deploy/deploy-workers.mjs.",
+  "probe": "file:docs/fix-stopped-loop.md"
+ },
+ "kind": "decision",
+ "title": "Executor closed Q-TEMPORAL-381e97ef1d-r7: Fix stopped loop by updating deploy script to include ultrastable-dashboard",
+ "session": ""
+}
