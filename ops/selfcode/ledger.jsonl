@@ -698,3 +698,4 @@
 {"at": "2027-01-02T11:51:19Z", "before": 7, "id": "Q-SELF-untested-function-foundation-handlers-py", "key": "foundation/handlers.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
 {"at": "2027-01-02T12:54:16Z", "before": 7, "id": "Q-SELF-untested-function-foundation-handlers-py", "key": "foundation/handlers.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
 {"at": "2027-01-02T14:19:27Z", "before": 7, "id": "Q-SELF-untested-function-foundation-handlers-py", "key": "foundation/handlers.py", "kind": "untested_function", "schema": "ultrastable-selfcode/1", "status": "filed"}
+{"at": "2027-01-02T14:46:38Z", "before": 2, "id": "Q-SELF-silent-catch-site-worker-js", "key": "site/worker.js", "kind": "silent_catch", "schema": "ultrastable-selfcode/1", "status": "filed"}
