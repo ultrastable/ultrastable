@@ -1,14 +1,14 @@
 {
  "_doc": "Written by openalex-mirror.mjs on a GitHub runner (workflow ledger-openalex.yml), read by the Worker's beat when OpenAlex refuses it (mirror.js). Do not edit by hand.",
  "version": 1,
- "generated_at": "2027-01-01T13:57:13.286Z",
+ "generated_at": "2027-01-02T12:38:07.599Z",
  "route": "github-actions",
  "findings": {
   "ego-depletion": {
    "doi": "10.1037/0022-3514.74.5.1252",
    "openalex": "https://openalex.org/W2123817056",
    "is_retracted": false,
-   "cited_by_count": 6924,
+   "cited_by_count": 6934,
    "works": [
     {
      "id": "https://openalex.org/W7255101336",
@@ -165,7 +165,7 @@
    "doi": "10.1037/0022-3514.54.5.768",
    "openalex": "https://openalex.org/W2169284121",
    "is_retracted": false,
-   "cited_by_count": 2237,
+   "cited_by_count": 2238,
    "works": [
     {
      "id": "https://openalex.org/W7250733457",
@@ -319,7 +319,7 @@
    "doi": "10.1177/0956797610383437",
    "openalex": "https://openalex.org/W2152928398",
    "is_retracted": false,
-   "cited_by_count": 1270,
+   "cited_by_count": 1272,
    "works": [
     {
      "id": "https://openalex.org/W7252599165",
@@ -476,7 +476,7 @@
    "doi": "10.1037/0022-3514.71.2.230",
    "openalex": "https://openalex.org/W4249924107",
    "is_retracted": false,
-   "cited_by_count": 4150,
+   "cited_by_count": 4152,
    "works": [
     {
      "id": "https://openalex.org/W7250336706",
@@ -629,7 +629,7 @@
    "doi": "10.1126/science.185.4157.1124",
    "openalex": "https://openalex.org/W4292157289",
    "is_retracted": false,
-   "cited_by_count": 44311,
+   "cited_by_count": 44336,
    "works": [
     {
      "id": "https://openalex.org/W7255032048",
@@ -783,7 +783,7 @@
    "doi": "10.1126/science.7455683",
    "openalex": "https://openalex.org/W2096452841",
    "is_retracted": false,
-   "cited_by_count": 23407,
+   "cited_by_count": 23419,
    "works": [
     {
      "id": "https://openalex.org/W7254013674",
@@ -935,7 +935,7 @@
    "doi": "10.1111/j.1467-9280.2006.01693.x",
    "openalex": "https://openalex.org/W2163569782",
    "is_retracted": false,
-   "cited_by_count": 4668,
+   "cited_by_count": 4676,
    "works": [
     {
      "id": "https://openalex.org/W7255072845",
@@ -1101,7 +1101,7 @@
    "doi": "10.1037/0012-1649.26.6.978",
    "openalex": "https://openalex.org/W2033674186",
    "is_retracted": false,
-   "cited_by_count": 1617,
+   "cited_by_count": 1620,
    "works": [
     {
      "id": "https://openalex.org/W7223784508",
@@ -1263,7 +1263,7 @@
    "doi": "10.1037/h0040525",
    "openalex": "https://openalex.org/W1969900674",
    "is_retracted": false,
-   "cited_by_count": 6786,
+   "cited_by_count": 6788,
    "works": [
     {
      "id": "https://openalex.org/W7251839079",
@@ -1413,7 +1413,7 @@
    "doi": "10.1056/NEJM199109123251102",
    "openalex": "https://openalex.org/W2972867833",
    "is_retracted": false,
-   "cited_by_count": 2212,
+   "cited_by_count": 2213,
    "works": [
     {
      "id": "https://openalex.org/W7203778790",
@@ -1947,7 +1947,7 @@
    "doi": "10.1016/S0140-6736(94)90566-5",
    "openalex": "https://openalex.org/W4246764494",
    "is_retracted": false,
-   "cited_by_count": 7111,
+   "cited_by_count": 7112,
    "works": [
     {
      "id": "https://openalex.org/W7251876679",
@@ -2139,7 +2139,7 @@
    "doi": "10.1016/j.ijantimicag.2020.105949",
    "openalex": "https://openalex.org/W3010930696",
    "is_retracted": true,
-   "cited_by_count": 5620,
+   "cited_by_count": 5622,
    "works": [
     {
      "id": "https://openalex.org/W7165726859",
@@ -2320,7 +2320,7 @@
    "doi": "10.1056/NEJMoa2021436",
    "openalex": "https://openalex.org/W3042270788",
    "is_retracted": false,
-   "cited_by_count": 11767,
+   "cited_by_count": 11768,
    "works": [
     {
      "id": "https://openalex.org/W7255214186",
@@ -2495,7 +2495,7 @@
    "doi": "10.1257/aer.100.2.573",
    "openalex": "https://openalex.org/W2157028860",
    "is_retracted": false,
-   "cited_by_count": 4610,
+   "cited_by_count": 4616,
    "works": [
     {
      "id": "https://openalex.org/W7255044734",
@@ -2797,7 +2797,7 @@
    "doi": "10.1111/j.1468-0262.2004.00481.x",
    "openalex": "https://openalex.org/W2104972618",
    "is_retracted": false,
-   "cited_by_count": 2796,
+   "cited_by_count": 2797,
    "works": [
     {
      "id": "https://openalex.org/W7214730992",
@@ -3117,7 +3117,7 @@
    "doi": "10.1016/j.physletb.2012.08.020",
    "openalex": "https://openalex.org/W1858542512",
    "is_retracted": false,
-   "cited_by_count": 18362,
+   "cited_by_count": 18349,
    "works": [
     {
      "id": "https://openalex.org/W7254183307",
@@ -3557,7 +3557,7 @@
    "doi": "10.1038/s41586-021-03819-2",
    "openalex": "https://openalex.org/W3177828909",
    "is_retracted": false,
-   "cited_by_count": 53634,
+   "cited_by_count": 53653,
    "works": [
     {
      "id": "https://openalex.org/W7252459776",
@@ -3570,6 +3570,18 @@
      ],
      "venue": "Pharmacognosy Research",
      "abstract": "Background: Dengue virus Non-Structural Protein 1 (NS1) is a multifunctional glycoprotein and an important target for therapeutic and diagnostic research, as it participates in viral replication, immune evasion and pathogenesis. Objectives: The objective of this study was to characterize the structural and physicochemical properties of the Dengue Virus Serotype 2 (DENV-2) NS1 protein using an in silico approach. Materials and Methods: In silico analysis of the 380-residue NS1 sequence was performed to predict secondary structure, intrinsic disorder, membrane topology, signal peptide regions, solubility, charge distribution, fold propensity and surface physicochemical properties. Results: NS1 was predicted to adopt a β-sheet-rich architecture interspersed with α-helices and coil regions. A single N-terminal signal peptide and only limited intrinsically disordered regions were identified. Membrane topology analysis indicated a non-transmembrane protein. Solubility and electrostatic analyses identified a high predicted solubility together with discrete charged surface regions and localized hydrophobic patches that may support membrane interaction and oligomerization. Conclusion: DENV-2 NS1 is a largely ordered, membrane-associated protein whose structural features underpin its multiple biological functions. These findings provide molecular clues that may inform the future development of antiviral, vaccine and diagnostic products."
+    },
+    {
+     "id": "https://openalex.org/W7255401679",
+     "doi": "https://doi.org/10.5281/zenodo.25829954",
+     "title": "Unsolved Problems of Biology and the Resolving Potential of the Information Principle: From First Principles",
+     "publication_year": 2026,
+     "authors": [
+      "YuanCheng Wu",
+      "Hing Cheong Wong"
+     ],
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "abstract": "This paper starts from the axiomatic system of the Information Principle and surveys systematically the core problems of biology that remain unsolved, assessing how far the Information Principle can resolve or partially resolve them. The principal unsolved problems are listed first (the origin of life, the biological basis of consciousness, the mechanism of ageing, the nature of cancer, morphogenesis, speciation, the origin of symbiosis, the complete mechanism of epigenetics, protein folding, and biological self-organisation), after which the response potential of the axiomatic system (the meta-axiom, eight relevant axioms and the arithmetic dynamical equation) is analysed for each problem in turn. Each problem is treated within one common scheme of five parts: the statement of the problem and where the existing proposals stand, the response supplied by the Information Principle and the axioms it invokes, the derivation framework actually traversed, the degree of resolution attained, and a candid assessment of the argument as it stands. In the underlying framework replication, metabolism, consciousness, ageing, carcinogenesis and selection share one more fundamental ontological level, namely the three-state transformation of information; inorganic molecules are read as a simple condensation of informational quanta in the classical state, organic molecules as a complex condensation, and life as information beginning to optimise with itself as reference in the classical state. The assessment reaches a differentiated conclusion rather than a blanket claim of solution. The chains of derivation of four of the ten problems — the mechanism of ageing, the nature of cancer, the origin of symbiosis and biological self-organisation — have been traversed within the framework; six — the origin of life, the biological basis of consciousness, morphogenesis, speciation, the complete mechanism of epigenetics and protein folding — are partially resolved; while the exact chemical path of the origin of life, the subjective experience of consciousness, the exact mechanism of speciation and the dynamical path of protein folding cannot be given by the Information Principle alone. A summary table of the ten problems, the responses given and the degrees of resolution, together with an appendix quick-reference table, closes the paper, in which colleagues in biology are invited, with the utmost modesty, to examine, criticise and improve the analysis. Keywords: unsolved problems of biology; Information Principle; origin of life; consciousness; ageing; cancer; morphogenesis"
     },
     {
      "id": "https://openalex.org/W4414911255",
@@ -3712,23 +3724,6 @@
      ],
      "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
      "abstract": "Transforming growth factor β-induced protein contains four fasciclin-1 (FAS1) domains. The pentapeptide ATNGV occurs at structurally equivalent positions in three of them. Across the four aligned five-residue windows, all eight curated dystrophy-associated variants mapped to FAS1-4. We asked which structural features the three copies share and how their contacts with neighbouring domains differ. In both crystal chains, the asparagine in each copy contacted three backbone groups within its own domain, and the invariant glycine adopted a positive φ angle. Gln201 and Arg464 contacted the first alanine of ATNGV in FAS1-2 and FAS1-4, respectively. The FAS1-4 ATNGV window was the least accessible of the three in both crystal chains. With all other coordinates fixed, omitting the Arg464 side-chain atoms beyond Cβ restored 44.6% and 49.9% of the ATNGV surface area buried by FAS1-3 in chains A and B, respectively. Reanalysis of published nuclear magnetic resonance assignments revealed backbone amide chemical-shift perturbations at A620 - G623 in the FAS1-3/FAS1-4 tandem relative to isolated FAS1-4. The corresponding arginine in periostin contacted the first four residues of TTNGV. Among 44 variants with curated deposit phenotypes, relative solvent accessibility at the wild-type residue was below 0.10 for 25 of 34 variants associated with amyloid deposits and 1 of 10 associated with granular deposits. The association persisted within FAS1-4, after excluding variants in residues 611 - 633, and after recalculating accessibility for computationally excised domains. Whether the FAS1-3/FAS1-4 contact modulates proteolysis near residues 615 - 624 and subsequent aggregation remains open."
-    },
-    {
-     "id": "https://openalex.org/W7253883859",
-     "doi": "https://doi.org/10.1038/s41594-026-01976-4",
-     "title": "A sequential handoff mechanism regulating MCM double hexamer activation",
-     "publication_year": 2026,
-     "authors": [
-      "Daqi Yu",
-      "Qiongdan Zhang",
-      "Yunjing Huo",
-      "Philip Yuk Kwong Yung",
-      "Ningning Li",
-      "Yingyi Zhang",
-      "Zhan Yin"
-     ],
-     "venue": "Nature Structural & Molecular Biology",
-     "abstract": ""
     }
    ]
   },
@@ -3736,7 +3731,7 @@
    "doi": "10.1016/j.jalz.2011.03.005",
    "openalex": "https://openalex.org/W2115017507",
    "is_retracted": false,
-   "cited_by_count": 17881,
+   "cited_by_count": 17891,
    "works": [
     {
      "id": "https://openalex.org/W7254867224",
@@ -3933,7 +3928,7 @@
    "doi": "10.1210/jc.2013-1279",
    "openalex": "https://openalex.org/W2062206625",
    "is_retracted": false,
-   "cited_by_count": 470,
+   "cited_by_count": 471,
    "works": [
     {
      "id": "https://openalex.org/W7221119443",
@@ -4214,7 +4209,7 @@
    "doi": "10.1145/3462757.3466088",
    "openalex": "https://openalex.org/W3186492090",
    "is_retracted": false,
-   "cited_by_count": 525,
+   "cited_by_count": 524,
    "works": [
     {
      "id": "https://openalex.org/W7225223693",
@@ -4516,7 +4511,7 @@
    "doi": "10.1177/1468794112446106",
    "openalex": "https://openalex.org/W2010266308",
    "is_retracted": false,
-   "cited_by_count": 3611,
+   "cited_by_count": 3610,
    "works": [
     {
      "id": "https://openalex.org/W7225892689",
